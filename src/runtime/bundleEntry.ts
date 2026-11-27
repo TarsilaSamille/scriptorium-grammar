@@ -65,7 +65,12 @@ function resolveGrammar(inputJson: string): string {
     isProper: vm.activeClass === 'proper',
     isClosed: vm.isClosed,
   });
-  return JSON.stringify({ paradigm: analysis, ...vm, formsForOccurrences });
+  return JSON.stringify({
+    paradigm: analysis,
+    ...vm,
+    isProper: vm.activeClass === 'proper',
+    formsForOccurrences,
+  });
 }
 
 function reverseLemmas(lang: string, query: string): string {
