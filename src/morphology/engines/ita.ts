@@ -21,7 +21,7 @@ import {
   type MorphTable,
 } from '../morph-common';
 import { wiktionaryUrl } from '../wiktionaryUrl';
-import { VERB_LEMMA_GENERATED } from '../verb-lemmas.generated';
+import { verbLemma } from '../verbLemmas';
 export type { MorphTable } from '../morph-common';
 
 export type ItalianKind = 'verb' | 'verb-irregular' | 'noun' | 'adjective' | 'unknown';
@@ -693,7 +693,7 @@ const isItVerb = (k: string) => k === 'verb' || k === 'verb-irregular';
 export function italianLemmaOfForm(form: string): string[] {
   const surfaces = decliticizeIt(form);
   const fromDict = surfaces
-    .map((s) => VERB_LEMMA_GENERATED.it?.[s.toLowerCase()])
+    .map((s) => verbLemma('it')?.[s.toLowerCase()])
     .filter((l): l is string => !!l && /(are|ere|ire)$/.test(l));
   return [
     ...new Set([...fromDict, ...lemmaOfForm(italianIdx(), analyzeItalianWord, isItVerb, surfaces)]),

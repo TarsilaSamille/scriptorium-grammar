@@ -6,7 +6,7 @@ import { norm, type FlatTable, type NormAnalysis } from './analysis';
 import { detectProperNoun, properGloss } from './properNouns';
 import { properNounTable, NOTE_PROPER } from './morph-common';
 import { deinflectJapaneseVerb } from '../utils';
-import { VERB_LEMMA_GENERATED } from './verb-lemmas.generated';
+import { verbLemma } from './verbLemmas';
 import { kindToClass } from './resolve';
 import type { WordClassId } from './wordClasses';
 
@@ -414,7 +414,7 @@ const builders: Record<LangTab, Builder> = {
       },
       // 言われた → 言う: o mesmo desinflexionador vira busca reversa no popup.
       lemmaOfForm: (form) => {
-        const fromDict = VERB_LEMMA_GENERATED.ja?.[form.toLowerCase()];
+        const fromDict = verbLemma('ja')?.[form.toLowerCase()];
         return [...new Set([...deinflectJapaneseVerb(form), ...(fromDict ? [fromDict] : [])])];
       },
     };

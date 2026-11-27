@@ -13,7 +13,12 @@ interface Api {
   reverseLemmas(lang: string, query: string): string;
   analyze(lang: string, lemma: string, optionsJson: string): string;
   translateTables(tables: string, appLang: string): string;
+  lemmaGloss(input: string): string;
+  priorityLemmaGloss(input: string): string;
+  lemmaGovern(input: string): string;
+  translateAnalysis(input: string): string;
   applyDataOverlay(overlay: string): string[];
+  installVerbLemmas(json: string): string[];
 }
 
 const api = sandbox.ScriptoriumGrammar as Api | undefined;
@@ -57,7 +62,34 @@ if (!JSON.parse(api.analyze('la', 'amat', '{}'))?.lemma) {
 if (typeof JSON.parse(api.translateTables('[]', 'en')) !== 'object') {
   throw new Error('translateTables inválido');
 }
+const bridgeInput = JSON.stringify({ lang: 'grc', lemma: 'λόγος', appLanguage: 'English' });
+for (const [name, fn] of [
+  ['lemmaGloss', api.lemmaGloss],
+  ['priorityLemmaGloss', api.priorityLemmaGloss],
+  ['lemmaGovern', api.lemmaGovern],
+] as const) {
+  const value = JSON.parse(fn(bridgeInput));
+  if (value !== null && typeof value !== 'string') throw new Error(`${name} inválido`);
+}
+if (!JSON.parse(api.translateAnalysis(JSON.stringify({ analysis: parsed.paradigm, appLanguage: 'English' })))) {
+  throw new Error('translateAnalysis inválido');
+}
 if (!Array.isArray(api.applyDataOverlay(JSON.stringify({ 'pos-corrections': {} })))) {
   throw new Error('applyDataOverlay inválido');
+}
+
+// verb-lemmas vivem fora do bundle: sem injeção, "gotten" cai no fallback.
+// A injeção via bridge precisa invalidar os índices derivados do motor (EN).
+const beforeInstall = JSON.parse(api.analyze('en', 'gotten', '{}')) as { lemma: string } | null;
+if (!beforeInstall || beforeInstall.lemma === 'get') {
+  throw new Error('verb-lemmas não deveriam estar embutidos no bundle');
+}
+const installed = api.installVerbLemmas(JSON.stringify({ en: { gotten: 'get' } }));
+if (JSON.stringify(installed) !== JSON.stringify(['en'])) {
+  throw new Error('installVerbLemmas não devolveu as línguas instaladas');
+}
+const afterInstall = JSON.parse(api.analyze('en', 'gotten', '{}')) as { lemma: string } | null;
+if (!afterInstall || afterInstall.lemma !== 'get') {
+  throw new Error('installVerbLemmas não resolveu a forma flexionada "gotten" → "get"');
 }
 console.log(`bundle OK — v${api.version}, ${code.length} bytes, sem APIs de navegador`);

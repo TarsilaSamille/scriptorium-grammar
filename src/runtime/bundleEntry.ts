@@ -11,11 +11,15 @@ import type { LangTab } from '../morphology/adapters';
 import type { WordClassId } from '../morphology/wordClasses';
 import type { FlatTable, NormAnalysis } from '../morphology/analysis';
 import { reverseCandidates } from '../morphology/reverse';
-import { trCaption, trText } from '../morphology/table-i18n';
+import { trCaption, trExtra, trText } from '../morphology/table-i18n';
+import { lemmaGloss as lookupLemmaGloss } from '../morphology/gloss/glossLookup';
+import { lemmaGovern as lookupLemmaGovern } from '../morphology/government';
+import { priorityLemmaGloss } from '../morphology/gloss/priorityGloss';
 import { correctedPos, tagToClass } from '../morphology/resolve';
 import { buildGrammarViewModel } from '../grammar/viewModel';
 import { generateFormsFromTables, toTab } from '../grammar/forms';
 import { applyDataOverlay } from '../dataOverlay';
+import { installVerbLemmas as installVerbLemmasStore } from '../morphology/verbLemmas';
 
 const VERSION = '1.0.0';
 
@@ -148,13 +152,88 @@ function translateTables(tablesJson: string, appLang: string): string {
   );
 }
 
+/** Nomes de idioma do app ("English", "Português"…) → código das tabelas. */
+function appLangCode(value: string | undefined | null): string {
+  const v = (value ?? '').toLowerCase();
+  return v === 'en' || v === 'english' || v.startsWith('en-') ? 'en' : 'pt';
+}
+
+interface GlossBridgeInput {
+  lang: string;
+  lemma: string;
+  surface?: string;
+  appLanguage?: string;
+}
+
+function glossInput(json: string): { lang: string; lemma: string; surface: string; appLang: string } {
+  const i = JSON.parse(json) as GlossBridgeInput;
+  return {
+    lang: i.lang,
+    lemma: i.lemma,
+    surface: i.surface ?? '',
+    appLang: appLangCode(i.appLanguage),
+  };
+}
+
+/** Glosa local do lema — mesma regra do antigo GrammarGloss.kt. */
+function lemmaGlossBridge(json: string): string {
+  const { lang, lemma, appLang } = glossInput(json);
+  return JSON.stringify(lookupLemmaGloss(lang, lemma, appLang));
+}
+
+/** Glosa prioritária (vence ruído do dicionário/Strong). */
+function priorityLemmaGlossBridge(json: string): string {
+  const { lang, lemma, surface, appLang } = glossInput(json);
+  return JSON.stringify(priorityLemmaGloss(lang, lemma, surface, appLang));
+}
+
+/** Regência do lema — mesma regra do antigo GrammarGovernment.kt. */
+function lemmaGovernBridge(json: string): string {
+  const { lang, lemma, appLang } = glossInput(json);
+  return JSON.stringify(lookupLemmaGovern(lang, lemma, appLang));
+}
+
+/** Traduz o cromo do paradigma (rótulo/tabela), preservando as formas flexionadas. */
+function translateAnalysis(json: string): string {
+  const input = JSON.parse(json) as { analysis: NormAnalysis | null; appLanguage?: string };
+  const analysis = input.analysis;
+  if (!analysis) return 'null';
+  const lang = appLangCode(input.appLanguage);
+  const out: NormAnalysis = {
+    ...analysis,
+    kindLabel: trText(analysis.kindLabel ?? '', lang),
+    extra: trExtra(analysis.extra ?? '', lang),
+    notes: (analysis.notes ?? []).map((n) => trText(n, lang)),
+    tables: (analysis.tables ?? []).map((t) => ({
+      ...t,
+      caption: trCaption(t.caption ?? '', lang),
+      section: t.section ? trText(t.section, lang) : t.section,
+      head: (t.head ?? []).map((h) => trText(h, lang)),
+      rows: (t.rows ?? []).map((row) => row.map((cell, i) => (i === 0 ? trText(cell, lang) : cell))),
+      note: t.note ? trText(t.note, lang) : t.note,
+    })),
+  };
+  return JSON.stringify(out);
+}
+
 const api = {
   version: VERSION,
   resolveGrammar,
   reverseLemmas,
   analyze,
   translateTables,
+  lemmaGloss: lemmaGlossBridge,
+  priorityLemmaGloss: priorityLemmaGlossBridge,
+  lemmaGovern: lemmaGovernBridge,
+  translateAnalysis,
   applyDataOverlay: (overlayJson: string): string[] => applyDataOverlay(overlayJson),
+  /**
+   * Injeta os mapas forma → lema verbal por língua. JSON de entrada:
+   *   {"en":{"born":"bear"},"es":{...}}   (uma ou mais línguas)
+   * ou {"lang":"en","lemmas":{"born":"bear"}} (envelope de uma língua).
+   * Devolve as línguas instaladas. Substitui cada mapa por padrão.
+   */
+  installVerbLemmas: (json: string): string[] => installVerbLemmasStore(json),
 };
 
 declare global {

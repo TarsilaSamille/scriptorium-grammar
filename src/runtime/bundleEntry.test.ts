@@ -15,6 +15,53 @@ function resolve(input: Record<string, unknown>): Resolved {
   return JSON.parse(ScriptoriumGrammar.resolveGrammar(JSON.stringify(input))) as Resolved;
 }
 
+describe('bridges OTA para o Mobile', () => {
+  it('glosa/regência saem do mesmo dado que o overlay atualiza', () => {
+    const input = JSON.stringify({ lang: 'grc', lemma: 'πιστεύω', appLanguage: 'English' });
+    const gloss = JSON.parse(ScriptoriumGrammar.lemmaGloss(input));
+    const govern = JSON.parse(ScriptoriumGrammar.lemmaGovern(input));
+    expect(gloss === null || typeof gloss === 'string').toBe(true);
+    expect(govern === null || typeof govern === 'string').toBe(true);
+  });
+
+  it('glosa prioritária usa lemma ou superfície', () => {
+    const out = JSON.parse(
+      ScriptoriumGrammar.priorityLemmaGloss(
+        JSON.stringify({ lang: 'ja', lemma: 'x', surface: '耐える', appLanguage: 'Português' }),
+      ),
+    );
+    expect(out).toBe('suportar; aguentar');
+  });
+
+  it('traduz cromo mas preserva formas flexionadas', () => {
+    const out = JSON.parse(
+      ScriptoriumGrammar.translateAnalysis(
+        JSON.stringify({
+          appLanguage: 'English',
+          analysis: {
+            lemma: 'λόγος',
+            kindId: 'noun',
+            kindLabel: 'Substantivo',
+            extra: 'tema: λογ-',
+            notes: ['Forma flexionada de λόγος.'],
+            tables: [
+              {
+                caption: 'Declinação — λόγος',
+                head: ['caso', 'forma'],
+                rows: [['Nominativo', 'λόγος']],
+                note: 'Atenção',
+              },
+            ],
+          },
+        }),
+      ),
+    ) as NormAnalysis;
+    expect(out.extra).toBe('stem: λογ-');
+    expect(out.tables[0].rows[0][1]).toBe('λόγος');
+    expect(out.tables[0].caption).not.toBe('Declinação — λόγος');
+  });
+});
+
 describe('resolveGrammar — paradigma entregue ao Mobile', () => {
   it('entrega as tabelas, o lema, o rótulo e as notas do ViewModel', () => {
     const out = resolve({ query: 'λόγος', lang: 'grc', appLanguage: 'pt' });

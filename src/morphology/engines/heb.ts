@@ -785,11 +785,20 @@ function personTable(
 const VERB_SET: Set<string> = new Set([...Object.keys(ROOT_GLOSS), ...EXTRA_VERB_ROOTS]);
 // Raízes verbais extraídas dos verbetes POS-tagged: servem para RECONHECER
 // um verbo, mas não para ESCOLHER a raiz (o dicionário tem ruído: נהי vs היה).
-import { VERB_LEMMA_GENERATED } from '../verb-lemmas.generated';
-const VERB_SET_EXT: Set<string> = new Set();
-for (const [, root] of Object.entries(VERB_LEMMA_GENERATED.heb ?? {})) {
-  const c = consonants(root);
-  if (c.length >= 2 && c.length <= 4) VERB_SET_EXT.add(c);
+import { verbLemma, verbLemmaVersion } from '../verbLemmas';
+// Memoizado pela versão do store: o JSON pode chegar depois do módulo ser avaliado.
+let verbSetExtCache: { version: number; set: Set<string> } | undefined;
+function verbSetExt(): Set<string> {
+  const version = verbLemmaVersion();
+  if (!verbSetExtCache || verbSetExtCache.version !== version) {
+    const set = new Set<string>();
+    for (const root of Object.values(verbLemma('heb') ?? {})) {
+      const c = consonants(root);
+      if (c.length >= 2 && c.length <= 4) set.add(c);
+    }
+    verbSetExtCache = { version, set };
+  }
+  return verbSetExtCache.set;
 }
 
 function nounResult(eff: string, display?: string): HebrewAnalysis {
@@ -899,7 +908,7 @@ export function analyzeHebrewWord(raw: string): HebrewAnalysis {
       }
     }
   }
-  const verbal = looksVerbal(base, new Set([...VERB_SET, ...VERB_SET_EXT]));
+  const verbal = looksVerbal(base, new Set([...VERB_SET, ...verbSetExt()]));
   // Nome próprio (משה, מצרים…): só identificação + significado, nunca binyanim.
   // Mas a RAIZ importa (é ela que dá o sentido: יוסף ← יסף "acrescentar") —
   // vai no cartão com ação "Conjugar raiz", sem gerar paradigma aqui.

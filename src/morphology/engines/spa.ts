@@ -28,7 +28,7 @@ import {
   type MorphTable,
 } from '../morph-common';
 import { wiktionaryUrl } from '../wiktionaryUrl';
-import { VERB_LEMMA_GENERATED } from '../verb-lemmas.generated';
+import { verbLemma } from '../verbLemmas';
 export type { MorphTable } from '../morph-common';
 
 export type SpanishKind = 'verb' | 'verb-irregular' | 'noun' | 'adjective' | 'unknown';
@@ -870,7 +870,7 @@ function analyzeSpanishWordImpl(
   }
   // Lema verbal vindo dos verbetes POS-tagged do dicionário (forma → root):
   // substitui listas manuais de irregulares e cobre formas como cumpliese.
-  const generatedInf = VERB_LEMMA_GENERATED.es?.[word];
+  const generatedInf = verbLemma('es')?.[word];
   if (generatedInf && /(ar|er|ir|ír)$/.test(generatedInf) && generatedInf.length > 2) {
     if (FULL_IRREG[generatedInf]) {
       const s = FULL_IRREG[generatedInf];
@@ -1068,7 +1068,7 @@ export function spanishLemmaOfForm(form: string): string[] {
   const low = form.toLowerCase();
   const surfaces = decliticizeEs(form);
   const fromDict = surfaces
-    .map((s) => VERB_LEMMA_GENERATED.es?.[s.toLowerCase()])
+    .map((s) => verbLemma('es')?.[s.toLowerCase()])
     .filter((l): l is string => !!l && /(ar|er|ir|ír)$/.test(l));
   const fromVosImp = low.endsWith('os')
     ? surfaces

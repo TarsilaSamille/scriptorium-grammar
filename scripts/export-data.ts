@@ -10,6 +10,10 @@ import { RAW_GOVERNMENT } from '../src/morphology/government';
 const out = new URL('../data/', import.meta.url);
 await import('node:fs/promises').then((fs) => fs.mkdir(out, { recursive: true }));
 
+// `data/verb-lemmas/` NÃO entra aqui: é derivado dos dicionários e pertence ao
+// gerador `bible-reader-web/scripts/build-verb-lemmas.mjs`, que o escreve em
+// `public/data/verb-lemmas/` (web) e `grammar-core/data/verb-lemmas/` (motor).
+// Este export só cobre as constantes TS versionadas no repositório do motor.
 const files: Array<[string, unknown]> = [
   ['class-tables.json', CLOSED_TABLES],
   ['proper-nouns.json', RAW_PROPER_NOUNS],

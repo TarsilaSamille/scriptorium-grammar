@@ -1,0 +1,5 @@
+# Testes do motor: semeia os seis mapas forma → lema antes de qualquer teste.
+# Em produção esses JSONs são carregados sob demanda (web) ou injetados pelo
+# bridge Kotlin; aqui não há fetch/DOM, então o preload instala do disco.
+[test]
+preload = ["./scripts/test-preload.ts"]

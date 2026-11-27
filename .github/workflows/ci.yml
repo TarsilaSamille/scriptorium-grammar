@@ -1,0 +1,38 @@
+name: CI grammar
+
+# Garante que o bundle embutido e os JSON de dados nunca fiquem dessincronizados
+# de src/. Qualquer mudança em src/ deve ser acompanhada de build:bundle e
+# export:data — o `git diff --exit-code` abaixo falha se não for.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-grammar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun test
+      - run: bun run build:bundle
+      - run: bun run check:bundle
+
+      - name: Regenerar dados e exigir sincronia
+        run: |
+          bun run export:data
+          git diff --exit-code -- dist/grammar-engine.bundle.js data
+          if [ -n "$(git status --porcelain -- data dist/grammar-engine.bundle.js)" ]; then
+            echo "::error::dist/grammar-engine.bundle.js ou data/*.json estão dessincronizados de src/"
+            exit 1
+          fi

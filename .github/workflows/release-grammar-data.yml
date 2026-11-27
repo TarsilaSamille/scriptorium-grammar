@@ -41,19 +41,26 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run typecheck
       - run: bun test
-      - run: bun run export:data
-      - run: bun run build:bundle && bun run check:bundle
+      - run: bun run build:bundle
+      - run: bun run check:bundle
+
+      - name: Exigir que dados e bundle gerados estejam commitados
+        run: |
+          bun run export:data
+          git diff --exit-code -- dist/grammar-engine.bundle.js data
+          test -z "$(git status --porcelain -- data dist/grammar-engine.bundle.js)" \
+            || { echo "::error::artefatos gerados dessincronizados de src/"; exit 1; }
 
       - name: Empacotar dados (sem código JS)
         run: |
           mkdir -p dist-data
           cd data
-          zip -q ../dist-data/grammar-data.zip *.json
+          zip -q ../dist-data/grammar-data.zip *.json verb-lemmas/*.json
           cd ..
           python3 - <<'PY' > dist-data/checksums.json
           import hashlib, json, pathlib
-          files = sorted(pathlib.Path('data').glob('*.json'))
-          print(json.dumps({p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files}, indent=2))
+          files = sorted(pathlib.Path('data').rglob('*.json'))
+          print(json.dumps({str(p.relative_to('data')): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}, indent=2))
           PY
           cat dist-data/checksums.json
 

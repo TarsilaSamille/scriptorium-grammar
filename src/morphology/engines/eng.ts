@@ -241,11 +241,11 @@ const BASE_VERBS = new Set([
 // Mapa gerado dos verbetes POS-tagged: born→bear, was→be, etc. Substitui a
 // manutenção manual de listas de irregulares — basta o dicionário saber que a
 // palavra é VERB e qual é a sua root.
-import { VERB_LEMMA_GENERATED } from '../verb-lemmas.generated';
+import { verbLemma, verbLemmaVersion } from '../verbLemmas';
 
 // Formas irregulares que não são infinitivo (made → make). Sem este mapa a
 // forma "made" caía no fallback e perdia a conjugação completa.
-const IRREG_SURFACE: Record<string, string> = {
+const IRREG_SURFACE_BASE: Record<string, string> = {
   made: 'make',
   born: 'bear',
   borne: 'bear',
@@ -321,10 +321,19 @@ const IRREG_SURFACE: Record<string, string> = {
 
 // Só aceita o mapa gerado quando a root é um infinitivo que o motor conhece:
 // evita que rótulos ruidosos do dicionário criem lemas inexistentes.
-for (const [surface, root] of Object.entries(VERB_LEMMA_GENERATED.en ?? {})) {
-  if (IRREG[root] && !IRREG_SURFACE[surface]) {
-    IRREG_SURFACE[surface] = root;
+// O mapa pode ser injetado DEPOIS da avaliação do módulo (bundle Android/web),
+// então o derivado é memoizado pela versão do store de verb-lemmas.
+let irregSurfaceCache: { version: number; map: Record<string, string> } | undefined;
+function irregularSurface(): Record<string, string> {
+  const version = verbLemmaVersion();
+  if (!irregSurfaceCache || irregSurfaceCache.version !== version) {
+    const map: Record<string, string> = { ...IRREG_SURFACE_BASE };
+    for (const [surface, root] of Object.entries(verbLemma('en') ?? {})) {
+      if (IRREG[root] && !map[surface]) map[surface] = root;
+    }
+    irregSurfaceCache = { version, map };
   }
+  return irregSurfaceCache.map;
 }
 
 // Substantivos conhecidos por entrada léxica (NÃO fallback): palavras que o
@@ -969,17 +978,17 @@ export function englishLemmaOfForm(form: string): string[] {
   const push = (l?: string) => {
     if (l && !out.includes(l)) out.push(l);
   };
-  push(IRREG_SURFACE[low]);
+  push(irregularSurface()[low]);
   push(KJV_ETH[low]);
   push(KJV_IRREGULAR[low]);
   const kjvM = low.match(/^(.*?)(eth|est)$/);
   if (kjvM && low.length > 4 && kjvM[1].length >= 3) {
     const st = kjvM[1];
     for (const c of [st + 'e', st]) {
-      if (IRREG[c] || BASE_VERBS.has(c) || VERB_LEMMA_GENERATED.en?.[low] === c) push(c);
+      if (IRREG[c] || BASE_VERBS.has(c) || verbLemma('en')?.[low] === c) push(c);
     }
   }
-  push(VERB_LEMMA_GENERATED.en?.[low]);
+  push(verbLemma('en')?.[low]);
   return out;
 }
 
@@ -1074,7 +1083,7 @@ export function analyzeEnglishWord(input: string, opts?: MorphAnalyzeOptions): E
         : [],
     };
   }
-  const surfaceLemma = IRREG_SURFACE[word];
+  const surfaceLemma = irregularSurface()[word];
   if (surfaceLemma) {
     const [past, part] = IRREG[surfaceLemma];
     return {
