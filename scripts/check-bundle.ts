@@ -11,6 +11,7 @@ interface Api {
   version: string;
   resolveGrammar(input: string): string;
   reverseLemmas(lang: string, query: string): string;
+  analyze(lang: string, lemma: string, optionsJson: string): string;
   translateTables(tables: string, appLang: string): string;
   applyDataOverlay(overlay: string): string[];
 }
@@ -31,6 +32,9 @@ if (!parsed.paradigm || parsed.paradigm.lemma !== 'λόγος') {
 if (!Array.isArray(parsed.formsForOccurrences)) throw new Error('formsForOccurrences inválido');
 if (!Array.isArray(JSON.parse(api.reverseLemmas('la', 'amat')))) {
   throw new Error('reverseLemmas inválido');
+}
+if (!JSON.parse(api.analyze('la', 'amat', '{}'))?.lemma) {
+  throw new Error('analyze inválido');
 }
 if (typeof JSON.parse(api.translateTables('[]', 'en')) !== 'object') {
   throw new Error('translateTables inválido');

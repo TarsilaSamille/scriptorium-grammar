@@ -72,6 +72,29 @@ function reverseLemmas(lang: string, query: string): string {
   return JSON.stringify(reverseCandidates(lang, query));
 }
 
+/** Análise crua (NormAnalysis), sem o ViewModel — usada pelo registry Kotlin. */
+function analyze(lang: string, lemma: string, optionsJson: string): string {
+  const options = JSON.parse(optionsJson) as {
+    stem?: string;
+    posHint?: string | null;
+    surface?: string;
+    appLanguage?: string;
+  };
+  const tab: LangTab = toTab(lang);
+  const opts: MorphAnalyzeOptions = {
+    stem: options.stem || undefined,
+    posHint: (options.posHint ?? undefined) as MorphAnalyzeOptions['posHint'] | undefined,
+    surface: options.surface,
+  };
+  const result = analyzeWithProperGate(
+    loadMorphSync(tab),
+    lemma,
+    opts,
+    options.appLanguage ?? 'pt',
+  );
+  return JSON.stringify(result ?? null);
+}
+
 function translateTables(tablesJson: string, appLang: string): string {
   const tables = JSON.parse(tablesJson) as FlatTable[];
   if (!Array.isArray(tables)) throw new Error('tablesJson deve ser um array');
@@ -89,6 +112,7 @@ const api = {
   version: VERSION,
   resolveGrammar,
   reverseLemmas,
+  analyze,
   translateTables,
   applyDataOverlay: (overlayJson: string): string[] => applyDataOverlay(overlayJson),
 };
