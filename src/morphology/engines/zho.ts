@@ -132,6 +132,9 @@ export function analyzeChineseWord(
     return { lemma: word, kind: 'unknown', tables: [], notes: ['Sem hanzi para analisar.'] };
   }
   const rows = han.map((ch) => [ch, py(ch)]);
+  // A palavra composta também precisa ser uma célula: é o que veio do popup
+  // do leitor (initialForm) e o que as ocorrências contam (ex.: 雖然, 凡事).
+  if (word.length > 1) rows.unshift([word, han.map(py).join(' ')]);
   const resolvedWc =
     opts?.posHint && opts.posHint !== 'proper'
       ? opts.posHint

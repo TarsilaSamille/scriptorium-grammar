@@ -44,9 +44,8 @@ export function canonicalSurfaceKey(lang: string, word: string): string {
   const cleaned = word.normalize('NFC').trim().replace(EDGE_PUNCT_RE, '').trim();
   if (!cleaned) return '';
   const low = cleaned.toLowerCase();
-  if (lang === 'grc') {
-    return foldGreekGrave(low);
-  }
+  if (lang === 'grc') return foldGreekGrave(low);
+  if (lang === 'ar') return foldArabicCellToken(low);
   return low;
 }
 
@@ -111,12 +110,20 @@ export function foldCjkCellToken(lang: string, token: string): string {
   return Array.from(head, (ch) => ZH_TRAD_TO_SIMP[ch] ?? ch).join('');
 }
 
-/** Chave comparável de célula de tabela (remove pinyin/romaji à direita no CJK e dobra Trad↔Simp no chinês). */
+const ARABIC_MARKS_RE = /[\u0610-\u061A\u0640\u064B-\u065F\u0670\u06DF-\u06ED]/g;
+
+/** Remove harakat/tatweel SEM confundir as terminações -ون e -ين. */
+export function foldArabicCellToken(token: string): string {
+  return token.normalize('NFC').replace(ARABIC_MARKS_RE, '').normalize('NFC');
+}
+
+/** Chave comparável de célula de tabela (remove pinyin/romaji à direita no CJK, dobra Trad↔Simp no chinês e harakat no árabe). */
 export function cellTokenCompareKey(lang: string, token: string): string {
   if (lang === 'zh' || lang === 'ja') {
     const folded = foldCjkCellToken(lang, token);
     if (folded) return folded;
   }
+  if (lang === 'ar') return canonicalSurfaceKey(lang, foldArabicCellToken(token));
   return canonicalSurfaceKey(lang, token);
 }
 

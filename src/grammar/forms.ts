@@ -35,7 +35,7 @@ export const NON_FORM_HEAD_RE =
   /^(nota|notes?|significado|meaning|bedeutung|значение|fun[cç][aã]o|funci[oó]n|funzione|fonction|function|funktion|функция|uso|caso\s+regido|observa[cç][aã]o|leitura|romaniza[cç][aã]o|pinyin|exemplos?|esempio|ejemplo|exemple|atitude|quando|diferen[cç]a|teste|valor|papel|o que |de qual |como se |par \()/i;
 
 export const FORM_COL0_HEAD_RE =
-  /^(forma|preposi[cç][aã]o|preposition|pr[aä]position|preposizione|preposici[oó]n|pr[eé]position|предлог|conjun[cç][aã]o|conjunction|konjunktion|congiunzione|conjunci[oó]n|conjonction|союз|part[ií]cula|desin[eê]ncia)$/i;
+  /^(forma|caractere|car[aá]cter|character|preposi[cç][aã]o|preposition|pr[aä]position|preposizione|preposici[oó]n|pr[eé]position|предлог|conjun[cç][aã]o|conjunction|konjunktion|congiunzione|conjunci[oó]n|conjonction|союз|part[ií]cula|desin[eê]ncia)$/i;
 
 export const SCRIPT_RE: Partial<Record<LangTab, RegExp>> = {
   grc: /[\u0370-\u03FF\u1F00-\u1FFF]/,
