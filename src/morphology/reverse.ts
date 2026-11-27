@@ -1,0 +1,622 @@
+// Busca reversa: forma flexionada → lemas candidatos a verificar nas tabelas.
+// Só gera candidatos; a verificação (candidato cujas tabelas contêm a forma)
+// acontece no GrammarView via ANALYZERS. Limite ~15 candidatos por busca.
+
+function candidatesFromEndings(
+  form: string,
+  endings: string[],
+  infs: string[],
+  minStem = 2,
+  cap = 15,
+): string[] {
+  const low = form.toLowerCase();
+  const out: string[] = [];
+  const seen = new Set<string>([low]);
+  const sorted = [...new Set(endings)].sort((a, b) => b.length - a.length);
+  for (const e of sorted) {
+    if (!e || !low.endsWith(e) || low.length - e.length < minStem) continue;
+    const stem = form.slice(0, form.length - e.length);
+    for (const inf of infs) {
+      const c = stem + inf;
+      if (!seen.has(c.toLowerCase())) {
+        seen.add(c.toLowerCase());
+        out.push(c);
+      }
+    }
+    if (out.length >= cap) break;
+  }
+  return out;
+}
+
+const ES_END = [
+  'amos',
+  'áis',
+  'emos',
+  'éis',
+  'imos',
+  'ís',
+  'abais',
+  'íais',
+  'asteis',
+  'isteis',
+  'ábamos',
+  'íamos',
+  'áramos',
+  'iéramos',
+  'aremos',
+  'eremos',
+  'iremos',
+  'aréis',
+  'eréis',
+  'iréis',
+  'arían',
+  'erían',
+  'irían',
+  'ando',
+  'iendo',
+  'ado',
+  'ido',
+  'aré',
+  'arás',
+  'ará',
+  'arán',
+  'eré',
+  'erás',
+  'erá',
+  'erán',
+  'iré',
+  'irás',
+  'irá',
+  'irán',
+  'aría',
+  'ería',
+  'iría',
+  'aba',
+  'ía',
+  'ara',
+  'iera',
+  'ase',
+  'iese',
+  'o',
+  'as',
+  'a',
+  'e',
+  'es',
+  'en',
+  'é',
+  'ó',
+  'í',
+  'ió',
+  'ad',
+  'ed',
+  'id',
+  'ar',
+  'er',
+  'ir',
+];
+
+const FR_END = [
+  'ions',
+  'iez',
+  'aient',
+  'ons',
+  'ez',
+  'ent',
+  'ais',
+  'ait',
+  'ai',
+  'as',
+  'a',
+  'âmes',
+  'âtes',
+  'èrent',
+  'is',
+  'it',
+  'îmes',
+  'îtes',
+  'irent',
+  'ont',
+  'e',
+  'es',
+  'ant',
+  'é',
+  'ée',
+  'és',
+  'i',
+  'ie',
+  'is',
+  'u',
+  'ue',
+  'us',
+  'er',
+  'ir',
+  're',
+];
+
+const IT_END = [
+  'iamo',
+  'iate',
+  'ano',
+  'ono',
+  'ate',
+  'ete',
+  'ite',
+  'evo',
+  'ava',
+  'evo',
+  'ammo',
+  'aste',
+  'arono',
+  'emmo',
+  'este',
+  'erono',
+  'immo',
+  'iste',
+  'irono',
+  'ai',
+  'asti',
+  'ò',
+  'ei',
+  'esti',
+  'é',
+  'emmo',
+  'este',
+  'ebbe',
+  'erono',
+  'a',
+  'e',
+  'i',
+  'o',
+  'ando',
+  'endo',
+  'ato',
+  'uto',
+  'ito',
+  'are',
+  'ere',
+  'ire',
+];
+
+const PT_END = [
+  'amos',
+  'ais',
+  'am',
+  'emos',
+  'eis',
+  'em',
+  'imos',
+  'is',
+  'astes',
+  'estes',
+  'ávamos',
+  'íamos',
+  'áramos',
+  'êramos',
+  'armos',
+  'ermos',
+  'irmos',
+  'ando',
+  'endo',
+  'ado',
+  'ido',
+  'arei',
+  'arás',
+  'ará',
+  'eria',
+  'ava',
+  'ia',
+  'o',
+  'as',
+  'a',
+  'e',
+  'es',
+  'ei',
+  'ou',
+  'eu',
+  'i',
+  'ar',
+  'er',
+  'ir',
+];
+
+const DE_END = ['est', 'st', 'en', 'n', 'e', 't', 'te', 'tet', 'ten', 'test', 'end'];
+
+const LA_END = [
+  'bamus',
+  'batis',
+  'bant',
+  'bimus',
+  'bitis',
+  'bunt',
+  'remus',
+  'retis',
+  'rent',
+  'avit',
+  'evit',
+  'ivit',
+  'bam',
+  'bas',
+  'bat',
+  'bo',
+  'bis',
+  'bit',
+  'mus',
+  'tis',
+  'ant',
+  'ent',
+  'unt',
+  'mini',
+  'ntur',
+  'rem',
+  'res',
+  'ret',
+  'or',
+  'ris',
+  'tur',
+  'mur',
+  'at',
+  'et',
+  'it',
+  'as',
+  'es',
+  'is',
+  'ns',
+  'ntis',
+  'tum',
+  'nt',
+  're',
+  'o',
+  's',
+  't',
+  'r',
+];
+
+// grego: verbais (+ω) e nominais (+ος/+α): dois passes
+const GRC_VERB_END = [
+  'ομεν',
+  'ετε',
+  'ουσι',
+  'ομεθα',
+  'εσθε',
+  'ονται',
+  'ομαι',
+  'εται',
+  'εσαι',
+  'σθαι',
+  'ειν',
+  'ναι',
+  'σας',
+  'σαμεν',
+  'σατε',
+  'σαν',
+  'θην',
+  'θης',
+  'θη',
+  'εις',
+  'ει',
+  'ες',
+  'ον',
+  'ου',
+  'ων',
+  'ουσα',
+  'εισα',
+  'εν',
+  'σα',
+  'σε',
+  'ω',
+  'ς',
+  'ν',
+  'ι',
+];
+const GRC_NOUN_END = [
+  'ου',
+  'ῳ',
+  'οι',
+  'ους',
+  'ων',
+  'ην',
+  'ης',
+  'ας',
+  'ατος',
+  'ατι',
+  'εως',
+  'εων',
+  'μα',
+  'ματος',
+  'ος',
+  'ον',
+  'α',
+  'η',
+  'ε',
+  'υ',
+  'ν',
+  'ς',
+];
+
+const RU_END = [
+  'ешь',
+  'ет',
+  'ем',
+  'ете',
+  'ют',
+  'ишь',
+  'ит',
+  'им',
+  'ите',
+  'ят',
+  'ла',
+  'ло',
+  'ли',
+  'йте',
+  'йте',
+  'ю',
+  'и',
+  'л',
+  'й',
+  'ать',
+  'ять',
+  'еть',
+  'ить',
+  'ть',
+  'ти',
+  'чь',
+];
+
+const HEB_PRE = ['וה', 'וב', 'ול', 'וכ', 'ומ', 'וש', 'וי', 'ה', 'ו', 'ב', 'ל', 'כ', 'מ', 'ש'];
+const HEB_SUF = [
+  'נו',
+  'כם',
+  'תם',
+  'ים',
+  'ות',
+  'תי',
+  'יך',
+  'יו',
+  'יה',
+  'ך',
+  'י',
+  'ו',
+  'ה',
+  'ת',
+  'ן',
+];
+
+function hebrewCandidates(form: string): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>([form]);
+  const push = (c: string) => {
+    if (c.length >= 2 && !seen.has(c)) {
+      seen.add(c);
+      out.push(c);
+    }
+  };
+  for (const pre of HEB_PRE) {
+    if (form.startsWith(pre) && form.length - pre.length >= 2) {
+      const base = form.slice(pre.length);
+      push(base);
+      for (const suf of HEB_SUF) {
+        if (base.endsWith(suf) && base.length - suf.length >= 2)
+          push(base.slice(0, base.length - suf.length));
+      }
+    }
+  }
+  for (const suf of HEB_SUF) {
+    if (form.endsWith(suf) && form.length - suf.length >= 2)
+      push(form.slice(0, form.length - suf.length));
+  }
+  return out.slice(0, 15);
+}
+
+function arabicCandidates(form: string): string[] {
+  const letters = form.replace(/[^ء-غف-ي]/g, '');
+  if (letters.length < 3) return [];
+  const out: string[] = [];
+  const seen = new Set<string>([letters]);
+  const push = (c: string) => {
+    if (c.length >= 3 && !seen.has(c)) {
+      seen.add(c);
+      out.push(c);
+    }
+  };
+  // proclíticos: و ف ب ل ك س
+  const procl = letters.replace(/^[وفبلكس]+/, '');
+  push(procl);
+  // prefixos do imperfeito أ ت ي ن (inclusive com sufixo de 2ª ordem)
+  const stripSuf = (w: string) => {
+    for (const suf of ['ون', 'ين', 'وا', 'ات', 'تم', 'تن', 'نا', 'ت', 'ن', 'ا', 'ي']) {
+      if (w.endsWith(suf) && w.length - suf.length >= 3) push(w.slice(0, w.length - suf.length));
+    }
+  };
+  if (/^[أتين]/.test(procl) && procl.length > 3) {
+    const bare = procl.slice(1);
+    push(bare);
+    stripSuf(bare);
+  }
+  // sufixos: ت وما/وا/ون/ين/ن/ا/وا
+  stripSuf(procl);
+  return out.slice(0, 8);
+}
+
+function englishCandidates(form: string): string[] {
+  const low = form.toLowerCase();
+  const out: string[] = [];
+  const seen = new Set<string>([low]);
+  const push = (c: string) => {
+    if (c && !seen.has(c)) {
+      seen.add(c);
+      out.push(c);
+    }
+  };
+  if (low.endsWith('ies') && low.length > 4) push(low.slice(0, -3) + 'y');
+  else if (low.endsWith('es') && low.length > 3) {
+    push(low.slice(0, -2));
+    push(low.slice(0, -1));
+  } else if (low.endsWith('s') && low.length > 2 && !low.endsWith('ss')) push(low.slice(0, -1));
+  if (low.endsWith('ing') && low.length > 5) {
+    const st = low.slice(0, -3);
+    push(st);
+    push(st + 'e');
+    if (/(.)\1$/.test(st)) push(st.slice(0, -1)); // running → run
+  }
+  if (low.endsWith('ed') && low.length > 4) {
+    const st = low.slice(0, -2);
+    push(st);
+    push(st + 'e');
+    if (low.endsWith('ied')) push(low.slice(0, -3) + 'y');
+    if (low.endsWith('d') && low.length > 2) push(low.slice(0, -1));
+  }
+  return out.slice(0, 10);
+}
+
+function germanCandidates(form: string): string[] {
+  const out = candidatesFromEndings(form, DE_END, ['en']);
+  // particípio ge-…-t: getan → tun? (tange tun: getun não existe; ge + stem + t)
+  if (/^ge/i.test(form) && /t$/i.test(form) && form.length > 4) {
+    const mid = form.slice(2, -1);
+    if (mid.length >= 2) out.push(`${mid}en`);
+  }
+  return out.slice(0, 15);
+}
+
+function indonesianCandidates(form: string): string[] {
+  const w = form.toLowerCase();
+  const out: string[] = [];
+  const seen = new Set<string>([w]);
+  const push = (c: string) => {
+    if (c.length >= 3 && !seen.has(c)) {
+      seen.add(c);
+      out.push(c);
+    }
+  };
+  // reduplicação plena primeiro (substantivo)
+  if (w.includes('-')) {
+    const parts = w.split('-').filter(Boolean);
+    if (parts.length === 2 && parts[0] === parts[1]) push(parts[0]);
+    for (const p of parts) push(p);
+    push(w.replace(/-/g, ''));
+  }
+  // enclíticos e sufixos
+  for (const c of [
+    'nyalah',
+    'nyamu',
+    'nyaku',
+    'lah',
+    'kah',
+    'pun',
+    'nya',
+    'ku',
+    'mu',
+    'kan',
+    'an',
+    'i',
+  ]) {
+    if (w.endsWith(c) && w.length - c.length >= 3) push(w.slice(0, -c.length));
+  }
+  // proclíticos ku-/kau- (agente: kuberikan)
+  for (const c of ['kau', 'ku']) {
+    if (w.startsWith(c) && w.length - c.length >= 4) push(w.slice(c.length));
+  }
+  // prefixos + reconstrução nasal (meng-/meny-/men-/mem-/peng-/pen-/pem-)
+  const PRE = [
+    'mempers',
+    'memper',
+    'mempel',
+    'menger',
+    'mengel',
+    'menyal',
+    'menyam',
+    'menyan',
+    'menyus',
+    'menge',
+    'meng',
+    'meny',
+    'men',
+    'mem',
+    'me',
+    'berke',
+    'berte',
+    'ber',
+    'bel',
+    'be',
+    'perke',
+    'perte',
+    'pel',
+    'per',
+    'peng',
+    'peny',
+    'pen',
+    'pem',
+    'pe',
+    'terke',
+    'ter',
+    'di',
+    'ke',
+    'se',
+  ];
+  for (const base of [...out, w]) {
+    for (const p of PRE) {
+      if (!base.startsWith(p) || base.length - p.length < 3) continue;
+      const stem = base.slice(p.length);
+      push(stem);
+      if (p === 'meny' || p === 'peny') {
+        push('s' + stem);
+        push('ny' + stem);
+      }
+      if (p === 'meng') push('k' + stem);
+      if (p === 'men' || p === 'mem') {
+        for (const n of ['n', 'm', 'ng', 'ny', 'c', 'j', 't', 'p', 's', 'k']) push(n + stem);
+      }
+      if (p === 'peng' || p === 'pen' || p === 'pem') {
+        for (const n of ['k', 's', 't', 'p', 'c', 'j']) push(n + stem);
+      }
+      if (out.length >= 15) break;
+    }
+    if (out.length >= 15) break;
+  }
+  return out.slice(0, 15);
+}
+
+/** Candidatos a lema para a forma dada, ou [] se a língua não suporta reverso. */
+export function reverseCandidates(lang: string, form: string): string[] {
+  const f = form.trim();
+  if (!f || f.length < 2) return [];
+  switch (lang) {
+    case 'es':
+      return candidatesFromEndings(f, ES_END, ['ar', 'er', 'ir']);
+    case 'fr':
+      return candidatesFromEndings(f, FR_END, ['er', 'ir', 're']);
+    case 'it':
+      return /(are|ere|ire)$/i.test(f) ? [] : candidatesFromEndings(f, IT_END, ['are', 'ere', 'ire']);
+    case 'pt':
+      return candidatesFromEndings(f, PT_END, ['ar', 'er', 'ir']);
+    case 'de':
+      return germanCandidates(f);
+    case 'la':
+      return candidatesFromEndings(f, LA_END, ['are', 'ere', 'ire']);
+    case 'grc': {
+      const outs = [
+        ...candidatesFromEndings(f, GRC_NOUN_END, ['ος', 'α', 'η', 'μα']),
+        ...candidatesFromEndings(f, GRC_VERB_END, ['ω']),
+      ];
+      // Aumento do passado (ἐπίστευσαν ← πιστεύω): sem tirar o ἐ-, o reverso
+      // gerava "ἐπίστευω" e nunca achava o lema. Tenta também sem o ἐ- inicial.
+      const noAug = f.match(/^[ἐἑἠἡ](.+)$/s)?.[1];
+      if (noAug && noAug.length >= 3) {
+        outs.push(...candidatesFromEndings(noAug, GRC_VERB_END, ['ω']).slice(0, 6));
+      }
+      return outs.slice(0, 15);
+    }
+    case 'heb':
+      return hebrewCandidates(f);
+    case 'ru':
+      return candidatesFromEndings(f, RU_END, ['ить', 'ать', 'ять', 'еть', 'ть', 'ти', 'чь']);
+    case 'ar':
+      return arabicCandidates(f);
+    case 'en':
+      return englishCandidates(f);
+    case 'id':
+      return indonesianCandidates(f);
+    default:
+      return [];
+  }
+}

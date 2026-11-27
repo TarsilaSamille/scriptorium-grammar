@@ -1,0 +1,103 @@
+// Entrypoint do bundle embutido no Android (QuickJS).
+// Contrato: zero DOM, zero fetch, zero localStorage, zero React.
+// Toda a comunicação é feita com strings JSON (idénticas dos lados Kotlin/TS).
+
+import {
+  analyzeWithProperGate,
+  loadMorphSync,
+  type MorphAnalyzeOptions,
+} from '../morphology/adaptersSync';
+import type { LangTab } from '../morphology/adapters';
+import type { WordClassId } from '../morphology/wordClasses';
+import type { FlatTable } from '../morphology/analysis';
+import { reverseCandidates } from '../morphology/reverse';
+import { trCaption, trText } from '../morphology/table-i18n';
+import { buildGrammarViewModel } from '../grammar/viewModel';
+import { generateFormsFromTables, toTab } from '../grammar/forms';
+import { applyDataOverlay } from '../dataOverlay';
+
+const VERSION = '1.0.0';
+
+interface GrammarResolveInput {
+  query: string;
+  lang: string;
+  stem?: string;
+  appLanguage?: string;
+  posCounts?: Record<string, number>;
+  selectedPosTag?: string | null;
+  initialLemma?: string;
+  initialForm?: string;
+  initialWordClass?: string | null;
+  initialProper?: boolean;
+  manualWordClass?: string | null;
+  properLabel?: string;
+}
+
+function resolveGrammar(inputJson: string): string {
+  const input = JSON.parse(inputJson) as GrammarResolveInput;
+  const tab: LangTab = toTab(input.lang);
+  const appLang = input.appLanguage ?? 'pt';
+  const adapter = loadMorphSync(tab);
+  const opts: MorphAnalyzeOptions = {
+    stem: input.stem || undefined,
+    posHint: (input.initialWordClass ?? input.manualWordClass ?? undefined) as
+      | MorphAnalyzeOptions['posHint']
+      | undefined,
+    surface: input.initialForm,
+  };
+  const analysis = analyzeWithProperGate(adapter, input.query, opts, appLang);
+  const vm = buildGrammarViewModel({
+    tab,
+    lemma: input.query,
+    initialLemma: input.initialLemma,
+    initialForm: input.initialForm,
+    analysis,
+    initialWordClass: (input.initialWordClass ?? null) as WordClassId | null,
+    initialProper: input.initialProper,
+    initialPosCounts: input.posCounts,
+    selectedPos: input.selectedPosTag ?? null,
+    manualKlass: (input.manualWordClass ?? null) as WordClassId | null,
+    appLang,
+    properLabel: input.properLabel ?? (appLang === 'en' ? 'Proper noun' : 'Nome próprio'),
+    trText,
+  });
+  const formsForOccurrences = generateFormsFromTables(vm.rawTables, input.query, tab, {
+    isProper: vm.activeClass === 'proper',
+    isClosed: vm.isClosed,
+  });
+  return JSON.stringify({ paradigm: analysis, ...vm, formsForOccurrences });
+}
+
+function reverseLemmas(lang: string, query: string): string {
+  return JSON.stringify(reverseCandidates(lang, query));
+}
+
+function translateTables(tablesJson: string, appLang: string): string {
+  const tables = JSON.parse(tablesJson) as FlatTable[];
+  if (!Array.isArray(tables)) throw new Error('tablesJson deve ser um array');
+  return JSON.stringify(
+    tables.map((t) => ({
+      ...t,
+      caption: trCaption(t.caption ?? '', appLang),
+      section: t.section ? trCaption(t.section, appLang) : t.section,
+      note: t.note ? trText(t.note, appLang) : t.note,
+    })),
+  );
+}
+
+const api = {
+  version: VERSION,
+  resolveGrammar,
+  reverseLemmas,
+  translateTables,
+  applyDataOverlay: (overlayJson: string): string[] => applyDataOverlay(overlayJson),
+};
+
+declare global {
+  // eslint-disable-next-line no-var
+  var ScriptoriumGrammar: typeof api;
+}
+
+globalThis.ScriptoriumGrammar = api;
+
+export { api as ScriptoriumGrammar };

@@ -1,0 +1,178 @@
+// Busca de lemas compartilhada (tela + testes dourados usam a mesma).
+// Regras: trava de nome próprio primeiro (1 opção, sem reverso); senão
+// direta + reversos verificados, com lema reverso (≠ digitado) na frente.
+
+import type { NormAnalysis, FlatTable } from './analysis';
+import { reverseCandidates } from './reverse';
+import { detectProperNoun } from './properNouns';
+import { bareKey as bareKeyOf } from '../utils/diacritics';
+import { classLabel, type WordClassId } from './wordClasses';
+import { closedClassFor } from './closedClassDetect';
+import type { LangTab } from './adapters';
+
+export interface ReverseOption {
+  lemma: string;
+  kindLabel: string;
+  form: string;
+  /** Classe quando a mesma superfície tem mais de uma leitura (bear, light…). */
+  wordClass?: WordClassId;
+}
+
+// Homógrafos em que o painel deve oferecer as duas leituras. Não é lista de
+// irregulares: é só desambiguação de classe para a UI.
+const HOMOGRAPHS: Record<string, Array<{ lemma: string; kindLabel: string; wordClass: WordClassId }>> = {
+  en: [
+    { lemma: 'bear', kindLabel: 'Verbo irregular', wordClass: 'verb' },
+    { lemma: 'bear', kindLabel: 'Substantivo', wordClass: 'noun' },
+  ],
+};
+
+export function homographOptions(lang: string, q: string): ReverseOption[] {
+  return (HOMOGRAPHS[lang] ?? [])
+    .filter((o) => o.lemma.toLowerCase() === q.toLowerCase())
+    .map((o) => ({ ...o, form: q }));
+}
+
+/** Acha a célula da forma nas tabelas (exata, depois sem acentos/niqqud). */
+export function findCell(tables: FlatTable[], form: string): string | null {
+  const nfc = form.normalize('NFC');
+  const bare = (s: string) => bareKeyOf(s);
+  const target = bare(nfc);
+  let bareHit: string | null = null;
+  for (const tbl of tables) {
+    for (const row of tbl.rows) {
+      for (const cell of row) {
+        if (!cell || cell.length <= 1) continue;
+        if (cell.normalize('NFC') === nfc) return cell;
+        if (!bareHit && bare(cell) === target) bareHit = cell;
+      }
+    }
+  }
+  return bareHit;
+}
+
+export type AnalyzeFn = (lemma: string, stem?: string) => NormAnalysis | null;
+
+/** Opções de lema para a busca (desambiguação) ou [] . */
+export function buildLemmaOptions(
+  analyze: AnalyzeFn,
+  lang: string,
+  q0: string,
+  extraLemmas?: (form: string) => string[],
+): ReverseOption[] {
+  const q = q0.trim();
+  if (!q) return [];
+  // Trava universal: nome próprio não gera candidatos verbais (belem→belar).
+  const proper = detectProperNoun(q);
+  if (proper) {
+    return [{ lemma: proper.display, kindLabel: 'Nome próprio', form: q }];
+  }
+  const opts: ReverseOption[] = [];
+  const seen = new Set<string>();
+  const keyOf = (lemma: string, wordClass?: WordClassId) =>
+    `${lemma.toLowerCase()}#${wordClass ?? ''}`;
+  // Classe fechada digitada diretamente (τῶν, ὁ, καί): o motor não tem tabela,
+  // mas a tela tem o paradigma da classe.
+  const fechadaQ = closedClassFor(lang as LangTab, q);
+  if (fechadaQ) {
+    seen.add(keyOf(q, fechadaQ));
+    opts.push({
+      lemma: q,
+      kindLabel: classLabel(fechadaQ, 'pt'),
+      form: q,
+      wordClass: fechadaQ,
+    });
+  }
+  for (const h of homographOptions(lang, q)) {
+    if (seen.has(keyOf(h.lemma, h.wordClass))) continue;
+    seen.add(keyOf(h.lemma, h.wordClass));
+    opts.push(h);
+  }
+  try {
+    const direct = analyze(q);
+    if (direct && direct.tables.length) {
+      const wordClass = opts.find((o) => o.lemma.toLowerCase() === q.toLowerCase())?.wordClass;
+      if (!seen.has(keyOf(direct.lemma, wordClass))) {
+        seen.add(keyOf(direct.lemma, wordClass));
+        opts.push({
+          lemma: direct.lemma,
+          kindLabel: direct.kindLabel,
+          form: findCell(direct.tables, q) ?? q,
+          ...(wordClass ? { wordClass } : {}),
+        });
+      }
+    }
+  } catch {
+    /* noop */
+  }
+  // Índice de irregulares do motor (quiero→querer, dit→dire) via adapter.
+  // O motor já verificou contra a forma sem clítico (di, donne) — aqui só
+  // monta a opção, sem re-verificar com a forma cheia (dime ≠ di nas tabelas).
+  if (extraLemmas) {
+    try {
+      for (const l of extraLemmas(q)) {
+        if (seen.has(keyOf(l))) continue;
+        let a: NormAnalysis | null = null;
+        try {
+          a = analyze(l);
+        } catch {
+          a = null;
+        }
+        // Palavra de classe fechada (αὐτοῦ → αὐτός) não tem tabela no motor:
+        // entra pela classe, para a busca direta não devolver "não identificado".
+        const fechada = closedClassFor(lang as LangTab, l);
+        if ((!a || !a.tables.length) && !fechada) continue;
+        seen.add(keyOf(a?.lemma ?? l, fechada ?? undefined));
+        opts.push(
+          a?.tables.length
+            ? { lemma: a.lemma, kindLabel: a.kindLabel, form: findCell(a.tables, q) ?? q }
+            : {
+                lemma: l,
+                kindLabel: classLabel(fechada!, 'pt'),
+                form: q,
+                wordClass: fechada!,
+              },
+        );
+        if (opts.length >= 6) break;
+      }
+    } catch {
+      /* noop */
+    }
+  }
+  for (const cand of reverseCandidates(lang, q)) {
+    if (opts.length >= 5) break;
+    let a: NormAnalysis | null = null;
+    try {
+      a = analyze(cand);
+    } catch {
+      a = null;
+    }
+    if (!a || !a.tables.length || seen.has(keyOf(a.lemma))) continue;
+    const hit = findCell(a.tables, q);
+    if (!hit) continue;
+    seen.add(keyOf(a.lemma));
+    opts.push({ lemma: a.lemma, kindLabel: a.kindLabel, form: hit });
+  }
+  // Lema reverso primeiro: forma flexionada (λόγον, amamos) tem a direta-lixo
+  // por último e o lema verdadeiro na frente. Exceção: substantivos que são
+  // lemas de dicionário e também começam com tema verbal (principio→principiar,
+  // carne→carnar) — aí a direta é a leitura correta e o "verbo" é lixo gerado.
+  const EXATO_VENCE = new Set([
+    'es/principio',
+    'es/carne',
+    'es/condenación',
+    'es/condenacion',
+    // γίνομαι é depoente: o "γίνω" regular é só candidato por sufixo.
+    'grc/γίνομαι',
+  ]);
+  const qn = q.normalize('NFC').toLowerCase();
+  const isExato = (o: ReverseOption) => o.lemma.normalize('NFC').toLowerCase() === qn;
+  if (EXATO_VENCE.has(`${lang}/${qn}`)) {
+    opts.sort((a, b) => (isExato(b) ? 1 : 0) - (isExato(a) ? 1 : 0));
+  } else {
+    opts.sort(
+      (a, b) => (a.lemma.toLowerCase() === qn ? 1 : 0) - (b.lemma.toLowerCase() === qn ? 1 : 0),
+    );
+  }
+  return opts;
+}

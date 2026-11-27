@@ -1,0 +1,665 @@
+// Motor local de morfologia do indonésio (offline-first).
+// Indonésio é aglutinante: a "conjugação" é derivação por afixos.
+// Verbo: vozes meN- (ativa) / di- (passiva) / ter- (acidental) / ber- (intransitiva),
+// sufixos -kan/-i, imperativo -lah, nominalizações peN-/-an e ke-…-an.
+// Substantivo: plural por reduplicação (buku-buku), possessivos -ku/-mu/-nya.
+// Adjetivo: comparação com lebih/paling/ter-. Pronomes pessoais + partículas.
+// A análise parte a forma até a raiz (kata dasar) e só confirma o lema se a
+// forma de entrada se regenera a partir do paradigma da raiz (autoverificação).
+// Fonte ao vivo: Wiktionary (sem chave).
+
+import {
+  table,
+  nounNumberTable,
+  invariantResult,
+  SEC_VERB,
+  SEC_NOUN,
+  SEC_ADJ,
+  type MorphTable,
+} from '../morph-common';
+import { wiktionaryUrl } from '../wiktionaryUrl';
+export type { MorphTable } from '../morph-common';
+export type IndonesianKind =
+  | 'verb'
+  | 'noun'
+  | 'adjective'
+  | 'pronoun'
+  | 'particle'
+  | 'base'
+  | 'proper'
+  | 'unknown';
+
+export interface IndonesianAnalysis {
+  lemma: string;
+  kind: IndonesianKind;
+  stem: string;
+  tables: MorphTable[];
+  notes: string[];
+  gloss?: string;
+}
+
+export const wiktionaryUrlId = (lemma: string): string => wiktionaryUrl(lemma, 'Indonesian');
+
+export const INDONESIAN_KIND_LABEL: Record<IndonesianKind, string> = {
+  verb: 'Verbo (voz ativa/passiva)',
+  noun: 'Substantivo',
+  adjective: 'Adjetivo',
+  pronoun: 'Pronome',
+  particle: 'Partícula',
+  base: 'Kata dasar (raiz)',
+  proper: 'Nome próprio',
+  unknown: '—',
+};
+
+// ---- morfofonêmica meN- / peN- ----
+const VOWELS = 'aiueo';
+
+function isMonoSyllabic(r: string): boolean {
+  return (r.match(/[aiueo]/g) || []).length <= 1;
+}
+
+/** Voz ativa (meN-) a partir da raiz. */
+export function menForm(root: string): string {
+  const r = root.toLowerCase();
+  if (!r) return r;
+  if (isMonoSyllabic(r)) return 'menge' + r; // cat → mengecat
+  const c = r[0];
+  if ('lmnrwy'.includes(c)) return 'me' + r; // lihat → melihat
+  if (c === 'b' || c === 'f') return 'mem' + r; // baca → membaca
+  if (c === 'p') return 'mem' + r.slice(1); // pukul → memukul
+  if ('cdj'.includes(c)) return 'men' + r; // cari → mencari
+  if (c === 't') return 'men' + r.slice(1); // tulis → menulis
+  if (c === 's') return 'meny' + r.slice(1); // sapu → menyapu
+  if (VOWELS.includes(c) || c === 'g' || c === 'h') return 'meng' + r; // ambil → mengambil
+  if (c === 'k') return 'meng' + r.slice(1); // kira → mengira
+  return 'meng' + r;
+}
+
+/** Nominalização (peN-) espelhando a forma ativa. */
+export function penForm(root: string): string {
+  const a = menForm(root);
+  if (a.startsWith('menge')) return 'penge' + a.slice(5);
+  if (a.startsWith('meny')) return 'peny' + a.slice(4);
+  if (a.startsWith('meng')) return 'peng' + a.slice(4);
+  if (a.startsWith('men')) return 'pen' + a.slice(3);
+  if (a.startsWith('mem')) return 'pem' + a.slice(3);
+  if (a.startsWith('me')) return 'pe' + a.slice(2);
+  return 'pe' + root.toLowerCase();
+}
+
+// ---- tabelas ----
+function verbTables(root: string): MorphTable[] {
+  const R = root.toLowerCase();
+  const A = menForm(R);
+  const P = penForm(R);
+  const endsI = R.endsWith('i');
+  const rows: string[][] = [
+    ['ativa', A],
+    ['ativa + -kan', `${A}kan`],
+    ...(endsI ? [] : [['ativa + -i', `${A}i`]]),
+    ['passiva', `di${R}`],
+    ['passiva + -kan', `di${R}kan`],
+    ...(endsI ? [] : [['passiva + -i', `di${R}i`]]),
+    ['acidental (ter-)', `ter${R}`],
+    ...(R === 'jadi' ? [] : [['intransitiva (ber-)', `ber${R}`]]),
+    ['forma com per-', `per${R}`],
+    ['causativa (memper-)', `memper${R}`],
+    ['imperativo', `${R}lah`],
+    ['proclítico ku- (eu)', `ku${R}`],
+    ['proclítico kau- (tu)', `kau${R}`],
+    ['ku- + -kan (eu)', `ku${R}kan`],
+    ['kau- + -kan (tu)', `kau${R}kan`],
+    ['nominalização (peN-)', P],
+    ['nominalização + -an', `${P}an`],
+    ['abstrato (ke-…-an)', `ke${R}an`],
+  ];
+  return [
+    table(
+      `Vozes e afixos — ${R}`,
+      ['voz', 'forma'],
+      rows,
+      'meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.',
+      SEC_VERB,
+    ),
+  ];
+}
+
+function nounTables(word: string): MorphTable[] {
+  const R = word.toLowerCase();
+  return [
+    nounNumberTable({
+      word: R,
+      plural: `${R}-${R}`,
+      note: 'Plural por reduplicação plena (buku-buku = livros).',
+      section: SEC_NOUN,
+    }),
+    table(
+      `Possessivos — ${R}`,
+      ['possessivo', 'forma'],
+      [
+        ['1ª sg', `${R}ku`],
+        ['2ª sg', `${R}mu`],
+        ['3ª', `${R}nya`],
+      ],
+      '-ku/-mu/-nya = meu/teu/seu (enclíticos).',
+      SEC_NOUN,
+    ),
+  ];
+}
+
+function adjectiveTables(word: string): MorphTable[] {
+  const R = word.toLowerCase();
+  return [
+    table(
+      `Adjetivo — ${R}`,
+      ['grau', 'forma'],
+      [
+        ['positivo', R],
+        ['comparativo', `lebih ${R}`],
+        ['superlativo', `paling ${R}`],
+        ['superlativo (ter-)', `ter${R}`],
+      ],
+      'Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).',
+      SEC_ADJ,
+    ),
+  ];
+}
+
+function pronounTables(): MorphTable[] {
+  return [
+    table(
+      'Pronomes pessoais',
+      ['', 'sujeito', 'objeto', 'possessivo', 'reflexivo'],
+      [
+        ['1ª sg', 'aku / saya', 'aku / saya', '-ku', 'diriku'],
+        ['2ª sg', 'engkau / kamu', 'engkau / kamu', '-mu', 'dirimu'],
+        ['3ª sg', 'dia / ia', 'dia / ia', '-nya', 'dirinya'],
+        ['1ª pl excl.', 'kami', 'kami', 'kami', 'diri kami'],
+        ['1ª pl incl.', 'kita', 'kita', 'kita', 'diri kita'],
+        ['3ª pl', 'mereka', 'mereka', 'mereka', 'diri mereka'],
+      ],
+      'saya/anda = formal; kami = nós (excl.), kita = nós (incl.); -ku/-mu/-nya também marcam objeto e definitude.',
+      'Pronome',
+    ),
+  ];
+}
+
+// Nome próprio: só a forma do texto, preservando maiúscula inicial; sem plural,
+// possessivos artificiais (∅) ou comparação.
+function properTables(word: string): MorphTable[] {
+  const X = word;
+  return [
+    table(
+      `Nome próprio — ${X}`,
+      ['forma', 'ocorrência'],
+      [['no texto', X]],
+      'Nome próprio: sem plural nem comparação.',
+      SEC_NOUN,
+    ),
+  ];
+}
+
+const NOUN_ROOTS = new Set([
+  'manusia',
+  'orang',
+  'anak',
+  'rumah',
+  'dunia',
+  'langit',
+  'bumi',
+  'kata',
+  'jalan',
+  'hati',
+  'tangan',
+  'mata',
+  'hari',
+  'malam',
+  'air',
+  'api',
+  'roti',
+  'darah',
+  'tubuh',
+  'jiwa',
+  'roh',
+  'raja',
+  'nabi',
+  'imam',
+  'murid',
+  'bapa',
+  'ibu',
+  'saudara',
+  'gembala',
+  'penggembala',
+]);
+
+import {
+  PRONOUNS,
+  FUNCTION,
+  CLITICS,
+  SUFFIXES,
+  PREFIXES,
+  COMMON_ROOTS,
+  PROPER,
+} from './ind.tables';
+
+interface StripResult {
+  root: string;
+  affixes: string[];
+  possessive: boolean;
+  passive: boolean;
+  active: boolean;
+}
+
+function stripAll(w: string): StripResult[] {
+  const out: StripResult[] = [];
+  const seen = new Set<string>();
+  const push = (
+    root: string,
+    affixes: string[],
+    possessive: boolean,
+    passive: boolean,
+    active: boolean,
+  ) => {
+    const k = `${root}|${affixes.join(',')}`;
+    if (root.length >= 3 && !seen.has(k)) {
+      seen.add(k);
+      out.push({ root, affixes, possessive, passive, active });
+    }
+  };
+  // reduplicação plena: X-X → X (plural nominal)
+  if (w.includes('-')) {
+    const parts = w.split('-').filter(Boolean);
+    if (parts.length === 2 && parts[0] === parts[1] && parts[0].length >= 3) {
+      out.push({
+        root: parts[0],
+        affixes: ['reduplicação (plural)'],
+        possessive: false,
+        passive: false,
+        active: false,
+      });
+      return out;
+    }
+  }
+  const noHyphen = w.replace(/-/g, '');
+  // remove 1 clítico externo (-lah/-nya/…) e continua a partir do radical
+  const bases: { b: string; aff: string[] }[] = [
+    { b: w, aff: [] },
+    { b: noHyphen, aff: [] },
+  ];
+  for (const c of CLITICS) {
+    if (w.endsWith(c) && w.length - c.length >= 3) {
+      const b = w.slice(0, -c.length);
+      bases.push({ b, aff: [`-${c}`] });
+      const bh = b.replace(/-/g, '');
+      if (bh !== b) bases.push({ b: bh, aff: [`-${c}`] });
+    }
+  }
+  // proclíticos ku-/kau- viram base (agente 1ª/2ª pessoa), p/ continuar
+  // partindo dali (kuberikan → berikan → beri)
+  for (const pc of ['kau', 'ku']) {
+    if (w.startsWith(pc) && w.length - pc.length >= 4) {
+      bases.push({ b: w.slice(pc.length), aff: [`${pc}- (proclítico)`] });
+    }
+  }
+  for (const { b, aff } of bases) {
+    // radical sem prefixo também é candidato (sufixo nominal sozinho: makan + -an)
+    if (aff.length && b.length >= 3) push(b, aff, false, false, false);
+    // sufixos -kan/-an/-i
+    const sufForms: { b: string; aff: string[] }[] = [{ b, aff }];
+    for (const s of SUFFIXES) {
+      if (b.endsWith(s) && b.length - s.length >= 3)
+        sufForms.push({ b: b.slice(0, -s.length), aff: [...aff, `-${s}`] });
+    }
+    for (const sf of sufForms) {
+      if (sf.aff.length && sf.b.length >= 3) push(sf.b, sf.aff, false, false, false);
+      for (const p of PREFIXES) {
+        if (!sf.b.startsWith(p) || sf.b.length - p.length < 3) continue;
+        const stem = sf.b.slice(p.length);
+        const isActive = p.startsWith('me');
+        const isPassive = p === 'di' || p.startsWith('ter');
+        push(stem, [`${p}-`, ...sf.aff], false, isPassive, isActive);
+        if (p === 'meny') {
+          push('s' + stem, [`${p}- (s→meny)`, ...sf.aff], false, false, true);
+          push('ny' + stem, [`${p}- (ny→meny)`, ...sf.aff], false, false, true);
+        }
+        if (p === 'peny') {
+          push('s' + stem, [`${p}- (s→meny)`, ...sf.aff], false, false, false);
+          push('ny' + stem, [`${p}- (ny→meny)`, ...sf.aff], false, false, false);
+        }
+        if (p === 'meng') push('k' + stem, [`${p}- (k→meng)`, ...sf.aff], false, false, true);
+        if (p === 'men' || p === 'mem') {
+          for (const n of ['n', 'm', 'ng', 'ny', 'c', 'j', 't', 'p', 's', 'k']) {
+            push(n + stem, [`${p}- (nasal)`, ...sf.aff], false, false, true);
+          }
+        }
+        if (p === 'peng' || p === 'pen' || p === 'pem') {
+          for (const n of ['k', 's', 't', 'p', 'c', 'j']) {
+            push(n + stem, [`${p}- (nasal)`, ...sf.aff], false, false, false);
+          }
+        }
+      }
+      // segunda passada de sufixo (circunfixos ke-…-an, per-…-an)
+      for (const s of SUFFIXES) {
+        if (sf.b.endsWith(s) && sf.b.length - s.length >= 3) {
+          const b2 = sf.b.slice(0, -s.length);
+          for (const p of PREFIXES) {
+            if (!b2.startsWith(p) || b2.length - p.length < 3) continue;
+            push(
+              b2.slice(p.length),
+              [`${p}-`, ...sf.aff, `-${s}`],
+              false,
+              p === 'di' || p.startsWith('ter'),
+              p.startsWith('me'),
+            );
+          }
+        }
+      }
+    }
+  }
+  return out.slice(0, 40);
+}
+
+/** Todas as formas do paradigma da raiz (para autoverificação). */
+function paradigmForms(root: string): Set<string> {
+  const R = root.toLowerCase();
+  const A = menForm(R);
+  const P = penForm(R);
+  const endsI = R.endsWith('i');
+  return new Set([
+    R,
+    A,
+    `${A}kan`,
+    ...(endsI ? [] : [`${A}i`]),
+    `di${R}`,
+    `di${R}kan`,
+    ...(endsI ? [] : [`di${R}i`]),
+    `ter${R}`,
+    ...(R === 'jadi' ? [] : [`ber${R}`]),
+    `per${R}`,
+    `memper${R}`,
+    `${R}lah`,
+    `ku${R}`,
+    `kau${R}`,
+    `ku${R}kan`,
+    ...(endsI ? [] : [`ku${R}i`]),
+    `kau${R}kan`,
+    ...(endsI ? [] : [`kau${R}i`]),
+    P,
+    `${P}an`,
+    `ke${R}an`,
+    `${R}-${R}`,
+    `${R}ku`,
+    `${R}mu`,
+    `${R}nya`,
+    `lebih ${R}`,
+    `paling ${R}`,
+    `ter${R}`,
+  ]);
+}
+
+function describeAffixes(affixes: string[], possessive: boolean): string {
+  const parts: string[] = [];
+  for (const a of affixes) {
+    if (a.endsWith('(proclítico)')) {
+      parts.push(`proclítico ${a.split('-')[0]}- (agente)`);
+      continue;
+    }
+    if (a.endsWith('-') && !a.includes('(')) {
+      const p = a.slice(0, -1);
+      if (p.startsWith('me')) parts.push(`prefixo ${p}- (voz ativa)`);
+      else if (p === 'di') parts.push('prefixo di- (voz passiva)');
+      else if (p.startsWith('ter')) parts.push(`prefixo ${p}- (acidental/passiva)`);
+      else if (p.startsWith('ber') || p === 'bel' || p === 'be')
+        parts.push(`prefixo ${p}- (estado/intransitiva)`);
+      else if (p.startsWith('per') || p.startsWith('pe'))
+        parts.push(`prefixo ${p}- (causativa/nominal)`);
+      else if (p === 'ke' || p === 'se') parts.push(`prefixo ${p}-`);
+      else parts.push(`prefixo ${p}-`);
+    } else if (a.startsWith('-')) {
+      const s = a.slice(1);
+      if (s === 'kan' || s === 'i') parts.push(`sufixo -${s} (transitivizador)`);
+      else if (s === 'an') parts.push('sufixo -an (nominal)');
+      else if (s === 'lah') parts.push('enclítico -lah (imperativo/ênfase)');
+      else if (s === 'kah') parts.push('enclítico -kah (interrogação)');
+      else if (s === 'pun') parts.push('enclítico -pun (ênfase/inclusivo)');
+      else if (['nya', 'ku', 'mu', 'nyalah', 'nyamu', 'nyaku'].includes(s))
+        parts.push(`enclítico -${s} (pronominal/possessivo)`);
+      else parts.push(a);
+    } else parts.push(a);
+  }
+  if (possessive) parts.push('possessivo (-ku/-mu/-nya)');
+  return parts.join(' + ');
+}
+
+export function analyzeIndonesianWord(
+  input: string,
+  opts?: { posHint?: string | null },
+): IndonesianAnalysis | null {
+  const trimmed = input.trim();
+  const capitalized = /^[A-ZÀ-Þ]/.test(trimmed);
+  const raw = trimmed
+    .toLowerCase()
+    .replace(/<[^>]+>/g, '')
+    .replace(/[.,;:!?()[\]{}"„”'’«»¡¿—–…“”]/g, '')
+    .trim();
+  if (!raw) return null;
+  const w = raw;
+  // O POS do verbete é dado lexical: quando ele diz "pronome" ou classe
+  // fechada, o motor não deve partir a palavra atrás de afixos. Sem isso,
+  // `sesuatu` (PRON) caía em `se-` + `suatu` e gerava *suatu-suatu/suatuku.
+  const hint = opts?.posHint;
+  if (hint === 'pronoun') {
+    return { lemma: w, kind: 'pronoun', stem: w, tables: pronounTables(), notes: [] };
+  }
+  if (
+    hint === 'preposition' ||
+    hint === 'conjunction' ||
+    hint === 'particle' ||
+    hint === 'numeral' ||
+    hint === 'article' ||
+    hint === 'adverb'
+  ) {
+    return invariantResult({
+      word: w,
+      kind: 'particle',
+      note: `Palavra invariável — classe identificada pelo verbete: ${hint}.`,
+    });
+  }
+  if (PRONOUNS.has(w)) {
+    return { lemma: w, kind: 'pronoun', stem: w, tables: pronounTables(), notes: [] };
+  }
+  if (FUNCTION.has(w) || w === 'tiba-tiba') {
+    return invariantResult({
+      word: w,
+      kind: 'particle',
+      note: 'Palavra invariável (preposição, conjunção, pronome relativo, advérbio ou auxiliar).',
+    });
+  }
+  // Nome próprio: léxico ou entrada capitalizada (Bilha, Allah).
+  if (PROPER.has(w) || (capitalized && w.length >= 3)) {
+    const display = w.charAt(0).toUpperCase() + w.slice(1);
+    return { lemma: display, kind: 'proper', stem: display, tables: properTables(display), notes: [] };
+  }
+  const cands = stripAll(w);
+  // 1) reduplicação nominal tem prioridade
+  const redup = cands.find((c) => c.affixes.includes('reduplicação (plural)'));
+  if (redup && w === `${redup.root}-${redup.root}`) {
+    const R = redup.root;
+    return {
+      lemma: R,
+      kind: 'noun',
+      stem: R,
+      tables: nounTables(R),
+      notes: [`Forma flexionada de ${R} (plural por reduplicação).`],
+    };
+  }
+  // 2) substantivos comuns não abrem conjugação verbal mecânica (ex.: manusia → *memanusia)
+  if (NOUN_ROOTS.has(w)) {
+    return {
+      lemma: w,
+      kind: 'noun',
+      stem: w,
+      tables: nounTables(w),
+      notes: ['Substantivo (kata benda): plural por reduplicação e possessivos -ku/-mu/-nya.'],
+    };
+  }
+  // 2b) raiz conhecida não se parte: terang, benar, besar são kata dasar
+  if (COMMON_ROOTS.has(w)) {
+    return {
+      lemma: w,
+      kind: 'base',
+      stem: w,
+      tables: [...verbTables(w), ...nounTables(w), ...adjectiveTables(w)],
+      notes: [
+        'Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.',
+      ],
+    };
+  }
+  // 3) radical de clítico que é palavra conhecida (percaya + -lah; kepada + -nya)
+  for (const c of CLITICS) {
+    if (w.endsWith(c) && w.length - c.length >= 3) {
+      const stem = w.slice(0, -c.length).replace(/-/g, '');
+      const desc = describeAffixes([`-${c}`], false);
+      if (PRONOUNS.has(stem)) {
+        return {
+          lemma: stem,
+          kind: 'pronoun',
+          stem,
+          tables: pronounTables(),
+          notes: [`Forma flexionada de ${stem} (${desc}).`],
+        };
+      }
+      if ((c === 'lah' || c === 'kah' || c === 'pun') && COMMON_ROOTS.has(stem)) {
+        return {
+          lemma: stem,
+          kind: 'base',
+          stem,
+          tables: [...verbTables(stem), ...nounTables(stem), ...adjectiveTables(stem)],
+          notes: [`Forma flexionada de ${stem} (${desc}).`],
+        };
+      }
+      if (['nya', 'ku', 'mu', 'nyalah', 'nyamu', 'nyaku'].includes(c) && COMMON_ROOTS.has(stem)) {
+        return {
+          lemma: stem,
+          kind: 'noun',
+          stem,
+          tables: nounTables(stem),
+          notes: [`Forma flexionada de ${stem} (${desc}).`],
+        };
+      }
+      if (FUNCTION.has(stem)) {
+        return {
+          lemma: stem,
+          kind: 'particle',
+          stem,
+          tables: [],
+          notes: [`Forma flexionada de ${stem} (${desc}).`],
+        };
+      }
+    }
+  }
+  // 4) candidatos com scoring: (regenera + raiz conhecida) > (raiz conhecida) > (só regenera);
+  //    dentro do nível: mais afixos primeiro, depois raiz com consoante restaurada (kata > atakan)
+  interface Scored {
+    c: (typeof cands)[number];
+    tier: number;
+    depth: number;
+    restored: boolean;
+  }
+  const scored: Scored[] = [];
+  for (const c of cands) {
+    if (c.affixes.includes('reduplicação (plural)')) continue;
+    const inSet = COMMON_ROOTS.has(c.root);
+    const regen = paradigmForms(c.root).has(w) || paradigmForms(c.root).has(w.replace(/-/g, ''));
+    if (!inSet && !regen) continue;
+    const restored =
+      /^(k|s|t|p|ng|ny|m|n|c|j)[aiueo]/.test(c.root) &&
+      c.affixes.some((a) => /nasal|meny|meng/.test(a));
+    scored.push({ c, tier: inSet && regen ? 0 : inSet ? 1 : 2, depth: c.affixes.length, restored });
+  }
+  scored.sort(
+    (a, b) => a.tier - b.tier || b.depth - a.depth || Number(b.restored) - Number(a.restored),
+  );
+  // sufixo nominal sozinho (-an/-ku/-mu/-nya sobre raiz conhecida) → substantivo
+  const sufOnly = scored.find(
+    (s) =>
+      s.c.affixes.length === 1 &&
+      /^-(an|nya|ku|mu|nyalah|nyamu|nyaku)$/.test(s.c.affixes[0]) &&
+      COMMON_ROOTS.has(s.c.root),
+  );
+  if (sufOnly) {
+    const R = sufOnly.c.root;
+    const desc = describeAffixes(sufOnly.c.affixes, false);
+    return {
+      lemma: R,
+      kind: 'noun',
+      stem: R,
+      tables: nounTables(R),
+      notes: [`Forma flexionada de ${R} (${desc}).`],
+    };
+  }
+  const best = scored[0];
+  if (best) {
+    const R = best.c.root;
+    const desc = describeAffixes(best.c.affixes, best.c.possessive);
+    const barePoss =
+      best.c.affixes.length === 1 && /^-((nya|ku|mu|nyalah|nyamu|nyaku))$/.test(best.c.affixes[0]);
+    if (barePoss || (best.c.possessive && !best.c.active && !best.c.passive)) {
+      return {
+        lemma: R,
+        kind: 'noun',
+        stem: R,
+        tables: nounTables(R),
+        notes: [`Forma flexionada de ${R}${desc ? ` (${desc})` : ''}.`],
+      };
+    }
+    // funcional flexionada só com clítico/sufixo (kepadanya, darinya) → partícula;
+    // com prefixo (menyertai, penyertaan) a análise nominal/verbal vence
+    const hasPrefix = best.c.affixes.some((a) => !a.startsWith('-'));
+    if (FUNCTION.has(R) && !hasPrefix) {
+      return {
+        lemma: R,
+        kind: 'particle',
+        stem: R,
+        tables: [],
+        notes: [`Forma flexionada de ${R}${desc ? ` (${desc})` : ''}.`],
+      };
+    }
+    // prefixo nominal sem marca verbal (per-/pe-/ke-…-an) → substantivo;
+    // proclítico agente (ku-/kau-) indica verbo, nunca nominal
+    const firstAff = best.c.affixes[0] || '';
+    const hasProclitic = best.c.affixes.some((a) => a.includes('proclítico'));
+    const nominalPre = /^(pe|per|pel|peng|pen|peny|pem|perke|perte|ke|se)-/.test(
+      firstAff.replace(/\s*\(.*\)$/, ''),
+    );
+    if (nominalPre && !best.c.active && !best.c.passive && !hasProclitic) {
+      return {
+        lemma: R,
+        kind: 'noun',
+        stem: R,
+        tables: nounTables(R),
+        notes: [`Forma flexionada de ${R}${desc ? ` (${desc})` : ''}.`],
+      };
+    }
+    return {
+      lemma: R,
+      kind: 'verb',
+      stem: R,
+      tables: [...verbTables(R), ...nounTables(R)],
+      notes: [`Forma flexionada de ${R}${desc ? ` (${desc})` : ''}.`],
+    };
+  }
+  // 5) raiz nua (kata dasar): mostra o paradigma derivacional completo
+  if (!w.includes(' ') && w.length >= 2) {
+    return {
+      lemma: w,
+      kind: 'base',
+      stem: w,
+      tables: [...verbTables(w), ...nounTables(w), ...adjectiveTables(w)],
+      notes: [
+        'Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.',
+      ],
+    };
+  }
+  return null;
+}

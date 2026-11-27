@@ -1,0 +1,166 @@
+// Derivacao das formas flexionadas de um lema, e a cor de uma secao de tabela.
+//
+// `generateForms` monta a lista de formas que a busca por forma flexionada vai
+// procurar no texto; `sectionHue` da a cada secao ("Indicativo", "Subjuntivo")
+// uma matiz estavel, para que o mesmo rotulo seja sempre a mesma cor.
+
+import { analyzeWithProperGate, type MorphAdapter } from '../morphology/adapters';
+import type { FlatTable } from '../morphology/analysis';
+import { ALL_TABS } from './tabs';
+import type { LangTab } from '../morphology/adapters';
+import { normWithoutMarksNoArabic } from '../utils/diacritics';
+import {
+  canonicalSurfaceKey,
+  shouldEmitBareProperVariant,
+} from '../utils/diacriticPolicy';
+import { closedClassFor } from '../morphology/closedClassDetect';
+import { closedTables } from '../morphology/classTables';
+import type { WordClassId } from '../morphology/wordClasses';
+
+export function sectionHue(section: string): number {
+  let h = 0;
+  for (const ch of section) h = (h * 31 + ch.codePointAt(0)!) % 360;
+  return h;
+}
+
+// Auxiliares que aparecem dentro de células explicativas de paradigma, mas
+// não devem virar "forma" na busca de ocorrências.
+const AUXILIARY_FORMS = new Set([
+  'the', 'a', 'an', 'more', 'most', 'will', 'going', 'to', 'have', 'has', 'had',
+  'shall', 'would', 'should', 'can', 'may', 'must', 'did', 'do', 'does', 'been',
+  'being', 'not', 'e', 'o', 'a', 'de', 'del', 'la', 'el',
+]);
+
+export const NON_FORM_HEAD_RE =
+  /^(nota|notes?|significado|meaning|bedeutung|значение|fun[cç][aã]o|funci[oó]n|funzione|fonction|function|funktion|функция|uso|caso\s+regido|observa[cç][aã]o|leitura|romaniza[cç][aã]o|pinyin|exemplos?|esempio|ejemplo|exemple|atitude|quando|diferen[cç]a|teste|valor|papel|o que |de qual |como se |par \()/i;
+
+export const FORM_COL0_HEAD_RE =
+  /^(forma|preposi[cç][aã]o|preposition|pr[aä]position|preposizione|preposici[oó]n|pr[eé]position|предлог|conjun[cç][aã]o|conjunction|konjunktion|congiunzione|conjunci[oó]n|conjonction|союз|part[ií]cula|desin[eê]ncia)$/i;
+
+export const SCRIPT_RE: Partial<Record<LangTab, RegExp>> = {
+  grc: /[\u0370-\u03FF\u1F00-\u1FFF]/,
+  heb: /[\u0590-\u05FF]/,
+  ar: /[\u0600-\u06FF]/,
+  ru: /[\u0400-\u04FF]/,
+  zh: /[\u4E00-\u9FFF]/,
+  ja: /[\u3040-\u30FF\u4E00-\u9FFF]/,
+  ko: /[\uAC00-\uD7AF]/,
+};
+
+export function isFormColumn(headLabel: string | undefined, colIdx: number): boolean {
+  const h = (headLabel ?? '').trim();
+  if (colIdx === 0) return FORM_COL0_HEAD_RE.test(h);
+  return !NON_FORM_HEAD_RE.test(h);
+}
+
+/**
+ * Extrai as formas pesquisáveis a partir de uma lista de tabelas já resolvida,
+ * evitando duplicatas por caixa/diacrítico (ex.: God + god, Jerusalén + jerusalen).
+ */
+export function generateFormsFromTables(
+  tables: FlatTable[],
+  lemma: string,
+  tab: LangTab,
+  opts?: { isProper?: boolean; isClosed?: boolean },
+): string[] {
+  const cleanLemma = lemma.split(/[;,]/)[0]?.trim() || lemma.trim();
+  const seenKeys = new Set<string>();
+  const forms: string[] = [];
+  const addForm = (rawTok: string) => {
+    const tok = rawTok.trim();
+    if (!tok || tok === '-' || tok === '—') return;
+    const key = canonicalSurfaceKey(tab, tok) || tok.toLowerCase();
+    if (seenKeys.has(key)) return;
+    seenKeys.add(key);
+    forms.push(tok);
+  };
+
+  if (cleanLemma) addForm(cleanLemma);
+  const JA_VARIANTS: Record<string, string[]> = {
+    さいわい: ['幸い'],
+    幸い: ['さいわい'],
+  };
+  for (const v of JA_VARIANTS[cleanLemma] ?? []) addForm(v);
+
+  if (opts?.isProper) {
+    if (shouldEmitBareProperVariant(tab) && cleanLemma) {
+      const bare = normWithoutMarksNoArabic(cleanLemma);
+      if (bare !== cleanLemma) addForm(bare);
+    }
+    return forms;
+  }
+
+  const closed = Boolean(opts?.isClosed);
+  const scriptRe = SCRIPT_RE[tab];
+  for (const t of tables) {
+    for (const row of t.rows) {
+      for (let j = 0; j < row.length; j++) {
+        if (!isFormColumn(t.head[j], j)) continue;
+        const raw = row[j];
+        if (!raw || raw === '-' || raw === '—' || raw.includes('·') || /\bTEMA\b/.test(raw)) {
+          continue;
+        }
+        const parts = closed ? raw.replace(/\([^)]*\)/g, '').split(/[,/]/) : [raw];
+        for (const p of parts) {
+          let tok = p.trim();
+          if (!closed && /\s/.test(tok)) {
+            const words = tok
+              .split(/\s+/)
+              .map((w) => w.replace(/^[^\p{L}\p{M}]+|[^\p{L}\p{M}]+$/gu, ''))
+              .filter((w) => w && !AUXILIARY_FORMS.has(w.toLowerCase()));
+            tok = words[words.length - 1] ?? '';
+          }
+          if (!tok || tok === '-' || tok === '—') continue;
+          if (closed && /\s/.test(tok)) {
+            if (scriptRe) {
+              const head = tok.split(/\s+/)[0] ?? '';
+              if (!head || !scriptRe.test(head)) continue;
+              tok = head;
+            } else {
+              continue;
+            }
+          }
+          if (closed && scriptRe && !scriptRe.test(tok)) continue;
+          addForm(tok);
+        }
+      }
+    }
+  }
+  return forms;
+}
+
+// Gera todas as formas flexionadas a partir da análise morfológica
+export function generateForms(
+  adapter: MorphAdapter,
+  lemma: string,
+  appLang: string,
+  stem?: string,
+  tab?: LangTab,
+  wordClass?: WordClassId | null,
+): string[] {
+  const cleanLemma = lemma.split(/[;,]/)[0]?.trim() || lemma.trim();
+  const langTab = tab ?? 'grc';
+  try {
+    const a = analyzeWithProperGate(
+      adapter,
+      cleanLemma,
+      wordClass ? { stem: stem || undefined, posHint: wordClass } : stem || undefined,
+      appLang,
+    );
+    if (a && (a.kindId === 'proper' || a.kindId === 'proper-noun')) {
+      return generateFormsFromTables([], cleanLemma, langTab, { isProper: true });
+    }
+    const closed = wordClass ?? closedClassFor(langTab, cleanLemma);
+    const tables = closed ? closedTables(langTab, closed) : (a?.tables ?? []);
+    return generateFormsFromTables(tables, cleanLemma, langTab, {
+      isProper: false,
+      isClosed: Boolean(closed),
+    });
+  } catch {
+    return cleanLemma ? [cleanLemma] : [];
+  }
+}
+
+export function toTab(lang: string | undefined): LangTab {
+  return lang && (ALL_TABS as string[]).includes(lang) ? (lang as LangTab) : 'grc';
+}

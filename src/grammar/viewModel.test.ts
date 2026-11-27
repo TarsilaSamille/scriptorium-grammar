@@ -1,0 +1,156 @@
+import { describe, expect, it } from 'bun:test';
+import { buildGrammarViewModel, filterPosCounts } from './viewModel';
+import { loadMorph } from '../morphology/adapters';
+
+const identityTr = (s: string) => s;
+
+describe('buildGrammarViewModel', () => {
+  it('mantém uno sincronizado em PRON (cabeçalho, tabela e formas) sem vazar NUMERAL', async () => {
+    const adapter = await loadMorph('es');
+    const analysis = adapter.analyze('uno', { posHint: 'pronoun', surface: 'uno' });
+    const vm = buildGrammarViewModel({
+      tab: 'es',
+      lemma: 'uno',
+      initialLemma: 'uno',
+      initialForm: 'uno',
+      analysis,
+      initialWordClass: 'pronoun',
+      initialProper: false,
+      initialPosCounts: { PRON: 47, NUM: 1 },
+      selectedPos: null,
+      manualKlass: null,
+      appLang: 'pt',
+      properLabel: 'Nome próprio',
+      trText: identityTr,
+    });
+    expect(vm.activeClass).toBe('pronoun');
+    expect(vm.isClosed).toBe(true);
+    expect(vm.kindLabel).toBe('Pronome');
+    expect(vm.rawTables[0].caption).toMatch(/Pronombres/i);
+    expect(vm.posChips.find((c) => c.tag === 'PRON')?.active).toBe(true);
+    expect(vm.posChips.find((c) => c.tag === 'NUM')?.active).toBe(false);
+  });
+
+  it('preserva Pretérito perfecto simple e Subjuntivo para verbos em espanhol (subió)', async () => {
+    const adapter = await loadMorph('es');
+    const analysis = adapter.analyze('subir', { posHint: 'verb', surface: 'subió' });
+    const vm = buildGrammarViewModel({
+      tab: 'es',
+      lemma: 'subir',
+      initialLemma: 'subir',
+      initialForm: 'subió',
+      analysis,
+      initialWordClass: 'verb',
+      initialProper: false,
+      selectedPos: null,
+      manualKlass: null,
+      appLang: 'pt',
+      properLabel: 'Nome próprio',
+      trText: identityTr,
+    });
+    const captions = vm.rawTables.map((t) => t.caption);
+    expect(captions.some((c) => c.includes('Pretérito perfecto simple'))).toBe(true);
+    expect(captions.some((c) => c.includes('Subjuntivo'))).toBe(true);
+    expect(vm.rawTables.flatMap((t) => t.rows.flat())).toContain('subió');
+  });
+
+  it('gera comparativo/superlativo e remove nota contraditória para poor (posHint=adjective)', async () => {
+    const adapter = await loadMorph('en');
+    const analysis = adapter.analyze('poor', { posHint: 'adjective', surface: 'poor' });
+    const vm = buildGrammarViewModel({
+      tab: 'en',
+      lemma: 'poor',
+      initialLemma: 'poor',
+      initialForm: 'poor',
+      analysis,
+      initialWordClass: 'adjective',
+      initialProper: false,
+      selectedPos: null,
+      manualKlass: null,
+      appLang: 'pt',
+      properLabel: 'Nome próprio',
+      trText: identityTr,
+    });
+    expect(vm.activeClass).toBe('adjective');
+    expect(vm.kindLabel).toBe('Adjetivo');
+    expect(vm.rawTables.flatMap((t) => t.rows.flat())).toContain('poorer / more poor');
+    expect(vm.notes.some((n) => /Sem classificação segura/i.test(n))).toBe(false);
+  });
+
+  it('filtra ruído estatístico e tags não lexicais de pos_counts (ye, unto)', () => {
+    const yeChips = filterPosCounts('en', 'ye', {
+      PRON: 99,
+      NOUN: 93,
+      PROPN: 46,
+      DET: 8,
+      VERB: 4,
+      PUNCT: 1,
+    });
+    const yeTags = yeChips.map(([t]) => t);
+    expect(yeTags).not.toContain('PUNCT');
+    expect(yeTags).not.toContain('NOUN');
+    expect(yeTags).not.toContain('PROPN');
+    expect(yeTags).toContain('PRON');
+
+    const untoChips = filterPosCounts('en', 'unto', { ADP: 434, ADJ: 1 });
+    expect(untoChips.map(([t]) => t)).toEqual(['ADP']);
+  });
+
+  it('suprime posChips ruidosos para de/Ziehet e aviso de lematização para ja/愛', async () => {
+    const deAdapter = await loadMorph('de');
+    const ziehet = deAdapter.analyze('ziehen', { posHint: 'verb', surface: 'Ziehet' });
+    const vmDe = buildGrammarViewModel({
+      tab: 'de',
+      lemma: 'ziehen',
+      initialLemma: 'ziehen',
+      initialForm: 'Ziehet',
+      analysis: ziehet,
+      initialWordClass: 'verb',
+      initialProper: false,
+      initialPosCounts: { PROPN: 1, NOUN: 1 },
+      selectedPos: null,
+      manualKlass: null,
+      appLang: 'pt',
+      properLabel: 'Nome próprio',
+      trText: identityTr,
+    });
+    expect(vmDe.posChips).toEqual([]);
+
+    const jaAdapter = await loadMorph('ja');
+    const ai = jaAdapter.analyze('愛', { posHint: 'noun', surface: '愛' });
+    const vmJa = buildGrammarViewModel({
+      tab: 'ja',
+      lemma: '愛',
+      initialLemma: '愛',
+      initialForm: '愛',
+      analysis: ai,
+      initialWordClass: 'noun',
+      initialProper: false,
+      selectedPos: null,
+      manualKlass: null,
+      appLang: 'pt',
+      properLabel: 'Nome próprio',
+      trText: identityTr,
+    });
+    expect(vmJa.rawTables[0]?.note).not.toMatch(/lematização automática/i);
+
+    const grcAdapter = await loadMorph('grc');
+    const ouden = grcAdapter.analyze('οὐδείς', { posHint: 'pronoun', surface: 'οὐδὲν' });
+    const vmGrc = buildGrammarViewModel({
+      tab: 'grc',
+      lemma: 'οὐδείς',
+      initialLemma: 'οὐδείς',
+      initialForm: 'οὐδὲν',
+      analysis: ouden,
+      initialWordClass: 'pronoun',
+      initialProper: false,
+      selectedPos: null,
+      manualKlass: null,
+      appLang: 'pt',
+      properLabel: 'Nome próprio',
+      trText: identityTr,
+    });
+    expect(vmGrc.rawTables[0]?.caption).toContain('οὐδείς');
+    expect(vmGrc.rawTables[0]?.rows.flat()).toContain('οὐδέν');
+  });
+});

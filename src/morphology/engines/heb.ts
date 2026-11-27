@@ -1,0 +1,1101 @@
+// Motor local de morfologia do hebraico (offline-first).
+// Gera os 7 binyanim a partir da raiz trilítera (shoresh), no padrão das
+// gramáticas (Gesenius/Weingreen): passado (qatal), futuro (yiqtol),
+// imperativo, infinitivo e particípio, + substantivo (gênero/número,
+// estado construto e sufixos pronominais).
+// Formas REGULARES (raiz forte); guturais e raízes fracas (ע״ו, ע״י,
+// ל״ה, פ״נ) sofrem ajustes — indicados nas notas, tabela completa no Wiktionary.
+// Fonte de referência/enriquecimento ao vivo: Wiktionary (sem chave).
+// Mesma interface MorphTable[] do módulo grego (grc.ts).
+
+export type HebrewKind = 'verb' | 'noun' | 'proper' | 'unknown';
+
+export interface HebrewAnalysis {
+  lemma: string;
+  root: string;
+  kind: HebrewKind;
+  tables: MorphTable[];
+  notes: string[];
+  gloss?: string;
+  titleExtra?: string;
+  /** Nome próprio com raiz verbal (ex. יוסף ← יסף): a UI mostra botão "Conjugar raiz". */
+  rootAction?: { label: string; lemma: string } | null;
+}
+
+export const wiktionaryUrlHeb = (lemma: string): string => wiktionaryUrl(lemma, 'Hebrew');
+
+export const HEB_KIND_LABEL: Record<HebrewKind, string> = {
+  verb: 'Verbo · 7 binyanim',
+  noun: 'Substantivo (declinação)',
+  proper: 'Nome próprio',
+  unknown: '—',
+};
+
+import {
+  stripProclitics as stripHebClitics,
+  looksVerbal,
+  analyzeHebrewNoun,
+  lookupNoun,
+  DUAL_NOUN_FIRST,
+  EXTRA_VERB_ROOTS,
+  consOf as hebConsOf,
+  medial as hebMedial,
+  lookupParticle,
+  lookupHebrewProper,
+} from './heb-noun';
+import type { MorphTable } from '../morph-common';
+import { wiktionaryUrl } from '../wiktionaryUrl';
+export type { MorphTable } from '../morph-common';
+
+// Glossário PT de raízes VERBAIS frequentes no texto bíblico.
+const ROOT_GLOSS: Record<string, string> = {
+  היה: 'ser, estar, acontecer',
+  כתב: 'escrever',
+  ברא: 'criar',
+  שמע: 'ouvir, obedecer',
+  אהב: 'amar',
+  הלך: 'andar, ir',
+  אמר: 'dizer',
+  עשה: 'fazer',
+  ראה: 'ver',
+  ידע: 'conhecer, saber',
+  זכר: 'lembrar',
+  שמר: 'guardar, observar',
+  נתן: 'dar',
+  לקח: 'tomar',
+  בוא: 'vir, entrar',
+  יצא: 'sair',
+  ישב: 'sentar, habitar',
+  עמד: 'ficar de pé',
+  נפל: 'cair',
+  קום: 'levantar-se',
+  מות: 'morrer',
+  חיה: 'viver',
+  אכל: 'comer',
+  שתה: 'beber',
+  דבר: 'falar, palavra',
+  הלל: 'louvar',
+  ברך: 'abençoar',
+  קדש: 'santificar',
+  טהר: 'purificar',
+  צדק: 'ser justo',
+  חטא: 'pecar',
+  שוב: 'voltar, retornar',
+  שלח: 'enviar',
+  קרא: 'chamar, ler',
+  ענה: 'responder',
+  שאל: 'perguntar, pedir',
+  בקש: 'buscar',
+  מצא: 'encontrar',
+  אבד: 'perder, perecer',
+  בנה: 'construir',
+  נטע: 'plantar',
+  זרע: 'semear',
+  קצר: 'colher',
+  שבת: 'descansar, cessar',
+  עבד: 'servir, trabalhar',
+  מלך: 'reinar',
+  שפט: 'julgar',
+  לחם: 'lutar, pão',
+  נצח: 'vencer',
+  ישע: 'salvar',
+  גאל: 'resgatar',
+  כפר: 'expiar',
+  סלח: 'perdoar',
+  רחם: 'ter compaixão',
+  חנן: 'ter graça',
+  ירא: 'temer',
+  בטח: 'confiar',
+  אמן: 'crer, ser firme',
+  ידה: 'agradecer, confessar',
+  זבח: 'sacrificar',
+  קטל: '(modelo) matar',
+  פקד: 'visitar, designar',
+  ספר: 'contar, narrar',
+  גנב: 'roubar',
+  בכה: 'chorar',
+  צחק: 'rir',
+  ילד: 'gerar, dar à luz',
+  גדל: 'crescer, engrandecer',
+  חזק: 'ser forte, fortalecer',
+  מהר: 'apressar-se',
+  עזר: 'ajudar',
+  נצל: 'livrar, salvar',
+  שרת: 'servir (culto)',
+  נבא: 'profetizar',
+  חלם: 'sonhar',
+  קבר: 'enterrar',
+  סגר: 'fechar',
+  פתח: 'abrir',
+  שבר: 'quebrar',
+  הרג: 'matar',
+  נכה: 'golpear',
+  ירה: 'atirar, ensinar',
+  למד: 'aprender, ensinar',
+  שכח: 'esquecer',
+  עזב: 'deixar, abandonar',
+  אסף: 'recolher',
+  קבץ: 'ajuntar',
+  חרש: 'lavrar, tramar',
+  רעה: 'apascentar',
+  חסר: 'faltar, carecer',
+  נחה: 'guiar, conduzir',
+  אפה: 'assar',
+  בשל: 'cozinhar',
+  לבש: 'vestir',
+  פשט: 'despir, estender',
+  רחץ: 'lavar',
+  משח: 'ungir',
+  קטר: 'queimar incenso',
+  נסך: 'libar',
+  שפך: 'derramar',
+  יצק: 'fundir, derramar',
+  יסד: 'fundar',
+  שכן: 'habitar, morar',
+  נגע: 'tocar',
+  תפש: 'agarrar',
+  אחז: 'segurar',
+  // Raízes que dão sentido a nomes próprios (cartão do nome linka para elas).
+  // Chaves em forma MEDIAL (פ/מ/נ, sem finais ף/ם/ן), pois a busca normaliza.
+  יספ: 'acrescentar (→ יוסף)',
+  שלמ: 'ser íntegro/em paz; retribuir (→ שלמה, ירושלים)',
+  עקב: 'suplantar (→ יעקב)',
+  דין: 'julgar (→ דניאל)',
+  רום: 'ser alto, exaltar (→ ירמיהו)',
+  נוח: 'descansar (→ נח)',
+  קנה: 'adquirir (→ קין)',
+  שרה: 'lutar, prevalecer (→ ישראל)',
+  בלל: 'confundir, misturar (→ בבל)',
+  גלל: 'rolar, girar (→ גליל)',
+  ירד: 'descer (→ ירדן)',
+  כנע: 'humilhar-se, subjugar (→ כנען)',
+  לבנ: 'ser branco (→ לבן)',
+  חממ: 'ser quente (→ חם)',
+  פתה: 'alargar; seduzir (→ יפת)',
+  גלה: 'revelar, descobrir',
+};
+
+const HEB_LETTERS = 'אבגדהוזחטיכךלמםנןסעפףצץקרשתךףןםץ';
+const NIQQUD = /[ְֱֲֳִֵֶַָֹֺֻּֽֿׁׂ]/g;
+const CANTILLATION = /[֑-֮]/g;
+
+export function stripNiqqud(s: string): string {
+  return s.replace(NIQQUD, '').replace(CANTILLATION, '').replace(/׀/g, '').trim();
+}
+
+export function consonants(s: string): string {
+  return Array.from(stripNiqqud(s))
+    .filter((ch) => HEB_LETTERS.includes(ch))
+    .join('');
+}
+
+function finalToMedial(ch: string): string {
+  return { ך: 'כ', ם: 'מ', ן: 'נ', ף: 'פ', ץ: 'צ' }[ch] ?? ch;
+}
+
+// Prefixos comuns (conjunção, artigo, preposições, futuro/participio) e
+// sufixos (pronominais, número, modo) removidos para achar a raiz.
+const PREFIXES = ['ש', 'ו', 'ה', 'מ', 'ל', 'ב', 'כ', 'י', 'ת', 'נ', 'א', 'הת', 'מת'];
+const SUFFIXES = [
+  'ים',
+  'ות',
+  'תי',
+  'ת',
+  'נו',
+  'תם',
+  'תן',
+  'ו',
+  'ה',
+  'י',
+  'ך',
+  'כם',
+  'כן',
+  'ם',
+  'ן',
+  'הם',
+  'הן',
+  'ני',
+  'תי',
+];
+
+/** Heurística de extração da raiz trilítera a partir de qualquer forma.
+ *  Gera candidatos (0–2 prefixos × 0–1 sufixo) e prefere o que resulta numa
+ *  raiz verbal atestada (VERB_SET) com o menor nº de cortes. Sem isso, "כתבו"
+ *  virava raiz "תבו" (arrancava o כ da raiz) e "דברים" virava "רימ". */
+export function extractRoot(input: string): string {
+  const c0 = consonants(input).split('').map(finalToMedial).join('');
+  if (!c0) return '';
+  // Sufixos em forma medial (o texto sem niqqud usa מ/ן; a lista tem ם/ן finais)
+  const sufs = [...new Set(SUFFIXES.map((s) => Array.from(s).map(finalToMedial).join('')))].sort(
+    (a, b) => b.length - a.length,
+  );
+  const cands = new Map<string, number>();
+  const push = (core: string, cost: number) => {
+    if (core.length >= 2 && (!cands.has(core) || cands.get(core)! > cost)) cands.set(core, cost);
+  };
+  push(c0, 0);
+  for (const p of PREFIXES) {
+    if (c0.length > 3 && c0.startsWith(p)) {
+      const r1 = c0.slice(p.length);
+      push(r1, 1);
+      for (const p2 of PREFIXES) {
+        if (r1.length > 3 && r1.startsWith(p2)) push(r1.slice(p2.length), 2);
+      }
+    }
+  }
+  const finals: Array<[number, string]> = [];
+  const lamedCandidates: Array<[number, string]> = [];
+  for (const [core, cost] of cands) {
+    // Mater י/ו interno no Hifil/Qal (הֶאֱמִין → אמינ → אמן) antes de cortar sufixo ן/נ
+    if (core.length === 4 && /[יו]/.test(core.slice(1, 3))) {
+      const noMaterCore = `${core[0]}${core.slice(1, 3).replace(/[יו]/g, '')}${core[3]}`;
+      if (noMaterCore.length === 3) finals.push([cost, noMaterCore]);
+    }
+    let f = core;
+    for (const s of sufs) {
+      if (f.length > 3 && f.endsWith(s)) {
+        f = f.slice(0, -s.length);
+        break;
+      }
+    }
+    if (f.length > 3) {
+      // Depois de remover o sufixo, tentar também remover o prefixo (יַנְחֵנִי
+      // → נחני → נח), antes de cortar as três consoantes finais.
+      for (const p of PREFIXES) {
+        if (f.length > 3 && f.startsWith(p)) {
+          const inner = f.slice(p.length);
+          finals.push([cost + 1, inner]);
+          // Mater י/ו interno no Hifil/Qal (הֶאֱמִין → אמין → אמן)
+          if (inner.length === 4 && /[יו]/.test(inner.slice(1, 3))) {
+            const noMater = `${inner[0]}${inner.slice(1, 3).replace(/[יו]/g, '')}${inner[3]}`;
+            if (noMater.length === 3) finals.push([cost + 1, noMater]);
+          }
+        }
+      }
+      if (f.length === 4 && /[יו]/.test(f.slice(1, 3))) {
+        const noMater = `${f[0]}${f.slice(1, 3).replace(/[יו]/g, '')}${f[3]}`;
+        if (noMater.length === 3) finals.push([cost + 1, noMater]);
+      }
+      f = f.slice(-3);
+    }
+    if (f.length === 3) finals.push([cost, f]);
+    else if (f.length === 2) lamedCandidates.push([cost, f]);
+  }
+  finals.sort((a, b) => a[0] - b[0]);
+  const toFinal = (s: string) =>
+    s.replace(/[כמנפצ]$/, (c) => ({ כ: 'ך', מ: 'ם', נ: 'ן', פ: 'ף', צ: 'ץ' })[c] ?? c);
+  // Lamed-he (נִגְלָתָה → נגלת → גלת / גל → גלה): testa 2 letras + ה quando 3 letras não casam em VERB_SET
+  for (const [, f] of finals) {
+    if (VERB_SET.has(f)) return f;
+    const fin = toFinal(f);
+    if (VERB_SET.has(fin)) return fin;
+  }
+  const nifalLamedHe = finals.find(([, f]) => f.endsWith('ת') && VERB_SET.has(`${f.slice(0, 2)}ה`));
+  if (nifalLamedHe) return `${nifalLamedHe[1].slice(0, 2)}ה`;
+  // Lamed-he elide o ה diante de sufixo (נח→נחה): tentar a raiz completa.
+  const lamedHe = [...finals, ...lamedCandidates].find(([, f]) => VERB_SET.has(`${f}ה`));
+  if (lamedHe) return `${lamedHe[1]}ה`;
+  if (finals.length) return toFinal(finals[0][1]);
+  return toFinal(c0.length === 3 ? c0 : c0.slice(-3));
+}
+
+export function isWeakRoot(r: string): string | null {
+  if (r.length !== 3) return null;
+  const [a, b, c] = Array.from(r);
+  if (b === 'ו' || b === 'י') return 'oca (ע״ו/ע״י)';
+  if (c === 'ה' || c === 'א') return 'lamed-he (ל״ה)';
+  if (a === 'נ' || a === 'י') return 'pe-nun/yod (פ״נ/פ״י)';
+  if (a === b || b === c) return 'geminada (ע״ע)';
+  const gutturals = 'אהחער';
+  if (gutturals.includes(b) || gutturals.includes(c)) return 'guttural';
+  return null;
+}
+
+type R3 = [string, string, string];
+
+interface BinyanDef {
+  id: string;
+  name: string;
+  latin: string;
+  sense: string;
+}
+
+const BINYANIM: BinyanDef[] = [
+  { id: 'paal', name: 'פָּעַל', latin: "Pa'al", sense: 'simples, ativo' },
+  { id: 'nifal', name: 'נִפְעַל', latin: "Nif'al", sense: 'simples, passivo/reflexivo' },
+  { id: 'piel', name: 'פִּעֵל', latin: "Pi'el", sense: 'intensivo, ativo' },
+  { id: 'pual', name: 'פֻּעַל', latin: "Pu'al", sense: 'intensivo, passivo' },
+  { id: 'hifil', name: 'הִפְעִיל', latin: "Hif'il", sense: 'causativo, ativo' },
+  { id: 'hufal', name: 'הֻפְעַל', latin: "Huf'al", sense: 'causativo, passivo' },
+  { id: 'hitpael', name: 'הִתְפַּעֵל', latin: "Hitpa'el", sense: 'reflexivo/recíproco' },
+];
+
+const PAST_PERSONS = [
+  '3ª ms ele',
+  '3ª fs ela',
+  '2ª ms tu (m)',
+  '2ª fs tu (f)',
+  '1ª sg eu',
+  '3ª mpl eles',
+  '3ª fpl elas',
+  '2ª mpl vós (m)',
+  '2ª fpl vós (f)',
+  '1ª pl nós',
+];
+const FUT_PERSONS = [
+  '3ª ms ele',
+  '3ª fs / 2ª ms ela·tu',
+  '2ª fs tu (f)',
+  '1ª sg eu',
+  '3ª mpl eles',
+  '3ª fpl elas',
+  '2ª mpl vós (m)',
+  '2ª fpl vós (f)',
+  '1ª pl nós',
+];
+
+// ---- passado (qatal): 10 formas por binyan ----
+function pastForms(b: string, [a, c2, c3]: R3): string[] {
+  // Lamed-he (ל״ה, c3 === 'ה'): 3fs em -תָה (הָיְתָה, não *הָיְהָה), 3cp em -וּ (הָיוּ),
+  // sufixos consonantais em -י- (הָיִיתָ / נִהְיֵיתָ).
+  if (c3 === 'ה') {
+    switch (b) {
+      case 'paal':
+        return [
+          `${a}ָ${c2}ָה`,
+          `${a}ָ${c2}ְתָה`,
+          `${a}ָ${c2}ִיתָ`,
+          `${a}ָ${c2}ִית`,
+          `${a}ָ${c2}ִיתִי`,
+          `${a}ָ${c2}וּ`,
+          `${a}ָ${c2}וּ`,
+          `${a}ְ${c2}ִיתֶם`,
+          `${a}ְ${c2}ִיתֶן`,
+          `${a}ָ${c2}ִינוּ`,
+        ];
+      case 'nifal':
+        return [
+          `נִ${a}ְ${c2}ָה`,
+          `נִ${a}ְ${c2}ְתָה`,
+          `נִ${a}ְ${c2}ֵיתָ`,
+          `נִ${a}ְ${c2}ֵית`,
+          `נִ${a}ְ${c2}ֵיתִי`,
+          `נִ${a}ְ${c2}וּ`,
+          `נִ${a}ְ${c2}וּ`,
+          `נִ${a}ְ${c2}ֵיתֶם`,
+          `נִ${a}ְ${c2}ֵיתֶן`,
+          `נִ${a}ְ${c2}ֵינוּ`,
+        ];
+      case 'piel':
+        return [
+          `${a}ִ${c2}ָּה`,
+          `${a}ִ${c2}ְּתָה`,
+          `${a}ִ${c2}ִּיתָ`,
+          `${a}ִ${c2}ִּית`,
+          `${a}ִ${c2}ִּיתִי`,
+          `${a}ִ${c2}ּוּ`,
+          `${a}ִ${c2}ּוּ`,
+          `${a}ִ${c2}ִּיתֶם`,
+          `${a}ִ${c2}ִּיתֶן`,
+          `${a}ִ${c2}ִּינוּ`,
+        ];
+      case 'pual':
+        return [
+          `${a}ֻ${c2}ָּה`,
+          `${a}ֻ${c2}ְּתָה`,
+          `${a}ֻ${c2}ֵּיתָ`,
+          `${a}ֻ${c2}ֵּית`,
+          `${a}ֻ${c2}ֵּיתִי`,
+          `${a}ֻ${c2}ּוּ`,
+          `${a}ֻ${c2}ּוּ`,
+          `${a}ֻ${c2}ֵּיתֶם`,
+          `${a}ֻ${c2}ֵּיתֶן`,
+          `${a}ֻ${c2}ֵּינוּ`,
+        ];
+      case 'hifil':
+        return [
+          `הִ${a}ְ${c2}ָה`,
+          `הִ${a}ְ${c2}ְתָה`,
+          `הִ${a}ְ${c2}ֵיתָ`,
+          `הִ${a}ְ${c2}ֵית`,
+          `הִ${a}ְ${c2}ֵיתִי`,
+          `הִ${a}ְ${c2}וּ`,
+          `הִ${a}ְ${c2}וּ`,
+          `הִ${a}ְ${c2}ֵיתֶם`,
+          `הִ${a}ְ${c2}ֵיתֶן`,
+          `הִ${a}ְ${c2}ֵינוּ`,
+        ];
+      case 'hufal':
+        return [
+          `הָ${a}ְ${c2}ָה`,
+          `הָ${a}ְ${c2}ְתָה`,
+          `הָ${a}ְ${c2}ֵיתָ`,
+          `הָ${a}ְ${c2}ֵית`,
+          `הָ${a}ְ${c2}ֵיתִי`,
+          `הָ${a}ְ${c2}וּ`,
+          `הָ${a}ְ${c2}וּ`,
+          `הָ${a}ְ${c2}ֵיתֶם`,
+          `הָ${a}ְ${c2}ֵיתֶן`,
+          `הָ${a}ְ${c2}ֵינוּ`,
+        ];
+      default:
+        return [
+          `הִתְ${a}ַ${c2}ָּה`,
+          `הִתְ${a}ַ${c2}ְּתָה`,
+          `הִתְ${a}ַ${c2}ִּיתָ`,
+          `הִתְ${a}ַ${c2}ִּית`,
+          `הִתְ${a}ַ${c2}ִּיתִי`,
+          `הִתְ${a}ַ${c2}ּוּ`,
+          `הִתְ${a}ַ${c2}ּוּ`,
+          `הִתְ${a}ַ${c2}ִּיתֶם`,
+          `הִתְ${a}ַ${c2}ִּיתֶן`,
+          `הִתְ${a}ַ${c2}ִּינוּ`,
+        ];
+    }
+  }
+  switch (b) {
+    case 'paal':
+      return [
+        `${a}ָ${c2}ַ${c3}`,
+        `${a}ָ${c2}ְ${c3}ָה`,
+        `${a}ָ${c2}ַ${c3}ְתָּ`,
+        `${a}ָ${c2}ַ${c3}ְתְּ`,
+        `${a}ָ${c2}ַ${c3}ְתִּי`,
+        `${a}ָ${c2}ְ${c3}וּ`,
+        `${a}ָ${c2}ְ${c3}וּ`,
+        `${a}ְ${c2}ַ${c3}ְתֶּם`,
+        `${a}ְ${c2}ַ${c3}ְתֶּן`,
+        `${a}ָ${c2}ַ${c3}ְנוּ`,
+      ];
+    case 'nifal':
+      return [
+        `נִ${a}ְ${c2}ַ${c3}`,
+        `נִ${a}ְ${c2}ְ${c3}ָה`,
+        `נִ${a}ְ${c2}ַ${c3}ְתָּ`,
+        `נִ${a}ְ${c2}ַ${c3}ְתְּ`,
+        `נִ${a}ְ${c2}ַ${c3}ְתִּי`,
+        `נִ${a}ְ${c2}ְ${c3}וּ`,
+        `נִ${a}ְ${c2}ְ${c3}וּ`,
+        `נִ${a}ְ${c2}ַ${c3}ְתֶּם`,
+        `נִ${a}ְ${c2}ַ${c3}ְתֶּן`,
+        `נִ${a}ְ${c2}ַ${c3}ְנוּ`,
+      ];
+    case 'piel':
+      return [
+        `${a}ִ${c2}ֵּ${c3}`,
+        `${a}ִ${c2}ְּ${c3}ָה`,
+        `${a}ִ${c2}ַּ${c3}ְתָּ`,
+        `${a}ִ${c2}ַּ${c3}ְתְּ`,
+        `${a}ִ${c2}ַּ${c3}ְתִּי`,
+        `${a}ִ${c2}ְּ${c3}וּ`,
+        `${a}ִ${c2}ְּ${c3}וּ`,
+        `${a}ִ${c2}ַּ${c3}ְתֶּם`,
+        `${a}ִ${c2}ַּ${c3}ְתֶּן`,
+        `${a}ִ${c2}ַּ${c3}ְנוּ`,
+      ];
+    case 'pual':
+      return [
+        `${a}ֻ${c2}ַּ${c3}`,
+        `${a}ֻ${c2}ְּ${c3}ָה`,
+        `${a}ֻ${c2}ַּ${c3}ְתָּ`,
+        `${a}ֻ${c2}ַּ${c3}ְתְּ`,
+        `${a}ֻ${c2}ַּ${c3}ְתִּי`,
+        `${a}ֻ${c2}ְּ${c3}וּ`,
+        `${a}ֻ${c2}ְּ${c3}וּ`,
+        `${a}ֻ${c2}ַּ${c3}ְתֶּם`,
+        `${a}ֻ${c2}ַּ${c3}ְתֶּן`,
+        `${a}ֻ${c2}ַּ${c3}ְנוּ`,
+      ];
+    case 'hifil':
+      return [
+        `הִ${a}ְ${c2}ִּ${c3}`,
+        `הִ${a}ְ${c2}ִּ${c3}ָה`,
+        `הִ${a}ְ${c2}ַּ${c3}ְתָּ`,
+        `הִ${a}ְ${c2}ַּ${c3}ְתְּ`,
+        `הִ${a}ְ${c2}ַּ${c3}ְתִּי`,
+        `הִ${a}ְ${c2}ִּ${c3}וּ`,
+        `הִ${a}ְ${c2}ִּ${c3}וּ`,
+        `הִ${a}ְ${c2}ַּ${c3}ְתֶּם`,
+        `הִ${a}ְ${c2}ַּ${c3}ְתֶּן`,
+        `הִ${a}ְ${c2}ַּ${c3}ְנוּ`,
+      ];
+    case 'hufal':
+      return [
+        `הָ${a}ְ${c2}ַּ${c3}`,
+        `הָ${a}ְ${c2}ְּ${c3}ָה`,
+        `הָ${a}ְ${c2}ַּ${c3}ְתָּ`,
+        `הָ${a}ְ${c2}ַּ${c3}ְתְּ`,
+        `הָ${a}ְ${c2}ַּ${c3}ְתִּי`,
+        `הָ${a}ְ${c2}ְּ${c3}וּ`,
+        `הָ${a}ְ${c2}ְּ${c3}וּ`,
+        `הָ${a}ְ${c2}ַּ${c3}ְתֶּם`,
+        `הָ${a}ְ${c2}ַּ${c3}ְתֶּן`,
+        `הָ${a}ְ${c2}ַּ${c3}ְנוּ`,
+      ];
+    default:
+      return [
+        `הִתְ${a}ַ${c2}ֵּ${c3}`,
+        `הִתְ${a}ַ${c2}ְּ${c3}ָה`,
+        `הִתְ${a}ַ${c2}ַּ${c3}ְתָּ`,
+        `הִתְ${a}ַ${c2}ַּ${c3}ְתְּ`,
+        `הִתְ${a}ַ${c2}ַּ${c3}ְתִּי`,
+        `הִתְ${a}ַ${c2}ְּ${c3}וּ`,
+        `הִתְ${a}ַ${c2}ְּ${c3}וּ`,
+        `הִתְ${a}ַ${c2}ַּ${c3}ְתֶּם`,
+        `הִתְ${a}ַ${c2}ַּ${c3}ְתֶּן`,
+        `הִתְ${a}ַ${c2}ַּ${c3}ְנוּ`,
+      ];
+  }
+}
+
+// Lamed-gutural (3ª radical ∈ אהחע): a vogal temática abre para patah,
+// porque gutural não leva holem/tsere (שמע → יִשְׁמַע, não *יִשְׁמֹע).
+// Lamed-he (ה final) é caso à parte: a vogal vira segol (ֶ) e o ה cai/silencia.
+const isLamedGuttural = (c3: string) => 'אהחע'.includes(c3);
+const isLamedHe = (c3: string) => c3 === 'ה';
+
+// ---- futuro (yiqtol): tema por binyan (reusado pelo vav-consecutivo) ----
+function futStem(b: string, [a, c2, c3]: R3): string {
+  const lg = isLamedGuttural(c3);
+  const lh = isLamedHe(c3);
+  const py = a === 'י'; // pe-yod (פ״י)
+  const pylh = py && lh; // pe-yod + lamed-he (ex.: היה)
+  switch (b) {
+    case 'paal':
+      return pylh
+        ? `ְ${c2}ֶ` // pe-yod + lamed-he: drop yod, segol (יִהְיֶה)
+        : lh
+        ? `${a}ְ${c2}ֶ` // lamed-he: segol, he final silencioso (יִהְיֶה)
+        : lg
+        ? `${a}ְ${c2}ַ${c3}`
+        : `${a}ְ${c2}ֹ${c3}`;
+    case 'nifal':
+      return lh
+        ? `${a}ָּ${c2}ֶ`
+        : lg
+        ? `${a}ָּ${c2}ַ${c3}`
+        : `${a}ָּ${c2}ֵ${c3}`;
+    case 'piel':
+      return lh
+        ? `${a}ַ${c2}ֶּ`
+        : lg
+        ? `${a}ַ${c2}ַּ${c3}`
+        : `${a}ַ${c2}ֵּ${c3}`;
+    case 'pual':
+      return `${a}ֻ${c2}ַּ${c3}`;
+    case 'hifil':
+      return `${a}ְ${c2}ִּ${c3}`;
+    case 'hufal':
+      return `${a}ְ${c2}ַּ${c3}`;
+    default:
+      return `תְ${a}ַ${c2}ֵּ${c3}`; // hitpael (o ת já vem no tema)
+  }
+}
+
+// Prefixos do vav-consecutivo (wayyiqtol) por binyan: [3ms י, 2ms/3fs ת, 1sg א, 1pl נ]
+const WAYY_PREFIX: Record<string, [string, string, string, string]> = {
+  paal: ['יִּ', 'תִּ', 'אֶ', 'נִּ'],
+  nifal: ['יִּ', 'תִּ', 'אֶ', 'נִּ'],
+  piel: ['יְ', 'תְּ', 'אֲ', 'נְ'],
+  pual: ['יְ', 'תְּ', 'אֲ', 'נְ'],
+  hifil: ['יַּ', 'תַּ', 'אַ', 'נַ'],
+  hufal: ['יָּ', 'תָּ', 'אָ', 'נָ'],
+  hitpael: ['יִּ', 'תִּ', 'אֶ', 'נִּ'],
+};
+
+/** Passado narrativo (wayyiqtol): וַ + prefixo geminado + tema do futuro. */
+function wayyiqtolRow(b: string, r3: R3): string[] {
+  const full = futStem(b, r3);
+  const st = b === 'hitpael' ? full.slice(2) : full; // hitpael: o prefixo traz o próprio ת
+  const [y, t, , n1] = WAYY_PREFIX[b];
+  const vav = b === 'hitpael' ? `וַ${y}תְ` : `וַ${y}`;
+  const tpre = `וַ${t}`;
+  const npre = `וַ${n1}`;
+  const aVav =
+    b === 'piel' || b === 'pual' ? 'וָאֲ' : b === 'hifil' ? 'וָאַ' : b === 'hufal' ? 'וָאָ' : 'וָאֶ';
+  return [
+    `${vav}${st}`,
+    `${tpre}${st}`,
+    `${tpre}${st}ִי`,
+    `${aVav}${st}`,
+    `${vav}${st}וּ`,
+    `${npre}${st}`,
+  ];
+}
+
+// ---- futuro (yiqtol): 9 formas por binyan ----
+function futForms(b: string, [a, c2, c3]: R3): string[] {
+  // Was (הָיָה) é pe-yod + lamed-he: o futuro regular gerava formas truncadas
+  // (יִהְיֶ, אֶהְיֶ) que, sem niqqud, colidiam com o jussivo יְהִי e com o
+  // homógrafo נְהִי ("pranto"). Formas canônicas do yiqtol de היה:
+  if (b === 'paal' && `${a}${c2}${c3}` === 'היה') {
+    return [
+      'יִהְיֶה', // 3ª ms
+      'תִּהְיֶה', // 3ª fs / 2ª ms
+      'תִּהְיִי', // 2ª fs
+      'אֶהְיֶה', // 1ª sg
+      'יִהְיוּ', // 3ª mpl
+      'תִּהְיֶינָה', // 3ª fpl
+      'תִּהְיוּ', // 2ª mpl
+      'תִּהְיֶינָה', // 2ª fpl
+      'נִהְיֶה', // 1ª pl
+    ];
+  }
+  const st = futStem(b, [a, c2, c3]);
+  const preOf: Record<string, [string, string, string, string]> = {
+    // [3ms יִ, 2ms/3fs תִּ, 1sg אֶ, 1pl נִ]
+    paal: ['יִ', 'תִּ', 'אֶ', 'נִ'],
+    nifal: ['יִ', 'תִּ', 'אֶ', 'נִ'],
+    piel: ['יְ', 'תְּ', 'אֲ', 'נְ'],
+    pual: ['יְ', 'תְּ', 'אֲ', 'נְ'],
+    hifil: ['יַ', 'תַּ', 'אַ', 'נַ'],
+    hufal: ['יָ', 'תָּ', 'אָ', 'נָ'],
+    hitpael: ['יִ', 'תִּ', 'אֶ', 'נִ'],
+  };
+  const [p3, p2, p1, p1p] = preOf[b];
+  if (b === 'hitpael') {
+    return [
+      `יִ${st}`,
+      `תִּ${st}`,
+      `תִּ${st}ִי`,
+      `אֶ${st}`,
+      `יִ${st}וּ`,
+      `תִּ${st}וּ`,
+      `תִּ${st}וּ`,
+      `תִּ${st}וּ`,
+      `נִ${st}`,
+    ];
+  }
+  return [
+    `${p3}${st}`,
+    `${p2}${st}`,
+    `${p2}${st}ִי`,
+    `${p1}${st}`,
+    `${p3}${st}וּ`,
+    `${p2}${st}וּ`,
+    `${p2}${st}וּ`,
+    `${p2}${st}וּ`,
+    `${p1p}${st}`,
+  ];
+}
+
+// ---- imperativo, infinitivo, particípio por binyan ----
+function imperatives(b: string, [a, c2, c3]: R3): string[][] {
+  const lg = isLamedGuttural(c3);
+  const lh = isLamedHe(c3);
+  const T: Record<string, [string, string, string, string]> = {
+    paal: [
+      lh ? `${a}ְ${c2}ֶ` : lg ? `${a}ְ${c2}ַ${c3}` : `${a}ְ${c2}ֹ${c3}`,
+      `${a}ִ${c2}ְ${c3}ִי`,
+      `${a}ִ${c2}ְ${c3}וּ`,
+      lh ? `${a}ְ${c2}ֶנָה` : lg ? `${a}ְ${c2}ַ${c3}ְנָה` : `${a}ְ${c2}ֹ${c3}ְנָה`,
+    ],
+    nifal: [
+      lh ? `הִ${a}ָּ${c2}ֶ` : lg ? `הִ${a}ָּ${c2}ַ${c3}` : `הִ${a}ָּ${c2}ֵ${c3}`,
+      `הִ${a}ָּ${c2}ְ${c3}ִי`,
+      `הִ${a}ָּ${c2}ְ${c3}וּ`,
+      lh ? `הִ${a}ָּ${c2}ֶנָה` : lg ? `הִ${a}ָּ${c2}ַ${c3}ְנָה` : `הִ${a}ָּ${c2}ֵ${c3}ְנָה`,
+    ],
+    piel: [
+      lh ? `${a}ַ${c2}ֶּ` : lg ? `${a}ַ${c2}ַּ${c3}` : `${a}ַ${c2}ֵּ${c3}`,
+      `${a}ַ${c2}ְּ${c3}ִי`,
+      `${a}ַ${c2}ְּ${c3}וּ`,
+      lh ? `${a}ַ${c2}ֶּנָה` : lg ? `${a}ַ${c2}ַּ${c3}ְנָה` : `${a}ַ${c2}ֵּ${c3}ְנָה`,
+    ],
+    pual: ['—', '—', '—', '—'],
+    hifil: [
+      lh ? `הַ${a}ְ${c2}ֶ` : lg ? `הַ${a}ְ${c2}ַ${c3}` : `הַ${a}ְ${c2}ֵ${c3}`,
+      `הַ${a}ְ${c2}ִ${c3}ִי`,
+      `הַ${a}ְ${c2}ִ${c3}וּ`,
+      lh ? `הַ${a}ְ${c2}ֶנָה` : lg ? `הַ${a}ְ${c2}ַ${c3}ְנָה` : `הַ${a}ְ${c2}ֵ${c3}ְנָה`,
+    ],
+    hufal: ['—', '—', '—', '—'],
+    hitpael: [`הִתְ${a}ַ${c2}ֵּ${c3}`, `הִתְ${a}ַ${c2}ְּ${c3}ִי`, `הִתְ${a}ַ${c2}ְּ${c3}וּ`, `הִתְ${a}ַ${c2}ֵּ${c3}ְנָה`],
+  };
+  const [ms, fs, mpl, fpl] = T[b];
+  return [
+    ['ms', ms],
+    ['fs', fs],
+    ['mpl', mpl],
+    ['fpl', fpl],
+  ];
+}
+
+function infinitives(b: string, [a, c2, c3]: R3): [string, string] {
+  const lg = isLamedGuttural(c3);
+  const lh = isLamedHe(c3);
+  switch (b) {
+    case 'paal':
+      return [lh ? `לִ${a}ְ${c2}ֶ` : lg ? `לִ${a}ְ${c2}ַ${c3}` : `לִ${a}ְ${c2}ֹ${c3}`, lh ? `${a}ָ${c2}ֶה` : `${a}ָ${c2}ֹ${c3}`];
+    case 'nifal':
+      return [`לְהִ${a}ָּ${c2}ֵ${c3}`, lh ? `הִ${a}ָּ${c2}ֶה` : `הִ${a}ָּ${c2}ֹ${c3}`];
+    case 'piel':
+      return [lh ? `לְ${a}ַ${c2}ֶּ` : `לְ${a}ַ${c2}ֵּ${c3}`, lh ? `${a}ַ${c2}ֶּה` : `${a}ַ${c2}ֵּ${c3}`];
+    case 'pual':
+      return ['— (passivo sem infinitivo próprio)', '—'];
+    case 'hifil':
+      return [`לְהַ${a}ְ${c2}ִּ${c3}`, lh ? `הַ${a}ְ${c2}ֶ` : lg ? `הַ${a}ְ${c2}ַ${c3}` : `הַ${a}ְ${c2}ֵ${c3}`];
+    case 'hufal':
+      return ['— (passivo sem infinitivo próprio)', '—'];
+    default:
+      return [`לְהִתְ${a}ַ${c2}ֵּ${c3}`, `הִתְ${a}ַ${c2}ֵּ${c3}`];
+  }
+}
+
+function participles(b: string, [a, c2, c3]: R3): string[][] {
+  switch (b) {
+    case 'paal':
+      return [
+        [`${a}וֹ${c2}ֵ${c3}`, `${a}וֹ${c2}ֶ${c3}ֶת`, `${a}וֹ${c2}ְ${c3}ִים`, `${a}וֹ${c2}ְ${c3}וֹת`],
+        [`${a}ָ${c2}וּ${c3}`, `${a}ְ${c2}וּ${c3}ָה`, `${a}ְ${c2}וּ${c3}ִים`, `${a}ְ${c2}וּ${c3}וֹת`],
+      ];
+    case 'nifal':
+      return [[`נִ${a}ְ${c2}ָ${c3}`, `נִ${a}ְ${c2}ֶ${c3}ֶת`, `נִ${a}ְ${c2}ָ${c3}ִים`, `נִ${a}ְ${c2}ָ${c3}וֹת`]];
+    case 'piel':
+      return [[`מְ${a}ַ${c2}ֵּ${c3}`, `מְ${a}ַ${c2}ֶּ${c3}ֶת`, `מְ${a}ַ${c2}ְּ${c3}ִים`, `מְ${a}ַ${c2}ְּ${c3}וֹת`]];
+    case 'pual':
+      return [[`מְ${a}ֻ${c2}ָּ${c3}`, `מְ${a}ֻ${c2}ֶּ${c3}ֶת`, `מְ${a}ֻ${c2}ָּ${c3}ִים`, `מְ${a}ֻ${c2}ָּ${c3}וֹת`]];
+    case 'hifil':
+      return [[`מַ${a}ְ${c2}ִּ${c3}`, `מַ${a}ְ${c2}ִּ${c3}ָה`, `מַ${a}ְ${c2}ִּ${c3}ִים`, `מַ${a}ְ${c2}ִּ${c3}וֹת`]];
+    case 'hufal':
+      return [[`מָ${a}ְ${c2}ָּ${c3}`, `מָ${a}ְ${c2}ֶּ${c3}ֶת`, `מָ${a}ְ${c2}ָּ${c3}ִים`, `מָ${a}ְ${c2}ָּ${c3}וֹת`]];
+    default:
+      return [
+        [`מִתְ${a}ַ${c2}ֵּ${c3}`, `מִתְ${a}ַ${c2}ֶּ${c3}ֶת`, `מִתְ${a}ַ${c2}ְּ${c3}ִים`, `מִתְ${a}ַ${c2}ְּ${c3}וֹת`],
+      ];
+  }
+}
+
+function personTable(
+  caption: string,
+  persons: string[],
+  forms: string[],
+  note?: string,
+  section?: string,
+): MorphTable {
+  return {
+    caption,
+    head: ['pessoa', 'forma'],
+    rows: persons.map((p, i) => [p, forms[i] ?? '—']),
+    note,
+    section,
+  };
+}
+
+const VERB_SET: Set<string> = new Set([...Object.keys(ROOT_GLOSS), ...EXTRA_VERB_ROOTS]);
+// Raízes verbais extraídas dos verbetes POS-tagged: servem para RECONHECER
+// um verbo, mas não para ESCOLHER a raiz (o dicionário tem ruído: נהי vs היה).
+import { VERB_LEMMA_GENERATED } from '../verb-lemmas.generated';
+const VERB_SET_EXT: Set<string> = new Set();
+for (const [, root] of Object.entries(VERB_LEMMA_GENERATED.heb ?? {})) {
+  const c = consonants(root);
+  if (c.length >= 2 && c.length <= 4) VERB_SET_EXT.add(c);
+}
+
+function nounResult(eff: string, display?: string): HebrewAnalysis {
+  const n = analyzeHebrewNoun(eff);
+  if (!n) {
+    return {
+      lemma: display ?? eff,
+      root: '',
+      kind: 'unknown',
+      tables: [],
+      notes: ['Não reconheci como substantivo nem como verbo. Tente a forma base.'],
+    };
+  }
+  return {
+    lemma: display ?? eff,
+    root: '',
+    kind: 'noun',
+    tables: n.tables,
+    notes: n.notes,
+    gloss: n.gloss,
+    titleExtra: n.titleExtra,
+  };
+}
+
+/** Substantivo com possível 2ª leitura de particípio (מדבר = "deserto" ou
+ *  "falando" de דבר): mantém o substantivo e oferece o botão da raiz.
+ *  Sem niqqud o singular é ambíguo por natureza — o plural (מדברים) já
+ *  decide sozinho pelo looksVerbal. */
+function nounWithDual(display: string, eff: string, bare: string): HebrewAnalysis {
+  const n = nounResult(eff, display);
+  if (n.kind === 'noun' && bare.startsWith('מ') && bare.length >= 4) {
+    const core = bare.slice(1).replace(/(ימ|ות)$/, '');
+    // VERB_SET usa finais (שכן); o bare é medial (שכנ) — tenta os dois.
+    const finals = (s: string) =>
+      s.replace(
+        /[כמנפצ]$/,
+        (c) => (({ כ: 'ך', מ: 'ם', נ: 'ן', פ: 'ף', צ: 'ץ' }) as Record<string, string>)[c],
+      );
+    const cands = new Set<string>();
+    for (const c of [core, core.slice(0, 3), core.slice(-3)]) {
+      cands.add(c);
+      cands.add(finals(c));
+    }
+    const cand = [...cands].find((c) => VERB_SET.has(c));
+    if (cand) {
+      n.notes.push(
+        `Duas leituras: substantivo acima ou particípio de ${cand} (“${ROOT_GLOSS[cand] ?? 'ver paradigma'}”) — o contexto decide.`,
+      );
+      n.rootAction = { label: cand, lemma: cand };
+    }
+  }
+  return n;
+}
+
+/** Tira plural/dual nominal (ים-/ות-) para conferir o singular no léxico. */
+function stripNominalPlural(medialCons: string): string | null {
+  if (medialCons.length >= 5 && medialCons.endsWith('ימ')) return medialCons.slice(0, -2);
+  if (medialCons.length >= 5 && medialCons.endsWith('ות')) return medialCons.slice(0, -2);
+  return null;
+}
+
+export function analyzeHebrewWord(raw: string): HebrewAnalysis {
+  const input = (raw || '').replace(/[\u05C3\u05BE]+$/g, '').trim();
+  if (!input) return { lemma: '', root: '', kind: 'unknown', tables: [], notes: [] };
+  // Cadeia de construto (דבר־יהוה "a palavra do SENHOR"): analisa o 1º termo
+  // e anota a cadeia — antes os dois termos grudavam numa "raiz" fantasma.
+  const chain = input.split('־').filter(Boolean);
+  const effInput = chain.length > 1 && chain[0].length >= 2 ? chain[0] : input;
+  const chainNote =
+    chain.length > 1 && chain[0].length >= 2
+      ? `Cadeia de construto (“${chain.join(' de ')}”): abaixo, o 1º termo.`
+      : null;
+  const withChain = (a: HebrewAnalysis): HebrewAnalysis => {
+    if (chainNote) a.notes.unshift(chainNote);
+    return a;
+  };
+  // Substantivo primeiro: tira clíticos, confere léxico e morfologia verbal.
+  // (Antes, הארץ caía no gerador verbal e "conjugava" ארץ — um verbo que não existe.)
+  const { base } = stripHebClitics(effInput);
+  const bare = hebMedial(hebConsOf(base));
+  // כֻּלָּנוּ = כֹּל ("todos") + sufixo 1ª pl "-נוּ" ("todos nós"), nunca o topônimo Calno nem *הַכֻּלָּנוּ
+  if (bare === 'כלנו' || hebMedial(hebConsOf(effInput)) === 'כלנו') {
+    const a = nounResult('כֹּל', 'כֹּל');
+    a.gloss = 'todos nós; todo, cada';
+    a.notes.unshift(`“${input}” = כֹּל + sufixo pronominal 1ª pl (“todos nós”).`);
+    return withChain(a);
+  }
+  const part = lookupParticle(bare);
+  if (part) {
+    return {
+      lemma: input,
+      root: '',
+      kind: 'unknown',
+      tables: [],
+      notes: [`${input} = ${part}. Partícula invariável: não flexiona.`],
+    };
+  }
+  // Sufixo pronominal 1ª sg colado (רֹעִי ← רֹעֶה + י). Vem ANTES da decisão
+  // verbal: com as raízes do dicionário em VERB_SET, רע passou a "parecer" verbo.
+  if (bare.endsWith('י') && bare.length >= 3) {
+    const stem = bare.slice(0, -1);
+    for (const cand of [stem, `${stem}ה`]) {
+      if (lookupNoun(cand)) {
+        const a = nounResult(cand, input);
+        a.notes.unshift(`“${input}” = ${cand} + sufixo pronominal 1ª sg (“meu”).`);
+        return withChain(a);
+      }
+    }
+  }
+  const verbal = looksVerbal(base, new Set([...VERB_SET, ...VERB_SET_EXT]));
+  // Nome próprio (משה, מצרים…): só identificação + significado, nunca binyanim.
+  // Mas a RAIZ importa (é ela que dá o sentido: יוסף ← יסף "acrescentar") —
+  // vai no cartão com ação "Conjugar raiz", sem gerar paradigma aqui.
+  const proper = lookupHebrewProper(bare);
+  if (proper) {
+    // Colisão genuína: o nome É a raiz (לבן = Labão / "ser branco"). Mostra as
+    // duas leituras em vez de prender numa só (e sem isso o botão "Conjugar
+    // raiz" voltaria para o mesmo cartão, em loop).
+    if (proper.root && bare === proper.root) {
+      return withChain(
+        verbResult(input, proper.root, {
+          display: proper.v,
+          gloss: proper.gloss,
+          note: proper.note,
+        }),
+      );
+    }
+    const rootGloss = proper.root ? ROOT_GLOSS[proper.root] : undefined;
+    const rootRow: string[][] = proper.root
+      ? [
+          ['forma no texto', input],
+          ['significado', proper.gloss],
+          ['raiz verbal', `${proper.root} (“${rootGloss ?? 'ver paradigma'}”)`],
+          ['flexão', 'invariável — o nome não conjuga'],
+        ]
+      : [
+          ['forma no texto', input],
+          ['significado', proper.gloss],
+          ['flexão', 'invariável — não conjuga'],
+        ];
+    return withChain({
+      lemma: proper.v,
+      root: proper.root ?? '',
+      kind: 'proper',
+      tables: [
+        {
+          caption: `Nome próprio — ${proper.v}`,
+          head: ['campo', 'valor'],
+          rows: rootRow,
+          note: 'Nome próprio: sem plural nem binyanim.',
+          section: proper.v,
+        },
+      ],
+      notes: proper.note
+        ? [proper.note]
+        : ['Nome próprio bíblico: mostra no máximo o significado.'],
+      gloss: proper.gloss,
+      titleExtra: `${proper.v} · nome próprio`,
+      rootAction: proper.root ? { label: proper.root, lemma: proper.root } : null,
+    });
+  }
+  // Plural de substantivo conhecido ("דברים"→דבר, "ספרים"→ספר): mostra o
+  // paradigma do SINGULAR (com a linha de plural, que casa sem niqqud) +
+  // nota da forma do texto. Antes caía no gerador verbal ("רימ") ou em
+  // paradigma inferido.
+  const plStrip = stripNominalPlural(bare);
+  if (plStrip && !verbal) {
+    const singulars = [
+      plStrip,
+      `${plStrip}ה`,
+      `${plStrip}וה`,
+      `${plStrip}ת`,
+      ...(plStrip.length >= 3 ? [`${plStrip.slice(0, -1)}ו${plStrip.slice(-1)}`] : []),
+    ];
+    const s = singulars.find((x) => lookupNoun(x));
+    if (s) {
+      const a = nounResult(s);
+      a.notes.unshift(`“${input}” = plural de ${s} — abaixo o paradigma do singular.`);
+      return withChain(a);
+    }
+  }
+  const verbRootHit =
+    VERB_SET.has(bare) || VERB_SET.has(bare.slice(-3)) || VERB_SET.has(bare.slice(0, 3));
+  if (lookupNoun(bare) && !verbal) return withChain(nounWithDual(input, effInput, bare));
+  if (!verbal && (DUAL_NOUN_FIRST.has(bare) || DUAL_NOUN_FIRST.has(bare.slice(-3))))
+    return withChain(nounWithDual(input, effInput, bare));
+  if (!verbal && !verbRootHit) return withChain(nounWithDual(input, effInput, bare));
+  const root = extractRoot(effInput);
+  return withChain(verbResult(input, root));
+}
+
+/** Gera o paradigma verbal dos 7 binyanim para uma raiz. Se `properAlso` vier
+ *  preenchido (colisão nome↔raiz, ex. לבן = Labão / "ser branco"), o cartão do
+ *  nome vem PRIMEIRO e o paradigma depois, com nota de desambiguação. */
+function verbResult(
+  input: string,
+  root: string,
+  properAlso?: {
+    display: string;
+    gloss: string;
+    note?: string;
+  } | null,
+): HebrewAnalysis {
+  const notes: string[] = [];
+  if (root.length !== 3) {
+    return {
+      lemma: input,
+      root,
+      kind: 'unknown',
+      tables: [],
+      notes: [
+        'Não identifiquei uma raiz trilítera (ex.: כתב, ברא, שמע). Tente a forma base sem prefixos.',
+      ],
+    };
+  }
+  const r3: R3 = [root[0], root[1], root[2]];
+  const tables: MorphTable[] = [];
+  const gloss = ROOT_GLOSS[root];
+  if (properAlso) {
+    tables.push({
+      caption: `Nome próprio — ${properAlso.display}`,
+      head: ['campo', 'valor'],
+      rows: [
+        ['forma no texto', input],
+        ['significado', properAlso.gloss],
+        ['flexão', 'invariável como nome'],
+      ],
+      note: 'Duas leituras: nome próprio OU verbo abaixo — o contexto decide.',
+      section: properAlso.display,
+    });
+    notes.push(
+      `“${input}” pode ser o nome ${properAlso.display} (“${properAlso.gloss}”) ou a raiz ${root} (“${gloss ?? 'ver paradigma'}”). Abaixo, o paradigma da raiz.`,
+      ...(properAlso.note ? [properAlso.note] : []),
+    );
+  }
+  if (gloss) notes.push(`Raiz ${root[0]}-${root[1]}-${root[2]} • “${gloss}”.`);
+  // Aviso de raiz fraca: o gerador é regular (raiz forte) — guturais, ocas,
+  // lamed-he etc. mudam as formas. Antes esse aviso nem aparecia (isWeakRoot
+  // existia mas nunca era chamado) e a tabela errada passava por certa.
+  const weak = isWeakRoot(root);
+  if (weak) {
+    notes.unshift(
+      `Raiz ${weak}: as formas abaixo seguem o modelo REGULAR — confira o Wiktionary, porque essa classe altera vogais e consoantes.`,
+    );
+  }
+
+  for (const b of BINYANIM) {
+    const sec = `${b.latin} ${b.name}`;
+    const past = pastForms(b.id, r3);
+    const fut = futForms(b.id, r3);
+    const imp = imperatives(b.id, r3);
+    const [infC, infA] = infinitives(b.id, r3);
+    const parts = participles(b.id, r3);
+    tables.push(
+      personTable(
+        `Passado (qatal) — ${b.latin} ${b.name} · ${b.sense}`,
+        PAST_PERSONS,
+        past,
+        undefined,
+        sec,
+      ),
+    );
+    tables.push(
+      personTable(
+        `Futuro (yiqtol) — ${b.latin} ${b.name}`,
+        FUT_PERSONS,
+        fut,
+        b.id === 'paal' ? '2ª/3ª fpl clássica em נָה; no hebraico moderno usa-se וּ.' : undefined,
+        sec,
+      ),
+    );
+    tables.push({
+      caption: `Imperativo · infinitivo · particípio — ${b.latin} ${b.name}`,
+      head: ['categoria', 'ms', 'fs', 'mpl', 'fpl'],
+      rows: [
+        ['imperativo', imp[0][1], imp[1][1], imp[2][1], imp[3][1]],
+        ['infinitivo', infC, infA, 'construto · absoluto', ''],
+        ...parts.map((p, i) => [
+          `particípio ${parts.length > 1 ? (i === 0 ? 'ativo' : 'passivo') : ''}`,
+          ...p,
+        ]),
+      ],
+      note:
+        b.id === 'pual' || b.id === 'hufal'
+          ? 'Voz passiva: sem imperativo nem infinitivo próprios.'
+          : undefined,
+      section: sec,
+    });
+  }
+
+  // Vav-consecutivo: o passado NARRATIVO da Bíblia (wayyiqtol = “e…”)
+  tables.push({
+    caption: 'Vav-consecutivo (wayyiqtol) — o passado narrativo · וַיִּכְתֹּב “e escreveu”',
+    head: ['binyan', 'ele', 'ela / tu', 'tu (f)', 'eu', 'eles', 'nós'],
+    rows: BINYANIM.map((b) => [`${b.latin}`, ...wayyiqtolRow(b.id, r3)]),
+    note: 'Wayyiqtol conta a história (“e foi, e disse, e fez”). O reverso (wəqatal = וְ + passado: וְכָתַבְתָּ “e escreverás”) projeta o futuro. Raízes fracas encurtam a forma (ל״ה perde o ה: וַיַּרְא ← ראה).',
+    section: 'Vav-consecutivo',
+  });
+
+  return {
+    lemma: properAlso ? properAlso.display : input,
+    root,
+    kind: properAlso ? 'proper' : 'verb',
+    tables,
+    notes,
+    gloss,
+    titleExtra: properAlso ? `${properAlso.display} · nome ou raiz ${root}` : undefined,
+  };
+}

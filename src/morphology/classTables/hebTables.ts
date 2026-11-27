@@ -1,0 +1,103 @@
+// Paradigmas das classes fechadas — heb.
+//
+// Cortado de classTables/index.ts: um arquivo por lingua, para que "como esta
+// lingua conjuga o artigo definido" abra um arquivo so. A chave e a CLASSE.
+//
+// Ver docs/planos/CLASSES-DE-PALAVRAS.md.
+
+import type { FlatTable } from '../analysis';
+import type { WordClassId } from '../wordClasses';
+
+export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
+  article: [
+    {
+      caption: 'המילה האומתת (o artigo definido)',
+      head: ['Tipo', 'Forma'],
+      rows: [
+        ['Artigo definido (haviyyah)', 'ה־ (h)'],
+        ['Cópia do substantivo para emphaticar', 'הדָּבָר'],
+      ],
+      note: 'O artigo hebraico é a letra he (ה), prefixada. Duas palavras em sequência recebem apenas um artigo (o segundo fica recuado: הַבַּיִת וְהַשָּׁעָר).',
+    },
+  ],
+  pronoun: [
+    {
+      caption: 'Pronomes pessoais',
+      head: ['Pessoa', 'Sufixo (posse)', 'Pronome (poss./sufixo)'],
+      rows: [
+        ['1ª', 'ִי', 'אֲנִי / אֲנֹכִי (aní/anokhi)'],
+        ['2ª masc.', 'ךָ', 'אַתָּה (atá)'],
+        ['2ª fem.', 'ךְ', 'אַתְּ (at)'],
+        ['3ª masc.', 'וֹ', 'הוּא (hú)'],
+        ['3ª fem.', 'הּ', 'הִיא (hí)'],
+      ],
+      note: 'O pronome possessivo é um sufixo: בֵּיתִי (minha casa) = בֵּית + י.',
+    },
+  ],
+  preposition: [
+    {
+      caption: 'Preposições de uma letra',
+      head: ['Preposição', 'Significado'],
+      rows: [
+        ['בְּ', 'em, dentro de, com'],
+        ['לְ', 'para, a'],
+        ['מִן', 'de, a partir de'],
+        ['בְּ + לְ', 'de (deslocamento)'],
+        ['עַל', 'sobre'],
+        ['אֶל', 'a, até'],
+        ['עִם', 'com'],
+        ['כְּ', 'como, conforme'],
+        ['אֵת', 'com; a — marcador de objeto direto (não é o pronome אַתְּ)'],
+      ],
+      note: 'As preposições hebraicas mais frequentes têm uma letra só: por isso uma classe fechada em hebraico cabe numa linha.',
+    },
+  ],
+  particle: [
+    {
+      caption: 'Advérbios e partículas invariáveis',
+      head: ['Partícula', 'Sentido'],
+      rows: [
+        ['גַּם', 'também'],
+        ['אַף', 'também, até'],
+        ['אָז', 'então'],
+        ['לָכֵן', 'portanto'],
+        ['אָכֵן', 'verdadeiramente'],
+        ['אוּלַי', 'talvez'],
+        ['עוֹד', 'ainda'],
+        ['רַק', 'só, apenas'],
+      ],
+      note: 'Partículas e advérbios não flexionam: recebem só nota, sem tabela de casos.',
+    },
+  ],
+  conjunction: [
+    {
+      caption: 'Conjunções',
+      head: ['Conjunção', 'Função'],
+      rows: [
+        ['וְ (waw)', 'e — a conjunção mais comum do hebraico'],
+        ['כִּי', 'porque'],
+        ['אִם, כְּאִלּוּ', 'se, como se'],
+        ['אַךְ, עַם־, וְאַךְ', 'mas, porém'],
+        ['לְמָעַן, כְּדֵי', 'para que'],
+        ['אֲנַא, אִם־כֵּן', 'agora, então'],
+      ],
+      note: 'Em prosa, a conjunção copulativa vira apenas a letra waw (ו), que é uma conjunção.',
+    },
+  ],
+  numeral: [
+    {
+      caption: 'Números',
+      head: ['Número', 'Cardinal (masc./fem.)', 'Observação'],
+      rows: [
+        ['1', 'אֶחָד / אַחַת', 'feminino diferente'],
+        ['2', 'שְׁנַיִם / שְׁתַּיִם', 'dual próprio'],
+        ['3', 'שָׁלוֹשׁ', ''],
+        ['4', 'אַרְבָּע', ''],
+        ['5', 'חָמֵשׁ', ''],
+        ['10', 'עֶשֶׂר', 'base para 11–19 e 20+'],
+        ['100', 'מֵאָה', 'base para todos os maiores'],
+      ],
+      note: 'O hebraico tem dual, que o português e o grego não têm: dois = שְׁנַיִם (masc.) / שְׁתַּיִם (fem.).',
+    },
+  ],
+};

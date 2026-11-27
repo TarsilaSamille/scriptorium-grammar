@@ -1,0 +1,337 @@
+// Fonte única de classe e glosa para o popup de leitura e o painel de gramática.
+//
+// Antes, o popup lia só a etiqueta do verbete (QUando havia) e o painel lia o
+// motor morfológico: as duas telas discordavam (true = adjetivo no popup e
+// substantivo no painel; a = artigo no popup e "—" no painel). Aqui as duas
+// passam a consumir a MESMA resolução: classe fechada > nome próprio > regras
+// da língua > etiqueta do verbete. Nunca fallback cego para substantivo.
+
+import { closedClassOf } from './closedClassDetect';
+import { detectProperNoun } from './properNouns';
+import { classFromTag, isClosedClass, isProperTag, type WordClassId } from './wordClasses';
+import { normalizePos } from '../dictionary/pos';
+import type { LangTab } from './adapters';
+
+// Formas da KJV e classes fechadas que o motor resolve sem precisar de rede.
+const KJV_VERBS = new Set([
+  'shineth', 'maketh', 'cometh', 'goeth', 'saith', 'hath', 'doth', 'sayeth',
+  'believeth', 'receiveth', 'speaketh', 'teacheth', 'loveth', 'feareth',
+  'hopeth', 'calleth', 'asketh', 'seeketh', 'knocketh', 'abideth', 'dwelleth',
+  'art', 'wast', 'wert', 'hast', 'hadst', 'didst', 'spake', 'brake', 'came',
+  'saw', 'knew', 'gave', 'took', 'wrote', 'rose', 'knowest', 'believest',
+]);
+const KJV_PRONOUNS = new Set(['thou', 'thee', 'thy', 'thine', 'ye', 'thyself']);
+const MODALS = new Set([
+  'can', 'could', 'may', 'might', 'must', 'shall', 'should', 'will', 'would', 'ought',
+]);
+const ADJECTIVES = new Set([
+  'true', 'truer', 'truest', 'good', 'bad', 'great', 'small', 'little', 'old',
+  'new', 'young', 'high', 'low', 'long', 'short', 'holy', 'righteous', 'wicked',
+  'eternal', 'living', 'dead', 'first', 'last', 'full', 'empty', 'blind', 'deaf',
+  'dumb', 'lame', 'sick', 'whole', 'clean', 'unclean', 'faithful', 'merciful',
+  'gracious',
+]);
+const EN_ADVERBS = new Set([
+  'not', 'very', 'too', 'also', 'now', 'then', 'today', 'always', 'never', 'often',
+  'here', 'there', 'whence', 'thence', 'hence', 'whither', 'thither', 'hither',
+]);
+const EN_IRREGULAR_VERBS = new Set([
+  'be', 'am', 'is', 'are', 'was', 'were', 'been', 'being', 'have', 'has', 'had',
+  'do', 'does', 'did', 'make', 'made', 'say', 'said', 'go', 'went', 'gone',
+  'come', 'came', 'see', 'saw', 'seen', 'know', 'knew', 'known', 'take', 'took',
+  'taken', 'give', 'gave', 'given', 'find', 'found', 'speak', 'spoke', 'spoken',
+]);
+
+// Espanhol (RV1960): classes fechadas que caíam no fallback de substantivo.
+// `no`, `se`, `del` viravam "nos", "ses", "deles" — plurais inexistentes.
+const ES_ADVERBS = new Set([
+  'no', 'sí', 'ya', 'aún', 'aun', 'muy', 'más', 'menos', 'también', 'tampoco',
+  'aquí', 'allí', 'ahí', 'ahora', 'siempre', 'nunca', 'jamás', 'a veces',
+]);
+const ES_CLITICS = new Set([
+  'se', 'me', 'te', 'le', 'lo', 'la', 'nos', 'os', 'les', 'las', 'los',
+]);
+const ES_CONTRACTIONS = new Set(['del', 'al']);
+const ES_ADJECTIVES = new Set([
+  'lleno', 'llena', 'llenos', 'llenas', 'enviado', 'enviada', 'enviados',
+  'enviadas', 'primero', 'primera', 'bueno', 'buena', 'grande', 'santo',
+  'santo', 'nuevo', 'viejo', 'todo', 'toda', 'otro', 'otra', 'mucho', 'mucha',
+]);
+const ES_FIXED_NOUNS = new Set(['principio', 'principios']);
+
+// Grego: substantivos puros em -ος que o motor reconhece e que não devem
+// abrir o paradigma de adjetivo (λόγη, λόγα) quando não há POS no verbete.
+const GRC_PURE_NOUNS = new Set(['λόγος', 'λόγοι', 'φῶς', 'φωτός', 'ἄνθρωπος', 'κόσμος']);
+
+// Correções de POS para casos onde o tagger do dicionário errou.
+// Chave: "${lang}/${word.lowerCase()}" -> POS correto.
+// Mantido à mão enquanto o tagger não é retreinado para essas línguas.
+export const POS_CORRECTIONS: Record<string, string> = {
+  // portugues: verbos marcados como ADP pelo tagger e adjetivos/conj comuns marcados como PROPN
+  'pt/ressuscitara': 'VERB',
+  'pt/pois': 'SCONJ',
+  'pt/maligno': 'ADJ',
+  // espanhol: verbos marcados como PROPN/ADP/etc pelo tagger
+  'es/ven': 'VERB',
+  'es/acechemos': 'VERB',
+  'es/levanta': 'VERB',
+  'es/llegó': 'VERB',
+  'es/todos': 'ADJ',
+  // alemão: verbos/substantivos marcados erroneamente como PROPN
+  'de/ziehet': 'VERB',
+  // japonês: advérbio composto não listado em partículas simples
+  'ja/いつまでも': 'ADV',
+  // chinês: 說/说 marcados como NOUN antes de VERB + palavras ausentes do dicionário
+  'zh/說': 'VERB',
+  'zh/说': 'VERB',
+  'zh/沒有': 'VERB',
+  'zh/没有': 'VERB',
+  'zh/算不得': 'VERB',
+  'zh/凡事': 'PRON',
+  'zh/如今': 'ADV',
+  'zh/雖然': 'SCONJ',
+  'zh/虽然': 'SCONJ',
+  'zh/若是': 'SCONJ',
+  // italiano: 'olocausto' marcado como ADP pelo tagger
+  'it/olocausto': 'VERB',
+  // coreano: partículas marcadas como ADV pelo tagger
+  'ko/일에': 'ADP',
+  'ko/자에게': 'ADP',
+  'ko/자로': 'ADP',
+  'ko/근신함을': 'ADP',
+  'ko/잠언과': 'ADP',
+  // árabe: o tagger Stanza erra nestas partículas/clíticos. A chave é SEM
+  // harakat (a superfície do leitor também é limpa antes da consulta).
+  'ar/من': 'ADP',
+  'ar/قد': 'PART',
+  'ar/لك': 'ADP',
+  'ar/أن': 'SCONJ',
+  'ar/إن': 'SCONJ',
+};
+
+/** Remove os sinais diacríticos árabes para a chave das correções de POS. */
+const arCorrectionKey = (word: string): string =>
+  word
+    .normalize('NFC')
+    .replace(/[\u064B-\u065F\u0670\u06DF-\u06ED\u0610-\u061A]/g, '')
+    .replace(/[آأإٱ]/g, 'ا')
+    .replace(/\u0640/g, '');
+
+/** POS corrigido se houver entrada no mapa, senão undefined. */
+export function correctedPos(lang: string, word: string): string | undefined {
+  const key = `${lang}/${word.toLowerCase()}`
+    .normalize('NFC');
+  const direct = POS_CORRECTIONS[key];
+  if (direct) return direct;
+  // A superfície pode chegar vocalizada (قَدْ) ou limpa (قد).
+  return lang === 'ar' ? POS_CORRECTIONS[`ar/${arCorrectionKey(word)}`] : undefined;
+}
+
+/**
+ * Classe a partir da etiqueta do verbete, com as correções que o inglês
+ * exige. O pacote KJV marca `not` como PART — em inglês bíblico é advérbio
+ * de negação; a nota de partícula era herdada das línguas CJK.
+ */
+export function tagToClass(lang: string, tag?: string, word?: string): WordClassId | null {
+  // Correção de POS do tagger: se sabemos que o dicionário errou (ou faltou), usamos o POS certo.
+  // Isso vem ANTES da verificação de nome próprio e de tag vazia, pois um verbete marcado como
+  // PROPN pelo tagger pode ser na verdade um verbo (ex.: 'ven' em espanhol) e formas chinesas
+  // ausentes do pacote ainda possuem classe lexical definida aqui.
+  const fixed = correctedPos(lang, word ?? '');
+  if (fixed) return classFromTag(fixed);
+  const t = String(tag ?? '').trim();
+  if (!t || /^(X|UNKNOWN|---)$/i.test(t)) return null;
+  if (isProper(lang, word ?? '', t)) return null;
+  // Indonésio não tem artigo: o DET do Stanza marca demonstrativos e
+  // quantificadores (itu, suatu, segala) — entram na classe dos pronomes.
+  if (lang === 'id' && /^DET$/i.test(t)) return 'pronoun';
+  // Grego: o tagger marca quantificadores como DET (ex.: πᾶσαν); só é artigo se for ὁ/ἡ/τό.
+  if (lang === 'grc' && /^DET$/i.test(t)) {
+    return closedClassOf('grc', word ?? '') === 'article' ? 'article' : 'adjective';
+  }
+  if (lang === 'en' && /^(PART|PARTICLE)$/i.test(t)) {
+    return /^(not|never|always|often|again|thus|thence|whence)$/i.test(word ?? '') ? 'adverb' : null;
+  }
+  if (lang === 'en' && /^(AUX)$/i.test(t)) return 'verb';
+  // O tagger marcou "shineth" como NOUN, mas é verbo arcaico (-eth). Nunca
+  // deixar uma tag ruidosa vencer as listas lexicais confiáveis da língua.
+  // Quando a palavra está numa lista léxica, retorna a classe dessa lista
+  // em vez de null (que faria o resolvedor cair para classFromTag e usar a
+  // tag errada do dicionário).
+  if (lang === 'en' && /^(NOUN|NN|NNS|NPROPN)$/i.test(t)) {
+    const w = (word ?? '').toLowerCase();
+    if (KJV_VERBS.has(w) || MODALS.has(w)) return 'verb';
+    if (EN_IRREGULAR_VERBS.has(w)) return 'verb';
+    if (EN_ADVERBS.has(w)) return 'adverb';
+    if (ADJECTIVES.has(w)) return 'adjective';
+  }
+  // Partículas coreanas (ex.: 에게, 에, 로) estão na lista de classes fechadas
+  // como 'particle'; mapeamos para 'preposition' para consistência com o resto
+  // do app (o popup usa 'preposition' para essas palavras).
+  const surface = (word ?? '').trim().toLowerCase();
+  const fechada = closedClassOf(lang as LangTab, surface);
+  if (fechada === 'particle') return 'preposition';
+  const fromTag = classFromTag(t);
+  return fromTag;
+}
+
+/**
+ * Converte uma etiqueta UD explícita selecionada nos chips de "Classes possíveis"
+ * para a classe correspondente, sem heurísticas lexicais que forcem a volta à
+ * classe dominante (ex.: `NOUN` em "speak" precisa devolver `'noun'`).
+ */
+export function explicitTagToClass(lang: string, tag?: string): WordClassId | 'proper' | null {
+  const norm = normalizePos(tag) ?? String(tag ?? '').trim();
+  if (!norm || /^(X|UNKNOWN|---)$/i.test(norm)) return null;
+  if (/^(PROPN|prop\b|pr[oó]prio)/i.test(norm) || isProperTag(norm)) return 'proper';
+  if (lang === 'id' && /^DET$/i.test(norm)) return 'pronoun';
+  if (lang === 'en' && /^AUX$/i.test(norm)) return 'verb';
+  return classFromTag(norm);
+}
+
+/**
+ * O tagger marca cada ocorrência; `pos` é só a etiqueta de UMA delas. Em
+ * "in" (ADP 309 / ADV 4 / VERB 1), usar `pos` fazia o popup chamar VERBO.
+ * A classe exibida deve vir da contagem dominante.
+ */
+export function dominantPos(
+  counts?: Record<string, number> | null,
+  fallback?: string,
+): string | undefined {
+  if (counts && Object.keys(counts).length) {
+    const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+    if (top && top[1] > 0) return top[0];
+  }
+  return fallback || undefined;
+}
+
+/**
+ * Detecta falsos PROPN gerados por inicial maiúscula em início de versículo
+ * quando o dicionário conhece um infinitivo verbal diferente da superfície
+ * (ex.: ES "Gozaos" com pos=PROPN e root="gozar").
+ */
+export function isLikelyFalseProperVerb(
+  lang: string,
+  surface: string,
+  root?: string,
+  pos?: string,
+): boolean {
+  if (!pos) return false;
+  const tag = String(pos).trim();
+  if (!/^(PROPN|prop\b|pr[oó]prio|VERB)/i.test(tag)) return false;
+  if (!root) return false;
+  const s = surface.trim().toLowerCase();
+  const r = root.trim().toLowerCase();
+  if (!s || !r || r === s) return false;
+  if (lang === 'es' || lang === 'pt') return /(ar|er|ir|arse|erse|irse)$/.test(r);
+  if (lang === 'fr') return /(er|ir|re)$/.test(r);
+  if (lang === 'it') return /(are|ere|ire)$/.test(r);
+  if (lang === 'de') return /(en|eln|ern)$/.test(r);
+  if (lang === 'grc') return /(ω|ομαι|μι)$/.test(r);
+  if (lang === 'en') return !detectProperNoun(s) && /^[a-z]+$/.test(r);
+  return false;
+}
+
+/** O verbete diz que é nome próprio (direto ou pela etiqueta PROPN). */
+export const isProper = (lang: string, word: string, tag?: string, proper?: boolean): boolean =>
+  !correctedPos(lang, word) &&
+  (Boolean(proper) || /^(PROPN|prop\b|pr[oó]prio)/i.test(String(tag ?? '')) || (lang === 'en' && !!detectProperNoun(word)));
+
+/**
+ * Classe resolvida de forma idêntica para popup e painel.
+ * Prioridade: nome próprio > tabela fechada > ETIQUETA DO VERBETE > regras
+ * locais > motor. Antes o motor vinha primeiro e uma etiqueta correta do
+ * dicionário era ignorada — era por isso que tanta coisa errava.
+ */
+export function resolvedClass(
+  lang: string,
+  word: string,
+  tag?: string,
+  proper?: boolean,
+  motorKind?: WordClassId | null,
+): WordClassId | null {
+  const surface = String(word ?? '').trim().toLowerCase();
+  const tab = lang as LangTab;
+  if (isProper(lang, surface, tag, proper)) return null; // 'proper' não é WordClassId
+  // A tag do dicionário é dado lexical: vale mais que a lista e que o motor,
+  // que não conhecem o inventário de classes do aplicativo. Quando a tag é
+  // uma classe FECHADA ela manda até sobre a lista — é o caso de "segundo"/
+  // "secondo" (ADP no verbete, mas na lista de numerais por ser "second").
+  // Uma tag ABERTA (noun/verb) não pode apagar um membro forte da lista, como
+  // "conforme", que o verbete erra como NOUN mas a lista sabe que é conjunção.
+  const fromTag = tagToClass(lang, tag, surface);
+  if (fromTag && isClosedClass(fromTag)) return fromTag;
+  const fechada = closedClassOf(tab, surface);
+  if (fechada) return fechada;
+  if (fromTag) return fromTag;
+  if (lang === 'en') {
+    if (KJV_PRONOUNS.has(surface)) return 'pronoun';
+    if (KJV_VERBS.has(surface) || MODALS.has(surface) || EN_IRREGULAR_VERBS.has(surface)) return 'verb';
+    if (ADJECTIVES.has(surface)) return 'adjective';
+    if (EN_ADVERBS.has(surface)) return 'adverb';
+    // Nunca devolver 'noun' por falta de informação.
+    return motorKind && motorKind !== 'noun' ? motorKind : null;
+  }
+  if (lang === 'grc') {
+    if (GRC_PURE_NOUNS.has(surface)) return 'noun';
+    // No grego, a classe vinda do motor é lexical explícita — não é o fallback
+    // cego que a regra geral evita.
+    return motorKind ?? null;
+  }
+  if (lang === 'es') {
+    if (ES_CLITICS.has(surface)) return 'pronoun';
+    if (ES_CONTRACTIONS.has(surface)) return 'preposition'; // del = de + el; al = a + el
+    if (ES_ADVERBS.has(surface)) return 'adverb';
+    if (ES_ADJECTIVES.has(surface)) return 'adjective';
+    if (ES_FIXED_NOUNS.has(surface)) return 'noun';
+    return motorKind && motorKind !== 'noun' ? motorKind : null;
+  }
+  return motorKind && motorKind !== 'noun' ? motorKind : null;
+}
+
+/** Classe correspondente ao `kindId` do motor morfológico. */
+export function kindToClass(kind?: string | null): WordClassId | null {
+  switch (kind) {
+    case 'noun': return 'noun';
+    case 'verb':
+    case 'verb-irregular':
+    case 'verb-regular':
+    case 'verb-contract':
+    case 'verb-deponent':
+    case 'modal':
+      return 'verb';
+    case 'adjective': return 'adjective';
+    case 'adverb': return 'adverb';
+    case 'pronoun': return 'pronoun';
+    case 'article': return 'article';
+    case 'preposition': return 'preposition';
+    case 'conjunction': return 'conjunction';
+    case 'numeral': return 'numeral';
+    case 'particle': return 'particle';
+    default: return null;
+  }
+}
+
+/**
+ * Glosa sem tautologia: "= with" para "with" não é definição.
+ * Quando `studyLang !== targetLang` (ex.: es → pt), cognatos idênticos
+ * ("ver" = "ver", "subir" = "subir", "monte" = "monte") são glosas válidas
+ * e não devem ser descartados.
+ */
+export function cleanGloss(
+  word: string,
+  gloss: string | null | undefined,
+  opts?: { studyLang?: string; targetLang?: string },
+): string | null {
+  if (!gloss) return null;
+  const g = String(gloss).trim();
+  if (!g || /^(sem definição|-+|\.\.\.|…|\?)$/i.test(g)) return null;
+  const crossLang = Boolean(opts?.studyLang && opts?.targetLang && opts.studyLang !== opts.targetLang);
+  if (crossLang) return g;
+  const norm = (s: string) =>
+    s.normalize('NFD').replace(/[\u0300-\u036F]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
+  const a = norm(g);
+  const b = norm(word);
+  if (a === b || a === `to ${b}` || a === `o ${b}` || a === `a ${b}`) return null;
+  return g;
+}

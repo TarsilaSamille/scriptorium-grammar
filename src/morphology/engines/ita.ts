@@ -1,0 +1,701 @@
+// Motor local de morfologia do italiano (offline-first).
+// Verbo: presente, imperfetto, passato remoto, futuro, condizionale,
+// congiuntivo (presente + imperfetto), imperativo, infinito/gerundio/participio.
+// -are/-ere/-ire (com infixo -isc-) + irregulares (essere, avere, andare, fare,
+// dire, stare, dare...). Substantivo: gênero + plural. Adjetivo: flexão + grau.
+// Mesma interface MorphTable[] dos demais motores.
+// Fonte ao vivo: Wiktionary (sem chave).
+import { lazyLemmaIndex, lemmaOfForm } from '../fullIndex';
+import { buildFullVerbTables } from '../fullVerbTables';
+import { stripTrailingClitics } from '../decliticize';
+import {
+  table,
+  nounNumberTable,
+  adjectiveGenderTable,
+  invariantResult,
+  HEAD6,
+  SEC_IND,
+  SEC_IMP,
+  SEC_NOUN,
+  SEC_ADJ,
+  type MorphTable,
+} from '../morph-common';
+import { wiktionaryUrl } from '../wiktionaryUrl';
+import { VERB_LEMMA_GENERATED } from '../verb-lemmas.generated';
+export type { MorphTable } from '../morph-common';
+
+export type ItalianKind = 'verb' | 'verb-irregular' | 'noun' | 'adjective' | 'unknown';
+
+export interface ItalianAnalysis {
+  lemma: string;
+  kind: ItalianKind;
+  stem: string;
+  conj: string;
+  tables: MorphTable[];
+  notes: string[];
+  gloss?: string;
+}
+
+export const wiktionaryUrlIt = (lemma: string): string => wiktionaryUrl(lemma, 'Italian');
+
+export const ITALIAN_KIND_LABEL: Record<ItalianKind, string> = {
+  verb: 'Verbo (conjugação regular)',
+  'verb-irregular': 'Verbo irregular',
+  noun: 'Substantivo',
+  adjective: 'Adjetivo',
+  unknown: '—',
+};
+
+const PERSONS = ['io', 'tu', 'lui/lei', 'noi', 'voi', 'loro'];
+
+// O italiano nomeia o modo "Subjuntivo (congiuntivo)": é o mesmo modo, com o
+// nome que o italiano usa. Fica local porque o texto NÃO é o do português.
+const SEC_SUBJ = 'Subjuntivo (congiuntivo)';
+
+// Verbos em -ire com infixo -isc- (finire, capire, preferire...)
+const ISC_VERBS = [
+  'finire',
+  'capire',
+  'preferire',
+  'costruire',
+  'ubbidire',
+  'spedire',
+  'pulire',
+  'unire',
+  'restituire',
+  'sostituire',
+  'colpire',
+  'nutrire',
+  'agire',
+  'fallire',
+  'garantire',
+  'gwarire',
+];
+
+interface FullIrreg {
+  label: string;
+  pres: string[];
+  imp: string[];
+  pret: string[];
+  fut: string[];
+  cond: string[];
+  subj: string[];
+  impSubj: string[];
+  imperative: string[];
+  ger: string;
+  part: string;
+  notes: string[];
+}
+
+const FULL: Record<string, FullIrreg> = {
+  essere: {
+    label: 'ser, estar (auxiliar)',
+    pres: ['sono', 'sei', 'è', 'siamo', 'siete', 'sono'],
+    imp: ['ero', 'eri', 'era', 'eravamo', 'eravate', 'erano'],
+    pret: ['fui', 'fosti', 'fu', 'fummo', 'foste', 'furono'],
+    fut: ['sarò', 'sarai', 'sarà', 'saremo', 'sarete', 'saranno'],
+    cond: ['sarei', 'saresti', 'sarebbe', 'saremmo', 'sareste', 'sarebbero'],
+    subj: ['sia', 'sia', 'sia', 'siamo', 'siate', 'siano'],
+    impSubj: ['fossi', 'fossi', 'fosse', 'fossimo', 'foste', 'fossero'],
+    imperative: ['sii', 'siate'],
+    ger: 'essendo',
+    part: 'stato',
+    notes: ['Auxiliar com particípio concordado (è venuta).'],
+  },
+  avere: {
+    label: 'ter (auxiliar)',
+    pres: ['ho', 'hai', 'ha', 'abbiamo', 'avete', 'hanno'],
+    imp: ['avevo', 'avevi', 'aveva', 'avevamo', 'avevate', 'avevano'],
+    pret: ['ebbi', 'avesti', 'ebbe', 'avemmo', 'aveste', 'ebbero'],
+    fut: ['avrò', 'avrai', 'avrà', 'avremo', 'avrete', 'avranno'],
+    cond: ['avrei', 'avresti', 'avrebbe', 'avremmo', 'avreste', 'avrebbero'],
+    subj: ['abbia', 'abbia', 'abbia', 'abbiamo', 'abbiate', 'abbiano'],
+    impSubj: ['avessi', 'avessi', 'avesse', 'avessimo', 'aveste', 'avessero'],
+    imperative: ['abbi', 'abbiate'],
+    ger: 'avendo',
+    part: 'avuto',
+    notes: ['Auxiliar da maioria dos verbos (ho creduto).'],
+  },
+  andare: {
+    label: 'ir',
+    pres: ['vado', 'vai', 'va', 'andiamo', 'andate', 'vanno'],
+    imp: ['andavo', 'andavi', 'andava', 'andavamo', 'andavate', 'andavano'],
+    pret: ['andai', 'andasti', 'andò', 'andammo', 'andaste', 'andarono'],
+    fut: ['andrò', 'andrai', 'andrà', 'andremo', 'andrete', 'andranno'],
+    cond: ['andrei', 'andresti', 'andrebbe', 'andremmo', 'andreste', 'andrebbero'],
+    subj: ['vada', 'vada', 'vada', 'andiamo', 'andiate', 'vadano'],
+    impSubj: ['andassi', 'andassi', 'andasse', 'andassimo', 'andaste', 'andassero'],
+    imperative: ['va’', 'andate'],
+    ger: 'andando',
+    part: 'andato',
+    notes: ['Supletivo (vado/andiamo/andrò).'],
+  },
+  fare: {
+    label: 'fazer',
+    pres: ['faccio', 'fai', 'fa', 'facciamo', 'fate', 'fanno'],
+    imp: ['facevo', 'facevi', 'faceva', 'facevamo', 'facevate', 'facevano'],
+    pret: ['feci', 'facesti', 'fece', 'facemmo', 'faceste', 'fecero'],
+    fut: ['farò', 'farai', 'farà', 'faremo', 'farete', 'faranno'],
+    cond: ['farei', 'faresti', 'farebbe', 'faremmo', 'fareste', 'farebbero'],
+    subj: ['faccia', 'faccia', 'faccia', 'facciamo', 'facciate', 'facciano'],
+    impSubj: ['facessi', 'facessi', 'facesse', 'facessimo', 'faceste', 'facessero'],
+    imperative: ['fa’', 'fate'],
+    ger: 'facendo',
+    part: 'fatto',
+    notes: [],
+  },
+  dire: {
+    label: 'dizer',
+    pres: ['dico', 'dici', 'dice', 'diciamo', 'dite', 'dicono'],
+    imp: ['dicevo', 'dicevi', 'diceva', 'dicevamo', 'dicevate', 'dicevano'],
+    pret: ['dissi', 'dicesti', 'disse', 'dicemmo', 'diceste', 'dissero'],
+    fut: ['dirò', 'dirai', 'dirà', 'diremo', 'direte', 'diranno'],
+    cond: ['direi', 'diresti', 'direbbe', 'diremmo', 'direste', 'direbbero'],
+    subj: ['dica', 'dica', 'dica', 'diciamo', 'diciate', 'dicano'],
+    impSubj: ['dicessi', 'dicessi', 'dicesse', 'dicessimo', 'diceste', 'dicessero'],
+    imperative: ['di’', 'dite'],
+    ger: 'dicendo',
+    part: 'detto',
+    notes: [],
+  },
+  stare: {
+    label: 'estar, ficar',
+    pres: ['sto', 'stai', 'sta', 'stiamo', 'state', 'stanno'],
+    imp: ['stavo', 'stavi', 'stava', 'stavamo', 'stavate', 'stavano'],
+    pret: ['stetti', 'stesti', 'stette', 'stemmo', 'steste', 'stettero'],
+    fut: ['starò', 'starai', 'starà', 'staremo', 'starete', 'staranno'],
+    cond: ['starei', 'staresti', 'starebbe', 'staremmo', 'stareste', 'starebbero'],
+    subj: ['stia', 'stia', 'stia', 'stiamo', 'stiate', 'stiano'],
+    impSubj: ['stessi', 'stessi', 'stesse', 'stessimo', 'steste', 'stessero'],
+    imperative: ['sta’', 'state'],
+    ger: 'stando',
+    part: 'stato',
+    notes: ['Progressivo: stare + gerúndio (sto leggendo).'],
+  },
+  dare: {
+    label: 'dar',
+    pres: ['do', 'dai', 'dà', 'diamo', 'date', 'danno'],
+    imp: ['davo', 'davi', 'dava', 'davamo', 'davate', 'davano'],
+    pret: ['diedi', 'desti', 'diede', 'demmo', 'deste', 'diedero'],
+    fut: ['darò', 'darai', 'darà', 'daremo', 'darete', 'daranno'],
+    cond: ['darei', 'daresti', 'darebbe', 'daremmo', 'dareste', 'darebbero'],
+    subj: ['dia', 'dia', 'dia', 'diamo', 'diate', 'diano'],
+    impSubj: ['dessi', 'dessi', 'desse', 'dessimo', 'deste', 'dessero'],
+    imperative: ['da’', 'date'],
+    ger: 'dando',
+    part: 'dato',
+    notes: [],
+  },
+};
+
+interface StemSpec {
+  pres: string[];
+  impStem: string;
+  pretStem: string;
+  futStem: string;
+  subjStem?: string;
+  imp2?: string;
+  part: string;
+  ger?: string;
+}
+
+const STEM: Record<string, StemSpec> = {
+  potere: {
+    pres: ['posso', 'puoi', 'può', 'possiamo', 'potete', 'possono'],
+    impStem: 'potev',
+    pretStem: 'pot',
+    futStem: 'potr',
+    subjStem: 'poss',
+    part: 'potuto',
+  },
+  sapere: {
+    pres: ['so', 'sai', 'sa', 'sappiamo', 'sapete', 'sanno'],
+    impStem: 'sapev',
+    pretStem: 'sepp',
+    futStem: 'sapr',
+    subjStem: 'sappi',
+    imp2: 'sappi',
+    part: 'saputo',
+  },
+  volere: {
+    pres: ['voglio', 'vuoi', 'vuole', 'vogliamo', 'volete', 'vogliono'],
+    impStem: 'volev',
+    pretStem: 'voll',
+    futStem: 'vorr',
+    subjStem: 'vogli',
+    imp2: 'vogli',
+    part: 'voluto',
+  },
+  dovere: {
+    pres: ['devo', 'devi', 'deve', 'dobbiamo', 'dovete', 'devono'],
+    impStem: 'dovev',
+    pretStem: 'dov',
+    futStem: 'dovr',
+    subjStem: 'debb',
+    part: 'dovuto',
+  },
+  venire: {
+    pres: ['vengo', 'vieni', 'viene', 'veniamo', 'venite', 'vengono'],
+    impStem: 'veniv',
+    pretStem: 'venn',
+    futStem: 'verr',
+    subjStem: 'veng',
+    part: 'venuto',
+  },
+  rimanere: {
+    pres: ['rimango', 'rimani', 'rimane', 'rimaniamo', 'rimanete', 'rimangono'],
+    impStem: 'rimanev',
+    pretStem: 'rimas',
+    futStem: 'rimarr',
+    subjStem: 'rimang',
+    part: 'rimasto',
+  },
+  bere: {
+    pres: ['bevo', 'bevi', 'beve', 'beviamo', 'bevete', 'bevono'],
+    impStem: 'bevev',
+    pretStem: 'bevv',
+    futStem: 'berr',
+    subjStem: 'bev',
+    part: 'bevuto',
+  },
+  piacere: {
+    pres: ['piaccio', 'piaci', 'piace', 'piacciamo', 'piacete', 'piacciono'],
+    impStem: 'piacev',
+    pretStem: 'piacqu',
+    futStem: 'piacer',
+    subjStem: 'piacci',
+    part: 'piaciuto',
+  },
+  leggere: {
+    pres: ['leggo', 'leggi', 'legge', 'leggiamo', 'leggete', 'leggono'],
+    impStem: 'leggev',
+    pretStem: 'less',
+    futStem: 'legger',
+    subjStem: 'legg',
+    part: 'letto',
+  },
+  scrivere: {
+    pres: ['scrivo', 'scrivi', 'scrive', 'scriviamo', 'scrivete', 'scrivono'],
+    impStem: 'scrivev',
+    pretStem: 'scriss',
+    futStem: 'scriver',
+    subjStem: 'scriv',
+    part: 'scritto',
+  },
+  vedere: {
+    pres: ['vedo', 'vedi', 'vede', 'vediamo', 'vedete', 'vedono'],
+    impStem: 'vedev',
+    pretStem: 'vid',
+    futStem: 'vedr',
+    subjStem: 'ved',
+    part: 'visto',
+  },
+  chiedere: {
+    pres: ['chiedo', 'chiedi', 'chiede', 'chiediamo', 'chiedete', 'chiedono'],
+    impStem: 'chiedev',
+    pretStem: 'chies',
+    futStem: 'chieder',
+    subjStem: 'chied',
+    part: 'chiesto',
+  },
+  chiudere: {
+    pres: ['chiudo', 'chiudi', 'chiude', 'chiudiamo', 'chiudete', 'chiudono'],
+    impStem: 'chiudev',
+    pretStem: 'chius',
+    futStem: 'chiuder',
+    subjStem: 'chiud',
+    part: 'chiuso',
+  },
+  prendere: {
+    pres: ['prendo', 'prendi', 'prende', 'prendiamo', 'prendete', 'prendono'],
+    impStem: 'prendev',
+    pretStem: 'pres',
+    futStem: 'prender',
+    subjStem: 'prend',
+    part: 'preso',
+  },
+  mettere: {
+    pres: ['metto', 'metti', 'mette', 'mettiamo', 'mettete', 'mettono'],
+    impStem: 'mettev',
+    pretStem: 'mis',
+    futStem: 'metter',
+    subjStem: 'mett',
+    part: 'messo',
+  },
+  rispondere: {
+    pres: ['rispondo', 'rispondi', 'risponde', 'rispondiamo', 'rispondete', 'rispondono'],
+    impStem: 'rispondev',
+    pretStem: 'rispos',
+    futStem: 'risponder',
+    subjStem: 'rispond',
+    part: 'risposto',
+  },
+  conoscere: {
+    pres: ['conosco', 'conosci', 'conosce', 'conosciamo', 'conoscete', 'conoscono'],
+    impStem: 'conoscev',
+    pretStem: 'conobb',
+    futStem: 'conoscer',
+    subjStem: 'conosc',
+    part: 'conosciuto',
+  },
+  nascere: {
+    pres: ['nasco', 'nasci', 'nasce', 'nasciamo', 'nascete', 'nascono'],
+    impStem: 'nascev',
+    pretStem: 'nacqu',
+    futStem: 'nascer',
+    subjStem: 'nasc',
+    part: 'nato',
+  },
+  morire: {
+    pres: ['muoio', 'muori', 'muore', 'moriamo', 'morite', 'muoiono'],
+    impStem: 'moriv',
+    pretStem: 'mor',
+    futStem: 'morir',
+    subjStem: 'muoi',
+    part: 'morto',
+  },
+  uscire: {
+    pres: ['esco', 'esci', 'esce', 'usciamo', 'uscite', 'escono'],
+    impStem: 'usciv',
+    pretStem: 'usc',
+    futStem: 'uscir',
+    subjStem: 'esc',
+    part: 'uscito',
+  },
+  salire: {
+    pres: ['salgo', 'sali', 'sale', 'saliamo', 'salite', 'salgono'],
+    impStem: 'saliv',
+    pretStem: 'sal',
+    futStem: 'salir',
+    subjStem: 'salg',
+    part: 'salito',
+  },
+};
+
+function fullTables(display: string, s: FullIrreg): MorphTable[] {
+  return buildFullVerbTables({
+    display,
+    persons: PERSONS,
+    labels: {
+      fut: 'Futuro / condizionale',
+      subj: 'Congiuntivo',
+      imperative: 'Imperativo · forme nominali',
+      futRow: 'futuro',
+      condRow: 'condizionale',
+      subjPresRow: 'presente',
+      subjImpRow: 'imperfetto',
+    },
+    sections: { ind: SEC_IND, subj: SEC_SUBJ, imp: SEC_IMP },
+    indicative: [
+      { label: 'Presente', forms: s.pres },
+      { label: 'Imperfetto', forms: s.imp },
+      { label: 'Passato remoto', forms: s.pret },
+    ],
+    fut: s.fut,
+    cond: s.cond,
+    subj: s.subj,
+    impSubj: s.impSubj,
+    imperativeRows: [
+      ['imperativo', s.imperative.join(' / ')],
+      ['infinito', display],
+      ['gerundio', s.ger],
+      ['participio', s.part],
+    ],
+  });
+}
+
+function stemTables(display: string, spec: StemSpec): MorphTable[] {
+  const impBase = spec.impStem.replace(/v$/, '');
+  const imp = ['vo', 'vi', 'va', 'vamo', 'vate', 'vano'].map((en) => impBase + en);
+  const pret = ['i', 'esti', 'e', 'emmo', 'este', 'ero'].map((en) => spec.pretStem + en);
+  const fut = ['ò', 'ai', 'à', 'emo', 'ete', 'anno'].map((en) => spec.futStem + en);
+  const cond = ['ei', 'esti', 'ebbe', 'emmo', 'este', 'ebbero'].map((en) => spec.futStem + en);
+  const subStem = spec.subjStem ?? spec.impStem.replace(/ev$/, '');
+  const subj = ['a', 'a', 'a', 'iamo', 'iate', 'ano'].map((en, i) =>
+    i >= 3 ? spec.impStem.replace(/ev$/, 'i') + en.replace(/^a/, 'a') : subStem + en,
+  );
+  const impSubj = ['essi', 'essi', 'esse', 'essimo', 'este', 'essero'].map(
+    (en) => spec.pretStem + en,
+  );
+  const gerund = spec.ger ?? `${spec.impStem.replace(/[aei]v$/, '')}endo`;
+  return [
+    table(`Presente — ${display}`, HEAD6, [['ativo', ...spec.pres]], undefined, SEC_IND),
+    table(`Imperfetto — ${display}`, HEAD6, [['ativo', ...imp]], undefined, SEC_IND),
+    table(`Passato remoto — ${display}`, HEAD6, [['ativo', ...pret]], undefined, SEC_IND),
+    table(
+      `Futuro / condizionale — ${display}`,
+      ['tempo', ...PERSONS],
+      [
+        ['futuro', ...fut],
+        ['condizionale', ...cond],
+      ],
+      undefined,
+      SEC_IND,
+    ),
+    table(
+      `Congiuntivo — ${display}`,
+      ['modo', ...PERSONS],
+      [
+        ['presente', ...subj],
+        ['imperfetto', ...impSubj],
+      ],
+      undefined,
+      SEC_SUBJ,
+    ),
+    table(
+      `Imperativo · forme nominali — ${display}`,
+      ['categoria', 'forma'],
+      [
+        ['imperativo', `${spec.imp2 ?? spec.pres[1]} / ${spec.pres[4]}`],
+        ['infinito', display],
+        ['gerundio', gerund],
+        ['participio', spec.part],
+      ],
+      'Perfeitos com avere/essere + particípio (ho creduto, è venuto).',
+      SEC_IMP,
+    ),
+  ];
+}
+
+function regularTables(display: string, stem: string, conj: string): MorphTable[] {
+  const isc = conj === 'ire' && ISC_VERBS.includes(display);
+  const I = (s: string) => (isc ? stem + 'isc' + s : stem + s);
+  let pres: string[];
+  let part: string;
+  if (conj === 'are') {
+    pres = [stem + 'o', stem + 'i', stem + 'a', stem + 'iamo', stem + 'ate', stem + 'ano'];
+    part = stem + 'ato';
+  } else if (conj === 'ere') {
+    pres = [stem + 'o', stem + 'i', stem + 'e', stem + 'iamo', stem + 'ete', stem + 'ono'];
+    part = stem + 'uto';
+  } else {
+    pres = [I('o'), I('i'), I('e'), stem + 'iamo', stem + 'ite', I('ono')];
+    part = stem + 'ito';
+  }
+  const impStem = conj === 'are' ? stem + 'av' : stem + (conj === 'ere' ? 'ev' : 'iv');
+  const imp = ['o', 'i', 'a', 'amo', 'ate', 'ano'].map((en) => impStem + en);
+  const pret =
+    conj === 'are'
+      ? ['ai', 'asti', 'ò', 'ammo', 'aste', 'arono'].map((en) => stem + en)
+      : ['ei', 'esti', 'é', 'emmo', 'este', 'erono'].map((en) => stem + en);
+  const futStem = conj === 'are' ? stem + 'er' : conj === 'ere' ? stem + 'er' : display;
+  const fut = ['ò', 'ai', 'à', 'emo', 'ete', 'anno'].map((en) => futStem + en);
+  const cond = ['ei', 'esti', 'ebbe', 'emmo', 'este', 'ebbero'].map((en) => futStem + en);
+  const subjStem = conj === 'are' ? stem + 'i' : stem + 'a';
+  const subj =
+    conj === 'are'
+      ? ['', '', '', 'amo', 'ate', 'ino'].map((en) => subjStem + en)
+      : ['a', 'a', 'a', 'mo', 'te', 'no'].map((en, i) => (i >= 3 ? stem + 'ia' : stem + 'a') + en);
+  const impSubj = ['assi', 'assi', 'asse', 'assimo', 'aste', 'assero'].map((en) => stem + en);
+  return [
+    table(`Presente — ${display}`, HEAD6, [['ativo', ...pres]], undefined, SEC_IND),
+    table(`Imperfetto — ${display}`, HEAD6, [['ativo', ...imp]], undefined, SEC_IND),
+    table(`Passato remoto — ${display}`, HEAD6, [['ativo', ...pret]], undefined, SEC_IND),
+    table(
+      `Futuro / condizionale — ${display}`,
+      ['tempo', ...PERSONS],
+      [
+        ['futuro', ...fut],
+        ['condizionale', ...cond],
+      ],
+      undefined,
+      SEC_IND,
+    ),
+    table(
+      `Congiuntivo — ${display}`,
+      ['modo', ...PERSONS],
+      [
+        ['presente', ...subj],
+        ['imperfetto', ...impSubj],
+      ],
+      undefined,
+      SEC_SUBJ,
+    ),
+    table(
+      `Imperativo · forme nominali — ${display}`,
+      ['categoria', 'forma'],
+      [
+        ['imperativo', `${conj === 'are' ? pres[1].replace(/i$/, 'a') : pres[1]} / ${pres[4]}`],
+        ['infinito', display],
+        ['gerundio', stem + 'ando'],
+        ['participio', part],
+      ],
+      'Perfeitos com avere/essere + particípio.',
+      SEC_IMP,
+    ),
+  ];
+}
+
+function nounTables(word: string): { tables: MorphTable[]; notes: string[] } {
+  const low = word.toLowerCase();
+  let gender = 'masculino / feminino (ver dicionário)';
+  if (/(o|ore|iere|ale|ore)$/.test(low)) gender = 'masculino (provável)';
+  if (/(a|zione|sione|tà|tù|ice|ie)$/.test(low)) gender = 'feminino (provável)';
+  let plural = word + 'i';
+  if (low.endsWith('a')) plural = word.slice(0, -1) + 'e';
+  else if (low.endsWith('e')) plural = word.slice(0, -1) + 'i';
+  else if (low.endsWith('o')) plural = word.slice(0, -1) + 'i';
+  return {
+    tables: [
+      nounNumberTable({
+        word,
+        plural,
+        note: `Gênero: ${gender}.`,
+        section: SEC_NOUN,
+      }),
+    ],
+    notes: ['Plural: -o→-i (libro→libri), -a→-e (casa→case), -e→-i (cane→cani).'],
+  };
+}
+
+function adjectiveTables(word: string): MorphTable[] {
+  const low = word.toLowerCase();
+  let ms = word,
+    fs = word;
+  if (low.endsWith('o')) {
+    fs = word.slice(0, -1) + 'a';
+  } else if (low.endsWith('a')) {
+    ms = word.slice(0, -1) + 'o';
+    fs = word;
+  } else if (low.endsWith('e')) {
+    ms = word;
+    fs = word;
+  }
+  const mpl = ms.endsWith('o')
+    ? ms.slice(0, -1) + 'i'
+    : ms.endsWith('e')
+      ? ms.slice(0, -1) + 'i'
+      : ms + 'i';
+  const fpl = fs.endsWith('a')
+    ? fs.slice(0, -1) + 'e'
+    : fs.endsWith('e')
+      ? fs.slice(0, -1) + 'i'
+      : fs + 'i';
+  return [
+    adjectiveGenderTable({
+      word,
+      masc: ms,
+      fem: fs,
+      mpl,
+      fpl,
+      note: 'Grau: più/meno + adjetivo; superlativo il più…; migliore (melhor), peggiore (pior).',
+      section: SEC_ADJ,
+    }),
+  ];
+}
+
+export function analyzeItalianWord(input: string): ItalianAnalysis | null {
+  const word = input.trim().toLowerCase();
+  if (!word) return null;
+  if (FULL[word]) {
+    return {
+      lemma: word,
+      kind: 'verb-irregular',
+      stem: word,
+      conj: '—',
+      tables: fullTables(word, FULL[word]),
+      notes: FULL[word].notes,
+    };
+  }
+  const m = word.match(/^(.*?)(are|ere|ire)$/);
+  if (m && m[1].length >= 1) {
+    const [, stem, conj] = m;
+    // Compostos com prefixo herdam o paradigma do verbo-base (intraprendere → prendere)
+    const directSpec = STEM[word];
+    const compoundBase = !directSpec
+      ? Object.keys(STEM).find((k) => word.endsWith(k) && word.length > k.length + 1)
+      : undefined;
+    const spec = directSpec ?? (compoundBase ? STEM[compoundBase] : undefined);
+    if (spec) {
+      const compPfx = compoundBase ? word.slice(0, word.length - compoundBase.length) : '';
+      const adjSpec = compoundBase
+        ? {
+            ...spec,
+            pres: spec.pres.map((p) => `${compPfx}${p}`),
+            impStem: `${compPfx}${spec.impStem}`,
+            pretStem: `${compPfx}${spec.pretStem}`,
+            futStem: `${compPfx}${spec.futStem}`,
+            subjStem: spec.subjStem ? `${compPfx}${spec.subjStem}` : undefined,
+            imp2: spec.imp2 ? `${compPfx}${spec.imp2}` : undefined,
+            part: `${compPfx}${spec.part}`,
+            ger: spec.ger ? `${compPfx}${spec.ger}` : undefined,
+          }
+        : spec;
+      return {
+        lemma: word,
+        kind: 'verb-irregular',
+        stem,
+        conj,
+        tables: stemTables(word, adjSpec),
+        notes: [
+          compoundBase
+            ? `Verbo irregular composto de ${compoundBase}.`
+            : 'Verbo irregular de tema alternante.',
+        ],
+      };
+    }
+    return {
+      lemma: word,
+      kind: 'verb',
+      stem,
+      conj,
+      tables: regularTables(word, stem, conj),
+      notes: [
+        (ISC_VERBS.includes(word) ? 'Verbo em -ire com infixo -isc- (finisco, finisci…). ' : '') +
+          'Verbo regular.',
+      ],
+    };
+  }
+  if (
+    /^(il|lo|la|i|gli|le|un|uno|una|io|tu|lui|lei|esso|essa|noi|voi|loro|essi|esse|questo|quello|mio|tuo|suo|nostro|vostro|molto|tutto|ogni|alcuni|più|meno|bene|male|sì|no|e|o|ma|perché|se|che|chi|dove|quando|come|di|a|da|in|con|su|per|tra|fra|senza|non|mai|sempre|oggi|ieri|qui|qua|lì|là|davanti|indietro|sopra|sotto|dentro|fuori|subito|insieme)$/.test(
+      word,
+    ) ||
+    (word.endsWith('mente') && word.length > 6)
+  ) {
+    return invariantResult({
+      word,
+      note: 'Palavra invariável (advérbio, artigo, pronome, preposição ou conjunção).',
+      conj: '—',
+    });
+  }
+  const n = nounTables(word);
+  // Substantivos conhecidos que terminam em -e não são adjetivos ("carne"):
+  // a tabela de adjetivo vinha primeiro e o painel abria a leitura errada.
+  const FIXED_NOUNS = new Set(['carne', 'morte', 'vita', 'luce', 'fede', 'pane']);
+  if (/[oe]$/.test(word) && word.length > 3 && !FIXED_NOUNS.has(word)) {
+    return {
+      lemma: word,
+      kind: 'noun',
+      stem: word,
+      conj: '—',
+      tables: [...adjectiveTables(word), ...n.tables],
+      notes: [...n.notes, 'Forma pode ser adjetivo ou substantivo.'],
+    };
+  }
+  return { lemma: word, kind: 'noun', stem: word, conj: '—', tables: n.tables, notes: n.notes };
+}
+
+// ---- clíticos + índice forma→lema (irregulares: disse→dire, dimmelo→dire) ----
+const IT_CLIT = ['mi', 'ti', 'si', 'ci', 'vi', 'ne', 'lo', 'la', 'li', 'le', 'gli'];
+
+/** Tira até 2 clíticos do fim + variante sem duplicação (dimmelo → dimmi). */
+export function decliticizeIt(form: string): string[] {
+  return stripTrailingClitics(form, { clitics: IT_CLIT, undoubled: true });
+}
+
+const italianIdx = lazyLemmaIndex([...Object.keys(FULL), ...Object.keys(STEM)], (l) =>
+  analyzeItalianWord(l),
+);
+export const italianLemmaIndex = italianIdx;
+
+const isItVerb = (k: string) => k === 'verb' || k === 'verb-irregular';
+
+export function italianLemmaOfForm(form: string): string[] {
+  const surfaces = decliticizeIt(form);
+  const fromDict = surfaces
+    .map((s) => VERB_LEMMA_GENERATED.it?.[s.toLowerCase()])
+    .filter((l): l is string => !!l && /(are|ere|ire)$/.test(l));
+  return [
+    ...new Set([...fromDict, ...lemmaOfForm(italianIdx(), analyzeItalianWord, isItVerb, surfaces)]),
+  ];
+}

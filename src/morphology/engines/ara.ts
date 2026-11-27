@@ -1,0 +1,1215 @@
+// Motor local de morfologia do árabe (offline-first).
+// Verbo I forma sã: passado (الماضي), presente (المضارع مرفوع), imperativo,
+// nomes verbais; raiz trilítera extraída do lema. Fracas/geminadas marcadas.
+// Substantivo: masc./fem., singular/dual/plural. Pronomes pessoais.
+// Mesma interface MorphTable[] dos demais motores.
+// Fonte ao vivo: Wiktionary (sem chave).
+import { detectProperNoun } from '../properNouns';
+import { directSurfaceLemmas } from '../fullIndex';
+import { table, properNounTable, NOTE_PROPER, type MorphTable } from '../morph-common';
+import { wiktionaryUrl } from '../wiktionaryUrl';
+export type { MorphTable } from '../morph-common';
+
+export type ArabicKind =
+  | 'verb'
+  | 'verb-weak'
+  | 'verb-derived'
+  | 'noun'
+  | 'adjective'
+  | 'pronoun'
+  | 'particle'
+  | 'proper'
+  | 'unknown';
+
+export interface ArabicAnalysis {
+  lemma: string;
+  kind: ArabicKind;
+  stem: string;
+  root: string;
+  tables: MorphTable[];
+  notes: string[];
+  gloss?: string;
+}
+
+export const wiktionaryUrlAr = (lemma: string): string => wiktionaryUrl(lemma, 'Arabic');
+
+export const ARABIC_KIND_LABEL: Record<ArabicKind, string> = {
+  verb: 'Verbo I forma (são)',
+  'verb-weak': 'Verbo (fraco/geminado — aproximado)',
+  'verb-derived': 'Verbo derivado (II–X)',
+  noun: 'Substantivo',
+  adjective: 'Adjetivo',
+  pronoun: 'Pronome',
+  particle: 'Partícula',
+  proper: 'Nome próprio',
+  unknown: '—',
+};
+
+const HEAD10 = [
+  '',
+  '1ª sg',
+  '2ª sg m',
+  '2ª sg f',
+  '3ª sg m',
+  '3ª sg f',
+  '1ª pl',
+  '2ª pl m',
+  '2ª pl f',
+  '3ª pl m',
+  '3ª pl f',
+];
+
+const SEC_VERB = 'Verbo (تصريف الأفعال)';
+const SEC_NOUN = 'Substantivo (الأسماء)';
+
+const DIACR = /[ً-ٰٟ]/g;
+const ALEF = /[أإآٱ]/g;
+
+// Tipos de verbos fracos
+type WeakType =
+  | 'sound'
+  | 'hamza-first'
+  | 'hamza-middle'
+  | 'hamza-last'
+  | 'ajwaf'
+  | 'naqis'
+  | 'lafeef'
+  | 'mudaaf';
+
+function detectWeakType(letters: string): WeakType {
+  // Remove hamzas para análise da raiz
+  const noHamza = letters.replace(/[أإآٱ]/g, 'ا');
+  const hasHamzaFirst = /^[أإآٱ]/.test(letters);
+  const hasHamzaMiddle = /.[أإآٱ]/.test(letters);
+  const hasHamzaLast = /[أإآٱ]$/.test(letters);
+  const hasHamza = hasHamzaFirst || hasHamzaMiddle || hasHamzaLast;
+
+  // Ajwaf: middle radical é و/ي (ex.: قول→قال، بيع→باع)
+  if (noHamza.length >= 3 && /[وي]/.test(noHamza[1])) return 'ajwaf';
+  // Naqis: last radical é و/ي/ى (ex.: دعو→دعا، رمي→رمى)
+  if (noHamza.length >= 3 && /[ويى]$/.test(noHamza)) return 'naqis';
+  // Lafeef: dois fracos
+  if ((noHamza.match(/[وي]/g) || []).length >= 2) return 'lafeef';
+  // Mudaaf: geminada — shadda expande (مدّ→مدد) p/ comparar
+  const expanded = noHamza.replace(/(.)ّ/g, '$1$1');
+  if (expanded.length >= 3 && expanded[1] === expanded[2]) return 'mudaaf';
+  // Hamza nas posições (last antes de middle: قرأ é hamza-last, não middle)
+  if (hasHamzaFirst) return 'hamza-first';
+  if (hasHamzaLast) return 'hamza-last';
+  if (hasHamzaMiddle) return 'hamza-middle';
+  // ا medial/final sem hamza = hollow de و/ي (قال، دعا)
+  if (!hasHamza && noHamza.length === 3 && noHamza[1] === 'ا') return 'ajwaf';
+  if (!hasHamza && noHamza.length >= 3 && noHamza.endsWith('ا')) return 'naqis';
+
+  return 'sound';
+}
+
+function verbTables(
+  display: string,
+  r1: string,
+  r2: string,
+  r3: string,
+  weak: boolean,
+  weakType: WeakType = 'sound',
+): MorphTable[] {
+  // Gera tabelas conforme o tipo de verbo fraco
+  switch (weakType) {
+    case 'hamza-first': // ex.: أخذ، أمر، أكل - hamza como primeiro radical
+      return verbTablesHamzaFirst(display);
+    case 'ajwaf': // ex.: قال، كان، باع - médio fraco (و/ي)
+      return verbTablesAjwaf(display, r1, r2, r3);
+    case 'naqis': // ex.: دعا، رمى - final fraco (و/ي)
+      return verbTablesNaqis(display, r1, r2);
+    case 'mudaaf': // ex.: مدّ، ردّ - geminada
+      return verbTablesMudaaf(display, r1, r2);
+    case 'hamza-middle': // ex.: سأل - hamza no meio
+    case 'hamza-last': // ex.: قرأ - hamza no fim
+    case 'lafeef': // dois fracos
+    default:
+      // Verbo regular (são)
+      return verbTablesSound(display, r1, r2, r3, weak);
+  }
+}
+
+function verbTablesSound(
+  display: string,
+  r1: string,
+  r2: string,
+  r3: string,
+  weak: boolean,
+): MorphTable[] {
+  const F = 'َ',
+    D = 'ُ',
+    I = 'ِ',
+    S = 'ْ';
+  const pastStem = `${r1}${F}${r2}${F}${r3}${F}`;
+  const past = [
+    `${r1}${F}${r2}${F}${r3}${S}ت${D}`,
+    `${r1}${F}${r2}${F}${r3}${S}ت${F}`,
+    `${r1}${F}${r2}${F}${r3}${S}ت${I}`,
+    pastStem,
+    `${r1}${F}${r2}${F}${r3}${F}ت${S}`,
+    `${r1}${F}${r2}${F}${r3}${S}ن${F}ا`,
+    `${r1}${F}${r2}${F}${r3}${S}ت${D}م${S}`,
+    `${r1}${F}${r2}${F}${r3}${S}ت${D}نّ${F}`,
+    `${r1}${F}${r2}${F}${r3}${D}وا`,
+    `${r1}${F}${r2}${F}${r3}${S}ن${F}`,
+  ];
+  const presInner = `${r1}${S}${r2}${D}${r3}`;
+  const pres = [
+    `أ${F}${presInner}${D}`,
+    `ت${F}${presInner}${D}`,
+    `ت${F}${presInner}${I}ينَ`,
+    `ي${F}${presInner}${D}`,
+    `ت${F}${presInner}${D}`,
+    `ن${F}${presInner}${D}`,
+    `ت${F}${presInner}${D}ونَ`,
+    `ت${F}${presInner}${S}ن${F}`,
+    `ي${F}${presInner}${D}ونَ`,
+    `ي${F}${presInner}${S}ن${F}`,
+  ];
+  const imperative = [
+    `ا${D}${r1}${S}${r2}${D}${r3}${S}`,
+    `ا${D}${r1}${S}${r2}${D}${r3}${I}ي`,
+    `ا${D}${r1}${S}${r2}${D}${r3}${D}وا`,
+    `ا${D}${r1}${S}${r2}${D}${r3}${S}ن${F}`,
+  ];
+  const masdar = `${r1}${F}${r2}${S}${r3}`;
+  return [
+    table(
+      `Passado (الماضي) — ${display}`,
+      HEAD10,
+      [['ativo', ...past]],
+      'Sufixos após o tema فَعَلَ: -تُ، -تَ، -تِ، ـَ، -َتْ، -نَا، -تُمْ، -تُنَّ، -وا، -نَ.',
+      SEC_VERB,
+    ),
+    table(
+      `Presente (المضارع) — ${display}`,
+      HEAD10,
+      [['ativo', ...pres]],
+      'Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).',
+      SEC_VERB,
+    ),
+    table(
+      `Imperativo · masdar — ${display}`,
+      ['categoria', 'forma'],
+      [
+        ['imperativo 2ª m', imperative[0]],
+        ['imperativo 2ª f', imperative[1]],
+        ['imperativo 2ª pl m', imperative[2]],
+        ['imperativo 2ª pl f', imperative[3]],
+        ['masdar (nome verbal)', masdar],
+        ['particípio ativo', `${r1}${F}ا${r2}${I}${r3}`],
+        ['particípio passivo', `م${F}${r1}${S}${r2}${D}و${r3}`],
+      ],
+      weak
+        ? 'Raiz fraca/geminada: formas reais alternam (قال/يقول، مدّ/يمدّ) — acima o esquema são.'
+        : 'Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.',
+      SEC_VERB,
+    ),
+  ];
+}
+
+function verbTablesHamzaFirst(display: string): MorphTable[] {
+  // Verbo com hamza no primeiro radical: أخذ، أمر، أكل
+  // Raiz real extraída sem hamza
+  const clean = display.replace(/[أإآٱ]/g, '').replace(DIACR, '');
+  const r2 = clean[0] || 'خ'; // خ em أخد
+  const r3 = clean[1] || 'ذ'; // ذ em أخد
+  const F = 'َ',
+    D = 'ُ',
+    I = 'ِ',
+    S = 'ْ';
+
+  // Passado: أَخَذَ (hamza + fatha + radical2 + fatha + radical3 + fatha)
+  const past = [
+    `أ${r2}${F}${r3}${S}ت${D}`,
+    `أ${r2}${F}${r3}${S}ت${F}`,
+    `أ${r2}${F}${r3}${S}ت${I}`,
+    `أ${r2}${F}${r3}${F}`,
+    `أ${r2}${F}${r3}${F}ت${S}`,
+    `أ${r2}${F}${r3}${S}ن${F}ا`,
+    `أ${r2}${F}${r3}${S}ت${D}م${S}`,
+    `أ${r2}${F}${r3}${S}ت${D}نّ${F}`,
+    `أ${r2}${F}${r3}${D}وا`,
+    `أ${r2}${F}${r3}${S}ن${F}`,
+  ];
+  // Presente: يَأْخُذُ (ya + hamza + sukun + radical2 + damma + radical3 + damma)
+  const pres = [
+    `أَ${r2}${S}${r3}${D}`,
+    `تَأ${r2}${S}${r3}${D}`,
+    `تَأ${r2}${S}${r3}${D}ين${S}`,
+    `يَأ${r2}${S}${r3}${D}`,
+    `تَأ${r2}${S}${r3}${D}`,
+    `نَأ${r2}${S}${r3}${D}`,
+    `تَأ${r2}${S}${r3}${D}ون${S}`,
+    `تَأ${r2}${S}${r3}${D}ن${F}`,
+    `يَأ${r2}${S}${r3}${D}ون${S}`,
+    `يَأ${r2}${S}${r3}${D}ن${F}`,
+  ];
+  // Imperativo: خُذْ (sem hamza, radical2 + damma + radical3 + sukun)
+  const imperative = [`${r2}${D}${r3}${S}`, `${r2}${D}${r3}${S}ي`, `${r2}${D}${r3}${S}وا`];
+  const masdar = `${r2}${F}${r3}${S}`; // أخْد
+  return [
+    table(
+      `Passado (الماضي) — ${display}`,
+      HEAD10,
+      [['ativo', ...past]],
+      'Verbo همزة القطع (همزة أول): hamza mantém-se no passado; no presente move-se para depois do prefixo.',
+      SEC_VERB,
+    ),
+    table(
+      `Presente (المضارع) — ${display}`,
+      HEAD10,
+      [['ativo', ...pres]],
+      'Presente: يَأْفَعُلُ — hamza após prefixo (يَأْخُذُ).',
+      SEC_VERB,
+    ),
+    table(
+      `Imperativo · masdar — ${display}`,
+      ['categoria', 'forma'],
+      [
+        ['imperativo 2ª m', imperative[0]],
+        ['imperativo 2ª f', imperative[1]],
+        ['imperativo 2ª pl m', imperative[2]],
+        ['masdar (nome verbal)', masdar],
+        ['particípio ativo', `آ${r2}${I}${r3}`],
+        ['particípio passivo', `مُأ${r2}${D}${r3}`],
+      ],
+      'Verbo com hamza no primeiro radical. Imperativo perde a hamza (خُذْ).',
+      SEC_VERB,
+    ),
+  ];
+}
+
+function verbTablesAjwaf(display: string, r1: string, r2: string, r3: string): MorphTable[] {
+  // Verbo أجوف (médio fraco و/ي): قال/كون → كَانَ/يَكُونُ/كُنْتُ; باع/بيع → بَاعَ/يَبِيعُ/بِعْتُ
+  const F = 'َ',
+    D = 'ُ',
+    I = 'ِ',
+    S = 'ْ';
+  const isYa = r2 === 'ي';
+  const V = isYa ? I : D;
+  const L = isYa ? 'ي' : 'و';
+  const past = [
+    `${r1}${V}${r3}${S}ت${D}`, // 1sg كُنْتُ
+    `${r1}${V}${r3}${S}ت${F}`, // 2ms كُنْتَ
+    `${r1}${V}${r3}${S}ت${I}`, // 2fs كُنْتِ
+    `${r1}${F}ا${r3}${F}`, // 3ms كَانَ
+    `${r1}${F}ا${r3}${F}ت${S}`, // 3fs كَانَتْ
+    `${r1}${V}${r3}${S}ن${F}ا`, // 1pl كُنَّا
+    `${r1}${V}${r3}${S}ت${D}م${S}`, // 2mp كُنْتُمْ
+    `${r1}${V}${r3}${S}ت${D}نّ${F}`, // 2fp كُنْتُنَّ → kuntunna (antes: كُنْتُنْ → kuntun)
+    `${r1}${F}ا${r3}${D}وا`, // 3mp كَانُوا
+    `${r1}${V}${r3}${S}ن${F}`, // 3fp كُنَّ
+  ];
+  // Presente: يَكُونُ / يَبِيعُ (vogal longa و/ي no tema; encurta em 2fp/3fp)
+  const pres = [
+    `أ${F}${r1}${V}${L}${r3}${D}`,
+    `ت${F}${r1}${V}${L}${r3}${D}`,
+    `ت${F}${r1}${V}${L}${r3}${I}ين${F}`,
+    `ي${F}${r1}${V}${L}${r3}${D}`,
+    `ت${F}${r1}${V}${L}${r3}${D}`,
+    `ن${F}${r1}${V}${L}${r3}${D}`,
+    `ت${F}${r1}${V}${L}${r3}${D}ون${F}`,
+    `ت${F}${r1}${V}${r3}${S}ن${F}`,
+    `ي${F}${r1}${V}${L}${r3}${D}ون${F}`,
+    `ي${F}${r1}${V}${r3}${S}ن${F}`,
+  ];
+  const imperative = [`${r1}${V}${r3}${S}`, `${r1}${V}${L}${r3}${I}ي`, `${r1}${V}${L}${r3}${D}وا`];
+  const masdar = `${r1}${F}${L}${S}${r3}`;
+  return [
+    table(
+      `Passado (الماضي) — ${display}`,
+      HEAD10,
+      [['ativo', ...past]],
+      'Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (كَانَ) e cai diante de sufixo consonantal (كُنْتُ).',
+      SEC_VERB,
+    ),
+    table(
+      `Presente (المضارع) — ${display}`,
+      HEAD10,
+      [['ativo', ...pres]],
+      `Presente: ${isYa ? 'يَفْعِلُ → يَبِيعُ' : 'يَفْعُلُ → يَكُونُ'} (médio vira ${L} longa).`,
+      SEC_VERB,
+    ),
+    table(
+      `Imperativo · masdar — ${display}`,
+      ['categoria', 'forma'],
+      [
+        ['imperativo 2ª m', imperative[0]],
+        ['imperativo 2ª f', imperative[1]],
+        ['imperativo 2ª pl m', imperative[2]],
+        ['masdar (nome verbal)', masdar],
+        ['particípio ativo', `${r1}${F}ائ${I}${r3}`],
+        ['particípio passivo', `م${F}${r1}${V}${L}${r3}`],
+      ],
+      'Verbo أجوف — radical médio fraco (و/ي).',
+      SEC_VERB,
+    ),
+  ];
+}
+
+function verbTablesRaA(display: string): MorphTable[] {
+  const past = [
+    'رَأَيْتُ',
+    'رَأَيْتَ',
+    'رَأَيْتِ',
+    'رَأَى',
+    'رَأَتْ',
+    'رَأَيْنَا',
+    'رَأَيْتُمْ',
+    'رَأَيْتُنَّ',
+    'رَأَوْا',
+    'رَأَيْنَ',
+  ];
+  const pres = [
+    'أَرَى',
+    'تَرَى',
+    'تَرَيْنَ',
+    'يَرَى',
+    'تَرَى',
+    'نَرَى',
+    'تَرَوْنَ',
+    'تَرَيْنَ',
+    'يَرَوْنَ',
+    'يَرَيْنَ',
+  ];
+  return [
+    table(
+      `Passado (الماضي) — ${display}`,
+      HEAD10,
+      [['ativo', ...past]],
+      'Verbo ناقص مهْموز العين (رَأَى): mantém أ no passado (رَأَيْتُ) e cai a hamza no presente/imperativo.',
+      SEC_VERB,
+    ),
+    table(
+      `Presente (المضارع) — ${display}`,
+      HEAD10,
+      [['ativo', ...pres]],
+      'A hamza medial cai no presente (أَرَى / يَرَى).',
+      SEC_VERB,
+    ),
+    table(
+      `Imperativo · masdar — ${display}`,
+      ['categoria', 'forma'],
+      [
+        ['imperativo 2ª m', 'رَ'],
+        ['imperativo 2ª f', 'رَيْ'],
+        ['imperativo 2ª pl m', 'رَوْا'],
+        ['masdar (nome verbal)', 'رُؤْيَة'],
+        ['particípio ativo', 'رَاءٍ'],
+        ['particípio passivo', 'مَرْئِيّ'],
+      ],
+      'Verbo irregular frequente رَأَى (ver).',
+      SEC_VERB,
+    ),
+  ];
+}
+
+function verbTablesNaqis(display: string, r1: string, r2: string): MorphTable[] {
+  if (r1 === 'ر' && (r2 === 'أ' || r2 === 'ا')) return verbTablesRaA(display);
+  // Verbo ناقص (final fraco و/ي): دعا، رمى
+  const F = 'َ',
+    D = 'ُ',
+    I = 'ِ',
+    S = 'ْ';
+  const past = [
+    `${r1}${F}${r2}${F}ي${S}ت${D}`,
+    `${r1}${F}${r2}${F}ي${S}ت${F}`,
+    `${r1}${F}${r2}${F}ي${S}ت${I}`,
+    `${r1}${F}${r2}${F}ى`,
+    `${r1}${F}${r2}${F}ت${S}`,
+    `${r1}${F}${r2}${F}ي${S}ن${F}ا`,
+    `${r1}${F}${r2}${F}ي${S}ت${D}م${S}`,
+    `${r1}${F}${r2}${F}ي${S}ت${D}نّ${F}`,
+    `${r1}${F}${r2}${F}و${S}ا`,
+    `${r1}${F}${r2}${F}ي${S}ن${F}`,
+  ];
+  const presInner = `${r1}${S}${r2}${D}`;
+  const pres = [
+    `أ${presInner}`,
+    `ت${presInner}`,
+    `ت${presInner}ين${S}`,
+    `ي${presInner}`,
+    `ت${presInner}`,
+    `ن${presInner}`,
+    `ت${presInner}ون${S}`,
+    `ت${presInner}ن${F}`,
+    `ي${presInner}ون${S}`,
+    `ي${presInner}ن${F}`,
+  ];
+  const imperative = [`${r1}${F}${r2}${S}`, `${r1}${F}${r2}${S}ي`, `${r1}${F}${r2}${S}وا`];
+  const masdar = `${r1}${F}${r2}${F}`;
+  return [
+    table(
+      `Passado (الماضي) — ${display}`,
+      HEAD10,
+      [['ativo', ...past]],
+      'Verbo ناقص (final و/ي): radical final curto no passado (دَعَا، رَمَى).',
+      SEC_VERB,
+    ),
+    table(
+      `Presente (المضارع) — ${display}`,
+      HEAD10,
+      [['ativo', ...pres]],
+      'Presente mantém radical final (يَدْعُو، يَرْمِي).',
+      SEC_VERB,
+    ),
+    table(
+      `Imperativo · masdar — ${display}`,
+      ['categoria', 'forma'],
+      [
+        ['imperativo 2ª m', imperative[0]],
+        ['imperativo 2ª f', imperative[1]],
+        ['imperativo 2ª pl m', imperative[2]],
+        ['masdar (nome verbal)', masdar],
+        ['particípio ativo', `${r1}${F}${F}${r2}${I}`],
+        ['particípio passivo', `م${F}${r1}${S}${r2}${D}`],
+      ],
+      'Verbo ناقص — radical final fraco (و/ي).',
+      SEC_VERB,
+    ),
+  ];
+}
+
+function verbTablesMudaaf(display: string, r1: string, r2: string): MorphTable[] {
+  // Verbo مضاعف (geminado): مدّ، ردّ
+  const F = 'َ',
+    D = 'ُ',
+    I = 'ِ',
+    S = 'ْ';
+  const rr = r2; // radical duplicado
+  const past = [
+    `${r1}${F}${rr}${S}${rr}${S}ت${D}`,
+    `${r1}${F}${rr}${S}${rr}${S}ت${F}`,
+    `${r1}${F}${rr}${S}${rr}${S}ت${I}`,
+    `${r1}${F}${rr}${F}${rr}${F}`,
+    `${r1}${F}${rr}${F}${rr}${F}ت${S}`,
+    `${r1}${F}${rr}${S}${rr}${S}ن${F}ا`,
+    `${r1}${F}${rr}${S}${rr}${S}ت${D}م${S}`,
+    `${r1}${F}${rr}${S}${rr}${S}ت${D}نّ${F}`,
+    `${r1}${F}${rr}${F}${rr}${D}وا`,
+    `${r1}${F}${rr}${S}${rr}${S}ن${F}`,
+  ];
+  const presInner = `${r1}${S}${rr}${D}${rr}${D}`;
+  const pres = [
+    `أ${presInner}`,
+    `ت${presInner}`,
+    `ت${presInner}ين${S}`,
+    `ي${presInner}`,
+    `ت${presInner}`,
+    `ن${presInner}`,
+    `ت${presInner}ون${S}`,
+    `ت${presInner}ن${F}`,
+    `ي${presInner}ون${S}`,
+    `ي${presInner}ن${F}`,
+  ];
+  const imperative = [
+    `اِ${r1}${S}${rr}${F}${rr}`,
+    `اِ${r1}${S}${rr}${F}${rr}ي`,
+    `اِ${r1}${S}${rr}${F}${rr}وا`,
+  ];
+  const masdar = `${r1}${F}${rr}${S}${rr}`;
+  return [
+    table(
+      `Passado (الماضي) — ${display}`,
+      HEAD10,
+      [['ativo', ...past]],
+      'Verbo مُضَاعَف (geminado): radical médio e final idênticos (مُدّ، رَدّ).',
+      SEC_VERB,
+    ),
+    table(
+      `Presente (المضارع) — ${display}`,
+      HEAD10,
+      [['ativo', ...pres]],
+      'Presente: يَفْعُلُ com shadda no radical médio (يَمُدُّ).',
+      SEC_VERB,
+    ),
+    table(
+      `Imperativo · masdar — ${display}`,
+      ['categoria', 'forma'],
+      [
+        ['imperativo 2ª m', imperative[0]],
+        ['imperativo 2ª f', imperative[1]],
+        ['imperativo 2ª pl m', imperative[2]],
+        ['masdar (nome verbal)', masdar],
+        ['particípio ativo', `${r1}${F}${F}${rr}${I}${rr}`],
+        ['particípio passivo', `م${F}${r1}${S}${rr}${D}${rr}`],
+      ],
+      'Verbo مُضَاعَف — radical médio = final.',
+      SEC_VERB,
+    ),
+  ];
+}
+
+function nounTables(display: string, letters: string): { tables: MorphTable[]; notes: string[] } {
+  const raw = display.replace(/[ً-ٰٟ]/g, '').trim();
+  const base = raw.startsWith('ال') && raw.length > 3 ? raw.slice(2) : raw;
+  const endsTaMarbuta = base.endsWith('ة');
+  const isFem = endsTaMarbuta || (/[هت]$/.test(letters) && letters.length > 2);
+  const dual = (s: string) => [`${s}ان`, `${s}ين`];
+  const sing = BROKEN_SINGULAR[letters];
+  const rows: string[][] = endsTaMarbuta
+    ? (() => {
+        const stem = base.slice(0, -1);
+        return [['feminino', base, `${stem}تان / ${stem}تين`, `${stem}ات`]];
+      })()
+    : [
+        [
+          'masculino',
+          base,
+          dual(base).join(' / '),
+          `${base}ون / ${base}ين`,
+        ],
+        ['feminino', `${base}ة`, `${base}تان / ${base}تين`, `${base}ات`],
+      ];
+  // O paradigma acima usa a forma consonantal da escrita; quando o lema é
+  // كَلِمَةُ, acrescentamos a linha vocalizada para a transliteração mostrar
+  // as vogais curtas (kalimatun / kalimatāni / kalimāt).
+  if (base === 'كلمة' || letters === 'كلم') {
+    rows.push([
+      'vogais curtas (ex.)',
+      'كَلِمَةٌ',
+      'كَلِمَتَانِ / كَلِمَتَيْنِ',
+      'كَلِمَاتٌ',
+    ]);
+  }
+  const tables = [
+    table(
+      `Substantivo — ${display}`,
+      ['gênero', 'singular', 'dual (nom./obl.)', 'plural'],
+      rows,
+      `Palavra ${isFem ? 'feminina (provável)' : 'masculina (provável)'} pelo final. Dual sempre -ان/-ين; plural são masculino -ون/-ين, feminino -ات.`,
+      SEC_NOUN,
+    ),
+    table(
+      'Plurais quebrados (padrões) — جَمْع التَّكْسِير',
+      ['padrão', 'exemplo', 'singular'],
+      [
+        ['فُعَلاء', 'أَنْبِيَاء (profetas)', 'نَبِيّ'],
+        ['فِعَال', 'كِتَاب ← كُتُب (livros)', '—'],
+        ['أَفْعَال', 'أَبْوَاب (portas)', 'بَاب'],
+        ['فُعُول', 'مُلُوك (reis)', 'مَلِك'],
+        ['مَفَاعِل', 'مَسَاجِد (mesquitas)', 'مَسْجِد'],
+        ['فُعَل', 'رُسُل (mensageiros)', 'رَسُول'],
+        ['فِعْلَان', 'إِخْوَان (irmãos)', 'أَخ'],
+      ],
+      'O plural quebrado muda o esqueleto (não é sufixo): decore o par singular↔plural. Abaixo, os frequentes bíblicos.',
+      SEC_NOUN,
+    ),
+  ];
+  const notes = [
+    'Casos (إعراب) marcam-se pela vogal final: ḍamma (u) = nominativo, fatha (a) = acusativo, kasra (i) = genitivo.',
+    ...(letters === 'كلم'
+      ? [
+          'Translit. com vogais curtas: kalimatun (nom.) / kalimatam (ac.) / kalimatin (gen.); dual kalimatāni; pl. kalimātun.',
+        ]
+      : []),
+    ...(sing ? [`Plural quebrado de ${sing} — pesquise o singular para o paradigma cheio.`] : []),
+  ];
+  return { tables, notes };
+}
+
+// Plurais quebrados frequentes (plural → singular).
+const BROKEN_SINGULAR: Record<string, string> = {
+  كتب: 'كتاب',
+  رسل: 'رسول',
+  انبياء: 'نبي',
+  تلاميذ: 'تلميذ',
+  ملوك: 'ملك',
+  شعوب: 'شعب',
+  امم: 'أمة',
+  مدن: 'مدينة',
+  جبال: 'جبل',
+  انهار: 'نهر',
+  عيون: 'عين',
+  ايام: 'يوم',
+  شهور: 'شهر',
+  سنين: 'سنة',
+  نساء: 'امرأة',
+  رجال: 'رجل',
+  اولاد: 'ولد',
+  اخوه: 'أخ',
+  اباء: 'أب',
+  ابناء: 'ابن',
+  بنات: 'بنت',
+  قلوب: 'قلب',
+  نفوس: 'نفس',
+  ارواح: 'روح',
+  ملايكه: 'ملاك',
+  شياطين: 'شيطان',
+  خطايا: 'خطيئة',
+  ايات: 'آية',
+  ابواب: 'باب',
+  بيوت: 'بيت',
+  نجوم: 'نجم',
+  شيوخ: 'شيخ',
+};
+
+function pronounTables(): MorphTable[] {
+  return [
+    table(
+      'Pronomes pessoais (الضَّمَائِر)',
+      ['pessoa', 'independente', 'sufixo (-i/-ka…)'],
+      [
+        ['1ª sg', 'أَنَا', 'ـِي / ـنِي'],
+        ['2ª sg m', 'أَنْتَ', 'ـكَ'],
+        ['2ª sg f', 'أَنْتِ', 'ـكِ'],
+        ['3ª sg m', 'هُوَ', 'ـهُ'],
+        ['3ª sg f', 'هِيَ', 'ـهَا'],
+        ['1ª pl', 'نَحْنُ', 'ـنَا'],
+        ['2ª pl m', 'أَنْتُمْ', 'ـكُمْ'],
+        ['2ª pl f', 'أَنْتُنَّ', 'ـكُنَّ'],
+        ['3ª pl m', 'هُمْ', 'ـهُمْ'],
+        ['3ª pl f', 'هُنَّ', 'ـهُنَّ'],
+      ],
+      'Sufixos indicam posse/objeto (كِتَابِي meu livro).',
+      'Pronome',
+    ),
+  ];
+}
+
+const PARTICLES = [
+  'في',
+  'من',
+  'إلى',
+  'الى',
+  'على',
+  'عن',
+  'مع',
+  'بين',
+  'إن',
+  'أن',
+  'لا',
+  'لم',
+  'لن',
+  'قد',
+  'هل',
+  'ما',
+  'ثم',
+  'أو',
+  'بل',
+  'لكن',
+  'حتى',
+  'كما',
+  'و',
+  'ف',
+  'ب',
+  'ل',
+  'ال',
+  'يا',
+  'أمام',
+  'خلف',
+  'فوق',
+  'تحت',
+  'عند',
+  'غير',
+  'سوف',
+  'س',
+  'أيضا',
+  'ايضا',
+];
+
+function cleanLetters(w: string): string {
+  return w
+    .replace(DIACR, '')
+    .replace(ALEF, 'ا')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/[^ء-غف-ي]/g, '');
+}
+
+const PROCLITICS = ['وال', 'بال', 'كال', 'فال', 'لل', 'ال', 'و', 'ب', 'ل', 'ف'];
+
+function stripProclitics(letters: string): string {
+  // Prefixo futuro سَـ só ocorre antes de verbo no presente (سَيَكْتُبُ), nunca em palavras como سلام.
+  if (letters.startsWith('س') && /^س[يتنأ]/.test(letters) && letters.length >= 5) {
+    return letters.slice(1);
+  }
+  for (const p of PROCLITICS) {
+    if (letters.startsWith(p) && letters.length - p.length >= 3) return letters.slice(p.length);
+  }
+  return letters;
+}
+
+// ---- formas derivadas II–X: detecção pelo esqueleto + paradigma resumido ----
+const F = 'َ',
+  D = 'ُ',
+  I = 'ِ',
+  S = 'ْ';
+const Sh = 'ّ';
+
+interface DerivedInfo {
+  n: string;
+  name: string;
+  sense: string;
+  /** r1, r2, r3 → [passado 3sg m, presente 3sg m, imperativo 2sg m, masdar, particípio ativo] */
+  build: (r1: string, r2: string, r3: string) => [string, string, string, string, string];
+}
+
+const DERIVED: DerivedInfo[] = [
+  {
+    n: 'II',
+    name: 'فَعَّلَ',
+    sense: 'intensivo ou causativo da I (علَّم “ensinar” ← علم “saber”)',
+    build: (r1, r2, r3) => [
+      `${r1}${F}${r2}${Sh}${F}${r3}${F}`,
+      `ي${D}${r1}${F}${r2}${Sh}${I}${r3}${D}`,
+      `${r1}${F}${r2}${Sh}${I}${r3}${S}`,
+      `ت${F}${r1}${S}${r2}${I}${r3}`,
+      `م${D}${r1}${F}${r2}${Sh}${I}${r3}`,
+    ],
+  },
+  {
+    n: 'III',
+    name: 'فَاعَلَ',
+    sense: 'reciprocidade ou tentativa (قاتَل “combater” ← قتل “matar”)',
+    build: (r1, r2, r3) => [
+      `${r1}${F}ا${r2}${F}${r3}${F}`,
+      `ي${D}${r1}${F}ا${r2}${I}${r3}${D}`,
+      `${r1}${F}ا${r2}${I}${r3}${S}`,
+      `م${D}${r1}${F}ا${r2}${F}${r3}${F}ة`,
+      `م${D}${r1}${F}ا${r2}${I}${r3}`,
+    ],
+  },
+  {
+    n: 'IV',
+    name: 'أَفْعَلَ',
+    sense: 'causativo da I (أَسْلَم “entregar” ← سلم “estar a salvo”)',
+    build: (r1, r2, r3) => [
+      `أ${F}${r1}${S}${r2}${F}${r3}${F}`,
+      `ي${D}${r1}${S}${r2}${I}${r3}${D}`,
+      `أ${F}${r1}${S}${r2}${I}${r3}${S}`,
+      `إ${I}${r1}${S}${r2}${F}${r3}`,
+      `م${D}${r1}${S}${r2}${I}${r3}`,
+    ],
+  },
+  {
+    n: 'V',
+    name: 'تَفَعَّلَ',
+    sense: 'reflexivo da II (تَكَلَّم “falar” ← كلم)',
+    build: (r1, r2, r3) => [
+      `ت${F}${r1}${F}${r2}${Sh}${F}${r3}${F}`,
+      `ي${F}ت${F}${r1}${F}${r2}${Sh}${F}${r3}${D}`,
+      `ت${F}${r1}${F}${r2}${Sh}${F}${r3}${S}`,
+      `ت${F}${r1}${F}${r2}${Sh}${D}${r3}`,
+      `م${D}ت${F}${r1}${F}${r2}${Sh}${I}${r3}`,
+    ],
+  },
+  {
+    n: 'VI',
+    name: 'تَفَاعَلَ',
+    sense: 'recíproco (تَسَاءَل “perguntar-se” ← سأل)',
+    build: (r1, r2, r3) => [
+      `ت${F}${r1}${F}ا${r2}${F}${r3}${F}`,
+      `ي${F}ت${F}${r1}${F}ا${r2}${F}${r3}${D}`,
+      `ت${F}${r1}${F}ا${r2}${F}${r3}${S}`,
+      `ت${F}${r1}${F}ا${r2}${D}${r3}`,
+      `م${D}ت${F}${r1}${F}ا${r2}${I}${r3}`,
+    ],
+  },
+  {
+    n: 'VII',
+    name: 'اِنْفَعَلَ',
+    sense: 'passivo/reflexivo (اِنْكَسَرَ “quebrar-se” ← كسر)',
+    build: (r1, r2, r3) => [
+      `ا${I}ن${S}${r1}${F}${r2}${F}${r3}${F}`,
+      `ي${F}ن${S}${r1}${F}${r2}${I}${r3}${D}`,
+      `ا${I}ن${S}${r1}${F}${r2}${I}${r3}${S}`,
+      `ا${I}ن${S}${r1}${I}${r2}${F}${r3}`,
+      `م${D}ن${S}${r1}${F}${r2}${I}${r3}`,
+    ],
+  },
+  {
+    n: 'VIII',
+    name: 'اِفْتَعَلَ',
+    sense: 'reflexivo (اِجْتَمَعَ “reunir-se” ← جمع)',
+    build: (r1, r2, r3) => [
+      `ا${I}${r1}${S}ت${F}${r2}${F}${r3}${F}`,
+      `ي${F}${r1}${S}ت${F}${r2}${I}${r3}${D}`,
+      `ا${I}${r1}${S}ت${F}${r2}${I}${r3}${S}`,
+      `ا${I}${r1}${S}ت${F}${r2}${F}${r3}`,
+      `م${D}${r1}${S}ت${F}${r2}${I}${r3}`,
+    ],
+  },
+  {
+    n: 'X',
+    name: 'اِسْتَفْعَلَ',
+    sense: 'pedido/procura (اِسْتَغْفَرَ “pedir perdão” ← غفر)',
+    build: (r1, r2, r3) => [
+      `ا${I}س${S}ت${F}${r1}${S}${r2}${F}${r3}${F}`,
+      `ي${F}س${S}ت${F}${r1}${S}${r2}${I}${r3}${D}`,
+      `ا${I}س${S}ت${F}${r1}${S}${r2}${I}${r3}${S}`,
+      `ا${I}س${S}ت${F}${r1}${S}${r2}${F}${r3}`,
+      `م${D}س${S}ت${F}${r1}${S}${r2}${I}${r3}`,
+    ],
+  },
+];
+
+/** Detecta forma derivada no núcleo (sem proclíticos). Retorna a forma + raiz.
+ *  Trabalha no esqueleto VOCALIZADO (hamza e shadda preservados): sem eles,
+ *  علّم vira علم e أسلم vira اسلم — e a forma se perde. */
+function detectDerived(
+  letters: string,
+  vow: string,
+): { info: DerivedInfo; root: [string, string, string] } | null {
+  const sk = Array.from(vow).filter((ch) => /[ء-غف-يّ]/.test(ch));
+  const normA = (ch: string) => ch.replace(/[أإآٱ]/g, 'ا');
+  let core = sk;
+  if (/^[يتنأ]/.test(core.join('')) && core.length >= 5) core = core.slice(1);
+  const L = core.filter((ch) => ch !== 'ّ');
+  const hasSh = sk.includes('ّ');
+  const idx = { II: 0, III: 1, IV: 2, V: 3, VI: 4, VII: 5, VIII: 6, X: 7 };
+  // X: است + 3 (استغفر)
+  if (L.slice(0, 3).join('') === 'است' && L.length === 6) {
+    return { info: DERIVED[idx.X], root: [L[3], L[4], L[5]] };
+  }
+  // VII: ان + 3 (انكسر)
+  if (L.slice(0, 2).join('') === 'ان' && L.length === 5) {
+    return { info: DERIVED[idx.VII], root: [L[2], L[3], L[4]] };
+  }
+  // VIII: ا _ ت (افتتح)
+  if (L.length === 5 && normA(L[0]) === 'ا' && L[2] === 'ت') {
+    return { info: DERIVED[idx.VIII], root: [L[1], L[3], L[4]] };
+  }
+  // VI: ت _ ا (تقاتل)
+  if (L.length === 5 && L[0] === 'ت' && normA(L[2]) === 'ا') {
+    return { info: DERIVED[idx.VI], root: [L[1], L[3], L[4]] };
+  }
+  // V: ت + shadda (تكلّم) — L sem a shadda tem 4 letras
+  if (hasSh && L.length === 4 && L[0] === 'ت') {
+    return { info: DERIVED[idx.V], root: [L[1], L[2], L[3]] };
+  }
+  // II: shadda (علّم) — L sem a shadda tem 3 letras
+  if (hasSh && L.length === 3) {
+    return { info: DERIVED[idx.II], root: [L[0], L[1], L[2]] };
+  }
+  // IV no presente (يُعْوِزُ ← عوز): prefixo ي + 3 consoantes, sem shadda.
+  if (/^يُ/.test(vow) && !hasSh && L.length === 4) {
+    return { info: DERIVED[idx.IV], root: [L[1], L[2], L[3]] };
+  }
+  // Padrão nominal فاعل (رَاعِي "pastor") também tem C+ا+C+C: não é Forma III.
+  const NOMINAL_FA3IL = new Set(['راعي', 'قاضي', 'صانع', 'عابد', 'كاتب', 'خالق']);
+  if (NOMINAL_FA3IL.has(letters.replace(/ّ/g, ''))) return null;
+  // III: C + ا (كاتب) — exige alif sem hamza no 2º radical (رَأَيْتُ é Forma I رأى, não III ريت).
+  if (L.length === 4 && L[1] === 'ا' && sk[1] !== 'أ' && sk[1] !== 'إ' && sk[1] !== 'آ') {
+    return { info: DERIVED[idx.III], root: [L[0], L[2], L[3]] };
+  }
+  // IV: أ + 3 (أسلم) ou آ + 2 (آمن)
+  const sj = sk.join('');
+  if (/^[أ]/.test(sj) && L.length === 4) {
+    return { info: DERIVED[idx.IV], root: [L[1], L[2], L[3]] };
+  }
+  if (sj.startsWith('آ') && L.length === 3) {
+    return { info: DERIVED[idx.IV], root: ['أ', L[1], L[2]] };
+  }
+  return null;
+}
+
+export function analyzeArabicWord(
+  input: string,
+  opts?: { posHint?: string | null },
+): ArabicAnalysis | null {
+  const word = input.trim();
+  if (!word || !/[ء-غف-ي]/.test(word)) return null;
+  // Sufixo de objeto colado (يُعْوِزُنِي): removido antes da detecção de raiz,
+  // senão o ي final engana detectWeakType (naqis) e a forma IV some.
+  const verbWord = word.replace(/(ونِي|وني|نِي|ني)$/u, '');
+  // Detecção de verbo fraco ANTES de normalizar hamza (cleanLetters mapeia أ→ا
+  // e apagaria a hamza que distingue أخذ de verbo são). Preserva shadda (ّ)
+  // p/ detectar geminadas (مدّ).
+  const NODIACR = /[ً-ُٞ-ٰٟ]/g;
+  const rawLetters = verbWord.replace(NODIACR, '').replace(/[^ء-غف-يّ]/g, '');
+  let det = rawLetters;
+  if (/^س[يتنأ]/.test(det) && det.length >= 5) det = det.slice(1);
+  else if (/^[وفبلك]/.test(det) && det.length > 3) det = det.slice(1);
+  if (det.startsWith('ال') && det.length > 4) det = det.slice(2);
+  const wt = detectWeakType(det);
+  const weak = wt !== 'sound';
+  const letters = stripProclitics(cleanLetters(word));
+  // O POS do verbete manda na classe: sem isso, qualquer sequência de 3-6
+  // consoantes sem ة virava verbo (الْجَمِيعَ/الْقَلْبُ com NOUN no verbete).
+  const hint = opts?.posHint;
+  if (hint === 'pronoun') {
+    return {
+      lemma: word,
+      kind: 'pronoun',
+      stem: word,
+      root: '—',
+      tables: pronounTables(),
+      notes: [],
+    };
+  }
+  // Plural são masculino (-ون/-ين) de adjetivos/substantivos (ex.: كَثِيرُونَ → كثير, raiz كثر)
+  if (
+    hint !== 'verb' &&
+    !word.includes('ة') &&
+    /^(?:.+)(?:ون|ين)$/.test(letters) &&
+    letters.length >= 5
+  ) {
+    const sgLetters = letters.slice(0, -2);
+    const noDiacr = word.replace(/[ً-ٰٟ]/g, '').replace(/(ون|ين)$/, '');
+    const displayBase =
+      noDiacr.length > sgLetters.length ? stripProclitics(noDiacr) : noDiacr;
+    if (sgLetters.length >= 3 && /^[ء-غف-ي]+$/.test(sgLetters)) {
+      const n = nounTables(displayBase || sgLetters, sgLetters);
+      const isAdj = hint === 'adjective';
+      return {
+        lemma: displayBase || sgLetters,
+        kind: isAdj ? 'adjective' : 'noun',
+        stem: displayBase || sgLetters,
+        root: sgLetters.length === 4 && sgLetters[2] === 'ي' ? `${sgLetters[0]}${sgLetters[1]}${sgLetters[3]}` : '—',
+        tables: isAdj
+          ? n.tables.map((t) => ({ ...t, section: 'Adjetivo', wordClass: 'adjective' as const }))
+          : n.tables,
+        notes: [
+          `Plural são masculino de ${displayBase || sgLetters} (${isAdj ? 'صفَة / adjetivo' : 'أو صفة'}).`,
+          ...n.notes,
+        ],
+      };
+    }
+  }
+  if ((hint === 'noun' || hint === 'adjective') && Array.from(letters).length >= 3) {
+    const n = nounTables(word, letters);
+    const isAdj = hint === 'adjective';
+    return {
+      lemma: word,
+      kind: isAdj ? 'adjective' : 'noun',
+      stem: word,
+      root: '—',
+      tables: isAdj
+        ? n.tables.map((t) => ({ ...t, section: 'Adjetivo', wordClass: 'adjective' as const }))
+        : n.tables,
+      notes: isAdj
+        ? ['Adjetivo: concorda em gênero/número; use a tabela nominal como referência.', ...n.notes]
+        : n.notes,
+    };
+  }
+  if (
+    hint === 'preposition' ||
+    hint === 'conjunction' ||
+    hint === 'particle' ||
+    hint === 'article' ||
+    hint === 'numeral'
+  ) {
+    return {
+      lemma: word,
+      kind: 'particle',
+      stem: word,
+      root: '—',
+      tables: [],
+      notes: ['Partícula invariável — classe identificada pelo verbete.'],
+    };
+  }
+  if (PARTICLES.includes(letters) || PARTICLES.includes(word.replace(DIACR, ''))) {
+    return {
+      lemma: word,
+      kind: 'particle',
+      stem: word,
+      root: '—',
+      tables: [],
+      notes: ['Partícula invariável (preposição, conjunção ou partícula de negação/futuro).'],
+    };
+  }
+  if (/^(أنا|أنت|هو|هي|نحن|أنتم|هم|هذا|هذه|ذلك|الذي|التي)$/.test(letters)) {
+    return {
+      lemma: word,
+      kind: 'pronoun',
+      stem: word,
+      root: '—',
+      tables: pronounTables(),
+      notes: [],
+    };
+  }
+  const rootLetters = Array.from(letters);
+  if (rootLetters.length < 3) {
+    return {
+      lemma: word,
+      kind: 'unknown',
+      stem: word,
+      root: '—',
+      tables: [],
+      notes: ['Curto demais para extrair raiz — pode ser partícula ou pronome.'],
+    };
+  }
+  // Nome próprio (يسوع, موسى…): antes caía no paradigma verbal.
+  const properAr = detectProperNoun(stripProclitics(letters)) ?? detectProperNoun(word);
+  if (properAr) {
+    return {
+      lemma: properAr.display,
+      kind: 'proper',
+      stem: properAr.display,
+      root: '—',
+      tables: [
+        properNounTable({
+          display: properAr.display,
+          meaning: properAr.pt,
+          flexion: 'invariável',
+          note: 'Nome próprio: sem paradigma verbal.',
+          section: SEC_NOUN,
+        }),
+      ],
+      notes: [NOTE_PROPER],
+    };
+  }
+  // Formas derivadas II–X antes da I (علّم não é I forma de علم).
+  // Ta marbuta (ة) é estritamente nominal/adjetival (ex.: قِصَّةٍ): nunca derivação verbal.
+  const derived = word.includes('ة') ? null : detectDerived(letters, verbWord);
+  if (derived) {
+    const [r1, r2, r3] = derived.root;
+    const [past3, pres3, imp, masdar, actPart] = derived.info.build(r1, r2, r3);
+    return {
+      lemma: word.replace(DIACR, ''),
+      kind: 'verb-derived',
+      stem: word,
+      root: `${r1}${r2}${r3}`,
+      tables: [
+        table(
+          `Verbo ${derived.info.n} forma (${derived.info.name}) — raiz ${r1}${r2}${r3}`,
+          ['categoria', 'forma'],
+          [
+            ['passado 3sg m', past3],
+            ['presente 3sg m', pres3],
+            ['imperativo 2sg m', imp],
+            ['masdar', masdar],
+            ['particípio ativo', actPart],
+          ],
+          derived.info.sense,
+          SEC_VERB,
+        ),
+      ],
+      notes: [
+        `Forma ${derived.info.n}: ${derived.info.sense}.`,
+        'Acima o esquema da forma; a I forma da raiz dá o sentido base.',
+      ],
+    };
+  }
+  // Extrai raiz baseada no tipo (wt detectado com hamza preservada)
+  let r = [
+    rootLetters[0],
+    rootLetters[1] ?? rootLetters[0],
+    rootLetters[2] ?? rootLetters[1] ?? rootLetters[0],
+  ];
+  if (wt === 'hamza-first') {
+    const clean = word
+      .replace(/[أإآٱ]/g, '')
+      .replace(DIACR, '')
+      .replace(/[^ء-غف-ي]/g, '');
+    const hamza = rawLetters[0] || 'أ';
+    r = [hamza, clean[0] || 'خ', clean[1] || 'ذ'];
+  } else if (wt === 'ajwaf') {
+    r = [rootLetters[0], rootLetters[1], rootLetters[2] ?? rootLetters[1]];
+  } else if (wt === 'naqis') {
+    r = [rootLetters[0], rootLetters[1], rootLetters[2] ?? rootLetters[1]];
+  } else if (wt === 'mudaaf') {
+    r = [rootLetters[0], rootLetters[1], rootLetters[1]];
+  }
+  // Passado naqis/hamzado com sufixo 1ª/2ª pessoa (-تُ/-تَ/-تِ/-تُمْ/-نَا): ex. رَأَيْتُ → رَأَى (رأي)
+  if (/^[ء-غف-ي]+$/.test(letters) && /(يت|يتم|يتن|ينا)$/.test(letters) && letters.length >= 4) {
+    const stemBase = letters.slice(0, letters.endsWith('يتم') || letters.endsWith('يتن') || letters.endsWith('ينا') ? -3 : -2);
+    if (stemBase.length === 2) {
+      const r1 = rawLetters[0] === 'أ' || stemBase[0] === 'ا' ? rawLetters[0] : stemBase[0];
+      const r2 = rawLetters[1] === 'أ' ? 'أ' : stemBase[1];
+      const displayNaqis = `${r1}${r2}ى`;
+      return {
+        lemma: displayNaqis,
+        kind: 'verb-weak',
+        stem: displayNaqis,
+        root: `${r1}${r2}ي`,
+        tables: verbTables(displayNaqis, r1, r2, 'ي', true, 'naqis'),
+        notes: [`Forma flexionada de ${displayNaqis} (verbo I forma, raiz ${r1}-${r2}-ي).`],
+      };
+    }
+  }
+  // Nomes no padrão فاعل com sufixo 1ª sg (رَاعِيَّ): não são forma III.
+  const NOMINAL_FA3IL_TOP = new Set(['راعي', 'قاضي', 'صانع', 'عابد', 'كاتب', 'خالق']);
+  if (NOMINAL_FA3IL_TOP.has(letters.replace(/ّ/g, ''))) {
+    const baseWord = letters.replace(/ّ/g, '');
+    const n = nounTables(baseWord, letters);
+    return {
+      lemma: word,
+      kind: 'noun',
+      stem: word,
+      root: '—',
+      tables: n.tables,
+      notes: ['Substantivo no padrão فاعل com sufixo pronominal 1ª sg.', ...n.notes],
+    };
+  }
+  // Adjetivos em padrões consonantais (خُضْرٍ "verdes") caíam no fallback
+  // verbal por terem 3 consoantes e nenhuma ة.
+  const ADJECTIVE_LEX = new Set(['خضر', 'اخضر', 'احمر', 'اسود', 'ابيض', 'اصفر', 'كبير', 'صغير']);
+  if (ADJECTIVE_LEX.has(letters)) {
+    const n = nounTables(word, letters);
+    return {
+      lemma: word,
+      kind: 'noun',
+      stem: word,
+      root: '—',
+      tables: n.tables,
+      notes: [
+        'Adjetivo: concorda em gênero/número com o substantivo; use a tabela nominal como referência.',
+        ...n.notes,
+      ],
+    };
+  }
+  // Padrão nominal فَعَال/فِعَال/فُعَال (C1 C2 ا C3, ex.: سلام، كتاب، كلام): substantivo com raiz trilítera C1 C2 C3.
+  if (
+    letters.length === 4 &&
+    !word.includes('ة') &&
+    letters[0] !== 'ا' &&
+    letters[2] === 'ا' &&
+    !/[ويىة]$/.test(letters)
+  ) {
+    const n = nounTables(word, letters);
+    const derivedRoot = `${letters[0]}${letters[1]}${letters[3]}`;
+    return {
+      lemma: word.replace(DIACR, ''),
+      kind: 'noun',
+      stem: word,
+      root: derivedRoot,
+      tables: n.tables,
+      notes: [`Substantivo no padrão nominal (raiz ${derivedRoot}).`, ...n.notes],
+    };
+  }
+  if (/^[ء-غف-ي]{3,}$/.test(letters) && letters.length <= 6 && !word.includes('ة')) {
+    const display = word.replace(DIACR, '');
+    return {
+      lemma: display,
+      kind: weak ? 'verb-weak' : 'verb',
+      stem: display,
+      root: r.filter(Boolean).join(''),
+      tables: verbTables(display, r[0], r[1] || r[0], r[2] || r[1] || r[0], weak, wt),
+      notes: weak
+        ? ['Raiz fraca/geminada: formas reais alternam (قال/يقول، مدّ/يمدّ) — acima o esquema são.']
+        : ['Verbo I forma, raiz sã (فَعَلَ / يَفْعُلُ).'],
+    };
+  }
+  const n = nounTables(word, letters);
+  return {
+    lemma: word,
+    kind: 'noun',
+    stem: word,
+    root: '—',
+    tables: [...n.tables, ...pronounTables().slice(0, 0)],
+    notes: n.notes,
+  };
+}
+
+const isArVerb = (k: string) => k === 'verb' || k === 'verb-weak' || k === 'verb-derived';
+
+/** Superfícies: sem proclíticos e sem prefixo do presente (يعلّم → علّم). */
+export function arabicLemmaOfForm(form: string): string[] {
+  const base = form.replace(DIACR, '');
+  // Ta marbuta (ة) é estritamente nominal/adjetival — nunca gera lema verbal.
+  if (base.includes('ة')) return [];
+  const surfaces = new Set<string>();
+  surfaces.add(base);
+  const letters = cleanLetters(base);
+  const stripped = stripProclitics(letters);
+  surfaces.add(stripped);
+  if (/^[يتنأ]/.test(stripped) && stripped.length >= 5) surfaces.add(stripped.slice(1));
+  if (/^[يتنأ]/.test(letters) && letters.length >= 5) surfaces.add(letters.slice(1));
+  return directSurfaceLemmas(analyzeArabicWord, isArVerb, [...surfaces]);
+}

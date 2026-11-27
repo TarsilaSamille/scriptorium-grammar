@@ -1,0 +1,347 @@
+// ViewModel único da tela de Gramática: garante que cabeçalho, chips, tabelas,
+// notas e lista de ocorrências leiam a MESMA `activeClass` e as MESMAS `rawTables`.
+
+import type { FlatTable, NormAnalysis } from '../morphology/analysis';
+import type { LangTab } from '../morphology/adapters';
+import { closedTables } from '../morphology/classTables';
+import { closedClassFor, closedClassOf } from '../morphology/closedClassDetect';
+import {
+  correctedPos,
+  explicitTagToClass,
+  kindToClass,
+  resolvedClass,
+  tagToClass,
+} from '../morphology/resolve';
+import { localizePos } from '../dictionary/pos';
+import { classById, classLabel, isClosedClass, type WordClassId } from '../morphology/wordClasses';
+import { canonicalSurfaceKey } from '../utils/diacriticPolicy';
+import type { Lang } from '../i18n';
+
+export interface PosChipOption {
+  tag: string;
+  label: string;
+  count: number;
+  wordClass: WordClassId | 'proper' | null;
+  active: boolean;
+}
+
+export interface GrammarViewModelInput {
+  tab: LangTab;
+  lemma: string;
+  initialLemma?: string;
+  initialForm?: string;
+  analysis: NormAnalysis | null;
+  initialWordClass?: WordClassId | null;
+  initialProper?: boolean;
+  initialPosCounts?: Record<string, number>;
+  selectedPos: string | null;
+  manualKlass: WordClassId | null;
+  appLang: string;
+  properLabel: string;
+  trText: (s: string, appLang: string) => string;
+}
+
+export interface GrammarViewModel {
+  activeClass: WordClassId | 'proper' | null;
+  isClosed: boolean;
+  rawTables: FlatTable[];
+  kindLabel: string;
+  displayLemma: string | undefined;
+  notes: string[];
+  posChips: PosChipOption[];
+  effectiveClassForForms: WordClassId | null;
+}
+
+const NON_LEXICAL_TAGS = new Set(['PUNCT', 'SYM', 'X', 'SPACE']);
+
+/**
+ * Filtra ruído estatístico de `pos_counts` (pontuação, erros residuais < 2% do
+ * tagger quando a classe principal tem >= 20 ocorrências, e ruído nominal em
+ * palavras inequívocas de classe fechada como `ye`).
+ */
+export function filterPosCounts(
+  tab: LangTab,
+  lemma: string,
+  posCounts?: Record<string, number>,
+): Array<[string, number]> {
+  if (!posCounts) return [];
+  const lexical = Object.entries(posCounts)
+    .filter(([tag, n]) => n > 0 && !NON_LEXICAL_TAGS.has(tag.toUpperCase()))
+    .sort((a, b) => b[1] - a[1]);
+  if (lexical.length <= 1) return lexical;
+
+  const total = lexical.reduce((acc, [, n]) => acc + n, 0);
+  const topCount = lexical[0][1];
+  const strongClosed = closedClassOf(tab, lemma);
+  const topTagClass = tagToClass(tab, lexical[0][0], lemma);
+
+  return lexical.filter(([tag, n], idx) => {
+    if (idx === 0) return true;
+    // Ruído residual do tagger (< 2% do total quando a tag dominante é forte)
+    if (topCount >= 20 && n / total < 0.02) return false;
+    // Palavra de classe fechada inequívoca: descarta ruído nominal/PROPN do tagger
+    if (strongClosed && strongClosed === topTagClass) {
+      const upper = tag.toUpperCase();
+      if (upper === 'NOUN' || upper === 'PROPN') return false;
+    }
+    return true;
+  });
+}
+
+function tableMatchesClass(t: FlatTable, klass: WordClassId): boolean {
+  if (t.wordClass) return t.wordClass === klass;
+  const sec = t.section ?? '';
+  const cap = t.caption ?? '';
+  if (klass === 'noun') return sec.startsWith('Substantivo') || cap.startsWith('Declinação');
+  if (klass === 'verb') {
+    return (
+      sec.startsWith('Verbo') ||
+      sec === 'Indicativo' ||
+      sec === 'Condicional' ||
+      sec === 'Subjuntivo' ||
+      sec.startsWith('Imperativo') ||
+      /^(Presente|Pretérito|Imperfeito|Futuro|Condicional|Aoristo|Perfeito|Mais-que-perfeito|Conjuntivo|Subjuntivo|Optativo|Imperativo|Particípio|Infinitivo|Simple|Continuous|Perfect|Verbo)/.test(
+        cap,
+      )
+    );
+  }
+  if (klass === 'adjective') return sec.startsWith('Adjetivo') || cap.startsWith('Adjetivo');
+  if (klass === 'adverb') return sec.startsWith('Advérbio') || cap.startsWith('Advérbio');
+  return true;
+}
+
+const INVARIANT_CLASSES = new Set<WordClassId>([
+  'adverb',
+  'preposition',
+  'conjunction',
+  'particle',
+  'article',
+  'pronoun',
+  'numeral',
+]);
+
+function buildInvariantTable(
+  lemma: string,
+  klass: WordClassId,
+  appLang: string,
+  tab?: LangTab,
+): FlatTable[] {
+  const isInvariant =
+    INVARIANT_CLASSES.has(klass) || ((tab === 'ja' || tab === 'zh') && klass === 'noun');
+  const note =
+    (tab === 'ja' || tab === 'zh') && klass === 'noun'
+      ? appLang === 'en'
+        ? 'Invariant noun (no gender, number, or case inflection).'
+        : 'Substantivo invariável (sem flexão de gênero, número ou caso).'
+      : isInvariant
+        ? 'Classe reconhecida pelo verbete: palavra invariável nesta acepção.'
+        : appLang === 'en'
+          ? 'Inflected or unlemmatized form — check Wiktionary for the full paradigm.'
+          : 'Forma flexionada sem lematização automática — consulte o Wiktionary para o paradigma completo.';
+  return [
+    {
+      caption: `Palavra — ${lemma}`,
+      head: ['palavra', 'forma'],
+      rows: [['palavra', lemma]],
+      note,
+      section: classLabel(klass, appLang),
+      wordClass: klass,
+    },
+  ];
+}
+
+export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarViewModel {
+  const {
+    tab,
+    lemma,
+    initialLemma,
+    analysis,
+    initialWordClass,
+    initialProper,
+    initialPosCounts,
+    selectedPos,
+    manualKlass,
+    appLang,
+    properLabel,
+    trText,
+  } = input;
+
+  const engineClass = kindToClass(analysis?.kindId);
+  const targetSurface = analysis?.lemma ?? lemma;
+  const inflectedVerbFromEngine =
+    engineClass === 'verb' &&
+    analysis?.lemma &&
+    canonicalSurfaceKey(tab, analysis.lemma) !== canonicalSurfaceKey(tab, lemma);
+
+  // 1. Uma única `activeClass` decide cabeçalho, tabelas, notas e ocorrências.
+  let activeClass: WordClassId | 'proper' | null = null;
+  if (selectedPos) {
+    activeClass =
+      explicitTagToClass(tab, selectedPos) ?? tagToClass(tab, selectedPos, lemma);
+  } else if (manualKlass) {
+    activeClass = manualKlass;
+  } else if (analysis?.kindId === 'proper' || initialProper) {
+    activeClass = 'proper';
+  } else if (
+    (analysis?.kindId === 'verb-irregular' || inflectedVerbFromEngine) &&
+    (!initialWordClass || !isClosedClass(initialWordClass)) &&
+    initialWordClass !== 'pronoun'
+  ) {
+    activeClass = 'verb';
+  } else {
+    const closed = closedClassFor(tab, lemma, initialWordClass ?? undefined);
+    if (closed) {
+      activeClass = closed;
+    } else {
+      activeClass = resolvedClass(
+        tab,
+        targetSurface,
+        initialWordClass ?? undefined,
+        initialProper,
+        engineClass,
+      );
+    }
+  }
+
+  const isClosed = Boolean(activeClass && activeClass !== 'proper' && isClosedClass(activeClass));
+
+  // 2. Seleção determinística de tabelas
+  let rawTables: FlatTable[] = [];
+  if (activeClass === 'proper') {
+    rawTables = (analysis?.tables ?? []).filter(
+      (t) => !t.wordClass || t.wordClass === 'proper',
+    );
+    if (!rawTables.length) rawTables = analysis?.tables ?? [];
+  } else if (isClosed && activeClass) {
+    const dedicatedClosedTables =
+      analysis?.tables?.length && analysis.kindId !== 'unknown'
+        ? analysis.tables.filter((t) => t.wordClass === activeClass)
+        : [];
+    if (dedicatedClosedTables.length > 0) {
+      rawTables = dedicatedClosedTables;
+    } else {
+      const closed = closedTables(tab, activeClass);
+      rawTables = closed.length ? closed : (analysis?.tables ?? []);
+    }
+  } else if (analysis?.tables?.length) {
+    if (activeClass) {
+      const byClass = analysis.tables.filter((t) => tableMatchesClass(t, activeClass));
+      if (byClass.length > 0) {
+        rawTables = byClass;
+      } else if (engineClass === null || engineClass !== activeClass) {
+        rawTables = buildInvariantTable(targetSurface, activeClass, appLang, tab);
+      } else {
+        rawTables = analysis.tables;
+      }
+    } else {
+      rawTables = analysis.tables;
+    }
+  } else if (activeClass) {
+    rawTables = buildInvariantTable(targetSurface, activeClass, appLang, tab);
+  }
+
+  // 3. Rótulo de classe consistente com `activeClass`
+  const baseLabel = analysis ? trText(analysis.kindLabel, appLang) : '';
+  let kindLabel = baseLabel;
+  if (activeClass === 'proper') {
+    kindLabel = analysis?.kindId === 'proper' && baseLabel && baseLabel !== '—' ? baseLabel : properLabel;
+  } else if (activeClass) {
+    if (
+      activeClass === 'verb' &&
+      engineClass === 'verb' &&
+      baseLabel &&
+      baseLabel !== '—'
+    ) {
+      kindLabel = baseLabel;
+    } else {
+      kindLabel = classLabel(activeClass, appLang);
+    }
+  }
+
+  // 4. Lema de exibição (nomes próprios preservam a forma do texto bíblico)
+  const displayLemma =
+    analysis?.kindId === 'proper' || activeClass === 'proper'
+      ? initialLemma || analysis?.lemma || lemma
+      : analysis?.lemma;
+
+  // 5. Notas coerentes (nunca contraditórias com a classe resolvida nem citando
+  // leituras removidas pelo filtro)
+  const tableClasses = new Set(rawTables.map((t) => t.wordClass).filter(Boolean));
+  let notes: string[] = [];
+  if (isClosed && activeClass && activeClass !== 'proper') {
+    const crit = classById(activeClass, tab)?.criterion[appLang === 'en' ? 'en' : 'pt'];
+    notes = crit ? [crit] : [];
+  } else {
+    notes = (analysis?.notes ?? []).filter((n) => {
+      if (activeClass && /^(Sem classificação segura|Classe não identificada)/i.test(n)) return false;
+      if (
+        rawTables.length > 0 &&
+        tableClasses.size <= 1 &&
+        /(ambas as leituras|as duas leituras|duas leituras)/i.test(n)
+      ) {
+        return false;
+      }
+      if (rawTables.length === 0 && /veja a tabela da classe/i.test(n)) return false;
+      return true;
+    });
+  }
+
+  // 6. Chips de POS livres de ruído, deduplicados por classe traduzida e sincronizados com `activeClass`
+  const filteredPos = filterPosCounts(tab, lemma, initialPosCounts);
+  const dedupedChips: Array<{
+    tag: string;
+    label: string;
+    count: number;
+    wordClass: WordClassId | 'proper' | null;
+    bucketKey: string;
+  }> = [];
+  for (const [tag, count] of filteredPos) {
+    const wc = explicitTagToClass(tab, tag) ?? tagToClass(tab, tag, lemma);
+    const capProper = properLabel
+      ? properLabel.charAt(0).toUpperCase() + properLabel.slice(1)
+      : properLabel;
+    const label =
+      wc === 'proper'
+        ? capProper
+        : wc
+          ? classLabel(wc, appLang)
+          : (localizePos(tag, (appLang === 'en' || appLang === 'es' || appLang === 'id' ? appLang : 'pt') as Lang) ?? tag);
+    const bucketKey = wc ?? label.toLowerCase();
+    const existing = dedupedChips.find((c) => c.bucketKey === bucketKey);
+    if (existing) {
+      existing.count += count;
+    } else {
+      dedupedChips.push({ tag, label, count, wordClass: wc, bucketKey });
+    }
+  }
+  const selectedWc = selectedPos ? (explicitTagToClass(tab, selectedPos) ?? tagToClass(tab, selectedPos, lemma)) : null;
+  const hasPosCorrection =
+    Boolean(correctedPos(tab, lemma)) ||
+    Boolean(input.initialForm && correctedPos(tab, input.initialForm));
+  const posChips: PosChipOption[] =
+    !hasPosCorrection && dedupedChips.length > 1
+      ? dedupedChips.map(({ tag, label, count, wordClass }) => ({
+          tag,
+          label,
+          count,
+          wordClass,
+          active: selectedPos
+            ? selectedPos === tag || (selectedWc !== null && wordClass === selectedWc)
+            : activeClass !== null && wordClass === activeClass,
+        }))
+      : [];
+
+  const effectiveClassForForms: WordClassId | null =
+    activeClass && activeClass !== 'proper' ? activeClass : null;
+
+  return {
+    activeClass,
+    isClosed,
+    rawTables,
+    kindLabel,
+    displayLemma,
+    notes,
+    posChips,
+    effectiveClassForForms,
+  };
+}

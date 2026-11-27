@@ -1,0 +1,1726 @@
+// Motor local de morfologia do grego koiné (offline-first).
+// Paradigmas regulares segundo Smyth; verbos irregulares com tabelas próprias.
+// Fonte de referência/enriquecimento ao vivo: Wiktionary (sem chave).
+// Roadmap: heb/ (7 binyanim) e de/ seguem a mesma interface MorphTable[].
+
+import type { MorphTable } from '../morph-common';
+import type { MorphAnalyzeOptions } from '../adapters';
+import { closedClassOf } from '../closedClassDetect';
+import { lazyLemmaIndex, lemmaOfForm } from '../fullIndex';
+import {
+  augmentWithPreverb,
+  buildPrincipalPartTables,
+  GRC_PRINCIPAL_PARTS,
+  reduplicateWithPreverb,
+  resolvePrincipalParts,
+} from './grcPrincipalParts';
+import { wiktionaryUrl as wikiUrl } from '../wiktionaryUrl';
+export type { MorphTable } from '../morph-common';
+
+/** Superfícies flexionadas frequentes fora de João 1 (ex.: Mateus 5). */
+const GRC_SURFACE_LEMMA: Record<string, string> = {
+  μακαριοι: 'μακάριος',
+  πτωχοι: 'πτωχός',
+  παρακληθησονται: 'παρακαλέω',
+  απεσταλμενος: 'ἀποστέλλω',
+  εγενετο: 'γίνομαι',
+  γενεσθαι: 'γίνομαι',
+  φωτος: 'φῶς',
+  αληθινον: 'ἀληθινός',
+  αυτου: 'αὐτός',
+  ιωαννης: 'Ἰωάννης',
+  ιδων: 'ὁράω',
+  ειδον: 'ὁράω',
+  ειδεν: 'ὁράω',
+  ανεβη: 'ἀναβαίνω',
+  χαιρετε: 'χαίρω',
+  πνευματι: 'πνεῦμα',
+  πνευματος: 'πνεῦμα',
+  αγαπην: 'ἀγάπη',
+  πασαν: 'πᾶς',
+  πασα: 'πᾶς',
+  παν: 'πᾶς',
+  παντα: 'πᾶς',
+  παντες: 'πᾶς',
+  παντων: 'πᾶς',
+  πασι: 'πᾶς',
+  πασης: 'πᾶς',
+  πασας: 'πᾶς',
+  ουδεις: 'οὐδείς',
+  ουδεμια: 'οὐδείς',
+  ουδεν: 'οὐδείς',
+  ουθεν: 'οὐδείς',
+  ουδενος: 'οὐδείς',
+  ουδεμιας: 'οὐδείς',
+  ουδενι: 'οὐδείς',
+  ουδενα: 'οὐδείς',
+  ουδεμιαν: 'οὐδείς',
+};
+
+export type GreekKind =
+  | 'verb-regular'
+  | 'verb-contract'
+  | 'verb-deponent'
+  | 'verb-irregular'
+  | 'noun'
+  | 'adjective'
+  | 'proper'
+  | 'unknown';
+
+export interface GreekAnalysis {
+  lemma: string;
+  kind: GreekKind;
+  stem: string;
+  tables: MorphTable[];
+  notes: string[];
+}
+
+export const wiktionaryUrl = (lemma: string): string => wikiUrl(lemma, 'Ancient_Greek');
+
+const PERSONS = ['1ª sg', '2ª sg', '3ª sg', '1ª pl', '2ª pl', '3ª pl'];
+
+function table(caption: string, cols: string[][], note?: string): MorphTable {
+  return {
+    caption,
+    head: ['', ...PERSONS],
+    rows: cols.map(([label, ...forms]) => [label, ...forms]),
+    note,
+  };
+}
+
+// ---- aumento temporal: alonga a vogal inicial preservando o espírito ----
+const LENGTHEN: Record<string, string> = { α: 'η', ε: 'η', ο: 'ω', ι: 'ι', υ: 'υ', η: 'η', ω: 'ω' };
+
+// Separa a primeira vogal (base + diacríticos) do resto, em NFD.
+function splitInitial(stem: string): { base: string; marks: string; rest: string } | null {
+  const nfd = stem.normalize('NFD');
+  const m = nfd.match(/^([αεηιοωυΑΕΗΙΟΩΥ])([\u0300-\u036f]*)(.*)$/s);
+  if (!m) return null;
+  return { base: m[1], marks: m[2], rest: m[3] };
+}
+
+// Mantém só o espírito (psili U+0313 / dasia U+0314), descarta acento e o resto.
+function breathingOf(marks: string): string {
+  const b = marks.match(/[\u0313\u0314]/);
+  return b ? b[0] : '';
+}
+
+function lengthenedInitial(stem: string): string {
+  const s = splitInitial(stem);
+  if (!s) return stem;
+  const low = s.base.toLowerCase();
+  const long = LENGTHEN[low] ?? low;
+  const upper = s.base !== low;
+  const nb = (upper ? long.toUpperCase() : long) + breathingOf(s.marks);
+  return (nb + s.rest).normalize('NFC');
+}
+
+/** Aumento: ἐ- antes de consoante; alongamento antes de vogal (ἀκούω → ἤκουον). */
+export function augment(stem: string): string {
+  if (splitInitial(stem)) return lengthenedInitial(stem);
+  return 'ἐ' + stem;
+}
+
+/** Reduplicação do perfeito: consoante + ε; vogal inicial alonga (Smyth 443). */
+function reduplicate(stem: string): string {
+  if (splitInitial(stem)) return lengthenedInitial(stem);
+  const c = stem[0] ?? '';
+  return c + 'ε' + stem;
+}
+
+// ---- acento recessivo (pretéritos do indicativo: imperfeito, aoristo, m-q-p) ----
+// Tira todos os acentos e recoloca o agudo pela regra: última longa → penúltima;
+// última breve → antepenúltima (ou penúltima se só houver 2 sílabas).
+const ACCENTS = /[̀́͂]/g; // U+0300 varia, U+0301 agudo, U+0342 circunflexo
+const NUCLEUS = /^(αυ|ευ|ηυ|αι|ει|οι|υι|ου|[αεηιοωυ])/;
+const LONG_DIPH = new Set(['αυ', 'ευ', 'ηυ', 'ου', 'ει', 'υι']);
+
+function isVowel(ch: string): boolean {
+  return 'αεηιοωυΑΕΗΙΟΩΥ'.includes(ch);
+}
+
+function splitSyllables(nfd: string): string[][] {
+  // Retorna sílabas como listas de caracteres (sem acentos).
+  const chars = Array.from(nfd);
+  // Agrupa onset + núcleo
+  type Syl = { onset: string[]; nucleus: string[] };
+  const syls: Syl[] = [];
+  let i = 0;
+  while (i < chars.length) {
+    const onset: string[] = [];
+    while (i < chars.length && !isVowel(chars[i])) {
+      // Diacrítico solto (espírito em vogal anterior etc.) vai para a sílaba corrente
+      if (/[̀-ͯ]/.test(chars[i]) && onset.length === 0 && syls.length > 0) {
+        syls[syls.length - 1].nucleus.push(chars[i++]);
+        continue;
+      }
+      if (/[̀-ͯ]/.test(chars[i])) {
+        i++;
+        continue;
+      }
+      onset.push(chars[i++]);
+    }
+    const rest = chars.slice(i).join('');
+    const m = rest.match(NUCLEUS);
+    if (!m) {
+      // consoantes finais: grudam na última sílaba
+      if (syls.length) syls[syls.length - 1].nucleus.push(...onset, ...chars.slice(i));
+      else syls.push({ onset: [], nucleus: [...onset, ...chars.slice(i)] });
+      break;
+    }
+    const nuc = Array.from(m[0]);
+    i += nuc.length;
+    // Regra de coda: se há consoantes a seguir E outra vogal depois, a última
+    // consoante abre a próxima sílaba; resto fica aqui.
+    let k = i;
+    const cons: string[] = [];
+    while (k < chars.length && !isVowel(chars[k]) && !/[̀-ͯ]/.test(chars[k])) cons.push(chars[k++]);
+    const hasMoreVowel = chars.slice(k).some(isVowel);
+    let coda: string[] = [];
+    let nextOnset: string[] = [];
+    if (cons.length && hasMoreVowel) {
+      nextOnset = [cons[cons.length - 1]];
+      coda = cons.slice(0, -1);
+    } else {
+      coda = cons;
+    }
+    syls.push({ onset, nucleus: [...nuc, ...coda] });
+    // devolve a próxima onset para a próxima iteração
+    if (nextOnset.length) {
+      i = i + coda.length;
+    } else {
+      i = i + cons.length;
+    }
+  }
+  return syls.map((s) => [...s.onset, ...s.nucleus]);
+}
+
+function ultimaLong(last: string[]): boolean {
+  const raw = last.join('').normalize('NFD');
+  if (/\u0345/.test(raw)) return true; // iota subscrito sempre longo
+  const clean = raw.replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const m = clean.match(/(αυ|ευ|ηυ|αι|ει|οι|υι|ου|[αεηιοωυ])/);
+  if (!m) return false;
+  const nuc = m[0];
+  if (nuc.length > 1) {
+    const afterIdx = (m.index ?? 0) + nuc.length;
+    const coda = clean.slice(afterIdx);
+    // αι/οι finais absolutos contam como breves
+    if ((nuc === 'αι' || nuc === 'οι') && coda === '') return false;
+    return LONG_DIPH.has(nuc) || nuc === 'αι' || nuc === 'οι';
+  }
+  return nuc === 'η' || nuc === 'ω';
+}
+
+function isLongPenultNucleus(syl: string[]): boolean {
+  const clean = syl.join('').normalize('NFD');
+  if (/\u0345/.test(clean)) return true;
+  const bare = clean.replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  return /(αυ|ευ|ηυ|αι|ει|οι|υι|ου|η|ω)/.test(bare);
+}
+
+/**
+ * Aplica acento recessivo a uma forma aumentada (sem acentos herdados).
+ * `minSyl` impede que o acento recue antes do aumento em verbos compostos (Smyth §426).
+ */
+export function recessive(word: string, minSyl = 0): string {
+  const nfd = word.normalize('NFD').replace(ACCENTS, '');
+  const syls = splitSyllables(nfd);
+  if (!syls.length) return word;
+  const uLong = ultimaLong(syls[syls.length - 1]);
+  const idx = uLong ? syls.length - 2 : syls.length - 3;
+  const rawTarget = Math.max(0, idx < 0 ? syls.length - 2 : idx);
+  const target = Math.min(syls.length - 1, Math.max(rawTarget, minSyl));
+  const syl = syls[target];
+  let vowelPos = -1;
+  for (let j = syl.length - 1; j >= 0; j--) {
+    if (isVowel(syl[j])) {
+      vowelPos = j;
+      break;
+    }
+  }
+  if (vowelPos >= 0) {
+    // Regra σωτῆρα: penúltima naturalmente longa + última breve → circunflexo (εἶδον, ἐξῆλθον)
+    const useCircumflex =
+      !uLong && target === syls.length - 2 && isLongPenultNucleus(syl);
+    const out = [...syl];
+    let insertAt = vowelPos + 1;
+    while (insertAt < out.length && /[\u0313\u0314\u0308]/.test(out[insertAt])) {
+      insertAt++;
+    }
+    out.splice(insertAt, 0, useCircumflex ? '\u0342' : '\u0301');
+    syls[target] = out;
+  }
+  return syls
+    .map((s) => s.join(''))
+    .join('')
+    .normalize('NFC');
+}
+
+type Contract = 'α' | 'ε' | 'ο' | null;
+
+function detectContract(lemma: string): Contract {
+  if (lemma.endsWith('άω')) return 'α';
+  if (lemma.endsWith('έω')) return 'ε';
+  if (lemma.endsWith('όω')) return 'ο';
+  return null;
+}
+
+function stripOmega(lemma: string): string {
+  return lemma.endsWith('ω') ? lemma.slice(0, -1) : lemma;
+}
+
+// ---- verbos contratos: sufixos já contraídos (Smyth), aplicados ao tema puro ----
+// P = tema sem a vogal final (τιμ-, φιλ-, δηλ-); A = P aumentado (ἐτίμ-, ἐφίλ-, ἐδήλ- / ἠγάπ-).
+interface ContractTables {
+  presIndAct: string[];
+  presIndMp: string[];
+  impfIndAct: string[];
+  impfIndMp: string[];
+  subjAct: string[];
+  subjMp: string[];
+  optAct: string[];
+  optMp: string[];
+  imperAct: [string, string, string, string]; // 2sg 3sg 2pl 3pl
+  imperMp: [string, string, string, string];
+  infAct: string;
+  infMp: string;
+  partAct: string;
+  partMp: string;
+}
+
+const CONTRACT_TABLES: Record<Exclude<Contract, null>, ContractTables> = {
+  α: {
+    presIndAct: ['ῶ', 'ᾷς', 'ᾷ', 'ῶμεν', 'ᾶτε', 'ῶσι(ν)'],
+    presIndMp: ['ῶμαι', 'ᾷ', 'ᾶται', 'ώμεθα', 'ᾶσθε', 'ῶνται'],
+    impfIndAct: ['ων', 'ας', 'α(ν)', 'ῶμεν', 'ᾶτε', 'ων'],
+    impfIndMp: ['ώμην', 'ῶ', 'ᾶτο', 'ώμεθα', 'ᾶσθε', 'ῶντο'],
+    subjAct: ['ῶ', 'ᾷς', 'ᾷ', 'ῶμεν', 'ᾶτε', 'ῶσι(ν)'],
+    subjMp: ['ῶμαι', 'ᾷ', 'ᾶται', 'ώμεθα', 'ᾶσθε', 'ῶνται'],
+    optAct: ['ῴην', 'ῴης', 'ῴη', 'ῴημεν', 'ῴητε', 'ῴησαν'],
+    optMp: ['ῴμην', 'ῷο', 'ῷτο', 'ῴμεθα', 'ῷσθε', 'ῷντο'],
+    imperAct: ['α', 'άτω', 'ᾶτε', 'ώντων'],
+    imperMp: ['ῶ', 'άσθω', 'ᾶσθε', 'άσθων'],
+    infAct: 'ᾶν',
+    infMp: 'ᾶσθαι',
+    partAct: 'ῶν',
+    partMp: 'ώμενος',
+  },
+  ε: {
+    presIndAct: ['ῶ', 'εῖς', 'εῖ', 'οῦμεν', 'εῖτε', 'οῦσι(ν)'],
+    presIndMp: ['οῦμαι', 'ῇ', 'εῖται', 'ούμεθα', 'εῖσθε', 'οῦνται'],
+    impfIndAct: ['ουν', 'εις', 'ει(ν)', 'οῦμεν', 'εῖτε', 'ουν'],
+    impfIndMp: ['ούμην', 'οῦ', 'εῖτο', 'ούμεθα', 'εῖσθε', 'οῦντο'],
+    subjAct: ['ῶ', 'ῇς', 'ῇ', 'ῶμεν', 'ῆτε', 'ῶσι(ν)'],
+    subjMp: ['ῶμαι', 'ῇ', 'ῆται', 'ώμεθα', 'ῆσθε', 'ῶνται'],
+    optAct: ['οίην', 'οίης', 'οίη', 'οίημεν', 'οίητε', 'οίησαν'],
+    optMp: ['οίμην', 'οῖο', 'οῖτο', 'οίμεθα', 'οῖσθε', 'οῖντο'],
+    imperAct: ['ει', 'είτω', 'εῖτε', 'ούντων'],
+    imperMp: ['οῦ', 'είσθω', 'εῖσθε', 'είσθων'],
+    infAct: 'εῖν',
+    infMp: 'εῖσθαι',
+    partAct: 'ῶν',
+    partMp: 'ούμενος',
+  },
+  ο: {
+    presIndAct: ['ῶ', 'οῖς', 'οῖ', 'οῦμεν', 'οῦτε', 'οῦσι(ν)'],
+    presIndMp: ['οῦμαι', 'οῖ', 'οῦται', 'ούμεθα', 'οῦσθε', 'οῦνται'],
+    impfIndAct: ['ουν', 'ους', 'ου(ν)', 'οῦμεν', 'οῦτε', 'ουν'],
+    impfIndMp: ['ούμην', 'οῦ', 'οῦτο', 'ούμεθα', 'οῦσθε', 'οῦντο'],
+    subjAct: ['ῶ', 'οῖς', 'οῖ', 'ῶμεν', 'ῶτε', 'ῶσι(ν)'],
+    subjMp: ['ῶμαι', 'οῖ', 'ῶται', 'ώμεθα', 'ῶσθε', 'ῶνται'],
+    optAct: ['οίην', 'οίης', 'οίη', 'οίημεν', 'οίητε', 'οίησαν'],
+    optMp: ['οίμην', 'οῖο', 'οῖτο', 'οίμεθα', 'οῖσθε', 'οῖντο'],
+    imperAct: ['ου', 'ούτω', 'οῦτε', 'ούντων'],
+    imperMp: ['οῦ', 'ούσθω', 'οῦσθε', 'ούσθων'],
+    infAct: 'οῦν',
+    infMp: 'οῦσθαι',
+    partAct: 'ῶν',
+    partMp: 'ούμενος',
+  },
+};
+
+/** Tema sigmatico dos contratos: α→η, ε→η, ο→ω (ἀγαπάω → ἀγαπήσω). */
+function sigmaticStem(plain: string, cv: Contract): string {
+  if (!cv) return plain;
+  const last = plain[plain.length - 1];
+  // O tema puro já veio sem a vogal? Não: plain = stem sem -ω (ex.: ἀγαπά).
+  // Troca a vogal final: α→η, ε→η, ο→ω.
+  const map: Record<string, string> = { α: 'η', ά: 'ή', ε: 'η', έ: 'ή', ο: 'ω', ό: 'ώ' };
+  if (map[last]) return plain.slice(0, -1) + map[last];
+  return plain;
+}
+
+// ---- verbos irregulares: tabelas próprias ----
+const IRREGULARS: Record<string, { label: string; tables: MorphTable[]; notes: string[] }> = {
+  εἰμί: {
+    label: 'ser/estar',
+    tables: [
+      {
+        caption: 'Presente — ser',
+        head: ['', ...PERSONS],
+        rows: [['ativo', 'εἰμί', 'εἶ', 'ἐστί(ν)', 'ἐσμέν', 'ἐστέ', 'εἰσί(ν)']],
+      },
+      {
+        caption: 'Imperfeito — ser',
+        head: ['', ...PERSONS],
+        rows: [['ativo', 'ἤμην', 'ἦς', 'ἦν', 'ἦμεν', 'ἦτε', 'ἦσαν']],
+      },
+      {
+        caption: 'Futuro — ser',
+        head: ['', ...PERSONS],
+        rows: [['ativo', 'ἔσομαι', 'ἔσῃ', 'ἔσται', 'ἐσόμεθα', 'ἔσεσθε', 'ἔσονται']],
+      },
+      {
+        caption: 'Infinitivos',
+        head: ['tempo', 'forma'],
+        rows: [
+          ['presente', 'εἶναι'],
+          ['futuro', 'ἔσεσθαι'],
+        ],
+      },
+    ],
+    notes: ['Verbo atemático: sem vogal temática; memorizar as formas.'],
+  },
+  οἶδα: {
+    label: 'saber (perfeito com sentido de presente)',
+    tables: [
+      {
+        caption: 'Perfeito (sentido presente) — saber',
+        head: ['', ...PERSONS],
+        rows: [['ativo', 'οἶδα', 'οἶδας', 'οἶδε(ν)', 'οἴδαμεν', 'οἴδατε', 'οἴδασι(ν)']],
+      },
+      {
+        caption: 'Mais-que-perfeito — saber',
+        head: ['', ...PERSONS],
+        rows: [['ativo', 'ᾔδη', 'ᾔδης', 'ᾔδει', 'ᾔδεμεν', 'ᾔδετε', 'ᾔδεσαν']],
+      },
+      {
+        caption: 'Futuro — saber',
+        head: ['', ...PERSONS],
+        rows: [['ativo', 'εἰδήσω', 'εἰδήσεις', 'εἰδήσει', 'εἰδήσομεν', 'εἰδήσετε', 'εἰδήσουσι(ν)']],
+      },
+    ],
+    notes: ['Forma de perfeito, tradução no presente: «sei».'],
+  },
+  φημί: {
+    label: 'dizer',
+    tables: [
+      {
+        caption: 'Presente — dizer',
+        head: ['', ...PERSONS],
+        rows: [['ativo', 'φημί', 'φῄς', 'φησί(ν)', 'φαμέν', 'φατέ', 'φασί(ν)']],
+      },
+      {
+        caption: 'Imperfeito — dizer',
+        head: ['', ...PERSONS],
+        rows: [['ativo', 'ἔφην', 'ἔφησθα', 'ἔφη', 'ἔφαμεν', 'ἔφατε', 'ἔφασαν']],
+      },
+      {
+        caption: 'Futuro — dizer',
+        head: ['', ...PERSONS],
+        rows: [['ativo', 'φήσω', 'φήσεις', 'φήσει', 'φήσομεν', 'φήσετε', 'φήσουσι(ν)']],
+      },
+      {
+        caption: 'Aoristo — dizer',
+        head: ['', ...PERSONS],
+        rows: [['ativo', 'ἔφησα', 'ἔφησας', 'ἔφησε(ν)', 'ἐφήσαμεν', 'ἐφήσατε', 'ἔφησαν']],
+      },
+    ],
+    notes: ['Atemático no presente/imperfeito; regular (sigmatico) no futuro/aoristo.'],
+  },
+  δίδωμι: {
+    label: 'dar',
+    tables: [
+      {
+        caption: 'Presente — dar',
+        head: ['', ...PERSONS],
+        rows: [['ativo', 'δίδωμι', 'δίδως', 'δίδωσι(ν)', 'δίδομεν', 'δίδοτε', 'διδόασι(ν)']],
+      },
+      {
+        caption: 'Imperfeito — dar',
+        head: ['', ...PERSONS],
+        rows: [['ativo', 'ἐδίδουν', 'ἐδίδους', 'ἐδίδου', 'ἐδίδομεν', 'ἐδίδοτε', 'ἐδίδοσαν']],
+      },
+      {
+        caption: 'Aoristo — dar',
+        head: ['', ...PERSONS],
+        rows: [['ativo', 'ἔδωκα', 'ἔδωκας', 'ἔδωκε(ν)', 'ἐδώκαμεν', 'ἐδώκατε', 'ἔδωκαν']],
+      },
+      {
+        caption: 'Perfeito — dar',
+        head: ['', ...PERSONS],
+        rows: [['ativo', 'δέδωκα', 'δέδωκας', 'δέδωκε(ν)', 'δεδώκαμεν', 'δεδώκατε', 'δεδώκασι(ν)']],
+      },
+    ],
+    notes: ['Verbo em -μι com reduplicação no presente (δι-δω-).'],
+  },
+  τίθημι: {
+    label: 'pôr/colocar',
+    tables: [
+      {
+        caption: 'Presente — pôr',
+        head: ['', ...PERSONS],
+        rows: [['ativo', 'τίθημι', 'τίθης', 'τίθησι(ν)', 'τίθεμεν', 'τίθετε', 'τιθέασι(ν)']],
+      },
+      {
+        caption: 'Imperfeito — pôr',
+        head: ['', ...PERSONS],
+        rows: [['ativo', 'ἐτίθην', 'ἐτίθεις', 'ἐτίθει', 'ἐτίθεμεν', 'ἐτίθετε', 'ἐτίθεσαν']],
+      },
+      {
+        caption: 'Aoristo — pôr',
+        head: ['', ...PERSONS],
+        rows: [['ativo', 'ἔθηκα', 'ἔθηκας', 'ἔθηκε(ν)', 'ἐθήκαμεν', 'ἐθήκατε', 'ἔθηκαν']],
+      },
+    ],
+    notes: ['Verbo em -μι com reduplicação no presente (τι-θη-).'],
+  },
+  ἵστημι: {
+    label: 'pôr de pé / estar de pé',
+    tables: [
+      {
+        caption: 'Presente — pôr de pé',
+        head: ['', ...PERSONS],
+        rows: [['ativo', 'ἵστημι', 'ἵστης', 'ἵστησι(ν)', 'ἵσταμεν', 'ἵστατε', 'ἱστᾶσι(ν)']],
+      },
+      {
+        caption: 'Aoristo 1º (transitivo) — pôr de pé',
+        head: ['', ...PERSONS],
+        rows: [['ativo', 'ἔστησα', 'ἔστησας', 'ἔστησε(ν)', 'ἐστήσαμεν', 'ἐστήσατε', 'ἔστησαν']],
+      },
+      {
+        caption: 'Aoristo 2º / perfeito (intransitivo) — estar de pé',
+        head: ['', ...PERSONS],
+        rows: [
+          [
+            'ativo',
+            'ἔστην · ἕστηκα',
+            'ἔστης · ἕστηκας',
+            'ἔστη · ἕστηκε(ν)',
+            'ἔστημεν · ἑστήκαμεν',
+            'ἔστητε · ἑστήκατε',
+            'ἔστησαν · ἑστᾶσι(ν)',
+          ],
+        ],
+      },
+    ],
+    notes: [
+      'Aoristo 1º transitivo («pus de pé»); aoristo 2º/perfeito intransitivo («estou de pé»).',
+    ],
+  },
+  ἀπόλλυμι: {
+    label: 'destruir; (médio) perecer',
+    tables: [
+      {
+        caption: 'Presente — destruir',
+        head: ['', ...PERSONS],
+        rows: [
+          ['ativo', 'ἀπόλλυμι', 'ἀπόλλυς', 'ἀπόλλυσι(ν)', 'ἀπόλλυμεν', 'ἀπόλλυτε', 'ἀπολλύασι(ν)'],
+        ],
+      },
+      {
+        caption: 'Imperfeito — destruir',
+        head: ['', ...PERSONS],
+        rows: [['ativo', 'ἀπώλλυν', 'ἀπώλλυς', 'ἀπώλλυ', 'ἀπώλλυμεν', 'ἀπώλλυτε', 'ἀπώλλυσαν']],
+      },
+      {
+        caption: 'Aoristo — destruir',
+        head: ['', ...PERSONS],
+        rows: [
+          ['ativo', 'ἀπώλεσα', 'ἀπώλεσας', 'ἀπώλεσε(ν)', 'ἀπωλέσαμεν', 'ἀπωλέσατε', 'ἀπώλεσαν'],
+        ],
+      },
+      {
+        caption: 'Perfeito — destruir',
+        head: ['', ...PERSONS],
+        rows: [
+          [
+            'ativo',
+            'ἀπολώλεκα',
+            'ἀπολώλεκας',
+            'ἀπολώλεκε(ν)',
+            'ἀπολωλέκαμεν',
+            'ἀπολωλέκατε',
+            'ἀπολωλέκασι(ν)',
+          ],
+        ],
+      },
+    ],
+    notes: [
+      'Verbo em -μι (classe -νυ-); no médio significa «perecer, estar perdido» (Lc 15: o filho perdido).',
+    ],
+  },
+  δείκνυμι: {
+    label: 'mostrar',
+    tables: [
+      {
+        caption: 'Presente — mostrar',
+        head: ['', ...PERSONS],
+        rows: [
+          ['ativo', 'δείκνυμι', 'δείκνυς', 'δείκνυσι(ν)', 'δείκνυμεν', 'δείκνυτε', 'δεικνύασι(ν)'],
+        ],
+      },
+      {
+        caption: 'Imperfeito — mostrar',
+        head: ['', ...PERSONS],
+        rows: [
+          ['ativo', 'ἐδείκνυν', 'ἐδείκνυς', 'ἐδείκνυ', 'ἐδείκνυμεν', 'ἐδείκνυτε', 'ἐδείκνυσαν'],
+        ],
+      },
+      {
+        caption: 'Aoristo — mostrar',
+        head: ['', ...PERSONS],
+        rows: [['ativo', 'ἔδειξα', 'ἔδειξας', 'ἔδειξε(ν)', 'ἐδείξαμεν', 'ἐδείξατε', 'ἔδειξαν']],
+      },
+      {
+        caption: 'Perfeito — mostrar',
+        head: ['', ...PERSONS],
+        rows: [
+          ['ativo', 'δέδειχα', 'δέδειχας', 'δέδειχε(ν)', 'δεδείχαμεν', 'δεδείχατε', 'δεδείχασι(ν)'],
+        ],
+      },
+    ],
+    notes: ['Verbo em -μι (classe -νυ-); aoristo e perfeito seguem o tema δεικ-.'],
+  },
+};
+
+function regularVerbTables(
+  lemma: string,
+  stem: string,
+  cv: Contract,
+  deponent: boolean,
+): { tables: MorphTable[]; notes: string[] } {
+  const tables: MorphTable[] = [];
+  const notes: string[] = [];
+  const sig = sigmaticStem(stem, cv); // tema p/ futuro/aoristo/perfeito
+  // γίνομαι é supletivo no futuro: γενήσομαι, não *γίνσομαι.
+  const futStem = lemma === 'γίνομαι' ? 'γενή' : sig;
+  const aug = augmentWithPreverb(sig, augment, recessive);
+  const augPlain = cv ? augmentWithPreverb(stem, augment, recessive) : '';
+  const red = reduplicateWithPreverb(sig, reduplicate);
+  const R = recessive; // acento recessivo nos pretéritos
+
+  if (cv) {
+    const ct = CONTRACT_TABLES[cv];
+    const P = stem.slice(0, -1); // tema puro sem a vogal (τιμ-)
+    const A = augPlain ? augPlain.slice(0, -1) : P; // aumentado sem vogal (ἐτίμ- / ἠγάπ-)
+    const at = (forms: string[]) => forms.map((f) => P + f);
+    const au = (forms: string[]) => forms.map((f) => A + f);
+    tables.push(
+      table(`Presente do indicativo (${lemma} — contrato em -${cv}ω)`, [
+        ['ativo', ...at(ct.presIndAct)],
+        ['médio-passivo', ...at(ct.presIndMp)],
+      ]),
+    );
+    tables.push(
+      table('Imperfeito do indicativo (com aumento)', [
+        ['ativo', ...au(ct.impfIndAct).map(R)],
+        ['médio-passivo', ...au(ct.impfIndMp).map(R)],
+      ]),
+    );
+    notes.push(
+      `Verbo contrato em -${cv}ω: presente, imperfeito, subjuntivo e optativo contraem; futuro/aoristo/perfeito usam o tema alongado ${sig}-.`,
+    );
+    // Subjuntivo + optativo contratos
+    tables.push(
+      table('Subjuntivo — presente', [
+        ['ativo', ...at(ct.subjAct)],
+        ['médio-passivo', ...at(ct.subjMp)],
+      ]),
+    );
+    tables.push(
+      table('Optativo — presente', [
+        ['ativo', ...at(ct.optAct)],
+        ['médio-passivo', ...at(ct.optMp)],
+      ]),
+    );
+  } else if (!deponent) {
+    tables.push(
+      table('Presente do indicativo', [
+        [
+          'ativo',
+          `${stem}ω`,
+          `${stem}εις`,
+          `${stem}ει`,
+          `${stem}ομεν`,
+          `${stem}ετε`,
+          `${stem}ουσι(ν)`,
+        ],
+        [
+          'médio-passivo',
+          `${stem}ομαι`,
+          `${stem}ῃ`,
+          `${stem}εται`,
+          `${stem}όμεθα`,
+          `${stem}εσθε`,
+          `${stem}ονται`,
+        ],
+      ]),
+    );
+    tables.push(
+      table('Imperfeito do indicativo (com aumento)', [
+        [
+          'ativo',
+          R(`${aug}ον`),
+          R(`${aug}ες`),
+          R(`${aug}ε(ν)`),
+          R(`${aug}ομεν`),
+          R(`${aug}ετε`),
+          R(`${aug}ον`),
+        ],
+        [
+          'médio-passivo',
+          R(`${aug}όμην`),
+          R(`${aug}ου`),
+          R(`${aug}ετο`),
+          R(`${aug}όμεθα`),
+          R(`${aug}εσθε`),
+          R(`${aug}οντο`),
+        ],
+      ]),
+    );
+    tables.push(
+      table('Subjuntivo — presente', [
+        [
+          'ativo',
+          `${stem}ω`,
+          `${stem}ῃς`,
+          `${stem}ῃ`,
+          `${stem}ωμεν`,
+          `${stem}ητε`,
+          `${stem}ωσι(ν)`,
+        ],
+        [
+          'médio-passivo',
+          `${stem}ωμαι`,
+          `${stem}ῃ`,
+          `${stem}ηται`,
+          `${stem}ώμεθα`,
+          `${stem}ησθε`,
+          `${stem}ωνται`,
+        ],
+      ]),
+    );
+    tables.push(
+      table('Optativo — presente', [
+        [
+          'ativo',
+          `${stem}οιμι`,
+          `${stem}οις`,
+          `${stem}οι`,
+          `${stem}οιμεν`,
+          `${stem}οιτε`,
+          `${stem}οιεν`,
+        ],
+        [
+          'médio-passivo',
+          `${stem}οίμην`,
+          `${stem}οιο`,
+          `${stem}οιτο`,
+          `${stem}οίμεθα`,
+          `${stem}οισθε`,
+          `${stem}οιντο`,
+        ],
+      ]),
+    );
+  } else {
+    tables.push(
+      table('Presente do indicativo (depoente: só médio-passivo)', [
+        [
+          'médio-passivo',
+          `${stem}ομαι`,
+          `${stem}ῃ`,
+          `${stem}εται`,
+          `${stem}όμεθα`,
+          `${stem}εσθε`,
+          `${stem}ονται`,
+        ],
+      ]),
+    );
+    tables.push(
+      table('Imperfeito do indicativo (depoente)', [
+        [
+          'médio-passivo',
+          R(`${aug}όμην`),
+          R(`${aug}ου`),
+          R(`${aug}ετο`),
+          R(`${aug}όμεθα`),
+          R(`${aug}εσθε`),
+          R(`${aug}οντο`),
+        ],
+      ]),
+    );
+    notes.push(
+      'Verbo depoente: forma médio-passiva com sentido ativo. (Supletivos como ἔρχομαι → ἐλεύσομαι usam outro tema no futuro/aoristo: veja o Wiktionary.)',
+    );
+  }
+
+  // Futuro (sigmatico) — sobre o tema alongado
+  tables.push(
+    table(
+      'Futuro do indicativo',
+      deponent
+        ? [
+            [
+              'médio',
+              `${futStem}σομαι`,
+              `${futStem}σῃ`,
+              `${futStem}σεται`,
+              `${futStem}σόμεθα`,
+              `${futStem}σεσθε`,
+              `${futStem}σονται`,
+            ],
+            [
+              'passivo',
+              `${sig}θήσομαι`,
+              `${sig}θήσῃ`,
+              `${sig}θήσεται`,
+              `${sig}θησόμεθα`,
+              `${sig}θήσεσθε`,
+              `${sig}θήσονται`,
+            ],
+          ]
+        : [
+            [
+              'ativo',
+              `${sig}σω`,
+              `${sig}σεις`,
+              `${sig}σει`,
+              `${sig}σομεν`,
+              `${sig}σετε`,
+              `${sig}σουσι(ν)`,
+            ],
+            [
+              'médio',
+              `${futStem}σομαι`,
+              `${futStem}σῃ`,
+              `${futStem}σεται`,
+              `${futStem}σόμεθα`,
+              `${futStem}σεσθε`,
+              `${futStem}σονται`,
+            ],
+            [
+              'passivo',
+              `${sig}θήσομαι`,
+              `${sig}θήσῃ`,
+              `${sig}θήσεται`,
+              `${sig}θησόμεθα`,
+              `${sig}θήσεσθε`,
+              `${sig}θήσονται`,
+            ],
+          ],
+    ),
+  );
+  // Aoristo (sigmatico)
+  tables.push(
+    table(
+      'Aoristo do indicativo (com aumento)',
+      deponent
+        ? [
+            [
+              'médio',
+              R(`${aug}σάμην`),
+              R(`${aug}σω`),
+              R(`${aug}σατο`),
+              R(`${aug}σάμεθα`),
+              R(`${aug}σασθε`),
+              R(`${aug}σαντο`),
+            ],
+            [
+              'passivo',
+              R(`${aug}θην`),
+              R(`${aug}θης`),
+              R(`${aug}θη`),
+              R(`${aug}θημεν`),
+              R(`${aug}θητε`),
+              R(`${aug}θησαν`),
+            ],
+          ]
+        : [
+            [
+              'ativo',
+              R(`${aug}σα`),
+              R(`${aug}σας`),
+              R(`${aug}σε(ν)`),
+              R(`${aug}σαμεν`),
+              R(`${aug}σατε`),
+              R(`${aug}σαν`),
+            ],
+            [
+              'médio',
+              R(`${aug}σάμην`),
+              R(`${aug}σω`),
+              R(`${aug}σατο`),
+              R(`${aug}σάμεθα`),
+              R(`${aug}σασθε`),
+              R(`${aug}σαντο`),
+            ],
+            [
+              'passivo',
+              R(`${aug}θην`),
+              R(`${aug}θης`),
+              R(`${aug}θη`),
+              R(`${aug}θημεν`),
+              R(`${aug}θητε`),
+              R(`${aug}θησαν`),
+            ],
+          ],
+    ),
+  );
+  if (!cv) {
+    tables.push(
+      table('Subjuntivo — aoristo (sem aumento)', [
+        [
+          'ativo',
+          `${sig}σω`,
+          `${sig}σῃς`,
+          `${futStem}σῃ`,
+          `${sig}σωμεν`,
+          `${sig}σητε`,
+          `${sig}σωσι(ν)`,
+        ],
+        [
+          'médio',
+          `${sig}σωμαι`,
+          `${futStem}σῃ`,
+          `${sig}σηται`,
+          `${sig}σώμεθα`,
+          `${sig}σησθε`,
+          `${sig}σωνται`,
+        ],
+        [
+          'passivo',
+          `${sig}θῶ`,
+          `${sig}θῇς`,
+          `${sig}θῇ`,
+          `${sig}θῶμεν`,
+          `${sig}θῆτε`,
+          `${sig}θῶσι(ν)`,
+        ],
+      ]),
+    );
+    tables.push(
+      table('Optativo — aoristo', [
+        [
+          'ativo',
+          `${sig}σαιμι`,
+          `${sig}σαις`,
+          `${sig}σαι`,
+          `${sig}σαιμεν`,
+          `${sig}σαιτε`,
+          `${sig}σαιεν`,
+        ],
+        [
+          'passivo',
+          `${sig}θείην`,
+          `${sig}θείης`,
+          `${sig}θείη`,
+          `${sig}θεῖμεν`,
+          `${sig}θεῖτε`,
+          `${sig}θεῖεν`,
+        ],
+      ]),
+    );
+  } else {
+    const ct = CONTRACT_TABLES[cv];
+    tables.push(
+      table('Subjuntivo — aoristo (sem aumento)', [
+        [
+          'ativo',
+          `${sig}σω`,
+          `${sig}σῃς`,
+          `${futStem}σῃ`,
+          `${sig}σωμεν`,
+          `${sig}σητε`,
+          `${sig}σωσι(ν)`,
+        ],
+        [
+          'médio',
+          `${sig}σωμαι`,
+          `${futStem}σῃ`,
+          `${sig}σηται`,
+          `${sig}σώμεθα`,
+          `${sig}σησθε`,
+          `${sig}σωνται`,
+        ],
+        [
+          'passivo',
+          `${sig}θῶ`,
+          `${sig}θῇς`,
+          `${sig}θῇ`,
+          `${sig}θῶμεν`,
+          `${sig}θῆτε`,
+          `${sig}θῶσι(ν)`,
+        ],
+      ]),
+    );
+    tables.push(
+      table('Optativo — aoristo', [
+        [
+          'ativo',
+          `${sig}σαιμι`,
+          `${sig}σαις`,
+          `${sig}σαι`,
+          `${sig}σαιμεν`,
+          `${sig}σαιτε`,
+          `${sig}σαιεν`,
+        ],
+        [
+          'passivo',
+          `${sig}θείην`,
+          `${sig}θείης`,
+          `${sig}θείη`,
+          `${sig}θεῖμεν`,
+          `${sig}θεῖτε`,
+          `${sig}θεῖεν`,
+        ],
+      ]),
+    );
+    void ct;
+  }
+  // Perfeito / mais-que-perfeito
+  tables.push(
+    table(
+      'Perfeito do indicativo (com reduplicação)',
+      deponent
+        ? [
+            [
+              'médio-passivo',
+              `${red}μαι`,
+              `${red}σαι`,
+              `${red}ται`,
+              `${red}μεθα`,
+              `${red}σθε`,
+              `${red}νται`,
+            ],
+          ]
+        : [
+            [
+              'ativo',
+              `${red}κα`,
+              `${red}κας`,
+              `${red}κε(ν)`,
+              `${red}καμεν`,
+              `${red}κατε`,
+              `${red}κασι(ν)`,
+            ],
+            [
+              'médio-passivo',
+              `${red}μαι`,
+              `${red}σαι`,
+              `${red}ται`,
+              `${red}μεθα`,
+              `${red}σθε`,
+              `${red}νται`,
+            ],
+          ],
+    ),
+  );
+  tables.push(
+    table(
+      'Mais-que-perfeito do indicativo',
+      deponent
+        ? [
+            [
+              'médio-passivo',
+              R(`${augment(red)}μην`),
+              `${red}σο`,
+              `${red}το`,
+              `${red}μεθα`,
+              `${red}σθε`,
+              `${red}ντο`,
+            ],
+          ]
+        : [
+            [
+              'ativo',
+              R(`${augment(red)}κη`),
+              R(`${augment(red)}κης`),
+              R(`${augment(red)}κει(ν)`),
+              R(`${augment(red)}κεμεν`),
+              R(`${augment(red)}κετε`),
+              R(`${augment(red)}κεσαν`),
+            ],
+            [
+              'médio-passivo',
+              `${red}μην`,
+              `${red}σο`,
+              `${red}το`,
+              `${red}μεθα`,
+              `${red}σθε`,
+              `${red}ντο`,
+            ],
+          ],
+      'Mais-que-perfeito médio-passivo usa o tema do perfeito sem aumento novo.',
+    ),
+  );
+  // Imperativo
+  if (cv) {
+    const ct = CONTRACT_TABLES[cv];
+    const P = stem.slice(0, -1);
+    tables.push({
+      caption: 'Imperativo (2ª/3ª sg · 2ª/3ª pl)',
+      head: ['', '2ª sg', '3ª sg', '2ª pl', '3ª pl'],
+      rows: [
+        [
+          'pres. ativo',
+          P + ct.imperAct[0],
+          P + ct.imperAct[1],
+          P + ct.imperAct[2],
+          P + ct.imperAct[3],
+        ],
+        ['pres. m/p', P + ct.imperMp[0], P + ct.imperMp[1], P + ct.imperMp[2], P + ct.imperMp[3]],
+        ['aor. ativo', `${sig}σον`, `${sig}σάτω`, `${sig}σατε`, `${sig}σάντων`],
+        ['aor. médio', `${sig}σαι`, `${sig}σάσθω`, `${sig}σασθε`, `${sig}σάσθων`],
+        ['aor. passivo', `${sig}θητι`, `${sig}θήτω`, `${sig}θητε`, `${sig}θέντων`],
+      ],
+    });
+    tables.push({
+      caption: 'Infinitivos',
+      head: ['tempo', 'ativo', 'médio', 'passivo'],
+      rows: [
+        ['presente', P + ct.infAct, P + ct.infMp, P + ct.infMp],
+        ['futuro', `${sig}σειν`, `${sig}σεσθαι`, `${sig}θήσεσθαι`],
+        ['aoristo', `${sig}σαι`, `${sig}σασθαι`, `${sig}θῆναι`],
+        ['perfeito', `${red}κέναι`, `${red}σθαι`, `${red}σθαι`],
+      ],
+    });
+    tables.push({
+      caption: 'Particípios (nom. sg. masc. · o particípio declina como adjetivo)',
+      head: ['tempo', 'ativo (m)', 'médio (m)', 'passivo (m)'],
+      rows: [
+        ['presente', P + ct.partAct, P + ct.partMp, P + ct.partMp],
+        ['futuro', `${sig}σων`, `${sig}σόμενος`, `${sig}θησόμενος`],
+        ['aoristo', `${sig}σας`, `${sig}σάμενος`, `${sig}θείς`],
+        ['perfeito', `${red}κώς`, `${red}μένος`, `${red}μένος`],
+      ],
+      note: 'Femininos em -ουσα/-ασα/-κυῖα; neutros em -ον/-αν/-κός.',
+    });
+  } else {
+    tables.push({
+      caption: 'Imperativo (2ª/3ª sg · 2ª/3ª pl)',
+      head: ['', '2ª sg', '3ª sg', '2ª pl', '3ª pl'],
+      rows: [
+        ['pres. ativo', `${stem}ε`, `${stem}έτω`, `${stem}ετε`, `${stem}όντων`],
+        ['pres. m/p', `${stem}ου`, `${stem}έσθω`, `${stem}εσθε`, `${stem}έσθων`],
+        ['aor. ativo', `${sig}σον`, `${sig}σάτω`, `${sig}σατε`, `${sig}σάντων`],
+        ['aor. médio', `${sig}σαι`, `${sig}σάσθω`, `${sig}σασθε`, `${sig}σάσθων`],
+        ['aor. passivo', `${sig}θητι`, `${sig}θήτω`, `${sig}θητε`, `${sig}θέντων`],
+      ],
+    });
+    tables.push({
+      caption: 'Infinitivos',
+      head: ['tempo', 'ativo', 'médio', 'passivo'],
+      rows: [
+        ['presente', `${stem}ειν`, `${stem}εσθαι`, `${stem}εσθαι`],
+        ['futuro', `${sig}σειν`, `${sig}σεσθαι`, `${sig}θήσεσθαι`],
+        ['aoristo', `${sig}σαι`, `${sig}σασθαι`, `${sig}θῆναι`],
+        ['perfeito', `${red}κέναι`, `${red}σθαι`, `${red}σθαι`],
+      ],
+    });
+    tables.push({
+      caption: 'Particípios (nom. sg. masc. · o particípio declina como adjetivo)',
+      head: ['tempo', 'ativo (m)', 'médio (m)', 'passivo (m)'],
+      rows: [
+        ['presente', `${stem}ων`, `${stem}όμενος`, `${stem}όμενος`],
+        ['futuro', `${sig}σων`, `${sig}σόμενος`, `${sig}θησόμενος`],
+        ['aoristo', `${sig}σας`, `${sig}σάμενος`, `${sig}θείς`],
+        ['perfeito', `${red}κώς`, `${red}μένος`, `${red}μένος`],
+      ],
+      note: 'Femininos em -ουσα/-σα/-κυῖα; neutros em -ον/-σαν/-κός. Declinação segue o modelo 3-1-3.',
+    });
+  }
+  const pp = resolvePrincipalParts(lemma);
+  if (pp) {
+    return buildPrincipalPartTables(lemma, tables, pp.spec, pp.split, recessive);
+  }
+  return { tables, notes };
+}
+
+function nounTables(
+  lemma: string,
+  stemOverride?: string,
+): { tables: MorphTable[]; notes: string[]; stem: string } {
+  const CASES = ['nominativo', 'genitivo', 'dativo', 'acusativo', 'vocativo'];
+  const nc = (sg: string[], pl: string[]): MorphTable => ({
+    caption: `Declinação — ${lemma}`,
+    head: ['', 'singular', 'plural'],
+    rows: CASES.map((c, i) => [c, sg[i], pl[i]]),
+    // A seção permite ao painel filtrar só a leitura nominal quando o
+    // verbete diz NOUN (senão λόγος abria também o paradigma de adjetivo).
+    section: 'Substantivo',
+  });
+  const notes: string[] = [];
+  // Nominativos gregos chegam acentuados (ἀρχή, φῶς, πτωχός): comparar a
+  // terminação com a vogal crua deixava a palavra sem tabela nenhuma.
+  const bareLemma = lemma.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (bareLemma.endsWith('ος')) {
+    const s = lemma.slice(0, -2);
+    return {
+      stem: s,
+      notes,
+      tables: [
+        nc(
+          [`${s}ος`, `${s}ου`, `${s}ῳ`, `${s}ον`, `${s}ε`],
+          [`${s}οι`, `${s}ων`, `${s}οις`, `${s}ους`, `${s}οι`],
+        ),
+      ],
+    };
+  }
+  if (bareLemma.endsWith('ον')) {
+    const s = lemma.slice(0, -2);
+    return {
+      stem: s,
+      notes,
+      tables: [
+        nc(
+          [`${s}ον`, `${s}ου`, `${s}ῳ`, `${s}ον`, `${s}ον`],
+          [`${s}α`, `${s}ων`, `${s}οις`, `${s}α`, `${s}α`],
+        ),
+      ],
+    };
+  }
+  if (bareLemma.endsWith('ας')) {
+    const s = lemma.slice(0, -2);
+    return {
+      stem: s,
+      notes: ['Masculino da 1ª declinação.'],
+      tables: [
+        nc(
+          [`${s}ας`, `${s}ου`, `${s}ᾳ`, `${s}αν`, `${s}α`],
+          [`${s}αι`, `${s}ῶν`, `${s}αις`, `${s}ας`, `${s}αι`],
+        ),
+      ],
+    };
+  }
+  if (bareLemma.endsWith('ης')) {
+    const s = lemma.slice(0, -2);
+    return {
+      stem: s,
+      notes: ['Masculino da 1ª declinação.'],
+      tables: [
+        nc(
+          [`${s}ης`, `${s}ου`, `${s}ῃ`, `${s}ην`, `${s}α`],
+          [`${s}αι`, `${s}ῶν`, `${s}αις`, `${s}ας`, `${s}αι`],
+        ),
+      ],
+    };
+  }
+  if (bareLemma.endsWith('η')) {
+    const s = lemma.slice(0, -1);
+    return {
+      stem: s,
+      notes: ['Feminino da 1ª declinação.', ...notes],
+      tables: [
+        nc(
+          [`${s}η`, `${s}ης`, `${s}ῃ`, `${s}ην`, `${s}η`],
+          [`${s}αι`, `${s}ῶν`, `${s}αις`, `${s}ας`, `${s}αι`],
+        ),
+      ],
+    };
+  }
+  // 3ª declinação neutra em -μα (πνεῦμα, ὄνομα, σῶμα, ῥῆμα, αἷμα): tema em -ματ-.
+  // Deve vir ANTES da regra de 1ª declinação em -α (*πνεῦμας/*πνεῦμαν).
+  if (bareLemma.endsWith('μα') && bareLemma.length >= 3) {
+    const stemNoAccent = lemma
+      .normalize('NFD')
+      .replace(/[\u0300\u0301\u0342]/g, '')
+      .normalize('NFC');
+    return {
+      stem: `${stemNoAccent}τ`,
+      notes: ['Neutro da 3ª declinação em -μα: tema em -ματ- (gen. -ματος, dat. -ματι).'],
+      tables: [
+        nc(
+          [
+            lemma,
+            recessive(`${stemNoAccent}τος`),
+            recessive(`${stemNoAccent}τι`),
+            lemma,
+            lemma,
+          ],
+          [
+            recessive(`${stemNoAccent}τα`),
+            recessive(`${stemNoAccent}των`),
+            `${recessive(`${stemNoAccent}σι`)}(ν)`,
+            recessive(`${stemNoAccent}τα`),
+            recessive(`${stemNoAccent}τα`),
+          ],
+        ),
+      ],
+    };
+  }
+  if (bareLemma.endsWith('α')) {
+    const s = lemma.slice(0, -1);
+    return {
+      stem: s,
+      notes: ['Feminino da 1ª declinação (puro após ρ/ε/ι; senão pode seguir -η no sg.).'],
+      tables: [
+        nc(
+          [`${s}α`, `${s}ας`, `${s}ᾳ`, `${s}αν`, `${s}α`],
+          [`${s}αι`, `${s}ῶν`, `${s}αις`, `${s}ας`, `${s}αι`],
+        ),
+      ],
+    };
+  }
+  // 3ª declinação neutra em -ως (φῶς, gen. φωτός): tema em -ωτ-.
+  if (bareLemma.endsWith('ως')) {
+    const s = bareLemma.slice(0, -1);
+    return {
+      stem: `${s}τ`,
+      notes: ['Neutro da 3ª declinação: nominativo curto, genitivo em -τος.'],
+      tables: [
+        nc(
+          [lemma, `${s}τός`, `${s}τί`, lemma, lemma],
+          [`${s}τα`, `${s}τῶν`, `${s}σι(ν)`, `${s}τα`, `${s}τα`],
+        ),
+      ],
+    };
+  }
+  // 3ª declinação, tipo -οῦς (Ἰησοῦς, gen. Ἰησοῦ): tema em -ου.
+  if (bareLemma.endsWith('ους')) {
+    const s = lemma.slice(0, -3);
+    return {
+      stem: `${s}ου`,
+      notes,
+      tables: [
+        nc(
+          [`${s}οῦς`, `${s}οῦ`, `${s}οῖ`, `${s}οῦν`, `${s}οῦ`],
+          [`${s}οῖ`, `${s}ῶν`, `${s}οῖς`, `${s}οῦς`, `${s}οῖ`],
+        ),
+      ],
+    };
+  }
+  // 3ª declinação: -ευς, -ων, -ηρ, -ωρ, -ας gen. -ατος, consoantes, -ις/-υς etc.
+  const st = stemOverride ?? lemma;
+  notes.push(
+    stemOverride
+      ? `Tema informado: ${st}-.`
+      : '3ª declinação: o nominativo não revela o tema. Informe o tema (gen. sg. sem -ος) no campo Tema para gerar as formas exatas.',
+  );
+  if (!stemOverride) {
+    return { stem: st, notes, tables: [] };
+  }
+  const t = stemOverride;
+  return {
+    stem: st,
+    notes,
+    tables: [
+      {
+        caption: `3ª declinação — tema ${t}-`,
+        section: 'Substantivo',
+        head: ['', 'singular', 'plural'],
+        rows: [
+          ['nominativo', lemma, `${t}ες`],
+          ['genitivo', `${t}ος`, `${t}ων`],
+          ['dativo', `${t}ι`, `${t}σι(ν)`],
+          ['acusativo', `${t}α`, `${t}ας`],
+          ['vocativo', `${t}`, `${t}ες`],
+        ],
+        note: 'Neutros: nom./ac./voc. sg. = tema puro; pl. em -α. Ajustes fonéticos (π→ψ, κ→ξ, ντ→ς) seguem o tema real.',
+      },
+    ],
+  };
+}
+
+function adjectiveTables(lemma: string): { tables: MorphTable[]; stem: string } {
+  // A terminação pode vir acentuada (πτωχός, μακάριος). Compara sem diacríticos e
+  // aplica -α pura no feminino singular após ε, ι ou ρ (μακάριος → μακαρία).
+  const bare = lemma.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const bareStem = bare.endsWith('ος') ? bare.slice(0, -2) : bare;
+  const s = bare.endsWith('ος') ? lemma.slice(0, -2) : lemma;
+  const nomSg = lemma.endsWith('ός') ? lemma : `${s}ος`;
+  const pureAlpha = /[ειρ]$/.test(bareStem);
+  const oxytone = lemma.endsWith('ός');
+  const bareCleanStem = s.normalize('NFD').replace(/[\u0300\u0301\u0342]/g, '').normalize('NFC');
+  const femLongStem = oxytone ? s : recessive(`${bareCleanStem}η`).slice(0, -1);
+  const femSg = oxytone
+    ? pureAlpha
+      ? [`${s}ά`, `${s}ᾶς`, `${s}ᾷ`, `${s}άν`, `${s}ά`]
+      : [`${s}ή`, `${s}ῆς`, `${s}ῇ`, `${s}ήν`, `${s}ή`]
+    : pureAlpha
+      ? [`${femLongStem}α`, `${femLongStem}ας`, `${femLongStem}ᾳ`, `${femLongStem}αν`, `${femLongStem}α`]
+      : [`${femLongStem}η`, `${femLongStem}ης`, `${femLongStem}ῃ`, `${femLongStem}ην`, `${femLongStem}η`];
+  return {
+    stem: s,
+    tables: [
+      {
+        caption: `Adjetivo 2-1-2 — ${lemma} (masc · fem · neutro)`,
+        section: 'Adjetivo',
+        wordClass: 'adjective',
+        head: ['', 'masc sg', 'fem sg', 'neutro sg', 'masc pl', 'fem pl', 'neutro pl'],
+        rows: [
+          ['nominativo', nomSg, femSg[0], `${s}ον`, `${s}οι`, `${s}αι`, `${s}α`],
+          ['genitivo', `${s}ου`, femSg[1], `${s}ου`, `${s}ων`, `${s}ῶν`, `${s}ων`],
+          ['dativo', `${s}ῳ`, femSg[2], `${s}ῳ`, `${s}οις`, `${s}αις`, `${s}οις`],
+          ['acusativo', `${s}ον`, femSg[3], `${s}ον`, `${s}ους`, `${s}ας`, `${s}α`],
+          ['vocativo', `${s}ε`, femSg[4], `${s}ον`, `${s}οι`, `${s}αι`, `${s}α`],
+        ],
+        note: pureAlpha
+          ? 'Feminino em -α pura após ε/ι/ρ. Comparativo em -τερος, superlativo em -τατος.'
+          : 'Femininos em -α pura após ρ/ε/ι (ex.: ἅγιος → ἁγία). Comparativo em -τερος, superlativo em -τατος.',
+      },
+    ],
+  };
+}
+
+// Nomes hebraicos transliterados que o NT não declina (forma única no texto).
+// heb = origem hebraica (é ela que dá o sentido — ex. Βηθλεέμ ← בֵּית לֶחֶם).
+const INDECLINABLE: Record<string, { gloss: string; heb?: string }> = {
+  Βηθλεέμ: { gloss: 'Belém (“casa do pão”)', heb: 'בֵּית לֶחֶם (bêt “casa de” + lékhem “pão”)' },
+  Ἰσραήλ: { gloss: 'Israel (“Deus prevalece”)', heb: 'יִשְׂרָאֵל' },
+  Ἰσραηλ: { gloss: 'Israel (“Deus prevalece”)', heb: 'יִשְׂרָאֵל' },
+  Ναζαρέτ: { gloss: 'Nazaré (“rebento”)', heb: 'נָצְרַת' },
+  Ναζαρέθ: { gloss: 'Nazaré (“rebento”)', heb: 'נָצְרַת' },
+  Καπερναούμ: { gloss: 'Cafarnaum (“vila de Naum”)', heb: 'כְּפַר נַחוּם' },
+  Ἐμμανουήλ: { gloss: 'Emanuel (“Deus conosco”)', heb: 'עִמָּנוּ אֵל' },
+  Μελχισέδεκ: { gloss: 'Melquisedeque (“rei de justiça”)', heb: 'מַלְכִּי־צֶדֶק' },
+  Ἀβραάμ: { gloss: 'Abraão (“pai de multidão”)', heb: 'אַבְרָהָם' },
+  Ἰσαάκ: { gloss: 'Isaque (“riso”)', heb: 'יִצְחָק' },
+  Ἰακώβ: { gloss: 'Jacó (“suplantador”)', heb: 'יַעֲקֹב' },
+  Ἰωσήφ: { gloss: 'José (“que Javé acrescente”)', heb: 'יוֹסֵף' },
+  Δαυίδ: { gloss: 'Davi (“amado”)', heb: 'דָּוִד' },
+};
+
+// Nomes próprios gregos neutros plurais da 2ª declinação (Ἱεροσόλυμα, Σόδομα, Γόμορρα).
+const NEUTER_PL_PROPER: Record<string, { gloss: string; gen: string; dat: string }> = {
+  ἱεροσόλυμα: { gloss: 'Jerusalém', gen: 'Ἱεροσολύμων', dat: 'Ἱεροσολύμοις' },
+  σόδομα: { gloss: 'Sodoma', gen: 'Σοδόμων', dat: 'Σοδόμοις' },
+  γόμορρα: { gloss: 'Gomorra', gen: 'Γομόρρων', dat: 'Γομόρροις' },
+};
+
+export function analyzeGreekWord(
+  rawLemma: string,
+  stemOverride?: string,
+  opts?: MorphAnalyzeOptions,
+): GreekAnalysis {
+  return analyzeGreekWordImpl(rawLemma, stemOverride, opts, true);
+}
+
+function analyzeGreekWordImpl(
+  rawLemma: string,
+  stemOverride: string | undefined,
+  opts: MorphAnalyzeOptions | undefined,
+  allowReverse: boolean,
+): GreekAnalysis {
+  const lemma = rawLemma.trim();
+  if (!lemma) return { lemma, kind: 'unknown', stem: '', tables: [], notes: [] };
+  const posHint = opts?.posHint ?? null;
+  // Palavras de classe fechada (artigos, pronomes, preposições, conjunções,
+  // partículas, numerais): não devem ser declinadas como substantivos comuns.
+  // `closedClassOf` preserva espíritos/acentos (εἷς ≠ εἰς, οὐ ≠ οὗ).
+  const bareGrc = lemma
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  if (/^(πας|πασα|παν|πασαν|παντα|παντες|παντων|πασι|πασης|παση|πασας)$/.test(bareGrc)) {
+    return {
+      lemma: 'πᾶς',
+      kind: 'adjective',
+      stem: 'παντ',
+      tables: [
+        {
+          caption: 'Adjetivo irregular — πᾶς, πᾶσα, πᾶν (todo, toda, tudo)',
+          section: 'Adjetivo',
+          wordClass: 'adjective',
+          head: ['', 'masc sg', 'fem sg', 'neutro sg', 'masc pl', 'fem pl', 'neutro pl'],
+          rows: [
+            ['nominativo', 'πᾶς', 'πᾶσα', 'πᾶν', 'πάντες', 'πᾶσαι', 'πάντα'],
+            ['genitivo', 'παντός', 'πάσης', 'παντός', 'πάντων', 'πασῶν', 'πάντων'],
+            ['dativo', 'παντί', 'πάσῃ', 'παντί', 'πᾶσι(ν)', 'πάσαις', 'πᾶσι(ν)'],
+            ['acusativo', 'πάντα', 'πᾶσαν', 'πᾶν', 'πάντας', 'πάσας', 'πάντα'],
+          ],
+          note: 'Adjetivo de 3ª e 1ª declinações (tema παντ- / πασ-). Significado: todo, cada, inteiro.',
+        },
+      ],
+      notes: ['Adjetivo irregular πᾶς, πᾶσα, πᾶν (“todo, toda, tudo”).'],
+    };
+  }
+  if (/^(ουδεις|ουδεμια|ουδεν|ουθεν|ουδενος|ουδεμιας|ουδενι|ουδενα|ουδεμιαν)$/.test(bareGrc)) {
+    return {
+      lemma: 'οὐδείς',
+      kind: 'adjective',
+      stem: 'οὐδεν',
+      tables: [
+        {
+          caption: 'Pronome negativo — οὐδείς, οὐδεμία, οὐδέν (ninguém, nenhum, nada)',
+          section: 'Pronome',
+          wordClass: 'pronoun',
+          head: ['', 'masc sg', 'fem sg', 'neutro sg'],
+          rows: [
+            ['nominativo', 'οὐδείς', 'οὐδεμία', 'οὐδέν'],
+            ['genitivo', 'οὐδενός', 'οὐδεμιᾶς', 'οὐδενός'],
+            ['dativo', 'οὐδενί', 'οὐδεμιᾷ', 'οὐδενί'],
+            ['acusativo', 'οὐδένα', 'οὐδεμίαν', 'οὐδέν'],
+          ],
+          note: 'Declina-se como εἷς, μία, ἕν (um/nenhum). O neutro οὐδέν/οὐθέν significa “nada”.',
+        },
+      ],
+      notes: ['Pronome/adjetivo negativo οὐδείς, οὐδεμία, οὐδέν (“ninguém, nenhum, nada”).'],
+    };
+  }
+  if (
+    closedClassOf('grc', lemma) ||
+    /^(ουκ|ουχ|αλλα|ινα|εαν|ωστε|καθως|αρα|αντι|υπερ)$/.test(bareGrc)
+  ) {
+    return {
+      lemma,
+      kind: 'unknown',
+      stem: '',
+      tables: [],
+      notes: ['Palavra de classe fechada (veja a tabela da classe).'],
+    };
+  }
+  const npProper = NEUTER_PL_PROPER[lemma.normalize('NFC').toLowerCase()];
+  if (npProper) {
+    return {
+      lemma,
+      kind: 'proper',
+      stem: lemma,
+      tables: [
+        {
+          caption: `Nome próprio — ${lemma}`,
+          section: 'Nome próprio',
+          wordClass: 'proper',
+          head: ['', 'plural'],
+          rows: [
+            ['nominativo', lemma],
+            ['genitivo', npProper.gen],
+            ['dativo', npProper.dat],
+            ['acusativo', lemma],
+            ['vocativo', lemma],
+          ],
+          note: `${npProper.gloss} — neutro plural da 2ª declinação (sem singular).`,
+        },
+      ],
+      notes: ['Nome próprio declinado no neutro plural da 2ª declinação.'],
+    };
+  }
+  // Indeclináveis bíblicos (transliterações hebraicas): não declinam — antes
+  // caíam no modelo de "tema TEMA" da 3ª declinação. Só significado.
+  const indec = INDECLINABLE[lemma];
+  if (indec) {
+    return {
+      lemma,
+      kind: 'proper',
+      stem: lemma,
+      tables: [
+        {
+          caption: `Nome próprio — ${lemma}`,
+          head: ['campo', 'valor'],
+          rows: [
+            ['forma no texto', lemma],
+            ['significado', indec.gloss],
+            ...(indec.heb ? [['origem hebraica', indec.heb] as string[]] : []),
+            ['flexão', 'invariável — não declina'],
+          ],
+          note: 'Nome próprio indeclinável: sem casos nem número.',
+        },
+      ],
+      notes: ['Nome próprio bíblico: mostra no máximo o significado.'],
+    };
+  }
+  // 3ª sg presente dos contratos (ἀγαπᾷ ← ἀγαπάω, ποιεῖ ← ποιέω, δηλοῖ ← δηλόω):
+  // antes dava "classe não identificada". Reconstrói o lema e mostra o paradigma.
+  // (-ᾷ: o α some junto; -εῖ/-οῖ: a vogal temática fica, só perde o acento.)
+  const c3kind =
+    lemma.endsWith('ᾷ') || lemma.endsWith('ᾶ')
+      ? 'a'
+      : lemma.endsWith('εῖ')
+        ? 'e'
+        : lemma.endsWith('οῖ')
+          ? 'o'
+          : null;
+  if (c3kind) {
+    const ACC: Record<string, string> = { α: 'ά', ε: 'έ', ο: 'ό' };
+    let rec: string;
+    if (c3kind === 'a') {
+      rec = `${lemma.slice(0, -1)}άω`;
+    } else {
+      const bareS = lemma
+        .slice(0, -1)
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .normalize('NFC');
+      const last = bareS.slice(-1);
+      rec = `${bareS.slice(0, -1)}${ACC[last] ?? last}ω`;
+    }
+    const base = stripOmega(rec);
+    const cv = detectContract(rec);
+    const { tables, notes } = regularVerbTables(rec, base, cv, false);
+    return {
+      lemma: rec,
+      kind: 'verb-contract',
+      stem: base,
+      tables,
+      notes: [`${lemma} é forma de 3ª sg no texto; paradigma do lema ${rec}.`, ...notes],
+    };
+  }
+  if (IRREGULARS[lemma]) {
+    const irr = IRREGULARS[lemma];
+    return {
+      lemma,
+      kind: 'verb-irregular',
+      stem: lemma,
+      tables: irr.tables,
+      notes: [...irr.notes, `Significado base: ${irr.label}.`],
+    };
+  }
+  const deponent = lemma.endsWith('ομαι');
+  const base = deponent ? lemma.slice(0, -4) : stripOmega(lemma);
+  if (lemma.endsWith('ω') || deponent || lemma.endsWith('μι')) {
+    if (lemma.endsWith('μι') && !deponent) {
+      return {
+        lemma,
+        kind: 'verb-irregular',
+        stem: base,
+        tables: [],
+        notes: [
+          'Verbo em -μι fora da lista de irregulares frequentes: veja o Wiktionary para a tabela completa; o padrão segue reduplicação + alternância de tema.',
+        ],
+      };
+    }
+    const cv = detectContract(lemma);
+    const { tables, notes } = regularVerbTables(lemma, base, cv, deponent);
+    return {
+      lemma,
+      kind: cv ? 'verb-contract' : deponent ? 'verb-deponent' : 'verb-regular',
+      stem: base,
+      tables,
+      notes,
+    };
+  }
+  if (allowReverse) {
+    const surfaceLemma = GRC_SURFACE_LEMMA[bareGrc];
+    if (surfaceLemma) {
+      const base = analyzeGreekWordImpl(surfaceLemma, stemOverride, opts, false);
+      if (base && base.tables.length) {
+        return { ...base, notes: [`Forma flexionada de ${surfaceLemma}.`, ...base.notes] };
+      }
+    }
+    const idxHits = greekLemmaOfForm(lemma);
+    for (const hit of idxHits) {
+      if (hit !== lemma) {
+        const base = analyzeGreekWordImpl(hit, stemOverride, opts, false);
+        if (base && base.tables.length) {
+          return { ...base, notes: [`Forma flexionada de ${hit}.`, ...base.notes] };
+        }
+      }
+    }
+  }
+  if (bareGrc.endsWith('ος') && lemma.length <= 12) {
+    if (posHint === 'adjective') {
+      const { tables: at, stem } = adjectiveTables(lemma);
+      return {
+        lemma,
+        kind: 'adjective',
+        stem,
+        tables: at,
+        notes: ['Adjetivo de 2ª/1ª declinação (modelo 2-1-2).'],
+      };
+    }
+    if (posHint === 'noun') {
+      const { tables: nt, stem, notes } = nounTables(lemma);
+      return { lemma, kind: 'noun', stem, tables: nt, notes };
+    }
+    // ἅγιος-style pode ser adjetivo; mostra substantivo + adjetivo 2-1-2
+    const { tables: nt, stem } = nounTables(lemma);
+    const { tables: at } = adjectiveTables(lemma);
+    return {
+      lemma,
+      kind: 'noun',
+      stem,
+      tables: [...nt, ...at],
+      notes: [
+        '-ος pode ser substantivo masculino ou adjetivo. Acima: as duas leituras.',
+        'Se for adjetivo de 3 terminações com fem. em -α, ajuste mental η→α.',
+      ],
+    };
+  }
+  if (
+    /[αη]ς$|[αη]$|ον$|ως$|ευς$|ους$|ων$|ηρ$|ωρ$|[βγδθκλμνπρστφχψ]ς?$|[βγδθκλμνπρστφχψ]$/.test(
+      bareGrc,
+    )
+  ) {
+    const { tables, notes, stem } = nounTables(lemma, stemOverride);
+    return { lemma, kind: 'noun', stem, tables, notes };
+  }
+  return {
+    lemma,
+    kind: 'unknown',
+    stem: lemma,
+    tables: [],
+    notes: [
+      'Classe não identificada automaticamente. Confira o lema no dicionário da aba Leitura.',
+    ],
+  };
+}
+
+const GRC_INDEXED_VERBS = [
+  ...Object.keys(IRREGULARS),
+  ...Object.keys(GRC_PRINCIPAL_PARTS),
+  'ἀναβαίνω',
+  'καταβαίνω',
+  'εἰσέρχομαι',
+  'ἐξέρχομαι',
+  'προσέρχομαι',
+  'ἀπέρχομαι',
+  'παρέρχομαι',
+  'παραλαμβάνω',
+  'ἐκβάλλω',
+  'ἀποστέλλω',
+  'παρακαλέω',
+  'ἀποθνῄσκω',
+  'προσφέρω',
+  'συνάγω',
+];
+
+const greekIdx = lazyLemmaIndex(GRC_INDEXED_VERBS, (l) => {
+  const a = analyzeGreekWordImpl(l, undefined, undefined, false);
+  return { lemma: a.lemma, kind: a.kind, tables: a.tables };
+});
+
+const isGrcVerb = (k: string) =>
+  k === 'verb-regular' || k === 'verb-contract' || k === 'verb-deponent' || k === 'verb-irregular';
+
+export function greekLemmaOfForm(form: string): string[] {
+  const out: string[] = [];
+  const push = (l?: string) => {
+    if (l && !out.includes(l)) out.push(l);
+  };
+  const bare = form
+    .normalize('NFD')
+    .replace(/[\u0300-\u036F]/g, '')
+    .toLowerCase();
+  push(GRC_SURFACE_LEMMA[bare]);
+  for (const l of lemmaOfForm(greekIdx(), (c) => {
+    const a = analyzeGreekWordImpl(c, undefined, undefined, false);
+    return { lemma: a.lemma, kind: a.kind, tables: a.tables };
+  }, isGrcVerb, [form])) {
+    push(l);
+  }
+  // Sufixos finitos de presente/imperativo frequentes (χαίρετε → χαίρω, λύομεν → λύω) apenas como fallback
+  if (out.length === 0) {
+    const low = form.normalize('NFC').toLowerCase();
+    const finM = low.match(/^(.+?)(ομεν|ετε|ουσι|ουσιν|εις|ει)$/);
+    if (finM && finM[1].length >= 2) {
+      push(`${finM[1]}ω`);
+    }
+    const mpM = low.match(/^(.+?)(ομαι|εται|ομεθα|εσθε|ονται)$/);
+    if (mpM && mpM[1].length >= 2) {
+      push(`${mpM[1]}ομαι`);
+    }
+  }
+  return out;
+}
+
+export const GREEK_KIND_LABEL: Record<GreekKind, string> = {
+  'verb-regular': 'Verbo regular em -ω',
+  'verb-contract': 'Verbo contrato',
+  'verb-deponent': 'Verbo depoente',
+  'verb-irregular': 'Verbo irregular / em -μι',
+  noun: 'Substantivo (declinação)',
+  adjective: 'Adjetivo',
+  proper: 'Nome próprio (indeclinável)',
+  unknown: '—',
+};
