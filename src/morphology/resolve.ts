@@ -75,6 +75,10 @@ export const POS_CORRECTIONS: Record<string, string> = {
   'es/ven': 'VERB',
   'es/acechemos': 'VERB',
   'es/levanta': 'VERB',
+  // falsos PROPN de início de versículo (presentes no port Kotlin do Mobile)
+  'es/gozaos': 'VERB',
+  'es/viendo': 'VERB',
+  'es/sentándose': 'VERB',
   'es/llegó': 'VERB',
   'es/todos': 'ADJ',
   // alemão: verbos/substantivos marcados erroneamente como PROPN

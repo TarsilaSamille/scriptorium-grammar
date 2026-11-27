@@ -12,6 +12,7 @@ import type { WordClassId } from '../morphology/wordClasses';
 import type { FlatTable } from '../morphology/analysis';
 import { reverseCandidates } from '../morphology/reverse';
 import { trCaption, trText } from '../morphology/table-i18n';
+import { correctedPos, tagToClass } from '../morphology/resolve';
 import { buildGrammarViewModel } from '../grammar/viewModel';
 import { generateFormsFromTables, toTab } from '../grammar/forms';
 import { applyDataOverlay } from '../dataOverlay';
@@ -45,6 +46,20 @@ function resolveGrammar(inputJson: string): string {
       | undefined,
     surface: input.initialForm,
   };
+  // O tagger erra em alguns lemas conhecidos (ex.: "Gozaos" marcado PROPN).
+  // A correção vem antes da seleção da classe, como no antigo port Kotlin.
+  const correction =
+    correctedPos(tab, input.query) ??
+    (input.initialForm ? correctedPos(tab, input.initialForm) : undefined);
+  let selectedPos = input.selectedPosTag ?? null;
+  if (correction) {
+    const correctedClass = tagToClass(tab, correction, input.query);
+    if (correctedClass) {
+      opts.posHint = correctedClass;
+      selectedPos = null;
+    }
+  }
+
   const analysis = analyzeWithProperGate(adapter, input.query, opts, appLang);
   const vm = buildGrammarViewModel({
     tab,
@@ -55,7 +70,7 @@ function resolveGrammar(inputJson: string): string {
     initialWordClass: (input.initialWordClass ?? null) as WordClassId | null,
     initialProper: input.initialProper,
     initialPosCounts: input.posCounts,
-    selectedPos: input.selectedPosTag ?? null,
+    selectedPos,
     manualKlass: (input.manualWordClass ?? null) as WordClassId | null,
     appLang,
     properLabel: input.properLabel ?? (appLang === 'en' ? 'Proper noun' : 'Nome próprio'),
