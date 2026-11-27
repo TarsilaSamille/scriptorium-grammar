@@ -110850,10 +110850,16 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "note": "Palavra masculina (provável) pelo final. Dual sempre -ان/-ين; plural são masculino -ون/-ين, feminino -ات.",
         "rows": [
           [
-            "masculino",
+            "masculino (nom.)",
             "أبيمالك",
             "أبيمالكان / أبيمالكين",
-            "أبيمالكون / أبيمالكين",
+            "أبيمالكون",
+          ],
+          [
+            "masculino (obl.)",
+            "أبيمالك",
+            "أبيمالكان / أبيمالكين",
+            "أبيمالكين",
           ],
           [
             "feminino",
@@ -111904,10 +111910,16 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "note": "Palavra masculina (provável) pelo final. Dual sempre -ان/-ين; plural são masculino -ون/-ين, feminino -ات.",
         "rows": [
           [
-            "masculino",
+            "masculino (nom.)",
             "ابيمالك",
             "ابيمالكان / ابيمالكين",
-            "ابيمالكون / ابيمالكين",
+            "ابيمالكون",
+          ],
+          [
+            "masculino (obl.)",
+            "ابيمالك",
+            "ابيمالكان / ابيمالكين",
+            "ابيمالكين",
           ],
           [
             "feminino",
@@ -115413,10 +115425,16 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "note": "Palavra masculina (provável) pelo final. Dual sempre -ان/-ين; plural são masculino -ون/-ين, feminino -ات.",
         "rows": [
           [
-            "masculino",
+            "masculino (nom.)",
             "جرار",
             "جراران / جرارين",
-            "جرارون / جرارين",
+            "جرارون",
+          ],
+          [
+            "masculino (obl.)",
+            "جرار",
+            "جراران / جرارين",
+            "جرارين",
           ],
           [
             "feminino",
@@ -119618,10 +119636,16 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "note": "Palavra masculina (provável) pelo final. Dual sempre -ان/-ين; plural são masculino -ون/-ين, feminino -ات.",
         "rows": [
           [
-            "masculino",
+            "masculino (nom.)",
             "هناك",
             "هناكان / هناكين",
-            "هناكون / هناكين",
+            "هناكون",
+          ],
+          [
+            "masculino (obl.)",
+            "هناك",
+            "هناكان / هناكين",
+            "هناكين",
           ],
           [
             "feminino",

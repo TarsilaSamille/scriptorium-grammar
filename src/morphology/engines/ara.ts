@@ -556,12 +556,11 @@ function nounTables(display: string, letters: string): { tables: MorphTable[]; n
         return [['feminino', base, `${stem}تان / ${stem}تين`, `${stem}ات`]];
       })()
     : [
-        [
-          'masculino',
-          base,
-          dual(base).join(' / '),
-          `${base}ون / ${base}ين`,
-        ],
+        // As alternativas nom./obl. viram linhas distintas: o QA confirmou
+        // que agrupá-las numa só célula impedia a contagem e o destaque
+        // individual de كثيرون e كثيرين.
+        ['masculino (nom.)', base, dual(base).join(' / '), `${base}ون`],
+        ['masculino (obl.)', base, dual(base).join(' / '), `${base}ين`],
         ['feminino', `${base}ة`, `${base}تان / ${base}تين`, `${base}ات`],
       ];
   // O paradigma acima usa a forma consonantal da escrita; quando o lema é
