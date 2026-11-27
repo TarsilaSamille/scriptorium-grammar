@@ -265,28 +265,6 @@ export const deinflectJapaneseVerb = (c: string): string[] => {
   if (c.endsWith('く') && c.length > 2) push(c.slice(0, -1) + 'い');
   return out;
 };
-const JA_PARTICLES_2 = [
-  'から',
-  'まで',
-  'より',
-  'だけ',
-  'ほど',
-  'ばかり',
-  'など',
-  'なら',
-  'ても',
-  'でも',
-  'のに',
-  'ので',
-  'には',
-  'では',
-  'へは',
-  'とは',
-  'にも',
-  'へも',
-  'とも',
-];
-
 // Forma de lookup p/ segmento ruby ou kanji: kanji + okurigana seguinte
 // (言 + われた = 言われた → desflexão acha 言う; 初 + め = 初め).
 // Não junta partícula nem auxiliar solto (神 + は fica 神, não 神は).
