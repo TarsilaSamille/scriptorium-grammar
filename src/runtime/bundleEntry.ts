@@ -52,11 +52,13 @@ function resolveGrammar(inputJson: string): string {
     correctedPos(tab, input.query) ??
     (input.initialForm ? correctedPos(tab, input.initialForm) : undefined);
   let selectedPos = input.selectedPosTag ?? null;
+  let initialProper = input.initialProper ?? false;
   if (correction) {
     const correctedClass = tagToClass(tab, correction, input.query);
     if (correctedClass) {
       opts.posHint = correctedClass;
       selectedPos = null;
+      initialProper = false;
     }
   }
 
@@ -68,7 +70,7 @@ function resolveGrammar(inputJson: string): string {
     initialForm: input.initialForm,
     analysis,
     initialWordClass: (input.initialWordClass ?? null) as WordClassId | null,
-    initialProper: input.initialProper,
+    initialProper,
     initialPosCounts: input.posCounts,
     selectedPos,
     manualKlass: (input.manualWordClass ?? null) as WordClassId | null,
