@@ -1,5 +1,6 @@
 node_modules/
-dist/
+dist/*
+!dist/grammar-engine.bundle.js
 dist-data/
 *.tsbuildinfo
 .DS_Store
