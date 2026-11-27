@@ -9,7 +9,7 @@ import {
 } from '../morphology/adaptersSync';
 import type { LangTab } from '../morphology/adapters';
 import type { WordClassId } from '../morphology/wordClasses';
-import type { FlatTable } from '../morphology/analysis';
+import type { FlatTable, NormAnalysis } from '../morphology/analysis';
 import { reverseCandidates } from '../morphology/reverse';
 import { trCaption, trText } from '../morphology/table-i18n';
 import { correctedPos, tagToClass } from '../morphology/resolve';
@@ -82,8 +82,26 @@ function resolveGrammar(inputJson: string): string {
     isProper: vm.activeClass === 'proper',
     isClosed: vm.isClosed,
   });
+  // O paradigma entregue ao Kotlin DEVE ser o mesmo que a UI consumiu: tabelas
+  // filtradas por activeClass, lema/rótulo/notas do ViewModel. Caso contrário,
+  // classes fechadas (sem análise do motor) chegam com `paradigm = null` no
+  // Android, e as demais mostram tabelas cruas em vez das tabelas escolhidas.
+  const paradigm: NormAnalysis | null =
+    analysis || vm.rawTables.length > 0
+      ? {
+          kindId: analysis?.kindId ?? vm.activeClass ?? '',
+          kindLabel: vm.kindLabel || analysis?.kindLabel || '',
+          lemma: vm.displayLemma ?? analysis?.lemma ?? input.query,
+          tables: vm.rawTables,
+          notes: vm.notes,
+          extra: analysis?.extra ?? '',
+          wikiUrl: analysis?.wikiUrl ?? '',
+          gloss: analysis?.gloss ?? null,
+          action: analysis?.action ?? null,
+        }
+      : null;
   return JSON.stringify({
-    paradigm: analysis,
+    paradigm,
     ...vm,
     isProper: vm.activeClass === 'proper',
     formsForOccurrences,

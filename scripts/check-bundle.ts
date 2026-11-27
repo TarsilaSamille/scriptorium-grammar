@@ -22,14 +22,32 @@ if (typeof api.version !== 'string') throw new Error('version inválida');
 
 const input = JSON.stringify({ query: 'λόγος', lang: 'grc', appLanguage: 'pt' });
 const parsed = JSON.parse(api.resolveGrammar(input)) as {
-  paradigm: { lemma: string } | null;
+  paradigm: { lemma: string; tables: unknown[] } | null;
   activeClass: string | null;
+  rawTables: unknown[];
   formsForOccurrences: string[];
 };
 if (!parsed.paradigm || parsed.paradigm.lemma !== 'λόγος') {
   throw new Error('resolveGrammar não resolveu λόγος');
 }
 if (!Array.isArray(parsed.formsForOccurrences)) throw new Error('formsForOccurrences inválido');
+if (JSON.stringify(parsed.paradigm?.tables ?? null) !== JSON.stringify(parsed.rawTables ?? null)) {
+  throw new Error('paradigma divergente das tabelas filtradas do ViewModel');
+}
+const closed = JSON.parse(api.resolveGrammar(JSON.stringify({
+  query: 'for',
+  lang: 'en',
+  appLanguage: 'pt',
+  posCounts: { ADP: 200, CCONJ: 150 },
+  selectedPosTag: 'CCONJ',
+}))) as typeof parsed;
+if (
+  closed.activeClass !== 'conjunction' ||
+  !closed.paradigm ||
+  JSON.stringify(closed.paradigm.tables) !== JSON.stringify(closed.rawTables)
+) {
+  throw new Error('classe fechada sem paradigma sincronizado com o ViewModel');
+}
 if (!Array.isArray(JSON.parse(api.reverseLemmas('la', 'amat')))) {
   throw new Error('reverseLemmas inválido');
 }
