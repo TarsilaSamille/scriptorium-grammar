@@ -954,7 +954,7 @@ export function analyzeArabicWord(
       kind: 'pronoun',
       stem: word,
       root: '—',
-      tables: AR_CLOSED.pronoun ?? [],
+      tables: (AR_CLOSED.pronoun ?? []).filter((t) => /إشارة/.test(t.caption ?? '')),
       notes: ['Pronome demonstrativo (أسماء الإشارة): perto هٰذَا/هٰذِهِ, longe ذٰلِكَ/تِلْكَ.'],
       gloss: 'este; esta; aquele',
     };

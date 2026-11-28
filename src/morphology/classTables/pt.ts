@@ -66,7 +66,7 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
         ['entre, até, ante, perante', 'entre nós / até amanhã / perante o juiz'],
         ['com, sem, contra, desde', 'com você / sem medo / desde já'],
         ['conforme, segundo, durante, mediante', 'segundo a Escritura / conforme a promessa'],
-        ['trás, após, mediante', 'trás da porta / após o dia / mediante a graça'],
+        ['trás, após, perante', 'trás da porta / após o dia / perante a lei'],
       ],
     },
   ],

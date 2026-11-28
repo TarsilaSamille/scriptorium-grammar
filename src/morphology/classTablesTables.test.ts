@@ -1062,8 +1062,8 @@ const ESPERADO_PT: Record<string, unknown[]> = {
           "segundo a Escritura / conforme a promessa"
         ],
         [
-          "trás, após, mediante",
-          "trás da porta / após o dia / mediante a graça"
+          "trás, após, perante",
+          "trás da porta / após o dia / perante a lei"
         ]
       ]
     }

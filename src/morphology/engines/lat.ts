@@ -822,22 +822,18 @@ function adjectiveTables(word: string): MorphTable[] {
       ),
     ];
   }
+  const t = low.endsWith('is') ? word.slice(0, -2) : word;
+  const sg = low.endsWith('is') ? word : `${t}is`;
   return [
     table(
       `Adjetivo 2ª classe — ${word} (fortis, -e)`,
       ['caso', 'm./f. sg', 'neutro sg', 'm./f. pl', 'neutro pl'],
       [
-        [
-          'nominativo',
-          word,
-          `${word.replace(/is$/, 'e')}`,
-          `${word}es`,
-          `${word.replace(/is$/, 'ia')}`,
-        ],
-        ['genitivo', `${word}is`, `${word}is`, `${word}ium`, `${word}ium`],
-        ['dativo', `${word}i`, `${word}i`, `${word}ibus`, `${word}ibus`],
-        ['acusativo', `${word}em`, word, `${word}es`, `${word.replace(/is$/, 'ia')}`],
-        ['ablativo', `${word}i`, `${word}i`, `${word}ibus`, `${word}ibus`],
+        ['nominativo', sg, `${t}e`, `${t}es`, `${t}ia`],
+        ['genitivo', `${t}is`, `${t}is`, `${t}ium`, `${t}ium`],
+        ['dativo', `${t}i`, `${t}i`, `${t}ibus`, `${t}ibus`],
+        ['acusativo', `${t}em`, `${t}e`, `${t}es`, `${t}ia`],
+        ['ablativo', `${t}i`, `${t}i`, `${t}ibus`, `${t}ibus`],
       ],
       'Uma terminação (prudens, -ntis) e comparativos seguem este modelo.',
       SEC_ADJ,
