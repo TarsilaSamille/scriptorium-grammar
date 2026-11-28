@@ -143,9 +143,9 @@ export const WORD_CLASSES: WordClassDef[] = [
     groupLabel: { pt: 'Classes Fechadas', en: 'Closed Classes', es: 'Clases Cerradas' },
     label: { pt: 'Partícula', en: 'Particle', es: 'Partícula' },
     criterion: {
-      pt: 'Poucos membros, fixos: liga-se ao verbo ou ao substantivo e marca aspecto, caso ou a atitude da fala (的, 了, 着, 过, 吗; は, が, を; 은, 는, 이).',
-      en: 'A few fixed members: it attaches to a verb or noun and marks aspect, case or the speaker’s stance (的, 了, 着, 过, 吗; は, が, を; 은, 는, 이).',
-      es: 'Pocos miembros fijos: se une al verbo o al sustantivo y marca aspecto, caso o la actitud del hablante (的, 了, 着, 过, 吗).',
+      pt: 'Poucos membros, fixos: liga-se ao verbo ou ao substantivo e marca aspecto, caso ou a atitude da fala (的, 了, 著, 過, 嗎; は, が, を; 은, 는, 이).',
+      en: 'A few fixed members: it attaches to a verb or noun and marks aspect, case or the speaker’s stance (的, 了, 著, 過, 嗎; は, が, を; 은, 는, 이).',
+      es: 'Pocos miembros fijos: se une al verbo o al sustantivo y marca aspecto, caso o la actitud del hablante (的, 了, 著, 過, 嗎).',
     },
   },
 ];
@@ -175,7 +175,7 @@ export const classById = (id: WordClassId, lang?: string): WordClassDef => {
     }
   }
   if (found.id === 'particle') {
-    const zhExamples = '(的, 了, 着, 过, 吗)';
+    const zhExamples = '(的, 了, 著, 過, 嗎)';
     if (lang === 'ja') {
       const jaExamples = '(は, が, を, に, で, の)';
       return {
