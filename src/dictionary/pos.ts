@@ -108,14 +108,36 @@ const POS_LABELS: Record<Lang, Record<string, string>> = {
   },
 };
 
+/**
+ * Rótulos já localizados que o popup devolve como `pos` precisam voltar à tag
+ * UD antes de serem comparados com `pos_counts`. Sem isto, `localizePos('PRON')`
+ * produz "pronome" e o rótulo do popup acrescenta o `PRON` das contagens,
+ * gerando "pronome / pronome" (ou "artigo / artigo" em zh).
+ */
+const LABEL_TO_POS: Record<string, string> = Object.create(null);
+for (const table of Object.values(POS_LABELS)) {
+  for (const [tag, label] of Object.entries(table)) {
+    if (!label || label === '—') continue;
+    for (const key of [label, label.toLowerCase()]) {
+      if (!LABEL_TO_POS[key]) LABEL_TO_POS[key] = tag;
+    }
+  }
+}
+
+function fromLocalizedLabel(pos: string): string | undefined {
+  return LABEL_TO_POS[pos] ?? LABEL_TO_POS[pos.toLowerCase()];
+}
+
 export function normalizePos(pos?: string): string | undefined {
   if (!pos) return undefined;
   const trimmed = pos.trim();
   if (!trimmed) return undefined;
   if (JA_POS_TO_UD[trimmed]) return JA_POS_TO_UD[trimmed];
+  const localized = fromLocalizedLabel(trimmed);
+  if (localized) return localized;
   const head = trimmed.split(/[-・/+,（(]/)[0]?.trim();
-  if (head) return JA_POS_TO_UD[head] ?? head;
-  return trimmed;
+  if (!head) return trimmed;
+  return JA_POS_TO_UD[head] ?? fromLocalizedLabel(head) ?? head;
 }
 
 /**
@@ -126,16 +148,25 @@ export function normalizePos(pos?: string): string | undefined {
  */
 export function splitPosTags(pos?: string): string[] {
   if (!pos) return [];
+  const seen = new Set<string>();
   return pos
     .trim()
     .split(/\s*[+/]\s*/)
     .map((tag) => normalizePos(tag))
-    .filter((tag): tag is string => Boolean(tag));
+    .filter((tag): tag is string => Boolean(tag))
+    .filter((tag) => {
+      if (seen.has(tag)) return false;
+      seen.add(tag);
+      return true;
+    });
 }
 
 export function localizePos(pos: string | undefined, appLang: Lang): string | undefined {
   const tags = splitPosTags(pos);
   if (!tags.length) return undefined;
   const table = POS_LABELS[appLang] ?? POS_LABELS.pt;
-  return tags.map((tag) => table[tag] ?? table[tag.toUpperCase()] ?? tag).join(' / ');
+  const labels = tags.map((tag) => table[tag] ?? table[tag.toUpperCase()] ?? tag);
+  // Duas tags distintas podem ter o mesmo rótulo na interface (ex.: DET e
+  // ART em pt). Um único rótulo visível evita "artigo / artigo".
+  return [...new Set(labels)].join(' / ');
 }

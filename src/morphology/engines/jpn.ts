@@ -278,6 +278,26 @@ export function analyzeJapaneseWord(input: string): JapaneseAnalysis | null {
     .trim()
     .replace(/^[。、！？「」『』（）,.!?;:\s]+|[。、！？「」『』（）,.!?;:\s]+$/g, '');
   if (!word) return null;
+  // Formas bíblicas fora de João 1 (Mateus 5) que a desflexão geral não alcança.
+  // Antes de classifyAsVerb: 乏しく termina em く e seria lido como verbo godan.
+  const JP_SURFACE: Record<string, string> = {
+    慰さめられるで: '慰める',
+    慰められるで: '慰める',
+    // Okurigana perdido na tokenização: 乏い é grafia incompleta de 乏しい.
+    乏い: '乏しい',
+    乏し: '乏しい',
+    乏かった: '乏しい',
+    乏く: '乏しい',
+    乏しく: '乏しい',
+    乏しければ: '乏しい',
+    乏いです: '乏しい',
+  };
+  if (JP_SURFACE[word]) {
+    const base = analyzeJapaneseWord(JP_SURFACE[word]);
+    if (base) {
+      return { ...base, notes: [`“${word}” é forma flexionada de ${JP_SURFACE[word]}.`, ...base.notes] };
+    }
+  }
   if (PARTICLES.has(word)) {
     return {
       lemma: word,
@@ -355,23 +375,6 @@ export function analyzeJapaneseWord(input: string): JapaneseAnalysis | null {
       tables: godanTables(word, direct.stem, direct.last!),
       notes: direct.note ? [direct.note] : [],
     };
-  }
-  // Formas bíblicas fora de João 1 (Mateus 5) que a desflexão geral não alcança.
-  const JP_SURFACE: Record<string, string> = {
-    慰さめられるで: '慰める',
-    慰められるで: '慰める',
-    // Okurigana perdido na tokenização: 乏い é grafia incompleta de 乏しい.
-    乏い: '乏しい',
-    乏し: '乏しい',
-    乏かった: '乏しい',
-    乏く: '乏しい',
-    乏いです: '乏しい',
-  };
-  if (JP_SURFACE[word]) {
-    const base = analyzeJapaneseWord(JP_SURFACE[word]);
-    if (base) {
-      return { ...base, notes: [`“${word}” é forma flexionada de ${JP_SURFACE[word]}.`, ...base.notes] };
-    }
   }
   if (word === 'さいわい') {
     return {

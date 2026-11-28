@@ -576,8 +576,8 @@ const EXACT: Record<string, string> = {
   'Pessoais': 'Personal',
   'Possessivos': 'Possessive',
   'Demonstrativos': 'Demonstrative',
-  'O Mandarin não inverte a ordem para perguntar: 疑问代词 fica no mesmo lugar do termo que substitui, e a interrogação é marcada por 吗, 呢 ou pelo tom.':
-    'Mandarin does not invert the order to ask a question: the interrogative pronoun stays where the term it replaces would go, and the question is marked by 吗, 呢 or by tone.',
+  'O Mandarin não inverte a ordem para perguntar: 疑問代詞 fica no mesmo lugar do termo que substitui, e a interrogação é marcada por 嗎, 呢 ou pelo tom.':
+    'Mandarin does not invert the order to ask a question: the interrogative pronoun stays where the term it replaces would go, and the question is marked by 嗎, 呢 or by tone.',
   'Atenção: 把 (bǎ) e 被 (bèi) NÃO estão aqui — são marcadores de construção (ver Partícula), não preposições. Também não são partículas aspectuais: não marcam aspecto.':
     'Note: 把 (bǎ) and 被 (bèi) are NOT here — they are construction markers (see Particle), not prepositions. They are not aspectual particles either: they do not mark aspect.',
   'As conjunções do Mandarin são quase todas DOIS itens: porque…portanto, embora…mas, se…então. A segunda metade (而且, 但是, 所以, 就) às vezes fica de fora, e é a omissão que dá a leveza da escrita.':
@@ -588,8 +588,8 @@ const EXACT: Record<string, string> = {
     'Positional decimal system: one is the same in 1 (一), 10 (十一) and 1000 (一千). The ordinal is always 第 + cardinal — no new word is coined for the ordinal.',
   'A forma 两 não flexiona. O numeral 二 é que muda de pronúncia: èr no isolamento, ér antes de um classifier.':
     'The form 两 does not inflect. The numeral 二 is what changes pronunciation: èr in isolation, ér before a classifier.',
-  'O verbo mandarim não flexiona: o ASPECTO é inteiro feito de partícula. 着, 过 e 得 não são preposições nem advérbios — não têm forma própria.':
-    'The Mandarin verb does not inflect: ASPECT is made entirely of particles. 着, 过 and 得 are neither prepositions nor adverbs — they have no form of their own.',
+  'O verbo mandarim não flexiona: o ASPECTO é inteiro feito de partícula. 著, 過 e 得 não são preposições nem advérbios — não têm forma própria.':
+    'The Mandarin verb does not inflect: ASPECT is made entirely of particles. 著, 過 and 得 are neither prepositions nor adverbs — they have no form of their own.',
   'A pergunta do Mandarin não inverte nada: mantém a ordem da afirmação e acrescenta a partícula no fim (é a lição 21).':
     'A Mandarin question inverts nothing: it keeps the order of the statement and adds the particle at the end (that is lesson 21).',
   '把 e 被 são MARCADORES, não preposições: não indicam relação de sentido por si, só dislocam o objeto (把) ou marcam o paciente (被). Por isso vivem aqui.':

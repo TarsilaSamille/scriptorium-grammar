@@ -3246,7 +3246,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
           "几 jǐ / 多少 duōshao"
         ]
       ],
-      "note": "O Mandarin não inverte a ordem para perguntar: 疑问代词 fica no mesmo lugar do termo que substitui, e a interrogação é marcada por 吗, 呢 ou pelo tom."
+      "note": "O Mandarin não inverte a ordem para perguntar: 疑問代詞 fica no mesmo lugar do termo que substitui, e a interrogação é marcada por 嗎, 呢 ou pelo tom."
     }
   ],
   preposition: [
@@ -3316,7 +3316,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
         [
           "除 chú",
           "exceto, além de",
-          "除了耶稣 além de Jesus"
+          "除了耶穌 além de Jesus"
         ],
         [
           "朝 cháo",
@@ -3625,7 +3625,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
           "看着…看着 de longe em longe — enquanto se olha"
         ],
         [
-          "過 / 过 guò",
+          "過 guò",
           "aspecto: experiência anterior",
           "去過 já esteve"
         ]
@@ -3641,9 +3641,9 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
       ],
       "rows": [
         [
-          "吗 ma",
+          "嗎 ma",
           "pergunta neutral",
-          "你来吗? você vem?"
+          "你來嗎? você vem?"
         ],
         [
           "呢 ne",
@@ -3694,7 +3694,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
         [
           "把 bǎ",
           "marcador: objeto vai para antes do verbo",
-          "把书放下 — larga o livro"
+          "把書放下 — larga o livro"
         ],
         [
           "被 bèi",

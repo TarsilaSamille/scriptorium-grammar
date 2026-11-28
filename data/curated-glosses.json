@@ -46,6 +46,16 @@
         "pt": "era",
         "en": "was",
         "es": "era"
+      },
+      "αὐτοῦ": {
+        "pt": "dele; seu",
+        "en": "of him; his",
+        "es": "de él; su"
+      },
+      "αὐτός": {
+        "pt": "ele; mesmo",
+        "en": "himself; he",
+        "es": "él; mismo"
       }
     },
     "zh": {
@@ -707,6 +717,12 @@
         "pt": "capazmente; bem; com poder",
         "en": "ably; powerfully",
         "es": "poderosamente; bien"
+      },
+      "하나님이": {
+        "pt": "Deus",
+        "en": "God",
+        "es": "Dios",
+        "id": "Tuhan"
       }
     },
     "ja": {
@@ -719,6 +735,18 @@
         "pt": "sempre; para sempre",
         "en": "forever; always",
         "es": "para siempre"
+      },
+      "乏しい": {
+        "pt": "pobre; necessitado; sem recursos",
+        "en": "poor; needy; destitute",
+        "es": "pobre; necesitado",
+        "id": "miskin"
+      },
+      "乏しく": {
+        "pt": "pobre; necessitado (forma adverbial)",
+        "en": "poorly; in need (adverbial)",
+        "es": "pobremente; necesitado",
+        "id": "dalam kekurangan"
       }
     },
     "ar": {
@@ -802,6 +830,18 @@
         "pt": "mau; perverso; o Maligno",
         "en": "evil; wicked; the Evil One",
         "es": "maligno; el Maligno"
+      },
+      "falta": {
+        "pt": "faltar (3ª sg do presente); falta (substantivo)",
+        "en": "he/she lacks; lack (noun)",
+        "es": "falta (sustantivo)",
+        "id": "kurang"
+      },
+      "verdejantes": {
+        "pt": "verdejante; viçoso (plural)",
+        "en": "verdant; lush (plural)",
+        "es": "verdejante; frondoso",
+        "id": "hijau"
       }
     },
     "en": {
@@ -825,6 +865,12 @@
         "pt": "pois, porque (conj.); para, por (prep.)",
         "en": "for — because (conj.); for (prep.)",
         "es": "porque (conj.); para, por (prep.)"
+      },
+      "created": {
+        "pt": "criar (passado de create); criado",
+        "en": "created — past of create",
+        "es": "crear (pasado de create)",
+        "id": "menciptakan (bentuk lampau)"
       }
     },
     "es": {
@@ -893,6 +939,18 @@
         "en": "to shine",
         "es": "resplandecer",
         "id": "bersinar"
+      },
+      "falto": {
+        "pt": "faltoso; com falta",
+        "en": "lacking; wanting",
+        "es": "faltoso; con falta",
+        "id": "kurang"
+      },
+      "faltas": {
+        "pt": "faltar (2ª sg); faltas (substantivo)",
+        "en": "you lack; faults (noun)",
+        "es": "faltas (sustantivo)",
+        "id": "kurang"
       }
     },
     "ru": {
@@ -901,6 +959,12 @@
         "en": "began; beginning",
         "es": "comenzó; comienzo",
         "id": "mulai"
+      },
+      "светил": {
+        "pt": "brilhou; iluminou",
+        "en": "shone; illuminated",
+        "es": "brilló; iluminó",
+        "id": "bersinar; menerangi"
       }
     },
     "heb": {
@@ -972,6 +1036,20 @@
         "en": "heavens; skies",
         "es": "cielos",
         "id": "langit; langit-langit"
+      },
+      "בָּרְאָה": {
+        "pt": "criou (ela); criar",
+        "en": "she created; to create",
+        "es": "creó (ella); crear",
+        "id": "menciptakan"
+      }
+    },
+    "fr": {
+      "suis": {
+        "pt": "sou; estou (être)",
+        "en": "am (être)",
+        "es": "soy; estoy (être)",
+        "id": "adalah; berada"
       }
     }
   },
@@ -1063,7 +1141,20 @@
     "zh/锣",
     "zh/被",
     "zh/著",
-    "zh/包容"
+    "zh/包容",
+    "en/created",
+    "ja/乏しい",
+    "ja/乏しく",
+    "ru/светил",
+    "heb/בָּרְאָה",
+    "es/falto",
+    "es/faltas",
+    "pt/falta",
+    "pt/verdejantes",
+    "ko/하나님이",
+    "grc/αὐτοῦ",
+    "grc/αὐτός",
+    "fr/suis"
   ],
   "staticTranslit": {
     "さいわい": "saiwai",
@@ -1126,7 +1217,11 @@
     "好": "hǎo",
     "這是": "zhè shì",
     "창조하다": "changjohada",
-    "하나님이": "Hananim-i"
+    "하나님이": "Hananim",
+    "الْكَلِمَة": "al-kalimatu",
+    "يُضِيء": "yuḍīʾu",
+    "يضيء": "yuḍīʾu",
+    "하나님": "Hananim"
   },
   "zhRadicalNames": {
     "big": {
@@ -1317,6 +1412,13 @@
         "lemma": "אֵת",
         "translit": "et",
         "word": "אֵת"
+      }
+    ],
+    "pt": [
+      {
+        "word": "verdejantes",
+        "lemma": "verdejante",
+        "translit": "verdejantes"
       }
     ]
   },

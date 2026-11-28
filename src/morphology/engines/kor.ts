@@ -509,7 +509,11 @@ export function analyzeKoreanWord(input: string): KoreanAnalysis | null {
         // Contrato Web×Mobile: só os lemas que o app usa com paradigma ganham
         // a tabela extra; os demais mantêm as 2 tabelas do contrato.
         ...(KO_ADJ.has(lemmaFinal) || /하다$/.test(lemmaFinal) || lemmaFinal === '입다'
-          ? [conjugacaoCoreana(raiz, KO_ADJ.has(lemmaFinal))]
+          ? [
+              KO_ADJ.has(lemmaFinal)
+                ? { ...conjugacaoCoreana(raiz, true), wordClass: 'adjective' as const }
+                : conjugacaoCoreana(raiz, false),
+            ]
           : []),
         table(
           `Blocos — ${word}`,

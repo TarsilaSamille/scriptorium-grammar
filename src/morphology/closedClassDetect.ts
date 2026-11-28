@@ -149,7 +149,8 @@ const MEMBROS: Partial<Record<LangTab, Membros>> = {
       '和 与 與 或 或者 还是 還是 但 但是 可是 而 而且 并 并且 並 並且 因为 由于 因為 由於 所以 因此 那么 那麼 如果 要是 虽然 尽管 雖然 儘管 即使 只要 除非 无论 不管 無論 既然 为了 以便 以免 為了 不仅 不但 不僅 与其 與其 然后 然後 不然 否则 否則 况且 況且 甚至',
     numeral:
       '零 一 二 两 兩 三 四 五 六 七 八 九 十 百 千 万 萬 亿 億 第一 第二 第三 第四 第五 第六 第七 第八 第九 第十',
-    particle: '的 了 着 著 过 過 地 得 所 之 吗 嗎 呢 吧 啊 嘛 呗 啦 们 們 把 被',
+    // CUV é texto tradicional: 過/嗎, não 过/吗, aparecem na tabela.
+    particle: '的 了 着 著 過 地 得 所 之 嗎 呢 吧 啊 嘛 呗 啦 们 們 把 被',
   },
   // Japonês: a peça central da gramática é a partícula (助詞), e por isso ela tem
   // classe própria na taxonomia. Pontos de decisão:

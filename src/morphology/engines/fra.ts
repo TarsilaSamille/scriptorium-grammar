@@ -546,11 +546,27 @@ function adjectiveTables(word: string): MorphTable[] {
 export function analyzeFrenchWord(input: string): FrenchAnalysis | null {
   let word = input.trim().toLowerCase();
   if (!word) return null;
+  // Artigo colado ou citado junto do nome: a Gramática abre o SUBSTANTIVO,
+  // não o artigo, e o plural é o do nome (esprit/esprits), nunca *le + esprits.
+  const artNoun = word.match(/^(?:le|la|les|l)\s*(?:['’+]|\s)\s*(.+)$/);
+  if (artNoun && /^[a-zà-ÿ]{2,}$/i.test(artNoun[1])) {
+    const inner = analyzeFrenchWord(artNoun[1]);
+    if (inner && inner.kind === 'noun') {
+      return {
+        ...inner,
+        lemma: inner.lemma || artNoun[1],
+        notes: [`Forma com artigo: o lema é ${artNoun[1]} (substantivo).`, ...inner.notes],
+      };
+    }
+  }
   // Formas flexionadas frequentes fora de João 1 (Romanos 8).
   const FR_SURFACE: Record<string, string> = {
     affectionnent: 'affectionner',
     affectionnes: 'affectionner',
     affectionné: 'affectionner',
+    // "je suis" em Romanos 8 é o auxiliar être, não a 1ª sg de suivre. O
+    // verbete do dicionário tem root "être; suivre" e a glosa "am; follow".
+    suis: 'être',
     est: 'être',
     sont: 'être',
     sommes: 'être',

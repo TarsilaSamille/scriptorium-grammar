@@ -8,13 +8,19 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss>> = {
   pt: {
     maligno: { pt: 'mau; perverso; o Maligno', en: 'evil; wicked; the Evil One' },
     pelo: { pt: 'por + o (contração)', en: 'by the (por + o)' },
-    falta: { pt: 'falta; carência (substantivo)', en: 'lack; shortage (noun)' },
+    // Presente de faltar (3ª sg) antes do substantivo: "carência" era a glosa
+    // exibida na Gramática de faltar.
+    falta: { pt: 'faltar (3ª sg do presente); falta (substantivo)', en: 'lacks; lack (noun)' },
     falto: { pt: 'faltoso; com falta', en: 'lacking; wanting' },
     comigo: { pt: 'com mim', en: 'with me' },
   },
   es: {
-    falto: { pt: 'faltoso; com falta', en: 'lacking; wanting' },
+    falto: { pt: 'faltar (1ª sg); faltoso (adjetivo)', en: 'I lack; lacking (adjective)' },
+    faltas: { pt: 'faltar (2ª sg); faltas (substantivo)', en: 'you lack; faults (noun)' },
     pastor: { pt: 'pastor', en: 'shepherd' },
+  },
+  en: {
+    created: { pt: 'criar (passado de create); criado', en: 'created — past of create' },
   },
   fr: {
     est: { pt: 'é; está (être)', en: 'is (être)' },
@@ -24,13 +30,21 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss>> = {
     fus: { pt: 'fui; foste (être)', en: 'was — 1st/2nd sg. (être)' },
     condamnation: { pt: 'condenação', en: 'condemnation' },
   },
+  grc: {
+    'αὐτοῦ': { pt: 'dele; seu', en: 'of him; his' },
+    'αὐτός': { pt: 'ele; mesmo', en: 'himself; he' },
+  },
   ru: {
     словах: { pt: 'palavras (locativo)', en: 'words (locative)' },
     светить: { pt: 'brilhar; iluminar', en: 'to shine; to give light' },
-    светил: { pt: 'brilhava; iluminava', en: 'shone; illuminated' },
+    светил: { pt: 'brilhou; iluminou', en: 'shone; illuminated' },
     светили: { pt: 'brilhavam; iluminavam', en: 'shone; illuminated' },
   },
-  ja: { 耐える: { pt: 'suportar; aguentar', en: 'endure; bear' } },
+  ja: {
+    耐える: { pt: 'suportar; aguentar', en: 'endure; bear' },
+    乏しい: { pt: 'pobre; necessitado; sem recursos', en: 'poor; needy; destitute' },
+    乏しく: { pt: 'pobre; necessitado (adverbial)', en: 'poorly; in need (adverbial)' },
+  },
   ar: {
     كثير: { pt: 'muito; muitos', en: 'many; much' },
     كثيرون: { pt: 'muitos', en: 'many' },
@@ -60,6 +74,7 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss>> = {
     'שָׁמָיִם': { pt: 'céus', en: 'heavens; skies' },
     'אֵינְכֶם': { pt: 'vós não sois; vocês não são', en: 'you are not; not you' },
     'אָרֹותִיהָ': { pt: 'já as amaldiçoei', en: 'already cursed' },
+    'בָּרְאָה': { pt: 'criou (ela); criar', en: 'she created; to create' },
   },
   zh: {
     沒有: { pt: 'não ter; não haver', en: 'not have; there is not' },

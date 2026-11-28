@@ -20,6 +20,7 @@ export type GermanKind =
   | 'verb-modal'
   | 'noun'
   | 'adjective'
+  | 'pronoun'
   | 'proper'
   | 'unknown';
 
@@ -42,6 +43,7 @@ export const GERMAN_KIND_LABEL: Record<GermanKind, string> = {
   'verb-modal': 'Verbo modal / auxiliar',
   noun: 'Substantivo (declinação)',
   adjective: 'Adjetivo (forte/fraca/mista)',
+  pronoun: 'Pronome',
   proper: 'Nome próprio',
   unknown: '—',
 };
@@ -969,6 +971,39 @@ export function analyzeGermanWord(
         }),
       ],
       notes: [NOTE_PROPER],
+    };
+  }
+  // "derselbe" é pronome demonstrativo de identidade, não verbo fraco. Sem
+  // esta tabela dedicada, forms.ts caía na lista genérica de pronomes e a
+  // busca somava as ocorrências de TODOS os pronomes alemães.
+  const DEMONSTRATIVES = new Set([
+    'derselbe', 'dieselbe', 'dasselbe', 'denselben', 'demselben', 'derselben',
+    'desselben', 'dieselben',
+  ]);
+  if (DEMONSTRATIVES.has(lemma)) {
+    return {
+      lemma: 'derselbe',
+      kind: 'pronoun',
+      stem: '',
+      prefix: '',
+      tables: [
+        {
+          ...table(
+            'Demonstrativpronomen — derselbe/dieselbe/dasselbe',
+            ['Caso', 'Masculino', 'Feminino', 'Neutro', 'Plural'],
+            [
+              ['Nominativ', 'derselbe', 'dieselbe', 'dasselbe', 'dieselben'],
+              ['Akkusativ', 'denselben', 'dieselbe', 'dasselbe', 'dieselben'],
+              ['Dativ', 'demselben', 'derselben', 'demselben', 'denselben'],
+              ['Genitiv', 'desselben', 'derselben', 'desselben', 'derselben'],
+            ],
+            'Pronome demonstrativo de identidade: derselbe, dieselbe, dasselbe (“o mesmo”). Não é verbo fraco.',
+            'Pronome',
+          ),
+          wordClass: 'pronoun',
+        },
+      ],
+      notes: ['Pronome demonstrativo de identidade — declinação própria.'],
     };
   }
   const stripZu = lemma.startsWith('zu ') ? lemma.slice(3) : lemma;

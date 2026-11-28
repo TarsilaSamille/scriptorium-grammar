@@ -528,6 +528,23 @@ export function analyzeIndonesianWord(
       notes: ['Substantivo (kata benda): plural por reduplicação e possessivos -ku/-mu/-nya.'],
     };
   }
+  // 2a) raízes adjetivais (gelap = "escuro") não são substantivo: não têm
+  // plural por reduplicação nem possessivos. O substantivo é o derivado
+  // ke-…-an (kegelapan = "escuridão"), com verbete próprio.
+  if (
+    w === 'gelap' ||
+    (opts?.posHint === 'adjective' && COMMON_ROOTS.has(w))
+  ) {
+    return {
+      lemma: w,
+      kind: 'adjective',
+      stem: w,
+      tables: adjectiveTables(w),
+      notes: [
+        'Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural *gelap-gelap nem possessivos — o substantivo é kegelapan.',
+      ],
+    };
+  }
   // 2b) raiz conhecida não se parte: terang, benar, besar são kata dasar
   if (COMMON_ROOTS.has(w)) {
     return {

@@ -1234,13 +1234,26 @@ export function analyzeLatinWord(raw: string, genOverride?: string): LatinAnalys
   // Pronome demonstrativo: "his" é ablativo de hic/haec/hoc, não artigo nem
   // substantivo. A declinação completa vive em classTables/la.ts.
   if (/^(his|hic|haec|hoc|hunc|hanc|hos|has|hi|hae)$/.test(low)) {
+    const decl = table(
+      'Declinação de hic, haec, hoc (este, esta, isto)',
+      ['Caso', 'Masc. sg.', 'Fem. sg.', 'Neutro sg.', 'Plural (M/F/N)'],
+      [
+        ['Nominativo', 'hic', 'haec', 'hoc', 'hi / hae / haec'],
+        ['Genitivo', 'huius', 'huius', 'huius', 'horum / harum / horum'],
+        ['Dativo', 'huic', 'huic', 'huic', 'his / his / his'],
+        ['Acusativo', 'hunc', 'hanc', 'hoc', 'hos / has / haec'],
+        ['Ablativo', 'hoc', 'hac', 'hoc', 'his / his / his'],
+      ],
+      'Demonstrativo: his é dativo/ablativo plural; não é artigo nem substantivo.',
+      'Pronome',
+    );
     return {
       lemma: low,
       kind: 'unknown',
       stem: '',
-      tables: [],
-      notes: ['Pronome demonstrativo hic, haec, hoc — veja a tabela da classe Pronome.'],
-      gloss: LA_GLOSS[low],
+      tables: [{ ...decl, wordClass: 'pronoun' }],
+      notes: ['Pronome demonstrativo hic, haec, hoc — declinação própria abaixo.'],
+      gloss: LA_GLOSS[low] ?? 'este; esta; isto',
     };
   }
   // Adjetivos da 2ª classe em -is (inanis, fortis, fidelis…): antes caíam em
@@ -1250,7 +1263,8 @@ export function analyzeLatinWord(raw: string, genOverride?: string): LatinAnalys
     return {
       lemma: low,
       kind: 'adjective',
-      stem: low,
+      // Tema dos adjetivos em -is é a raiz sem a desinência (inan-is → inan-).
+      stem: low.replace(/is$/, ''),
       tables: adjectiveTables(low),
       notes: ['Adjetivo de 2ª classe (fortis, -e): um tema para os três gêneros.'],
       gloss: LA_GLOSS[low],

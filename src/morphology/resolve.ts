@@ -99,6 +99,9 @@ export const POS_CORRECTIONS: Record<string, string> = {
   // italiano: 'olocausto' marcado como ADP pelo tagger
   'it/olocausto': 'VERB',
   // coreano: partículas marcadas como ADV pelo tagger
+  // 하나님이 é 하나님 + 이 (partícula de sujeito): não abrir como nome próprio
+  // com a partícula colada no título.
+  'ko/하나님이': 'NOUN',
   'ko/일에': 'ADP',
   'ko/자에게': 'ADP',
   'ko/자로': 'ADP',
@@ -146,12 +149,17 @@ export const POS_CORRECTIONS: Record<string, string> = {
   'zh/創造': 'VERB',
   'zh/好': 'ADJ',
   'zh/這是': 'PRON',
+  // 這/这 é demonstrativo com valor pronominal na CUV; o tagger marcou DET e
+  // o popup passava a exibir "artigo" depois de carregar o verbete.
+  'zh/這': 'PRON',
+  'zh/这': 'PRON',
   'zh/的': 'PART',
   // espanhol
   'es/faltará': 'VERB',
   'es/pastor': 'NOUN',
   'es/falto': 'ADJ',
   // francês
+  'fr/suis': 'AUX',
   'fr/sont': 'AUX',
   'fr/est': 'AUX',
   'fr/sommes': 'AUX',
@@ -174,7 +182,10 @@ export const POS_CORRECTIONS: Record<string, string> = {
   // indonésio
   'id/dijadikan': 'VERB',
   'id/kegelapan': 'NOUN',
+  // raiz adjetival: não abrir tabela de substantivo com plural gelap-gelap
+  'id/gelap': 'ADJ',
   'id/dia': 'PRON',
+  'id/Dia': 'PRON',
   'id/oleh': 'ADP',
   // latim
   'la/creavit': 'VERB',

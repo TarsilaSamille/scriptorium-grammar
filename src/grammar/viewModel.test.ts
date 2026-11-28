@@ -98,6 +98,28 @@ describe('buildGrammarViewModel', () => {
     expect(untoChips.map(([t]) => t)).toEqual(['ADP']);
   });
 
+  it('nunca repete o mesmo rótulo de classe em dois chips', () => {
+    // `DET` (classe conhecida) e um tag já localizado "artigo" (sem classe)
+    // chegavam como dois chips ("artigo | artigo") em zh/這, grc/αὐτοῦ, etc.
+    const vm = buildGrammarViewModel({
+      tab: 'zh',
+      lemma: '這',
+      initialLemma: '這',
+      initialForm: '這',
+      analysis: null,
+      initialWordClass: null,
+      initialProper: false,
+      initialPosCounts: { DET: 12, artigo: 7, PRON: 1 },
+      selectedPos: null,
+      manualKlass: null,
+      appLang: 'pt',
+      properLabel: 'Nome próprio',
+      trText: identityTr,
+    });
+    const labels = vm.posChips.map((c) => c.label.toLowerCase());
+    expect(new Set(labels).size).toBe(labels.length);
+  });
+
   it('suprime posChips ruidosos para de/Ziehet e aviso de lematização para ja/愛', async () => {
     const deAdapter = await loadMorph('de');
     const ziehet = deAdapter.analyze('ziehen', { posHint: 'verb', surface: 'Ziehet' });

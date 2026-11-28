@@ -21959,15 +21959,39 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   "אשר": {
     "action": null,
     "extra": "",
-    "gloss": null,
+    "gloss": "que; o qual; quem",
     "kindId": "unknown",
     "kindLabel": "—",
-    "lemma": "אשר",
+    "lemma": "אֲשֶׁר",
     "notes": [
-      "אשר = que, o/a qual. Partícula invariável: não flexiona.",
+      "אֲשֶׁר = que, o/a qual; partícula relativa com valor pronominal.",
     ],
-    "tables": [],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%D7%90%D7%A9%D7%A8#Hebrew",
+    "tables": [
+      {
+        "caption": "Partícula relativa — אֲשֶׁר",
+        "head": [
+          "forma",
+          "valor",
+          "exemplo",
+        ],
+        "note": "Invariável: não tem gênero, número nem flexão; liga a oração relativa ao antecedente.",
+        "rows": [
+          [
+            "אֲשֶׁר",
+            "que; o/a qual; quem",
+            "הָאִישׁ אֲשֶׁר בָּרָא — o homem que criou",
+          ],
+          [
+            "שֶׁ־ (alternativa)",
+            "que (ligado ao verbo)",
+            "הַסֵּפֶר שֶׁקָּרָאתִי",
+          ],
+        ],
+        "section": "Pronome",
+        "wordClass": "pronoun",
+      },
+    ],
+    "wikiUrl": "https://en.wiktionary.org/wiki/%D7%90%D6%B2%D7%A9%D6%B6%D7%81%D7%A8#Hebrew",
   },
   "את": {
     "action": null,
@@ -52937,175 +52961,57 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "derselbe": {
     "action": null,
-    "extra": "tema: derselbe-",
+    "extra": "",
     "gloss": null,
-    "kindId": "verb-weak",
-    "kindLabel": "Verbo fraco (regular)",
+    "kindId": "pronoun",
+    "kindLabel": "Pronome",
     "lemma": "derselbe",
-    "notes": [],
+    "notes": [
+      "Pronome demonstrativo de identidade — declinação própria.",
+    ],
     "tables": [
       {
-        "caption": "Presente (Präsens) — derselbe",
+        "caption": "Demonstrativpronomen — derselbe/dieselbe/dasselbe",
         "head": [
-          "",
-          "ich",
-          "du",
-          "er/sie/es",
-          "wir",
-          "ihr",
-          "sie/Sie",
+          "Caso",
+          "Masculino",
+          "Feminino",
+          "Neutro",
+          "Plural",
         ],
-        "note": undefined,
+        "note": "Pronome demonstrativo de identidade: derselbe, dieselbe, dasselbe (“o mesmo”). Não é verbo fraco.",
         "rows": [
           [
-            "forma",
-            "derselbee",
-            "derselbest",
-            "derselbet",
+            "Nominativ",
             "derselbe",
-            "derselbet",
-            "derselbe",
+            "dieselbe",
+            "dasselbe",
+            "dieselben",
+          ],
+          [
+            "Akkusativ",
+            "denselben",
+            "dieselbe",
+            "dasselbe",
+            "dieselben",
+          ],
+          [
+            "Dativ",
+            "demselben",
+            "derselben",
+            "demselben",
+            "denselben",
+          ],
+          [
+            "Genitiv",
+            "desselben",
+            "derselben",
+            "desselben",
+            "derselben",
           ],
         ],
-        "section": "Indicativo",
-      },
-      {
-        "caption": "Pretérito (Präteritum) — derselbe",
-        "head": [
-          "",
-          "ich",
-          "du",
-          "er/sie/es",
-          "wir",
-          "ihr",
-          "sie/Sie",
-        ],
-        "note": undefined,
-        "rows": [
-          [
-            "forma",
-            "derselbete",
-            "derselbetest",
-            "derselbete",
-            "derselbeten",
-            "derselbetet",
-            "derselbeten",
-          ],
-        ],
-        "section": "Indicativo",
-      },
-      {
-        "caption": "Perfeito / mais-que-perfeito — derselbe",
-        "head": [
-          "tempo",
-          "forma",
-        ],
-        "note": "Perfeito = haben + particípio II; mais-que-perfeito = hatte + particípio II.",
-        "rows": [
-          [
-            "perfeito",
-            "habe / hat … gederselbet",
-          ],
-          [
-            "ex.: 1ª sg",
-            "ich habe gederselbet",
-          ],
-          [
-            "m-q-perfeito",
-            "hatte … gederselbet",
-          ],
-        ],
-        "section": "Indicativo",
-      },
-      {
-        "caption": "Futuro I / II — derselbe",
-        "head": [
-          "tempo",
-          "forma",
-        ],
-        "note": "Futuro I = werden + infinitivo; futuro II = werden + particípio II + sein/haben.",
-        "rows": [
-          [
-            "futuro I",
-            "ich werde derselbe",
-          ],
-          [
-            "futuro II",
-            "werde … gederselbet haben",
-          ],
-        ],
-        "section": "Indicativo",
-      },
-      {
-        "caption": "Conjuntivo I / II — derselbe",
-        "head": [
-          "modo",
-          "ich",
-          "du",
-          "er/sie/es",
-          "wir",
-          "ihr",
-          "sie/Sie",
-        ],
-        "note": "Konjunktiv I (discurso indireto) deriva do presente; II (irreal, “se…”) deriva do pretérito com umlaut nos fortes (käme, gäbe).",
-        "rows": [
-          [
-            "konj. I",
-            "derselbee",
-            "derselbest",
-            "derselbet",
-            "derselbe",
-            "derselbet",
-            "derselbe",
-          ],
-          [
-            "konj. II",
-            "derselbete",
-            "derselbetest",
-            "derselbete",
-            "derselbeten",
-            "derselbetet",
-            "derselbeten",
-          ],
-        ],
-        "section": "Conjuntivo (Konjunktiv)",
-      },
-      {
-        "caption": "Imperativo · infinitivos · particípios — derselbe",
-        "head": [
-          "categoria",
-          "forma",
-          "exemplo",
-        ],
-        "note": undefined,
-        "rows": [
-          [
-            "imperativo sg",
-            "derselbee",
-            "—",
-          ],
-          [
-            "imperativo pl",
-            "zu derselbe",
-            "—",
-          ],
-          [
-            "infinitivo",
-            "derselbe",
-            "zu derselbe",
-          ],
-          [
-            "particípio I",
-            "derselbeend",
-            "der Betende (o que ora)",
-          ],
-          [
-            "particípio II",
-            "gederselbet",
-            "als Adjektiv: der Geheiligte",
-          ],
-        ],
-        "section": "Imperativo · infinitivo · particípio",
+        "section": "Pronome",
+        "wordClass": "pronoun",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/derselbe#German",
@@ -68742,40 +68648,193 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   "his": {
     "action": null,
     "extra": "",
-    "gloss": null,
+    "gloss": "este; esta; isto",
     "kindId": "unknown",
     "kindLabel": "—",
     "lemma": "his",
     "notes": [
-      "Pronome demonstrativo hic, haec, hoc — veja a tabela da classe Pronome.",
+      "Pronome demonstrativo hic, haec, hoc — declinação própria abaixo.",
     ],
-    "tables": [],
+    "tables": [
+      {
+        "caption": "Declinação de hic, haec, hoc (este, esta, isto)",
+        "head": [
+          "Caso",
+          "Masc. sg.",
+          "Fem. sg.",
+          "Neutro sg.",
+          "Plural (M/F/N)",
+        ],
+        "note": "Demonstrativo: his é dativo/ablativo plural; não é artigo nem substantivo.",
+        "rows": [
+          [
+            "Nominativo",
+            "hic",
+            "haec",
+            "hoc",
+            "hi / hae / haec",
+          ],
+          [
+            "Genitivo",
+            "huius",
+            "huius",
+            "huius",
+            "horum / harum / horum",
+          ],
+          [
+            "Dativo",
+            "huic",
+            "huic",
+            "huic",
+            "his / his / his",
+          ],
+          [
+            "Acusativo",
+            "hunc",
+            "hanc",
+            "hoc",
+            "hos / has / haec",
+          ],
+          [
+            "Ablativo",
+            "hoc",
+            "hac",
+            "hoc",
+            "his / his / his",
+          ],
+        ],
+        "section": "Pronome",
+        "wordClass": "pronoun",
+      },
+    ],
     "wikiUrl": "https://en.wiktionary.org/wiki/his#Latin",
   },
   "hoc": {
     "action": null,
     "extra": "",
-    "gloss": null,
+    "gloss": "este; esta; isto",
     "kindId": "unknown",
     "kindLabel": "—",
     "lemma": "hoc",
     "notes": [
-      "Pronome demonstrativo hic, haec, hoc — veja a tabela da classe Pronome.",
+      "Pronome demonstrativo hic, haec, hoc — declinação própria abaixo.",
     ],
-    "tables": [],
+    "tables": [
+      {
+        "caption": "Declinação de hic, haec, hoc (este, esta, isto)",
+        "head": [
+          "Caso",
+          "Masc. sg.",
+          "Fem. sg.",
+          "Neutro sg.",
+          "Plural (M/F/N)",
+        ],
+        "note": "Demonstrativo: his é dativo/ablativo plural; não é artigo nem substantivo.",
+        "rows": [
+          [
+            "Nominativo",
+            "hic",
+            "haec",
+            "hoc",
+            "hi / hae / haec",
+          ],
+          [
+            "Genitivo",
+            "huius",
+            "huius",
+            "huius",
+            "horum / harum / horum",
+          ],
+          [
+            "Dativo",
+            "huic",
+            "huic",
+            "huic",
+            "his / his / his",
+          ],
+          [
+            "Acusativo",
+            "hunc",
+            "hanc",
+            "hoc",
+            "hos / has / haec",
+          ],
+          [
+            "Ablativo",
+            "hoc",
+            "hac",
+            "hoc",
+            "his / his / his",
+          ],
+        ],
+        "section": "Pronome",
+        "wordClass": "pronoun",
+      },
+    ],
     "wikiUrl": "https://en.wiktionary.org/wiki/hoc#Latin",
   },
   "hæc": {
     "action": null,
     "extra": "",
-    "gloss": null,
+    "gloss": "este; esta; isto",
     "kindId": "unknown",
     "kindLabel": "—",
     "lemma": "haec",
     "notes": [
-      "Pronome demonstrativo hic, haec, hoc — veja a tabela da classe Pronome.",
+      "Pronome demonstrativo hic, haec, hoc — declinação própria abaixo.",
     ],
-    "tables": [],
+    "tables": [
+      {
+        "caption": "Declinação de hic, haec, hoc (este, esta, isto)",
+        "head": [
+          "Caso",
+          "Masc. sg.",
+          "Fem. sg.",
+          "Neutro sg.",
+          "Plural (M/F/N)",
+        ],
+        "note": "Demonstrativo: his é dativo/ablativo plural; não é artigo nem substantivo.",
+        "rows": [
+          [
+            "Nominativo",
+            "hic",
+            "haec",
+            "hoc",
+            "hi / hae / haec",
+          ],
+          [
+            "Genitivo",
+            "huius",
+            "huius",
+            "huius",
+            "horum / harum / horum",
+          ],
+          [
+            "Dativo",
+            "huic",
+            "huic",
+            "huic",
+            "his / his / his",
+          ],
+          [
+            "Acusativo",
+            "hunc",
+            "hanc",
+            "hoc",
+            "hos / has / haec",
+          ],
+          [
+            "Ablativo",
+            "hoc",
+            "hac",
+            "hoc",
+            "his / his / his",
+          ],
+        ],
+        "section": "Pronome",
+        "wordClass": "pronoun",
+      },
+    ],
     "wikiUrl": "https://en.wiktionary.org/wiki/haec#Latin",
   },
   "ibi": {
@@ -68936,7 +68995,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "inanis": {
     "action": null,
-    "extra": "tema: inanis-",
+    "extra": "tema: inan-",
     "gloss": null,
     "kindId": "adjective",
     "kindLabel": "Adjetivo",
@@ -88075,7 +88134,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Substantivo",
     "lemma": "abîme",
     "notes": [
-      "Verbo pronominal (se/s’): o clítico próclise faz parte do verbo.",
+      "Forma com artigo: o lema é abîme (substantivo).",
       "Plural: +s; -eau→-eaux, -al→-aux (journal→journaux); -s/-x/-z invariáveis.",
       "Forma pode ser substantivo ou adjetivo.",
     ],
@@ -88132,7 +88191,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Substantivo",
     "lemma": "herbe",
     "notes": [
-      "Verbo pronominal (se/s’): o clítico próclise faz parte do verbo.",
+      "Forma com artigo: o lema é herbe (substantivo).",
       "Plural: +s; -eau→-eaux, -al→-aux (journal→journaux); -s/-x/-z invariáveis.",
       "Forma pode ser substantivo ou adjetivo.",
     ],
@@ -139876,138 +139935,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "base",
-    "kindLabel": "Kata dasar (raiz)",
+    "kindId": "adjective",
+    "kindLabel": "Adjetivo",
     "lemma": "gelap",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural *gelap-gelap nem possessivos — o substantivo é kegelapan.",
     ],
     "tables": [
-      {
-        "caption": "Vozes e afixos — gelap",
-        "head": [
-          "voz",
-          "forma",
-        ],
-        "note": "meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.",
-        "rows": [
-          [
-            "ativa",
-            "menggelap",
-          ],
-          [
-            "ativa + -kan",
-            "menggelapkan",
-          ],
-          [
-            "ativa + -i",
-            "menggelapi",
-          ],
-          [
-            "passiva",
-            "digelap",
-          ],
-          [
-            "passiva + -kan",
-            "digelapkan",
-          ],
-          [
-            "passiva + -i",
-            "digelapi",
-          ],
-          [
-            "acidental (ter-)",
-            "tergelap",
-          ],
-          [
-            "intransitiva (ber-)",
-            "bergelap",
-          ],
-          [
-            "forma com per-",
-            "pergelap",
-          ],
-          [
-            "causativa (memper-)",
-            "mempergelap",
-          ],
-          [
-            "imperativo",
-            "gelaplah",
-          ],
-          [
-            "proclítico ku- (eu)",
-            "kugelap",
-          ],
-          [
-            "proclítico kau- (tu)",
-            "kaugelap",
-          ],
-          [
-            "ku- + -kan (eu)",
-            "kugelapkan",
-          ],
-          [
-            "kau- + -kan (tu)",
-            "kaugelapkan",
-          ],
-          [
-            "nominalização (peN-)",
-            "penggelap",
-          ],
-          [
-            "nominalização + -an",
-            "penggelapan",
-          ],
-          [
-            "abstrato (ke-…-an)",
-            "kegelapan",
-          ],
-        ],
-        "section": "Verbo",
-      },
-      {
-        "caption": "Substantivo — gelap",
-        "head": [
-          "número",
-          "forma",
-        ],
-        "note": "Plural por reduplicação plena (buku-buku = livros).",
-        "rows": [
-          [
-            "singular",
-            "gelap",
-          ],
-          [
-            "plural",
-            "gelap-gelap",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Possessivos — gelap",
-        "head": [
-          "possessivo",
-          "forma",
-        ],
-        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
-        "rows": [
-          [
-            "1ª sg",
-            "gelapku",
-          ],
-          [
-            "2ª sg",
-            "gelapmu",
-          ],
-          [
-            "3ª",
-            "gelapnya",
-          ],
-        ],
-        "section": "Substantivo",
-      },
       {
         "caption": "Adjetivo — gelap",
         "head": [
@@ -160871,6 +160805,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
         ],
         "section": "Verbo",
+        "wordClass": "adjective",
       },
       {
         "caption": "Blocos — 좋았더라",

@@ -105,7 +105,7 @@ const MEMBROS_ZH = {
     '第三',
     '第十',
   ],
-  particle: ['的', '了', '着', '过', '地', '得', '吗', '呢', '吧', '们', '把', '被'],
+  particle: ['的', '了', '着', '過', '地', '得', '嗎', '呢', '吧', '们', '把', '被'],
 } as const;
 
 /** Todos os membros que o app reconhece como classe fechada em japonês. */
@@ -255,10 +255,10 @@ describe('detecção de classe fechada', () => {
     expect(closedClassOf('zh', '的')).toBe('particle');
     expect(closedClassOf('zh', '了')).toBe('particle');
     expect(closedClassOf('zh', '着')).toBe('particle');
-    expect(closedClassOf('zh', '过')).toBe('particle');
+    expect(closedClassOf('zh', '過')).toBe('particle');
     expect(closedClassOf('zh', '得')).toBe('particle');
     expect(closedClassOf('zh', '地')).toBe('particle');
-    expect(closedClassOf('zh', '吗')).toBe('particle');
+    expect(closedClassOf('zh', '嗎')).toBe('particle');
     expect(closedClassOf('zh', '呢')).toBe('particle');
     expect(closedClassOf('zh', '吧')).toBe('particle');
     expect(closedClassOf('zh', '们')).toBe('particle');

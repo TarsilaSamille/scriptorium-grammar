@@ -316,10 +316,20 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
         : wc
           ? classLabel(wc, appLang)
           : (localizePos(tag, (appLang === 'en' || appLang === 'es' || appLang === 'id' ? appLang : 'pt') as Lang) ?? tag);
-    const bucketKey = wc ?? label.toLowerCase();
-    const existing = dedupedChips.find((c) => c.bucketKey === bucketKey);
+    const labelKey = label.trim().toLowerCase();
+    const bucketKey = wc ?? labelKey;
+    // Duas tags diferentes podem renderizar o MESMO rótulo (ex.: `DET` e uma
+    // tag já localizada "artigo" sem classe mapeada). O chip é visual: dedupe
+    // pelo texto exibido para não aparecer "artigo | artigo" na Gramática.
+    const existing = dedupedChips.find(
+      (c) => c.bucketKey === bucketKey || c.label.trim().toLowerCase() === labelKey,
+    );
     if (existing) {
       existing.count += count;
+      if (!existing.wordClass && wc) {
+        existing.wordClass = wc;
+        existing.bucketKey = bucketKey;
+      }
     } else {
       dedupedChips.push({ tag, label, count, wordClass: wc, bucketKey });
     }

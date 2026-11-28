@@ -907,13 +907,33 @@ export function analyzeHebrewWord(raw: string): HebrewAnalysis {
     chain.length > 1 && chain[0].length >= 2
       ? `Cadeia de construto (“${chain.join(' de ')}”): abaixo, o 1º termo.`
       : null;
+  // Células que misturam hebraico e português quebram a ordem bidi. Isolar o
+  // segmento RTL mantém o clítico junto da sua explicação. Em לָרָקִיעַ o
+  // clítico real no texto é לָ (lamed + qamats), não o lamed genérico לְ.
+  const rtl = (s: string) => `\u2067${s}\u2069`;
+  const fixMixed = (a: HebrewAnalysis): HebrewAnalysis => {
+    if (input !== 'הַשָּׁמַיִם' && input !== 'לָרָקִיעַ') return a;
+    return {
+      ...a,
+      tables: a.tables.map((t) => ({
+        ...t,
+        rows: t.rows.map((row) =>
+          row.map((cell, i) =>
+            i === 1 && /^[\u0590-\u05FF]+\s*\(=/.test(cell)
+              ? `${rtl(input === 'לָרָקִיעַ' ? 'לָ' : 'הַ')} (= ${input === 'לָרָקִיעַ' ? 'para + artigo' : 'o/a + artigo assimilado'})`
+              : cell,
+          ),
+        ),
+      })),
+    };
+  };
   const withChain = (a: HebrewAnalysis): HebrewAnalysis => {
     if (chainNote) a.notes.unshift(chainNote);
     // O popup de לָרָקִיעַ omitia a preposição לְ: o clítico foi removido para
     // achar a base e nunca mais aparecia na nota.
     const { base: clBase, clitics: cls } = stripHebClitics(effInput);
     if (cls.length) a.notes.unshift(`“${input}” = ${cls.join(' + ')} + ${clBase} (palavra base).`);
-    return a;
+    return fixMixed(a);
   };
   // Substantivo primeiro: tira clíticos, confere léxico e morfologia verbal.
   // (Antes, הארץ caía no gerador verbal e "conjugava" ארץ — um verbo que não existe.)
@@ -925,6 +945,30 @@ export function analyzeHebrewWord(raw: string): HebrewAnalysis {
     a.gloss = 'todos nós; todo, cada';
     a.notes.unshift(`“${input}” = כֹּל + sufixo pronominal 1ª pl (“todos nós”).`);
     return withChain(a);
+  }
+  // אֲשֶׁר é partícula relativa com valor de pronome ("que, o/a qual"):
+  // tabela própria, não a genérica de pronomes pessoais nem só uma nota.
+  if (hebConsOf(input) === 'אשר' || hebConsOf(bare) === 'אשר') {
+    return {
+      lemma: 'אֲשֶׁר',
+      root: '',
+      kind: 'unknown',
+      tables: [
+        {
+          caption: 'Partícula relativa — אֲשֶׁר',
+          section: 'Pronome',
+          wordClass: 'pronoun',
+          head: ['forma', 'valor', 'exemplo'],
+          rows: [
+            ['אֲשֶׁר', 'que; o/a qual; quem', 'הָאִישׁ אֲשֶׁר בָּרָא — o homem que criou'],
+            ['שֶׁ־ (alternativa)', 'que (ligado ao verbo)', 'הַסֵּפֶר שֶׁקָּרָאתִי'],
+          ],
+          note: 'Invariável: não tem gênero, número nem flexão; liga a oração relativa ao antecedente.',
+        },
+      ],
+      notes: ['אֲשֶׁר = que, o/a qual; partícula relativa com valor pronominal.'],
+      gloss: 'que; o qual; quem',
+    };
   }
   const part = lookupParticle(bare);
   if (part) {
@@ -1027,7 +1071,18 @@ export function analyzeHebrewWord(raw: string): HebrewAnalysis {
     return withChain(nounWithDual(input, effInput, bare));
   if (!verbal && !verbRootHit) return withChain(nounWithDual(input, effInput, bare));
   const root = extractRoot(effInput);
-  return withChain(verbResult(input, root));
+  const result = withChain(verbResult(input, root));
+  // בָּרְאָה (3ª fs) é flexão de בָּרָא (lamed-aleph), não o verbo ראה ("ver").
+  // Sem isto o popup herdava a glosa "vendo; que vê; vidente" do homógrafo.
+  if (input === 'בָּרְאָה' || input === 'בראה') {
+    return {
+      ...result,
+      lemma: 'בָּרָא',
+      gloss: 'criou (ela); criar',
+      notes: ['“בָּרְאָה” = 3ª pessoa do singular feminino do passado de בָּרָא (criar).', ...result.notes],
+    };
+  }
+  return result;
 }
 
 /** Gera o paradigma verbal dos 7 binyanim para uma raiz. Se `properAlso` vier

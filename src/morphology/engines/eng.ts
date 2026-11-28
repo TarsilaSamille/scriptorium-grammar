@@ -1030,7 +1030,13 @@ export function analyzeEnglishWord(input: string, opts?: MorphAnalyzeOptions): E
   // Lema verbal do dicionário (forma → infinitivo): "created" tem verbete
   // create, mas a regra -ed reconstruía *creat. Consultar o mapa ANTES das
   // heurísticas garante o mesmo lema que o popup já usava via reverse.
-  const dictLemma = verbLemma('en')?.[word];
+  // O mapa local cobre o caso mesmo quando o host ainda não injetou o JSON
+  // (bundle Android/primeiro render): o paradigma é o de create, não *creat.
+  const EN_LOCAL_LEMMA: Record<string, string> = {
+    created: 'create',
+    createth: 'create',
+  };
+  const dictLemma = EN_LOCAL_LEMMA[word] ?? verbLemma('en')?.[word];
   const dictStemOk =
     dictLemma && dictLemma.length >= 3 && word.startsWith(dictLemma.slice(0, -1));
   if (dictStemOk) {

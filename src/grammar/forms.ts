@@ -29,6 +29,9 @@ const AUXILIARY_FORMS = new Set([
   'the', 'a', 'an', 'more', 'most', 'will', 'going', 'to', 'have', 'has', 'had',
   'shall', 'would', 'should', 'can', 'may', 'must', 'did', 'do', 'does', 'been',
   'being', 'not', 'e', 'o', 'a', 'de', 'del', 'la', 'el',
+  // Coreano: "창조하지 않다"/"좋지 않다" — 않다 é o auxiliar de negação, não
+  // a forma pesquisável (gerava "않다 5/14 ocorrências" no subcabeçalho).
+  '않다', '아니다',
 ]);
 
 export const NON_FORM_HEAD_RE =
@@ -159,7 +162,17 @@ export function generateForms(
       return generateFormsFromTables([], cleanLemma, langTab, { isProper: true });
     }
     const closed = wordClass ?? closedClassFor(langTab, cleanLemma);
-    const tables = closed ? closedTables(langTab, closed) : (a?.tables ?? []);
+    // Tabela dedicada do motor (derselbe, هذَا…) vence a lista genérica da
+    // classe: senão o total agrega todos os pronomes da língua.
+    const dedicated =
+      closed && a?.tables?.length && a.kindId !== 'unknown'
+        ? a.tables.filter((t) => t.wordClass === closed)
+        : [];
+    const tables = closed
+      ? dedicated.length > 0
+        ? dedicated
+        : closedTables(langTab, closed)
+      : (a?.tables ?? []);
     return generateFormsFromTables(tables, cleanLemma, langTab, {
       isProper: false,
       isClosed: Boolean(closed),

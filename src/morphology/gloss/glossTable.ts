@@ -598,7 +598,8 @@ export const RAW: Record<string, Record<string, Gloss>> = {
   },
   en: {
     create: { pt: 'criar', en: 'to create' },
-    created: { pt: 'criou; criado', en: 'created' },
+    // Glosa do LEMA, não do sujeito: "criou" repetia nas 6 pessoas do passado.
+    created: { pt: 'criar (passado de create); criado', en: 'created — past of create' },
     upon: { pt: 'sobre; em', en: 'upon; on' },
     condemnation: { pt: 'condenação; juízo', en: 'condemnation; judgment' },
     carnal: { pt: 'carnal; segundo a carne', en: 'carnal; of the flesh' },
