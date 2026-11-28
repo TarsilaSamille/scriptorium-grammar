@@ -444,6 +444,31 @@ export function analyzeIndonesianWord(
     .trim();
   if (!raw) return null;
   const w = raw;
+  // ke-…-an deriva SUBSTANTIVO abstrato de um adjetivo-raiz: kegelapan é
+  // "escuridão", não o plural de gelap ("escuro"). Sem isto o motor gerava
+  // *gelap-gelap/*gelapku e contrariava o próprio aviso sobre afixos.
+  const keAn = w.match(/^ke(.+?)an$/);
+  if (keAn && keAn[1].length >= 2 && COMMON_ROOTS.has(keAn[1])) {
+    return {
+      lemma: w,
+      kind: 'noun',
+      stem: keAn[1],
+      tables: [
+        table(
+          `Substantivo derivado — ${w}`,
+          ['categoria', 'forma'],
+          [
+            ['singular', w],
+            ['plural', '— (substantivo abstrato: sem plural derivado)'],
+            ['raiz', `${keAn[1]} (adjetivo/verbo-raiz)`],
+          ],
+          'O prefixo ke- + sufixo -an nominaliza: kegelapan (escuridão) ← gelap (escuro). Não é flexão de plural.',
+          'Substantivo',
+        ),
+      ],
+      notes: [`Substantivo derivado de ${keAn[1]} por ke-…-an; não usar *${keAn[1]}-${keAn[1]}.`],
+    };
+  }
   // O POS do verbete é dado lexical: quando ele diz "pronome" ou classe
   // fechada, o motor não deve partir a palavra atrás de afixos. Sem isso,
   // `sesuatu` (PRON) caía em `se-` + `suatu` e gerava *suatu-suatu/suatuku.

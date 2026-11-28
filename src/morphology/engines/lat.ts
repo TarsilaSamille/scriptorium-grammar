@@ -1199,6 +1199,67 @@ export function analyzeLatinWord(raw: string, genOverride?: string): LatinAnalys
     .replace(/œ/g, 'oe');
   const low = clean.toLowerCase();
   if (!low) return { lemma: '', kind: 'unknown', stem: '', tables: [], notes: [] };
+
+  // Enclítica -que: o lema é a palavra anterior, não "dixitque".
+  if (low.length > 4 && low.endsWith('que') && !/^( quisque| quidque| utrumque| quandoque)$/.test(` ${low}`)) {
+    const base = low.slice(0, -3);
+    const got = analyzeLatinWord(base, genOverride);
+    if (got && got.tables.length && /verb/.test(got.kind)) {
+      return {
+        ...got,
+        notes: [`Enclítica -que (“e”) separada de ${base}.`, ...got.notes],
+      };
+    }
+  }
+  // Formas verbais frequentes cuja superfície é idêntica a um nominativo
+  // (creo = "eu crio", não o substantivo *creo). A glosa do infinitivo vem
+  // abaixo, para não herdar "criou" do particípio.
+  const SURFACE_VERB: Record<string, string> = {
+    creo: 'creare',
+    creavit: 'creare',
+    dixit: 'dicere',
+  };
+  if (SURFACE_VERB[low]) {
+    const target = SURFACE_VERB[low];
+    const got = analyzeLatinWord(target, genOverride);
+    if (got && got.tables.length) {
+      const infinitiveGloss = target === 'creare' ? 'criar' : 'dizer';
+      return {
+        ...got,
+        gloss: infinitiveGloss,
+        notes: [
+          ...(low !== target ? [`Forma flexionada de ${target}.`] : []),
+          `Significado base: ${infinitiveGloss}.`,
+          ...got.notes.filter((n) => !/^Significado base:/.test(n)),
+        ],
+      };
+    }
+  }
+  // Pronome demonstrativo: "his" é ablativo de hic/haec/hoc, não artigo nem
+  // substantivo. A declinação completa vive em classTables/la.ts.
+  if (/^(his|hic|haec|hoc|hunc|hanc|hos|has|hi|hae)$/.test(low)) {
+    return {
+      lemma: low,
+      kind: 'unknown',
+      stem: '',
+      tables: [],
+      notes: ['Pronome demonstrativo hic, haec, hoc — veja a tabela da classe Pronome.'],
+      gloss: LA_GLOSS[low],
+    };
+  }
+  // Adjetivos da 2ª classe em -is (inanis, fortis, fidelis…): antes caíam em
+  // "classe não identificada" por não terminarem nas vogais do substantivo.
+  const ADJ_IS = new Set(['inanis', 'fortis', 'fidelis', 'dulcis', 'suavis', 'tenuis', 'grandis']);
+  if (ADJ_IS.has(low)) {
+    return {
+      lemma: low,
+      kind: 'adjective',
+      stem: low,
+      tables: adjectiveTables(low),
+      notes: ['Adjetivo de 2ª classe (fortis, -e): um tema para os três gêneros.'],
+      gloss: LA_GLOSS[low],
+    };
+  }
   const gloss = LA_GLOSS[low];
 
   // Nome próprio (Iesus, Roma): invariável — antes ganhava declinação comum.
@@ -1364,6 +1425,9 @@ export function analyzeLatinWord(raw: string, genOverride?: string): LatinAnalys
     civitatis: 'civitas',
     civitati: 'civitas',
     civitate: 'civitas',
+    dixit: 'dicere',
+    dixitque: 'dicere',
+    creavit: 'creare',
   };
   if (FINITE[low]) {
     const targetLemma = FINITE[low];
@@ -1444,11 +1508,12 @@ const latinIdx = lazyLemmaIndex(
 export const latinLemmaIndex = latinIdx;
 
 export function latinLemmaOfForm(form: string): string[] {
-  const surfaces = [
-    form
-      .toLowerCase()
-      .replace(/æ/g, 'ae')
-      .replace(/œ/g, 'oe'),
-  ];
+  const low = form
+    .toLowerCase()
+    .replace(/æ/g, 'ae')
+    .replace(/œ/g, 'oe');
+  const surfaces = [low];
+  // Enclítica -que: "dixitque" aponta para dicere, não para um lema dixitque.
+  if (low.endsWith('que') && low.length > 4) surfaces.push(low.slice(0, -3));
   return lemmaOfForm(latinIdx(), analyzeLatinWord, isLaVerb, surfaces);
 }

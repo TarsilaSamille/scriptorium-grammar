@@ -23,6 +23,23 @@ const ZH_CLASS_MAP: Record<string, WordClassId> = {
   雖然: 'conjunction',
   虽然: 'conjunction',
   若是: 'conjunction',
+  創造: 'verb',
+  创造: 'verb',
+  好: 'adjective',
+  這是: 'pronoun',
+  这是: 'pronoun',
+  的: 'particle',
+};
+
+// Leituras curadas: o pinyin-pro escolhe hào (verbo "gostar") para 好 em
+// contextos onde o texto bíblico usa hǎo (adjetivo "bom").
+const ZH_READING: Record<string, string> = {
+  好: 'hǎo',
+  創造: 'chuàng zào',
+  创造: 'chuàng zào',
+  這是: 'zhè shì',
+  这是: 'zhè shì',
+  的: 'de',
 };
 
 export interface ChineseAnalysis {
@@ -88,11 +105,12 @@ const ZH_PROPER: Record<string, [string, string]> = {
 };
 
 function py(ch: string): string {
-  if (ch === '著') return 'zhe';
+  // Nunca devolver o próprio hanzi como translit: a leitura tem de vir do
+  // pinyin/dicionário. Overrides de partículas (著 → zhe) também ficam no JSON.
   try {
-    return pinyin(ch, { toneType: 'symbol' }) || ch;
+    return pinyin(ch, { toneType: 'symbol' }) || '';
   } catch {
-    return ch;
+    return '';
   }
 }
 
@@ -131,10 +149,11 @@ export function analyzeChineseWord(
   if (!han.length) {
     return { lemma: word, kind: 'unknown', tables: [], notes: ['Sem hanzi para analisar.'] };
   }
-  const rows = han.map((ch) => [ch, py(ch)]);
+  const reading = (s: string) => ZH_READING[s] ?? py(s);
+  const rows = han.map((ch) => [ch, reading(ch)]);
   // A palavra composta também precisa ser uma célula: é o que veio do popup
   // do leitor (initialForm) e o que as ocorrências contam (ex.: 雖然, 凡事).
-  if (word.length > 1) rows.unshift([word, han.map(py).join(' ')]);
+  if (word.length > 1) rows.unshift([word, ZH_READING[word] ?? han.map(reading).join(' ')]);
   const resolvedWc =
     opts?.posHint && opts.posHint !== 'proper'
       ? opts.posHint
@@ -151,8 +170,8 @@ export function analyzeChineseWord(
     kind: 'word',
     tables: [resolvedWc ? { ...charTable, wordClass: resolvedWc } : charTable],
     notes: [
-      `Leitura: ${han.map(py).join(' ')}.`,
-      'Chinês não flexiona: tempo/aspecto vão em partículas (了, 过, 在) e o sentido, nos caracteres.',
+      `Leitura: ${ZH_READING[word] ?? han.map(reading).join(' ')}.`,
+      'Chinês não flexiona: tempo/aspecto vão em partículas (了, 過, 在) e o sentido, nos caracteres.',
     ],
   };
 }

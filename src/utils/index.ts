@@ -263,6 +263,8 @@ export const deinflectJapaneseVerb = (c: string): string[] => {
   // adjetivo (美しかった → 美しい; 形なく → ない).
   if (c.endsWith('かった') && c.length > 3) push(c.slice(0, -3) + 'い');
   if (c.endsWith('く') && c.length > 2) push(c.slice(0, -1) + 'い');
+  // Adjetivo 乏しい tem okurigana -し-: 乏かった/乏く não restauram 乏い.
+  if (/^乏/.test(c)) push('乏しい');
   return out;
 };
 // Forma de lookup p/ segmento ruby ou kanji: kanji + okurigana seguinte

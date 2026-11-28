@@ -587,6 +587,16 @@ function adjectiveTables(word: string): MorphTable[] {
 export function analyzeItalianWord(input: string): ItalianAnalysis | null {
   const word = input.trim().toLowerCase();
   if (!word) return null;
+  // Lema corrompido pelo tagger (temerei→temereo): a forma é do verbo temere.
+  const IT_SURFACE: Record<string, string> = { temerei: 'temere', temereo: 'temere' };
+  if (IT_SURFACE[word]) {
+    const base = analyzeItalianWord(IT_SURFACE[word]);
+    if (base?.tables.length)
+      return {
+        ...base,
+        notes: [`Forma flexionada de ${IT_SURFACE[word]}.`, ...base.notes],
+      };
+  }
   if (FULL[word]) {
     return {
       lemma: word,

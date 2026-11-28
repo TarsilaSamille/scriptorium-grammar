@@ -20,6 +20,8 @@ export interface NounEntry {
   dual?: string; // dual (יָדַיִם)
   cdual?: string; // construto dual (יְדֵי)
   note?: string; // uso (gênero contraintuitivo, plural-only, duplo sentido…)
+  /** Só existe no plural (שמים, מים): a linha "singular" é enganosa. */
+  pluraliaTantum?: boolean;
   /** Raiz verbal aparentada (ירושלים ← שלם "paz") — exibida, sem paradigma. */
   root?: string;
   rootGloss?: string;
@@ -40,8 +42,10 @@ export const NOUN_LEXICON: Record<string, NounEntry> = {
     v: 'שָׁמַיִם',
     g: 'm',
     gloss: 'céu',
+    pl: 'שָׁמַיִם',
     cpl: 'שְׁמֵי',
-    note: 'Só existe no plural (plural de extensão).',
+    pluraliaTantum: true,
+    note: 'Só existe no plural (plural de extensão); o construto é שְׁמֵי.',
   },
   מים: {
     v: 'מַיִם',
@@ -819,7 +823,11 @@ export function analyzeHebrewNoun(rawInput: string): NounAnalysis | null {
     : '—';
 
   // T1 — identificação
-  const numNote = entry && !entry.pl && !entry.dual ? 'singular tantum no léxico' : '';
+  const numNote = entry?.pluraliaTantum
+    ? 'pluralia tantum (plural de extensão) — não existe singular no léxico'
+    : entry && !entry.pl && !entry.dual
+      ? 'singular tantum no léxico'
+      : '';
   tables.push({
     caption: 'A palavra',
     head: ['campo', 'valor'],
@@ -859,7 +867,9 @@ export function analyzeHebrewNoun(rawInput: string): NounAnalysis | null {
     caption: 'Absoluto · construto · com artigo',
     head: ['', 'absoluto', 'construto (“X de…”)', 'com artigo'],
     rows: [
-      ['singular', baseVow, csg, withArticle(baseVow)],
+      ...(entry?.pluraliaTantum
+        ? []
+        : [['singular', baseVow, csg, withArticle(baseVow)] as string[]]),
       ...(hasPl ? [['plural', entry!.pl!, cpl || '—', withArticle(entry!.pl!)] as string[]] : []),
       ...(entry?.dual
         ? [['dual', entry.dual, entry.cdual ?? '—', withArticle(entry.dual)] as string[]]

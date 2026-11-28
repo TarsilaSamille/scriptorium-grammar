@@ -25,6 +25,7 @@ import {
   type MorphTable,
 } from '../morph-common';
 import { wiktionaryUrl } from '../wiktionaryUrl';
+import { verbLemma } from '../verbLemmas';
 export type { MorphTable } from '../morph-common';
 
 function properPt(proper: { pt: string }): string {
@@ -986,12 +987,29 @@ const PT_SURFACE_LEMMA: Record<string, string> = {
   andado: 'andar',
 };
 
+// Plurais de adjetivo em -e terminados em -es (verdejantes → verdejante).
+// Sem isto o motor inventava o substantivo *verdejantes → *verdejantess.
+const PT_ADJ_SURFACE: Record<string, string> = {
+  verdejantes: 'verdejante',
+  delicados: 'delicado',
+  delicadas: 'delicada',
+};
+
 export function analyzePortugueseWord(
   input: string,
   opts?: { posHint?: string | null },
 ): PortugueseAnalysis | null {
   const word = input.trim().toLowerCase();
   if (!word) return null;
+  const adjLemma = PT_ADJ_SURFACE[word];
+  if (adjLemma) {
+    const base = analyzePortugueseWord(adjLemma, { ...opts, posHint: 'adjective' });
+    if (base?.tables.length)
+      return {
+        ...base,
+        notes: [`Forma flexionada de ${adjLemma}.`, ...base.notes],
+      };
+  }
   const surfaceLemma = PT_SURFACE_LEMMA[word];
   if (surfaceLemma) {
     const base = analyzePortugueseWord(surfaceLemma, opts);
@@ -1039,6 +1057,19 @@ export function analyzePortugueseWord(
       notes: FULL[word].notes,
     };
   }
+  // Lema verbal do dicionário (forma → infinitivo). Sem isto, "faltará"
+  // caía no fallback de substantivo (*faltarás) mesmo com o verbete no mapa
+  // injetado pelo leitor — o mesmo caminho que o espanhol já usa.
+  const dictLemma = verbLemma('pt')?.[word];
+  if (dictLemma && /(ar|er|ir|or|ôr)$/.test(dictLemma) && dictLemma.length > 2) {
+    const base = analyzePortugueseWord(dictLemma, opts);
+    if (base?.tables.length && base.kind !== 'noun' && base.kind !== 'unknown') {
+      return {
+        ...base,
+        notes: [`Forma flexionada de ${dictLemma} (verbete do dicionário).`, ...base.notes],
+      };
+    }
+  }
   const m = word.match(/^(.*?)(ar|er|ir|or|ôr)$/);
   if (m && m[1].length >= 1 && (m[2] !== 'or' || STEM[word])) {
     const stem = m[1];
@@ -1064,7 +1095,7 @@ export function analyzePortugueseWord(
     };
   }
   if (
-    /^(o|a|os|as|um|uma|uns|umas|eu|tu|ele|ela|eles|elas|nós|vós|me|te|se|lhe|lhes|nos|vos|este|esta|estes|estas|esse|essa|esses|essas|aquele|aquela|aqueles|aquelas|meu|teu|seu|nosso|vosso|quem|muito|mais|menos|bem|mal|sim|não|e|ou|mas|porque|se|que|de|em|com|por|para|sem|sobre|sob|entre|até|desde|contra|perante|após|sempre|nunca|agora|hoje|ontem|aqui|ali|onde|quando|como)$/.test(
+    /^(o|a|os|as|um|uma|uns|umas|eu|tu|ele|ela|eles|elas|nós|vós|me|te|se|lhe|lhes|nos|vos|este|esta|estes|estas|esse|essa|esses|essas|aquele|aquela|aqueles|aquelas|meu|teu|seu|nosso|vosso|quem|muito|mais|menos|bem|mal|sim|não|e|ou|mas|porque|se|que|de|em|com|por|para|sem|sobre|sob|entre|até|desde|contra|perante|após|pelo|pela|pelos|pelas|mim|comigo|ti|contigo|conosco|convosco|consigo|sempre|nunca|agora|hoje|ontem|aqui|ali|onde|quando|como)$/.test(
       word,
     )
   ) {

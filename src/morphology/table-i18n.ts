@@ -430,6 +430,9 @@ const EXACT: Record<string, string> = {
   Pronomes: 'Pronouns',
   'Pronomes demonstrativos e relativos': 'Demonstrative and relative pronouns',
   'Pronomes possessivos e demonstrativos': 'Possessive and demonstrative pronouns',
+  'Pronomes oblíquos tônicos': 'Oblique (stressed) pronouns',
+  'Demonstrativpronomen — derselbe/dieselbe/dasselbe':
+    'Demonstrative pronouns — derselbe/dieselbe/dasselbe',
   Местоимения: 'Местоимения (pronouns)',
   '人称代词 (pronomes pessoais)': '人称代词 (personal pronouns)',
   '指示代词与疑问代词 (demonstrativos e interrogativos)':
@@ -453,7 +456,7 @@ const EXACT: Record<string, string> = {
   'Kata depan (preposições)': 'Kata depan (prepositions)',
   '介词 (preposições)': '介词 (prepositions)',
   '当 dāng: verbo ou conjunção?': '当 dāng — verb or conjunction?',
-  '结构助词 (partículas estruturais)': '结构助词 (structural particles)',
+  '結構助詞 (partículas estruturais)': '結構助詞 (structural particles)',
   '语气助词 (partículas de atitude)': '语气助词 (stance particles)',
   '其他助词 (outras partículas)': '其他助词 (other particles)',
   '两 liǎng: o "dois" do classifier': '两 liǎng — the "two" before a classifier',
@@ -533,12 +536,16 @@ const EXACT: Record<string, string> = {
     'Greek has no indefinite article in ordinary speech; τις is the interrogative pronoun and οὐδείς is "none".',
   'Português tem 4 definidos + 4 indefinidos = 8 itens, um sistema completo e fixo.':
     'Portuguese has 4 definite + 4 indefinite forms = 8 items: a complete, fixed system.',
+  '“comigo” é contração de com + mim: pronome oblíquo tônico, não substantivo (não tem plural *comigos).':
+    '“comigo” is a contraction of com + mim: a stressed oblique pronoun, not a noun (there is no plural *comigos).',
+  'Pronome demonstrativo de identidade: derselbe, dieselbe, dasselbe (“o mesmo”). Não é verbo fraco.':
+    'Identity demonstrative pronoun: derselbe, dieselbe, dasselbe (“the same”). It is not a weak verb.',
   'O latim clássico não tinha artigo definido; o demonstrativo (ille, illa, illud) originou os artigos das línguas românicas.':
     'Classical Latin had no definite article; the demonstrative (ille, illa, illud) gave rise to Romance articles.',
   'O latim tem dois casos na preposição: acusativo e ablativo.':
     'Latin has two cases in the preposition: accusative and ablative.',
-  'O alemão tem apenas o artigo definido (der/die/das), declinado em 4 casos × 3 gêneros + plural: 16 formas, um sistema fixo.':
-    'German has only the definite article (der/die/das), declined in 4 cases × 3 genders + plural: 16 forms, a fixed system.',
+  'O alemão tem artigo definido (der/die/das, 4 casos × 3 gêneros + plural) e artigo indefinido (ein/eine/ein, declinado em 4 casos × 3 gêneros, sem plural).':
+    'German has a definite article (der/die/das, 4 cases × 3 genders + plural) and an indefinite article (ein/eine/ein, declined in 4 cases × 3 genders, no plural).',
   'O russo é uma das línguas que não tem artigo: a ausência do artigo é o item "vazio" da classe fechada — um contraexemplo útil.':
     'Russian is one of the languages without articles: the empty slot is itself data — a useful counter-example.',
   'O artigo hebraico é a letra he (ה), prefixada. Duas palavras em sequência recebem apenas um artigo (o segundo fica recuado: הַבַּיִת וְהַשָּׁעָר).':

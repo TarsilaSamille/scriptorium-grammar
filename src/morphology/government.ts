@@ -25,6 +25,12 @@ export const RAW_GOVERNMENT: Record<string, Record<string, Gov>> = {
     οἶδα: { pt: '+ acusativo / + infinitivo', en: '+ accusative / + infinitive' },
     γίνομαι: { pt: '+ nominativo (predicativo)', en: '+ nominative' },
     ἔχω: { pt: '+ acusativo', en: '+ accusative' },
+    // πρός regia três casos: genitivo (direção/movimento), dativo (junto a)
+    // e acusativo (direção/pessoa). A tabela só trazia o acusativo.
+    προς: {
+      pt: '+ genitivo (movimento) / + dativo (junto a) / + acusativo (direção, pessoa)',
+      en: '+ genitive (motion) / + dative (near) / + accusative (direction, person)',
+    },
   },
   la: {
     credere: { pt: '+ dativo (crer em)', en: '+ dative' },

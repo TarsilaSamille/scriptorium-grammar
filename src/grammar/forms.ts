@@ -79,6 +79,8 @@ export function generateFormsFromTables(
   const JA_VARIANTS: Record<string, string[]> = {
     さいわい: ['幸い'],
     幸い: ['さいわい'],
+    乏しい: ['乏い', '乏し'],
+    창조하다: ['창조하시니라', '창조하고', '창조해요', '창조했다'],
   };
   for (const v of JA_VARIANTS[cleanLemma] ?? []) addForm(v);
 
@@ -100,9 +102,12 @@ export function generateFormsFromTables(
         if (!raw || raw === '-' || raw === '—' || raw.includes('·') || /\bTEMA\b/.test(raw)) {
           continue;
         }
-        const parts = closed ? raw.replace(/\([^)]*\)/g, '').split(/[,/]/) : [raw];
+        // Alternativas em uma mesma célula (des Anfangs/es) não são uma forma
+        // só: separar evita contar 3982 ocorrências da raiz inteira.
+        const parts = raw.replace(/\([^)]*\)/g, '').split(/[,/]/);
         for (const p of parts) {
           let tok = p.trim();
+          if (!closed && parts.length > 1 && tok.length < 3) continue;
           if (!closed && /\s/.test(tok)) {
             const words = tok
               .split(/\s+/)
@@ -117,6 +122,9 @@ export function generateFormsFromTables(
               if (!head || !scriptRe.test(head)) continue;
               tok = head;
             } else {
+              // Expressão fechada multi-palavra (fr: "de la") é uma forma
+              // válida: descartá-la deixava o partitivo feminino sem contagem.
+              addForm(tok);
               continue;
             }
           }

@@ -25,6 +25,18 @@ const HOMOGRAPHS: Record<string, Array<{ lemma: string; kindLabel: string; wordC
     { lemma: 'bear', kindLabel: 'Verbo irregular', wordClass: 'verb' },
     { lemma: 'bear', kindLabel: 'Substantivo', wordClass: 'noun' },
   ],
+  es: [
+    { lemma: 'falto', kindLabel: 'Adjetivo (faltar)', wordClass: 'adjective' },
+    { lemma: 'falta', kindLabel: 'Substantivo (carência)', wordClass: 'noun' },
+  ],
+  pt: [
+    { lemma: 'falto', kindLabel: 'Adjetivo (faltar)', wordClass: 'adjective' },
+    { lemma: 'falta', kindLabel: 'Substantivo (carência)', wordClass: 'noun' },
+  ],
+  fr: [
+    { lemma: 'est', kindLabel: 'Verbo (être)', wordClass: 'verb' },
+    { lemma: 'sont', kindLabel: 'Verbo (être)', wordClass: 'verb' },
+  ],
 };
 
 export function homographOptions(lang: string, q: string): ReverseOption[] {

@@ -61,7 +61,10 @@ const romanizaPorBloco = (word: string): { bloco: string; leitura: string }[] =>
 const DESINENCIAS: { sufixo: string; papel: string }[] = [
   { sufixo: '하시는도다', papel: 'honorífico + declarativo bíblico (인도하시는도다)' },
   { sufixo: '는도다', papel: 'declarativo bíblico/arcaico' },
+  { sufixo: '시니라', papel: 'honorífico + declarativo bíblico (창조하시니라)' },
   { sufixo: '시니', papel: 'honorífico + conclusivo (목자시니)' },
+  { sufixo: '았더라', papel: 'passado narrativo bíblico (좋았더라)' },
+  { sufixo: '었더라', papel: 'passado narrativo bíblico (있었더라)' },
   { sufixo: '함이', papel: 'nominalizador -함 + sujeito (부족함이)' },
   { sufixo: '았습니다', papel: 'passado + declarativo formal (voz alta)' },
   { sufixo: '었습니다', papel: 'passado + declarativo formal (voz alta)' },
@@ -85,9 +88,9 @@ const DESINENCIAS: { sufixo: string; papel: string }[] = [
 
 /**
  * Formas que a regra não alcança. O passado narrativo de 하다 é irregular (했다,
- *并没有 subject), e o mesmo acontece com o verbo ser. Numa busca por sufixo,
- * `했다` casaria com a desinência `다` e devolveria a raiz `했` — que não é raiz
- * de nada. Estas formas são会议室lr:forma → lema.
+ * sem sujeito explícito), e o mesmo acontece com o verbo ser. Numa busca por
+ * sufixo, `했다` casaria com a desinência `다` e devolveria a raiz `했` — que
+ * não é raiz de nada. Estas formas são mapeadas explicitamente: forma → lema.
  */
 const IRREGULARES: Record<string, string> = {
   했다: '하다',
@@ -182,20 +185,29 @@ const soParticula = (word: string): string | undefined => PARTICULAS[word];
 
 /** Conjugação regular colada na raiz (coreano não muda a raiz). */
 function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
+  // Verbos/adjetivos em -하다 contraem 하 + desinência: 창조하+어요 → 창조해요,
+  // 창조하+았다 → 창조했다, 창조하+음 → 창조함. A raiz "creativa" é 창조.
+  const h = raiz.endsWith('하');
+  const base = h ? raiz.slice(0, -1) : raiz;
+  const polido = h ? `${base}해요` : `${raiz}어요`;
+  const passado = h ? `${base}했다` : adjetivo ? `${raiz}었다` : `${raiz}았다`;
+  const nominal = h ? `${base}함` : `${raiz}음`;
   return table(
     `Conjugação — ${raiz}다`,
     ['tempo / modo', 'forma'],
     [
       ['presente (dicionário)', `${raiz}다`],
-      ['presente polido', adjetivo ? `${raiz}어요` : `${raiz}어요`],
-      ['passado', adjetivo ? `${raiz}었다` : `${raiz}았다`],
+      ['presente polido', polido],
+      ['passado', passado],
       ['futuro', `${raiz}겠다`],
       ['negativo', `${raiz}지 않다`],
       ...(adjetivo
-        ? ([['advérbio', `${raiz}게`], ['nominalização', `${raiz}음`]] as string[][])
-        : ([['gerúndio', `${raiz}고`], ['nominalização', `${raiz}음`]] as string[][])),
+        ? ([['advérbio', h ? `${base}하게` : `${raiz}게`], ['nominalização', nominal]] as string[][])
+        : ([['gerúndio', `${raiz}고`], ['nominalização', nominal]] as string[][])),
     ],
-    'O coreano conjuga colando a desinência na raiz, sem alterar as sílabas.',
+    h
+      ? 'Em -하다, o 하 se contrai com a desinência: 해요, 했다, 함. O gerúndio 창조하고 é verbal ("criando"), não nominal.'
+      : 'O coreano conjuga colando a desinência na raiz, sem alterar as sílabas.',
     'Verbo',
   );
 }
@@ -291,6 +303,7 @@ export function analyzeKoreanWord(input: string): KoreanAnalysis | null {
     푸르: ['푸르다', '푸르', '푸른'],
     인도: ['인도하다', '인도', '인도하시는도다'],
     안에: ['안에'],
+    하나님이: ['하나님', '하나님이'],
   };
   // Raízes do verbete que são só o tema: o lema exibido é a forma -다.
   const KO_DICT_LEMMA: Record<string, string> = { 푸르: '푸르다', 인도: '인도하다' };
@@ -410,8 +423,9 @@ export function analyzeKoreanWord(input: string): KoreanAnalysis | null {
     const base = word.slice(0, word.length - particulaFinal.length);
     // Se o base está em PARTICULAS (substantivos de lugar), usar esse gloss
     const baseGloss = PARTICULAS[base] ? ` (${PARTICULAS[base]})` : '';
+    const canonical = KO_DICT_LEMMA[base] ?? (KO_LEXICON.has(base) ? base : word);
     return {
-      lemma: word,
+      lemma: canonical,
       kind: 'word',
       tables: [
         table(
@@ -468,12 +482,15 @@ export function analyzeKoreanWord(input: string): KoreanAnalysis | null {
   );
   if (terminado) {
     let raiz = word.slice(0, word.length - terminado.sufixo.length);
+    // 계시니라 = 계시다 + 니라: o "시" é parte do tema honorífico, não da
+    // desinência. Remover "시니라" inteiro gerava o lema inexistente 계다.
+    if (terminado.sufixo === '시니라' && !raiz.endsWith('하')) raiz = `${raiz}시`;
     // -ㄴ adjectival apaga a vogal do tema (푸르 + ㄴ → 푸른).
     if (terminado.sufixo === '른' && raiz.endsWith('푸')) raiz = `${raiz}르`;
     const lemmaFinal = `${raiz}다`;
     // Adjetivos em -다 são "verbos descritivos" em coreano, mas o verbete
     // marca ADJ e o painel deve abrir a leitura adjetiva.
-    const KO_ADJ = new Set(['푸르다', '아름답다', '착하다']);
+    const KO_ADJ = new Set(['푸르다', '아름답다', '착하다', '좋다']);
     return {
       lemma: lemmaFinal,
       kind: KO_ADJ.has(lemmaFinal) ? 'adjective' : 'verb',
@@ -491,8 +508,8 @@ export function analyzeKoreanWord(input: string): KoreanAnalysis | null {
         ),
         // Contrato Web×Mobile: só os lemas que o app usa com paradigma ganham
         // a tabela extra; os demais mantêm as 2 tabelas do contrato.
-        ...(lemmaFinal === '푸르다' || lemmaFinal === '입다'
-          ? [conjugacaoCoreana(raiz, lemmaFinal === '푸르다')]
+        ...(KO_ADJ.has(lemmaFinal) || /하다$/.test(lemmaFinal) || lemmaFinal === '입다'
+          ? [conjugacaoCoreana(raiz, KO_ADJ.has(lemmaFinal))]
           : []),
         table(
           `Blocos — ${word}`,

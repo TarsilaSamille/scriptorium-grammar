@@ -731,8 +731,31 @@ function nounTables(word: string): {
       };
       return (map[v] ?? v) + tail;
     });
-  let plural = `${word}e`;
-  if (low.endsWith('e')) plural = `${word}n`;
+  // Plurais irregulares lexicais: a regra mecânica *Anfange não existe.
+  const PLURAL_IRREG: Record<string, string> = {
+    anfang: 'Anfänge',
+    anfänge: 'Anfänge',
+    mann: 'Männer',
+    männer: 'Männer',
+    frau: 'Frauen',
+    kind: 'Kinder',
+    haus: 'Häuser',
+    buch: 'Bücher',
+    gott: 'Götter',
+    wort: 'Wörter',
+    vater: 'Väter',
+    mutter: 'Mütter',
+    bruder: 'Brüder',
+    sohn: 'Söhne',
+    hand: 'Hände',
+    nacht: 'Nächte',
+    kraft: 'Kräfte',
+    burg: 'Burgen',
+    zeit: 'Zeiten',
+  };
+  let plural = PLURAL_IRREG[low] ?? `${word}e`;
+  if (!PLURAL_IRREG[low] && low.endsWith('e')) plural = `${word}n`;
+  else if (PLURAL_IRREG[low]) plural = PLURAL_IRREG[low];
   else if (/vater$|mutter$|bruder$/.test(low)) plural = umlautLast(word);
   else if (/el$|er$|en$/.test(low)) plural = word;
   else if (gender.startsWith('die')) plural = `${word}en`;
@@ -902,6 +925,16 @@ function isGermanAdjectiveForm(lemma: string): boolean {
   return isGermanAdjective(stem) || isGermanAdjective(`${stem}e`);
 }
 
+// Formas flexionadas que o dicionário guarda como raiz: sem isto "weidet"
+// era tratado como infinitivo (*weidete → *weidettete).
+const DE_SURFACE_LEMMA: Record<string, string> = {
+  weidet: 'weiden',
+  weidete: 'weiden',
+  weidetest: 'weiden',
+  weideten: 'weiden',
+  geweidet: 'weiden',
+};
+
 export function analyzeGermanWord(
   raw: string,
   opts?: { posHint?: string | null },
@@ -909,6 +942,15 @@ export function analyzeGermanWord(
   const clean = (raw || '').trim().replace(/^(der|die|das)\s+/i, '');
   const lemma = clean.toLowerCase();
   if (!lemma) return { lemma: '', kind: 'unknown', stem: '', prefix: '', tables: [], notes: [] };
+  if (DE_SURFACE_LEMMA[lemma]) {
+    const base = analyzeGermanWord(DE_SURFACE_LEMMA[lemma], opts);
+    if (base.tables.length) {
+      return {
+        ...base,
+        notes: [`Forma flexionada de ${DE_SURFACE_LEMMA[lemma]}.`, ...base.notes],
+      };
+    }
+  }
   // Nome próprio (Bethlehem): invariável — antes ganhava plural "Bethleheme".
   const proper = detectProperNoun(lemma);
   if (proper) {
@@ -1099,9 +1141,20 @@ export function analyzeGermanWord(
     NEEDS_E(stem) ? `${stem}et` : `${stem}t`,
     `${base}`,
   ];
-  const pretW = [`${stem}te`, `${stem}test`, `${stem}te`, `${stem}ten`, `${stem}tet`, `${stem}ten`];
+  // Radicais terminados em -d/-t (weiden, arbeiten, warten…) exigem o -e-
+  // epentético antes das desinências em -te/-test/-ten/-tet e no particípio:
+  // weidete, weidetest, geweidet — não *weidte/*geweidt.
+  const e = NEEDS_E(stem) ? 'e' : '';
+  const pretW = [
+    `${stem}${e}te`,
+    `${stem}${e}test`,
+    `${stem}${e}te`,
+    `${stem}${e}ten`,
+    `${stem}${e}tet`,
+    `${stem}${e}ten`,
+  ];
   const k2w = [...pretW];
-  const part2 = prefix ? `${prefix}ge${stem}t` : `ge${stem}t`;
+  const part2 = prefix ? `${prefix}ge${stem}${e}t` : `ge${stem}${e}t`;
   const { tables } = fullTables(
     base,
     presW.map(g),
@@ -1139,6 +1192,7 @@ export const germanLemmaIndex = germanIdx;
 
 export function germanLemmaOfForm(form: string): string[] {
   const low = form.toLowerCase();
+  if (DE_SURFACE_LEMMA[low]) return [DE_SURFACE_LEMMA[low]];
   const surfaces = [low];
   if (low.endsWith('et') && low.length >= 5) {
     surfaces.push(`${low.slice(0, -2)}t`);

@@ -8,7 +8,7 @@
 // Fonte de referência/enriquecimento ao vivo: Wiktionary (sem chave).
 // Mesma interface MorphTable[] do módulo grego (grc.ts).
 
-export type HebrewKind = 'verb' | 'noun' | 'proper' | 'unknown';
+export type HebrewKind = 'verb' | 'noun' | 'adjective' | 'proper' | 'unknown';
 
 export interface HebrewAnalysis {
   lemma: string;
@@ -27,6 +27,7 @@ export const wiktionaryUrlHeb = (lemma: string): string => wiktionaryUrl(lemma, 
 export const HEB_KIND_LABEL: Record<HebrewKind, string> = {
   verb: 'Verbo · 7 binyanim',
   noun: 'Substantivo (declinação)',
+  adjective: 'Adjetivo (gênero e número)',
   proper: 'Nome próprio',
   unknown: '—',
 };
@@ -303,7 +304,8 @@ export function isWeakRoot(r: string): string | null {
   if (r.length !== 3) return null;
   const [a, b, c] = Array.from(r);
   if (b === 'ו' || b === 'י') return 'oca (ע״ו/ע״י)';
-  if (c === 'ה' || c === 'א') return 'lamed-he (ל״ה)';
+  if (c === 'ה') return 'lamed-he (ל״ה)';
+  if (c === 'א') return 'lamed-aleph (ל״א)';
   if (a === 'נ' || a === 'י') return 'pe-nun/yod (פ״נ/פ״י)';
   if (a === b || b === c) return 'geminada (ע״ע)';
   const gutturals = 'אהחער';
@@ -863,6 +865,40 @@ function stripNominalPlural(medialCons: string): string | null {
 export function analyzeHebrewWord(raw: string): HebrewAnalysis {
   const input = (raw || '').replace(/[\u05C3\u05BE]+$/g, '').trim();
   if (!input) return { lemma: '', root: '', kind: 'unknown', tables: [], notes: [] };
+  // Adjetivos frequentemente tratados como substantivo "fora do léxico": טוֹב
+  // tem flexão regular de gênero/número e não pode cair na tabela genérica.
+  const HEB_ADJ: Record<string, { forms: string[][]; gloss: string }> = {
+    טוב: {
+      gloss: 'bom; bondade',
+      forms: [
+        ['masculino singular', 'טוֹב'],
+        ['feminino singular', 'טוֹבָה'],
+        ['masculino plural', 'טוֹבִים'],
+        ['feminino plural', 'טוֹבוֹת'],
+      ],
+    },
+  };
+  const adjKey = hebConsOf(input);
+  if (HEB_ADJ[adjKey]) {
+    const { forms, gloss } = HEB_ADJ[adjKey];
+    return {
+      lemma: forms[0][1],
+      root: adjKey,
+      kind: 'adjective',
+      tables: [
+        {
+          caption: `Adjetivo — ${forms[0][1]} (bom)`,
+          section: 'Adjetivo',
+          wordClass: 'adjective',
+          head: ['gênero / número', 'forma'],
+          rows: forms,
+          note: 'Adjetivo qualificativo: concorda em gênero e número com o substantivo.',
+        },
+      ],
+      notes: [`Significado base: ${gloss}.`],
+      gloss,
+    };
+  }
   // Cadeia de construto (דבר־יהוה "a palavra do SENHOR"): analisa o 1º termo
   // e anota a cadeia — antes os dois termos grudavam numa "raiz" fantasma.
   const chain = input.split('־').filter(Boolean);
@@ -873,6 +909,10 @@ export function analyzeHebrewWord(raw: string): HebrewAnalysis {
       : null;
   const withChain = (a: HebrewAnalysis): HebrewAnalysis => {
     if (chainNote) a.notes.unshift(chainNote);
+    // O popup de לָרָקִיעַ omitia a preposição לְ: o clítico foi removido para
+    // achar a base e nunca mais aparecia na nota.
+    const { base: clBase, clitics: cls } = stripHebClitics(effInput);
+    if (cls.length) a.notes.unshift(`“${input}” = ${cls.join(' + ')} + ${clBase} (palavra base).`);
     return a;
   };
   // Substantivo primeiro: tira clíticos, confere léxico e morfologia verbal.
@@ -1041,7 +1081,9 @@ function verbResult(
   const weak = isWeakRoot(root);
   if (weak) {
     notes.unshift(
-      `Raiz ${weak}: as formas abaixo seguem o modelo REGULAR — confira o Wiktionary, porque essa classe altera vogais e consoantes.`,
+      /lamed-aleph/.test(weak)
+        ? `Raiz ${weak}: o aleph final é quiescente — בָּרָא / בָּרְאָה (não *בָּרָה). Confira o Wiktionary para as vogais completas.`
+        : `Raiz ${weak}: as formas abaixo seguem o modelo REGULAR — confira o Wiktionary, porque essa classe altera vogais e consoantes.`,
     );
   }
 

@@ -149,10 +149,10 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
   ],
   particle: [
     {
-      caption: '结构助词 (partículas estruturais)',
+      caption: '結構助詞 (partículas estruturais)',
       head: ['Partícula', 'Função', 'Exemplo'],
       rows: [
-        ['的 de', 'atributo, posse, nominalização', '我的书 o meu livro'],
+        ['的 de', 'atributo, posse, nominalização', '我的書 o meu livro'],
         ['地 de', 'adverbial (marca o advérbio)', '慢慢地走 devagar'],
         ['得 de', 'complemento (grau, resultado, direção)', '跑得快 corre rápido'],
         ['了 le', 'aspecto: situação concluída / mudança', '吃了 comeu'],
@@ -161,9 +161,9 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
           'aspecto durativo / progressivo',
           '看着…看着 de longe em longe — enquanto se olha',
         ],
-        ['过 guò', 'aspecto: experiência anterior', '去过 já esteve'],
+        ['過 / 过 guò', 'aspecto: experiência anterior', '去過 já esteve'],
       ],
-      note: 'O verbo mandarim não flexiona: o ASPECTO é inteiro feito de partícula. 着, 过 e 得 não são preposições nem advérbios — não têm forma própria.',
+      note: 'O verbo mandarim não flexiona: o ASPECTO é inteiro feito de partícula. 著, 過 e 得 não são preposições nem advérbios — não têm forma própria.',
     },
     {
       caption: '语气助词 (partículas de atitude)',

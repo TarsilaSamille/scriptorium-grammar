@@ -16,8 +16,8 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
       rows: [
         ['Masculin sg.', 'le', 'un', 'du'],
         ['Féminin sg.', 'la', 'une', 'de la'],
-        ['Masculin pl.', 'les', 'des', 'de(s)'],
-        ['Féminin pl.', 'les', 'des', 'de(s)'],
+        ['Masculin pl.', 'les', 'des', 'des'],
+        ['Féminin pl.', 'les', 'des', 'des'],
       ],
       note: 'O francês tem três séries: definido, indefinido e partitivo (du, de la) — o partitivo é o que o português perdeu.',
     },

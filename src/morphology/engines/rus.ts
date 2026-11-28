@@ -271,7 +271,13 @@ function verbTables(display: string, inf: string): { tables: MorphTable[]; notes
     // Regra ortográfica russa: após sibilante (ж, ч, ш, щ), 2ª conjugação usa -у/-ат em vez de -ю/-ят.
     const hush = /[жчшщ]$/.test(stem);
     const e = hush ? ['у', 'ишь', 'ит', 'им', 'ите', 'ат'] : ['ю', 'ишь', 'ит', 'им', 'ите', 'ят'];
-    pres = e.map((en) => stem + en);
+    pres = e.map((en, i) => {
+      // Mutação т→ч na 1ª sg: светить → свечу (nunca *светю).
+      if (i === 0 && !hush && /[тд]$/.test(stem)) {
+        return `${stem.slice(0, -1)}${stem.endsWith('т') ? 'ч' : 'ж'}у`;
+      }
+      return stem + en;
+    });
   }
   const past = [`${pastStem}л`, `${pastStem}ла`, `${pastStem}ло`, `${pastStem}ли`];
   // imperativo: 2ª conj → -и; 1ª → -й após vogal, -и após consoante (exceções à parte)
@@ -468,6 +474,19 @@ function adjectiveTables(word: string): MorphTable[] {
 export function analyzeRussianWord(input: string): RussianAnalysis | null {
   const word = input.trim().toLowerCase();
   if (!word || !/^[а-яё]+$/i.test(word)) return null;
+  // Formas flexionadas que caíam no fallback de substantivo (светит → *светит
+  // com plural inventado): o lema é o infinitivo, não a superfície.
+  const RU_SURFACE: Record<string, string> = {
+    светит: 'светить',
+    светил: 'светить',
+    светили: 'светить',
+    свечу: 'светить',
+  };
+  if (RU_SURFACE[word]) {
+    const base = analyzeRussianWord(RU_SURFACE[word]);
+    if (base?.tables.length)
+      return { ...base, notes: [`Forma flexionada de ${RU_SURFACE[word]}.`, ...base.notes] };
+  }
   // Nome próprio (Вифлеем): invariável.
   const proper = detectProperNoun(word);
   if (proper) {

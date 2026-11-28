@@ -90,7 +90,7 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
         ['ἐκ / ἐξ', 'de (origem)', 'Genitivo'],
         ['ἐν', 'em (lugar, tempo)', 'Dativo'],
         ['εἰς', 'em, para dentro de (direção)', 'Acusativo'],
-        ['πρός', 'para, em direção a', 'Acusativo'],
+        ['πρός / πρὸς', 'para; junto a; em direção a', 'Genitivo / Dativo / Acusativo'],
         ['ἐπί', 'sobre, em', 'Genitivo / Dativo / Acusativo'],
         ['μετά', 'com, depois de', 'Genitivo / Acusativo'],
         ['διά', 'através de, por meio de', 'Genitivo / Acusativo'],

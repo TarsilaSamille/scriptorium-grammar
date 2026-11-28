@@ -28,6 +28,12 @@ const GRC_SURFACE_LEMMA: Record<string, string> = {
   φωτος: 'φῶς',
   αληθινον: 'ἀληθινός',
   αυτου: 'αὐτός',
+  αρχη: 'ἀρχή',
+  αρχης: 'ἀρχή',
+  αρχην: 'ἀρχή',
+  αρχαι: 'ἀρχή',
+  αρχαις: 'ἀρχή',
+  αρχας: 'ἀρχή',
   ιωαννης: 'Ἰωάννης',
   ιδων: 'ὁράω',
   ειδον: 'ὁράω',
@@ -64,6 +70,7 @@ export type GreekKind =
   | 'verb-irregular'
   | 'noun'
   | 'adjective'
+  | 'pronoun'
   | 'proper'
   | 'unknown';
 
@@ -1209,15 +1216,22 @@ function nounTables(
   }
   if (bareLemma.endsWith('η')) {
     const s = lemma.slice(0, -1);
+    // Nominativos em -η com acento agudo na última sílaba (ἀρχή, ψυχή,
+    // ἀλήθεια…) mantêm o acento no nominativo/acusativo/vocativo e passam a
+    // circunflexo no genitivo/dativo, com iota subscrito no dativo. Gerar as
+    // formas "peladas" fazia o leitor destacar nominativo e dativo ao mesmo
+    // tempo (ἀρχη = ἀρχῇ após remoção de diacríticos).
+    const acuteFinal = /ή$/.test(lemma);
+    const sg = acuteFinal
+      ? [`${s}ή`, `${s}ῆς`, `${s}ῇ`, `${s}ήν`, `${s}ή`]
+      : [`${s}η`, `${s}ης`, `${s}ῃ`, `${s}ην`, `${s}η`];
+    const pl = acuteFinal
+      ? [`${s}αί`, `${s}ῶν`, `${s}αῖς`, `${s}άς`, `${s}αί`]
+      : [`${s}αι`, `${s}ῶν`, `${s}αις`, `${s}ας`, `${s}αι`];
     return {
       stem: s,
       notes: ['Feminino da 1ª declinação.', ...notes],
-      tables: [
-        nc(
-          [`${s}η`, `${s}ης`, `${s}ῃ`, `${s}ην`, `${s}η`],
-          [`${s}αι`, `${s}ῶν`, `${s}αις`, `${s}ας`, `${s}αι`],
-        ),
-      ],
+      tables: [nc(sg, pl)],
     };
   }
   // 3ª declinação neutra em -μα (πνεῦμα, ὄνομα, σῶμα, ῥῆμα, αἷμα): tema em -ματ-.
@@ -1389,6 +1403,23 @@ const NEUTER_PL_PROPER: Record<string, { gloss: string; gen: string; dat: string
   γόμορρα: { gloss: 'Gomorra', gen: 'Γομόρρων', dat: 'Γομόρροις' },
 };
 
+/** Declinação completa de αὐτός, -ή, -ό (pronome pessoal/intensivo). */
+function autosPronounTable(): MorphTable {
+  return {
+    caption: 'Declinação — αὐτός, αὐτή, αὐτό',
+    section: 'Pronome',
+    wordClass: 'pronoun',
+    head: ['', 'masc. sg.', 'fem. sg.', 'neut. sg.', 'masc. pl.', 'fem. pl.', 'neut. pl.'],
+    rows: [
+      ['nominativo', 'αὐτός', 'αὐτή', 'αὐτό', 'αὐτοί', 'αὐταί', 'αὐτά'],
+      ['genitivo', 'αὐτοῦ', 'αὐτῆς', 'αὐτοῦ', 'αὐτῶν', 'αὐτῶν', 'αὐτῶν'],
+      ['dativo', 'αὐτῷ', 'αὐτῇ', 'αὐτῷ', 'αὐτοῖς', 'αὐταῖς', 'αὐτοῖς'],
+      ['acusativo', 'αὐτόν', 'αὐτήν', 'αὐτό', 'αὐτούς', 'αὐτάς', 'αὐτά'],
+    ],
+    note: 'Genitivo αὐτοῦ = “dele/seu”; dativo αὐτῷ = “a ele”. Não é advérbio nem artigo.',
+  };
+}
+
 export function analyzeGreekWord(
   rawLemma: string,
   stemOverride?: string,
@@ -1457,6 +1488,41 @@ function analyzeGreekWordImpl(
         },
       ],
       notes: ['Pronome/adjetivo negativo οὐδείς, οὐδεμία, οὐδέν (“ninguém, nenhum, nada”).'],
+    };
+  }
+  // Superfícies flexionadas de substantivos/adjetivos frequentes: sem isto a
+  // palavra clicada permanecia como lema (ἀρχῇ → *ἀρχη sem acento/iota).
+  // A forma com iota subscrito (ἀρχῇ) tem a MESMA chave "pelada" de ἀρχή:
+  // só a comparação com acento distingue as duas e permite lematizar.
+  const EXACT_SURFACE_LEMMA: Record<string, string> = {
+    'ἀρχῇ': 'ἀρχή',
+    'ἀρχῆς': 'ἀρχή',
+    'ἀρχήν': 'ἀρχή',
+    'ἀρχαί': 'ἀρχή',
+    'ἀρχαῖς': 'ἀρχή',
+    'ἀρχάς': 'ἀρχή',
+  };
+  const exactNoun = EXACT_SURFACE_LEMMA[lemma.normalize('NFC').toLowerCase()];
+  const surfaceNoun = exactNoun ?? GRC_SURFACE_LEMMA[bareGrc];
+  const surfaceNounBare = surfaceNoun
+    ? surfaceNoun.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    : '';
+  if (surfaceNoun && surfaceNoun !== lemma && (exactNoun || surfaceNounBare !== bareGrc)) {
+    const base = analyzeGreekWordImpl(surfaceNoun, stemOverride, opts, false);
+    if (base && base.tables.length) {
+      return { ...base, notes: [`Forma flexionada de ${surfaceNoun}.`, ...base.notes] };
+    }
+  }
+  // Pronome αὐτός: a superfície αὐτοῦ chega com o artigo/pronome já marcado
+  // como classe fechada, então o reverso nunca era alcançado e a tela mostrava
+  // a tabela genérica de pronomes pessoais em vez da declinação completa.
+  if (/^αυτ/.test(bareGrc) || GRC_SURFACE_LEMMA[bareGrc] === 'αὐτός') {
+    return {
+      lemma: 'αὐτός',
+      kind: 'pronoun',
+      stem: 'αὐτ-',
+      tables: [autosPronounTable()],
+      notes: ['Pronome pessoal/intensivo αὐτός, αὐτή, αὐτό — declinação completa.'],
     };
   }
   if (
@@ -1721,6 +1787,7 @@ export const GREEK_KIND_LABEL: Record<GreekKind, string> = {
   'verb-irregular': 'Verbo irregular / em -μι',
   noun: 'Substantivo (declinação)',
   adjective: 'Adjetivo',
+  pronoun: 'Pronome (declinação)',
   proper: 'Nome próprio (indeclinável)',
   unknown: '—',
 };

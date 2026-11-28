@@ -64,11 +64,6 @@
         "en": "have; there is",
         "es": "tener; haber"
       },
-      "的": {
-        "pt": "de (partícula)",
-        "en": "of; ’s",
-        "es": "de"
-      },
       "就": {
         "pt": "então; logo",
         "en": "then; at once",
@@ -608,16 +603,6 @@
         "pt": "gongo; címbalo",
         "en": "gong; cymbal",
         "es": "gong; címbalo"
-      },
-      "被": {
-        "pt": "por (marcador de voz passiva)",
-        "en": "by (passive marker)",
-        "es": "por (marcador de voz pasiva)"
-      },
-      "著": {
-        "pt": "marcador de aspecto contínuo",
-        "en": "durative aspect particle",
-        "es": "partícula de aspecto continuo"
       }
     },
     "de": {
@@ -947,16 +932,16 @@
         "id": "memberi; untuk memberikan"
       },
       "שָׂמִים": {
-        "pt": "pondo; colocando",
-        "en": "putting; laying",
-        "es": "poniendo; colocando",
-        "id": "meletakkan; menaruh"
+        "pt": "céus",
+        "en": "heavens; skies",
+        "es": "cielos",
+        "id": "langit; langit-langit"
       },
       "שָׂמִים": {
-        "pt": "pondo; colocando",
-        "en": "putting; laying",
-        "es": "poniendo; colocando",
-        "id": "meletakkan; menaruh"
+        "pt": "céus",
+        "en": "heavens; skies",
+        "es": "cielos",
+        "id": "langit; langit-langit"
       },
       "שָׁמַיִם": {
         "pt": "céus",
@@ -981,6 +966,12 @@
         "en": "already cursed",
         "es": "ya las maldije",
         "id": "aku telah mengutuk mereka"
+      },
+      "שמימ": {
+        "pt": "céus",
+        "en": "heavens; skies",
+        "es": "cielos",
+        "id": "langit; langit-langit"
       }
     }
   },

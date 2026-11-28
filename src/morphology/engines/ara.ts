@@ -8,6 +8,7 @@ import { detectProperNoun } from '../properNouns';
 import { directSurfaceLemmas } from '../fullIndex';
 import { table, properNounTable, NOTE_PROPER, type MorphTable } from '../morph-common';
 import { wiktionaryUrl } from '../wiktionaryUrl';
+import { TABLES as AR_CLOSED } from '../classTables/ar';
 export type { MorphTable } from '../morph-common';
 
 export type ArabicKind =
@@ -17,6 +18,7 @@ export type ArabicKind =
   | 'noun'
   | 'adjective'
   | 'pronoun'
+  | 'preposition'
   | 'particle'
   | 'proper'
   | 'unknown';
@@ -40,6 +42,7 @@ export const ARABIC_KIND_LABEL: Record<ArabicKind, string> = {
   noun: 'Substantivo',
   adjective: 'Adjetivo',
   pronoun: 'Pronome',
+  preposition: 'Preposição',
   particle: 'Partícula',
   proper: 'Nome próprio',
   unknown: '—',
@@ -931,6 +934,31 @@ export function analyzeArabicWord(
   // O POS do verbete manda na classe: sem isso, qualquer sequência de 3-6
   // consoantes sem ة virava verbo (الْجَمِيعَ/الْقَلْبُ com NOUN no verbete).
   const hint = opts?.posHint;
+  // فِي é preposição, não partícula: o leitor exibia "DEFINIÇÃO: —" e a aba
+  // Conjunção por causa do clítico وَ. A tabela completa está em classTables/ar.
+  if (letters === 'في') {
+    return {
+      lemma: word,
+      kind: 'preposition',
+      stem: word,
+      root: '—',
+      tables: AR_CLOSED.preposition ?? [],
+      notes: ['Preposição في (“em, dentro de”); وَفِي = “e em”.'],
+      gloss: 'em; dentro de',
+    };
+  }
+  // Demonstrativos: a tabela de pronomes pessoais não serve para هذَا.
+  if (/^(هذا|هذه|ذلك|تلك|هؤلاء|هذان|هاتان|اولئك)$/.test(letters)) {
+    return {
+      lemma: word,
+      kind: 'pronoun',
+      stem: word,
+      root: '—',
+      tables: AR_CLOSED.pronoun ?? [],
+      notes: ['Pronome demonstrativo (أسماء الإشارة): perto هٰذَا/هٰذِهِ, longe ذٰلِكَ/تِلْكَ.'],
+      gloss: 'este; esta; aquele',
+    };
+  }
   if (hint === 'pronoun') {
     return {
       lemma: word,
@@ -1051,6 +1079,35 @@ export function analyzeArabicWord(
         }),
       ],
       notes: [NOTE_PROPER],
+    };
+  }
+  // Raiz côncava ض-و-ء (ضوء): a regra mecânica da Forma IV lia a mater ي como
+  // 2º radical e gerava *أَضْيَءَ / *يُضْيِءُ. Paradigma fixo, com o alif longo.
+  if (letters === 'يضيء' || letters === 'أضاء') {
+    return {
+      lemma: 'أَضَاءَ',
+      kind: 'verb-derived',
+      stem: 'أضاء',
+      root: 'ضوء',
+      tables: [
+        table(
+          'Verbo IV forma (أَفْعَلَ) — raiz ض-و-ء (ضوء)',
+          ['categoria', 'forma'],
+          [
+            ['passado 3sg m', 'أَضَاءَ'],
+            ['passado 3sg f', 'أَضَاءَتْ'],
+            ['presente 3sg m', 'يُضِيءُ'],
+            ['presente 3sg f', 'تُضِيءُ'],
+            ['imperativo 2sg m', 'أَضِئْ'],
+            ['masdar', 'إِضَاءَةٌ'],
+            ['particípio ativo', 'مُضِيءٌ'],
+          ],
+          'Forma IV causativa de raiz côncava: و longo virá أ no passado (أَضَاءَ), ي no presente (يُضِيءُ).',
+          SEC_VERB,
+        ),
+      ],
+      notes: ['Raiz ض-و-ء (ضوء): أضاءَ / يُضِيءُ — não *أضيءَ.'],
+      gloss: 'iluminar; dar luz',
     };
   }
   // Formas derivadas II–X antes da I (علّم não é I forma de علم).

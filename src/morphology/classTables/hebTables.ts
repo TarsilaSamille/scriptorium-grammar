@@ -77,7 +77,7 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
         ['וְ (waw)', 'e — a conjunção mais comum do hebraico'],
         ['כִּי', 'porque'],
         ['אִם, כְּאִלּוּ', 'se, como se'],
-        ['אַךְ, עַם־, וְאַךְ', 'mas, porém'],
+        ['אַךְ, אֲבָל, וְאַךְ', 'mas, porém (עִם־ im é preposição: “com”)'],
         ['לְמָעַן, כְּדֵי', 'para que'],
         ['אֲנַא, אִם־כֵּן', 'agora, então'],
       ],

@@ -551,6 +551,13 @@ export function analyzeFrenchWord(input: string): FrenchAnalysis | null {
     affectionnent: 'affectionner',
     affectionnes: 'affectionner',
     affectionné: 'affectionner',
+    est: 'être',
+    sont: 'être',
+    sommes: 'être',
+    étais: 'être',
+    étaient: 'être',
+    fus: 'être',
+    fûmes: 'être',
   };
   if (FR_SURFACE[word]) {
     const base = analyzeFrenchWord(FR_SURFACE[word]);

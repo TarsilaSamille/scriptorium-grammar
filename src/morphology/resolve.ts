@@ -106,29 +106,109 @@ export const POS_CORRECTIONS: Record<string, string> = {
   'ko/잠언과': 'ADP',
   // árabe: o tagger Stanza erra nestas partículas/clíticos. A chave é SEM
   // harakat (a superfície do leitor também é limpa antes da consulta).
+  'ar/في': 'ADP',
+  'ar/هذا': 'PRON',
+  'ar/يضيء': 'VERB',
+  'ar/فِي': 'ADP',
+  'ar/هذَا': 'PRON',
+  'ar/يُضِيءُ': 'VERB',
+  'ar/قَدْ': 'PART',
+  'ar/مِنْ': 'ADP',
+  'ar/مَنْ': 'PRON',
   'ar/من': 'ADP',
   'ar/قد': 'PART',
   'ar/لك': 'ADP',
   'ar/أن': 'SCONJ',
   'ar/إن': 'SCONJ',
+  // QA 27/11 — correções curadas para formas que o tagger erra em todos os
+  // idiomas. Eliminam os chips espúrios e as classes contraditórias no popup.
+  // grego
+  'grc/ἐν': 'ADP',
+  'grc/πρὸς': 'ADP',
+  'grc/ἦν': 'VERB',
+  'grc/ὁ': 'DET',
+  'grc/πάντα': 'ADJ',
+  'grc/αὐτοῦ': 'PRON',
+  // inglês
+  'en/created': 'VERB',
+  'en/good': 'ADJ',
+  'en/upon': 'ADP',
+  // japonês
+  'ja/牧者': 'NOUN',
+  'ja/恐れません': 'VERB',
+  'ja/乏い': 'ADJ',
+  // alemão
+  'de/weidet': 'VERB',
+  'de/anfang': 'NOUN',
+  'de/das': 'DET',
+  'de/dasselbe': 'PRON',
+  // chinês
+  'zh/創造': 'VERB',
+  'zh/好': 'ADJ',
+  'zh/這是': 'PRON',
+  'zh/的': 'PART',
+  // espanhol
+  'es/faltará': 'VERB',
+  'es/pastor': 'NOUN',
+  'es/falto': 'ADJ',
+  // francês
+  'fr/sont': 'AUX',
+  'fr/est': 'AUX',
+  'fr/sommes': 'AUX',
+  'fr/étais': 'AUX',
+  'fr/fus': 'AUX',
+  'fr/condamnation': 'NOUN',
+  // hebraico (chaves sem niqqud; correctedPos also testa a forma raspada)
+  'heb/ברא': 'VERB',
+  'heb/השמים': 'NOUN',
+  'heb/טוב': 'ADJ',
+  'heb/אשר': 'PRON',
+  'heb/את': 'PART',
+  // Formas vocalizadas (niqqud preservado): a chave exata vence sempre.
+  'heb/בָּרָא': 'VERB',
+  'heb/הַשָּׁמַיִם': 'NOUN',
+  'heb/טוֹב': 'ADJ',
+  'heb/אֲשֶׁר': 'PRON',
+  'heb/אֵת': 'PART',
+  'heb/לָרָקִיעַ': 'ADP',
+  // indonésio
+  'id/dijadikan': 'VERB',
+  'id/kegelapan': 'NOUN',
+  'id/dia': 'PRON',
+  'id/oleh': 'ADP',
+  // latim
+  'la/creavit': 'VERB',
+  'la/inanis': 'ADJ',
+  'la/his': 'PRON',
+  'la/dixitque': 'VERB',
+  // português
+  'pt/faltará': 'VERB',
+  'pt/o': 'DET',
+  'pt/verdejantes': 'ADJ',
+  'pt/comigo': 'PRON',
+  'pt/pelo': 'ADP',
+  // russo
+  'ru/слово': 'NOUN',
+  'ru/светит': 'VERB',
+  'ru/него': 'PRON',
+  // coreano
+  'ko/그': 'PRON',
+  'ko/좋았더라': 'ADJ',
+  'ko/창조하시니라': 'VERB',
+  // italiano
+  'it/temerei': 'VERB',
+  'it/pastore': 'NOUN',
 };
 
-/** Remove os sinais diacríticos árabes para a chave das correções de POS. */
-const arCorrectionKey = (word: string): string =>
-  word
-    .normalize('NFC')
-    .replace(/[\u064B-\u065F\u0670\u06DF-\u06ED\u0610-\u061A]/g, '')
-    .replace(/[آأإٱ]/g, 'ا')
-    .replace(/\u0640/g, '');
+/** Chave exata em NFC, com apóstrofos tipográficos unificados — sem remover
+ *  diacríticos. Remover niqqud fazia אֵת cair em אַתְּ e οὐ em οὗ. */
+const posKey = (word: string): string =>
+  word.normalize('NFC').replace(/[\u2018\u2019\u02BC]/g, "'");
 
-/** POS corrigido se houver entrada no mapa, senão undefined. */
+/** POS corrigido: 1) chave exata em NFC; 2) fallback só por caixa. */
 export function correctedPos(lang: string, word: string): string | undefined {
-  const key = `${lang}/${word.toLowerCase()}`
-    .normalize('NFC');
-  const direct = POS_CORRECTIONS[key];
-  if (direct) return direct;
-  // A superfície pode chegar vocalizada (قَدْ) ou limpa (قد).
-  return lang === 'ar' ? POS_CORRECTIONS[`ar/${arCorrectionKey(word)}`] : undefined;
+  const nfc = posKey(word);
+  return POS_CORRECTIONS[`${lang}/${nfc}`] ?? POS_CORRECTIONS[`${lang}/${nfc.toLowerCase()}`];
 }
 
 /**

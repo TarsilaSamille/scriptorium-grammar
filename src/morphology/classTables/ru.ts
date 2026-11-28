@@ -28,8 +28,22 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
         ['Pessoais', 'я, ты, он/она/оно', 'мы, вы, они'],
         ['Possessivos', 'мой, твой, его', 'наш, ваш, их'],
         ['Demonstrativos', 'этот, тот', 'эти, те'],
-        ['Interrogativos', 'кто, кого, кому, кого, кем, о ком', 'что, чего, чему, чем, о чём'],
+        ['Interrogativo — pessoa', 'кто, кого, кому, кем, о ком', '—'],
+        ['Interrogativo — coisa', 'что, чего, чему, чем, о чём', '—'],
       ],
+    },
+    {
+      caption: 'Declinação — он / она / оно / они',
+      head: ['Caso', 'Masculino', 'Feminino', 'Neutro', 'Plural'],
+      rows: [
+        ['Nominativo', 'он', 'она', 'оно', 'они'],
+        ['Genitivo', 'его (него)', 'её (неё)', 'его (него)', 'их (них)'],
+        ['Dativo', 'ему (нему)', 'ей (ней)', 'ему (нему)', 'им (ним)'],
+        ['Acusativo', 'его (него)', 'её (неё)', 'его (него)', 'их (них)'],
+        ['Instrumental', 'им (ним)', 'ей (ней)', 'им (ним)', 'ими (ними)'],
+        ['Preposicional', 'о нём', 'о ней', 'о нём', 'о них'],
+      ],
+      note: 'Depois de preposição, as formas de 3ª pessoa ganham н-: у него, к ней, с ним, о нём.',
     },
   ],
   preposition: [

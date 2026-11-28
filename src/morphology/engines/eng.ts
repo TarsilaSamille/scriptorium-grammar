@@ -903,10 +903,13 @@ function adjectiveTables(word: string): MorphTable[] {
     much: ['more', 'most'],
     many: ['more', 'most'],
   };
-  let comp = word + 'er',
-    sup = word + 'est';
-  if (irr[low]) [comp, sup] = irr[low];
-  else if (low.endsWith('e')) {
+  let comp: string;
+  let sup: string;
+  if (irr[low]) {
+    // Irregulares (good/bad/far/little/much/many) têm forma sintética própria:
+    // NUNCA aceitam o analítico *more good / *the most good.
+    [comp, sup] = irr[low];
+  } else if (low.endsWith('e')) {
     comp = word + 'r';
     sup = word + 'st';
   } else if (/[^aeiou]y$/.test(low)) {
@@ -915,6 +918,9 @@ function adjectiveTables(word: string): MorphTable[] {
   } else if (shouldDoubleFinalConsonant(low)) {
     comp = word + word.slice(-1) + 'er';
     sup = word + word.slice(-1) + 'est';
+  } else {
+    comp = word + 'er';
+    sup = word + 'est';
   }
   return [
     table(
@@ -922,10 +928,12 @@ function adjectiveTables(word: string): MorphTable[] {
       ['grau', 'forma'],
       [
         ['positivo', word],
-        ['comparativo', `${comp} / more ${word}`],
-        ['superlativo', `the ${sup} / the most ${word}`],
+        ['comparativo', irr[low] ? comp : `${comp} / more ${word}`],
+        ['superlativo', irr[low] ? `the ${sup}` : `the ${sup} / the most ${word}`],
       ],
-      'Monossílabos: -er/-est; longos: more/most.',
+      irr[low]
+        ? 'Comparativo e superlativo irregulares: memorizar as formas.'
+        : 'Monossílabos e dissílabos curtos: -er/-est; polissílabos: more/most.',
       'Adjetivo',
     ),
   ];
@@ -1018,6 +1026,21 @@ export function analyzeEnglishWord(input: string, opts?: MorphAnalyzeOptions): E
       ],
       notes: [NOTE_PROPER],
     };
+  }
+  // Lema verbal do dicionário (forma → infinitivo): "created" tem verbete
+  // create, mas a regra -ed reconstruía *creat. Consultar o mapa ANTES das
+  // heurísticas garante o mesmo lema que o popup já usava via reverse.
+  const dictLemma = verbLemma('en')?.[word];
+  const dictStemOk =
+    dictLemma && dictLemma.length >= 3 && word.startsWith(dictLemma.slice(0, -1));
+  if (dictStemOk) {
+    const base = analyzeEnglishWord(dictLemma, opts);
+    if (base && /verb/.test(base.kind)) {
+      return {
+        ...base,
+        notes: [`Forma flexionada de ${dictLemma} (verbete do dicionário).`, ...base.notes],
+      };
+    }
   }
   // KJV: -eth/-est, pronomes e irregulares arcaicos antes de qualquer
   // heurística de substantivo (shineth não pode virar "shineths").
@@ -1307,7 +1330,7 @@ const LEXICALIZED_ING_NOUNS = new Set([
     };
   }
   if (
-    /^(the|a|an|this|that|these|those|and|or|but|because|if|when|while|until|unless|though|although|of|in|on|at|to|unto|for|with|by|from|as|than|so|very|too|also|not|no|yes|here|there|now|then|today|always|never|often|all|both|each|every|any|some|such|what|which|who|how|where|why|whereof|whereby|wherein|wherefore|whereunto|wherewith|wherewithal|whereto|whereupon|whereon|whereinto|wheresoever|whereat|thereof|therein|thereby|thereunto|therewith|therefrom|thereon|thereupon|thereat|thereinto|thereout|thereabout|hereof|herein|hereby|hereunto|herewith|hereupon|hereon|hereafter|heretofore|whence|thence|hence|whither|thither|hither)$/.test(
+    /^(the|a|an|this|that|these|those|and|or|but|because|if|when|while|until|unless|though|although|of|in|on|at|to|unto|for|with|by|from|upon|up|as|than|so|very|too|also|not|no|yes|here|there|now|then|today|always|never|often|all|both|each|every|any|some|such|what|which|who|how|where|why|whereof|whereby|wherein|wherefore|whereunto|wherewith|wherewithal|whereto|whereupon|whereon|whereinto|wheresoever|whereat|thereof|therein|thereby|thereunto|therewith|therefrom|thereon|thereupon|thereat|thereinto|thereout|thereabout|hereof|herein|hereby|hereunto|herewith|hereupon|hereon|hereafter|heretofore|whence|thence|hence|whither|thither|hither)$/.test(
       word,
     )
   ) {

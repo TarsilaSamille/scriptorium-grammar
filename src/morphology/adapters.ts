@@ -7,6 +7,7 @@ import { detectProperNoun, properGloss } from './properNouns';
 import { properNounTable, NOTE_PROPER } from './morph-common';
 import { deinflectJapaneseVerb } from '../utils';
 import { verbLemma } from './verbLemmas';
+import { reverseCandidates } from './reverse';
 import { kindToClass } from './resolve';
 import type { WordClassId } from './wordClasses';
 
@@ -267,15 +268,17 @@ const builders: Record<LangTab, Builder> = {
         const a = m.analyzeRussianWord(lemma);
         if (!a) return null;
         const g = (a as { gloss?: string }).gloss ?? null;
-        return norm(
-          a.lemma,
-          a.kind,
-          m.RUSSIAN_KIND_LABEL[a.kind],
-          a.tables,
-          a.notes ?? [],
-          '',
-          m.wiktionaryUrlRu(a.lemma),
-          { gloss: g },
+        return stampTableWordClasses(
+          norm(
+            a.lemma,
+            a.kind,
+            m.RUSSIAN_KIND_LABEL[a.kind],
+            a.tables,
+            a.notes ?? [],
+            '',
+            m.wiktionaryUrlRu(a.lemma),
+            { gloss: g },
+          ),
         );
       },
       lemmaOfForm: (form) => m.russianLemmaOfForm(form),
@@ -288,15 +291,17 @@ const builders: Record<LangTab, Builder> = {
         const opts = toAnalyzeOpts(stemOrOpts);
         const a = m.analyzeArabicWord(lemma, { posHint: opts.posHint });
         if (!a) return null;
-        return norm(
-          a.lemma,
-          a.kind,
-          m.ARABIC_KIND_LABEL[a.kind],
-          a.tables,
-          a.notes ?? [],
-          a.root && a.root !== '—' ? `raiz: ${a.root}` : '',
-          m.wiktionaryUrlAr(a.lemma),
-          { gloss: a.gloss ?? null },
+        return stampTableWordClasses(
+          norm(
+            a.lemma,
+            a.kind,
+            m.ARABIC_KIND_LABEL[a.kind],
+            a.tables,
+            a.notes ?? [],
+            a.root && a.root !== '—' ? `raiz: ${a.root}` : '',
+            m.wiktionaryUrlAr(a.lemma),
+            { gloss: a.gloss ?? null },
+          ),
         );
       },
       lemmaOfForm: (form) => m.arabicLemmaOfForm(form),
@@ -343,6 +348,7 @@ const builders: Record<LangTab, Builder> = {
           m.wiktionaryUrlId(a.lemma),
         );
       },
+      lemmaOfForm: (form) => reverseCandidates('id', form),
     };
   },
   zh: async () => {

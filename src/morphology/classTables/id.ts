@@ -38,7 +38,7 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
       head: ['Preposição', 'Significado'],
       rows: [
         ['di, ke', 'em, para (lugar)'],
-        ['dari, dari pada', 'de (origem)'],
+        ['dari, daripada', 'de (origem)'],
         ['pada', 'em (tempo), sobre'],
         ['untuk, bagi', 'para'],
         ['dengan', 'com'],
@@ -59,7 +59,7 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
         ['ketika, setelah, sebelum', 'tempo'],
         ['jika, meskipun, walaupun, sekalipun', 'condição, concessão ("se, ainda que, embora")'],
         ['agar, supaya', 'finalidade'],
-        ['jadi, maka, sehingga', 'conclusão'],
+        ['maka, sehingga', 'conclusão (jadi é verbo: “tornar-se”)'],
       ],
     },
   ],

@@ -11,7 +11,7 @@ import type { WordClassId } from '../wordClasses';
 export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
   article: [
     {
-      caption: 'Artigos — definição por pessoa e número',
+      caption: 'Artigos — definição por gênero e número',
       head: ['Gênero / número', 'Definido', 'Indefinido'],
       rows: [
         ['Masculino singular', 'o', 'um'],
@@ -31,6 +31,19 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
         ['2ª', 'tu', 'vós'],
         ['3ª', 'ele, ela', 'eles, elas'],
       ],
+    },
+    {
+      caption: 'Pronomes oblíquos tônicos',
+      head: ['Pessoa', 'Forma', 'Uso'],
+      rows: [
+        ['1ª sg.', 'mim, comigo', 'depois de preposição: comigo, para mim'],
+        ['2ª sg.', 'ti, contigo', 'contigo, para ti'],
+        ['3ª sg.', 'ele, ela, consigo', 'consigo (reflexivo)'],
+        ['1ª pl.', 'nós, conosco', 'conosco'],
+        ['2ª pl.', 'vós, convosco', 'convosco'],
+        ['3ª pl.', 'eles, elas', 'para eles/elas'],
+      ],
+      note: '“comigo” é contração de com + mim: pronome oblíquo tônico, não substantivo (não tem plural *comigos).',
     },
     {
       caption: 'Pronomes possessivos e demonstrativos',
@@ -53,7 +66,7 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
         ['entre, até, ante, perante', 'entre nós / até amanhã / perante o juiz'],
         ['com, sem, contra, desde', 'com você / sem medo / desde já'],
         ['conforme, segundo, durante, mediante', 'segundo a Escritura / conforme a promessa'],
-        ['sob, sobre, trás, após', 'sob a graça / sobre a rocha / após o dia'],
+        ['trás, após, mediante', 'trás da porta / após o dia / mediante a graça'],
       ],
     },
   ],

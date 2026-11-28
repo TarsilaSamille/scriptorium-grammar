@@ -176,6 +176,9 @@ function ichidanTables(display: string, stem: string): MorphTable[] {
         ['te-form', `${stem}て`],
         ['negativo', `${stem}ない`],
         ['polido', `${stem}ます`],
+        ['passado polido', `${stem}ました`],
+        ['polido negativo', `${stem}ません`],
+        ['passado polido negativo', `${stem}ませんでした`],
         ['potencial', `${stem}られる`],
       ],
       'Ichidan: tira o る e cola a terminação (食べる→食べた/食べない).',
@@ -357,6 +360,12 @@ export function analyzeJapaneseWord(input: string): JapaneseAnalysis | null {
   const JP_SURFACE: Record<string, string> = {
     慰さめられるで: '慰める',
     慰められるで: '慰める',
+    // Okurigana perdido na tokenização: 乏い é grafia incompleta de 乏しい.
+    乏い: '乏しい',
+    乏し: '乏しい',
+    乏かった: '乏しい',
+    乏く: '乏しい',
+    乏いです: '乏しい',
   };
   if (JP_SURFACE[word]) {
     const base = analyzeJapaneseWord(JP_SURFACE[word]);

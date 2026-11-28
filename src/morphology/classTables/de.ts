@@ -19,7 +19,7 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
         ['Dativ', 'dem', 'der', 'dem', 'den'],
         ['Genitiv', 'des', 'der', 'des', 'der'],
       ],
-      note: 'O alemão tem apenas o artigo definido (der/die/das), declinado em 4 casos × 3 gêneros + plural: 16 formas, um sistema fixo.',
+      note: 'O alemão tem artigo definido (der/die/das, 4 casos × 3 gêneros + plural) e artigo indefinido (ein/eine/ein, declinado em 4 casos × 3 gêneros, sem plural).',
     },
   ],
   pronoun: [
@@ -32,6 +32,17 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
         ['Demonstrativ', 'dieser, jener', 'diese, jene'],
         ['Relativ', 'welcher, der, was', 'welche'],
       ],
+    },
+    {
+      caption: 'Demonstrativpronomen — derselbe/dieselbe/dasselbe',
+      head: ['Caso', 'Masculino', 'Feminino', 'Neutro', 'Plural'],
+      rows: [
+        ['Nominativ', 'derselbe', 'dieselbe', 'dasselbe', 'dieselben'],
+        ['Akkusativ', 'denselben', 'dieselbe', 'dasselbe', 'dieselben'],
+        ['Dativ', 'demselben', 'derselben', 'demselben', 'denselben'],
+        ['Genitiv', 'desselben', 'derselben', 'desselben', 'derselben'],
+      ],
+      note: 'Pronome demonstrativo de identidade: derselbe, dieselbe, dasselbe (“o mesmo”). Não é verbo fraco.',
     },
     {
       caption: 'Personalpronomen — Kasus (declinação por caso)',

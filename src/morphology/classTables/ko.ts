@@ -51,13 +51,13 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
           'contração de 나의 (meu, minha) ou forma de sujeito com 가: 내가 (eu)',
         ],
         [
-          'Pronome formal de si',
-          '전 jeon — si mesmo, entre pessoas muito idosas ou de condição especial',
-          '—',
+          '1ª, humilde + tópico',
+          '전 jeon — contração de 저는 (eu, com humildade + tópico)',
+          '저는 jeoneun — não é pronome reflexivo',
         ],
-        ['Recíproco', '서 seo — um ao outro', '—'],
+        ['Recíproco', '서로 seoro — um ao outro', '서 seo é a raiz de 서다 (ficar de pé)'],
       ],
-      note: 'O pronome coreano quase nunca aparece sozinho: ele vem colado ao verbo, dentro da terminação (가다 "vou" já diz "eu"). Quando aparece escrito, é porque o falante quer marcar a pessoa como informação — e isso é sempre um traço de registro, nunca de gramática.',
+      note: 'O coreano não marca pessoa na terminação verbal: 가다 é o infinitivo “ir”, não “vou”. O sujeito costuma ser omitido e inferido pelo contexto ou por um pronome explícito.',
     },
     {
       caption: '지시대명사·의문대명사 (demonstrativos, interrogativos, indefinidos)',

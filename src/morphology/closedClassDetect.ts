@@ -34,7 +34,7 @@ const MEMBROS: Partial<Record<LangTab, Membros>> = {
   la: {
     article: 'ille illa illud ille quidam quaedam quiddam quis qua quid',
     pronoun:
-      'ego tu nos vos se sui sibi eius eorum mei mihi me tibi nobis vobis qui quae quod hic haec hoc is ea id iste ista istud ipse ipsa ipsum ipsi ipsius ipso ipsos ipsas ipsorum ipsis',
+      'ego tu nos vos se sui sibi eius eorum mei mihi me tibi nobis vobis qui quae quod hic haec hoc his hunc hanc hos has hi hae is ea id iste ista istud ipse ipsa ipsum ipsi ipsius ipso ipsos ipsas ipsorum ipsis',
     preposition: 'ad in cum per pro sine de e ex sub super trans apud propter adversus contra',
     conjunction: 'et aut sed enim nam igitur quia quoniam cum ut ne nec neque quod si quando post',
     numeral:
@@ -61,7 +61,8 @@ const MEMBROS: Partial<Record<LangTab, Membros>> = {
   },
   de: {
     article: 'der die das den dem des',
-    pronoun: 'ich du er sie es wir ihr mein dein sein unsere euer dieser jener',
+    pronoun:
+      'ich du er sie es wir ihr mein dein sein unsere euer dieser jener derselbe dieselbe dasselbe denselben demselben desselben derselben dieselben',
     preposition:
       'in an auf unter mit ohne für gegen um von zu nach bei seit bis durch über zwischen',
     conjunction:
@@ -112,17 +113,17 @@ const MEMBROS: Partial<Record<LangTab, Membros>> = {
   id: {
     pronoun: 'saya aku kami kita kamu anda kalian kita dia ia mereka semua segala setiap sesuatu',
     preposition:
-      'di ke dari pada untuk bagi dengan oleh tanpa antara sampai sejak atas bawah dalam seperti',
+      'di ke daripada untuk bagi dengan oleh tanpa antara sampai sejak atas bawah dalam seperti',
     conjunction:
-      'dan atau tetapi karena sebab ketika setelah sebelum jika meskipun agar supaya jadi maka sehingga sekalipun walaupun biarpun sungguhpun kendatipun maupun ataupun adapun melainkan padahal sedangkan sementara apabila bilamana',
+      'dan atau tetapi karena sebab ketika setelah sebelum jika meskipun agar supaya maka sehingga sekalipun walaupun biarpun sungguhpun kendatipun maupun ataupun adapun melainkan padahal sedangkan sementara apabila bilamana',
     numeral: 'satu dua tiga empat lima enam tujuh delapan sembilan sepuluh',
   },
   pt: {
     article: 'o a os as um uma uns umas',
     pronoun:
-      'eu tu ele ela nós vós me te se lhe vos nosso teu seu meu teu seu este esta esse aquela quem',
+      'eu tu ele ela nós vós me te se lhe vos nosso teu seu meu teu seu este esta esse aquela quem mim comigo ti contigo conosco convosco consigo',
     preposition:
-      'a de para por em sobre sob entre até desde com sem contra perante trás após',
+      'a de para por em sobre sob entre até desde com sem contra perante trás após pelo pela pelos pelas',
     conjunction:
       'e ou mas porque pois quando como se embora ainda que para que a fim de que portanto logo',
     numeral:
@@ -130,7 +131,7 @@ const MEMBROS: Partial<Record<LangTab, Membros>> = {
   },
   ru: {
     pronoun:
-      'я ты он она оно мы вы они меня тебя нас вас его её их мой твой наш ваш этот тот кто кого кому кем ком',
+      'я ты он она оно мы вы они меня тебя нас вас его её их него неё нему ней ним них кто кого кому кем ком что',
     preposition: 'в на из с по за у к от о об для через чрез между над под без около после до',
     conjunction: 'и а но или что ибо ибоже понеже потому что когда пока если хотя чтобы поэтому значит',
     numeral:

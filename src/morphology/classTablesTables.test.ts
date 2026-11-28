@@ -256,9 +256,9 @@ const ESPERADO_GRC: Record<string, unknown[]> = {
           "Acusativo"
         ],
         [
-          "πρός",
-          "para, em direção a",
-          "Acusativo"
+          "πρός / πρὸς",
+          "para; junto a; em direção a",
+          "Genitivo / Dativo / Acusativo"
         ],
         [
           "ἐπί",
@@ -904,7 +904,7 @@ const ESPERADO_LA: Record<string, unknown[]> = {
 const ESPERADO_PT: Record<string, unknown[]> = {
   article: [
     {
-      "caption": "Artigos — definição por pessoa e número",
+      "caption": "Artigos — definição por gênero e número",
       "head": [
         "Gênero / número",
         "Definido",
@@ -960,6 +960,47 @@ const ESPERADO_PT: Record<string, unknown[]> = {
           "eles, elas"
         ]
       ]
+    },
+    {
+      "caption": "Pronomes oblíquos tônicos",
+      "head": [
+        "Pessoa",
+        "Forma",
+        "Uso"
+      ],
+      "rows": [
+        [
+          "1ª sg.",
+          "mim, comigo",
+          "depois de preposição: comigo, para mim"
+        ],
+        [
+          "2ª sg.",
+          "ti, contigo",
+          "contigo, para ti"
+        ],
+        [
+          "3ª sg.",
+          "ele, ela, consigo",
+          "consigo (reflexivo)"
+        ],
+        [
+          "1ª pl.",
+          "nós, conosco",
+          "conosco"
+        ],
+        [
+          "2ª pl.",
+          "vós, convosco",
+          "convosco"
+        ],
+        [
+          "3ª pl.",
+          "eles, elas",
+          "para eles/elas"
+        ]
+      ],
+      "note": "“comigo” é contração de com + mim: pronome oblíquo tônico, não substantivo (não tem plural *comigos)."
     },
     {
       "caption": "Pronomes possessivos e demonstrativos",
@@ -1021,8 +1062,8 @@ const ESPERADO_PT: Record<string, unknown[]> = {
           "segundo a Escritura / conforme a promessa"
         ],
         [
-          "sob, sobre, trás, após",
-          "sob a graça / sobre a rocha / após o dia"
+          "trás, após, mediante",
+          "trás da porta / após o dia / mediante a graça"
         ]
       ]
     }
@@ -1579,13 +1620,13 @@ const ESPERADO_FR: Record<string, unknown[]> = {
           "Masculin pl.",
           "les",
           "des",
-          "de(s)"
+          "des"
         ],
         [
           "Féminin pl.",
           "les",
           "des",
-          "de(s)"
+          "des"
         ]
       ],
       "note": "O francês tem três séries: definido, indefinido e partitivo (du, de la) — o partitivo é o que o português perdeu."
@@ -2010,7 +2051,7 @@ const ESPERADO_DE: Record<string, unknown[]> = {
           "der"
         ]
       ],
-      "note": "O alemão tem apenas o artigo definido (der/die/das), declinado em 4 casos × 3 gêneros + plural: 16 formas, um sistema fixo."
+      "note": "O alemão tem artigo definido (der/die/das, 4 casos × 3 gêneros + plural) e artigo indefinido (ein/eine/ein, declinado em 4 casos × 3 gêneros, sem plural)."
     }
   ],
   pronoun: [
@@ -2043,6 +2084,47 @@ const ESPERADO_DE: Record<string, unknown[]> = {
           "welche"
         ]
       ]
+    },
+    {
+      "caption": "Demonstrativpronomen — derselbe/dieselbe/dasselbe",
+      "head": [
+        "Caso",
+        "Masculino",
+        "Feminino",
+        "Neutro",
+        "Plural"
+      ],
+      "rows": [
+        [
+          "Nominativ",
+          "derselbe",
+          "dieselbe",
+          "dasselbe",
+          "dieselben"
+        ],
+        [
+          "Akkusativ",
+          "denselben",
+          "dieselbe",
+          "dasselbe",
+          "dieselben"
+        ],
+        [
+          "Dativ",
+          "demselben",
+          "derselben",
+          "demselben",
+          "denselben"
+        ],
+        [
+          "Genitiv",
+          "desselben",
+          "derselben",
+          "desselben",
+          "derselben"
+        ]
+      ],
+      "note": "Pronome demonstrativo de identidade: derselbe, dieselbe, dasselbe (“o mesmo”). Não é verbo fraco."
     },
     {
       "caption": "Personalpronomen — Kasus (declinação por caso)",
@@ -2285,11 +2367,29 @@ const ESPERADO_RU: Record<string, unknown[]> = {
           "эти, те"
         ],
         [
-          "Interrogativos",
-          "кто, кого, кому, кого, кем, о ком",
-          "что, чего, чему, чем, о чём"
+          "Interrogativo — pessoa",
+          "кто, кого, кому, кем, о ком",
+          "—"
+        ],
+        [
+          "Interrogativo — coisa",
+          "что, чего, чему, чем, о чём",
+          "—"
         ]
       ]
+    },
+    {
+      "caption": "Declinação — он / она / оно / они",
+      "head": ["Caso", "Masculino", "Feminino", "Neutro", "Plural"],
+      "rows": [
+        ["Nominativo", "он", "она", "оно", "они"],
+        ["Genitivo", "его (него)", "её (неё)", "его (него)", "их (них)"],
+        ["Dativo", "ему (нему)", "ей (ней)", "ему (нему)", "им (ним)"],
+        ["Acusativo", "его (него)", "её (неё)", "его (него)", "их (них)"],
+        ["Instrumental", "им (ним)", "ей (ней)", "им (ним)", "ими (ними)"],
+        ["Preposicional", "о нём", "о ней", "о нём", "о них"]
+      ],
+      "note": "Depois de preposição, as formas de 3ª pessoa ganham н-: у него, к ней, с ним, о нём."
     }
   ],
   preposition: [
@@ -2561,8 +2661,8 @@ const ESPERADO_HEB: Record<string, unknown[]> = {
           "se, como se"
         ],
         [
-          "אַךְ, עַם־, וְאַךְ",
-          "mas, porém"
+          "אַךְ, אֲבָל, וְאַךְ",
+          "mas, porém (עִם־ im é preposição: “com”)"
         ],
         [
           "לְמָעַן, כְּדֵי",
@@ -2911,7 +3011,7 @@ const ESPERADO_ID: Record<string, unknown[]> = {
           "em, para (lugar)"
         ],
         [
-          "dari, dari pada",
+          "dari, daripada",
           "de (origem)"
         ],
         [
@@ -2974,8 +3074,8 @@ const ESPERADO_ID: Record<string, unknown[]> = {
           "finalidade"
         ],
         [
-          "jadi, maka, sehingga",
-          "conclusão"
+          "maka, sehingga",
+          "conclusão (jadi é verbo: “tornar-se”)"
         ]
       ]
     }
@@ -3492,7 +3592,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
   ],
   particle: [
     {
-      "caption": "结构助词 (partículas estruturais)",
+      "caption": "結構助詞 (partículas estruturais)",
       "head": [
         "Partícula",
         "Função",
@@ -3502,7 +3602,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
         [
           "的 de",
           "atributo, posse, nominalização",
-          "我的书 o meu livro"
+          "我的書 o meu livro"
         ],
         [
           "地 de",
@@ -3525,12 +3625,12 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
           "看着…看着 de longe em longe — enquanto se olha"
         ],
         [
-          "过 guò",
+          "過 / 过 guò",
           "aspecto: experiência anterior",
-          "去过 já esteve"
+          "去過 já esteve"
         ]
       ],
-      "note": "O verbo mandarim não flexiona: o ASPECTO é inteiro feito de partícula. 着, 过 e 得 não são preposições nem advérbios — não têm forma própria."
+      "note": "O verbo mandarim não flexiona: o ASPECTO é inteiro feito de partícula. 著, 過 e 得 não são preposições nem advérbios — não têm forma própria."
     },
     {
       "caption": "语气助词 (partículas de atitude)",
@@ -4277,17 +4377,17 @@ const ESPERADO_KO: Record<string, unknown[]> = {
           "contração de 나의 (meu, minha) ou forma de sujeito com 가: 내가 (eu)"
         ],
         [
-          "Pronome formal de si",
-          "전 jeon — si mesmo, entre pessoas muito idosas ou de condição especial",
-          "—"
+          "1ª, humilde + tópico",
+          "전 jeon — contração de 저는 (eu, com humildade + tópico)",
+          "저는 jeoneun — não é pronome reflexivo"
         ],
         [
           "Recíproco",
-          "서 seo — um ao outro",
-          "—"
+          "서로 seoro — um ao outro",
+          "서 seo é a raiz de 서다 (ficar de pé)"
         ]
       ],
-      "note": "O pronome coreano quase nunca aparece sozinho: ele vem colado ao verbo, dentro da terminação (가다 \"vou\" já diz \"eu\"). Quando aparece escrito, é porque o falante quer marcar a pessoa como informação — e isso é sempre um traço de registro, nunca de gramática."
+      "note": "O coreano não marca pessoa na terminação verbal: 가다 é o infinitivo “ir”, não “vou”. O sujeito costuma ser omitido e inferido pelo contexto ou por um pronome explícito."
     },
     {
       "caption": "지시대명사·의문대명사 (demonstrativos, interrogativos, indefinidos)",

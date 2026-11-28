@@ -75,17 +75,27 @@ export function filterPosCounts(
   const strongClosed = closedClassOf(tab, lemma);
   const topTagClass = tagToClass(tab, lexical[0][0], lemma);
 
-  return lexical.filter(([tag, n], idx) => {
+  const corrected = correctedPos(tab, lemma);
+  const correctedClass = corrected ? tagToClass(tab, corrected, lemma) : null;
+  const kept = lexical.filter(([tag, n], idx) => {
     if (idx === 0) return true;
     // Ruído residual do tagger (< 2% do total quando a tag dominante é forte)
     if (topCount >= 20 && n / total < 0.02) return false;
+    // Mesmo quando a contagem dominante é baixa, uma classe com menos de 10%
+    // (ou menos de 3 ocorrências) é erro de tagger, não leitura alternativa.
+    if (n < Math.max(3, topCount * 0.1)) return false;
     // Palavra de classe fechada inequívoca: descarta ruído nominal/PROPN do tagger
     if (strongClosed && strongClosed === topTagClass) {
       const upper = tag.toUpperCase();
       if (upper === 'NOUN' || upper === 'PROPN') return false;
     }
+    // Quando sabemos a classe correta (correção de POS), só ela sobrevive:
+    // évita chips espúrios como "Verbo (82) | Pronome (8)" em ἦν.
+    if (correctedClass && tagToClass(tab, tag, lemma) !== correctedClass) return false;
     return true;
   });
+  // Duas leituras no máximo: o tagger nunca é fonte de 5–7 classes.
+  return kept.slice(0, 2);
 }
 
 function tableMatchesClass(t: FlatTable, klass: WordClassId): boolean {
@@ -185,7 +195,7 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
   } else if (
     (analysis?.kindId === 'verb-irregular' || inflectedVerbFromEngine) &&
     (!initialWordClass || !isClosedClass(initialWordClass)) &&
-    initialWordClass !== 'pronoun'
+    (initialWordClass !== 'pronoun' || analysis?.kindId === 'verb-irregular')
   ) {
     activeClass = 'verb';
   } else {

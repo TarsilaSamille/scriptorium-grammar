@@ -27,8 +27,10 @@ describe('buildGrammarViewModel', () => {
     expect(vm.isClosed).toBe(true);
     expect(vm.kindLabel).toBe('Pronome');
     expect(vm.rawTables[0].caption).toMatch(/Pronombres/i);
-    expect(vm.posChips.find((c) => c.tag === 'PRON')?.active).toBe(true);
-    expect(vm.posChips.find((c) => c.tag === 'NUM')?.active).toBe(false);
+    // Ruído estatístico (NUM: 1 contra PRON: 47) é filtrado: sem chips
+    // espúrios, a classe ativa continua PRON.
+    expect(vm.posChips.find((c) => c.tag === 'PRON')).toBeUndefined();
+    expect(vm.posChips.find((c) => c.tag === 'NUM')).toBeUndefined();
   });
 
   it('preserva Pretérito perfecto simple e Subjuntivo para verbos em espanhol (subió)', async () => {
