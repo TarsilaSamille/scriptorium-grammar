@@ -5,7 +5,31 @@
 import type { Gloss } from './glossTable';
 
 export const PRIORITY_GLOSS: Record<string, Record<string, Gloss>> = {
-  pt: { maligno: { pt: 'mau; perverso; o Maligno', en: 'evil; wicked; the Evil One' } },
+  pt: {
+    maligno: { pt: 'mau; perverso; o Maligno', en: 'evil; wicked; the Evil One' },
+    pelo: { pt: 'por + o (contração)', en: 'by the (por + o)' },
+    falta: { pt: 'falta; carência (substantivo)', en: 'lack; shortage (noun)' },
+    falto: { pt: 'faltoso; com falta', en: 'lacking; wanting' },
+    comigo: { pt: 'com mim', en: 'with me' },
+  },
+  es: {
+    falto: { pt: 'faltoso; com falta', en: 'lacking; wanting' },
+    pastor: { pt: 'pastor', en: 'shepherd' },
+  },
+  fr: {
+    est: { pt: 'é; está (être)', en: 'is (être)' },
+    sont: { pt: 'são; estão (être)', en: 'are (être)' },
+    sommes: { pt: 'somos; estamos (être)', en: 'are — 1st pl. (être)' },
+    étais: { pt: 'era; eras (être)', en: 'was — 1st/2nd sg. (être)' },
+    fus: { pt: 'fui; foste (être)', en: 'was — 1st/2nd sg. (être)' },
+    condamnation: { pt: 'condenação', en: 'condemnation' },
+  },
+  ru: {
+    словах: { pt: 'palavras (locativo)', en: 'words (locative)' },
+    светить: { pt: 'brilhar; iluminar', en: 'to shine; to give light' },
+    светил: { pt: 'brilhava; iluminava', en: 'shone; illuminated' },
+    светили: { pt: 'brilhavam; iluminavam', en: 'shone; illuminated' },
+  },
   ja: { 耐える: { pt: 'suportar; aguentar', en: 'endure; bear' } },
   ar: {
     كثير: { pt: 'muito; muitos', en: 'many; much' },
@@ -25,6 +49,18 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss>> = {
     대적하고: { pt: 'resistir; opor-se; enfrentar', en: 'withstand; resist' },
   },
   id: { 'tiba-tiba': { pt: 'de repente; subitamente', en: 'suddenly' } },
+  // Ml 2:2 — scriptorium-grammar@9d9c19d. A ordem das chaves preserva
+  // שָׂמִים (participio de שׂים) distinto de שָׁמַיִם (céus).
+  heb: {
+    'לָתֵת': { pt: 'dar; para dar', en: 'giving; to give' },
+    'לָתֶת': { pt: 'dar; para dar', en: 'giving; to give' },
+    'שָׂמִים': { pt: 'pondo; colocando', en: 'putting; laying' },
+    'שָׂמִים': { pt: 'pondo; colocando', en: 'putting; laying' },
+    'שָׁמַיִם': { pt: 'céus', en: 'heavens; skies' },
+    'שָׁמָיִם': { pt: 'céus', en: 'heavens; skies' },
+    'אֵינְכֶם': { pt: 'vós não sois; vocês não são', en: 'you are not; not you' },
+    'אָרֹותִיהָ': { pt: 'já as amaldiçoei', en: 'already cursed' },
+  },
   zh: {
     沒有: { pt: 'não ter; não haver', en: 'not have; there is not' },
     没有: { pt: 'não ter; não haver', en: 'not have; there is not' },
@@ -48,6 +84,20 @@ const NORMED: Record<string, Map<string, Gloss>> = Object.fromEntries(
   ]),
 );
 
+// Mesma regra do glossLookup: em hebraico a forma apontada exata vence a
+// chave dobrada. Sem isto שָׂמִים e שָׁמַיִם colidiriam em `שמימ`.
+const HEBREW_CANTILLATION = /[\u0591-\u05AF\u05BD\u05C0\u05C3-\u05C6]/g;
+function exactKey(lang: string, s: string): string {
+  const n = s.normalize('NFC').toLowerCase();
+  return lang === 'heb' ? n.replace(HEBREW_CANTILLATION, '') : n;
+}
+const EXACT: Record<string, Map<string, Gloss>> = Object.fromEntries(
+  Object.entries(PRIORITY_GLOSS).map(([lang, entries]) => [
+    lang,
+    new Map(Object.entries(entries).map(([k, v]) => [exactKey(lang, k), v])),
+  ]),
+);
+
 /** Glosa prioritária (lemma ou superfície), no idioma do app (pt/en). */
 export function priorityLemmaGloss(
   lang: string,
@@ -57,7 +107,11 @@ export function priorityLemmaGloss(
 ): string | null {
   const map = NORMED[lang];
   if (!map) return null;
-  const g = map.get(normKey(lemma)) ?? map.get(normKey(surface));
+  const exact = EXACT[lang];
+  const g =
+    (lang === 'heb' ? exact?.get(exactKey(lang, lemma)) ?? exact?.get(exactKey(lang, surface)) : undefined) ??
+    map.get(normKey(lemma)) ??
+    map.get(normKey(surface));
   if (!g) return null;
   return appLang === 'en' ? g.en : g.pt;
 }

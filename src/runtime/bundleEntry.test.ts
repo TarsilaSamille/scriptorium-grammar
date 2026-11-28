@@ -24,6 +24,46 @@ describe('bridges OTA para o Mobile', () => {
     expect(govern === null || typeof govern === 'string').toBe(true);
   });
 
+  it('Ml 2:2: glosas hebraicas curadas pelo bridge (pt/en)', () => {
+    const cases: [string, string, string][] = [
+      ['לָתֵת', 'dar; para dar', 'giving; to give'],
+      ['אָרֹותִיהָ', 'já as amaldiçoei', 'already cursed'],
+      ['אֵינְכֶם', 'vós não sois; vocês não são', 'you are not; not you'],
+      ['שָׂמִים', 'pondo; colocando', 'putting; laying'],
+    ];
+    for (const [lemma, pt, en] of cases) {
+      const gloss = (appLanguage: string) =>
+        JSON.parse(
+          ScriptoriumGrammar.lemmaGloss(JSON.stringify({ lang: 'heb', lemma, appLanguage })),
+        ) as string | null;
+      const priority = (appLanguage: string) =>
+        JSON.parse(
+          ScriptoriumGrammar.priorityLemmaGloss(
+            JSON.stringify({ lang: 'heb', lemma, appLanguage }),
+          ),
+        ) as string | null;
+      expect(gloss('Português')).toBe(pt);
+      expect(gloss('English')).toBe(en);
+      expect(priority('Português')).toBe(pt);
+      expect(priority('English')).toBe(en);
+    }
+    // שָׂמִים (com ponto de sin) é "pondo"; שָׁמַיִם (shin) continua "céus".
+    expect(
+      JSON.parse(
+        ScriptoriumGrammar.lemmaGloss(
+          JSON.stringify({ lang: 'heb', lemma: 'שָׁמַיִם', appLanguage: 'English' }),
+        ),
+      ),
+    ).toBe('heavens; skies');
+    expect(
+      JSON.parse(
+        ScriptoriumGrammar.priorityLemmaGloss(
+          JSON.stringify({ lang: 'heb', lemma: 'x', surface: 'שָׂמִ֥ים', appLanguage: 'English' }),
+        ),
+      ),
+    ).toBe('putting; laying');
+  });
+
   it('glosa prioritária usa lemma ou superfície', () => {
     const out = JSON.parse(
       ScriptoriumGrammar.priorityLemmaGloss(
