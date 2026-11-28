@@ -36,6 +36,16 @@
         "pt": "a — artigo definido feminino",
         "en": "the — feminine definite article",
         "es": "la — artículo definido femenino"
+      },
+      "ὁ": {
+        "pt": "o (artigo definido)",
+        "en": "the (definite article)",
+        "es": "el (artículo definido)"
+      },
+      "ἦν": {
+        "pt": "era",
+        "en": "was",
+        "es": "era"
       }
     },
     "zh": {
@@ -781,6 +791,11 @@
         "pt": "muitos",
         "en": "many",
         "es": "muchos"
+      },
+      "فِي": {
+        "pt": "em; dentro de",
+        "en": "in; within",
+        "es": "en; dentro de"
       }
     },
     "la": {
@@ -932,16 +947,16 @@
         "id": "memberi; untuk memberikan"
       },
       "שָׂמִים": {
-        "pt": "céus",
-        "en": "heavens; skies",
-        "es": "cielos",
-        "id": "langit; langit-langit"
+        "pt": "pondo; colocando",
+        "en": "putting; laying",
+        "es": "poniendo; colocando",
+        "id": "meletakkan; menaruh"
       },
       "שָׂמִים": {
-        "pt": "céus",
-        "en": "heavens; skies",
-        "es": "cielos",
-        "id": "langit; langit-langit"
+        "pt": "pondo; colocando",
+        "en": "putting; laying",
+        "es": "poniendo; colocando",
+        "id": "meletakkan; menaruh"
       },
       "שָׁמַיִם": {
         "pt": "céus",
@@ -1102,7 +1117,25 @@
     "與": "yǔ",
     "与": "yǔ",
     "안에": "ane",
-    "אֵת": "et"
+    "אֵת": "et",
+    "الْكَلِمَةُ": "al-kalimatu",
+    "كَلِمَةٌ": "kalimatun",
+    "الكلمة": "al-kalima",
+    "فِي": "fī",
+    "هذَا": "hādhā",
+    "يُضِيءُ": "yuḍīʾu",
+    "أَضَاءَ": "aḍāʾa",
+    "בָּרָא": "baráʾ",
+    "בָּרְאָה": "baráʾâ",
+    "ברא": "baraʾ",
+    "牧者": "bokusha",
+    "乏い": "toboshii",
+    "乏しい": "toboshii",
+    "創造": "chuàng zào",
+    "好": "hǎo",
+    "這是": "zhè shì",
+    "창조하다": "changjohada",
+    "하나님이": "Hananim-i"
   },
   "zhRadicalNames": {
     "big": {
@@ -1454,8 +1487,6 @@
     "自己",
     "一切",
     "所有",
-    "這是",
-    "这是",
     "那時",
     "那时",
     "這時",

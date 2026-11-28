@@ -20,7 +20,15 @@ import ts from 'typescript';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SIBLINGS = path.resolve(ROOT, '..');
-const WEB = path.join(SIBLINGS, 'bible-reader-web');
+// Quando este script roda dentro do submódulo grammar-core (bible-reader-web),
+// o irmão de ROOT é o próprio web — não um diretório bible-reader-web aninhado.
+const WEB_CANDIDATES = [
+  path.join(SIBLINGS, 'bible-reader-web'),
+  path.resolve(ROOT, '..'),
+];
+const WEB =
+  WEB_CANDIDATES.find((dir) => fsSync.existsSync(path.join(dir, 'src/lib/dictionary'))) ??
+  WEB_CANDIDATES[0];
 const MOBILE = path.join(SIBLINGS, 'bible-app-mobile');
 const CANONICAL = path.join(ROOT, 'data/curated-glosses.json');
 const WEB_GENERATED = path.join(WEB, 'src/lib/dictionary/curated-glosses.generated.json');
