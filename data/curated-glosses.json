@@ -937,6 +937,12 @@
         "es": "cielos",
         "id": "langit; langit-langit"
       },
+      "שָׂמִים": {
+        "pt": "céus",
+        "en": "heavens; skies",
+        "es": "cielos",
+        "id": "langit; langit-langit"
+      },
       "שָׁמַיִם": {
         "pt": "céus",
         "en": "heavens; skies",
@@ -954,6 +960,12 @@
         "en": "you are not; not you",
         "es": "vosotros no sois; no sois",
         "id": "kamu tidak; bukan kamu"
+      },
+      "אָרֹותִיהָ": {
+        "pt": "já as amaldiçoei",
+        "en": "already cursed",
+        "es": "ya las maldije",
+        "id": "aku telah mengutuk mereka"
       }
     }
   },
@@ -990,9 +1002,15 @@
     "heb/לָתֵת",
     "heb/לָתֶת",
     "heb/שָׂמִים",
+    "heb/שָׂמִים",
     "heb/שָׁמַיִם",
     "heb/שָׁמָיִם",
     "heb/אֵינְכֶם",
+    "heb/אָרֹותִיהָ",
+    "heb/לתת",
+    "heb/שמימ",
+    "heb/אינכמ",
+    "heb/ארותיה",
     "la/deus",
     "ar/ايضا",
     "ar/أَيْضًا",
