@@ -918,6 +918,42 @@
         "pt": "todos nós",
         "en": "all of us",
         "es": "todos nosotros"
+      },
+      "לָתֵת": {
+        "pt": "dar; para dar",
+        "en": "giving; to give",
+        "es": "dar; para dar",
+        "id": "memberi; untuk memberikan"
+      },
+      "לָתֶת": {
+        "pt": "dar; para dar",
+        "en": "giving; to give",
+        "es": "dar; para dar",
+        "id": "memberi; untuk memberikan"
+      },
+      "שָׂמִים": {
+        "pt": "céus",
+        "en": "heavens; skies",
+        "es": "cielos",
+        "id": "langit; langit-langit"
+      },
+      "שָׁמַיִם": {
+        "pt": "céus",
+        "en": "heavens; skies",
+        "es": "cielos",
+        "id": "langit; langit-langit"
+      },
+      "שָׁמָיִם": {
+        "pt": "céus",
+        "en": "heavens; skies",
+        "es": "cielos",
+        "id": "langit; langit-langit"
+      },
+      "אֵינְכֶם": {
+        "pt": "vós não sois; vocês não são",
+        "en": "you are not; not you",
+        "es": "vosotros no sois; no sois",
+        "id": "kamu tidak; bukan kamu"
       }
     }
   },
@@ -951,6 +987,12 @@
     "pt/maligno",
     "heb/כֻּלָּנוּ",
     "heb/כלנו",
+    "heb/לָתֵת",
+    "heb/לָתֶת",
+    "heb/שָׂמִים",
+    "heb/שָׁמַיִם",
+    "heb/שָׁמָיִם",
+    "heb/אֵינְכֶם",
     "la/deus",
     "ar/ايضا",
     "ar/أَيْضًا",
