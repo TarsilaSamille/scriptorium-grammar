@@ -74,7 +74,7 @@ const ITENS: Record<string, Partial<Record<WordClassId, number>>> = {
     preposition: 4,
     conjunction: 33,
     numeral: 37,
-    particle: 30,
+    particle: 31, // + 이다 (cópula), QA M2-BUG-13
   },
 };
 

@@ -4537,6 +4537,10 @@ const ESPERADO_KO: Record<string, unknown[]> = {
           "tópico: aquilo de que a frase comenta. Não é artigo; opõe-se a 이/가"
         ],
         [
+          "이다/입니다 ida/imnida",
+          "cópula \"ser/estar\": liga o sujeito ao predicado (이로소이다, 이시니라)"
+        ],
+        [
           "이/가 i/ga",
           "sujeito: quem executa o verbo. 이/가 contrasta, 은/는 informa"
         ],

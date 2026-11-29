@@ -300,7 +300,8 @@ const CONTRACT_TABLES: Record<Exclude<Contract, null>, ContractTables> = {
   α: {
     presIndAct: ['ῶ', 'ᾷς', 'ᾷ', 'ῶμεν', 'ᾶτε', 'ῶσι(ν)'],
     presIndMp: ['ῶμαι', 'ᾷ', 'ᾶται', 'ώμεθα', 'ᾶσθε', 'ῶνται'],
-    impfIndAct: ['ων', 'ας', 'α(ν)', 'ῶμεν', 'ᾶτε', 'ων'],
+    // 3ª sg sem ν móvel: a terminação -α não admite o ν (ἠγάπα, não ἠγάπα(ν)).
+    impfIndAct: ['ων', 'ας', 'α', 'ῶμεν', 'ᾶτε', 'ων'],
     impfIndMp: ['ώμην', 'ῶ', 'ᾶτο', 'ώμεθα', 'ᾶσθε', 'ῶντο'],
     subjAct: ['ῶ', 'ᾷς', 'ᾷ', 'ῶμεν', 'ᾶτε', 'ῶσι(ν)'],
     subjMp: ['ῶμαι', 'ᾷ', 'ᾶται', 'ώμεθα', 'ᾶσθε', 'ῶνται'],
@@ -613,17 +614,27 @@ function regularVerbTables(
     const P = stem.slice(0, -1); // tema puro sem a vogal (τιμ-)
     const A = augPlain ? augPlain.slice(0, -1) : P; // aumentado sem vogal (ἐτίμ- / ἠγάπ-)
     const at = (forms: string[]) => forms.map((f) => P + f);
-    const au = (forms: string[]) => forms.map((f) => A + f);
     tables.push(
       table(`Presente do indicativo (${lemma} — contrato em -${cv}ω)`, [
         ['ativo', ...at(ct.presIndAct)],
         ['médio-passivo', ...at(ct.presIndMp)],
       ]),
     );
+    // O imperfeito contrato já traz acento próprio nas terminações contraídas
+    // (ῶμεν, ᾶτε, ᾶτο…). Recessivo só nas TERMINAÇÕES SEM acento, com minSyl=1
+    // para não recuar antes do aumento (ἠγάπα, não ἤγαπα).
+    //
+    // NUNCA `.map(R)`: Array.map passa o índice como 2º argumento e `recessive`
+    // recebia 1,2,3… como minSyl, deslocando o acento para a direita
+    // (ἠγαπωμέν, ἠγαπατέ, ἠγαπών… — bug M2-BUG-03).
+    const IMPF_ACT_PREACCENTED = new Set([3, 4]); // -ῶμεν, -ᾶτε
+    const IMPF_MP_PREACCENTED = new Set([0, 2, 3, 4, 5]); // -ώμην, -ᾶτο, -ώμεθα, -ᾶσθε, -ῶντο
+    const auImpf = (forms: string[], preaccented: Set<number>) =>
+      forms.map((f, i) => (preaccented.has(i) ? A + f : R(A + f, 1)));
     tables.push(
       table('Imperfeito do indicativo (com aumento)', [
-        ['ativo', ...au(ct.impfIndAct).map(R)],
-        ['médio-passivo', ...au(ct.impfIndMp).map(R)],
+        ['ativo', ...auImpf(ct.impfIndAct, IMPF_ACT_PREACCENTED)],
+        ['médio-passivo', ...auImpf(ct.impfIndMp, IMPF_MP_PREACCENTED)],
       ]),
     );
     notes.push(

@@ -157,6 +157,7 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
       head: ['Partícula', 'Uso'],
       rows: [
         ['은/는 eun/neun', 'tópico: aquilo de que a frase comenta. Não é artigo; opõe-se a 이/가'],
+        ['이다/입니다 ida/imnida', 'cópula "ser/estar": liga o sujeito ao predicado (이로소이다, 이시니라)'],
         ['이/가 i/ga', 'sujeito: quem executa o verbo. 이/가 contrasta, 은/는 informa'],
         ['을/를 eul/reul', 'objeto direto'],
         ['에 e', 'destino (a), lugar (em), tempo (quando, durante)'],

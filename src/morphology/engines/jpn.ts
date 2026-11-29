@@ -165,21 +165,43 @@ function godanTables(display: string, stem: string, last: string): MorphTable[] 
   ];
 }
 
+// Leitura e glosa dos verbos ichidan do texto bíblico. Sem isto a tabela
+// ficava com 2 colunas enquanto 愛する e os adjetivos-i tinham 4 (M2-BUG-07).
+const JA_ICHIDAN_READING: Record<string, { romaji: string; gloss: string }> = {
+  信じる: { romaji: 'shinjiru', gloss: 'crer; acreditar' },
+  食べる: { romaji: 'taberu', gloss: 'comer' },
+  見る: { romaji: 'miru', gloss: 'ver' },
+  与える: { romaji: 'ataeru', gloss: 'dar' },
+  受ける: { romaji: 'ukeru', gloss: 'receber' },
+  耐える: { romaji: 'taeru', gloss: 'suportar; aguentar' },
+  慰める: { romaji: 'nagusameru', gloss: 'consolar' },
+};
+
 function ichidanTables(display: string, stem: string): MorphTable[] {
+  const r = JA_ICHIDAN_READING[display];
+  // 信じる → shinjiru → shinj + i… : o tema em romaji é o dicionário sem -ru.
+  const rStem = r ? r.romaji.replace(/ru$/, '') : '';
+  const rd = (tail: string) => (r ? `${rStem}${tail}` : '');
+  const sg = (tail: string) => (r ? `${r.gloss}${tail}` : '—');
   return [
     table(
       `Presente · passado · te-form — ${display}`,
-      ['categoria', 'forma'],
+      ['categoria', 'forma', 'leitura', 'significado'],
       [
-        ['presente (dicionário)', display],
-        ['passado', `${stem}た`],
-        ['te-form', `${stem}て`],
-        ['negativo', `${stem}ない`],
-        ['polido', `${stem}ます`],
-        ['passado polido', `${stem}ました`],
-        ['polido negativo', `${stem}ません`],
-        ['passado polido negativo', `${stem}ませんでした`],
-        ['potencial', `${stem}られる`],
+        ['presente (dicionário)', display, r?.romaji ?? '', sg('')],
+        ['passado', `${stem}た`, rd('ta'), sg(' (passado)')],
+        ['te-form', `${stem}て`, rd('te'), sg(' (te-form)')],
+        ['negativo', `${stem}ない`, rd('nai'), r ? `não ${r.gloss}` : '—'],
+        ['polido', `${stem}ます`, rd('masu'), sg(' (polido)')],
+        ['passado polido', `${stem}ました`, rd('mashita'), sg(' (passado polido)')],
+        ['polido negativo', `${stem}ません`, rd('masen'), r ? `não ${r.gloss} (polido)` : '—'],
+        [
+          'passado polido negativo',
+          `${stem}ませんでした`,
+          rd('masendeshita'),
+          r ? `não ${r.gloss} (passado polido)` : '—',
+        ],
+        ['potencial', `${stem}られる`, rd('rareru'), r ? `poder ${r.gloss}` : '—'],
       ],
       'Ichidan: tira o る e cola a terminação (食べる→食べた/食べない).',
       SEC_VERB,

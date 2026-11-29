@@ -132,6 +132,9 @@ export const POS_CORRECTIONS: Record<string, string> = {
   'grc/ὁ': 'DET',
   'grc/πάντα': 'ADJ',
   'grc/αὐτοῦ': 'PRON',
+  // M2-BUG-04: o tagger marca ADJ (6) × VERB (2) e o painel abria
+  // "Adjetivo (1 TABELA)" com nota de verbo contrato em -αω.
+  'grc/ἀγαπάω': 'VERB',
   // inglês
   'en/created': 'VERB',
   'en/good': 'ADJ',

@@ -381,6 +381,14 @@ export const RAW: Record<string, Record<string, Gloss>> = {
     // dicionário (כתבו = imperativo, כתבה = "esta escritura").
     'כָּתְבוּ': { pt: 'escreveram', en: 'they wrote' },
     'כָּתְבָה': { pt: 'escreveu', en: 'she wrote' },
+    // Yiqtol Pa'al: o esqueleto nu do dicionário é Nif'al/jussivo e תכתבו
+    // traz um "!" espúrio. A curadoria apontada vence as duas colisões.
+    'יִכְתֹב': { pt: 'ele escreverá; escrever', en: 'he will write; to write' },
+    'תִּכְתֹב': { pt: 'tu escreverás; ela escreverá', en: 'you will write; she will write' },
+    'אֶכְתֹב': { pt: 'eu escreverei', en: 'I will write' },
+    'יִכְתֹבוּ': { pt: 'eles escreverão', en: 'they will write' },
+    'תִּכְתֹבוּ': { pt: 'elas escreverão; vós escrevereis', en: 'they will write; you will write' },
+    'נִכְתֹב': { pt: 'nós escreveremos', en: 'we will write' },
     שמע: { pt: 'ouvir', en: 'hear' },
     ראה: { pt: 'ver', en: 'see' },
     אמר: { pt: 'dizer', en: 'say' },
@@ -470,6 +478,8 @@ export const RAW: Record<string, Record<string, Gloss>> = {
     царь: { pt: 'rei', en: 'king' },
     вода: { pt: 'água', en: 'water' },
     верить: { pt: 'crer', en: 'believe' },
+    // O verbete de верили está no imperfeito de 2ª pl no dicionário antigo.
+    верили: { pt: 'creram; acreditaram', en: 'they believed' },
     сказать: { pt: 'dizer', en: 'say' },
     прийти: { pt: 'vir', en: 'come' },
     идти: { pt: 'ir', en: 'go' },
@@ -502,6 +512,8 @@ export const RAW: Record<string, Record<string, Gloss>> = {
     словах: { pt: 'palavras (locativo de слово)', en: 'words (locative of слово)' },
   },
   ar: {
+    // 2ª sg m do passado: o verbete traz "escreveu" (3ª pessoa).
+    'كَتَبْتَ': { pt: 'tu escreveste', en: 'you wrote' },
     'فِي': { pt: 'em; dentro de', en: 'in; within' },
     'الْكَلِمَةُ': { pt: 'a palavra', en: 'the word' },
     'يُضِيءُ': { pt: 'ilumina; dá luz', en: 'gives light; shines' },
@@ -1038,7 +1050,7 @@ export const RAW: Record<string, Record<string, Gloss>> = {
     看: { pt: 'ver; olhar', en: 'see; look' },
     听: { pt: 'ouvir', en: 'hear; listen' },
     知: { pt: 'saber; conhecer', en: 'know' },
-    信: { pt: 'crer; confiar', en: 'believe; trust' },
+    信: { pt: 'fé; confiança; crer; carta', en: 'faith; trust; believe; letter' },
     守: { pt: 'guardar; observar', en: 'keep; observe' },
     作: { pt: 'fazer; trabalhar', en: 'do; work' },
     坐: { pt: 'sentar', en: 'sit' },

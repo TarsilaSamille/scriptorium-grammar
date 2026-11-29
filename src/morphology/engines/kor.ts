@@ -14,7 +14,7 @@ import { table, type MorphTable } from '../morph-common';
 import { wiktionaryUrl } from '../wiktionaryUrl';
 export type { MorphTable } from '../morph-common';
 
-export type KoreanKind = 'word' | 'noun' | 'adjective' | 'proper' | 'verb' | 'unknown';
+export type KoreanKind = 'word' | 'noun' | 'adjective' | 'proper' | 'verb' | 'particle' | 'unknown';
 
 export interface KoreanAnalysis {
   lemma: string;
@@ -31,6 +31,7 @@ export const KOREAN_KIND_LABEL: Record<KoreanKind, string> = {
   noun: 'Substantivo',
   adjective: 'Adjetivo',
   verb: 'Verbo (raiz + desinência)',
+  particle: 'Partícula',
   proper: 'Nome próprio',
   unknown: '—',
 };
@@ -206,7 +207,7 @@ function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
         : ([['gerúndio', `${raiz}고`], ['nominalização', nominal]] as string[][])),
     ],
     h
-      ? 'Em -하다, o 하 se contrai com a desinência: 해요, 했다, 함. O gerúndio 창조하고 é verbal ("criando"), não nominal.'
+      ? `Em -하다, o 하 se contrai com a desinência: 해요, 했다, 함. O gerúndio ${base}하고 é verbal, não nominal.`
       : 'O coreano conjuga colando a desinência na raiz, sem alterar as sílabas.',
     'Verbo',
   );
@@ -253,15 +254,19 @@ export function analyzeKoreanWord(input: string): KoreanAnalysis | null {
   // partícula errada é o erro mais comum de quem está a começar.
   const part = soParticula(word);
   if (part) {
+    // PARTICULAS também serve de glossário para palavras cheias (하다, 있다,
+    // 되다, 없다). Só as partículas de verdade recebem a classe "particle";
+    // as outras continuam "Palavra (por bloco)", como no contrato Web×Mobile.
+    const VERB_LIKE = new Set(['있다', '없다', '하다', '되다']);
     return {
       lemma: word,
-      kind: 'word',
+      kind: VERB_LIKE.has(word) ? 'word' : 'particle',
       tables: [
         table(
           `Partícula — ${word}`,
           ['partícula', 'papel'],
           [[word, part]],
-          'A escolha entre é e 를, entre 은 e 는 e entre 이 e 가 depende do último som da palavra anterior, não da partícula.',
+          'A escolha entre 을 e 를, entre 은 e 는 e entre 이 e 가 depende do último som da palavra anterior, não da partícula.',
           'Partícula',
         ),
       ],
@@ -501,9 +506,11 @@ export function analyzeKoreanWord(input: string): KoreanAnalysis | null {
           [
             ['forma completa', word, 'ocorrência no texto'],
             ['raiz', raiz, 'não flexiona'],
-            ['desinência', terminado.sufixo, terminado.papel],
           ],
-          `A raiz é ${raiz} (${transliterateKorean(raiz)}); o resto é desinência colada.`,
+          // A desinência era uma LINHA da tabela, e a coluna "forma" fazia o
+          // motor extrair o sufixo nu (다) como palavra: achava o advérbio
+          // homógrafo "tudo" e sujava contagem/glosa (M2-BUG-02).
+          `A raiz é ${raiz} (${transliterateKorean(raiz)}); -${terminado.sufixo} é desinência colada (${terminado.papel}), não uma palavra à parte.`,
           'Verbo',
         ),
         // Contrato Web×Mobile: só os lemas que o app usa com paradigma ganham

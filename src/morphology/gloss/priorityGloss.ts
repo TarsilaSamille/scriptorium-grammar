@@ -47,6 +47,7 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss>> = {
     светить: { pt: 'brilhar; iluminar', en: 'to shine; to give light' },
     светил: { pt: 'brilhou; iluminou', en: 'shone; illuminated' },
     светили: { pt: 'brilhavam; iluminavam', en: 'shone; illuminated' },
+    верили: { pt: 'creram; acreditaram', en: 'they believed' },
   },
   ja: {
     耐える: { pt: 'suportar; aguentar', en: 'endure; bear' },
@@ -54,6 +55,7 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss>> = {
     乏しく: { pt: 'pobre; necessitado (adverbial)', en: 'poorly; in need (adverbial)' },
   },
   ar: {
+    'كَتَبْتَ': { pt: 'tu escreveste', en: 'you wrote' },
     كثير: { pt: 'muito; muitos', en: 'many; much' },
     كثيرون: { pt: 'muitos', en: 'many' },
     كثيرين: { pt: 'muitos (obl.)', en: 'many (obl.)' },
@@ -95,6 +97,12 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss>> = {
     // pretérito a leitura é verbal, não imperativo nem substantivo.
     'כָּתְבוּ': { pt: 'escreveram', en: 'they wrote' },
     'כָּתְבָה': { pt: 'escreveu', en: 'she wrote' },
+    'יִכְתֹב': { pt: 'ele escreverá; escrever', en: 'he will write; to write' },
+    'תִּכְתֹב': { pt: 'tu escreverás; ela escreverá', en: 'you will write; she will write' },
+    'אֶכְתֹב': { pt: 'eu escreverei', en: 'I will write' },
+    'יִכְתֹבוּ': { pt: 'eles escreverão', en: 'they will write' },
+    'תִּכְתֹבוּ': { pt: 'elas escreverão; vós escrevereis', en: 'they will write; you will write' },
+    'נִכְתֹב': { pt: 'nós escreveremos', en: 'we will write' },
   },
   zh: {
     沒有: { pt: 'não ter; não haver', en: 'not have; there is not' },
