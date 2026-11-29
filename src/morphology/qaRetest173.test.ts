@@ -86,6 +86,12 @@ describe('reteste v1.4.173 · motor', () => {
     expect(correctedPos('es', 'falto')).toBe('ADJ');
     expect(priorityLemmaGloss('es', 'falto', '', 'pt')).toContain('faltar');
     expect(priorityLemmaGloss('es', 'faltas', '', 'pt')).toContain('faltar');
+    // O paradigma de faltar não pode herdar o substantivo/adjetivo homógrafo.
+    for (const form of ['falto', 'faltas', 'falta']) {
+      const g = priorityLemmaGloss('es', form, '', 'pt') ?? '';
+      expect(g).toContain('faltar');
+      expect(g).not.toMatch(/substantivo|adjetivo|faltoso/i);
+    }
   });
 
   it('8. fr: suis é être e l’esprit abre esprit, não le + esprits', async () => {
@@ -113,6 +119,9 @@ describe('reteste v1.4.173 · motor', () => {
     expect(shamayim?.tables[0].rows[1][1]).toContain('\u2067הַ\u2069');
     const raqia = heb.analyze('לָרָקִיעַ');
     expect(raqia?.tables[0].rows[1][1]).toContain('\u2067לָ\u2069');
+    expect(raqia?.notes.join(' ')).toMatch(/preposição.+substantivo/);
+    expect(raqia?.extra).toContain('preposição');
+    expect(correctedPos('heb', 'לָרָקִיעַ')).toBe('ADP+NOUN');
     // Nunca reintroduzir o fallback "bare" que casava אֵת com אַתְּ
     expect(correctedPos('heb', 'אַתְּ')).toBeUndefined();
   });

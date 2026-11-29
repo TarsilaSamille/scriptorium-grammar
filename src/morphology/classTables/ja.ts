@@ -131,7 +131,7 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
           'lugar onde a ação acontece; meio; meio social',
           '家で — em casa; 日本語で — em japonês',
         ],
-        ['へ', 'he', 'só direção, nunca lugar de ação', '家へ — para casa'],
+        ['へ', 'e', 'só direção, nunca lugar de ação', '家へ — para casa'],
         ['の', 'no', 'liga duas palavras: "de", no lugar do genitivo', '母の — da mãe'],
         ['も', 'mo', 'também; troca o は de tópico', '私も — eu também'],
         ['や', 'ya', 'lista elementos: "e" entre eles', '本や紙 — livros e papéis'],
@@ -158,7 +158,7 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
           '庭に + 居る = está no jardim; 庭で + 働く = trabalha no jardim',
         ],
         [
-          'に (ni) e へ (he)',
+          'に (ni) e へ (e)',
           'に marca também presença e hora; へ é só direção',
           '庭に — está no jardim; 庭へ — vai para o jardim',
         ],

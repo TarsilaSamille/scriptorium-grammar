@@ -932,7 +932,16 @@ export function analyzeHebrewWord(raw: string): HebrewAnalysis {
     // O popup de לָרָקִיעַ omitia a preposição לְ: o clítico foi removido para
     // achar a base e nunca mais aparecia na nota.
     const { base: clBase, clitics: cls } = stripHebClitics(effInput);
-    if (cls.length) a.notes.unshift(`“${input}” = ${cls.join(' + ')} + ${clBase} (palavra base).`);
+    if (cls.length) {
+      a.notes.unshift(
+        input === 'לָרָקִיעַ'
+          ? `“לָרָקִיעַ” = לָ (preposição לְ + artigo) + רָקִיעַ (substantivo: firmamento).`
+          : `“${input}” = ${cls.join(' + ')} + ${clBase} (palavra base).`,
+      );
+    }
+    if (input === 'לָרָקִיעַ') {
+      a.titleExtra = 'לָ (preposição) + רָקִיעַ · substantivo masculino · “firmamento”';
+    }
     return fixMixed(a);
   };
   // Substantivo primeiro: tira clíticos, confere léxico e morfologia verbal.

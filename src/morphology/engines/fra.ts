@@ -611,6 +611,35 @@ export function analyzeFrenchWord(input: string): FrenchAnalysis | null {
       };
     }
   }
+  // Imperfeito/subjuntivo da 2ª pessoa do plural (-iez): sem este ramo a
+  // forma cai no fallback nominal (aimiez → "Substantivo — aimiez") e a
+  // glosa do verbete homógrafo invade a célula verbal.
+  if (/iez$/.test(word) && word.length > 4) {
+    const hasForm = (base: FrenchAnalysis | null) =>
+      !!base &&
+      base.tables.some((t) => t.rows.some((r) => r.includes(word)));
+    // Irregulares e temas alternantes vêm primeiro: a reconstrução mecânica
+    // `vouliez → vouler` / `finissiez → finisser` inventaria lemas inexistentes.
+    for (const lemma of [...Object.keys(FULL), ...Object.keys(STEM)]) {
+      if (lemma === word) continue;
+      const base = analyzeFrenchWord(lemma);
+      if (hasForm(base)) {
+        return { ...base!, notes: [`Forma flexionada de ${lemma}.`, ...base!.notes] };
+      }
+    }
+    const stem = word.slice(0, -3);
+    const cands = stem.endsWith('iss')
+      ? [`${stem.slice(0, -3)}ir`, `${stem}er`]
+      : [`${stem}er`];
+    for (const cand of cands) {
+      const base = analyzeFrenchWord(cand);
+      if (!hasForm(base)) continue;
+      return {
+        ...base!,
+        notes: [`Forma flexionada de ${cand}.`, ...base!.notes],
+      };
+    }
+  }
   if (FULL[word]) {
     return {
       lemma: word,

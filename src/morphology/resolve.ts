@@ -178,7 +178,8 @@ export const POS_CORRECTIONS: Record<string, string> = {
   'heb/טוֹב': 'ADJ',
   'heb/אֲשֶׁר': 'PRON',
   'heb/אֵת': 'PART',
-  'heb/לָרָקִיעַ': 'ADP',
+  // Clítico + substantivo: a forma não é só preposição nem só substantivo.
+  'heb/לָרָקִיעַ': 'ADP+NOUN',
   // indonésio
   'id/dijadikan': 'VERB',
   'id/kegelapan': 'NOUN',
@@ -187,6 +188,11 @@ export const POS_CORRECTIONS: Record<string, string> = {
   'id/dia': 'PRON',
   'id/Dia': 'PRON',
   'id/oleh': 'ADP',
+  // O verbete não traz POS confiável para voz meN-/ber-: o dicionário marca
+  // `berkata` como substantivo e `menjadi` como advérbio, mas as duas formas
+  // são verbos derivados das raízes reais `kata` e `jadi`.
+  'id/berkata': 'VERB',
+  'id/menjadi': 'VERB',
   // latim
   'la/creavit': 'VERB',
   'la/inanis': 'ADJ',

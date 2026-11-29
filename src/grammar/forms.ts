@@ -72,6 +72,11 @@ export function generateFormsFromTables(
   const addForm = (rawTok: string) => {
     const tok = rawTok.trim();
     if (!tok || tok === '-' || tok === '—') return;
+    // Reduplicação plena do indonésio (kasih-kasih, kata-kata): o índice de
+    // ocorrências guarda só o token `kasih`, sem hífen. Dividir a forma em
+    // duas partes iguais contava todas as ocorrências da raiz (481x/876x).
+    // Não havendo contagem exata da forma reduzida, omita-a (∅).
+    if (tab === 'id' && /^(.+)-\1$/.test(tok.toLowerCase())) return;
     const key = canonicalSurfaceKey(tab, tok) || tok.toLowerCase();
     if (seenKeys.has(key)) return;
     seenKeys.add(key);
@@ -151,6 +156,9 @@ export function generateForms(
 ): string[] {
   const cleanLemma = lemma.split(/[;,]/)[0]?.trim() || lemma.trim();
   const langTab = tab ?? 'grc';
+  // A forma reduzida não tem entrada própria no índice de ocorrências: buscar
+  // pela raiz devolveria contagem emprestada (kasih-kasih ← kasih, 481x).
+  if (langTab === 'id' && /^(.+)-\1$/.test(cleanLemma.toLowerCase())) return [];
   try {
     const a = analyzeWithProperGate(
       adapter,

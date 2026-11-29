@@ -128,6 +128,7 @@ export const RAW: Record<string, Record<string, Gloss>> = {
     chair: { pt: 'carne', en: 'flesh' },
     sang: { pt: 'sangue', en: 'blood' },
     aimer: { pt: 'amar', en: 'love' },
+    aimiez: { pt: 'amáveis', en: 'you loved' },
     être: { pt: 'ser; estar', en: 'to be' },
     affectionner: { pt: 'afeiçoar-se a, inclinar-se para', en: 'be fond of, set one’s mind on' },
   },
@@ -376,6 +377,10 @@ export const RAW: Record<string, Record<string, Gloss>> = {
   heb: {
     ברא: { pt: 'criar', en: 'create' },
     כתב: { pt: 'escrever', en: 'write' },
+    // Qatal Pa'al: a chave apontada vence a colisão com o verbete nu do
+    // dicionário (כתבו = imperativo, כתבה = "esta escritura").
+    'כָּתְבוּ': { pt: 'escreveram', en: 'they wrote' },
+    'כָּתְבָה': { pt: 'escreveu', en: 'she wrote' },
     שמע: { pt: 'ouvir', en: 'hear' },
     ראה: { pt: 'ver', en: 'see' },
     אמר: { pt: 'dizer', en: 'say' },
@@ -754,6 +759,9 @@ export const RAW: Record<string, Record<string, Gloss>> = {
     benar: { pt: 'verdadeiro', en: 'true' },
     salah: { pt: 'errado', en: 'wrong' },
     kasih: { pt: 'amor', en: 'love' },
+    // O verbete traz a glosa em inglês ("to love"): no app em pt o motor
+    // responde pela raiz verbal em português.
+    mengasihi: { pt: 'amar; amar muito', en: 'to love' },
     percaya: { pt: 'crer', en: 'believe' },
     dosa: { pt: 'pecado', en: 'sin' },
     selamat: { pt: 'salvo', en: 'safe' },

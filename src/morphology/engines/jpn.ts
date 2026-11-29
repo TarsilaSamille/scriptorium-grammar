@@ -187,22 +187,61 @@ function ichidanTables(display: string, stem: string): MorphTable[] {
   ];
 }
 
-const SURU_TABLES = (display: string): MorphTable[] => [
-  table(
-    `する — ${display}`,
-    ['categoria', 'forma'],
-    [
-      ['presente', 'する'],
-      ['passado', 'した'],
-      ['te-form', 'して'],
-      ['negativo', 'しない'],
-      ['polido', 'します'],
-      ['potencial', 'できる'],
-    ],
-    'する faz compostos (創造する “criar”): a conjugação é sempre do する final.',
-    SEC_VERB,
-  ),
-];
+// Romaji e glosa dos compostos de する que aparecem no texto bíblico. O
+// paradigma NÃO pode usar as formas nuas (する/した/できる): num composto como
+// 愛する a leitura é aisuru e as glosas são de “amar”, não de “fazer/poder”.
+const SURU_PREFIX_ROMAJI: Record<string, string> = {
+  愛: 'ai',
+  創造: 'souzou',
+};
+const SURU_COMPOUND_GLOSS: Record<string, string> = {
+  愛する: 'amar',
+  創造する: 'criar',
+};
+
+const SURU_TABLES = (display: string): MorphTable[] => {
+  const prefix = display === 'する' ? '' : display.slice(0, -2);
+  // Só troca o paradigma quando conhecemos o composto. Superfícies de
+  // desflexão ruidosas (ex.: あれする) continuam com o paradigma auxiliar.
+  const compound = prefix.length > 0 && prefix in SURU_PREFIX_ROMAJI && display in SURU_COMPOUND_GLOSS;
+  if (!compound) {
+    return [
+      table(
+        `する — ${display}`,
+        ['categoria', 'forma'],
+        [
+          ['presente', 'する'],
+          ['passado', 'した'],
+          ['te-form', 'して'],
+          ['negativo', 'しない'],
+          ['polido', 'します'],
+          ['potencial', 'できる'],
+        ],
+        'する faz compostos (創造する “criar”): a conjugação é sempre do する final.',
+        SEC_VERB,
+      ),
+    ];
+  }
+  const romaji = SURU_PREFIX_ROMAJI[prefix] ?? '';
+  const r = (tail: string) => (romaji ? `${romaji}${tail}` : '');
+  const gloss = SURU_COMPOUND_GLOSS[display] ?? '—';
+  return [
+    table(
+      `する — ${display}`,
+      ['categoria', 'forma', 'leitura', 'significado'],
+      [
+        ['presente', display, r('suru'), gloss],
+        ['passado', `${prefix}した`, r('shita'), `${gloss} (passado)`],
+        ['te-form', `${prefix}して`, r('shite'), `${gloss} (te-form)`],
+        ['negativo', `${prefix}しない`, r('shinai'), `não ${gloss}`],
+        ['polido', `${prefix}します`, r('shimasu'), `${gloss} (polido)`],
+        ['potencial', `${prefix}せる`, r('seru'), `poder ${gloss}`],
+      ],
+      `Composto de する: ${prefix} + する. A conjugação segue o する final (${prefix}した, ${prefix}して, ${prefix}しない). できる é só o auxiliar する, não o potencial do composto.`,
+      SEC_VERB,
+    ),
+  ];
+};
 
 const KURU_TABLES: MorphTable[] = [
   table(
@@ -220,17 +259,68 @@ const KURU_TABLES: MorphTable[] = [
   ),
 ];
 
+// Leitura e glosa dos adjetivos-i do texto bíblico. A tabela precisa trazer a
+// leitura em coluna própria: a romanização automática das células converte só
+// o okurigana e deixa o kanji intacto (美しい → “美shii”), e a forma polida com
+// “ / ” virava um “/” órfão. Aqui cada linha tem romaji e significado completos.
+const JA_ADJECTIVE_READING: Record<
+  string,
+  { romaji: string; gloss: string; neg: string; adv: string }
+> = {
+  美しい: {
+    romaji: 'utsukushii',
+    gloss: 'belo; formoso',
+    neg: 'não é belo; não é formoso',
+    adv: 'belamente; de forma formosa',
+  },
+  乏しい: {
+    romaji: 'toboshii',
+    gloss: 'pobre; necessitado',
+    neg: 'não é pobre; não é necessitado',
+    adv: 'pobremente; com necessidade',
+  },
+  良い: {
+    romaji: 'yoi',
+    gloss: 'bom; correto',
+    neg: 'não é bom; não é correto',
+    adv: 'bem; de forma correta',
+  },
+  かわいい: {
+    romaji: 'kawaii',
+    gloss: 'fofo; querido',
+    neg: 'não é fofo; não é querido',
+    adv: 'com carinho',
+  },
+  ない: {
+    romaji: 'nai',
+    gloss: 'não existe; sem',
+    neg: 'não há; está ausente',
+    adv: 'sem; não',
+  },
+};
+
 function adjTables(display: string, stem: string): MorphTable[] {
+  const reading = JA_ADJECTIVE_READING[display];
+  const romaji = reading?.romaji ?? '';
+  const romajiStem = romaji.endsWith('i') ? romaji.slice(0, -1) : romaji;
+  const r = (tail: string) => (romaji ? `${romajiStem}${tail}` : '');
+  const polite = romaji ? `${romaji} desu` : '';
+  const politePast = romaji ? `${romajiStem}katta desu` : '';
+  const unknown = !reading;
+  const gloss = reading?.gloss ?? '—';
+  const g = (suffix: string) => (unknown ? '—' : `${gloss}${suffix}`);
+  const adv = reading?.adv ?? '—';
   return [
     table(
       `Adjetivo-i — ${display}`,
-      ['categoria', 'forma'],
+      ['categoria', 'forma', 'leitura', 'significado'],
       [
-        ['presente', display],
-        ['passado', `${stem}かった`],
-        ['negativo', `${stem}くない`],
-        ['advérbio', `${stem}く`],
-        ['polido', `${stem}いです / ${stem}かったです`],
+        ['presente', display, romaji, g('')],
+        ['passado', `${stem}かった`, r('katta'), g(' (passado)')],
+        ['negativo', `${stem}くない`, r('kunai'), reading ? reading.neg : '—'],
+        ['advérbio', `${stem}く`, r('ku'), adv],
+        ['polido', `${display}です`, polite, g(' (polido)')],
+        ['passado polido', `${stem}かったです`, politePast, g(' (passado polido)')],
       ],
       'Adjetivo-i flexiona como verbo (美しい→美しかった). Adjetivo-na usa な + だ (静かな).',
       SEC_ADJ,

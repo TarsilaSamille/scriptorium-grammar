@@ -15,8 +15,13 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss>> = {
     comigo: { pt: 'com mim', en: 'with me' },
   },
   es: {
-    falto: { pt: 'faltar (1ª sg); faltoso (adjetivo)', en: 'I lack; lacking (adjective)' },
-    faltas: { pt: 'faltar (2ª sg); faltas (substantivo)', en: 'you lack; faults (noun)' },
+    // Células do presente de `faltar`: só o sentido verbal. O substantivo
+    // `falta` e o adjetivo `falto` são homógrafos, mas não pertencem à
+    // conjugação — misturá-los aqui fazia a tabela e "Onde aparece" exibirem
+    // "faltas (substantivo)" / "falta (substantivo)" dentro do paradigma.
+    falto: { pt: 'faltar (1ª sg do presente)', en: 'I lack (present of faltar)' },
+    faltas: { pt: 'faltar (2ª sg do presente)', en: 'you lack (present of faltar)' },
+    falta: { pt: 'faltar (3ª sg do presente)', en: 'he/she lacks (present of faltar)' },
     pastor: { pt: 'pastor', en: 'shepherd' },
   },
   en: {
@@ -29,6 +34,9 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss>> = {
     étais: { pt: 'era; eras (être)', en: 'was — 1st/2nd sg. (être)' },
     fus: { pt: 'fui; foste (être)', en: 'was — 1st/2nd sg. (être)' },
     condamnation: { pt: 'condenação', en: 'condemnation' },
+    // "vous aimiez" é o imperfeito de aimer (2ª pl), não o substantivo
+    // homógrafo nem a forma isolada do dicionário.
+    aimiez: { pt: 'amáveis', en: 'you loved' },
   },
   grc: {
     'αὐτοῦ': { pt: 'dele; seu', en: 'of him; his' },
@@ -62,7 +70,14 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss>> = {
     대적하다: { pt: 'resistir; opor-se; enfrentar', en: 'withstand; resist; oppose' },
     대적하고: { pt: 'resistir; opor-se; enfrentar', en: 'withstand; resist' },
   },
-  id: { 'tiba-tiba': { pt: 'de repente; subitamente', en: 'suddenly' } },
+  id: {
+    'tiba-tiba': { pt: 'de repente; subitamente', en: 'suddenly' },
+    // O verbete do dicionário traz a glosa em inglês; a Gramática em pt não
+    // pode herdar "to love"/"word; say"/"we; us (excl.)".
+    mengasihi: { pt: 'amar; amar muito', en: 'to love' },
+    kata: { pt: 'palavra; dizer', en: 'word; say' },
+    kami: { pt: 'nós (excl.)', en: 'we (excl.)' },
+  },
   // Ml 2:2 — scriptorium-grammar@9d9c19d. A ordem das chaves preserva
   // שָׂמִים (participio de שׂים) distinto de שָׁמַיִם (céus).
   heb: {
@@ -75,6 +90,11 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss>> = {
     'אֵינְכֶם': { pt: 'vós não sois; vocês não são', en: 'you are not; not you' },
     'אָרֹותִיהָ': { pt: 'já as amaldiçoei', en: 'already cursed' },
     'בָּרְאָה': { pt: 'criou (ela); criar', en: 'she created; to create' },
+    // Qatal Pa'al de כתב: as formas apontadas casam no dicionário com as
+    // chaves nuas (כתבו = "write!", כתבה = "this Scripture"). Na célula do
+    // pretérito a leitura é verbal, não imperativo nem substantivo.
+    'כָּתְבוּ': { pt: 'escreveram', en: 'they wrote' },
+    'כָּתְבָה': { pt: 'escreveu', en: 'she wrote' },
   },
   zh: {
     沒有: { pt: 'não ter; não haver', en: 'not have; there is not' },

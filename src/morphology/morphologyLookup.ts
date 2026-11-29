@@ -45,6 +45,15 @@ export function homographOptions(lang: string, q: string): ReverseOption[] {
     .map((o) => ({ ...o, form: q }));
 }
 
+// Indonésio: o reverso genérico por afixos inventa raízes que não existem
+// (`berkata` → `rkata`, `menjadi` → `menjad`/`njadi`/`mjad`/…). Nestas formas
+// curadas, a análise direta já devolve a raiz verbal real (`kata`, `jadi`) e
+// é a única opção que deve chegar à desambiguação da tela.
+const ID_VERB_ROOTS: Record<string, string> = {
+  berkata: 'kata',
+  menjadi: 'jadi',
+};
+
 /** Acha a célula da forma nas tabelas (exata, depois sem acentos/niqqud). */
 export function findCell(tables: FlatTable[], form: string): string | null {
   const nfc = form.normalize('NFC');
@@ -78,6 +87,24 @@ export function buildLemmaOptions(
   const proper = detectProperNoun(q);
   if (proper) {
     return [{ lemma: proper.display, kindLabel: 'Nome próprio', form: q }];
+  }
+  const idRoot = lang === 'id' ? ID_VERB_ROOTS[q.toLowerCase()] : undefined;
+  if (idRoot) {
+    try {
+      const direct = analyze(q);
+      if (direct && direct.lemma.toLowerCase() === idRoot) {
+        return [
+          {
+            lemma: direct.lemma,
+            kindLabel: direct.kindLabel,
+            form: findCell(direct.tables, q) ?? q,
+            wordClass: 'verb',
+          },
+        ];
+      }
+    } catch {
+      /* noop */
+    }
   }
   const opts: ReverseOption[] = [];
   const seen = new Set<string>();

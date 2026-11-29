@@ -3953,7 +3953,7 @@ const ESPERADO_JA: Record<string, unknown[]> = {
         ],
         [
           "へ",
-          "he",
+          "e",
           "só direção, nunca lugar de ação",
           "家へ — para casa"
         ],
@@ -4022,7 +4022,7 @@ const ESPERADO_JA: Record<string, unknown[]> = {
           "庭に + 居る = está no jardim; 庭で + 働く = trabalha no jardim"
         ],
         [
-          "に (ni) e へ (he)",
+          "に (ni) e へ (e)",
           "に marca também presença e hora; へ é só direção",
           "庭に — está no jardim; 庭へ — vai para o jardim"
         ],
