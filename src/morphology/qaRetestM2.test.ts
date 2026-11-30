@@ -88,6 +88,23 @@ describe('QA Módulo 2 · motor', () => {
     expect(opts.map((o) => o.lemma)).toEqual([w]);
   });
 
+  it.each([
+    ['es', 'palabra'],
+    ['fr', 'parole'],
+    ['it', 'parola'],
+    ['pt', 'palavra'],
+  ])('reteste M2-BUG-0%d: %s/%s sem posHint não retorna verbo inventado', async (lang, w) => {
+    const m = await loadMorph(lang);
+    const opts = buildLemmaOptions(m.analyze, lang, w, m.lemmaOfForm);
+    // A primeira opção deve ser o próprio substantivo (lema exato), não um verbo inventado
+    expect(opts[0]?.lemma).toBe(w);
+    // Nenhum candidato de reverso deve ser um verbo (palabrar, paroler, parolare, palavrar)
+    const verbosInventados = opts.filter((o) =>
+      /(palabrar|paroler|parolare|palavrar)$/i.test(o.lemma),
+    );
+    expect(verbosInventados).toEqual([]);
+  });
+
   it('reteste: negativo JA nega todas as acepções', async () => {
     const ja = await loadMorph('ja');
     const t = ja.analyze('信じる')?.tables.find((x) => /Presente · passado/.test(x.caption));
