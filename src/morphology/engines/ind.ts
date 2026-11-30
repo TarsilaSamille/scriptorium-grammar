@@ -165,6 +165,17 @@ function adjectiveTables(word: string): MorphTable[] {
   ];
 }
 
+// M2-BUG-10: kasih (amor/amar) e kata (palavra/dizer) são raízes nominais/
+// verbais, não adjetivos — não recebem graus de comparação.
+const NON_ADJECTIVE_ROOTS = new Set(['kasih', 'kata']);
+function rootTables(w: string): MorphTable[] {
+  return [
+    ...verbTables(w),
+    ...nounTables(w),
+    ...(NON_ADJECTIVE_ROOTS.has(w) ? [] : adjectiveTables(w)),
+  ];
+}
+
 function pronounTables(): MorphTable[] {
   return [
     table(
@@ -551,7 +562,7 @@ export function analyzeIndonesianWord(
       lemma: w,
       kind: 'base',
       stem: w,
-      tables: [...verbTables(w), ...nounTables(w), ...adjectiveTables(w)],
+      tables: rootTables(w),
       notes: [
         'Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.',
       ],
@@ -576,7 +587,7 @@ export function analyzeIndonesianWord(
           lemma: stem,
           kind: 'base',
           stem,
-          tables: [...verbTables(stem), ...nounTables(stem), ...adjectiveTables(stem)],
+          tables: rootTables(stem),
           notes: [`Forma flexionada de ${stem} (${desc}).`],
         };
       }
@@ -697,7 +708,7 @@ export function analyzeIndonesianWord(
       lemma: w,
       kind: 'base',
       stem: w,
-      tables: [...verbTables(w), ...nounTables(w), ...adjectiveTables(w)],
+      tables: rootTables(w),
       notes: [
         'Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.',
       ],

@@ -177,6 +177,14 @@ const JA_ICHIDAN_READING: Record<string, { romaji: string; gloss: string }> = {
   慰める: { romaji: 'nagusameru', gloss: 'consolar' },
 };
 
+// M2-BUG-11: negar TODOS os termos — "crer; acreditar" →
+// "não crer; não acreditar" (antes só o primeiro era negado).
+const negarGlosa = (gloss: string): string =>
+  gloss
+    .split(';')
+    .map((term) => `não ${term.trim()}`)
+    .join('; ');
+
 function ichidanTables(display: string, stem: string): MorphTable[] {
   const r = JA_ICHIDAN_READING[display];
   // 信じる → shinjiru → shinj + i… : o tema em romaji é o dicionário sem -ru.
@@ -191,15 +199,15 @@ function ichidanTables(display: string, stem: string): MorphTable[] {
         ['presente (dicionário)', display, r?.romaji ?? '', sg('')],
         ['passado', `${stem}た`, rd('ta'), sg(' (passado)')],
         ['te-form', `${stem}て`, rd('te'), sg(' (te-form)')],
-        ['negativo', `${stem}ない`, rd('nai'), r ? `não ${r.gloss}` : '—'],
+        ['negativo', `${stem}ない`, rd('nai'), r ? negarGlosa(r.gloss) : '—'],
         ['polido', `${stem}ます`, rd('masu'), sg(' (polido)')],
         ['passado polido', `${stem}ました`, rd('mashita'), sg(' (passado polido)')],
-        ['polido negativo', `${stem}ません`, rd('masen'), r ? `não ${r.gloss} (polido)` : '—'],
+        ['polido negativo', `${stem}ません`, rd('masen'), r ? `${negarGlosa(r.gloss)} (polido)` : '—'],
         [
           'passado polido negativo',
           `${stem}ませんでした`,
           rd('masendeshita'),
-          r ? `não ${r.gloss} (passado polido)` : '—',
+          r ? `${negarGlosa(r.gloss)} (passado polido)` : '—',
         ],
         ['potencial', `${stem}られる`, rd('rareru'), r ? `poder ${r.gloss}` : '—'],
       ],
@@ -255,7 +263,7 @@ const SURU_TABLES = (display: string): MorphTable[] => {
         ['presente', display, r('suru'), gloss],
         ['passado', `${prefix}した`, r('shita'), `${gloss} (passado)`],
         ['te-form', `${prefix}して`, r('shite'), `${gloss} (te-form)`],
-        ['negativo', `${prefix}しない`, r('shinai'), `não ${gloss}`],
+        ['negativo', `${prefix}しない`, r('shinai'), negarGlosa(gloss)],
         ['polido', `${prefix}します`, r('shimasu'), `${gloss} (polido)`],
         ['potencial', `${prefix}せる`, r('seru'), `poder ${gloss}`],
       ],

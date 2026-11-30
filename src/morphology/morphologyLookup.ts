@@ -8,6 +8,7 @@ import { detectProperNoun } from './properNouns';
 import { bareKey as bareKeyOf } from '../utils/diacritics';
 import { classLabel, type WordClassId } from './wordClasses';
 import { closedClassFor } from './closedClassDetect';
+import { kindToClass } from './resolve';
 import type { LangTab } from './adapters';
 
 export interface ReverseOption {
@@ -80,6 +81,8 @@ export function buildLemmaOptions(
   lang: string,
   q0: string,
   extraLemmas?: (form: string) => string[],
+  /** Classe conhecida da forma digitada (ex.: verbete NOUN do dicionário). */
+  posHint?: WordClassId | null,
 ): ReverseOption[] {
   const q = q0.trim();
   if (!q) return [];
@@ -106,6 +109,12 @@ export function buildLemmaOptions(
       /* noop */
     }
   }
+  // M2-BUG-01..04: quando a entrada digitada é um substantivo puro, os
+  // sufixos a/e/o do es/pt/fr/it inventam verbos ("palabra"→palabrar).
+  // Filtrar por classe preserva casos legítimos (amo → amar: NOUN/VERB).
+  const wanted = posHint ?? null;
+  const classOk = (a: NormAnalysis | null) =>
+    !wanted || !a || kindToClass(a.kindId) === wanted;
   const opts: ReverseOption[] = [];
   const seen = new Set<string>();
   const keyOf = (lemma: string, wordClass?: WordClassId) =>
@@ -157,6 +166,7 @@ export function buildLemmaOptions(
         } catch {
           a = null;
         }
+        if (!classOk(a)) continue;
         // Palavra de classe fechada (αὐτοῦ → αὐτός) não tem tabela no motor:
         // entra pela classe, para a busca direta não devolver "não identificado".
         const fechada = closedClassFor(lang as LangTab, l);
@@ -186,6 +196,7 @@ export function buildLemmaOptions(
     } catch {
       a = null;
     }
+    if (!classOk(a)) continue;
     if (!a || !a.tables.length || seen.has(keyOf(a.lemma))) continue;
     const hit = findCell(a.tables, q);
     if (!hit) continue;

@@ -288,9 +288,13 @@ function verbTables(display: string, inf: string): { tables: MorphTable[]; notes
     чеса: 'чеши',
     реза: 'режь',
   };
+  // M2-BUG-05: a regra mecânica -ишь → -и dava *вери; o imperativo de
+  // -ерить é -ерь (верить → верь/верьте, мерить → мерь).
+  const IMP_FIX_2: Record<string, string> = { вер: 'верь', мер: 'мерь' };
   const p1 = pres[1];
   let impSg: string;
-  if (p1.endsWith('ишь')) impSg = p1.slice(0, -3) + 'и';
+  if (IMP_FIX_2[stem]) impSg = IMP_FIX_2[stem];
+  else if (p1.endsWith('ишь')) impSg = p1.slice(0, -3) + 'и';
   else if (p1.endsWith('ёшь')) impSg = p1.slice(0, -3) + 'й';
   else if (p1.endsWith('ешь')) {
     const b = inf.replace(/ть$/, '');
@@ -589,7 +593,7 @@ export function analyzeRussianWord(input: string): RussianAnalysis | null {
       }
     }
     // Formas do imperativo plural (-айте/-яйте/-ейте/-уйте/-ите, ex.: принимайте → принимать)
-    const impMatch = word.match(/^(.*?)(айте|яйте|ейте|уйте|ите)$/);
+    const impMatch = word.match(/^(.*?)(айте|яйте|ейте|уйте|ите|ьте)$/);
     if (impMatch && impMatch[1].length >= 2) {
       const [, impStem, impEnd] = impMatch;
       const candidates =

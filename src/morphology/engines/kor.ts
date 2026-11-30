@@ -191,7 +191,15 @@ function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
   const h = raiz.endsWith('하');
   const base = h ? raiz.slice(0, -1) : raiz;
   const polido = h ? `${base}해요` : `${raiz}어요`;
-  const passado = h ? `${base}했다` : adjetivo ? `${raiz}었다` : `${raiz}았다`;
+  // Harmonia vocálica: 믿다/입다 formam o passado em -었다, não *-았다.
+  const KO_PAST_STEM: Record<string, string> = { 믿: '믿었', 입: '입었' };
+  const passado = h
+    ? `${base}했다`
+    : KO_PAST_STEM[raiz]
+      ? `${KO_PAST_STEM[raiz]}다`
+      : adjetivo
+        ? `${raiz}었다`
+        : `${raiz}았다`;
   const nominal = h ? `${base}함` : `${raiz}음`;
   return table(
     `Conjugação — ${raiz}다`,
@@ -248,6 +256,54 @@ export function analyzeKoreanWord(input: string): KoreanAnalysis | null {
 
   if (!hangul.length) {
     return { lemma: word, kind: 'unknown', tables: [], notes: ['Sem hangul para analisar.'] };
+  }
+
+  // M2-BUG-09: 이다 é CÓPULA ("ser"), não partícula de caso — 이/가 é que
+  // marca sujeito. Mostrar o paradigma verbal bíblico, não a nota de partícula.
+  if (word === '이다' || /^(입니다|이라|이리라|이시니라|이심을|이로소이다)$/.test(word)) {
+    const copula = table(
+      'Verbo — 이다',
+      ['parte', 'valor', 'papel'],
+      [
+        ['forma completa', '이다', 'cópula — dicionário'],
+        ['raiz', '이', 'tema da cópula'],
+        ['polido', '입니다', 'declarativo formal'],
+        ['passado', '이었다', 'passado narrativo'],
+        ['futuro', '이리라', 'futuro/conjectura bíblico'],
+        ['honorífico', '이시니라', 'honorífico + declarativo bíblico'],
+        ['nominalização', '이심', 'tema nominal honorífico'],
+        ['declarativo bíblico', '이로소이다', 'forma arcaica'],
+      ],
+      '이다 liga sujeito e predicado ("하나님은 빛이시라"); não é partícula — 이/가 é que marca sujeito.',
+      'Verbo',
+    );
+    const conjugacao = table(
+      'Conjugação — 이다',
+      ['tempo / modo', 'forma'],
+      [
+        ['presente (dicionário)', '이다'],
+        ['presente polido', '입니다'],
+        ['passado', '이었다'],
+        ['futuro', '이리라'],
+        ['negativo', '이지 않다'],
+        ['honorífico', '이시니라'],
+        ['nominalização', '이심'],
+        ['declarativo bíblico', '이로소이다'],
+      ],
+      'A cópula conjuga colando as desinências à raiz 이-; o polido é 입니다.',
+      'Verbo',
+    );
+    return {
+      lemma: '이다',
+      kind: 'verb',
+      gloss: 'ser (cópula)',
+      tables: [copula, conjugacao],
+      notes: [
+        word === '이다'
+          ? '이다 (ida) é a cópula "ser": liga o sujeito ao predicado; não confundir com a partícula de sujeito 이/가.'
+          : `Forma flexionada de 이다 (${word}). A cópula liga sujeito e predicado; 이/가 é a partícula de sujeito.`,
+      ],
+    };
   }
 
   // Palavra solta que é partícula: mostrar a tabela toda, porque escolher a
@@ -496,6 +552,9 @@ export function analyzeKoreanWord(input: string): KoreanAnalysis | null {
     // Adjetivos em -다 são "verbos descritivos" em coreano, mas o verbete
     // marca ADJ e o painel deve abrir a leitura adjetiva.
     const KO_ADJ = new Set(['푸르다', '아름답다', '착하다', '좋다']);
+    // M2-BUG-07: 믿다 tem paradigma como 사랑하다. Não usar /다$/ genérico:
+    // substantivos como 바다 virariam verbos com conjugação inexistente.
+    const KO_VERBS_WITH_PARADIGM = new Set(['입다', '믿다']);
     return {
       lemma: lemmaFinal,
       kind: KO_ADJ.has(lemmaFinal) ? 'adjective' : 'verb',
@@ -515,7 +574,7 @@ export function analyzeKoreanWord(input: string): KoreanAnalysis | null {
         ),
         // Contrato Web×Mobile: só os lemas que o app usa com paradigma ganham
         // a tabela extra; os demais mantêm as 2 tabelas do contrato.
-        ...(KO_ADJ.has(lemmaFinal) || /하다$/.test(lemmaFinal) || lemmaFinal === '입다'
+        ...(KO_ADJ.has(lemmaFinal) || /하다$/.test(lemmaFinal) || KO_VERBS_WITH_PARADIGM.has(lemmaFinal)
           ? [
               KO_ADJ.has(lemmaFinal)
                 ? { ...conjugacaoCoreana(raiz, true), wordClass: 'adjective' as const }

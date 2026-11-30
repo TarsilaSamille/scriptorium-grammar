@@ -107,6 +107,8 @@ export const POS_CORRECTIONS: Record<string, string> = {
   'ko/자로': 'ADP',
   'ko/근신함을': 'ADP',
   'ko/잠언과': 'ADP',
+  // M2-BUG-09: 이다 é cópula/verbo, não partícula de caso.
+  'ko/이다': 'VERB',
   // árabe: o tagger Stanza erra nestas partículas/clíticos. A chave é SEM
   // harakat (a superfície do leitor também é limpa antes da consulta).
   'ar/في': 'ADP',

@@ -8,6 +8,7 @@ import { generateForms } from '../grammar/forms';
 import { lemmaGloss } from './gloss/glossLookup';
 import { priorityLemmaGloss } from './gloss/priorityGloss';
 import { closedItemCount } from './classTables';
+import { buildLemmaOptions } from './morphologyLookup';
 
 import curated from '../../data/curated-glosses.json';
 
@@ -46,8 +47,54 @@ describe('QA Módulo 2 · motor', () => {
     expect(note).toContain('사랑하고');
     expect(note).not.toContain('창조하고');
     const copula = ko.analyze('이다');
-    expect(copula?.kindId).toBe('particle');
-    expect(closedItemCount('ko', 'particle')).toBe(31);
+    // Reteste v1.4.187: 이다 é CÓPULA/verbo, não partícula de caso.
+    expect(copula?.kindId).toBe('verb');
+    expect(copula?.tables.some((t) => /^Conjugação — 이다$/.test(t.caption))).toBe(true);
+    expect(copula?.notes.join(' ')).toMatch(/cópula/);
+    expect(closedItemCount('ko', 'particle')).toBe(30);
+  });
+
+  it('reteste: 믿다 tem conjugação e 이다 não é forma de partícula', async () => {
+    const ko = await loadMorph('ko');
+    const conj = ko.analyze('믿다')?.tables.find((t) => /^Conjugação — 믿다$/.test(t.caption));
+    expect(conj?.rows).toContainEqual(['presente polido', '믿어요']);
+    expect(conj?.rows).toContainEqual(['passado', '믿었다']);
+    expect(conj?.rows).toContainEqual(['gerúndio', '믿고']);
+    const forms = generateForms(ko, '믿다', 'pt', undefined, 'ko', 'verb');
+    expect(forms).not.toContain('믿음');
+  });
+
+  it('reteste: imperativo de верить é верь / верьте', async () => {
+    const ru = await loadMorph('ru');
+    const imp = ru.analyze('верить')?.tables.find((t) => /Imperativo · infinitivo/.test(t.caption));
+    expect(imp?.rows.find((r) => r[0] === 'imperativo')?.[1]).toBe('верь / верьте');
+    expect(ru.analyze('верьте')?.lemma).toBe('верить');
+  });
+
+  it('reteste: kasih não recebe graus de adjetivo', async () => {
+    const id = await loadMorph('id');
+    const a = id.analyze('kasih');
+    expect(a?.tables.map((t) => t.caption).join(' ')).not.toMatch(/Adjetivo|lebih kasih|paling kasih/);
+  });
+
+  it.each([
+    ['es', 'palabra'],
+    ['fr', 'parole'],
+    ['it', 'parola'],
+    ['pt', 'palavra'],
+  ])('reteste: %s/%s abre o substantivo, não um verbo inventado', async (lang, w) => {
+    const m = await loadMorph(lang);
+    const opts = buildLemmaOptions(m.analyze, lang, w, m.lemmaOfForm, { posHint: 'noun' });
+    expect(opts.map((o) => o.lemma)).toEqual([w]);
+  });
+
+  it('reteste: negativo JA nega todas as acepções', async () => {
+    const ja = await loadMorph('ja');
+    const t = ja.analyze('信じる')?.tables.find((x) => /Presente · passado/.test(x.caption));
+    expect(t?.rows.find((r) => r[0] === 'negativo')?.[3]).toBe('não crer; não acreditar');
+    expect(t?.rows.find((r) => r[0] === 'polido negativo')?.[3]).toBe(
+      'não crer; não acreditar (polido)',
+    );
   });
 
   it('M2-BUG-07: tabela ichidan tem as mesmas 4 colunas dos outros verbos JA', async () => {

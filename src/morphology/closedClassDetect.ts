@@ -197,7 +197,9 @@ const MEMBROS: Partial<Record<LangTab, Membros>> = {
     // isso que 이 é reconhecido como partícula de sujeito e não como "dois", e que
     // 만 é lido como "só" e não como "dez mil".
     particle:
-      '은 는 이 가 을 를 에 에서 에게 에게서 께 한테 한테서 로 으로 로서 로써 와 과 하고 까지 부터 보다 처럼 만큼 마다 조차 마저 밖에 대로 든지 나 몰래 이랑 의 도 만 안에 이다',
+      // 이다 saiu: é cópula/VERBO, não partícula de caso — o ViewModel não
+      // pode trocar o paradigma verbal pela tabela de partículas (M2-BUG-09).
+      '은 는 이 가 을 를 에 에서 에게 에게서 께 한테 한테서 로 으로 로서 로써 와 과 하고 까지 부터 보다 처럼 만큼 마다 조차 마저 밖에 대로 든지 나 몰래 이랑 의 도 만 안에',
     // Só conjunções independentes (escritas com espaço). As desinências de
     // ligação — -(으)니까, -(으)면, -는데, -기 때문에 — são produtivas demais
     // para uma lista e estão na TABELA, não aqui. 는데 saiu da lista: era uma

@@ -32,6 +32,8 @@ const AUXILIARY_FORMS = new Set([
   // Coreano: "창조하지 않다"/"좋지 않다" — 않다 é o auxiliar de negação, não
   // a forma pesquisável (gerava "않다 5/14 ocorrências" no subcabeçalho).
   '않다', '아니다',
+  // KO: "믿음" é o substantivo "fé" (outro lema) e "믿" é raiz crua.
+  '믿음', '믿',
 ]);
 
 export const NON_FORM_HEAD_RE =
@@ -72,6 +74,8 @@ export function generateFormsFromTables(
   const addForm = (rawTok: string) => {
     const tok = rawTok.trim();
     if (!tok || tok === '-' || tok === '—') return;
+    // KO: "믿음" (substantivo fé) e a raiz crua "믿" não são formas do verbo.
+    if (tab === 'ko' && (tok === '믿음' || tok === '믿')) return;
     // Reduplicação plena do indonésio (kasih-kasih, kata-kata): o índice de
     // ocorrências guarda só o token `kasih`, sem hífen. Dividir a forma em
     // duas partes iguais contava todas as ocorrências da raiz (481x/876x).
