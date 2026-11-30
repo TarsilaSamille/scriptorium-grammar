@@ -64,6 +64,21 @@ describe('QA Módulo 2 · motor', () => {
     expect(forms).not.toContain('믿음');
   });
 
+  it('M2-BUG-08: ko expõe lemmaOfForm e a busca troca o lema exibido', async () => {
+    const ko = await loadMorph('ko');
+    // Antes da correção, ko não expunha lemmaOfForm (só analyze), o que
+    // deixava a busca reversa / a troca de lema sem efeito para coreano.
+    expect(typeof ko.lemmaOfForm).toBe('function');
+    // Forma flexionada mapeia para o lema do dicionário.
+    expect(ko.lemmaOfForm('말했다')).toContain('말하다');
+    // A busca por uma palavra coreana devolve o próprio lema (não fica travada
+    // no lema anterior exibido na tela).
+    const opts = buildLemmaOptions(ko.analyze, 'ko', '말', ko.lemmaOfForm);
+    expect(opts[0]?.lemma).toBe('말');
+    // O reverso não inventa lemas estranhos para coreano.
+    expect(opts.some((o) => o.lemma !== '말' && /다$/.test(o.lemma))).toBe(false);
+  });
+
   it('reteste: imperativo de верить é верь / верьте', async () => {
     const ru = await loadMorph('ru');
     const imp = ru.analyze('верить')?.tables.find((t) => /Imperativo · infinitivo/.test(t.caption));
