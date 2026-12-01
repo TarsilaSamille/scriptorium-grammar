@@ -11,11 +11,26 @@ import type { LangTab } from '../morphology/adapters';
 import type { WordClassId } from '../morphology/wordClasses';
 import type { FlatTable, NormAnalysis } from '../morphology/analysis';
 import { reverseCandidates } from '../morphology/reverse';
+import { buildLemmaOptions as buildLemmaOptionsImpl } from '../morphology/morphologyLookup';
+import { closedClassFor } from '../morphology/closedClassDetect';
+import { detectProperNoun, properGloss } from '../morphology/properNouns';
 import { trCaption, trExtra, trText } from '../morphology/table-i18n';
 import { lemmaGloss as lookupLemmaGloss } from '../morphology/gloss/glossLookup';
 import { lemmaGovern as lookupLemmaGovern } from '../morphology/government';
 import { priorityLemmaGloss } from '../morphology/gloss/priorityGloss';
-import { correctedPos, tagToClass } from '../morphology/resolve';
+import {
+  staticGloss as lookupStaticGloss,
+  staticGlossExact as lookupStaticGlossExact,
+  hasPriorityGloss as hasCuratedPriorityGloss,
+  staticTranslit as lookupStaticTranslit,
+} from '../morphology/gloss/curatedGlosses';
+import {
+  dictCandidates,
+  stripHebrewProclitics,
+  isArabicNominalWithBareRoot,
+  cleanCrossLangGloss,
+} from '../morphology/dictCandidates';
+import { correctedPos, isLikelyFalseProperVerb, tagToClass } from '../morphology/resolve';
 import { buildGrammarViewModel } from '../grammar/viewModel';
 import { generateFormsFromTables, toTab } from '../grammar/forms';
 import { applyDataOverlay } from '../dataOverlay';
@@ -41,7 +56,7 @@ interface GrammarResolveInput {
 function resolveGrammar(inputJson: string): string {
   const input = JSON.parse(inputJson) as GrammarResolveInput;
   const tab: LangTab = toTab(input.lang);
-  const appLang = input.appLanguage ?? 'pt';
+  const appLang = appLangCode(input.appLanguage);
   const adapter = loadMorphSync(tab);
   const opts: MorphAnalyzeOptions = {
     stem: input.stem || undefined,
@@ -79,7 +94,15 @@ function resolveGrammar(inputJson: string): string {
     selectedPos,
     manualKlass: (input.manualWordClass ?? null) as WordClassId | null,
     appLang,
-    properLabel: input.properLabel ?? (appLang === 'en' ? 'Proper noun' : 'Nome próprio'),
+    properLabel:
+      input.properLabel ??
+      (appLang === 'en'
+        ? 'Proper noun'
+        : appLang === 'es'
+          ? 'Nombre propio'
+          : appLang === 'id'
+            ? 'Kata benda khusus'
+            : 'Nome próprio'),
     trText,
   });
   const formsForOccurrences = generateFormsFromTables(vm.rawTables, input.query, tab, {
@@ -152,10 +175,33 @@ function translateTables(tablesJson: string, appLang: string): string {
   );
 }
 
-/** Nomes de idioma do app ("English", "Português"…) → código das tabelas. */
+/** Nomes de idioma do app ("English", "Português", "Español", "Indonesia"…) → código. */
 function appLangCode(value: string | undefined | null): string {
-  const v = (value ?? '').toLowerCase();
-  return v === 'en' || v === 'english' || v.startsWith('en-') ? 'en' : 'pt';
+  const v = (value ?? '').trim().toLowerCase();
+  if (!v) return 'pt';
+  if (v === 'en' || v === 'english' || v.startsWith('en-')) return 'en';
+  if (v === 'es' || v === 'español' || v === 'espanol' || v === 'spanish' || v.startsWith('es-')) {
+    return 'es';
+  }
+  if (
+    v === 'id' ||
+    v === 'indonesian' ||
+    v === 'indonesio' ||
+    v === 'bahasa indonesia' ||
+    v.startsWith('id-')
+  ) {
+    return 'id';
+  }
+  if (
+    v === 'pt' ||
+    v === 'português' ||
+    v === 'portugues' ||
+    v === 'portuguese' ||
+    v.startsWith('pt-')
+  ) {
+    return 'pt';
+  }
+  return v;
 }
 
 interface GlossBridgeInput {
@@ -216,16 +262,81 @@ function translateAnalysis(json: string): string {
   return JSON.stringify(out);
 }
 
+function buildLemmaOptionsBridge(json: string): string {
+  const input = JSON.parse(json) as {
+    lang: string;
+    query: string;
+    posHint?: WordClassId | null;
+  };
+  const tab: LangTab = toTab(input.lang);
+  const adapter = loadMorphSync(tab);
+  const analyzeFn = (lemma: string, stem?: string) =>
+    adapter.analyze(lemma, stem ? { stem } : undefined);
+  return JSON.stringify(
+    buildLemmaOptionsImpl(analyzeFn, tab, input.query, adapter.lemmaOfForm, input.posHint),
+  );
+}
+
+function cleanCrossLangGlossBridge(json: string): string {
+  const input = JSON.parse(json) as {
+    raw: string | null | undefined;
+    surface: string;
+    lemma?: string;
+    studyLang?: string;
+    targetLang?: string;
+  };
+  return JSON.stringify(
+    cleanCrossLangGloss(
+      input.raw,
+      input.surface,
+      input.lemma ?? input.surface,
+      input.studyLang ?? '',
+      input.targetLang ?? '',
+    ),
+  );
+}
+
+function isLikelyFalseProperVerbBridge(json: string): boolean {
+  const input = JSON.parse(json) as {
+    lang: string;
+    surface: string;
+    root?: string;
+    pos?: string;
+  };
+  return isLikelyFalseProperVerb(input.lang, input.surface, input.root, input.pos);
+}
+
 const api = {
   version: VERSION,
   resolveGrammar,
   reverseLemmas,
+  buildLemmaOptions: buildLemmaOptionsBridge,
   analyze,
   translateTables,
   lemmaGloss: lemmaGlossBridge,
   priorityLemmaGloss: priorityLemmaGlossBridge,
   lemmaGovern: lemmaGovernBridge,
   translateAnalysis,
+  closedClassOf: (lang: string, word: string): string | null =>
+    closedClassFor(toTab(lang), word) ?? null,
+  properGloss: (word: string, appLanguage?: string): string | null =>
+    properGloss(word, appLangCode(appLanguage)),
+  detectProperNoun: (word: string): string => JSON.stringify(detectProperNoun(word)),
+  correctedPos: (lang: string, word: string): string | null =>
+    correctedPos(toTab(lang), word) ?? null,
+  isLikelyFalseProperVerb: isLikelyFalseProperVerbBridge,
+  cleanCrossLangGloss: cleanCrossLangGlossBridge,
+  staticGloss: (lang: string, word: string, glossLang: string): string | null =>
+    lookupStaticGloss(lang, word, appLangCode(glossLang)),
+  staticGlossExact: (lang: string, word: string, glossLang: string): string | null =>
+    lookupStaticGlossExact(lang, word, appLangCode(glossLang)),
+  hasPriorityGloss: (lang: string, word: string): boolean => hasCuratedPriorityGloss(lang, word),
+  staticTranslit: (lang: string, word: string): string => lookupStaticTranslit(lang, word),
+  dictCandidates: (lang: string, word: string): string =>
+    JSON.stringify(dictCandidates(lang, word)),
+  stripHebrewProclitics: (word: string): string => JSON.stringify(stripHebrewProclitics(word)),
+  isArabicNominalWithBareRoot: (word: string, rawRoot?: string): boolean =>
+    isArabicNominalWithBareRoot(word, rawRoot),
   applyDataOverlay: (overlayJson: string): string[] => applyDataOverlay(overlayJson),
   /**
    * Injeta os mapas forma → lema verbal por língua. JSON de entrada:

@@ -64,6 +64,15 @@ describe('QA Módulo 2 · motor', () => {
     expect(forms).not.toContain('믿음');
   });
 
+  it('M2-BUG-08: ko expõe lemmaOfForm e a busca troca o lema exibido', async () => {
+    const ko = await loadMorph('ko');
+    expect(typeof ko.lemmaOfForm).toBe('function');
+    expect(ko.lemmaOfForm!('말했다')).toContain('말하다');
+    const opts = buildLemmaOptions(ko.analyze, 'ko', '말', ko.lemmaOfForm);
+    expect(opts[0]?.lemma).toBe('말');
+    expect(opts.some((o) => o.lemma !== '말' && /다$/.test(o.lemma))).toBe(false);
+  });
+
   it('reteste: imperativo de верить é верь / верьте', async () => {
     const ru = await loadMorph('ru');
     const imp = ru.analyze('верить')?.tables.find((t) => /Imperativo · infinitivo/.test(t.caption));
@@ -88,6 +97,21 @@ describe('QA Módulo 2 · motor', () => {
     expect(opts.map((o) => o.lemma)).toEqual([w]);
   });
 
+  it.each([
+    ['es', 'palabra'],
+    ['fr', 'parole'],
+    ['it', 'parola'],
+    ['pt', 'palavra'],
+  ])('reteste M2-BUG-0%d: %s/%s sem posHint não retorna verbo inventado', async (lang, w) => {
+    const m = await loadMorph(lang);
+    const opts = buildLemmaOptions(m.analyze, lang, w, m.lemmaOfForm);
+    expect(opts[0]?.lemma).toBe(w);
+    const verbosInventados = opts.filter((o) =>
+      /(palabrar|paroler|parolare|palavrar)$/i.test(o.lemma),
+    );
+    expect(verbosInventados).toEqual([]);
+  });
+
   it('reteste: negativo JA nega todas as acepções', async () => {
     const ja = await loadMorph('ja');
     const t = ja.analyze('信じる')?.tables.find((x) => /Presente · passado/.test(x.caption));
@@ -105,8 +129,9 @@ describe('QA Módulo 2 · motor', () => {
   });
 
   it('M2-BUG-08: は/を têm leitura de partícula no transliterador curado', () => {
-    expect((curated as any).staticTranslit['は']).toBe('wa');
-    expect((curated as any).staticTranslit['を']).toBe('o');
+    const ja = (curated as any).staticTranslit.ja ?? (curated as any).staticTranslit;
+    expect(ja['は']).toBe('wa');
+    expect(ja['を']).toBe('o');
   });
 
   it('M2-BUG-11: 信 tem glosa alinhada à classe nominal exibida', () => {

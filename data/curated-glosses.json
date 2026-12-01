@@ -1,1 +1,2343 @@
-{"schemaVersion":1,"staticGloss":{"grc":{"οὐ":{"pt":"não — advérbio de negação","en":"not — negation adverb","es":"no — adverbio de negación"},"οὐκ":{"pt":"não — advérbio de negação","en":"not — negation adverb","es":"no — adverbio de negación"},"μή":{"pt":"não — partícula negativa (modal/imperativo)","en":"not — negative particle (modal/imperative)","es":"no — partícula negativa"},"εἷς":{"pt":"um — numeral cardinal","en":"one — cardinal numeral","es":"uno — numeral cardinal"},"μία":{"pt":"uma — numeral cardinal (fem.)","en":"one — feminine cardinal numeral","es":"una — numeral cardinal"},"ὃ":{"pt":"que; o qual — pronome relativo","en":"who; which — relative pronoun","es":"que; el cual — pronombre relativo"},"ἡ":{"pt":"a — artigo definido feminino","en":"the — feminine definite article","es":"la — artículo definido femenino"},"ὁ":{"pt":"o (artigo definido)","en":"the (definite article)","es":"el (artículo definido)"},"ἦν":{"pt":"era","en":"was","es":"era"},"αὐτοῦ":{"pt":"dele; seu","en":"of him; his","es":"de él; su"},"αὐτός":{"pt":"ele; mesmo","en":"himself; he","es":"él; mismo"}},"zh":{"我":{"pt":"eu","en":"I; me","es":"yo"},"若":{"pt":"se; caso","en":"if; supposing","es":"si"},"有":{"pt":"ter; haver","en":"have; there is","es":"tener; haber"},"就":{"pt":"então; logo","en":"then; at once","es":"entonces"},"了":{"pt":"aspecto concluído","en":"(completed)","es":"(completado)"},"並":{"pt":"e; também","en":"and; also","es":"y; también"},"卻":{"pt":"mas; porém","en":"but; yet","es":"pero; sin embargo"},"又":{"pt":"novamente; e também","en":"again; and also","es":"de nuevo; además"},"在":{"pt":"em; estar em","en":"in; at","es":"en"},"是":{"pt":"ser; estar","en":"be; is","es":"ser"},"不":{"pt":"não","en":"not","es":"no"},"人":{"pt":"pessoa; homem","en":"person; man","es":"persona; hombre"},"神":{"pt":"Deus","en":"God","es":"Dios"},"愛":{"pt":"amor; amar","en":"love","es":"amor; amar"},"說":{"pt":"dizer; falar","en":"say; speak","es":"decir; hablar"},"能":{"pt":"poder; ser capaz","en":"can; be able","es":"poder"},"與":{"pt":"e; com; dar","en":"and; with; give","es":"y; con; dar"},"与":{"pt":"e; com; dar","en":"and; with; give","es":"y; con; dar"},"如今":{"pt":"agora; hoje em dia","en":"now; nowadays","es":"ahora"},"雖然":{"pt":"embora; ainda que","en":"although; even though","es":"aunque"},"虽然":{"pt":"embora; ainda que","en":"although; even though","es":"aunque"},"若是":{"pt":"se; caso","en":"if; supposing","es":"si"},"沒有":{"pt":"não ter; não haver","en":"to not have; without","es":"no tener"},"没有":{"pt":"não ter; não haver","en":"to not have; without","es":"no tener"},"凡事":{"pt":"todas as coisas; tudo","en":"all things; everything","es":"todas las cosas"},"算不得":{"pt":"não contar como; não ser nada","en":"counts as nothing","es":"no cuenta nada"},"方言":{"pt":"línguas","en":"tongues","es":"lenguas"},"天使":{"pt":"anjos","en":"angels","es":"ángeles"},"話語":{"pt":"palavras; fala","en":"words; speech","es":"palabras"},"萬人":{"pt":"todos os homens","en":"all people","es":"todos los hombres"},"先知":{"pt":"profeta","en":"prophet","es":"profeta"},"講道":{"pt":"pregar; profetizar","en":"preach; prophesy","es":"predicar"},"明白":{"pt":"entender; compreender","en":"understand","es":"entender"},"各樣":{"pt":"toda sorte de","en":"all kinds of","es":"toda clase de"},"奧祕":{"pt":"mistérios","en":"mysteries","es":"misterios"},"知識":{"pt":"conhecimento","en":"knowledge","es":"conocimiento"},"全備":{"pt":"pleno; completo","en":"complete; full","es":"completo"},"能夠":{"pt":"poder; ser capaz","en":"be able to","es":"poder"},"甚麼":{"pt":"que; o quê","en":"what; anything","es":"qué"},"所有":{"pt":"tudo o que; possuir","en":"all; own","es":"todo"},"窮人":{"pt":"pobres","en":"the poor","es":"los pobres"},"捨己":{"pt":"entregar a si mesmo","en":"give up oneself","es":"entregarse"},"焚燒":{"pt":"queimar","en":"burn","es":"quemar"},"忍耐":{"pt":"paciência; suportar","en":"patient; endure","es":"paciente"},"恆久":{"pt":"longânimo; por muito tempo","en":"long-suffering","es":"paciente"},"恩慈":{"pt":"bondoso; benigno","en":"kind","es":"benigno"},"嫉妒":{"pt":"inveja; ter ciúmes","en":"envy","es":"envidia"},"自誇":{"pt":"vangloriar-se","en":"boast","es":"jactarse"},"張狂":{"pt":"insolente; soberbo","en":"arrogant","es":"arrogante"},"害羞":{"pt":"indecoroso; envergonhado","en":"dishonorable","es":"indecoroso"},"益處":{"pt":"proveito; benefício","en":"benefit","es":"provecho"},"發怒":{"pt":"irar-se","en":"get angry","es":"enojarse"},"計算":{"pt":"computar; guardar rancor","en":"keep record of","es":"guardar rencor"},"喜歡":{"pt":"alegrar-se; gostar","en":"rejoice; delight in","es":"alegrarse"},"不義":{"pt":"injustiça","en":"unrighteousness","es":"injusticia"},"真理":{"pt":"verdade","en":"truth","es":"verdad"},"包容":{"pt":"tudo sofre; suportar","en":"bear all things","es":"todo lo sufre"},"相信":{"pt":"crer","en":"believe","es":"creer"},"盼望":{"pt":"esperança; esperar","en":"hope","es":"esperanza"},"止息":{"pt":"cessar; acabar","en":"cease","es":"cesar"},"歸於":{"pt":"reduzir-se a","en":"pass away; come to","es":"terminar en"},"無有":{"pt":"nada; desaparecer","en":"nothing","es":"nada"},"有限":{"pt":"parcial; limitado","en":"partial; limited","es":"parcial"},"完全":{"pt":"perfeito; completo","en":"complete; perfect","es":"perfecto"},"孩子":{"pt":"criança","en":"child","es":"niño"},"心思":{"pt":"pensamento","en":"thought","es":"pensamiento"},"意念":{"pt":"entendimento; intenção","en":"reasoning","es":"razonamiento"},"成人":{"pt":"adulto","en":"adult","es":"adulto"},"鏡子":{"pt":"espelho","en":"mirror","es":"espejo"},"模糊":{"pt":"obscuro; indistinto","en":"dim; indistinct","es":"oscuro"},"面對面":{"pt":"face a face","en":"face to face","es":"cara a cara"},"常存":{"pt":"permanecer","en":"remain; abide","es":"permanecer"},"最大":{"pt":"o maior","en":"greatest","es":"mayor"},"基督":{"pt":"Cristo","en":"Christ","es":"Cristo"},"耶穌":{"pt":"Jesus","en":"Jesus","es":"Jesús"},"上帝":{"pt":"Deus","en":"God","es":"Dios"},"聖靈":{"pt":"Espírito Santo","en":"Holy Spirit","es":"Espíritu Santo"},"福音":{"pt":"evangelho","en":"gospel","es":"evangelio"},"信心":{"pt":"fé","en":"faith","es":"fe"},"恩典":{"pt":"graça","en":"grace","es":"gracia"},"平安":{"pt":"paz","en":"peace","es":"paz"},"榮耀":{"pt":"glória","en":"glory","es":"gloria"},"天國":{"pt":"Reino dos Céus","en":"Kingdom of Heaven","es":"Reino de los Cielos"},"永生":{"pt":"vida eterna","en":"eternal life","es":"vida eterna"},"世界":{"pt":"mundo","en":"world","es":"mundo"},"門徒":{"pt":"discípulo","en":"disciple","es":"discípulo"},"弟兄":{"pt":"irmão","en":"brother","es":"hermano"},"禱告":{"pt":"orar; oração","en":"pray; prayer","es":"orar"},"律法":{"pt":"lei","en":"law","es":"ley"},"聖經":{"pt":"Escritura","en":"Scripture","es":"Escritura"},"十字架":{"pt":"cruz","en":"cross","es":"cruz"},"太":{"pt":"muito; grande; supremo","en":"very; great; supreme","es":"muy; grande"},"初":{"pt":"início; primeiro; cedo","en":"beginning; first; early","es":"comienzo; primero"},"虽":{"pt":"embora; ainda que","en":"although","es":"aunque"},"太初":{"pt":"no princípio","en":"in the beginning","es":"en el principio"},"藉著":{"pt":"por meio de; através de","en":"through; by means of","es":"por medio de"},"借着":{"pt":"por meio de; através de","en":"through; by means of","es":"por medio de"},"同在":{"pt":"juntamente; com","en":"together; with","es":"juntamente; con"},"裡頭":{"pt":"dentro; nele","en":"inside; within","es":"dentro"},"里头":{"pt":"dentro; nele","en":"inside; within","es":"dentro"},"約翰":{"pt":"João","en":"John","es":"Juan"},"约翰":{"pt":"João","en":"John","es":"Juan"},"生命":{"pt":"vida","en":"life","es":"vida"},"見證":{"pt":"testemunho; testemunhar","en":"witness; testimony","es":"testimonio"},"见证":{"pt":"testemunho; testemunhar","en":"witness; testimony","es":"testimonio"},"物":{"pt":"coisa; objeto; criatura","en":"thing; substance; creature","es":"cosa"},"造":{"pt":"fazer; criar","en":"to make; to create","es":"hacer; crear"},"鈸":{"pt":"címbalos; pratos","en":"cymbals","es":"címbalos"},"钹":{"pt":"címbalos; pratos","en":"cymbals","es":"címbalos"},"鑼":{"pt":"gongo; címbalo","en":"gong; cymbal","es":"gong; címbalo"},"锣":{"pt":"gongo; címbalo","en":"gong; cymbal","es":"gong; címbalo"}},"de":{"ziehet":{"pt":"vesti; puxai (arcaico de ziehen)","en":"put on; draw (archaic of ziehen)","es":"vestíos; tirad"},"ziehen":{"pt":"vestir; puxar; ir","en":"to draw; to put on","es":"tirar; vestir"},"ihr":{"pt":"vós; vosso; dela","en":"you (pl.); her; their","es":"vosotros; su"}},"ko":{"인도":{"pt":"conduzir; guiar","en":"to lead; to guide","es":"conducir; guiar"},"인도하시는도다":{"pt":"conduzir; guiar","en":"to lead; to guide","es":"conducir; guiar"},"푸르":{"pt":"verde; azul; ser verde","en":"green; blue; to be green","es":"verde; azul; ser verde"},"푸른":{"pt":"verde; azul","en":"green; blue","es":"verde; azul"},"안에":{"pt":"dentro; em (partícula locativa)","en":"inside; within (locative particle)","es":"dentro; en (partícula locativa)"},"입으라":{"pt":"vestir; colocar","en":"to put on; to wear","es":"vestir; ponerse"},"입다":{"pt":"vestir; colocar","en":"to put on; to wear","es":"vestir; ponerse"},"전신갑주를":{"pt":"armadura completa","en":"whole armor","es":"toda la armadura"},"전신갑주":{"pt":"armadura completa","en":"whole armor","es":"toda la armadura"},"대적하고":{"pt":"resistir; opor-se","en":"to withstand; to resist","es":"resistir; oponerse"},"대적하여":{"pt":"resistir; opor-se","en":"to withstand; to resist","es":"resistir; oponerse"},"대적하다":{"pt":"resistir; opor-se","en":"to withstand; to resist","es":"resistir; oponerse"},"서기":{"pt":"ficar firme; estar de pé","en":"to stand firm","es":"estar firme"},"서다":{"pt":"ficar firme; estar de pé","en":"to stand firm","es":"estar firme"},"악한":{"pt":"mau; maligno","en":"evil; wicked","es":"malo; maligno"},"악하다":{"pt":"ser mau; maligno","en":"to be evil","es":"ser malo"},"능히":{"pt":"capazmente; bem; com poder","en":"ably; powerfully","es":"poderosamente; bien"},"하나님이":{"pt":"Deus","en":"God","es":"Dios","id":"Tuhan"}},"ja":{"耐える":{"pt":"suportar; aguentar","en":"to endure; to bear","es":"soportar; resistir"},"いつまでも":{"pt":"sempre; para sempre","en":"forever; always","es":"para siempre"},"乏しい":{"pt":"pobre; necessitado; sem recursos","en":"poor; needy; destitute","es":"pobre; necesitado","id":"miskin"},"乏しく":{"pt":"pobre; necessitado (forma adverbial)","en":"poorly; in need (adverbial)","es":"pobremente; necesitado","id":"dalam kekurangan"}},"ar":{"ايضا":{"pt":"também; igualmente","en":"also; likewise","es":"también"},"أَيْضًا":{"pt":"também; igualmente","en":"also; likewise","es":"también"},"على":{"pt":"sobre; em; acima de","en":"on; upon; over","es":"sobre; en"},"عَلَى":{"pt":"sobre; em; acima de","en":"on; upon; over","es":"sobre; en"},"كثير":{"pt":"muito; muitos","en":"many; much","es":"mucho; muchos"},"كَثِير":{"pt":"muito; muitos","en":"many; much","es":"mucho; muchos"},"كَثِيرٌ":{"pt":"muito; muitos","en":"many; much","es":"mucho; muchos"},"كَثِيرًا":{"pt":"muito; muitos","en":"many; much","es":"mucho; muchos"},"كَثِيرٍ":{"pt":"muito; muitos","en":"many; much","es":"mucho; muchos"},"كثيرون":{"pt":"muitos","en":"many","es":"muchos"},"كَثِيرُونَ":{"pt":"muitos","en":"many","es":"muchos"},"فِي":{"pt":"em; dentro de","en":"in; within","es":"en; dentro de"},"وَخَالِيَةً":{"pt":"vazio; deserto","en":"empty; void","es":"vacío; desierto","id":"kosong"},"وخالية":{"pt":"vazio; deserto","en":"empty; void","es":"vacío; desierto","id":"kosong"}},"la":{"deus":{"pt":"Deus","en":"God","es":"Dios"}},"id":{"tiba-tiba":{"pt":"de repente; subitamente","en":"suddenly","es":"de repente"},"mengasihi":{"pt":"amar; amar muito","en":"to love","es":"amar","id":"mengasihi"},"kata":{"pt":"palavra; dizer","en":"word; say","es":"palabra; decir","id":"kata"},"kami":{"pt":"nós (excl.)","en":"we (excl.)","es":"nosotros (excl.)","id":"kami"}},"pt":{"maligno":{"pt":"mau; perverso; o Maligno","en":"evil; wicked; the Evil One","es":"maligno; el Maligno"},"falta":{"pt":"faltar (3ª sg do presente); falta (substantivo)","en":"he/she lacks; lack (noun)","es":"falta (sustantivo)","id":"kurang"},"verdejantes":{"pt":"verdejante; viçoso (plural)","en":"verdant; lush (plural)","es":"verdejante; frondoso","id":"hijau"}},"en":{"comprehended":{"pt":"compreender; entender","en":"comprehend; understand","es":"comprender; entender","id":"memahami; mengerti"},"unto":{"pt":"a, para — preposição arcaica (KJV)","en":"to — archaic preposition (KJV)","es":"a, para — preposición arcaica"},"shall":{"pt":"deverá; futuro/mandato (verbo modal)","en":"shall — modal verb (future/obligation)","es":"deberá; verbo modal"},"for":{"pt":"pois, porque (conj.); para, por (prep.)","en":"for — because (conj.); for (prep.)","es":"porque (conj.); para, por (prep.)"},"created":{"pt":"criar (passado de create); criado","en":"created — past of create","es":"crear (pasado de create)","id":"menciptakan (bentuk lampau)"}},"es":{"verbo":{"pt":"Verbo (Logos); palavra; verbo (classe)","en":"Word (Logos); word; verb (word class)","es":"Verbo (Logos); palabra; verbo (clase)","id":"Firman (Logos); kata; kata kerja"},"el":{"pt":"o (artigo definido)","en":"the (definite article)","es":"el (artículo)","id":"itu"},"él":{"pt":"ele (pronome pessoal)","en":"he (personal pronoun)","es":"él (pronombre)","id":"dia"},"los":{"pt":"os (artigo definido plural)","en":"the (plural definite article)","es":"los (artículo)","id":"itu"},"al":{"pt":"a + el — contração (ao)","en":"to the (contraction of a + el)","es":"a + el (contracción)","id":"ke"},"del":{"pt":"de + el — contração (do)","en":"of the (contraction of de + el)","es":"de + el (contracción)","id":"dari"},"ser":{"pt":"ser — verbo de ligação; existir","en":"to be","es":"ser — verbo de enlace; existir","id":"menjadi"},"era":{"pt":"era — passado de ser","en":"was — past of to be","es":"era — pretérito de ser","id":"adalah"},"prevalecer":{"pt":"prevalecer","en":"prevail","es":"prevalecer","id":"berkuasa"},"resplandece":{"pt":"resplandece","en":"shines","es":"resplandece","id":"bersinar"},"resplandecer":{"pt":"resplandecer","en":"to shine","es":"resplandecer","id":"bersinar"},"falto":{"pt":"faltar (1ª sg do presente)","en":"I lack (present of faltar)","es":"faltar (1.ª sg del presente)","id":"aku kurang"},"faltas":{"pt":"faltar (2ª sg do presente)","en":"you lack (present of faltar)","es":"faltar (2.ª sg del presente)","id":"kau kurang"},"falta":{"pt":"faltar (3ª sg do presente)","en":"he/she lacks (present of faltar)","es":"faltar (3.ª sg del presente)","id":"ia kurang"}},"ru":{"начало":{"pt":"começou; começo","en":"began; beginning","es":"comenzó; comienzo","id":"mulai"},"светил":{"pt":"brilhou; iluminou","en":"shone; illuminated","es":"brilló; iluminó","id":"bersinar; menerangi"}},"heb":{"אֵת":{"pt":"com; a (marcador de objeto direto)","en":"with; to (direct object marker)","es":"con; a (marcador de objeto direto)"},"כֻּלָּנוּ":{"pt":"todos nós","en":"all of us","es":"todos nosotros"},"כלנו":{"pt":"todos nós","en":"all of us","es":"todos nosotros"},"לָתֵת":{"pt":"dar; para dar","en":"giving; to give","es":"dar; para dar","id":"memberi; untuk memberikan"},"לָתֶת":{"pt":"dar; para dar","en":"giving; to give","es":"dar; para dar","id":"memberi; untuk memberikan"},"שָׂמִים":{"pt":"céus","en":"heavens; skies","es":"cielos","id":"langit; langit-langit"},"שָׂמִים":{"pt":"céus","en":"heavens; skies","es":"cielos","id":"langit; langit-langit"},"שָׁמַיִם":{"pt":"céus","en":"heavens; skies","es":"cielos","id":"langit; langit-langit"},"שָׁמָיִם":{"pt":"céus","en":"heavens; skies","es":"cielos","id":"langit; langit-langit"},"אֵינְכֶם":{"pt":"vós não sois; vocês não são","en":"you are not; not you","es":"vosotros no sois; no sois","id":"kamu tidak; bukan kamu"},"אָרֹותִיהָ":{"pt":"já as amaldiçoei","en":"already cursed","es":"ya las maldije","id":"aku telah mengutuk mereka"},"שמימ":{"pt":"céus","en":"heavens; skies","es":"cielos","id":"langit; langit-langit"},"בָּרְאָה":{"pt":"criou (ela); criar","en":"she created; to create","es":"creó (ella); crear","id":"menciptakan"},"כָּתְבוּ":{"pt":"escreveram","en":"they wrote","es":"escribieron"},"כָּתְבָה":{"pt":"escreveu","en":"she wrote","es":"escribió"}},"fr":{"suis":{"pt":"sou; estou (être)","en":"am (être)","es":"soy; estoy (être)","id":"adalah; berada"}}},"priorityKeys":["ru/начало","en/comprehended","es/prevalecer","es/verbo","es/el","es/él","es/ser","es/era","grc/οὐ","grc/οὐκ","grc/ὃ","grc/ἡ","ko/인도하시는도다","ko/푸른","ko/입으라","ko/전신갑주를","ko/대적하고","ko/대적하여","ko/대적하다","ko/서기","ko/서다","ko/입다","ko/전신갑주","ko/악한","ko/악하다","ko/능히","pt/maligno","heb/כֻּלָּנוּ","heb/כלנו","heb/לָתֵת","heb/לָתֶת","heb/שָׂמִים","heb/שָׂמִים","heb/שָׁמַיִם","heb/שָׁמָיִם","heb/אֵינְכֶם","heb/אָרֹותִיהָ","heb/לתת","heb/שמימ","heb/אינכמ","heb/ארותיה","la/deus","ar/ايضا","ar/أَيْضًا","ar/على","ar/عَلَى","ar/كثير","ar/كَثِير","ar/كَثِيرٌ","ar/كَثِيرًا","ar/كَثِيرٍ","ar/كثيرون","ar/كَثِيرُونَ","ja/耐える","ja/いつまでも","id/tiba-tiba","zh/我","zh/若","zh/有","zh/的","zh/如今","zh/雖然","zh/虽然","zh/若是","zh/沒有","zh/没有","zh/凡事","zh/算不得","zh/太初","zh/裡頭","zh/里头","zh/約翰","zh/约翰","zh/藉著","zh/借着","zh/同在","zh/生命","zh/見證","zh/见证","zh/物","zh/造","zh/鈸","zh/钹","zh/鑼","zh/锣","zh/被","zh/著","zh/包容","en/created","ja/乏しい","ja/乏しく","ru/светил","heb/בָּרְאָה","es/falto","es/faltas","pt/falta","pt/verdejantes","ko/하나님이","grc/αὐτοῦ","grc/αὐτός","fr/suis","es/falta","id/mengasihi","id/kata","id/kami","heb/כָּתְבוּ","heb/כָּתְבָה","heb/כתבו","heb/כתבה","ar/وَخَالِيَةً","ar/وخالية"],"staticTranslit":{"さいわい":"saiwai","幸い":"saiwai","貧しい":"mazushii","慰める":"nagusameru","語る":"kataru","耐える":"taeru","愛":"ai","僕たち":"bokutachi","أَيْضًا":"ayḍan","ايضا":"ayḍan","عَلَى":"ʿalā","如今":"rú jīn","雖然":"suī rán","虽然":"suī rán","若是":"ruò shì","沒有":"méi yǒu","没有":"méi yǒu","凡事":"fán shì","包容":"bāo róng","算不得":"suàn bu dé","太初":"tài chū","藉著":"jiè zhe","借着":"jiè zhe","同在":"tóng zài","裡頭":"lǐ tou","里头":"lǐ tou","約翰":"yuē hàn","约翰":"yuē hàn","生命":"shēng mìng","見證":"jiàn zhèng","见证":"jiàn zhèng","物":"wù","造":"zào","鈸":"bó","钹":"bó","鑼":"luó","锣":"luó","οὐκ":"ouk","οὐ":"ou","與":"yǔ","与":"yǔ","안에":"ane","אֵת":"et","الْكَلِمَةُ":"al-kalimatu","كَلِمَةٌ":"kalimatun","الكلمة":"al-kalima","فِي":"fī","هذَا":"hādhā","يُضِيءُ":"yuḍīʾu","أَضَاءَ":"aḍāʾa","בָּרָא":"baraʾ","בָּרְאָה":"baraʾah","ברא":"baraʾ","牧者":"bokusha","乏い":"toboshii","乏しい":"toboshii","創造":"chuàng zào","好":"hǎo","這是":"zhè shì","창조하다":"changjohada","하나님이":"Hananim","الْكَلِمَة":"al-kalimatu","يُضِيء":"yuḍīʾu","يضيء":"yuḍīʾu","하나님":"Hananim","愛する":"aisuru","愛した":"aishita","愛して":"aishite","愛しない":"aishinai","愛します":"aishimasu","愛せる":"aiseru","生れ":"umare","生まれ":"umare","お生まれ":"oumare","生れる":"umareru","生まれる":"umareru","美しい":"utsukushii","美しかった":"utsukushikatta","美しくない":"utsukushikunai","美しく":"utsukushiku","美しいです":"utsukushii desu","美しかったです":"utsukushikatta desu","へ":"e","は":"wa","を":"o"},"zhRadicalNames":{"big":{"pt":"grande","en":"big","es":"grande","id":"besar"},"walk":{"pt":"caminhar","en":"walk","es":"caminar","id":"berjalan"},"heart":{"pt":"coração","en":"heart","es":"corazón","id":"hati"},"gold":{"pt":"ouro","en":"gold","es":"oro","id":"emas"},"speech":{"pt":"fala","en":"speech","es":"habla","id":"bicara"},"clothes":{"pt":"roupas","en":"clothes","es":"ropa","id":"pakaian"},"grass":{"pt":"grama","en":"grass","es":"hierba","id":"rumput"},"knife":{"pt":"faca","en":"knife","es":"cuchillo","id":"pisau"},"mouth":{"pt":"boca","en":"mouth","es":"boca","id":"mulut"},"sun":{"pt":"sol","en":"sun","es":"sol","id":"matahari"},"moon":{"pt":"lua","en":"moon","es":"luna","id":"bulan"},"silk":{"pt":"seda","en":"silk","es":"seda","id":"sutra"},"feather":{"pt":"pena","en":"feather","es":"pluma","id":"bulu"},"water":{"pt":"água","en":"water","es":"agua","id":"air"},"fire":{"pt":"fogo","en":"fire","es":"fuego","id":"api"},"person":{"pt":"pessoa","en":"person","es":"persona","id":"orang"},"hand":{"pt":"mão","en":"hand","es":"mano","id":"tangan"},"field":{"pt":"campo","en":"field","es":"campo","id":"ladang"}},"curatedLexEntries":{"es":[{"lemma":"verbo","translit":"verbo","word":"verbo"},{"lemma":"prevalecer","translit":"prevalecer","word":"prevalecer"},{"lemma":"resplandecer","translit":"resplandece","word":"resplandecer"},{"lemma":"ser","translit":"ser","word":"ser"},{"lemma":"era","translit":"era","word":"era"}],"en":[{"lemma":"comprehended","translit":"comprehended","word":"comprehended"}],"zh":[{"lemma":"與","translit":"yǔ","word":"與"},{"lemma":"与","translit":"yǔ","word":"与"},{"lemma":"生命","translit":"shēng mìng","word":"生命"},{"lemma":"見證","translit":"jiàn zhèng","word":"見證"},{"lemma":"鈸","translit":"bó","word":"鈸"},{"lemma":"鑼","translit":"luó","word":"鑼"}],"ko":[{"lemma":"안에","translit":"ane","word":"안에"}],"heb":[{"lemma":"אֵת","translit":"et","word":"אֵת"}],"pt":[{"word":"verdejantes","lemma":"verdejante","translit":"verdejantes"}]},"mobilePriorityGloss":{"pt":{"maligno":{"pt":"mau; perverso; o Maligno","en":"evil; wicked; the Evil One"}},"ja":{"耐える":{"pt":"suportar; aguentar","en":"endure; bear"}},"ar":{"كثير":{"pt":"muito; muitos","en":"many; much"},"كثيرون":{"pt":"muitos","en":"many"},"كثيرين":{"pt":"muitos (obl.)","en":"many (obl.)"},"وَخَالِيَةً":{"pt":"vazio; deserto","en":"empty; void"},"وخالية":{"pt":"vazio; deserto","en":"empty; void"}},"ko":{"서다":{"pt":"ficar firme; estar de pé","en":"stand; stand firm"},"서기":{"pt":"ficar firme; estar de pé","en":"standing; stand firm"},"입다":{"pt":"vestir; pôr; revestir-se","en":"put on; wear"},"입으라":{"pt":"vestir; pôr (imperativo)","en":"put on (imperative)"},"전신갑주":{"pt":"toda a armadura; armadura completa","en":"full armor"},"전신갑주를":{"pt":"toda a armadura; armadura completa","en":"full armor"},"악하다":{"pt":"mau; perverso; maligno","en":"evil; wicked"},"악한":{"pt":"mau; perverso; maligno","en":"evil; wicked"},"대적하다":{"pt":"resistir; opor-se; enfrentar","en":"withstand; resist; oppose"},"대적하고":{"pt":"resistir; opor-se; enfrentar","en":"withstand; resist"}},"id":{"tiba-tiba":{"pt":"de repente; subitamente","en":"suddenly"},"mengasihi":{"pt":"amar; amar muito","en":"to love"},"kata":{"pt":"palavra; dizer","en":"word; say"},"kami":{"pt":"nós (excl.)","en":"we (excl.)"}},"zh":{"沒有":{"pt":"não ter; não haver","en":"not have; there is not"},"没有":{"pt":"não ter; não haver","en":"not have; there is not"},"算不得":{"pt":"nada valer; não contar como","en":"be nothing; count for nothing"},"凡事":{"pt":"todas as coisas; tudo","en":"all things"}},"heb":{"כָּתְבוּ":{"pt":"escreveram","en":"they wrote"},"כָּתְבָה":{"pt":"escreveu","en":"she wrote"}}},"zhCompounds":["定罪","隨從","跟從","跟从","肉體","肉体","如今","因為","因为","所以","因此","然而","但是","而且","並且","并且","雖然","虽然","若是","沒有","没有","凡事","算不得","恆久","恒久","忍耐","恩慈","嫉妒","自誇","自夸","張狂","张狂","害羞","發怒","发怒","計算","计算","喜歡","喜欢","包容","相信","歸於","归于","常存","永遠","永远","如此","不能","不得","不至於","不至于","全副","軍裝","军装","他們","他们","我們","我们","你們","你们","自己","一切","所有","那時","那时","這時","这时","上帝","耶穌","耶稣","基督","聖靈","圣灵","天國","天国","神的","國度","国度","世界","天地","創造","创造","開始","开始","之後","之后","以前","福音","真理","生命","永生","死亡","審判","审判","稱義","称义","罪惡","罪恶","罪人","恩典","憐憫","怜悯","公義","公义","平安","喜樂","喜乐","禱告","祷告","敬拜","榮耀","荣耀","教會","教会","門徒","门徒","先知","使徒","祭司","君王","信心","盼望","愛心","爱心","行為","行为","工作","事情","話語","话语","道理","見證","见证","誡命","诫命","約","契约","中文","测试","測試","文字","语言","語言","跟隨","跟随","聽見","听见","看見","看见","說話","说话","行走","法利賽人","法利赛人","太初","裡頭","里头","約翰","约翰","萬物","万物","藉著","借着","同在","黑暗","接受","一個","一个","那裡","那里","名叫","差來","差来","眾人","众人","真光","認識","认识","接待","權柄","权柄","兒女","儿女","肉身","中間","中间","榮光","荣光","獨生","独生","鈸","钹","鑼","锣"]}
+{
+  "schemaVersion": 1,
+  "staticGloss": {
+    "grc": {
+      "οὐ": {
+        "pt": "não — advérbio de negação",
+        "en": "not — negation adverb",
+        "es": "no — adverbio de negación"
+      },
+      "οὐκ": {
+        "pt": "não — advérbio de negação",
+        "en": "not — negation adverb",
+        "es": "no — adverbio de negación"
+      },
+      "μή": {
+        "pt": "não — partícula negativa (modal/imperativo)",
+        "en": "not — negative particle (modal/imperative)",
+        "es": "no — partícula negativa"
+      },
+      "εἷς": {
+        "pt": "um — numeral cardinal",
+        "en": "one — cardinal numeral",
+        "es": "uno — numeral cardinal"
+      },
+      "μία": {
+        "pt": "uma — numeral cardinal (fem.)",
+        "en": "one — feminine cardinal numeral",
+        "es": "una — numeral cardinal"
+      },
+      "ὃ": {
+        "pt": "que; o qual — pronome relativo",
+        "en": "who; which — relative pronoun",
+        "es": "que; el cual — pronombre relativo"
+      },
+      "ἡ": {
+        "pt": "a — artigo definido feminino",
+        "en": "the — feminine definite article",
+        "es": "la — artículo definido femenino"
+      },
+      "ὁ": {
+        "pt": "o (artigo definido)",
+        "en": "the; he; that one",
+        "es": "el (artículo definido)",
+        "id": "yang; ia"
+      },
+      "ἦν": {
+        "pt": "era",
+        "en": "was",
+        "es": "era"
+      },
+      "αὐτοῦ": {
+        "pt": "dele; seu",
+        "en": "of him; his",
+        "es": "de él; su"
+      },
+      "αὐτός": {
+        "pt": "ele; mesmo",
+        "en": "himself; he",
+        "es": "él; mismo"
+      },
+      "ὅς": {
+        "pt": "que; o qual (pronome relativo)",
+        "en": "who; which; that (relative pronoun)",
+        "es": "que; el cual",
+        "id": "yang; siapa"
+      }
+    },
+    "zh": {
+      "我": {
+        "pt": "eu",
+        "en": "I; me",
+        "es": "yo"
+      },
+      "若": {
+        "pt": "se; caso",
+        "en": "if; supposing",
+        "es": "si"
+      },
+      "有": {
+        "pt": "ter; haver",
+        "en": "have; there is",
+        "es": "tener; haber"
+      },
+      "就": {
+        "pt": "então; logo",
+        "en": "then; at once",
+        "es": "entonces"
+      },
+      "了": {
+        "pt": "aspecto concluído",
+        "en": "(completed)",
+        "es": "(completado)"
+      },
+      "並": {
+        "pt": "e; também",
+        "en": "and; also",
+        "es": "y; también"
+      },
+      "卻": {
+        "pt": "mas; porém",
+        "en": "but; yet",
+        "es": "pero; sin embargo"
+      },
+      "又": {
+        "pt": "novamente; e também",
+        "en": "again; and also",
+        "es": "de nuevo; además"
+      },
+      "在": {
+        "pt": "em; estar em",
+        "en": "in; at",
+        "es": "en"
+      },
+      "是": {
+        "pt": "ser; estar",
+        "en": "be; is",
+        "es": "ser"
+      },
+      "不": {
+        "pt": "não",
+        "en": "not",
+        "es": "no"
+      },
+      "人": {
+        "pt": "pessoa; homem",
+        "en": "person; man",
+        "es": "persona; hombre"
+      },
+      "神": {
+        "pt": "Deus",
+        "en": "God",
+        "es": "Dios"
+      },
+      "愛": {
+        "pt": "amor; amar",
+        "en": "love",
+        "es": "amor; amar"
+      },
+      "說": {
+        "pt": "dizer; falar",
+        "en": "say; speak",
+        "es": "decir; hablar"
+      },
+      "能": {
+        "pt": "poder; ser capaz",
+        "en": "can; be able",
+        "es": "poder"
+      },
+      "與": {
+        "pt": "e; com; dar",
+        "en": "and; with; give",
+        "es": "y; con; dar"
+      },
+      "与": {
+        "pt": "e; com; dar",
+        "en": "and; with; give",
+        "es": "y; con; dar"
+      },
+      "如今": {
+        "pt": "agora; hoje em dia",
+        "en": "now; nowadays",
+        "es": "ahora"
+      },
+      "雖然": {
+        "pt": "embora; ainda que",
+        "en": "although; even though",
+        "es": "aunque"
+      },
+      "虽然": {
+        "pt": "embora; ainda que",
+        "en": "although; even though",
+        "es": "aunque"
+      },
+      "若是": {
+        "pt": "se; caso",
+        "en": "if; supposing",
+        "es": "si"
+      },
+      "沒有": {
+        "pt": "não ter; não haver",
+        "en": "to not have; without",
+        "es": "no tener"
+      },
+      "没有": {
+        "pt": "não ter; não haver",
+        "en": "to not have; without",
+        "es": "no tener"
+      },
+      "凡事": {
+        "pt": "todas as coisas; tudo",
+        "en": "all things; everything",
+        "es": "todas las cosas"
+      },
+      "算不得": {
+        "pt": "não contar como; não ser nada",
+        "en": "counts as nothing",
+        "es": "no cuenta nada"
+      },
+      "方言": {
+        "pt": "línguas",
+        "en": "tongues",
+        "es": "lenguas"
+      },
+      "天使": {
+        "pt": "anjos",
+        "en": "angels",
+        "es": "ángeles"
+      },
+      "話語": {
+        "pt": "palavras; fala",
+        "en": "words; speech",
+        "es": "palabras"
+      },
+      "萬人": {
+        "pt": "todos os homens",
+        "en": "all people",
+        "es": "todos los hombres"
+      },
+      "先知": {
+        "pt": "profeta",
+        "en": "prophet",
+        "es": "profeta"
+      },
+      "講道": {
+        "pt": "pregar; profetizar",
+        "en": "preach; prophesy",
+        "es": "predicar"
+      },
+      "明白": {
+        "pt": "entender; compreender",
+        "en": "understand",
+        "es": "entender"
+      },
+      "各樣": {
+        "pt": "toda sorte de",
+        "en": "all kinds of",
+        "es": "toda clase de"
+      },
+      "奧祕": {
+        "pt": "mistérios",
+        "en": "mysteries",
+        "es": "misterios"
+      },
+      "知識": {
+        "pt": "conhecimento",
+        "en": "knowledge",
+        "es": "conocimiento"
+      },
+      "全備": {
+        "pt": "pleno; completo",
+        "en": "complete; full",
+        "es": "completo"
+      },
+      "能夠": {
+        "pt": "poder; ser capaz",
+        "en": "be able to",
+        "es": "poder"
+      },
+      "甚麼": {
+        "pt": "que; o quê",
+        "en": "what; anything",
+        "es": "qué"
+      },
+      "所有": {
+        "pt": "tudo o que; possuir",
+        "en": "all; own",
+        "es": "todo"
+      },
+      "窮人": {
+        "pt": "pobres",
+        "en": "the poor",
+        "es": "los pobres"
+      },
+      "捨己": {
+        "pt": "entregar a si mesmo",
+        "en": "give up oneself",
+        "es": "entregarse"
+      },
+      "焚燒": {
+        "pt": "queimar",
+        "en": "burn",
+        "es": "quemar"
+      },
+      "忍耐": {
+        "pt": "paciência; suportar",
+        "en": "patient; endure",
+        "es": "paciente"
+      },
+      "恆久": {
+        "pt": "longânimo; por muito tempo",
+        "en": "long-suffering",
+        "es": "paciente"
+      },
+      "恩慈": {
+        "pt": "bondoso; benigno",
+        "en": "kind",
+        "es": "benigno"
+      },
+      "嫉妒": {
+        "pt": "inveja; ter ciúmes",
+        "en": "envy",
+        "es": "envidia"
+      },
+      "自誇": {
+        "pt": "vangloriar-se",
+        "en": "boast",
+        "es": "jactarse"
+      },
+      "張狂": {
+        "pt": "insolente; soberbo",
+        "en": "arrogant",
+        "es": "arrogante"
+      },
+      "害羞": {
+        "pt": "indecoroso; envergonhado",
+        "en": "dishonorable",
+        "es": "indecoroso"
+      },
+      "益處": {
+        "pt": "proveito; benefício",
+        "en": "benefit",
+        "es": "provecho"
+      },
+      "發怒": {
+        "pt": "irar-se",
+        "en": "get angry",
+        "es": "enojarse"
+      },
+      "計算": {
+        "pt": "computar; guardar rancor",
+        "en": "keep record of",
+        "es": "guardar rencor"
+      },
+      "喜歡": {
+        "pt": "alegrar-se; gostar",
+        "en": "rejoice; delight in",
+        "es": "alegrarse"
+      },
+      "不義": {
+        "pt": "injustiça",
+        "en": "unrighteousness",
+        "es": "injusticia"
+      },
+      "真理": {
+        "pt": "verdade",
+        "en": "truth",
+        "es": "verdad"
+      },
+      "包容": {
+        "pt": "tudo sofre; suportar",
+        "en": "bear all things",
+        "es": "todo lo sufre"
+      },
+      "相信": {
+        "pt": "crer",
+        "en": "believe",
+        "es": "creer"
+      },
+      "盼望": {
+        "pt": "esperança; esperar",
+        "en": "hope",
+        "es": "esperanza"
+      },
+      "止息": {
+        "pt": "cessar; acabar",
+        "en": "cease",
+        "es": "cesar"
+      },
+      "歸於": {
+        "pt": "reduzir-se a",
+        "en": "pass away; come to",
+        "es": "terminar en"
+      },
+      "無有": {
+        "pt": "nada; desaparecer",
+        "en": "nothing",
+        "es": "nada"
+      },
+      "有限": {
+        "pt": "parcial; limitado",
+        "en": "partial; limited",
+        "es": "parcial"
+      },
+      "完全": {
+        "pt": "perfeito; completo",
+        "en": "complete; perfect",
+        "es": "perfecto"
+      },
+      "孩子": {
+        "pt": "criança",
+        "en": "child",
+        "es": "niño"
+      },
+      "心思": {
+        "pt": "pensamento",
+        "en": "thought",
+        "es": "pensamiento"
+      },
+      "意念": {
+        "pt": "entendimento; intenção",
+        "en": "reasoning",
+        "es": "razonamiento"
+      },
+      "成人": {
+        "pt": "adulto",
+        "en": "adult",
+        "es": "adulto"
+      },
+      "鏡子": {
+        "pt": "espelho",
+        "en": "mirror",
+        "es": "espejo"
+      },
+      "模糊": {
+        "pt": "obscuro; indistinto",
+        "en": "dim; indistinct",
+        "es": "oscuro"
+      },
+      "面對面": {
+        "pt": "face a face",
+        "en": "face to face",
+        "es": "cara a cara"
+      },
+      "常存": {
+        "pt": "permanecer",
+        "en": "remain; abide",
+        "es": "permanecer"
+      },
+      "最大": {
+        "pt": "o maior",
+        "en": "greatest",
+        "es": "mayor"
+      },
+      "基督": {
+        "pt": "Cristo",
+        "en": "Christ",
+        "es": "Cristo"
+      },
+      "耶穌": {
+        "pt": "Jesus",
+        "en": "Jesus",
+        "es": "Jesús"
+      },
+      "上帝": {
+        "pt": "Deus",
+        "en": "God",
+        "es": "Dios"
+      },
+      "聖靈": {
+        "pt": "Espírito Santo",
+        "en": "Holy Spirit",
+        "es": "Espíritu Santo"
+      },
+      "福音": {
+        "pt": "evangelho",
+        "en": "gospel",
+        "es": "evangelio"
+      },
+      "信心": {
+        "pt": "fé",
+        "en": "faith",
+        "es": "fe"
+      },
+      "恩典": {
+        "pt": "graça",
+        "en": "grace",
+        "es": "gracia"
+      },
+      "平安": {
+        "pt": "paz",
+        "en": "peace",
+        "es": "paz"
+      },
+      "榮耀": {
+        "pt": "glória",
+        "en": "glory",
+        "es": "gloria"
+      },
+      "天國": {
+        "pt": "Reino dos Céus",
+        "en": "Kingdom of Heaven",
+        "es": "Reino de los Cielos"
+      },
+      "永生": {
+        "pt": "vida eterna",
+        "en": "eternal life",
+        "es": "vida eterna"
+      },
+      "世界": {
+        "pt": "mundo",
+        "en": "world",
+        "es": "mundo"
+      },
+      "門徒": {
+        "pt": "discípulo",
+        "en": "disciple",
+        "es": "discípulo"
+      },
+      "弟兄": {
+        "pt": "irmão",
+        "en": "brother",
+        "es": "hermano"
+      },
+      "禱告": {
+        "pt": "orar; oração",
+        "en": "pray; prayer",
+        "es": "orar"
+      },
+      "律法": {
+        "pt": "lei",
+        "en": "law",
+        "es": "ley"
+      },
+      "聖經": {
+        "pt": "Escritura",
+        "en": "Scripture",
+        "es": "Escritura"
+      },
+      "十字架": {
+        "pt": "cruz",
+        "en": "cross",
+        "es": "cruz"
+      },
+      "太": {
+        "pt": "muito; grande; supremo",
+        "en": "very; great; supreme",
+        "es": "muy; grande"
+      },
+      "初": {
+        "pt": "início; primeiro; cedo",
+        "en": "beginning; first; early",
+        "es": "comienzo; primero"
+      },
+      "虽": {
+        "pt": "embora; ainda que",
+        "en": "although",
+        "es": "aunque"
+      },
+      "太初": {
+        "pt": "no princípio",
+        "en": "in the beginning",
+        "es": "en el principio"
+      },
+      "藉著": {
+        "pt": "por meio de; através de",
+        "en": "through; by means of",
+        "es": "por medio de"
+      },
+      "借着": {
+        "pt": "por meio de; através de",
+        "en": "through; by means of",
+        "es": "por medio de"
+      },
+      "同在": {
+        "pt": "juntamente; com",
+        "en": "together; with",
+        "es": "juntamente; con"
+      },
+      "裡頭": {
+        "pt": "dentro; nele",
+        "en": "inside; within",
+        "es": "dentro"
+      },
+      "里头": {
+        "pt": "dentro; nele",
+        "en": "inside; within",
+        "es": "dentro"
+      },
+      "約翰": {
+        "pt": "João",
+        "en": "John",
+        "es": "Juan"
+      },
+      "约翰": {
+        "pt": "João",
+        "en": "John",
+        "es": "Juan"
+      },
+      "生命": {
+        "pt": "vida",
+        "en": "life",
+        "es": "vida"
+      },
+      "見證": {
+        "pt": "testemunho; testemunhar",
+        "en": "witness; testimony",
+        "es": "testimonio"
+      },
+      "见证": {
+        "pt": "testemunho; testemunhar",
+        "en": "witness; testimony",
+        "es": "testimonio"
+      },
+      "物": {
+        "pt": "coisa; objeto; criatura",
+        "en": "thing; substance; creature",
+        "es": "cosa"
+      },
+      "造": {
+        "pt": "fazer; criar",
+        "en": "to make; to create",
+        "es": "hacer; crear"
+      },
+      "鈸": {
+        "pt": "címbalos; pratos",
+        "en": "cymbals",
+        "es": "címbalos"
+      },
+      "钹": {
+        "pt": "címbalos; pratos",
+        "en": "cymbals",
+        "es": "címbalos"
+      },
+      "鑼": {
+        "pt": "gongo; címbalo",
+        "en": "gong; cymbal",
+        "es": "gong; címbalo"
+      },
+      "锣": {
+        "pt": "gongo; címbalo",
+        "en": "gong; cymbal",
+        "es": "gong; címbalo"
+      }
+    },
+    "de": {
+      "ziehet": {
+        "pt": "vesti; puxai (arcaico de ziehen)",
+        "en": "put on; draw (archaic of ziehen)",
+        "es": "vestíos; tirad"
+      },
+      "ziehen": {
+        "pt": "vestir; puxar; ir",
+        "en": "to draw; to put on",
+        "es": "tirar; vestir"
+      },
+      "ihr": {
+        "pt": "vós; vosso; dela",
+        "en": "you (pl.); her; their",
+        "es": "vosotros; su"
+      }
+    },
+    "ko": {
+      "인도": {
+        "pt": "conduzir; guiar",
+        "en": "to lead; to guide",
+        "es": "conducir; guiar"
+      },
+      "인도하시는도다": {
+        "pt": "conduzir; guiar",
+        "en": "to lead; to guide",
+        "es": "conducir; guiar"
+      },
+      "푸르": {
+        "pt": "verde; azul; ser verde",
+        "en": "green; blue; to be green",
+        "es": "verde; azul; ser verde"
+      },
+      "푸른": {
+        "pt": "verde; azul",
+        "en": "green; blue",
+        "es": "verde; azul"
+      },
+      "안에": {
+        "pt": "dentro; em (partícula locativa)",
+        "en": "inside; within (locative particle)",
+        "es": "dentro; en (partícula locativa)"
+      },
+      "입으라": {
+        "pt": "vestir; colocar",
+        "en": "to put on; to wear",
+        "es": "vestir; ponerse"
+      },
+      "입다": {
+        "pt": "vestir; colocar",
+        "en": "to put on; to wear",
+        "es": "vestir; ponerse"
+      },
+      "전신갑주를": {
+        "pt": "armadura completa",
+        "en": "whole armor",
+        "es": "toda la armadura"
+      },
+      "전신갑주": {
+        "pt": "armadura completa",
+        "en": "whole armor",
+        "es": "toda la armadura"
+      },
+      "대적하고": {
+        "pt": "resistir; opor-se",
+        "en": "to withstand; to resist",
+        "es": "resistir; oponerse"
+      },
+      "대적하여": {
+        "pt": "resistir; opor-se",
+        "en": "to withstand; to resist",
+        "es": "resistir; oponerse"
+      },
+      "대적하다": {
+        "pt": "resistir; opor-se",
+        "en": "to withstand; to resist",
+        "es": "resistir; oponerse"
+      },
+      "서기": {
+        "pt": "ficar firme; estar de pé",
+        "en": "to stand firm",
+        "es": "estar firme"
+      },
+      "서다": {
+        "pt": "ficar firme; estar de pé",
+        "en": "to stand firm",
+        "es": "estar firme"
+      },
+      "악한": {
+        "pt": "mau; maligno",
+        "en": "evil; wicked",
+        "es": "malo; maligno"
+      },
+      "악하다": {
+        "pt": "ser mau; maligno",
+        "en": "to be evil",
+        "es": "ser malo"
+      },
+      "능히": {
+        "pt": "capazmente; bem; com poder",
+        "en": "ably; powerfully",
+        "es": "poderosamente; bien"
+      },
+      "하나님이": {
+        "pt": "Deus",
+        "en": "God",
+        "es": "Dios",
+        "id": "Tuhan"
+      }
+    },
+    "ja": {
+      "耐える": {
+        "pt": "suportar; aguentar",
+        "en": "to endure; to bear",
+        "es": "soportar; resistir"
+      },
+      "いつまでも": {
+        "pt": "sempre; para sempre",
+        "en": "forever; always",
+        "es": "para siempre"
+      },
+      "乏しい": {
+        "pt": "pobre; necessitado; sem recursos",
+        "en": "poor; needy; destitute",
+        "es": "pobre; necesitado",
+        "id": "miskin"
+      },
+      "乏しく": {
+        "pt": "pobre; necessitado (forma adverbial)",
+        "en": "poorly; in need (adverbial)",
+        "es": "pobremente; necesitado",
+        "id": "dalam kekurangan"
+      },
+      "やみ": {
+        "pt": "trevas",
+        "en": "darkness",
+        "es": "tinieblas",
+        "id": "kegelapan; gelap"
+      },
+      "初め": {
+        "pt": "princípio; início",
+        "en": "beginning; start",
+        "es": "principio; comienzo",
+        "id": "permulaan; awal"
+      }
+    },
+    "ar": {
+      "ايضا": {
+        "pt": "também; igualmente",
+        "en": "also; likewise",
+        "es": "también"
+      },
+      "أَيْضًا": {
+        "pt": "também; igualmente",
+        "en": "also; likewise",
+        "es": "también"
+      },
+      "على": {
+        "pt": "sobre; em; acima de",
+        "en": "on; upon; over",
+        "es": "sobre; en"
+      },
+      "عَلَى": {
+        "pt": "sobre; em; acima de",
+        "en": "on; upon; over",
+        "es": "sobre; en"
+      },
+      "كثير": {
+        "pt": "muito; muitos",
+        "en": "many; much",
+        "es": "mucho; muchos"
+      },
+      "كَثِير": {
+        "pt": "muito; muitos",
+        "en": "many; much",
+        "es": "mucho; muchos"
+      },
+      "كَثِيرٌ": {
+        "pt": "muito; muitos",
+        "en": "many; much",
+        "es": "mucho; muchos"
+      },
+      "كَثِيرًا": {
+        "pt": "muito; muitos",
+        "en": "many; much",
+        "es": "mucho; muchos"
+      },
+      "كَثِيرٍ": {
+        "pt": "muito; muitos",
+        "en": "many; much",
+        "es": "mucho; muchos"
+      },
+      "كثيرون": {
+        "pt": "muitos",
+        "en": "many",
+        "es": "muchos"
+      },
+      "كَثِيرُونَ": {
+        "pt": "muitos",
+        "en": "many",
+        "es": "muchos"
+      },
+      "فِي": {
+        "pt": "em; dentro de",
+        "en": "in; within",
+        "es": "en; dentro de"
+      },
+      "وَخَالِيَةً": {
+        "pt": "vazio; deserto",
+        "en": "empty; void",
+        "es": "vacío; desierto",
+        "id": "kosong"
+      },
+      "وخالية": {
+        "pt": "vazio; deserto",
+        "en": "empty; void",
+        "es": "vacío; desierto",
+        "id": "kosong"
+      },
+      "الْبَدْءِ": {
+        "pt": "o princípio; o início",
+        "en": "the beginning; the start",
+        "es": "el principio; el comienzo",
+        "id": "mulanya; permulaan"
+      },
+      "البدء": {
+        "pt": "o princípio; o início",
+        "en": "the beginning; the start",
+        "es": "el principio; el comienzo",
+        "id": "mulanya; permulaan"
+      },
+      "خَرِبَةً": {
+        "pt": "desolada; em ruínas",
+        "en": "desolate; in ruins",
+        "es": "desolada; en ruinas",
+        "id": "sunyi sepi; dalam reruntuhan"
+      },
+      "خربة": {
+        "pt": "desolada; em ruínas",
+        "en": "desolate; in ruins",
+        "es": "desolada; en ruinas",
+        "id": "sunyi sepi; dalam reruntuhan"
+      },
+      "الْغَمْرِ": {
+        "pt": "o abismo; as profundezas",
+        "en": "the deep; the depths",
+        "es": "el abismo; las profundidades",
+        "id": "jurang; kedalaman"
+      },
+      "الغمر": {
+        "pt": "o abismo; as profundezas",
+        "en": "the deep; the depths",
+        "es": "el abismo; las profundidades",
+        "id": "jurang; kedalaman"
+      },
+      "يَرِفُّ": {
+        "pt": "pairava; movia-se",
+        "en": "hovered; moved about",
+        "es": "planeaba; se movía",
+        "id": "melayang; bergerak"
+      },
+      "يرف": {
+        "pt": "pairava; movia-se",
+        "en": "hovered; moved about",
+        "es": "planeaba; se movía",
+        "id": "melayang; bergerak"
+      },
+      "وَفَصَلَ": {
+        "pt": "dividiu; separou",
+        "en": "separated; divided",
+        "es": "separó; dividió",
+        "id": "memisahkan; membagi"
+      },
+      "وفصل": {
+        "pt": "dividiu; separou",
+        "en": "separated; divided",
+        "es": "separó; dividió",
+        "id": "memisahkan; membagi"
+      },
+      "حَسَنٌ": {
+        "pt": "bom; belo; formoso",
+        "en": "good; beautiful; fine",
+        "es": "bueno; hermoso; fino",
+        "id": "baik; indah"
+      },
+      "حسن": {
+        "pt": "bom; belo; formoso",
+        "en": "good; beautiful; fine",
+        "es": "bueno; hermoso; fino",
+        "id": "baik; indah"
+      }
+    },
+    "la": {
+      "deus": {
+        "pt": "Deus",
+        "en": "God",
+        "es": "Dios"
+      },
+      "sine": {
+        "pt": "sem",
+        "en": "without",
+        "es": "sin",
+        "id": "tanpa"
+      },
+      "apud": {
+        "pt": "junto a; perto de; com",
+        "en": "next to; near; with",
+        "es": "junto a; cerca de; con",
+        "id": "di dekat; dekat; dengan"
+      }
+    },
+    "id": {
+      "tiba-tiba": {
+        "pt": "de repente; subitamente",
+        "en": "suddenly",
+        "es": "de repente"
+      },
+      "mengasihi": {
+        "pt": "amar; amar muito",
+        "en": "to love",
+        "es": "amar",
+        "id": "mengasihi"
+      },
+      "kata": {
+        "pt": "palavra; dizer",
+        "en": "word; say",
+        "es": "palabra; decir",
+        "id": "kata"
+      },
+      "kami": {
+        "pt": "nós (excl.)",
+        "en": "we (excl.)",
+        "es": "nosotros (excl.)",
+        "id": "kami"
+      },
+      "dan": {
+        "pt": "e",
+        "en": "and; also",
+        "es": "y; también",
+        "id": "dan; juga"
+      },
+      "ada": {
+        "pt": "existir; haver; estar",
+        "en": "exist; be; have; there is",
+        "es": "existir; estar; haber",
+        "id": "ada; berada"
+      },
+      "katalah": {
+        "pt": "dizer; falar",
+        "en": "say; speak; tell",
+        "es": "decir; hablar",
+        "id": "katakan; berkata"
+      },
+      "berkata": {
+        "pt": "dizer; falar",
+        "en": "say; speak; tell",
+        "es": "decir; hablar",
+        "id": "berkata; katakan"
+      }
+    },
+    "pt": {
+      "maligno": {
+        "pt": "mau; perverso; o Maligno",
+        "en": "evil; wicked; the Evil One",
+        "es": "maligno; el Maligno"
+      },
+      "falta": {
+        "pt": "faltar (3ª sg do presente); falta (substantivo)",
+        "en": "he/she lacks; lack (noun)",
+        "es": "falta (sustantivo)",
+        "id": "kurang"
+      },
+      "verdejantes": {
+        "pt": "verdejante; viçoso (plural)",
+        "en": "verdant; lush (plural)",
+        "es": "verdejante; frondoso",
+        "id": "hijau"
+      },
+      "nada": {
+        "pt": "nada",
+        "en": "nothing",
+        "es": "nada",
+        "id": "tidak ada"
+      },
+      "amar": {
+        "pt": "amar",
+        "en": "love",
+        "es": "amar",
+        "id": "mencintai"
+      },
+      "luz": {
+        "pt": "luz",
+        "en": "light",
+        "es": "luz",
+        "id": "cahaya"
+      },
+      "palavra": {
+        "pt": "palavra",
+        "en": "word",
+        "es": "palabra",
+        "id": "kata"
+      }
+    },
+    "en": {
+      "comprehended": {
+        "pt": "compreender; entender",
+        "en": "comprehend; understand",
+        "es": "comprender; entender",
+        "id": "memahami; mengerti"
+      },
+      "unto": {
+        "pt": "a, para — preposição arcaica (KJV)",
+        "en": "to — archaic preposition (KJV)",
+        "es": "a, para — preposición arcaica"
+      },
+      "shall": {
+        "pt": "deverá; futuro/mandato (verbo modal)",
+        "en": "shall — modal verb (future/obligation)",
+        "es": "deberá; verbo modal"
+      },
+      "for": {
+        "pt": "pois, porque (conj.); para, por (prep.)",
+        "en": "for — because (conj.); for (prep.)",
+        "es": "porque (conj.); para, por (prep.)"
+      },
+      "created": {
+        "pt": "criar (passado de create); criado",
+        "en": "created — past of create",
+        "es": "crear (pasado de create)",
+        "id": "menciptakan (bentuk lampau)"
+      },
+      "thing": {
+        "pt": "coisa",
+        "en": "thing; object",
+        "es": "cosa",
+        "id": "hal"
+      },
+      "life": {
+        "pt": "vida",
+        "en": "life; living",
+        "es": "vida",
+        "id": "hidup"
+      },
+      "men": {
+        "pt": "homens",
+        "en": "men; people",
+        "es": "hombres",
+        "id": "orang"
+      },
+      "darkness": {
+        "pt": "trevas",
+        "en": "darkness; dark",
+        "es": "tinieblas",
+        "id": "gelap"
+      },
+      "and": {
+        "pt": "e; também",
+        "en": "and; also; together with",
+        "es": "y; también",
+        "id": "dan; juga"
+      },
+      "i": {
+        "pt": "eu",
+        "en": "I; myself",
+        "es": "yo",
+        "id": "aku; saya"
+      },
+      "of": {
+        "pt": "de; pertencente a",
+        "en": "of; from; belonging to",
+        "es": "de; perteneciente a",
+        "id": "dari; milik"
+      },
+      "land": {
+        "pt": "terra; país",
+        "en": "land; ground; country",
+        "es": "tierra; país",
+        "id": "tanah; negeri"
+      },
+      "me": {
+        "pt": "me; mim",
+        "en": "me; myself",
+        "es": "me; mí",
+        "id": "aku; saya"
+      },
+      "not": {
+        "pt": "não",
+        "en": "not; no; by no means",
+        "es": "no; ni",
+        "id": "tidak; bukan"
+      },
+      "image": {
+        "pt": "imagem; ídolo",
+        "en": "image; likeness; idol",
+        "es": "imagen; ídolo",
+        "id": "gambar; patung"
+      },
+      "or": {
+        "pt": "ou",
+        "en": "or; otherwise",
+        "es": "o; sino",
+        "id": "atau"
+      },
+      "likeness": {
+        "pt": "semelhança",
+        "en": "likeness; resemblance; image",
+        "es": "semejanza",
+        "id": "kesamaan"
+      },
+      "earth": {
+        "pt": "terra",
+        "en": "earth; ground; world",
+        "es": "tierra; mundo",
+        "id": "bumi; tanah"
+      },
+      "under": {
+        "pt": "sob; debaixo de",
+        "en": "under; beneath; below",
+        "es": "bajo; debajo de",
+        "id": "di bawah"
+      },
+      "thyself": {
+        "pt": "tu mesmo",
+        "en": "yourself; thyself",
+        "es": "ti mismo",
+        "id": "dirimu sendiri"
+      },
+      "nor": {
+        "pt": "nem",
+        "en": "nor; and not",
+        "es": "ni; y no",
+        "id": "dan tidak"
+      },
+      "serve": {
+        "pt": "servir; adorar",
+        "en": "serve; minister; worship",
+        "es": "servir; adorar",
+        "id": "melayani; menyembah"
+      },
+      "a": {
+        "pt": "um; uma",
+        "en": "a; an; one",
+        "es": "un; una",
+        "id": "sebuah; satu"
+      },
+      "generation": {
+        "pt": "geração",
+        "en": "generation; age; lineage",
+        "es": "generación",
+        "id": "generasi"
+      },
+      "hate": {
+        "pt": "odiar",
+        "en": "hate; detest; abhor",
+        "es": "odiar; aborrecer",
+        "id": "membenci"
+      },
+      "visiting": {
+        "pt": "visitando; punindo",
+        "en": "visiting; punishing",
+        "es": "visitando; castigando",
+        "id": "mengunjungi; menghukum"
+      },
+      "god": {
+        "pt": "Deus",
+        "en": "God; deity; Lord",
+        "es": "Dios",
+        "id": "Tuhan"
+      },
+      "word": {
+        "pt": "palavra",
+        "en": "word; saying; message",
+        "es": "palabra",
+        "id": "firman"
+      },
+      "words": {
+        "pt": "palavras",
+        "en": "words; sayings; speech",
+        "es": "palabras",
+        "id": "perkataan"
+      },
+      "have": {
+        "pt": "ter; possuir",
+        "en": "have; possess; hold",
+        "es": "tener; poseer",
+        "id": "mempunyai"
+      },
+      "all": {
+        "pt": "tudo; todos",
+        "en": "all; every; whole",
+        "es": "todo; todos",
+        "id": "semua"
+      },
+      "these": {
+        "pt": "estes; estas",
+        "en": "these; those here",
+        "es": "estos; estas",
+        "id": "ini"
+      },
+      "said": {
+        "pt": "disse",
+        "en": "said; spoke; declared",
+        "es": "dijo",
+        "id": "berkata"
+      },
+      "spake": {
+        "pt": "falou; disse",
+        "en": "spoke; said",
+        "es": "habló; dijo",
+        "id": "berbicara"
+      }
+    },
+    "es": {
+      "verbo": {
+        "pt": "Verbo (Logos); palavra; verbo (classe)",
+        "en": "Word (Logos); word; verb (word class)",
+        "es": "Verbo (Logos); palabra; verbo (clase)",
+        "id": "Firman (Logos); kata; kata kerja"
+      },
+      "el": {
+        "pt": "o (artigo definido)",
+        "en": "the (definite article)",
+        "es": "el (artículo)",
+        "id": "itu"
+      },
+      "él": {
+        "pt": "ele (pronome pessoal)",
+        "en": "he (personal pronoun)",
+        "es": "él (pronombre)",
+        "id": "dia"
+      },
+      "los": {
+        "pt": "os (artigo definido plural)",
+        "en": "the (plural definite article)",
+        "es": "los (artículo)",
+        "id": "itu"
+      },
+      "al": {
+        "pt": "a + el — contração (ao)",
+        "en": "to the (contraction of a + el)",
+        "es": "a + el (contracción)",
+        "id": "ke"
+      },
+      "del": {
+        "pt": "de + el — contração (do)",
+        "en": "of the (contraction of de + el)",
+        "es": "de + el (contracción)",
+        "id": "dari"
+      },
+      "ser": {
+        "pt": "ser — verbo de ligação; existir",
+        "en": "to be",
+        "es": "ser — verbo de enlace; existir",
+        "id": "menjadi"
+      },
+      "era": {
+        "pt": "era — passado de ser",
+        "en": "was — past of to be",
+        "es": "era — pretérito de ser",
+        "id": "adalah"
+      },
+      "prevalecer": {
+        "pt": "prevalecer",
+        "en": "prevail",
+        "es": "prevalecer",
+        "id": "berkuasa"
+      },
+      "resplandece": {
+        "pt": "resplandece",
+        "en": "shines",
+        "es": "resplandece",
+        "id": "bersinar"
+      },
+      "resplandecer": {
+        "pt": "resplandecer",
+        "en": "to shine",
+        "es": "resplandecer",
+        "id": "bersinar"
+      },
+      "falto": {
+        "pt": "faltar (1ª sg do presente)",
+        "en": "I lack (present of faltar)",
+        "es": "faltar (1.ª sg del presente)",
+        "id": "aku kurang"
+      },
+      "faltas": {
+        "pt": "faltar (2ª sg do presente)",
+        "en": "you lack (present of faltar)",
+        "es": "faltar (2.ª sg del presente)",
+        "id": "kau kurang"
+      },
+      "falta": {
+        "pt": "faltar (3ª sg do presente)",
+        "en": "he/she lacks (present of faltar)",
+        "es": "faltar (3.ª sg del presente)",
+        "id": "ia kurang"
+      },
+      "nada": {
+        "pt": "nada",
+        "en": "nothing",
+        "es": "nada",
+        "id": "tidak ada"
+      },
+      "de": {
+        "pt": "de; de acordo com",
+        "en": "of; from; by; according to",
+        "es": "de; por",
+        "id": "dari; oleh"
+      },
+      "lo": {
+        "pt": "o; a; isso",
+        "en": "it; him; that",
+        "es": "lo; ello; eso",
+        "id": "dia; itu"
+      },
+      "que": {
+        "pt": "que; qual",
+        "en": "that; which; who",
+        "es": "que; cual; quien",
+        "id": "yang; bahwa"
+      }
+    },
+    "ru": {
+      "начало": {
+        "pt": "começou; começo",
+        "en": "began; beginning",
+        "es": "comenzó; comienzo",
+        "id": "mulai"
+      },
+      "светил": {
+        "pt": "brilhou; iluminou",
+        "en": "shone; illuminated",
+        "es": "brilló; iluminó",
+        "id": "bersinar; menerangi"
+      },
+      "у": {
+        "pt": "em; junto a; com",
+        "en": "at; by; near",
+        "es": "en; junto a",
+        "id": "di; dekat"
+      }
+    },
+    "heb": {
+      "אֵת": {
+        "pt": "com; a (marcador de objeto direto)",
+        "en": "with; to (direct object marker)",
+        "es": "con; a (marcador de objeto direto)"
+      },
+      "כֻּלָּנוּ": {
+        "pt": "todos nós",
+        "en": "all of us",
+        "es": "todos nosotros"
+      },
+      "כלנו": {
+        "pt": "todos nós",
+        "en": "all of us",
+        "es": "todos nosotros"
+      },
+      "לָתֵת": {
+        "pt": "dar; para dar",
+        "en": "giving; to give",
+        "es": "dar; para dar",
+        "id": "memberi; untuk memberikan"
+      },
+      "לָתֶת": {
+        "pt": "dar; para dar",
+        "en": "giving; to give",
+        "es": "dar; para dar",
+        "id": "memberi; untuk memberikan"
+      },
+      "שָׂמִים": {
+        "pt": "céus",
+        "en": "heavens; skies",
+        "es": "cielos",
+        "id": "langit; langit-langit"
+      },
+      "שָׂמִים": {
+        "pt": "céus",
+        "en": "heavens; skies",
+        "es": "cielos",
+        "id": "langit; langit-langit"
+      },
+      "שָׁמַיִם": {
+        "pt": "céus",
+        "en": "heavens; skies",
+        "es": "cielos",
+        "id": "langit; langit-langit"
+      },
+      "שָׁמָיִם": {
+        "pt": "céus",
+        "en": "heavens; skies",
+        "es": "cielos",
+        "id": "langit; langit-langit"
+      },
+      "אֵינְכֶם": {
+        "pt": "vós não sois; vocês não são",
+        "en": "you are not; not you",
+        "es": "vosotros no sois; no sois",
+        "id": "kamu tidak; bukan kamu"
+      },
+      "אָרֹותִיהָ": {
+        "pt": "já as amaldiçoei",
+        "en": "already cursed",
+        "es": "ya las maldije",
+        "id": "aku telah mengutuk mereka"
+      },
+      "שמימ": {
+        "pt": "céus",
+        "en": "heavens; skies",
+        "es": "cielos",
+        "id": "langit; langit-langit"
+      },
+      "בָּרְאָה": {
+        "pt": "criou (ela); criar",
+        "en": "she created; to create",
+        "es": "creó (ella); crear",
+        "id": "menciptakan"
+      },
+      "כָּתְבוּ": {
+        "pt": "escreveram",
+        "en": "they wrote",
+        "es": "escribieron"
+      },
+      "כָּתְבָה": {
+        "pt": "escreveu",
+        "en": "she wrote",
+        "es": "escribió"
+      },
+      "הַדָּבָר": {
+        "pt": "a palavra; o assunto; a coisa",
+        "en": "the word; the matter; the thing",
+        "es": "la palabra; el asunto; la cosa",
+        "id": "firman itu; perkataan itu; hal itu"
+      },
+      "הַדָּבָר": {
+        "pt": "a palavra; o assunto; a coisa",
+        "en": "the word; the matter; the thing",
+        "es": "la palabra; el asunto; la cosa",
+        "id": "firman itu; perkataan itu; hal itu"
+      },
+      "היו": {
+        "pt": "foram; eram; estavam",
+        "en": "were; was; were being",
+        "es": "fueron; eran",
+        "id": "adalah; berada"
+      },
+      "סֵפֶר": {
+        "pt": "livro; rolo; carta",
+        "en": "book; scroll; letter",
+        "es": "libro; rollo; carta",
+        "id": "kitab; gulungan; surat"
+      },
+      "ספר": {
+        "pt": "livro; rolo; carta",
+        "en": "book; scroll; letter",
+        "es": "libro; rollo; carta",
+        "id": "kitab; gulungan; surat"
+      },
+      "פְּנֵי": {
+        "pt": "face de; presença de",
+        "en": "face of; presence of",
+        "es": "cara de; presencia de",
+        "id": "wajah; kehadiran"
+      },
+      "פנים": {
+        "pt": "face; presença",
+        "en": "face; presence",
+        "es": "cara; presencia",
+        "id": "wajah; kehadiran"
+      },
+      "עֶרֶב": {
+        "pt": "tarde; anoitecer",
+        "en": "evening; dusk",
+        "es": "tarde; anochecer",
+        "id": "sore; petang"
+      },
+      "ערב": {
+        "pt": "tarde; anoitecer",
+        "en": "evening; dusk",
+        "es": "tarde; anochecer",
+        "id": "sore; petang"
+      }
+    },
+    "fr": {
+      "suis": {
+        "pt": "sou; estou (être)",
+        "en": "am (être)",
+        "es": "soy; estoy (être)",
+        "id": "adalah; berada"
+      },
+      "été": {
+        "pt": "sido; estado (auxiliar de être)",
+        "en": "been (auxiliary of être)",
+        "es": "sido; estado (auxiliar de être)",
+        "id": "telah menjadi (auxiliar)"
+      }
+    },
+    "bju": {
+      "Takal": {
+        "pt": "quando; no tempo de",
+        "en": "when; at the time of",
+        "es": "cuando; en el tiempo de",
+        "id": "ketika; pada waktu"
+      },
+      "takal": {
+        "pt": "quando; no tempo de",
+        "en": "when; at the time of",
+        "es": "cuando; en el tiempo de",
+        "id": "ketika; pada waktu"
+      }
+    }
+  },
+  "priorityKeys": [
+    "ru/начало",
+    "en/comprehended",
+    "es/prevalecer",
+    "es/verbo",
+    "es/el",
+    "es/él",
+    "es/ser",
+    "es/era",
+    "grc/οὐ",
+    "grc/οὐκ",
+    "grc/ὃ",
+    "grc/ἡ",
+    "ko/인도하시는도다",
+    "ko/푸른",
+    "ko/입으라",
+    "ko/전신갑주를",
+    "ko/대적하고",
+    "ko/대적하여",
+    "ko/대적하다",
+    "ko/서기",
+    "ko/서다",
+    "ko/입다",
+    "ko/전신갑주",
+    "ko/악한",
+    "ko/악하다",
+    "ko/능히",
+    "pt/maligno",
+    "heb/כֻּלָּנוּ",
+    "heb/כלנו",
+    "heb/לָתֵת",
+    "heb/לָתֶת",
+    "heb/שָׂמִים",
+    "heb/שָׂמִים",
+    "heb/שָׁמַיִם",
+    "heb/שָׁמָיִם",
+    "heb/אֵינְכֶם",
+    "heb/אָרֹותִיהָ",
+    "heb/לתת",
+    "heb/שמימ",
+    "heb/אינכמ",
+    "heb/ארותיה",
+    "la/deus",
+    "ar/ايضا",
+    "ar/أَيْضًا",
+    "ar/على",
+    "ar/عَلَى",
+    "ar/كثير",
+    "ar/كَثِير",
+    "ar/كَثِيرٌ",
+    "ar/كَثِيرًا",
+    "ar/كَثِيرٍ",
+    "ar/كثيرون",
+    "ar/كَثِيرُونَ",
+    "ja/耐える",
+    "ja/いつまでも",
+    "id/tiba-tiba",
+    "zh/我",
+    "zh/若",
+    "zh/有",
+    "zh/的",
+    "zh/如今",
+    "zh/雖然",
+    "zh/虽然",
+    "zh/若是",
+    "zh/沒有",
+    "zh/没有",
+    "zh/凡事",
+    "zh/算不得",
+    "zh/太初",
+    "zh/裡頭",
+    "zh/里头",
+    "zh/約翰",
+    "zh/约翰",
+    "zh/藉著",
+    "zh/借着",
+    "zh/同在",
+    "zh/生命",
+    "zh/見證",
+    "zh/见证",
+    "zh/物",
+    "zh/造",
+    "zh/鈸",
+    "zh/钹",
+    "zh/鑼",
+    "zh/锣",
+    "zh/被",
+    "zh/著",
+    "zh/包容",
+    "en/created",
+    "ja/乏しい",
+    "ja/乏しく",
+    "ru/светил",
+    "heb/בָּרְאָה",
+    "es/falto",
+    "es/faltas",
+    "pt/falta",
+    "pt/verdejantes",
+    "ko/하나님이",
+    "grc/αὐτοῦ",
+    "grc/αὐτός",
+    "fr/suis",
+    "es/falta",
+    "id/mengasihi",
+    "id/kata",
+    "id/kami",
+    "heb/כָּתְבוּ",
+    "heb/כָּתְבָה",
+    "heb/כתבו",
+    "heb/כתבה",
+    "ar/وَخَالِيَةً",
+    "ar/وخالية",
+    "ar/الْبَدْءِ",
+    "ar/البدء",
+    "ar/خَرِبَةً",
+    "ar/خربة",
+    "ar/الْغَمْرِ",
+    "ar/الغمر",
+    "ar/يَرِفُّ",
+    "ar/يرف",
+    "ar/وَفَصَلَ",
+    "ar/وفصل",
+    "ar/حَسَنٌ",
+    "ar/حسن",
+    "en/thing",
+    "en/life",
+    "en/men",
+    "en/darkness",
+    "en/and",
+    "en/i",
+    "en/of",
+    "en/land",
+    "en/me",
+    "en/not",
+    "en/image",
+    "en/or",
+    "en/likeness",
+    "en/earth",
+    "en/under",
+    "en/thyself",
+    "en/nor",
+    "en/serve",
+    "en/a",
+    "en/generation",
+    "en/hate",
+    "en/visiting",
+    "en/god",
+    "en/word",
+    "en/words",
+    "en/have",
+    "en/all",
+    "en/these",
+    "en/said",
+    "en/spake",
+    "ru/у",
+    "ja/やみ",
+    "ja/初め",
+    "grc/ὁ",
+    "grc/ὅς",
+    "heb/הַדָּבָר",
+    "heb/הַדָּבָר",
+    "heb/היו",
+    "heb/סֵפֶר",
+    "heb/ספר",
+    "heb/פְּנֵי",
+    "heb/פנים",
+    "heb/עֶרֶב",
+    "heb/ערב",
+    "fr/été",
+    "la/sine",
+    "la/apud",
+    "es/nada",
+    "es/de",
+    "es/lo",
+    "es/que",
+    "pt/nada",
+    "pt/amar",
+    "pt/luz",
+    "pt/palavra",
+    "id/dan",
+    "id/ada",
+    "id/katalah",
+    "id/berkata",
+    "bju/Takal",
+    "bju/takal"
+  ],
+  "staticTranslit": {
+    "ja": {
+      "さいわい": "saiwai",
+      "幸い": "saiwai",
+      "貧しい": "mazushii",
+      "慰める": "nagusameru",
+      "語る": "kataru",
+      "耐える": "taeru",
+      "僕たち": "bokutachi",
+      "牧者": "bokusha",
+      "乏い": "toboshii",
+      "乏しい": "toboshii",
+      "創造": "souzou",
+      "愛する": "aisuru",
+      "愛した": "aishita",
+      "愛して": "aishite",
+      "愛しない": "aishinai",
+      "愛します": "aishimasu",
+      "愛せる": "aiseru",
+      "生れ": "umare",
+      "生まれ": "umare",
+      "お生まれ": "oumare",
+      "生れる": "umareru",
+      "生まれる": "umareru",
+      "美しい": "utsukushii",
+      "美しかった": "utsukushikatta",
+      "美しくない": "utsukushikunai",
+      "美しく": "utsukushiku",
+      "美しいです": "utsukushii desu",
+      "美しかったです": "utsukushikatta desu",
+      "へ": "e",
+      "は": "wa",
+      "を": "o",
+      "愛": "ai"
+    },
+    "zh": {
+      "愛": "ai",
+      "如今": "rú jīn",
+      "雖然": "suī rán",
+      "虽然": "suī rán",
+      "若是": "ruò shì",
+      "沒有": "méi yǒu",
+      "没有": "méi yǒu",
+      "凡事": "fán shì",
+      "包容": "bāo róng",
+      "算不得": "suàn bu dé",
+      "太初": "tài chū",
+      "藉著": "jiè zhe",
+      "借着": "jiè zhe",
+      "同在": "tóng zài",
+      "裡頭": "lǐ tou",
+      "里头": "lǐ tou",
+      "約翰": "yuē hàn",
+      "约翰": "yuē hàn",
+      "生命": "shēng mìng",
+      "見證": "jiàn zhèng",
+      "见证": "jiàn zhèng",
+      "物": "wù",
+      "造": "zào",
+      "鈸": "bó",
+      "钹": "bó",
+      "鑼": "luó",
+      "锣": "luó",
+      "與": "yǔ",
+      "与": "yǔ",
+      "好": "hǎo",
+      "這是": "zhè shì",
+      "創造": "chuàng zào"
+    },
+    "ar": {
+      "أَيْضًا": "ayḍan",
+      "ايضا": "ayḍan",
+      "عَلَى": "ʿalā",
+      "الْكَلِمَةُ": "al-kalimatu",
+      "كَلِمَةٌ": "kalimatun",
+      "الكلمة": "al-kalima",
+      "فِي": "fī",
+      "هذَا": "hādhā",
+      "يُضِيءُ": "yuḍīʾu",
+      "أَضَاءَ": "aḍāʾa",
+      "الْكَلِمَة": "al-kalimatu",
+      "يُضِيء": "yuḍīʾu",
+      "يضيء": "yuḍīʾu"
+    },
+    "grc": {
+      "οὐκ": "ouk",
+      "οὐ": "ou"
+    },
+    "ko": {
+      "안에": "ane",
+      "창조하다": "changjohada",
+      "하나님이": "Hananim",
+      "하나님": "Hananim"
+    },
+    "heb": {
+      "אֵת": "et",
+      "בָּרָא": "baraʾ",
+      "בָּרְאָה": "baraʾah",
+      "ברא": "baraʾ"
+    }
+  },
+  "zhRadicalNames": {
+    "big": {
+      "pt": "grande",
+      "en": "big",
+      "es": "grande",
+      "id": "besar"
+    },
+    "walk": {
+      "pt": "caminhar",
+      "en": "walk",
+      "es": "caminar",
+      "id": "berjalan"
+    },
+    "heart": {
+      "pt": "coração",
+      "en": "heart",
+      "es": "corazón",
+      "id": "hati"
+    },
+    "gold": {
+      "pt": "ouro",
+      "en": "gold",
+      "es": "oro",
+      "id": "emas"
+    },
+    "speech": {
+      "pt": "fala",
+      "en": "speech",
+      "es": "habla",
+      "id": "bicara"
+    },
+    "clothes": {
+      "pt": "roupas",
+      "en": "clothes",
+      "es": "ropa",
+      "id": "pakaian"
+    },
+    "grass": {
+      "pt": "grama",
+      "en": "grass",
+      "es": "hierba",
+      "id": "rumput"
+    },
+    "knife": {
+      "pt": "faca",
+      "en": "knife",
+      "es": "cuchillo",
+      "id": "pisau"
+    },
+    "mouth": {
+      "pt": "boca",
+      "en": "mouth",
+      "es": "boca",
+      "id": "mulut"
+    },
+    "sun": {
+      "pt": "sol",
+      "en": "sun",
+      "es": "sol",
+      "id": "matahari"
+    },
+    "moon": {
+      "pt": "lua",
+      "en": "moon",
+      "es": "luna",
+      "id": "bulan"
+    },
+    "silk": {
+      "pt": "seda",
+      "en": "silk",
+      "es": "seda",
+      "id": "sutra"
+    },
+    "feather": {
+      "pt": "pena",
+      "en": "feather",
+      "es": "pluma",
+      "id": "bulu"
+    },
+    "water": {
+      "pt": "água",
+      "en": "water",
+      "es": "agua",
+      "id": "air"
+    },
+    "fire": {
+      "pt": "fogo",
+      "en": "fire",
+      "es": "fuego",
+      "id": "api"
+    },
+    "person": {
+      "pt": "pessoa",
+      "en": "person",
+      "es": "persona",
+      "id": "orang"
+    },
+    "hand": {
+      "pt": "mão",
+      "en": "hand",
+      "es": "mano",
+      "id": "tangan"
+    },
+    "field": {
+      "pt": "campo",
+      "en": "field",
+      "es": "campo",
+      "id": "ladang"
+    }
+  },
+  "curatedLexEntries": {
+    "es": [
+      {
+        "lemma": "verbo",
+        "translit": "verbo",
+        "word": "verbo"
+      },
+      {
+        "lemma": "prevalecer",
+        "translit": "prevalecer",
+        "word": "prevalecer"
+      },
+      {
+        "lemma": "resplandecer",
+        "translit": "resplandece",
+        "word": "resplandecer"
+      },
+      {
+        "lemma": "ser",
+        "translit": "ser",
+        "word": "ser"
+      },
+      {
+        "lemma": "era",
+        "translit": "era",
+        "word": "era"
+      }
+    ],
+    "en": [
+      {
+        "lemma": "comprehended",
+        "translit": "comprehended",
+        "word": "comprehended"
+      }
+    ],
+    "zh": [
+      {
+        "lemma": "與",
+        "translit": "yǔ",
+        "word": "與"
+      },
+      {
+        "lemma": "与",
+        "translit": "yǔ",
+        "word": "与"
+      },
+      {
+        "lemma": "生命",
+        "translit": "shēng mìng",
+        "word": "生命"
+      },
+      {
+        "lemma": "見證",
+        "translit": "jiàn zhèng",
+        "word": "見證"
+      },
+      {
+        "lemma": "鈸",
+        "translit": "bó",
+        "word": "鈸"
+      },
+      {
+        "lemma": "鑼",
+        "translit": "luó",
+        "word": "鑼"
+      }
+    ],
+    "ko": [
+      {
+        "lemma": "안에",
+        "translit": "ane",
+        "word": "안에"
+      }
+    ],
+    "heb": [
+      {
+        "lemma": "אֵת",
+        "translit": "et",
+        "word": "אֵת"
+      }
+    ],
+    "pt": [
+      {
+        "word": "verdejantes",
+        "lemma": "verdejante",
+        "translit": "verdejantes"
+      }
+    ]
+  },
+  "mobilePriorityGloss": {
+    "pt": {
+      "maligno": {
+        "pt": "mau; perverso; o Maligno",
+        "en": "evil; wicked; the Evil One"
+      }
+    },
+    "ja": {
+      "耐える": {
+        "pt": "suportar; aguentar",
+        "en": "endure; bear"
+      }
+    },
+    "ar": {
+      "كثير": {
+        "pt": "muito; muitos",
+        "en": "many; much"
+      },
+      "كثيرون": {
+        "pt": "muitos",
+        "en": "many"
+      },
+      "كثيرين": {
+        "pt": "muitos (obl.)",
+        "en": "many (obl.)"
+      },
+      "وَخَالِيَةً": {
+        "pt": "vazio; deserto",
+        "en": "empty; void"
+      },
+      "وخالية": {
+        "pt": "vazio; deserto",
+        "en": "empty; void"
+      }
+    },
+    "ko": {
+      "서다": {
+        "pt": "ficar firme; estar de pé",
+        "en": "stand; stand firm"
+      },
+      "서기": {
+        "pt": "ficar firme; estar de pé",
+        "en": "standing; stand firm"
+      },
+      "입다": {
+        "pt": "vestir; pôr; revestir-se",
+        "en": "put on; wear"
+      },
+      "입으라": {
+        "pt": "vestir; pôr (imperativo)",
+        "en": "put on (imperative)"
+      },
+      "전신갑주": {
+        "pt": "toda a armadura; armadura completa",
+        "en": "full armor"
+      },
+      "전신갑주를": {
+        "pt": "toda a armadura; armadura completa",
+        "en": "full armor"
+      },
+      "악하다": {
+        "pt": "mau; perverso; maligno",
+        "en": "evil; wicked"
+      },
+      "악한": {
+        "pt": "mau; perverso; maligno",
+        "en": "evil; wicked"
+      },
+      "대적하다": {
+        "pt": "resistir; opor-se; enfrentar",
+        "en": "withstand; resist; oppose"
+      },
+      "대적하고": {
+        "pt": "resistir; opor-se; enfrentar",
+        "en": "withstand; resist"
+      }
+    },
+    "id": {
+      "tiba-tiba": {
+        "pt": "de repente; subitamente",
+        "en": "suddenly"
+      },
+      "mengasihi": {
+        "pt": "amar; amar muito",
+        "en": "to love"
+      },
+      "kata": {
+        "pt": "palavra; dizer",
+        "en": "word; say"
+      },
+      "kami": {
+        "pt": "nós (excl.)",
+        "en": "we (excl.)"
+      }
+    },
+    "zh": {
+      "沒有": {
+        "pt": "não ter; não haver",
+        "en": "not have; there is not"
+      },
+      "没有": {
+        "pt": "não ter; não haver",
+        "en": "not have; there is not"
+      },
+      "算不得": {
+        "pt": "nada valer; não contar como",
+        "en": "be nothing; count for nothing"
+      },
+      "凡事": {
+        "pt": "todas as coisas; tudo",
+        "en": "all things"
+      }
+    },
+    "heb": {
+      "כָּתְבוּ": {
+        "pt": "escreveram",
+        "en": "they wrote"
+      },
+      "כָּתְבָה": {
+        "pt": "escreveu",
+        "en": "she wrote"
+      }
+    }
+  },
+  "zhCompounds": [
+    "定罪",
+    "隨從",
+    "跟從",
+    "跟从",
+    "肉體",
+    "肉体",
+    "如今",
+    "因為",
+    "因为",
+    "所以",
+    "因此",
+    "然而",
+    "但是",
+    "而且",
+    "並且",
+    "并且",
+    "雖然",
+    "虽然",
+    "若是",
+    "沒有",
+    "没有",
+    "凡事",
+    "算不得",
+    "恆久",
+    "恒久",
+    "忍耐",
+    "恩慈",
+    "嫉妒",
+    "自誇",
+    "自夸",
+    "張狂",
+    "张狂",
+    "害羞",
+    "發怒",
+    "发怒",
+    "計算",
+    "计算",
+    "喜歡",
+    "喜欢",
+    "包容",
+    "相信",
+    "歸於",
+    "归于",
+    "常存",
+    "永遠",
+    "永远",
+    "如此",
+    "不能",
+    "不得",
+    "不至於",
+    "不至于",
+    "全副",
+    "軍裝",
+    "军装",
+    "他們",
+    "他们",
+    "我們",
+    "我们",
+    "你們",
+    "你们",
+    "自己",
+    "一切",
+    "所有",
+    "那時",
+    "那时",
+    "這時",
+    "这时",
+    "上帝",
+    "耶穌",
+    "耶稣",
+    "基督",
+    "聖靈",
+    "圣灵",
+    "天國",
+    "天国",
+    "神的",
+    "國度",
+    "国度",
+    "世界",
+    "天地",
+    "創造",
+    "创造",
+    "開始",
+    "开始",
+    "之後",
+    "之后",
+    "以前",
+    "福音",
+    "真理",
+    "生命",
+    "永生",
+    "死亡",
+    "審判",
+    "审判",
+    "稱義",
+    "称义",
+    "罪惡",
+    "罪恶",
+    "罪人",
+    "恩典",
+    "憐憫",
+    "怜悯",
+    "公義",
+    "公义",
+    "平安",
+    "喜樂",
+    "喜乐",
+    "禱告",
+    "祷告",
+    "敬拜",
+    "榮耀",
+    "荣耀",
+    "教會",
+    "教会",
+    "門徒",
+    "门徒",
+    "先知",
+    "使徒",
+    "祭司",
+    "君王",
+    "信心",
+    "盼望",
+    "愛心",
+    "爱心",
+    "行為",
+    "行为",
+    "工作",
+    "事情",
+    "話語",
+    "话语",
+    "道理",
+    "見證",
+    "见证",
+    "誡命",
+    "诫命",
+    "約",
+    "契约",
+    "中文",
+    "测试",
+    "測試",
+    "文字",
+    "语言",
+    "語言",
+    "跟隨",
+    "跟随",
+    "聽見",
+    "听见",
+    "看見",
+    "看见",
+    "說話",
+    "说话",
+    "行走",
+    "法利賽人",
+    "法利赛人",
+    "太初",
+    "裡頭",
+    "里头",
+    "約翰",
+    "约翰",
+    "萬物",
+    "万物",
+    "藉著",
+    "借着",
+    "同在",
+    "黑暗",
+    "接受",
+    "一個",
+    "一个",
+    "那裡",
+    "那里",
+    "名叫",
+    "差來",
+    "差来",
+    "眾人",
+    "众人",
+    "真光",
+    "認識",
+    "认识",
+    "接待",
+    "權柄",
+    "权柄",
+    "兒女",
+    "儿女",
+    "肉身",
+    "中間",
+    "中间",
+    "榮光",
+    "荣光",
+    "獨生",
+    "独生",
+    "鈸",
+    "钹",
+    "鑼",
+    "锣"
+  ]
+}

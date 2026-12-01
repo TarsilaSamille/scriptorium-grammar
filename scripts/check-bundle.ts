@@ -11,12 +11,26 @@ interface Api {
   version: string;
   resolveGrammar(input: string): string;
   reverseLemmas(lang: string, query: string): string;
+  buildLemmaOptions(input: string): string;
   analyze(lang: string, lemma: string, optionsJson: string): string;
   translateTables(tables: string, appLang: string): string;
   lemmaGloss(input: string): string;
   priorityLemmaGloss(input: string): string;
   lemmaGovern(input: string): string;
   translateAnalysis(input: string): string;
+  closedClassOf(lang: string, word: string): string | null;
+  properGloss(word: string, appLang?: string): string | null;
+  detectProperNoun(word: string): string;
+  correctedPos(lang: string, word: string): string | null;
+  isLikelyFalseProperVerb(input: string): boolean;
+  cleanCrossLangGloss(input: string): string;
+  staticGloss(lang: string, word: string, glossLang: string): string | null;
+  staticGlossExact(lang: string, word: string, glossLang: string): string | null;
+  hasPriorityGloss(lang: string, word: string): boolean;
+  staticTranslit(lang: string, word: string): string;
+  dictCandidates(lang: string, word: string): string;
+  stripHebrewProclitics(word: string): string;
+  isArabicNominalWithBareRoot(word: string, rawRoot?: string): boolean;
   applyDataOverlay(overlay: string): string[];
   installVerbLemmas(json: string): string[];
 }
@@ -91,5 +105,25 @@ if (JSON.stringify(installed) !== JSON.stringify(['en'])) {
 const afterInstall = JSON.parse(api.analyze('en', 'gotten', '{}')) as { lemma: string } | null;
 if (!afterInstall || afterInstall.lemma !== 'get') {
   throw new Error('installVerbLemmas não resolveu a forma flexionada "gotten" → "get"');
+}
+
+if (api.closedClassOf('grc', 'ὁ') !== 'article') {
+  throw new Error('closedClassOf inválido para grc/ὁ');
+}
+if (api.staticGloss('bju', 'Takal', 'en') !== 'when; at the time of') {
+  throw new Error('staticGloss inválido para bju/Takal');
+}
+if (api.staticTranslit('ja', '創造') !== 'souzou' || api.staticTranslit('zh', '創造') !== 'chuàng zào') {
+  throw new Error('staticTranslit por idioma inválido para 創造');
+}
+if (!JSON.parse(api.dictCandidates('heb', 'בְּרֵאשִׁית')).includes('רֵאשִׁית')) {
+  throw new Error('dictCandidates heb inválido');
+}
+if (!api.isArabicNominalWithBareRoot('رَاعِيَّ', 'رعي')) {
+  throw new Error('isArabicNominalWithBareRoot inválido');
+}
+const koOpts = JSON.parse(api.buildLemmaOptions(JSON.stringify({ lang: 'ko', query: '말' }))) as Array<{ lemma: string }>;
+if (koOpts[0]?.lemma !== '말') {
+  throw new Error('buildLemmaOptions inválido para ko/말');
 }
 console.log(`bundle OK — v${api.version}, ${code.length} bytes, sem APIs de navegador`);

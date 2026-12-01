@@ -153,7 +153,7 @@ describe('reteste v1.4.173 · motor', () => {
   });
 
   it('13. ar: transliterações curadas preservam al-kalimatu e yuḍīʾu', () => {
-    const t = (curated as any).staticTranslit;
+    const t = (curated as any).staticTranslit.ar ?? (curated as any).staticTranslit;
     expect(t['الْكَلِمَةُ']).toBe('al-kalimatu');
     expect(t['يُضِيءُ']).toBe('yuḍīʾu');
     expect(t['الْكَلِمَة']).toBe('al-kalimatu');
@@ -174,6 +174,7 @@ describe('reteste v1.4.173 · motor', () => {
     expect(conj?.wordClass).toBe('adjective');
     const forms = generateForms(ko, '창조하다', 'pt', undefined, 'ko', 'verb');
     expect(forms).not.toContain('않다');
-    expect((curated as any).staticTranslit['하나님이']).toBe('Hananim');
+    const koTranslit = (curated as any).staticTranslit.ko ?? (curated as any).staticTranslit;
+    expect(koTranslit['하나님이']).toBe('Hananim');
   });
 });

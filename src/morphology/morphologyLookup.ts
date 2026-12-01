@@ -115,12 +115,16 @@ export function buildLemmaOptions(
   const wanted = posHint ?? null;
   const classOk = (a: NormAnalysis | null) =>
     !wanted || !a || kindToClass(a.kindId) === wanted;
+  const isVerbKind = (kindId: string) =>
+    kindId === 'verb' || kindId === 'verb-irregular';
   const opts: ReverseOption[] = [];
   const seen = new Set<string>();
   const keyOf = (lemma: string, wordClass?: WordClassId) =>
     `${lemma.toLowerCase()}#${wordClass ?? ''}`;
-  // Classe fechada digitada diretamente (τῶν, ὁ, καί): o motor não tem tabela,
-  // mas a tela tem o paradigma da classe.
+  // M2-BUG-01..04: quando a entrada digitada é um substantivo puro, os
+  // sufixos a/e/o do es/pt/fr/it inventam verbos ("palabra"→palabrar).
+  // Filtrar por classe preserva casos legítimos (amo → amar: NOUN/VERB).
+  let directIsNoun = false;
   const fechadaQ = closedClassFor(lang as LangTab, q);
   if (fechadaQ) {
     seen.add(keyOf(q, fechadaQ));
@@ -149,6 +153,7 @@ export function buildLemmaOptions(
           ...(wordClass ? { wordClass } : {}),
         });
       }
+      directIsNoun = kindToClass(direct.kindId) === 'noun';
     }
   } catch {
     /* noop */
@@ -167,6 +172,9 @@ export function buildLemmaOptions(
           a = null;
         }
         if (!classOk(a)) continue;
+        // M2-BUG-01..04: quando a palavra digitada é um substantivo puro, não
+        // adicionar candidatos de irregulares que são verbos (palabra→palabrar).
+        if (directIsNoun && a && isVerbKind(a.kindId)) continue;
         // Palavra de classe fechada (αὐτοῦ → αὐτός) não tem tabela no motor:
         // entra pela classe, para a busca direta não devolver "não identificado".
         const fechada = closedClassFor(lang as LangTab, l);
@@ -197,6 +205,9 @@ export function buildLemmaOptions(
       a = null;
     }
     if (!classOk(a)) continue;
+    // M2-BUG-01..04: quando a palavra digitada é um substantivo puro, não
+    // adicionar candidatos de reverso que são verbos (palabra→palabrar).
+    if (directIsNoun && a && isVerbKind(a.kindId)) continue;
     if (!a || !a.tables.length || seen.has(keyOf(a.lemma))) continue;
     const hit = findCell(a.tables, q);
     if (!hit) continue;

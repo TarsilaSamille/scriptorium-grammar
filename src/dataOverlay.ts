@@ -14,6 +14,7 @@ import { POS_CORRECTIONS } from './morphology/resolve';
 import { RAW } from './morphology/gloss/glossTable';
 import { rebuildGlossIndex } from './morphology/gloss/glossLookup';
 import { RAW_GOVERNMENT, rebuildGovernmentIndex } from './morphology/government';
+import { applyCuratedGlossesOverlay } from './morphology/gloss/curatedGlosses';
 import type { FlatTable } from './morphology/analysis';
 import type { LangTab } from './morphology/adapters';
 import type { WordClassId } from './morphology/wordClasses';
@@ -24,6 +25,11 @@ export interface GrammarDataOverlay {
   'pos-corrections'?: Record<string, string>;
   'gloss-overrides'?: Record<string, Record<string, { pt: string; en: string }>>;
   government?: Record<string, Record<string, { pt: string; en: string }>>;
+  'curated-glosses'?: {
+    staticGloss?: Record<string, Record<string, { pt: string; en: string; es?: string; id?: string }>>;
+    priorityKeys?: string[];
+    staticTranslit?: Record<string, Record<string, string>>;
+  };
 }
 
 /** Aplica (ou reaplica) um overlay. Devolve as chaves efetivamente aplicadas. */
@@ -68,6 +74,10 @@ export function applyDataOverlay(overlay: GrammarDataOverlay | string): string[]
     }
     rebuildGovernmentIndex();
     applied.push('government');
+  }
+  if (data['curated-glosses']) {
+    applyCuratedGlossesOverlay(data['curated-glosses']);
+    applied.push('curated-glosses');
   }
   return applied;
 }

@@ -190,7 +190,6 @@ const RU_GLOSS: Record<string, string> = {
   видеть: 'ver',
   знать: 'saber',
   понимать: 'entender',
-  loved: 'amar', // placeholder não usado
 };
 // Verbos de movimento: unidirecional × multidirecional.
 const MOTION_NOTES: Record<string, string> = {

@@ -46,7 +46,7 @@ interface CuratedData {
   schemaVersion: number;
   staticGloss: StaticGlosses;
   priorityKeys: string[];
-  staticTranslit: Record<string, string>;
+  staticTranslit: Record<string, Record<string, string>> | Record<string, string>;
   zhRadicalNames: Record<string, Gloss>;
   curatedLexEntries: CuratedEntries;
   mobilePriorityGloss: MobilePriority;

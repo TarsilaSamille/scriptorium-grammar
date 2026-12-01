@@ -414,6 +414,15 @@ const builders: Record<LangTab, Builder> = {
           { gloss: a.gloss ?? null },
         );
       },
+      // O coreano não flexiona a raiz, mas o motor já reduz formas flexionadas
+      // (ex. '말했다' → '하다' pelo índice de irregulares) ao lema do dicionário.
+      // Expõe isso para que a busca reversa (`buildLemmaOptions` / `analyzeWithProperGate`)
+      // funcione para ko como para as outras línguas.
+      lemmaOfForm: (form) => {
+        const a = m.analyzeKoreanWord(form);
+        if (!a || a.lemma === form) return [];
+        return [a.lemma];
+      },
     };
   },
 };

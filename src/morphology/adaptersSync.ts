@@ -442,6 +442,11 @@ const builders: Record<LangTab, Builder> = {
           { gloss: a.gloss ?? null },
         );
       },
+      lemmaOfForm: (form) => {
+        const a = m.analyzeKoreanWord(form);
+        if (!a || a.lemma === form) return [];
+        return [a.lemma];
+      },
     };
   },
 };

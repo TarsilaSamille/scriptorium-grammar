@@ -4,7 +4,7 @@
 
 import type { Gloss } from './glossTable';
 
-export const PRIORITY_GLOSS: Record<string, Record<string, Gloss>> = {
+export const PRIORITY_GLOSS: Record<string, Record<string, Gloss & { es?: string; id?: string }>> = {
   pt: {
     maligno: { pt: 'mau; perverso; o Maligno', en: 'evil; wicked; the Evil One' },
     pelo: { pt: 'por + o (contração)', en: 'by the (por + o)' },
@@ -13,6 +13,8 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss>> = {
     falta: { pt: 'faltar (3ª sg do presente); falta (substantivo)', en: 'lacks; lack (noun)' },
     falto: { pt: 'faltoso; com falta', en: 'lacking; wanting' },
     comigo: { pt: 'com mim', en: 'with me' },
+    amo: { pt: 'amar (1ª sg do presente)', en: 'I love (present of amar)', es: 'amar (1.ª sg del presente)', id: 'aku mencintai' },
+    amas: { pt: 'amar (2ª sg do presente)', en: 'you love (present of amar)', es: 'amar (2.ª sg del presente)', id: 'engkau mencintai' },
   },
   es: {
     // Células do presente de `faltar`: só o sentido verbal. O substantivo
@@ -23,6 +25,8 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss>> = {
     faltas: { pt: 'faltar (2ª sg do presente)', en: 'you lack (present of faltar)' },
     falta: { pt: 'faltar (3ª sg do presente)', en: 'he/she lacks (present of faltar)' },
     pastor: { pt: 'pastor', en: 'shepherd' },
+    amo: { pt: 'amar (1ª sg do presente)', en: 'I love (present of amar)', es: 'amar (1.ª sg del presente)', id: 'aku mencintai' },
+    amas: { pt: 'amar (2ª sg do presente)', en: 'you love (present of amar)', es: 'amar (2.ª sg del presente)', id: 'engkau mencintai' },
   },
   en: {
     created: { pt: 'criar (passado de create); criado', en: 'created — past of create' },
@@ -120,7 +124,9 @@ function normKey(s: string): string {
     .toLowerCase();
 }
 
-const NORMED: Record<string, Map<string, Gloss>> = Object.fromEntries(
+type PriorityGlossEntry = Gloss & { es?: string; id?: string };
+
+const NORMED: Record<string, Map<string, PriorityGlossEntry>> = Object.fromEntries(
   Object.entries(PRIORITY_GLOSS).map(([lang, entries]) => [
     lang,
     new Map(Object.entries(entries).map(([k, v]) => [normKey(k), v])),
@@ -134,14 +140,14 @@ function exactKey(lang: string, s: string): string {
   const n = s.normalize('NFC').toLowerCase();
   return lang === 'heb' ? n.replace(HEBREW_CANTILLATION, '') : n;
 }
-const EXACT: Record<string, Map<string, Gloss>> = Object.fromEntries(
+const EXACT: Record<string, Map<string, PriorityGlossEntry>> = Object.fromEntries(
   Object.entries(PRIORITY_GLOSS).map(([lang, entries]) => [
     lang,
     new Map(Object.entries(entries).map(([k, v]) => [exactKey(lang, k), v])),
   ]),
 );
 
-/** Glosa prioritária (lemma ou superfície), no idioma do app (pt/en). */
+/** Glosa prioritária (lemma ou superfície), no idioma do app (pt/en/es/id). */
 export function priorityLemmaGloss(
   lang: string,
   lemma: string,
@@ -156,5 +162,7 @@ export function priorityLemmaGloss(
     map.get(normKey(lemma)) ??
     map.get(normKey(surface));
   if (!g) return null;
+  if (appLang === 'es' && g.es) return g.es;
+  if (appLang === 'id' && g.id) return g.id;
   return appLang === 'en' ? g.en : g.pt;
 }
