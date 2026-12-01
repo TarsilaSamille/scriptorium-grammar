@@ -32,7 +32,12 @@ import {
 } from '../morphology/dictCandidates';
 import { correctedPos, isLikelyFalseProperVerb, tagToClass } from '../morphology/resolve';
 import { buildGrammarViewModel } from '../grammar/viewModel';
-import { generateFormsFromTables, toTab } from '../grammar/forms';
+import {
+  filterVerbHomographForms,
+  generateFormsFromTables,
+  toTab,
+  type HomographDictEntry,
+} from '../grammar/forms';
 import { applyDataOverlay } from '../dataOverlay';
 import { installVerbLemmas as installVerbLemmasStore } from '../morphology/verbLemmas';
 
@@ -306,6 +311,24 @@ function isLikelyFalseProperVerbBridge(json: string): boolean {
   return isLikelyFalseProperVerb(input.lang, input.surface, input.root, input.pos);
 }
 
+function filterVerbHomographFormsBridge(json: string): string {
+  const input = JSON.parse(json) as {
+    forms: string[];
+    lemma: string;
+    isVerb: boolean;
+    entriesByForm?: Record<string, HomographDictEntry | null>;
+  };
+  const entries = input.entriesByForm ?? {};
+  return JSON.stringify(
+    filterVerbHomographForms(
+      input.forms ?? [],
+      input.lemma ?? '',
+      Boolean(input.isVerb),
+      (f) => entries[f] ?? null,
+    ),
+  );
+}
+
 const api = {
   version: VERSION,
   resolveGrammar,
@@ -325,6 +348,7 @@ const api = {
   correctedPos: (lang: string, word: string): string | null =>
     correctedPos(toTab(lang), word) ?? null,
   isLikelyFalseProperVerb: isLikelyFalseProperVerbBridge,
+  filterVerbHomographForms: filterVerbHomographFormsBridge,
   cleanCrossLangGloss: cleanCrossLangGlossBridge,
   staticGloss: (lang: string, word: string, glossLang: string): string | null =>
     lookupStaticGloss(lang, word, appLangCode(glossLang)),

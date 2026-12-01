@@ -15,6 +15,7 @@ import {
 } from '../utils/diacriticPolicy';
 import { closedClassFor } from '../morphology/closedClassDetect';
 import { closedTables } from '../morphology/classTables';
+import { dominantPos } from '../morphology/resolve';
 import type { WordClassId } from '../morphology/wordClasses';
 
 export function sectionHue(section: string): number {
@@ -209,4 +210,38 @@ export function generateForms(
 
 export function toTab(lang: string | undefined): LangTab {
   return lang && (ALL_TABS as string[]).includes(lang) ? (lang as LangTab) : 'grc';
+}
+
+export interface HomographDictEntry {
+  pos?: string;
+  pos_counts?: Record<string, number>;
+  root?: string;
+}
+
+/**
+ * Formas que o dicionário classifica só como ADJ/NOUN/PROPN não são formas do
+ * paradigma verbal (ex.: es/falto e es/faltas não poluem faltar).
+ */
+export function filterVerbHomographForms(
+  forms: string[],
+  lemma: string,
+  isVerb: boolean,
+  lookupEntry: (form: string) => HomographDictEntry | null | undefined,
+): string[] {
+  if (!isVerb) return forms;
+  const wanted = lemma.trim().toLowerCase();
+  return forms.filter((f) => {
+    if (f.trim().toLowerCase() === wanted) return true;
+    const entry = lookupEntry(f);
+    if (!entry || typeof entry !== 'object') return true;
+    const pos = dominantPos(
+      entry.pos_counts,
+      typeof entry.pos === 'string' ? entry.pos : undefined,
+    );
+    if (!/^(NOUN|ADJ|PROPN)$/i.test(pos ?? '')) return true;
+    if (typeof entry.pos === 'string' && /VERB/i.test(entry.pos)) return true;
+    const root = typeof entry.root === 'string' ? entry.root : '';
+    if (!root || root.includes(';')) return true;
+    return root.trim().toLowerCase() === wanted;
+  });
 }

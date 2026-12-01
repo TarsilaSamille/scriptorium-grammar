@@ -852,24 +852,9 @@ function analyzeSpanishWordImpl(
       };
     }
   }
-  if (
-    allowReverse &&
-    posHint !== 'noun' &&
-    posHint !== 'adjective' &&
-    word.endsWith('ó') &&
-    word.length >= 4
-  ) {
-    const infAr = `${word.slice(0, -1)}ar`;
-    const analyzed = analyzeSpanishWordImpl(infAr, { ...opts, posHint: 'verb' }, false);
-    if (analyzed && (analyzed.kind === 'verb' || analyzed.kind === 'verb-irregular')) {
-      return {
-        ...analyzed,
-        notes: [`Forma do pretérito (3ª sg) de ${infAr}.`, ...analyzed.notes],
-      };
-    }
-  }
   // Lema verbal vindo dos verbetes POS-tagged do dicionário (forma → root):
-  // substitui listas manuais de irregulares e cobre formas como cumpliese.
+  // substitui listas manuais de irregulares e cobre pretéritos -er/-ir (subió → subir)
+  // antes da heurística -ó → -ar (senão subió viraria *subiar).
   const generatedInf = verbLemma('es')?.[word];
   if (generatedInf && /(ar|er|ir|ír)$/.test(generatedInf) && generatedInf.length > 2) {
     if (FULL_IRREG[generatedInf]) {
@@ -894,6 +879,25 @@ function analyzeSpanishWordImpl(
       tables: conjVerb(generatedInf, stem, conj, IRREG_STEM[generatedInf]),
       notes: [`Forma flexionada de ${generatedInf} (verbete do dicionário).`],
     };
+  }
+  // Pretérito simples 3ª sg de verbos regulares em -ar (ex.: amó → amar).
+  // Só cai aqui se `verbLemma('es')` não conhecia a forma (-er/-ir como subió).
+  if (
+    allowReverse &&
+    posHint !== 'noun' &&
+    posHint !== 'adjective' &&
+    word.endsWith('ó') &&
+    !word.endsWith('ió') &&
+    word.length >= 4
+  ) {
+    const infAr = `${word.slice(0, -1)}ar`;
+    const analyzed = analyzeSpanishWordImpl(infAr, { ...opts, posHint: 'verb' }, false);
+    if (analyzed && (analyzed.kind === 'verb' || analyzed.kind === 'verb-irregular')) {
+      return {
+        ...analyzed,
+        notes: [`Forma do pretérito (3ª sg) de ${infAr}.`, ...analyzed.notes],
+      };
+    }
   }
   // Formas irregulares e enclíticos (serán → ser, viendo → ver, sentándose → sentar, gozaos → gozar)
   if (allowReverse && posHint !== 'noun' && posHint !== 'adjective') {
