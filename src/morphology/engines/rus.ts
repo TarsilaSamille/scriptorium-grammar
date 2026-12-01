@@ -178,6 +178,20 @@ const ASPECT_PAIRS: Record<string, string> = {
   варить: 'сварить',
   печь: 'испечь',
 };
+// Glosas PT de verbos regulares comuns que não estão em FULL (irregulares).
+const RU_GLOSS: Record<string, string> = {
+  верить: 'crer, acreditar, confiar',
+  мерить: 'medir',
+  говорить: 'falar, dizer',
+  читать: 'ler',
+  писать: 'escrever',
+  делать: 'fazer',
+  думать: 'pensar',
+  видеть: 'ver',
+  знать: 'saber',
+  понимать: 'entender',
+  loved: 'amar', // placeholder não usado
+};
 // Verbos de movimento: unidirecional × multidirecional.
 const MOTION_NOTES: Record<string, string> = {
   идти: 'Unidirecional (a pé, agora) × ходить (hábito, vai-e-vem).',
@@ -532,6 +546,7 @@ export function analyzeRussianWord(input: string): RussianAnalysis | null {
       conj: `${conjOf(word)}ª`,
       tables: v.tables,
       notes: [...v.notes, ...(pair ? [pair] : [])],
+      gloss: RU_GLOSS[word] ?? undefined,
     };
   }
   if (

@@ -502,7 +502,6 @@ export function lookupParticle(consMedial: string): string | null {
 }
 
 const DUAL_NOUN_FIRST = new Set([
-  'דבר',
   'ספר',
   'זכר',
   'קדש',
@@ -711,7 +710,13 @@ export function guessClass(
     if (cons.endsWith('ה') && cons.length > 2) return { cls: 'fem-ah', inferred: false };
     if (cons.endsWith('ת') && cons.length > 2) return { cls: 'fem-et', inferred: false };
     if (cons.length === 3) {
-      return { cls: entry.g === 'f' ? 'seg-f' : 'seg-m', inferred: false };
+      // Segolado: CֶCֶC (segol em ambas as sílabas, ex. מֶלֶךְ, סֵפֶר, עֶבֶד).
+      // דָּבָר, יוֹם, חֹשֶׁךְ etc. são qatal/padrão — NÃO segolados.
+      const isSegol = /[א-ת]ֶ[א-ת]ֶ[א-ת]/.test(entry.v);
+      return {
+        cls: isSegol ? (entry.g === 'f' ? 'seg-f' : 'seg-m') : 'qatal',
+        inferred: false,
+      };
     }
     return { cls: 'other', inferred: false };
   }
