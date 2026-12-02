@@ -1708,10 +1708,7 @@ function analyzeGreekWordImpl(
       kind: 'noun',
       stem,
       tables: [...nt, ...at],
-      notes: [
-        '-ος pode ser substantivo masculino ou adjetivo. Acima: as duas leituras.',
-        'Se for adjetivo de 3 terminações com fem. em -α, ajuste mental η→α.',
-      ],
+      notes: ['-ος pode ser substantivo masculino ou adjetivo. Acima: as duas leituras.'],
     };
   }
   if (
