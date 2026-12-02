@@ -730,6 +730,10 @@
         "en": "God",
         "es": "Dios",
         "id": "Tuhan"
+      },
+      "하시매": {
+        "pt": "fazendo; dizendo; quando",
+        "en": "making; saying; when"
       }
     },
     "ja": {
@@ -917,6 +921,10 @@
         "en": "good; beautiful; fine",
         "es": "bueno; hermoso; fino",
         "id": "baik; indah"
+      },
+      "لِيَكُنْ": {
+        "pt": "que haja",
+        "en": "let there be"
       }
     },
     "la": {
@@ -1249,6 +1257,10 @@
         "en": "spoke; said",
         "es": "habló; dijo",
         "id": "berbicara"
+      },
+      "moved": {
+        "pt": "moveu",
+        "en": "moved"
       }
     },
     "es": {
@@ -1296,9 +1308,7 @@
       },
       "era": {
         "pt": "era — passado de ser",
-        "en": "was — past of to be",
-        "es": "era — pretérito de ser",
-        "id": "adalah"
+        "en": "was — past of ser"
       },
       "prevalecer": {
         "pt": "prevalecer",
@@ -1534,6 +1544,14 @@
         "en": "been (auxiliary of être)",
         "es": "sido; estado (auxiliar de être)",
         "id": "telah menjadi (auxiliar)"
+      },
+      "créa": {
+        "pt": "criou",
+        "en": "created"
+      },
+      "mouvait": {
+        "pt": "movia",
+        "en": "moved"
       }
     },
     "bju": {
@@ -1548,6 +1566,16 @@
         "en": "when; at the time of",
         "es": "cuando; en el tiempo de",
         "id": "ketika; pada waktu"
+      }
+    },
+    "he": {
+      "אֵת": {
+        "pt": "marcador de objeto direto",
+        "en": "direct object marker"
+      },
+      "בראשית": {
+        "pt": "no princípio",
+        "en": "in the beginning"
       }
     }
   },
