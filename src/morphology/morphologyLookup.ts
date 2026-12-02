@@ -40,6 +40,43 @@ const HOMOGRAPHS: Record<string, Array<{ lemma: string; kindLabel: string; wordC
   ],
 };
 
+// Raízes depoentes gregas conhecidas (e compostos com preverbos): para essas,
+// o candidato reverso artificial *-ομαι → *-ω (ex.: παραγίνομαι → *παραγίνω)
+// nunca é leitura válida e inventaria uma voz ativa falsa na UI.
+const KNOWN_GRC_DEPONENTS = new Set([
+  'γινομαι', 'ερχομαι', 'πορευομαι', 'δυναμαι', 'δεχομαι', 'ευχομαι',
+  'εργαζομαι', 'αποκρινομαι', 'υποκρινομαι', 'ευαγγελιζομαι', 'λογιζομαι',
+  'χαριζομαι', 'αρνεομαι', 'θεαομαι', 'ιαομαι', 'φοβεομαι', 'καυχαομαι',
+  'βουλομαι', 'δεομαι', 'ηγεομαι', 'καθημαι', 'κειμαι', 'αισθανομαι',
+  'πυνθανομαι', 'σεβομαι', 'φειδομαι', 'κταομαι', 'μιμεομαι', 'παραιτεομαι',
+  'οργιζομαι', 'ασπαζομαι', 'εντελλομαι', 'σπλαγχνιζομαι', 'γευομαι',
+  'μαινομαι', 'ψευδομαι', 'χραομαι',
+]);
+
+const GRC_PREVERBS = [
+  'υπερ', 'αντι', 'αμφι', 'περι', 'προσ', 'παρα', 'κατα', 'μετα', 'δια',
+  'ανα', 'επι', 'υπο', 'προ', 'συν', 'συμ', 'εισ', 'εξ', 'εκ', 'απ',
+  'αφ', 'δι', 'κατ', 'καθ', 'μετ', 'μεθ', 'αν', 'επ', 'εφ', 'υπ', 'υφ',
+  'εν', 'εμ',
+];
+
+function bareGrcLower(s: string): string {
+  return s.normalize('NFD').replace(/[\u0300-\u036F]/g, '').toLowerCase().trim();
+}
+
+export function isKnownGrcDeponent(word: string): boolean {
+  const bare = bareGrcLower(word);
+  if (!bare) return false;
+  if (KNOWN_GRC_DEPONENTS.has(bare)) return true;
+  for (const pre of GRC_PREVERBS) {
+    if (bare.startsWith(pre) && bare.length > pre.length + 3) {
+      const base = bare.slice(pre.length);
+      if (KNOWN_GRC_DEPONENTS.has(base)) return true;
+    }
+  }
+  return false;
+}
+
 export function homographOptions(lang: string, q: string): ReverseOption[] {
   return (HOMOGRAPHS[lang] ?? [])
     .filter((o) => o.lemma.toLowerCase() === q.toLowerCase())
@@ -125,6 +162,7 @@ export function buildLemmaOptions(
   // sufixos a/e/o do es/pt/fr/it inventam verbos ("palabra"→palabrar).
   // Filtrar por classe preserva casos legítimos (amo → amar: NOUN/VERB).
   let directIsNoun = false;
+  let directIsDeponent = false;
   const fechadaQ = closedClassFor(lang as LangTab, q);
   if (fechadaQ) {
     seen.add(keyOf(q, fechadaQ));
@@ -154,6 +192,7 @@ export function buildLemmaOptions(
         });
       }
       directIsNoun = kindToClass(direct.kindId) === 'noun';
+      directIsDeponent = direct.kindId === 'verb-deponent';
     }
   } catch {
     /* noop */
@@ -175,6 +214,9 @@ export function buildLemmaOptions(
         // M2-BUG-01..04: quando a palavra digitada é um substantivo puro, não
         // adicionar candidatos de irregulares que são verbos (palabra→palabrar).
         if (directIsNoun && a && isVerbKind(a.kindId)) continue;
+        if (lang === 'grc' && directIsDeponent && isKnownGrcDeponent(q) && a && a.kindId !== 'verb-deponent') {
+          continue;
+        }
         // Palavra de classe fechada (αὐτοῦ → αὐτός) não tem tabela no motor:
         // entra pela classe, para a busca direta não devolver "não identificado".
         const fechada = closedClassFor(lang as LangTab, l);
@@ -208,6 +250,9 @@ export function buildLemmaOptions(
     // M2-BUG-01..04: quando a palavra digitada é um substantivo puro, não
     // adicionar candidatos de reverso que são verbos (palabra→palabrar).
     if (directIsNoun && a && isVerbKind(a.kindId)) continue;
+    if (lang === 'grc' && directIsDeponent && isKnownGrcDeponent(q) && a && a.kindId !== 'verb-deponent') {
+      continue;
+    }
     if (!a || !a.tables.length || seen.has(keyOf(a.lemma))) continue;
     const hit = findCell(a.tables, q);
     if (!hit) continue;

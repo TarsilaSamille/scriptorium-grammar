@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'bun:test';
 import { findCell, buildLemmaOptions } from './morphologyLookup';
+import { loadMorphSync } from './adaptersSync';
+import { lemmaGloss } from './gloss/glossLookup';
 import type { FlatTable, NormAnalysis } from './analysis';
 
 /**
@@ -204,8 +206,17 @@ describe('buildLemmaOptions', () => {
   });
 
   it('língua sem reverso devolve só a opção direta', () => {
-    const analyze = analisador({ amo: { lemma: 'amar', tables: TABELAS } });
-    const opts = buildLemmaOptions(analyze, 'xx', 'amo');
+    const analyzeFn = analisador({ amo: { lemma: 'amar', tables: TABELAS } });
+    const opts = buildLemmaOptions(analyzeFn, 'xx', 'amo');
     expect(opts).toEqual([{ lemma: 'amar', kindLabel: 'Verbo', form: 'amo' }]);
+  });
+
+  it('depoente grego conhecido (παραγίνομαι) não inventa voz ativa *παραγίνω e tem glosa curada', () => {
+    const grc = loadMorphSync('grc');
+    const opts = buildLemmaOptions((w) => grc.analyze(w), 'grc', 'παραγίνομαι', undefined, undefined, grc.extraLemmas);
+    expect(opts.map((o) => o.lemma)).toContain('παραγίνομαι');
+    expect(opts.map((o) => o.lemma)).not.toContain('παραγίνω');
+    expect(opts[0]?.kindLabel).toBe('Verbo depoente');
+    expect(lemmaGloss('grc', 'παραγίνομαι', 'Português')).toBe('chegar, apresentar-se, comparecer');
   });
 });
