@@ -55,7 +55,7 @@ export const ENGLISH_KIND_LABEL: Record<EnglishKind, string> = {
   unknown: '—',
 };
 
-const PERSONS = ['I', 'you', 'he/she/it', 'we', 'you', 'they'];
+
 
 // Phrasal verbs frequentes na Bíblia (partícula muda o sentido).
 const PHRASAL: Record<string, string> = {

@@ -48,7 +48,7 @@ export const GERMAN_KIND_LABEL: Record<GermanKind, string> = {
   unknown: '—',
 };
 
-const PERSONS = ['ich', 'du', 'er/sie/es', 'wir', 'ihr', 'sie/Sie'];
+
 
 // Glossário PT dos verbos/substantivos mais frequentes na LUT.
 const DE_GLOSS: Record<string, string> = {

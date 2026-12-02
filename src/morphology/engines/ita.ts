@@ -46,7 +46,6 @@ export const ITALIAN_KIND_LABEL: Record<ItalianKind, string> = {
   unknown: '—',
 };
 
-const PERSONS = ['io', 'tu', 'lui/lei', 'noi', 'voi', 'loro'];
 
 // O italiano nomeia o modo "Subjuntivo (congiuntivo)": é o mesmo modo, com o
 // nome que o italiano usa. Fica local porque o texto NÃO é o do português.
