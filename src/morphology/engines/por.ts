@@ -781,7 +781,7 @@ function stemTables(display: string, stem: string, conj: string, spec: StemSpec)
     table(`Pretérito imperfeito — ${display}`, HEAD6, [['ativo', ...imp]], undefined, SEC_IND),
     table(
       `Futuro do presente / do pretérito — ${display}`,
-      ['tempo', ...PERSONS],
+      ['tempo', ...HEAD6.slice(1)],
       [
         ['fut. presente', ...fut],
         ['fut. pretérito', ...cond],
@@ -791,7 +791,7 @@ function stemTables(display: string, stem: string, conj: string, spec: StemSpec)
     ),
     table(
       `Subjuntivo — ${display}`,
-      ['modo', ...PERSONS],
+      ['modo', ...HEAD6.slice(1)],
       [
         ['presente', ...subj],
         ['imperfeito', ...impSubj],
@@ -884,7 +884,7 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
     table(`Pretérito imperfeito — ${display}`, HEAD6, [['ativo', ...imp]], undefined, SEC_IND),
     table(
       `Futuro do presente / do pretérito — ${display}`,
-      ['tempo', ...PERSONS],
+      ['tempo', ...HEAD6.slice(1)],
       [
         ['fut. presente', ...fut],
         ['fut. pretérito', ...cond],
@@ -894,7 +894,7 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
     ),
     table(
       `Subjuntivo — ${display}`,
-      ['modo', ...PERSONS],
+      ['modo', ...HEAD6.slice(1)],
       [
         ['presente', ...subj],
         ['imperfeito', ...impSubj],

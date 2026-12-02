@@ -418,7 +418,7 @@ function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec)
     table(`Pretérito imperfecto — ${display}`, HEAD6, [['ativo', ...imp]], undefined, SEC_IND),
     table(
       `Futuro / condicional — ${display}`,
-      ['tempo', ...PERSONS],
+      ['tempo', ...HEAD6.slice(1)],
       [
         ['futuro', ...fut],
         ['condicional', ...cond],
@@ -428,7 +428,7 @@ function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec)
     ),
     table(
       `Subjuntivo — ${display}`,
-      ['modo', ...PERSONS],
+      ['modo', ...HEAD6.slice(1)],
       [
         ['presente', ...subj],
         ['imperfecto (-ra)', ...impSubj],
