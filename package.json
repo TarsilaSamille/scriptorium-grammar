@@ -1,6 +1,6 @@
 {
   "name": "@tarsilasamille/scriptorium-grammar",
-  "version": "1.0.0",
+  "version": "2026.12.2",
   "description": "Motor morfológico unificado (TypeScript puro, sem DOM/React) usado por bible-reader-web e bible-app-mobile",
   "type": "module",
   "license": "MIT",
