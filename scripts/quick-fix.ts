@@ -289,7 +289,7 @@ function main(): void {
     };
     switch (arg) {
       case '--pos':
-        if (dictTarget && !argv[i + 1]?.includes('/')) {
+        if (dictTarget && !argv[i + 1]?.includes('=')) {
           dictFields.pos = next();
         } else {
           posFixes.push(next());
@@ -299,7 +299,7 @@ function main(): void {
         glossFixes.push(next());
         break;
       case '--translit':
-        if (dictTarget && !argv[i + 1]?.includes('/')) {
+        if (dictTarget && !argv[i + 1]?.includes('=')) {
           dictFields.translit = next();
         } else {
           translitFixes.push(next());
