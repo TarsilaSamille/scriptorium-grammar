@@ -1392,8 +1392,8 @@
         "id": "Tuhan"
       },
       "하시매": {
-        "pt": "fazendo; dizendo; quando",
-        "en": "making; saying; when"
+        "pt": "dizendo; ao fazer",
+        "en": "saying; when he did"
       },
       "사랑하다": {
         "pt": "amar",
@@ -2235,7 +2235,7 @@
         "id": "baik; indah"
       },
       "لِيَكُنْ": {
-        "pt": "que haja",
+        "pt": "haja; que haja",
         "en": "let there be"
       },
       "كَتَبْتَ": {
@@ -3715,8 +3715,8 @@
         "id": "berbicara"
       },
       "moved": {
-        "pt": "moveu",
-        "en": "moved"
+        "pt": "moveu; movia-se",
+        "en": "moved; hovered"
       },
       "create": {
         "pt": "criar",
@@ -4079,8 +4079,8 @@
         "id": "menjadi"
       },
       "era": {
-        "pt": "era — passado de ser",
-        "en": "was — past of ser"
+        "pt": "era (imperfeito de ser)",
+        "en": "was (past of to be)"
       },
       "prevalecer": {
         "pt": "prevalecer",
@@ -4589,8 +4589,8 @@
     },
     "heb": {
       "אֵת": {
-        "pt": "com; a (marcador de objeto direto)",
-        "en": "with; to (direct object marker)",
+        "pt": "(marcador de objeto direto)",
+        "en": "(direct object marker)",
         "es": "con; a (marcador de objeto direto)"
       },
       "כֻּלָּנוּ": {
@@ -5004,8 +5004,8 @@
         "en": "build"
       },
       "את": {
-        "pt": "marcador de objeto direto",
-        "en": "direct object marker"
+        "pt": "(marcador de objeto direto)",
+        "en": "(direct object marker)"
       },
       "אלהימה": {
         "pt": "Deus (plural de majestade)",
@@ -5014,6 +5014,10 @@
       "אלהימו": {
         "pt": "Deus (com sufixo pronominal)",
         "en": "God (with pronominal suffix)"
+      },
+      "אֶת": {
+        "pt": "(marcador de objeto direto)",
+        "en": "(direct object marker)"
       }
     },
     "fr": {
@@ -5030,8 +5034,8 @@
         "id": "telah menjadi (auxiliar)"
       },
       "créa": {
-        "pt": "criou",
-        "en": "created"
+        "pt": "criou (passado de créer)",
+        "en": "created (past of créer)"
       },
       "mouvait": {
         "pt": "movia",
@@ -5589,7 +5593,15 @@
     "id/katalah",
     "id/berkata",
     "bju/Takal",
-    "bju/takal"
+    "bju/takal",
+    "fr/créa",
+    "en/wise",
+    "en/moved",
+    "heb/אֵת",
+    "heb/אֶת",
+    "heb/את",
+    "ar/لِيَكُنْ",
+    "ko/하시매"
   ],
   "staticTranslit": {
     "ja": {
@@ -5689,7 +5701,9 @@
       "الكتاب": "al-kitābu",
       "كِتَابٌ": "kitābun",
       "الكلام": "al-kalām",
-      "كلام": "kalām"
+      "كلام": "kalām",
+      "كلمتان": "kalimatāni",
+      "كلمتين": "kalimatayni"
     },
     "grc": {
       "οὐκ": "ouk",

@@ -60,7 +60,7 @@ export const RAW: Record<string, Record<string, Gloss>> = {
     juan: { pt: 'Javé é gracioso', en: 'Yahweh is gracious' },
     llamar: { pt: 'chamar; llamarse = chamar-se', en: 'to call; llamarse = to be called' },
     llamaba: { pt: 'chamava', en: 'he called' },
-    era: { pt: 'era — passado de ser', en: 'was — past of ser' },
+    era: { pt: 'era (imperfeito de ser)', en: 'was (past of to be)' },
     ha: { pt: 'tem; há — auxiliar de haber', en: 'has; there is — auxiliary of haber' },
     enviado: { pt: 'enviado — particípio de enviar', en: 'sent — past participle of enviar' },
     lleno: { pt: 'cheio, pleno', en: 'full, filled' },
@@ -131,6 +131,7 @@ export const RAW: Record<string, Record<string, Gloss>> = {
     aimiez: { pt: 'amáveis', en: 'you loved' },
     être: { pt: 'ser; estar', en: 'to be' },
     affectionner: { pt: 'afeiçoar-se a, inclinar-se para', en: 'be fond of, set one’s mind on' },
+    'créa': { pt: 'criou (passado de créer)', en: 'created (past of créer)' },
   },
   it: {
     temere: { pt: 'temer', en: 'to fear' },
@@ -472,8 +473,9 @@ export const RAW: Record<string, Record<string, Gloss>> = {
     פנה: { pt: 'virar-se', en: 'turn' },
     זרע: { pt: 'semente', en: 'seed' },
     בני: { pt: 'construir', en: 'build' },
-    את: { pt: 'marcador de objeto direto', en: 'direct object marker' },
-    'אֵת': { pt: 'com; a (marcador de objeto direto)', en: 'with; to (direct object marker)' },
+    'את': { pt: '(marcador de objeto direto)', en: '(direct object marker)' },
+    'אֵת': { pt: '(marcador de objeto direto)', en: '(direct object marker)' },
+    'אֶת': { pt: '(marcador de objeto direto)', en: '(direct object marker)' },
   },
   ru: {
     бог: { pt: 'Deus', en: 'God' },
@@ -624,6 +626,7 @@ export const RAW: Record<string, Record<string, Gloss>> = {
     كثيرون: { pt: 'muitos', en: 'many' },
     'كَثِيرُونَ': { pt: 'muitos', en: 'many' },
     كثيرين: { pt: 'muitos (obl.)', en: 'many (obl.)' },
+    'لِيَكُنْ': { pt: 'haja; que haja', en: 'let there be' },
   },
   en: {
     create: { pt: 'criar', en: 'to create' },
@@ -717,6 +720,8 @@ export const RAW: Record<string, Record<string, Gloss>> = {
   for: { pt: 'pois, porque (conj.); para, por (prep.)', en: 'for — because (conj.); for (prep.)' },
   multitude: { pt: 'multidão, grande número', en: 'multitude, great number' },
   one: { pt: 'um — numeral cardinal', en: 'one — cardinal number' },
+    wise: { pt: 'sábio', en: 'wise' },
+    moved: { pt: 'moveu; movia-se', en: 'moved; hovered' },
   },
   id: {
     dan: { pt: 'e', en: 'and' },
@@ -1001,6 +1006,7 @@ export const RAW: Record<string, Record<string, Gloss>> = {
     학개: { pt: 'Ageu', en: 'Haggai' },
     스가랴: { pt: 'Zacarias', en: 'Zechariah' },
     말라기: { pt: 'Malaquias', en: 'Malachi' },
+    '하시매': { pt: 'dizendo; ao fazer', en: 'saying; when he did' },
   },
   zh: {
     創造: { pt: 'criar; criação', en: 'create; creation' },

@@ -120174,12 +120174,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "feminino",
-            "كلمة",
-            "كلمتان / كلمتين",
-            "كلمات",
-          ],
-          [
-            "vogais curtas (ex.)",
             "كَلِمَةٌ",
             "كَلِمَتَانِ / كَلِمَتَيْنِ",
             "كَلِمَاتٌ",

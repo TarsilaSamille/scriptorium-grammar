@@ -141,7 +141,7 @@ describe('auditoria KJV · João 1', () => {
 
 describe('auditoria RV1960 · João 1 (espanhol)', () => {
   const CLASS: Record<string, string | null> = {
-    principio: 'noun', juan: null, llamaba: null, era: null, ha: null,
+    principio: 'noun', juan: null, llamaba: null, era: 'verb', ha: null,
     enviado: 'adjective', lleno: 'adjective', no: 'adverb',
     él: 'pronoun', se: 'pronoun', el: 'article', un: 'article',
     en: 'preposition', del: 'preposition', y: 'conjunction',

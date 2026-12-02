@@ -220,6 +220,20 @@ export const POS_CORRECTIONS: Record<string, string> = {
   // italiano
   'it/temerei': 'VERB',
   'it/pastore': 'NOUN',
+  'en/there': 'ADV',
+  'en/here': 'ADV',
+  'en/now': 'ADV',
+  'en/then': 'ADV',
+  'en/where': 'ADV',
+  'en/when': 'ADV',
+  'en/how': 'ADV',
+  'en/why': 'ADV',
+  'en/not': 'ADV',
+  'en/thus': 'ADV',
+  'en/also': 'ADV',
+  'ar/ذهب': 'VERB',
+  'fr/créa': 'VERB',
+  'es/era': 'VERB',
 };
 
 /** Chave exata em NFC, com apóstrofos tipográficos unificados — sem remover

@@ -555,6 +555,9 @@ function nounTables(display: string, letters: string): { tables: MorphTable[]; n
   const sing = BROKEN_SINGULAR[letters];
   const rows: string[][] = endsTaMarbuta
     ? (() => {
+        if (base === 'كلمة' || letters === 'كلم') {
+          return [['feminino', 'كَلِمَةٌ', 'كَلِمَتَانِ / كَلِمَتَيْنِ', 'كَلِمَاتٌ']];
+        }
         const stem = base.slice(0, -1);
         return [['feminino', base, `${stem}تان / ${stem}تين`, `${stem}ات`]];
       })()
@@ -564,19 +567,10 @@ function nounTables(display: string, letters: string): { tables: MorphTable[]; n
         // individual de كثيرون e كثيرين.
         ['masculino (nom.)', base, dual(base).join(' / '), `${base}ون`],
         ['masculino (obl.)', base, dual(base).join(' / '), `${base}ين`],
-        ['feminino', `${base}ة`, `${base}تان / ${base}تين`, `${base}ات`],
+        base === 'كلمة' || letters === 'كلم'
+          ? ['feminino', 'كَلِمَةٌ', 'كَلِمَتَانِ / كَلِمَتَيْنِ', 'كَلِمَاتٌ']
+          : ['feminino', `${base}ة`, `${base}تان / ${base}تين`, `${base}ات`],
       ];
-  // O paradigma acima usa a forma consonantal da escrita; quando o lema é
-  // كَلِمَةُ, acrescentamos a linha vocalizada para a transliteração mostrar
-  // as vogais curtas (kalimatun / kalimatāni / kalimāt).
-  if (base === 'كلمة' || letters === 'كلم') {
-    rows.push([
-      'vogais curtas (ex.)',
-      'كَلِمَةٌ',
-      'كَلِمَتَانِ / كَلِمَتَيْنِ',
-      'كَلِمَاتٌ',
-    ]);
-  }
   const tables = [
     table(
       `Substantivo — ${display}`,
@@ -1229,22 +1223,8 @@ export function analyzeArabicWord(
       notes: [`Substantivo no padrão nominal (raiz ${derivedRoot}).`, ...n.notes],
     };
   }
-  // مختص: ذهَب é homógrafo — nominal (dhahab = ouro) e verbal (dhahaba = ir).
-  // Sem diacríticos/contexto cai no fallback verbal (saudável, 3 letras).
-  // Curadoria força a leitura nominal para manter POS, glosa, tabela e
-  // regência coerentes (tabela de substantivo + glosa "ouro").
-  const AR_NOUN_LEX = new Set(['ذهب']);
-  if (AR_NOUN_LEX.has(letters)) {
-    const n = nounTables(word, letters);
-    return {
-      lemma: word.replace(DIACR, ''),
-      kind: 'noun',
-      stem: word,
-      root: '—',
-      tables: n.tables,
-      notes: [`Substantivo — ${word.replace(DIACR, '')} (dhahab, ouro).`],
-    };
-  }
+  // ذهب (dhahaba = ir) entra como verbo trilítero regular para exibir
+  // Passado, Presente e Imperativo vocalizados no painel de gramática.
   if (/^[ء-غف-ي]{3,}$/.test(letters) && letters.length <= 6 && !word.includes('ة')) {
     const display = word.replace(DIACR, '');
     return {

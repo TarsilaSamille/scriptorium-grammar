@@ -10,7 +10,8 @@
     "build:bundle": "bun build src/runtime/bundleEntry.ts --target=browser --format=iife --minify --outfile=dist/grammar-engine.bundle.js",
     "check:bundle": "bun run scripts/check-bundle.ts",
     "export:data": "bun run scripts/export-data.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "quick-fix": "bun run scripts/quick-fix.ts"
   },
   "dependencies": {
     "pinyin-pro": "^3.29.2"
