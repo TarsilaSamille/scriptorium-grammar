@@ -295,6 +295,10 @@
     "porque": {
       "pt": "porque — conjunção",
       "en": "because — conjunction"
+    },
+    "amo": {
+      "pt": "amar (1ª sg do presente)",
+      "en": "I love (present of amar)"
     }
   },
   "fr": {
@@ -2369,6 +2373,10 @@
     "لِيَكُنْ": {
       "pt": "que haja",
       "en": "let there be"
+    },
+    "كَتَبْتِ": {
+      "pt": "tu escreveste (f)",
+      "en": "you wrote (f)"
     }
   },
   "en": {

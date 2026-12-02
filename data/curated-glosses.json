@@ -985,6 +985,18 @@
         "en": "say; speak; tell",
         "es": "decir; hablar",
         "id": "berkata; katakan"
+      },
+      "cipta": {
+        "pt": "criar",
+        "en": "create"
+      },
+      "mencipta": {
+        "pt": "cria; criar",
+        "en": "create; to create"
+      },
+      "tercipta": {
+        "pt": "foi criado; criado",
+        "en": "was created; created"
       }
     },
     "pt": {
@@ -1813,7 +1825,6 @@
       "يُضِيء": "yuḍīʾu",
       "يضيء": "yuḍīʾu",
       "كلمة": "kalimah",
-      "كَلِمَةٌ": "kalimatun",
       "كلمات": "kalimāt",
       "ذهب": "dhahab",
       "ذَهَبَ": "dhahaba",
@@ -1826,7 +1837,9 @@
       "كَتَبَتْ": "katabat",
       "كَتَبُوا": "katabū",
       "الكتاب": "al-kitābu",
-      "كِتَابٌ": "kitābun"
+      "كِتَابٌ": "kitābun",
+      "الكلام": "al-kalām",
+      "كلام": "kalām"
     },
     "grc": {
       "οὐκ": "ouk",
