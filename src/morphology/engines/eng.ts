@@ -814,7 +814,7 @@ function verbTables(
   return [
     table(
       `Simple present / past — ${display}`,
-      ['tempo', ...PERSONS],
+      ['tempo', ...HEAD6.slice(1)],
       [
         ['presente', ...presS],
         ['passado', ...pastS],
@@ -824,7 +824,7 @@ function verbTables(
     ),
     table(
       `Continuous — ${display}`,
-      ['tempo', ...PERSONS],
+      ['tempo', ...HEAD6.slice(1)],
       [
         ['pres. cont.', ...presCont],
         ['pass. cont.', ...pastCont],
@@ -834,7 +834,7 @@ function verbTables(
     ),
     table(
       `Perfect — ${display}`,
-      ['tempo', ...PERSONS],
+      ['tempo', ...HEAD6.slice(1)],
       [
         ['pres. perf.', ...presPerf],
         ['pass. perf.', ...pastPerf],

@@ -306,6 +306,40 @@ export function analyzeKoreanWord(input: string): KoreanAnalysis | null {
     };
   }
 
+  // Verbos existenciais 있다 / não-existenciais 없다: NÃO são partículas —
+  // conjugam como verbos descritivos (ex.: 있다 = estar, existir, ter).
+  // O branch da partícula (abaixo) não deve capturá-las.
+  if (word === '있다' || word === '없다') {
+    const negativo = word === '없다';
+    const raiz = word.slice(0, -1);
+    return {
+      lemma: word,
+      kind: 'verb',
+      gloss: negativo ? 'não existir; não haver; não ter' : 'estar; existir; ter',
+      tables: [
+        table(
+          `Verbo — ${word}`,
+          ['parte', 'forma', 'papel'],
+          [
+            ['forma completa', word, negativo ? 'não existir / não haver' : 'existir / estar / ter'],
+            ['raiz', raiz, 'tema existencial'],
+            ['presente polido', `${raiz}어요`, 'declarativo informal'],
+            ['passado', `${raiz}었다`, 'passado narrativo'],
+            ['futuro', `${raiz}겠다`, 'futuro / conjectura'],
+            ['negativo', `${word} 지 않다`, negativo ? 'forma negativa dupla (ênfase)' : 'não existir / não haver'],
+          ],
+          `있다 (itda) = estar, existir, ter; 없다 (eopda) = não existir, não haver, não ter. O negativo de 있다 é 없다.`,
+          'Verbo',
+        ),
+        conjugacaoCoreana(raiz, false),
+      ],
+      notes: [
+        `${word} (${transliterateKorean(word)}): verbo de existência${negativo ? ' (negativo)' : ''}.`,
+        'O coreano não flexiona o tema; o tempo vai na desinência colada.',
+      ],
+    };
+  }
+
   // Palavra solta que é partícula: mostrar a tabela toda, porque escolher a
   // partícula errada é o erro mais comum de quem está a começar.
   const part = soParticula(word);
@@ -453,7 +487,7 @@ export function analyzeKoreanWord(input: string): KoreanAnalysis | null {
       gloss: 'mau; maligno',
     };
   }
-  if (word.endsWith('하다') && word.length >= 4) {
+  if (word.endsWith('하다') && word.length >= 3) {
     const raiz = word.slice(0, -1);
     return {
       lemma: word,

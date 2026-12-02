@@ -677,7 +677,7 @@ const STEM: Record<string, StemSpec> = {
 function fullTables(display: string, s: FullIrreg): MorphTable[] {
   return buildFullVerbTables({
     display,
-    persons: PERSONS,
+    persons: HEAD6.slice(1),
     labels: {
       fut: 'Futuro do presente / do pretérito',
       subj: 'Subjuntivo',

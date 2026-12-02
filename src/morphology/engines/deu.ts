@@ -9,7 +9,7 @@
 // Fonte de referência/enriquecimento ao vivo: Wiktionary (sem chave).
 import { detectProperNoun } from '../properNouns';
 import { lazyLemmaIndex, lemmaOfForm } from '../fullIndex';
-import { table, properNounTable, NOTE_PROPER, SEC_IND, type MorphTable } from '../morph-common';
+import { table, properNounTable, NOTE_PROPER, SEC_IND, HEAD6, type MorphTable } from '../morph-common';
 import { wiktionaryUrl } from '../wiktionaryUrl';
 export type { MorphTable } from '../morph-common';
 
@@ -291,14 +291,14 @@ function fullTables(
   const tables: MorphTable[] = [
     table(
       `Presente (Präsens) — ${display}`,
-      ['', ...PERSONS],
+      ['', ...HEAD6.slice(1)],
       [['forma', ...pres.map(g)]],
       undefined,
       SEC_IND,
     ),
     table(
       `Pretérito (Präteritum) — ${display}`,
-      ['', ...PERSONS],
+      ['', ...HEAD6.slice(1)],
       [['forma', ...pret.map(g)]],
       undefined,
       SEC_IND,
@@ -326,7 +326,7 @@ function fullTables(
     ),
     table(
       `Conjuntivo I / II — ${display}`,
-      ['modo', ...PERSONS],
+      ['modo', ...HEAD6.slice(1)],
       [
         ['konj. I', ...pres.map((f) => g(f))],
         ['konj. II', ...k2],
@@ -357,14 +357,14 @@ const IRREGULARS: Record<string, IrregularEntry> = {
     tables: [
       table(
         'Presente (Präsens) — sein',
-        ['', ...PERSONS],
+        ['', ...HEAD6.slice(1)],
         [['forma', 'bin', 'bist', 'ist', 'sind', 'seid', 'sind']],
         undefined,
         SEC_IND,
       ),
       table(
         'Pretérito (Präteritum) — sein',
-        ['', ...PERSONS],
+        ['', ...HEAD6.slice(1)],
         [['forma', 'war', 'warst', 'war', 'waren', 'wart', 'waren']],
         undefined,
         SEC_IND,
@@ -381,7 +381,7 @@ const IRREGULARS: Record<string, IrregularEntry> = {
       ),
       table(
         'Conjuntivo — sein',
-        ['modo', ...PERSONS],
+        ['modo', ...HEAD6.slice(1)],
         [
           ['konj. I', 'sei', 'seiest', 'sei', 'seien', 'seiet', 'seien'],
           ['konj. II', 'wäre', 'wärest', 'wäre', 'wären', 'wäret', 'wären'],
@@ -408,14 +408,14 @@ const IRREGULARS: Record<string, IrregularEntry> = {
     tables: [
       table(
         'Presente (Präsens) — haben',
-        ['', ...PERSONS],
+        ['', ...HEAD6.slice(1)],
         [['forma', 'habe', 'hast', 'hat', 'haben', 'habt', 'haben']],
         undefined,
         SEC_IND,
       ),
       table(
         'Pretérito (Präteritum) — haben',
-        ['', ...PERSONS],
+        ['', ...HEAD6.slice(1)],
         [['forma', 'hatte', 'hattest', 'hatte', 'hatten', 'hattet', 'hatten']],
         undefined,
         SEC_IND,
@@ -432,7 +432,7 @@ const IRREGULARS: Record<string, IrregularEntry> = {
       ),
       table(
         'Conjuntivo — haben',
-        ['modo', ...PERSONS],
+        ['modo', ...HEAD6.slice(1)],
         [
           ['konj. I', 'habe', 'habest', 'habe', 'haben', 'habet', 'haben'],
           ['konj. II', 'hätte', 'hättest', 'hätte', 'hätten', 'hättet', 'hätten'],
@@ -459,14 +459,14 @@ const IRREGULARS: Record<string, IrregularEntry> = {
     tables: [
       table(
         'Presente (Präsens) — werden',
-        ['', ...PERSONS],
+        ['', ...HEAD6.slice(1)],
         [['forma', 'werde', 'wirst', 'wird', 'werden', 'werdet', 'werden']],
         undefined,
         SEC_IND,
       ),
       table(
         'Pretérito (Präteritum) — werden',
-        ['', ...PERSONS],
+        ['', ...HEAD6.slice(1)],
         [['forma', 'wurde', 'wurdest', 'wurde', 'wurden', 'wurdet', 'wurden']],
         undefined,
         SEC_IND,
@@ -483,7 +483,7 @@ const IRREGULARS: Record<string, IrregularEntry> = {
       ),
       table(
         'Conjuntivo — werden',
-        ['modo', ...PERSONS],
+        ['modo', ...HEAD6.slice(1)],
         [
           ['konj. I', 'werde', 'werdest', 'werde', 'werden', 'werdet', 'werden'],
           ['konj. II', 'würde', 'würdest', 'würde', 'würden', 'würdet', 'würden'],
@@ -516,14 +516,14 @@ const IRREGULARS: Record<string, IrregularEntry> = {
     tables: [
       table(
         'Presente (Präsens) — tun',
-        ['', ...PERSONS],
+        ['', ...HEAD6.slice(1)],
         [['forma', 'tue', 'tust', 'tut', 'tun', 'tut', 'tun']],
         undefined,
         SEC_IND,
       ),
       table(
         'Pretérito (Präteritum) — tun',
-        ['', ...PERSONS],
+        ['', ...HEAD6.slice(1)],
         [['forma', 'tat', 'tatest', 'tat', 'taten', 'tatet', 'taten']],
         undefined,
         SEC_IND,
@@ -540,7 +540,7 @@ const IRREGULARS: Record<string, IrregularEntry> = {
       ),
       table(
         'Conjuntivo — tun',
-        ['modo', ...PERSONS],
+        ['modo', ...HEAD6.slice(1)],
         [
           ['konj. I', 'tue', 'tuest', 'tue', 'tuen', 'tuet', 'tuen'],
           ['konj. II', 'täte', 'tätest', 'täte', 'täten', 'tätet', 'täten'],
@@ -626,14 +626,14 @@ function modalFull(inf: string): { tables: MorphTable[]; notes: string[] } {
     tables: [
       table(
         `Presente (Präsens) — ${inf}`,
-        ['', ...PERSONS],
+        ['', ...HEAD6.slice(1)],
         [['forma', ...pres]],
         undefined,
         SEC_IND,
       ),
       table(
         `Pretérito (Präteritum) — ${inf}`,
-        ['', ...PERSONS],
+        ['', ...HEAD6.slice(1)],
         [['forma', ...pret]],
         undefined,
         SEC_IND,
@@ -650,7 +650,7 @@ function modalFull(inf: string): { tables: MorphTable[]; notes: string[] } {
       ),
       table(
         `Conjuntivo I / II — ${inf}`,
-        ['modo', ...PERSONS],
+        ['modo', ...HEAD6.slice(1)],
         [
           ['konj. I', ...konj1],
           ['konj. II', ...konj2],

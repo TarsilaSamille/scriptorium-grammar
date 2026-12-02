@@ -314,7 +314,13 @@ function verbTables(display: string, inf: string): { tables: MorphTable[]; notes
     impSg = IMP_FIX[b] ?? (/[аеёиоуыэюя]$/.test(b) ? p1.slice(0, -3) + 'й' : p1.slice(0, -3) + 'и');
   } else impSg = p1;
   const imperative = [`${impSg}`, `${impSg}те`];
-  const perfective = /^(по|про|с|на|за|при|у|в|вы|пере|до|о|от|под|раз|воз|ис|пре)/.test(inf);
+  // Prefixos como в-, вы-, вз- existem, mas verbos como верить / видеть /
+  // велить NÃO são prefixados: são imperfectivos simples (o в- é parte da raiz).
+  // Sem esta exceção eles ganhavam o título errado "Presente (= futuro)".
+  const IMPERFECTIVE_PREFIX_LOOKALIKES = new Set(['верить', 'видеть', 'велить', 'вещать', 'вляться']);
+  const perfective =
+    /^(по|про|с|на|за|при|у|в|вы|пере|до|о|от|под|раз|воз|ис|пре)/.test(inf) &&
+    !IMPERFECTIVE_PREFIX_LOOKALIKES.has(inf);
   if (perfective)
     notes.push(
       'Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.',

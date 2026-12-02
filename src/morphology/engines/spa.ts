@@ -571,7 +571,7 @@ const FULL_IRREG: Record<
 function fullIrregTables(display: string, s: (typeof FULL_IRREG)['ser']): MorphTable[] {
   return buildFullVerbTables({
     display,
-    persons: PERSONS,
+    persons: HEAD6.slice(1),
     labels: {
       fut: 'Futuro / condicional',
       subj: 'Subjuntivo',

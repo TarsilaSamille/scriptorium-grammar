@@ -375,7 +375,7 @@ const STEM: Record<string, StemSpec> = {
 function fullTables(display: string, s: FullIrreg): MorphTable[] {
   return buildFullVerbTables({
     display,
-    persons: PERSONS,
+    persons: HEAD6.slice(1),
     labels: {
       fut: 'Futuro / condizionale',
       subj: 'Congiuntivo',
@@ -424,7 +424,7 @@ function stemTables(display: string, spec: StemSpec): MorphTable[] {
     table(`Passato remoto — ${display}`, HEAD6, [['ativo', ...pret]], undefined, SEC_IND),
     table(
       `Futuro / condizionale — ${display}`,
-      ['tempo', ...PERSONS],
+      ['tempo', ...HEAD6.slice(1)],
       [
         ['futuro', ...fut],
         ['condizionale', ...cond],
@@ -434,7 +434,7 @@ function stemTables(display: string, spec: StemSpec): MorphTable[] {
     ),
     table(
       `Congiuntivo — ${display}`,
-      ['modo', ...PERSONS],
+      ['modo', ...HEAD6.slice(1)],
       [
         ['presente', ...subj],
         ['imperfetto', ...impSubj],
@@ -493,7 +493,7 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
     table(`Passato remoto — ${display}`, HEAD6, [['ativo', ...pret]], undefined, SEC_IND),
     table(
       `Futuro / condizionale — ${display}`,
-      ['tempo', ...PERSONS],
+      ['tempo', ...HEAD6.slice(1)],
       [
         ['futuro', ...fut],
         ['condizionale', ...cond],
@@ -503,7 +503,7 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
     ),
     table(
       `Congiuntivo — ${display}`,
-      ['modo', ...PERSONS],
+      ['modo', ...HEAD6.slice(1)],
       [
         ['presente', ...subj],
         ['imperfetto', ...impSubj],
@@ -528,7 +528,12 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
 
 function nounTables(word: string): { tables: MorphTable[]; notes: string[] } {
   const low = word.toLowerCase();
+  // Substantivos femininos conhecidos que terminam em -e (sem sufixo feminino
+  // óbvio): o padrão genérico não os classifica, então abriam o gênero
+  // "masculino / feminino (ver dicionário)". luz (la luce) é o caso reportado.
+  const FEM_NOUNS_E = new Set(['luce', 'fede', 'croce', 'notte', 'pace', 'morte', 'vita', 'carne', 'chiave', 'nave']);
   let gender = 'masculino / feminino (ver dicionário)';
+  if (FEM_NOUNS_E.has(low)) gender = 'feminino (provável)';
   if (/(o|ore|iere|ale|ore)$/.test(low)) gender = 'masculino (provável)';
   if (/(a|zione|sione|tà|tù|ice|ie)$/.test(low)) gender = 'feminino (provável)';
   let plural = word + 'i';

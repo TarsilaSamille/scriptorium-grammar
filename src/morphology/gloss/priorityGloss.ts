@@ -27,6 +27,11 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss & { es?: string
     pastor: { pt: 'pastor', en: 'shepherd' },
     amo: { pt: 'amar (1ª sg do presente)', en: 'I love (present of amar)', es: 'amar (1.ª sg del presente)', id: 'aku mencintai' },
     amas: { pt: 'amar (2ª sg do presente)', en: 'you love (present of amar)', es: 'amar (2.ª sg del presente)', id: 'engkau mencintai' },
+    amó: { pt: 'amar (3ª sg do pretérito)', en: 'he/she loved (preterite of amar)', es: 'amar (3.ª sg del pretérito simple)' },
+    amaste: { pt: 'amar (2ª sg do pretérito)', en: 'you loved (preterite of amar)', es: 'amar (2.ª sg del pretérito simple)' },
+    amamos: { pt: 'amar (1ª pl do pretérito)', en: 'we loved (preterite of amar)', es: 'amar (1.ª pl del pretérito simple)' },
+    amasteis: { pt: 'amar (2ª pl do pretérito)', en: 'you loved (preterite of amar)', es: 'amar (2.ª pl del pretérito simple)' },
+    amaron: { pt: 'amar (3ª pl do pretérito)', en: 'they loved (preterite of amar)', es: 'amar (3.ª pl del pretérito simple)' },
   },
   en: {
     created: { pt: 'criar (passado de create); criado', en: 'created — past of create' },
@@ -60,6 +65,8 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss & { es?: string
   },
   ar: {
     'كَتَبْتَ': { pt: 'tu escreveste', en: 'you wrote' },
+    'كَتَبْتُ': { pt: 'eu escrevi', en: 'I wrote' },
+    'كَتَبَتْ': { pt: 'ela escreveu', en: 'she wrote' },
     كثير: { pt: 'muito; muitos', en: 'many; much' },
     كثيرون: { pt: 'muitos', en: 'many' },
     كثيرين: { pt: 'muitos (obl.)', en: 'many (obl.)' },
@@ -158,7 +165,9 @@ export function priorityLemmaGloss(
   if (!map) return null;
   const exact = EXACT[lang];
   const g =
-    (lang === 'heb' ? exact?.get(exactKey(lang, lemma)) ?? exact?.get(exactKey(lang, surface)) : undefined) ??
+    (lang === 'heb' || lang === 'ar'
+      ? exact?.get(exactKey(lang, lemma)) ?? exact?.get(exactKey(lang, surface))
+      : undefined) ??
     map.get(normKey(lemma)) ??
     map.get(normKey(surface));
   if (!g) return null;

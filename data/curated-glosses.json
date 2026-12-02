@@ -829,6 +829,11 @@
         "en": "in; within",
         "es": "en; dentro de"
       },
+      "ذهب": {
+        "pt": "ouro",
+        "en": "gold",
+        "es": "oro"
+      },
       "وَخَالِيَةً": {
         "pt": "vazio; deserto",
         "en": "empty; void",
@@ -1588,6 +1593,7 @@
     "ar/كَثِيرٍ",
     "ar/كثيرون",
     "ar/كَثِيرُونَ",
+    "ar/ذهب",
     "ja/耐える",
     "ja/いつまでも",
     "id/tiba-tiba",
@@ -1640,6 +1646,9 @@
     "id/mengasihi",
     "id/kata",
     "id/kami",
+    "id/cipta",
+    "id/mencipta",
+    "id/tercipta",
     "heb/כָּתְבוּ",
     "heb/כָּתְבָה",
     "heb/כתבו",
@@ -1802,7 +1811,22 @@
       "أَضَاءَ": "aḍāʾa",
       "الْكَلِمَة": "al-kalimatu",
       "يُضِيء": "yuḍīʾu",
-      "يضيء": "yuḍīʾu"
+      "يضيء": "yuḍīʾu",
+      "كلمة": "kalimah",
+      "كَلِمَةٌ": "kalimatun",
+      "كلمات": "kalimāt",
+      "ذهب": "dhahab",
+      "ذَهَبَ": "dhahaba",
+      "ذهبون": "dhahabūn",
+      "ذهبان": "dhahabān",
+      "كتب": "kataba",
+      "كَتَبَ": "kataba",
+      "كَتَبْتَ": "katabta",
+      "كَتَبْتُ": "katabtu",
+      "كَتَبَتْ": "katabat",
+      "كَتَبُوا": "katabū",
+      "الكتاب": "al-kitābu",
+      "كِتَابٌ": "kitābun"
     },
     "grc": {
       "οὐκ": "ouk",
@@ -1812,7 +1836,8 @@
       "안에": "ane",
       "창조하다": "changjohada",
       "하나님이": "Hananim",
-      "하나님": "Hananim"
+      "하나님": "Hananim",
+      "있다": "itda"
     },
     "heb": {
       "אֵת": "et",
@@ -2113,6 +2138,18 @@
       "kami": {
         "pt": "nós (excl.)",
         "en": "we (excl.)"
+      },
+      "cipta": {
+        "pt": "criar",
+        "en": "create"
+      },
+      "mencipta": {
+        "pt": "cria; criar",
+        "en": "create; to create"
+      },
+      "tercipta": {
+        "pt": "foi criado; criado",
+        "en": "was created; created"
       }
     },
     "zh": {
