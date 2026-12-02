@@ -1229,6 +1229,22 @@ export function analyzeArabicWord(
       notes: [`Substantivo no padrão nominal (raiz ${derivedRoot}).`, ...n.notes],
     };
   }
+  // مختص: ذهَب é homógrafo — nominal (dhahab = ouro) e verbal (dhahaba = ir).
+  // Sem diacríticos/contexto cai no fallback verbal (saudável, 3 letras).
+  // Curadoria força a leitura nominal para manter POS, glosa, tabela e
+  // regência coerentes (tabela de substantivo + glosa "ouro").
+  const AR_NOUN_LEX = new Set(['ذهب']);
+  if (AR_NOUN_LEX.has(letters)) {
+    const n = nounTables(word, letters);
+    return {
+      lemma: word.replace(DIACR, ''),
+      kind: 'noun',
+      stem: word,
+      root: '—',
+      tables: n.tables,
+      notes: [`Substantivo — ${word.replace(DIACR, '')} (dhahab, ouro).`],
+    };
+  }
   if (/^[ء-غف-ي]{3,}$/.test(letters) && letters.length <= 6 && !word.includes('ة')) {
     const display = word.replace(DIACR, '');
     return {
