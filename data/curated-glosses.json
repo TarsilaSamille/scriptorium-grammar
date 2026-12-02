@@ -3508,8 +3508,8 @@
     },
     "en": {
       "comprehended": {
-        "pt": "compreendeu; compreender",
-        "en": "comprehended; understood",
+        "pt": "compreender; entender",
+        "en": "comprehend; understand",
         "es": "comprender; entender",
         "id": "memahami; mengerti"
       },
@@ -3559,8 +3559,8 @@
         "id": "gelap"
       },
       "and": {
-        "pt": "e — conjunção aditiva",
-        "en": "and — coordinating conjunction",
+        "pt": "e; também",
+        "en": "and; also; together with",
         "es": "y; también",
         "id": "dan; juga"
       },
@@ -4616,14 +4616,14 @@
         "id": "memberi; untuk memberikan"
       },
       "שָׂמִים": {
-        "pt": "pondo; colocando",
-        "en": "putting; laying",
+        "pt": "céus",
+        "en": "heavens; skies",
         "es": "cielos",
         "id": "langit; langit-langit"
       },
       "שָׂמִים": {
-        "pt": "pondo; colocando",
-        "en": "putting; laying",
+        "pt": "céus",
+        "en": "heavens; skies",
         "es": "cielos",
         "id": "langit; langit-langit"
       },
