@@ -545,7 +545,7 @@ const ADVERBS = new Set([
   'carnally',
 ]);
 
-// Adjetivos básicos que caíam no fallback de substantivo ("true" → "trues").
+// Adjetivos básicos que caíam no fallback de substantivo ("true" → "trues") ou "Sem classe" ("wise").
 const ADJECTIVES = new Set([
   'true',
   'good',
@@ -581,8 +581,90 @@ const ADJECTIVES = new Set([
   'faithful',
   'merciful',
   'gracious',
-  'faithful',
+  'wise',
+  'foolish',
+  'mighty',
+  'humble',
+  'pure',
+  'worthy',
+  'unworthy',
+  'blessed',
+  'cursed',
+  'strong',
+  'weak',
+  'rich',
+  'poor',
+  'dark',
+  'bright',
+  'heavy',
+  'deep',
+  'wide',
+  'narrow',
+  'false',
+  'evil',
+  'just',
+  'unjust',
+  'glad',
+  'sad',
+  'angry',
+  'afraid',
+  'ashamed',
+  'guilty',
+  'innocent',
+  'free',
+  'naked',
+  'hungry',
+  'thirsty',
+  'weary',
+  'safe',
+  'sweet',
+  'bitter',
+  'dry',
+  'wet',
+  'hot',
+  'cold',
+  'white',
+  'black',
+  'red',
+  'golden',
+  'meek',
+  'gentle',
+  'kind',
+  'proud',
+  'lowly',
+  'bold',
+  'straight',
+  'crooked',
+  'almighty',
+  'everlasting',
+  'alive',
+  'silent',
+  'secret',
+  'open',
 ]);
+
+const IRREG_PLURAL_TO_SINGULAR: Record<string, string> = {
+  men: 'man',
+  women: 'woman',
+  children: 'child',
+  feet: 'foot',
+  teeth: 'tooth',
+  brethren: 'brother',
+  oxen: 'ox',
+  mice: 'mouse',
+  geese: 'goose',
+  wives: 'wife',
+  lives: 'life',
+  loaves: 'loaf',
+  wolves: 'wolf',
+  thieves: 'thief',
+  calves: 'calf',
+  knives: 'knife',
+  leaves: 'leaf',
+  selves: 'self',
+  sheaves: 'sheaf',
+  halves: 'half',
+};
 
 function modalTables(word: string): MorphTable[] {
   const past =
@@ -1385,6 +1467,18 @@ const LEXICALIZED_ING_NOUNS = new Set([
       conj: '—',
       tables: verbTables(word, word, pastOf(word), pastOf(word), false),
       notes: [...dual, 'Verbo regular (forma base).'],
+    };
+  }
+  if (IRREG_PLURAL_TO_SINGULAR[word]) {
+    const sing = IRREG_PLURAL_TO_SINGULAR[word];
+    const n = nounTables(sing);
+    return {
+      lemma: sing,
+      kind: 'noun',
+      stem: sing,
+      conj: '—',
+      tables: n.tables,
+      notes: [`Forma plural irregular de ${sing}.`, ...n.notes],
     };
   }
   if (posHint === 'noun' || KNOWN_NOUNS.has(word)) {

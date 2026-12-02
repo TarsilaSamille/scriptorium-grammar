@@ -129795,27 +129795,36 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "unknown",
-    "kindLabel": "—",
+    "kindId": "adjective",
+    "kindLabel": "Adjetivo",
     "lemma": "deep",
     "notes": [
-      "Sem classificação segura: o motor não infere classe nem plural.",
+      "Adjetivo: admite grau comparativo e superlativo.",
     ],
     "tables": [
       {
-        "caption": "Forma não analisada",
+        "caption": "Adjetivo — deep",
         "head": [
+          "grau",
           "forma",
-          "situação",
         ],
-        "note": "Forma fora do léxico: nenhuma flexão foi inferida. Consulte o contexto do versículo.",
+        "note": "Monossílabos e dissílabos curtos: -er/-est; polissílabos: more/most.",
         "rows": [
           [
+            "positivo",
             "deep",
-            "sem classificação segura no léxico local — não gerar plural",
+          ],
+          [
+            "comparativo",
+            "deeper / more deep",
+          ],
+          [
+            "superlativo",
+            "the deepest / the most deep",
           ],
         ],
-        "section": "Sem classe",
+        "section": "Adjetivo",
+        "wordClass": "adjective",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/deep#English",
@@ -130021,27 +130030,36 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "unknown",
-    "kindLabel": "—",
+    "kindId": "adjective",
+    "kindLabel": "Adjetivo",
     "lemma": "dry",
     "notes": [
-      "Sem classificação segura: o motor não infere classe nem plural.",
+      "Adjetivo: admite grau comparativo e superlativo.",
     ],
     "tables": [
       {
-        "caption": "Forma não analisada",
+        "caption": "Adjetivo — dry",
         "head": [
+          "grau",
           "forma",
-          "situação",
         ],
-        "note": "Forma fora do léxico: nenhuma flexão foi inferida. Consulte o contexto do versículo.",
+        "note": "Monossílabos e dissílabos curtos: -er/-est; polissílabos: more/most.",
         "rows": [
           [
+            "positivo",
             "dry",
-            "sem classificação segura no léxico local — não gerar plural",
+          ],
+          [
+            "comparativo",
+            "drier / more dry",
+          ],
+          [
+            "superlativo",
+            "the driest / the most dry",
           ],
         ],
-        "section": "Sem classe",
+        "section": "Adjetivo",
+        "wordClass": "adjective",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/dry#English",
@@ -131927,27 +131945,36 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "unknown",
-    "kindLabel": "—",
+    "kindId": "adjective",
+    "kindLabel": "Adjetivo",
     "lemma": "kind",
     "notes": [
-      "Sem classificação segura: o motor não infere classe nem plural.",
+      "Adjetivo: admite grau comparativo e superlativo.",
     ],
     "tables": [
       {
-        "caption": "Forma não analisada",
+        "caption": "Adjetivo — kind",
         "head": [
+          "grau",
           "forma",
-          "situação",
         ],
-        "note": "Forma fora do léxico: nenhuma flexão foi inferida. Consulte o contexto do versículo.",
+        "note": "Monossílabos e dissílabos curtos: -er/-est; polissílabos: more/most.",
         "rows": [
           [
+            "positivo",
             "kind",
-            "sem classificação segura no léxico local — não gerar plural",
+          ],
+          [
+            "comparativo",
+            "kinder / more kind",
+          ],
+          [
+            "superlativo",
+            "the kindest / the most kind",
           ],
         ],
-        "section": "Sem classe",
+        "section": "Adjetivo",
+        "wordClass": "adjective",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/kind#English",
