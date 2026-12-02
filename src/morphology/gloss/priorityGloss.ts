@@ -32,11 +32,15 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss & { es?: string
     amamos: { pt: 'amar (1ª pl do pretérito)', en: 'we loved (preterite of amar)', es: 'amar (1.ª pl del pretérito simple)' },
     amasteis: { pt: 'amar (2ª pl do pretérito)', en: 'you loved (preterite of amar)', es: 'amar (2.ª pl del pretérito simple)' },
     amaron: { pt: 'amar (3ª pl do pretérito)', en: 'they loved (preterite of amar)', es: 'amar (3.ª pl del pretérito simple)' },
+    era: { pt: 'era — passado de ser', en: 'was — past of ser' },
   },
   en: {
     created: { pt: 'criar (passado de create); criado', en: 'created — past of create' },
+    moved: { pt: 'moveu', en: 'moved' },
   },
   fr: {
+    crééa: { pt: 'criou', en: 'created' },
+    mouvait: { pt: 'movia', en: 'moved' },
     est: { pt: 'é; está (être)', en: 'is (être)' },
     sont: { pt: 'são; estão (être)', en: 'are (être)' },
     sommes: { pt: 'somos; estamos (être)', en: 'are — 1st pl. (être)' },
@@ -66,12 +70,15 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss & { es?: string
   ar: {
     'كَتَبْتَ': { pt: 'tu escreveste', en: 'you wrote' },
     'كَتَبْتُ': { pt: 'eu escrevi', en: 'I wrote' },
+    'كَتَبْتِ': { pt: 'tu escreveste (f)', en: 'you wrote (feminine)' },
     'كَتَبَتْ': { pt: 'ela escreveu', en: 'she wrote' },
+    'لِيَكُنْ': { pt: 'que haja', 'en': 'let there be' },
     كثير: { pt: 'muito; muitos', en: 'many; much' },
     كثيرون: { pt: 'muitos', en: 'many' },
     كثيرين: { pt: 'muitos (obl.)', en: 'many (obl.)' },
   },
   ko: {
+    하시매: { pt: 'fazendo; dizendo; quando', en: 'making; saying; when' },
     서다: { pt: 'ficar firme; estar de pé', en: 'stand; stand firm' },
     서기: { pt: 'ficar firme; estar de pé', en: 'standing; stand firm' },
     입다: { pt: 'vestir; pôr; revestir-se', en: 'put on; wear' },
@@ -85,6 +92,9 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss & { es?: string
   },
   id: {
     'tiba-tiba': { pt: 'de repente; subitamente', en: 'suddenly' },
+    cipta: { pt: 'criar', en: 'create' },
+    mencipta: { pt: 'cria; criar', en: 'create; to create' },
+    tercipta: { pt: 'foi criado; criado', en: 'was created; created' },
     // O verbete do dicionário traz a glosa em inglês; a Gramática em pt não
     // pode herdar "to love"/"word; say"/"we; us (excl.)".
     mengasihi: { pt: 'amar; amar muito', en: 'to love' },
@@ -94,6 +104,8 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss & { es?: string
   // Ml 2:2 — scriptorium-grammar@9d9c19d. A ordem das chaves preserva
   // שָׂמִים (participio de שׂים) distinto de שָׁמַיִם (céus).
   heb: {
+    'אֵת': { pt: 'marcador de objeto direto', en: 'direct object marker' },
+    'בראשית': { pt: 'no princípio', en: 'in the beginning' },
     'לָתֵת': { pt: 'dar; para dar', en: 'giving; to give' },
     'לָתֶת': { pt: 'dar; para dar', en: 'giving; to give' },
     'שָׂמִים': { pt: 'pondo; colocando', en: 'putting; laying' },
