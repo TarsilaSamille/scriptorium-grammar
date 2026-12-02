@@ -61,7 +61,7 @@ export const PORTUGUESE_KIND_LABEL: Record<PortugueseKind, string> = {
   unknown: '—',
 };
 
-const PERSONS = ['eu', 'tu', 'ele/ela', 'nós', 'vós', 'eles/elas'];
+
 
 interface FullIrreg {
   label: string;

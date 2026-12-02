@@ -53,7 +53,7 @@ export const SPANISH_KIND_LABEL: Record<SpanishKind, string> = {
   unknown: '—',
 };
 
-const PERSONS = ['yo', 'tú', 'él/ella/Ud.', 'nosotros', 'vosotros', 'ellos/Uds.'];
+
 
 // Infinitivos frequentes fora do grupo de irregulares, mas cujas formas
 // flexionadas aparecem no texto (cumpliese → cumplir).
