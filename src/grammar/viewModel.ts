@@ -14,7 +14,6 @@ import {
 } from '../morphology/resolve';
 import { localizePos } from '../dictionary/pos';
 import { classById, classLabel, isClosedClass, type WordClassId } from '../morphology/wordClasses';
-import { canonicalSurfaceKey } from '../utils/diacriticPolicy';
 import type { Lang } from '../i18n';
 
 export interface PosChipOption {
@@ -178,10 +177,6 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
 
   const engineClass = kindToClass(analysis?.kindId);
   const targetSurface = analysis?.lemma ?? lemma;
-  const inflectedVerbFromEngine =
-    engineClass === 'verb' &&
-    analysis?.lemma &&
-    canonicalSurfaceKey(tab, analysis.lemma) !== canonicalSurfaceKey(tab, lemma);
 
   // 1. Uma única `activeClass` decide cabeçalho, tabelas, notas e ocorrências.
   let activeClass: WordClassId | 'proper' | null = null;
