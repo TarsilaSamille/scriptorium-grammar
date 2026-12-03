@@ -144,4 +144,20 @@ describe('QA Módulo 2 · motor', () => {
     expect(priorityLemmaGloss('ar', 'كَتَبْتَ', '', 'pt')).toBe('tu escreveste');
     expect(priorityLemmaGloss('ru', 'верили', '', 'pt')).toContain('creram');
   });
+
+  it('ar/ذهب: paradigma com fatha (يَذْهَبُ / اِذْهَبْ / ذَهَاب) e leitura nominal por posHint', async () => {
+    const ar = await loadMorph('ar');
+    const a = ar.analyze('ذهب');
+    const forms = a?.tables.flatMap((t) => t.rows.flat()) ?? [];
+    for (const form of ['يَذْهَبُ', 'أَذْهَبُ', 'اِذْهَبْ', 'ذَهَاب']) {
+      expect(forms, form).toContain(form);
+    }
+    for (const wrong of ['يَذْهُبُ', 'أَذْهُبُ', 'اُذْهُبْ', 'ذَهْب']) {
+      expect(forms, wrong).not.toContain(wrong);
+    }
+    expect(a?.kindId).toBe('verb');
+    // O substantivo "ouro" é homógrafo: com posHint NOUN o motor não pode
+    // empurrar a ocorrência para o paradigma verbal.
+    expect(ar.analyze('ذهب', { posHint: 'noun' })?.kindId).toBe('noun');
+  });
 });

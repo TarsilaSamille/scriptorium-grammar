@@ -2148,7 +2148,7 @@
       "ذهب": {
         "pt": "ir",
         "en": "go",
-        "es": "oro"
+        "es": "ir"
       },
       "وَخَالِيَةً": {
         "pt": "vazio; deserto",
@@ -4078,10 +4078,6 @@
         "es": "ser — verbo de enlace; existir",
         "id": "menjadi"
       },
-      "era": {
-        "pt": "era (imperfeito de ser)",
-        "en": "was (past of to be)"
-      },
       "prevalecer": {
         "pt": "prevalecer",
         "en": "prevail",
@@ -5688,10 +5684,10 @@
       "يضيء": "yuḍīʾu",
       "كلمة": "kalimah",
       "كلمات": "kalimāt",
-      "ذهب": "dhahab",
+      "ذهب": "dhahaba",
       "ذَهَبَ": "dhahaba",
-      "ذهبون": "dhahabūn",
-      "ذهبان": "dhahabān",
+      "ذهبون": "dhahabū",
+      "ذهبان": "dhahabā",
       "كتب": "kataba",
       "كَتَبَ": "kataba",
       "كَتَبْتَ": "katabta",
@@ -5854,11 +5850,6 @@
         "lemma": "ser",
         "translit": "ser",
         "word": "ser"
-      },
-      {
-        "lemma": "era",
-        "translit": "era",
-        "word": "era"
       }
     ],
     "en": [

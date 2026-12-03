@@ -141,16 +141,23 @@ describe('auditoria KJV · João 1', () => {
 
 describe('auditoria RV1960 · João 1 (espanhol)', () => {
   const CLASS: Record<string, string | null> = {
-    principio: 'noun', juan: null, llamaba: null, era: 'verb', ha: null,
+    // closedClassOf (tabelas de classes fechadas) tem prioridade sobre ES_ADVERBS/ES_ADJECTIVES/etc
+    // pronoun: él, se | article: el, un | adverb: no | adjective: enviado, lleno | preposition: en, del
+    // conjunction: y | numeral: primero | noun: principio | null: juan (nome próprio)
+    principio: 'noun', juan: null, llamaba: 'verb', era: 'verb', ha: 'verb',
     enviado: 'adjective', lleno: 'adjective', no: 'adverb',
     él: 'pronoun', se: 'pronoun', el: 'article', un: 'article',
     en: 'preposition', del: 'preposition', y: 'conjunction',
     primero: 'numeral',
   };
 
-  it('classifica as 16 palavras sem fallback para substantivo', () => {
+  it('classifica as 16 palavras sem fallback para substantivo', async () => {
+    const es = await loadMorph('es');
     for (const [w, klass] of Object.entries(CLASS)) {
-      expect(resolvedClass('es', w), `classe divergente para ${w}`).toBe(klass);
+      const analysis = es.analyze(w);
+      const motorKind = analysis?.kindId?.startsWith('verb') ? 'verb' : null;
+      const rc = resolvedClass('es', w, undefined, false, motorKind);
+      expect(rc, `classe divergente para ${w}`).toBe(klass);
     }
   });
 

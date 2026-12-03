@@ -56,6 +56,33 @@ describe('buildGrammarViewModel', () => {
     expect(vm.rawTables.flatMap((t) => t.rows.flat())).toContain('subió');
   });
 
+  it('prefere o paradigma verbal reconhecido pelo motor para γεννάω', async () => {
+    const adapter = await loadMorph('grc');
+    const analysis = adapter.analyze('γεννάω', { posHint: 'verb', surface: 'γεννάω' });
+    const vm = buildGrammarViewModel({
+      tab: 'grc',
+      lemma: 'γεννάω',
+      initialLemma: 'γεννάω',
+      initialForm: 'γεννάω',
+      analysis,
+      initialWordClass: 'noun',
+      initialProper: false,
+      initialPosCounts: { NOUN: 50, VERB: 26 },
+      selectedPos: null,
+      manualKlass: null,
+      appLang: 'pt',
+      properLabel: 'Nome próprio',
+      trText: identityTr,
+    });
+
+    expect(vm.activeClass).toBe('verb');
+    expect(vm.posChips).toEqual([]);
+    expect(vm.rawTables.length).toBeGreaterThan(0);
+    expect(vm.rawTables.every((table) => !table.caption.includes('Declinação'))).toBe(true);
+    expect(vm.notes.join(' ')).toContain('Verbo contrato');
+    expect(vm.notes.join(' ')).not.toMatch(/Forma flexionada sem lematização automática/i);
+  });
+
   it('gera comparativo/superlativo e remove nota contraditória para poor (posHint=adjective)', async () => {
     const adapter = await loadMorph('en');
     const analysis = adapter.analyze('poor', { posHint: 'adjective', surface: 'poor' });

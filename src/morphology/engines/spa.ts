@@ -801,31 +801,31 @@ function analyzeSpanishWordImpl(
         conj: '—',
       });
     }
-  // Formas flexionadas de verbo (presente 3ª sg -e/-a, etc.) antes do fallback substantivo
-  // Ex.: resplandece (resplandecer), compreende (compreender)
+  // Formas flexionadas de verbo (presente 3ª sg -e/-a, pretérito imperfecto -aba/-ía, etc.)
+  // antes do fallback substantivo. Ex.: resplandece (resplandecer), compreende (compreender),
+  // llamaba (llamar), vivía (vivir).
   const conjVerbMatch = word.match(
-    /^(.*?)(iésemos|ieseis|iesen|iese|ieses|amos|emos|imos|áis|éis|is|an|en|on|as|es|a|e|o)$/,
+    /^(.*?)(iésemos|ieseis|iesen|iese|ieses|ábamos|abais|aban|abas|aba|íamos|íais|ían|ías|ía|amos|emos|imos|áis|éis|is|an|en|on|as|es|a|e|o)$/,
   );
   if (conjVerbMatch && conjVerbMatch[1].length >= 3) {
     const stem = conjVerbMatch[1];
-    // Verificar se stem+ar/er/ir é um verbo conhecido
+    // Verificar se stem+ar/er/ir é um verbo conhecido (irregular/ditongante)
+    // ou um verbo regular ATTESTADO no índice de verbos (evita falsos positivos
+    // como "palabra" -> "palabrar").
     for (const ending of ['ar', 'er', 'ir']) {
       const infinitive = stem + ending;
-      if (
+      const isKnownIrregular =
         STEM_CHANGE[infinitive] ||
         IRREG_STEM[infinitive] ||
         FULL_IRREG[infinitive] ||
-        ES_KNOWN_INF.has(infinitive)
-      ) {
+        ES_KNOWN_INF.has(infinitive);
+      // Para verbos regulares, exigir que o infinitivo exista no índice de verbos
+      // (verbLemma) para evitar classificar substantivos como "palabra" como verbos.
+      const isAttestedVerb = isKnownIrregular || (verbLemma('es')?.[infinitive] ?? false);
+      if (isAttestedVerb) {
         return {
           lemma: infinitive,
-          kind:
-            IRREG_STEM[infinitive] ||
-            STEM_CHANGE[infinitive] ||
-            FULL_IRREG[infinitive] ||
-            ES_KNOWN_INF.has(infinitive)
-              ? 'verb-irregular'
-              : 'verb',
+          kind: isKnownIrregular ? 'verb-irregular' : 'verb',
           stem,
           conj: ending,
           tables: conjVerb(infinitive, stem, ending, IRREG_STEM[infinitive]),

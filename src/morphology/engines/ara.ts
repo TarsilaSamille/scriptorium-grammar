@@ -213,6 +213,80 @@ function verbTablesSound(
   ];
 }
 
+// ذهب (dhahaba = ir) é trilítero são, mas conjuga no padrão فَعَلَ/يَفْعَلُ
+// (com fatha na segunda radical) e tem masdar فَعَال: يَذْهَبُ / اِذْهَبْ /
+// ذَهَاب. O esquema genérico يَفْعُلُ / اُذْهُبْ / ذَهْب estava errado para
+// esta raiz — era o que a QA via como "vocalização com damma".
+function verbTablesDhahab(display: string, r1: string, r2: string, r3: string): MorphTable[] {
+  const F = 'َ',
+    D = 'ُ',
+    I = 'ِ',
+    S = 'ْ';
+  const pastStem = `${r1}${F}${r2}${F}${r3}${F}`;
+  const past = [
+    `${r1}${F}${r2}${F}${r3}${S}ت${D}`,
+    `${r1}${F}${r2}${F}${r3}${S}ت${F}`,
+    `${r1}${F}${r2}${F}${r3}${S}ت${I}`,
+    pastStem,
+    `${r1}${F}${r2}${F}${r3}${F}ت${S}`,
+    `${r1}${F}${r2}${F}${r3}${S}ن${F}ا`,
+    `${r1}${F}${r2}${F}${r3}${S}ت${D}م${S}`,
+    `${r1}${F}${r2}${F}${r3}${S}ت${D}نّ${F}`,
+    `${r1}${F}${r2}${F}${r3}${D}وا`,
+    `${r1}${F}${r2}${F}${r3}${S}ن${F}`,
+  ];
+  const presInner = `${r1}${S}${r2}${F}${r3}`;
+  const pres = [
+    `أ${F}${presInner}${D}`,
+    `ت${F}${presInner}${D}`,
+    `ت${F}${presInner}${I}ينَ`,
+    `ي${F}${presInner}${D}`,
+    `ت${F}${presInner}${D}`,
+    `ن${F}${presInner}${D}`,
+    `ت${F}${presInner}${D}ونَ`,
+    `ت${F}${presInner}${S}ن${F}`,
+    `ي${F}${presInner}${D}ونَ`,
+    `ي${F}${presInner}${S}ن${F}`,
+  ];
+  const imperative = [
+    `ا${I}${r1}${S}${r2}${F}${r3}${S}`,
+    `ا${I}${r1}${S}${r2}${F}${r3}${I}ي`,
+    `ا${I}${r1}${S}${r2}${F}${r3}${D}وا`,
+    `ا${I}${r1}${S}${r2}${F}${r3}${S}ن${F}`,
+  ];
+  return [
+    table(
+      `Passado (الماضي) — ${display}`,
+      HEAD10,
+      [['ativo', ...past]],
+      'Sufixos após o tema فَعَلَ: -تُ، -تَ، -تِ، ـَ، -َتْ، -نَا، -تُمْ، -تُنَّ، -وا، -نَ.',
+      SEC_VERB,
+    ),
+    table(
+      `Presente (المضارع) — ${display}`,
+      HEAD10,
+      [['ativo', ...pres]],
+      'Presente يَفْعَلُ com fatha na segunda radical: يَذْهَبُ (não *يَذْهُبُ).',
+      SEC_VERB,
+    ),
+    table(
+      `Imperativo · masdar — ${display}`,
+      ['categoria', 'forma'],
+      [
+        ['imperativo 2ª m', imperative[0]],
+        ['imperativo 2ª f', imperative[1]],
+        ['imperativo 2ª pl m', imperative[2]],
+        ['imperativo 2ª pl f', imperative[3]],
+        ['masdar (nome verbal)', `${r1}${F}${r2}${F}ا${r3}`],
+        ['particípio ativo', `${r1}${F}ا${r2}${I}${r3}`],
+        ['particípio passivo', `م${F}${r1}${S}${r2}${D}و${r3}`],
+      ],
+      'Imperativo com همزة كسرة (اِذْهَبْ) e masdar على وزن فَعَال (ذَهَاب).',
+      SEC_VERB,
+    ),
+  ];
+}
+
 function verbTablesHamzaFirst(display: string): MorphTable[] {
   // Verbo com hamza no primeiro radical: أخذ، أمر، أكل
   // Raiz real extraída sem hamza
@@ -1223,8 +1297,23 @@ export function analyzeArabicWord(
       notes: [`Substantivo no padrão nominal (raiz ${derivedRoot}).`, ...n.notes],
     };
   }
-  // ذهب (dhahaba = ir) entra como verbo trilítero regular para exibir
-  // Passado, Presente e Imperativo vocalizados no painel de gramática.
+  // ذهب (dhahaba = ir): o genérico دائماً dava يَذْهُبُ/اُذْهُبْ/ذَهْب;
+  // aqui o paradigma real é يَذْهَبُ/اِذْهَبْ/ذَهَاب (fatha na 2ª radical).
+  if (letters === 'ذهب' && hint !== 'noun' && hint !== 'adjective') {
+    const display = word.replace(DIACR, '');
+    const [a, b, c] = [r[0], r[1] || r[0], r[2] || r[1] || r[0]];
+    return {
+      lemma: display,
+      kind: 'verb',
+      stem: display,
+      root: `${a}${b}${c}`,
+      tables: verbTablesDhahab(display, a, b, c),
+      notes: ['Verbo I forma: ذَهَبَ / يَذْهَبُ / اِذْهَبْ / ذَهَاب.'],
+      gloss: 'ir',
+    };
+  }
+  // Demais trilitéis entram como verbos regulares para exibir Passado,
+  // Presente e Imperativo vocalizados no painel de gramática.
   if (/^[ء-غف-ي]{3,}$/.test(letters) && letters.length <= 6 && !word.includes('ة')) {
     const display = word.replace(DIACR, '');
     return {

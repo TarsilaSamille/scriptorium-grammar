@@ -79,4 +79,11 @@ describe('reteste final · cinco bugs de QA', () => {
       expect(priorityLemmaGloss('id', form, '', 'pt'), form).not.toContain('word; say');
     }
   });
+
+  it('6. es: amo (presente) não herda a glosa de amó (pretérito)', () => {
+    expect(priorityLemmaGloss('es', 'amo', '', 'pt')).toBe('amar (1ª sg do presente)');
+    expect(priorityLemmaGloss('es', 'amó', '', 'pt')).toBe('amar (3ª sg do pretérito)');
+    expect(priorityLemmaGloss('es', 'amo', '', 'en')).toBe('I love (present of amar)');
+    expect(priorityLemmaGloss('es', 'amó', '', 'en')).toBe('he/she loved (preterite of amar)');
+  });
 });

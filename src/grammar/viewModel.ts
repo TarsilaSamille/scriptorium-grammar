@@ -192,11 +192,7 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
     activeClass = manualKlass;
   } else if (analysis?.kindId === 'proper' || initialProper) {
     activeClass = 'proper';
-  } else if (
-    (analysis?.kindId === 'verb-irregular' || inflectedVerbFromEngine) &&
-    (!initialWordClass || !isClosedClass(initialWordClass)) &&
-    (initialWordClass !== 'pronoun' || analysis?.kindId === 'verb-irregular')
-  ) {
+  } else if (engineClass === 'verb' && (!initialWordClass || !isClosedClass(initialWordClass))) {
     activeClass = 'verb';
   } else {
     const closed = closedClassFor(tab, lemma, initialWordClass ?? undefined);

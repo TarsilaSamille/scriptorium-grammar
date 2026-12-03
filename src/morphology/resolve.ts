@@ -67,6 +67,8 @@ const GRC_PURE_NOUNS = new Set(['λόγος', 'λόγοι', 'φῶς', 'φωτό
 // Chave: "${lang}/${word.lowerCase()}" -> POS correto.
 // Mantido à mão enquanto o tagger não é retreinado para essas línguas.
 export const POS_CORRECTIONS: Record<string, string> = {
+  // γεννάω is an unambiguous contract verb; remove erroneous noun counts.
+  'grc/γεννάω': 'VERB',
   // portugues: verbos marcados como ADP pelo tagger e adjetivos/conj comuns marcados como PROPN
   'pt/ressuscitara': 'VERB',
   'pt/pois': 'SCONJ',
@@ -231,9 +233,9 @@ export const POS_CORRECTIONS: Record<string, string> = {
   'en/not': 'ADV',
   'en/thus': 'ADV',
   'en/also': 'ADV',
-  'ar/ذهب': 'VERB',
+  // ذهب e era são homógrafos: o POS do verbete (VERB/NOUN e AUX/VERB) manda,
+  // senão as ocorrências nominais de "ouro" e o auxiliar `era` perdem a classe.
   'fr/créa': 'VERB',
-  'es/era': 'VERB',
 };
 
 /** Chave exata em NFC, com apóstrofos tipográficos unificados — sem remover

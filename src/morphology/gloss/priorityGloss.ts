@@ -176,10 +176,12 @@ export function priorityLemmaGloss(
   const map = NORMED[lang];
   if (!map) return null;
   const exact = EXACT[lang];
+  // Chave exata primeiro em TODOS os idiomas: `amo` (presente) e `amó`
+  // (pretérito) normalizam para a mesma chave e o Map de normKey sobrescrevia
+  // a entrada do presente com a do pretérito. Heb/ar já seguiam esta regra.
   const g =
-    (lang === 'heb' || lang === 'ar'
-      ? exact?.get(exactKey(lang, lemma)) ?? exact?.get(exactKey(lang, surface))
-      : undefined) ??
+    exact?.get(exactKey(lang, lemma)) ??
+    exact?.get(exactKey(lang, surface)) ??
     map.get(normKey(lemma)) ??
     map.get(normKey(surface));
   if (!g) return null;
