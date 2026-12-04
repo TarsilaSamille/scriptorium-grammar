@@ -1380,6 +1380,11 @@
         "en": "to be evil",
         "es": "ser malo"
       },
+      "들었더니": {
+        "pt": "ouviu; escutou",
+        "en": "heard; listened",
+        "es": "oyó; escuchó"
+      },
       "능히": {
         "pt": "capazmente; bem; com poder",
         "en": "ably; powerfully",
@@ -2149,6 +2154,11 @@
         "pt": "ir",
         "en": "go",
         "es": "ir"
+      },
+      "فَكَانَ": {
+        "pt": "e foi / e houve",
+        "en": "and it was / and there was",
+        "es": "y fue / y hubo"
       },
       "وَخَالِيَةً": {
         "pt": "vazio; deserto",
@@ -3375,7 +3385,7 @@
       },
       "terra": {
         "pt": "terra",
-        "en": "earth"
+        "en": "earth / land"
       },
       "homem": {
         "pt": "homem",
@@ -4669,6 +4679,11 @@
         "en": "she wrote",
         "es": "escribió"
       },
+      "לֵוִי": {
+        "pt": "Levi; levita",
+        "en": "Levi; Levite",
+        "es": "Leví; levita"
+      },
       "הַדָּבָר": {
         "pt": "a palavra; o assunto; a coisa",
         "en": "the word; the matter; the thing",
@@ -5597,7 +5612,12 @@
     "heb/אֶת",
     "heb/את",
     "ar/لِيَكُنْ",
-    "ko/하시매"
+    "ko/하시매",
+    "ar/فَكَانَ",
+    "heb/לֵוִי",
+    "ko/들었더니",
+    "pt/terra",
+    "grc/ἦν"
   ],
   "staticTranslit": {
     "ja": {
