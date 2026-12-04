@@ -235,6 +235,18 @@ function verbTablesDhahab(display: string, r1: string, r2: string, r3: string): 
     `${r1}${F}${r2}${F}${r3}${D}وا`,
     `${r1}${F}${r2}${F}${r3}${S}ن${F}`,
   ];
+  const pastPassive = [
+    `${r1}${D}${r2}${I}${r3}${S}ت${D}`,
+    `${r1}${D}${r2}${I}${r3}${S}ت${F}`,
+    `${r1}${D}${r2}${I}${r3}${S}ت${I}`,
+    `${r1}${D}${r2}${I}${r3}${F}`,
+    `${r1}${D}${r2}${I}${r3}${F}ت${S}`,
+    `${r1}${D}${r2}${I}${r3}${S}ن${F}ا`,
+    `${r1}${D}${r2}${I}${r3}${S}ت${D}م${S}`,
+    `${r1}${D}${r2}${I}${r3}${S}ت${D}نّ${F}`,
+    `${r1}${D}${r2}${I}${r3}${D}وا`,
+    `${r1}${D}${r2}${I}${r3}${S}ن${F}`,
+  ];
   const presInner = `${r1}${S}${r2}${F}${r3}`;
   const pres = [
     `أ${F}${presInner}${D}`,
@@ -248,6 +260,18 @@ function verbTablesDhahab(display: string, r1: string, r2: string, r3: string): 
     `ي${F}${presInner}${D}ونَ`,
     `ي${F}${presInner}${S}ن${F}`,
   ];
+  const presPassive = [
+    `أ${D}${r1}${S}${r2}${F}${r3}${D}`,
+    `ت${D}${r1}${S}${r2}${F}${r3}${D}`,
+    `ت${D}${r1}${S}${r2}${F}${r3}${I}ينَ`,
+    `ي${D}${r1}${S}${r2}${F}${r3}${D}`,
+    `ت${D}${r1}${S}${r2}${F}${r3}${D}`,
+    `ن${D}${r1}${S}${r2}${F}${r3}${D}`,
+    `ت${D}${r1}${S}${r2}${F}${r3}${D}ونَ`,
+    `ت${D}${r1}${S}${r2}${F}${r3}${S}ن${F}`,
+    `ي${D}${r1}${S}${r2}${F}${r3}${D}ونَ`,
+    `ي${D}${r1}${S}${r2}${F}${r3}${S}ن${F}`,
+  ];
   const imperative = [
     `ا${I}${r1}${S}${r2}${F}${r3}${S}`,
     `ا${I}${r1}${S}${r2}${F}${r3}${I}ي`,
@@ -258,15 +282,21 @@ function verbTablesDhahab(display: string, r1: string, r2: string, r3: string): 
     table(
       `Passado (الماضي) — ${display}`,
       HEAD10,
-      [['ativo', ...past]],
+      [
+        ['ativo', ...past],
+        ['passivo', ...pastPassive],
+      ],
       'Sufixos após o tema فَعَلَ: -تُ، -تَ، -تِ، ـَ، -َتْ، -نَا، -تُمْ، -تُنَّ، -وا، -نَ.',
       SEC_VERB,
     ),
     table(
       `Presente (المضارع) — ${display}`,
       HEAD10,
-      [['ativo', ...pres]],
-      'Presente يَفْعَلُ com fatha na segunda radical: يَذْهَبُ (não *يَذْهُبُ).',
+      [
+        ['ativo', ...pres],
+        ['passivo', ...presPassive],
+      ],
+      'Ativo: يَفْعَلُ / أَذْهَبُ. Passivo: يُفْعَلُ / أُذْهَبُ, com vocalização distinta da voz ativa.',
       SEC_VERB,
     ),
     table(
@@ -978,6 +1008,14 @@ function detectDerived(
   return null;
 }
 
+function isDhahabInflectedSurface(word: string): boolean {
+  const bare = word.replace(DIACR, '').replace(/[^ء-غف-ي]/g, '');
+  if (bare === 'ذهب') return true;
+  if (/^ذهب(?:ت(?:م|ن|ا|ت|نا)?|ن(?:ا)?|وا|تم|تن)?$/.test(bare)) return true;
+  if (/^(?:أذهب|تذهب(?:ين|ون|ن)?|يذهب(?:ون|ن)?|نذهب)$/.test(bare)) return true;
+  return /^(?:اذهب|أذهب)$/.test(bare);
+}
+
 export function analyzeArabicWord(
   input: string,
   opts?: { posHint?: string | null },
@@ -1178,6 +1216,25 @@ export function analyzeArabicWord(
       gloss: 'iluminar; dar luz',
     };
   }
+  // ذهب é um homógrafo verdadeiro: ouro com POS nominal; verbo com forma
+  // vocalizada ou com hint verbal. Reconhecer a forma antes das heurísticas
+  // derivadas evita colapsar harakat e reclassificar ذَهَبْتُ, أَذْهَبُ etc.
+  if (
+    hint !== 'noun' &&
+    hint !== 'adjective' &&
+    isDhahabInflectedSurface(word)
+  ) {
+    const display = word.replace(DIACR, '');
+    return {
+      lemma: 'ذهب',
+      kind: 'verb',
+      stem: display,
+      root: 'ذهب',
+      tables: verbTablesDhahab(display, 'ذ', 'ه', 'ب'),
+      notes: ['Verbo I forma: ذَهَبَ / يَذْهَبُ / اِذْهَبْ / ذَهَاب.'],
+      gloss: 'ir',
+    };
+  }
   // Formas derivadas II–X antes da I (علّم não é I forma de علم).
   // Ta marbuta (ة) é estritamente nominal/adjetival (ex.: قِصَّةٍ): nunca derivação verbal.
   const derived = word.includes('ة') ? null : detectDerived(letters, verbWord);
@@ -1295,21 +1352,6 @@ export function analyzeArabicWord(
       root: derivedRoot,
       tables: n.tables,
       notes: [`Substantivo no padrão nominal (raiz ${derivedRoot}).`, ...n.notes],
-    };
-  }
-  // ذهب (dhahaba = ir): o genérico دائماً dava يَذْهُبُ/اُذْهُبْ/ذَهْب;
-  // aqui o paradigma real é يَذْهَبُ/اِذْهَبْ/ذَهَاب (fatha na 2ª radical).
-  if (letters === 'ذهب' && hint !== 'noun' && hint !== 'adjective') {
-    const display = word.replace(DIACR, '');
-    const [a, b, c] = [r[0], r[1] || r[0], r[2] || r[1] || r[0]];
-    return {
-      lemma: display,
-      kind: 'verb',
-      stem: display,
-      root: `${a}${b}${c}`,
-      tables: verbTablesDhahab(display, a, b, c),
-      notes: ['Verbo I forma: ذَهَبَ / يَذْهَبُ / اِذْهَبْ / ذَهَاب.'],
-      gloss: 'ir',
     };
   }
   // Demais trilitéis entram como verbos regulares para exibir Passado,

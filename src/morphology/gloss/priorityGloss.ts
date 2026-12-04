@@ -78,6 +78,8 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss & { es?: string
     كثيرين: { pt: 'muitos (obl.)', en: 'many (obl.)' },
   },
   ko: {
+    이리라: { pt: 'será; deve ser', en: 'will be; must be' },
+    이시니라: { pt: 'é; era (honorífico bíblico)', en: 'is; was (biblical honorific)' },
     하시매: { pt: 'fazendo; dizendo; quando', en: 'making; saying; when' },
     서다: { pt: 'ficar firme; estar de pé', en: 'stand; stand firm' },
     서기: { pt: 'ficar firme; estar de pé', en: 'standing; stand firm' },
@@ -126,6 +128,14 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss & { es?: string
     'יִכְתֹבוּ': { pt: 'eles escreverão', en: 'they will write' },
     'תִּכְתֹבוּ': { pt: 'elas escreverão; vós escrevereis', en: 'they will write; you will write' },
     'נִכְתֹב': { pt: 'nós escreveremos', en: 'we will write' },
+    'כְּתֹב': { pt: 'escreve!', en: 'write!' },
+    'כִּתְבוּ': { pt: 'escrevei!', en: 'write! (plural)' },
+    'כָתֹב': { pt: 'escrever', en: 'to write' },
+    'נִכְתַּב': { pt: 'foi escrito', en: 'was written' },
+    'נִכְתָּב': { pt: 'escrito', en: 'written' },
+    'הִכָּתֵב': { pt: 'sê escrito', en: 'be written' },
+    'הִכָּתֹב': { pt: 'ser escrito', en: 'to be written' },
+    'לְהִכָּתֵב': { pt: 'ser escrito', en: 'to be written' },
   },
   zh: {
     沒有: { pt: 'não ter; não haver', en: 'not have; there is not' },

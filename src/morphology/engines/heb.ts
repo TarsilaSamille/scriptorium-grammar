@@ -315,6 +315,17 @@ export function isWeakRoot(r: string): string | null {
 
 type R3 = [string, string, string];
 
+const BEGADKEFAT = new Set('בגדכפת');
+const NIFAL_DAGESH_EXEMPT = new Set('אהחער');
+
+function qalDagesh(rootInitial: string): string {
+  return BEGADKEFAT.has(rootInitial) ? 'ּ' : '';
+}
+
+function nifalDagesh(middleRadical: string): string {
+  return NIFAL_DAGESH_EXEMPT.has(middleRadical) ? '' : 'ּ';
+}
+
 interface BinyanDef {
   id: string;
   name: string;
@@ -358,22 +369,24 @@ const FUT_PERSONS = [
 
 // ---- passado (qatal): 10 formas por binyan ----
 function pastForms(b: string, [a, c2, c3]: R3): string[] {
+  const qalMark = qalDagesh(a);
+  const nifalMark = nifalDagesh(c2);
   // Lamed-he (ל״ה, c3 === 'ה'): 3fs em -תָה (הָיְתָה, não *הָיְהָה), 3cp em -וּ (הָיוּ),
   // sufixos consonantais em -י- (הָיִיתָ / נִהְיֵיתָ).
   if (c3 === 'ה') {
     switch (b) {
       case 'paal':
         return [
-          `${a}ָ${c2}ָה`,
-          `${a}ָ${c2}ְתָה`,
-          `${a}ָ${c2}ִיתָ`,
-          `${a}ָ${c2}ִית`,
-          `${a}ָ${c2}ִיתִי`,
-          `${a}ָ${c2}וּ`,
-          `${a}ָ${c2}וּ`,
-          `${a}ְ${c2}ִיתֶם`,
-          `${a}ְ${c2}ִיתֶן`,
-          `${a}ָ${c2}ִינוּ`,
+          `${a}ָ${qalMark}${c2}ָה`,
+          `${a}ָ${qalMark}${c2}ְתָה`,
+          `${a}ָ${qalMark}${c2}ִיתָ`,
+          `${a}ָ${qalMark}${c2}ִית`,
+          `${a}ָ${qalMark}${c2}ִיתִי`,
+          `${a}ָ${qalMark}${c2}וּ`,
+          `${a}ָ${qalMark}${c2}וּ`,
+          `${a}ְ${qalMark}${c2}ִיתֶם`,
+          `${a}ְ${qalMark}${c2}ִיתֶן`,
+          `${a}ָ${qalMark}${c2}ִינוּ`,
         ];
       case 'nifal':
         return [
@@ -458,29 +471,29 @@ function pastForms(b: string, [a, c2, c3]: R3): string[] {
   switch (b) {
     case 'paal':
       return [
-        `${a}ָ${c2}ַ${c3}`,
-        `${a}ָ${c2}ְ${c3}ָה`,
-        `${a}ָ${c2}ַ${c3}ְתָּ`,
-        `${a}ָ${c2}ַ${c3}ְתְּ`,
-        `${a}ָ${c2}ַ${c3}ְתִּי`,
-        `${a}ָ${c2}ְ${c3}וּ`,
-        `${a}ָ${c2}ְ${c3}וּ`,
-        `${a}ְ${c2}ַ${c3}ְתֶּם`,
-        `${a}ְ${c2}ַ${c3}ְתֶּן`,
-        `${a}ָ${c2}ַ${c3}ְנוּ`,
+        `${a}ָ${qalMark}${c2}ַ${c3}`,
+        `${a}ָ${qalMark}${c2}ְ${c3}ָה`,
+        `${a}ָ${qalMark}${c2}ַ${c3}ְתָּ`,
+        `${a}ָ${qalMark}${c2}ַ${c3}ְתְּ`,
+        `${a}ָ${qalMark}${c2}ַ${c3}ְתִּי`,
+        `${a}ָ${qalMark}${c2}ְ${c3}וּ`,
+        `${a}ָ${qalMark}${c2}ְ${c3}וּ`,
+        `${a}ְ${qalMark}${c2}ַ${c3}ְתֶּם`,
+        `${a}ְ${qalMark}${c2}ַ${c3}ְתֶּן`,
+        `${a}ָ${qalMark}${c2}ַ${c3}ְנוּ`,
       ];
     case 'nifal':
       return [
-        `נִ${a}ְ${c2}ַ${c3}`,
-        `נִ${a}ְ${c2}ְ${c3}ָה`,
-        `נִ${a}ְ${c2}ַ${c3}ְתָּ`,
-        `נִ${a}ְ${c2}ַ${c3}ְתְּ`,
-        `נִ${a}ְ${c2}ַ${c3}ְתִּי`,
-        `נִ${a}ְ${c2}ְ${c3}וּ`,
-        `נִ${a}ְ${c2}ְ${c3}וּ`,
-        `נִ${a}ְ${c2}ַ${c3}ְתֶּם`,
-        `נִ${a}ְ${c2}ַ${c3}ְתֶּן`,
-        `נִ${a}ְ${c2}ַ${c3}ְנוּ`,
+        `נִ${a}ְ${c2}ַ${nifalMark}${c3}`,
+        `נִ${a}ְ${c2}ְ${nifalMark}${c3}ָה`,
+        `נִ${a}ְ${c2}ַ${nifalMark}${c3}ְתָּ`,
+        `נִ${a}ְ${c2}ַ${nifalMark}${c3}ְתְּ`,
+        `נִ${a}ְ${c2}ַ${nifalMark}${c3}ְתִּי`,
+        `נִ${a}ְ${c2}ְ${nifalMark}${c3}וּ`,
+        `נִ${a}ְ${c2}ְ${nifalMark}${c3}וּ`,
+        `נִ${a}ְ${c2}ַ${nifalMark}${c3}ְתֶּם`,
+        `נִ${a}ְ${c2}ַ${nifalMark}${c3}ְתֶּן`,
+        `נִ${a}ְ${c2}ַ${nifalMark}${c3}ְנוּ`,
       ];
     case 'piel':
       return [
@@ -685,12 +698,13 @@ function futForms(b: string, [a, c2, c3]: R3): string[] {
 function imperatives(b: string, [a, c2, c3]: R3): string[][] {
   const lg = isLamedGuttural(c3);
   const lh = isLamedHe(c3);
+  const qalMark = qalDagesh(a);
   const T: Record<string, [string, string, string, string]> = {
     paal: [
-      lh ? `${a}ְ${c2}ֶ` : lg ? `${a}ְ${c2}ַ${c3}` : `${a}ְ${c2}ֹ${c3}`,
-      `${a}ִ${c2}ְ${c3}ִי`,
-      `${a}ִ${c2}ְ${c3}וּ`,
-      lh ? `${a}ְ${c2}ֶנָה` : lg ? `${a}ְ${c2}ַ${c3}ְנָה` : `${a}ְ${c2}ֹ${c3}ְנָה`,
+      lh ? `${a}ְ${qalMark}${c2}ֶ` : lg ? `${a}ְ${qalMark}${c2}ַ${c3}` : `${a}ְ${qalMark}${c2}ֹ${c3}`,
+      `${a}ִ${qalMark}${c2}ְ${c3}ִי`,
+      `${a}ִ${qalMark}${c2}ְ${c3}וּ`,
+      lh ? `${a}ְ${qalMark}${c2}ֶנָה` : lg ? `${a}ְ${qalMark}${c2}ַ${c3}ְנָה` : `${a}ְ${qalMark}${c2}ֹ${c3}ְנָה`,
     ],
     nifal: [
       lh ? `הִ${a}ָּ${c2}ֶ` : lg ? `הִ${a}ָּ${c2}ַ${c3}` : `הִ${a}ָּ${c2}ֵ${c3}`,
@@ -745,14 +759,31 @@ function infinitives(b: string, [a, c2, c3]: R3): [string, string] {
 }
 
 function participles(b: string, [a, c2, c3]: R3): string[][] {
+  const qalMark = qalDagesh(a);
+  const nifalMark = nifalDagesh(c2);
   switch (b) {
     case 'paal':
       return [
-        [`${a}וֹ${c2}ֵ${c3}`, `${a}וֹ${c2}ֶ${c3}ֶת`, `${a}וֹ${c2}ְ${c3}ִים`, `${a}וֹ${c2}ְ${c3}וֹת`],
-        [`${a}ָ${c2}וּ${c3}`, `${a}ְ${c2}וּ${c3}ָה`, `${a}ְ${c2}וּ${c3}ִים`, `${a}ְ${c2}וּ${c3}וֹת`],
+        [
+          `${a}${qalMark}וֹ${c2}ֵ${c3}`,
+          `${a}${qalMark}וֹ${c2}ֶ${c3}ֶת`,
+          `${a}${qalMark}וֹ${c2}ְ${c3}ִים`,
+          `${a}${qalMark}וֹ${c2}ְ${c3}וֹת`,
+        ],
+        [
+          `${a}ָ${qalMark}${c2}וּ${c3}`,
+          `${a}ְ${qalMark}${c2}וּ${c3}ָה`,
+          `${a}ְ${qalMark}${c2}וּ${c3}ִים`,
+          `${a}ְ${qalMark}${c2}וּ${c3}וֹת`,
+        ],
       ];
     case 'nifal':
-      return [[`נִ${a}ְ${c2}ָ${c3}`, `נִ${a}ְ${c2}ֶ${c3}ֶת`, `נִ${a}ְ${c2}ָ${c3}ִים`, `נִ${a}ְ${c2}ָ${c3}וֹת`]];
+      return [[
+        `נִ${a}ְ${c2}ָ${nifalMark}${c3}`,
+        `נִ${a}ְ${c2}ֶ${nifalMark}${c3}ֶת`,
+        `נִ${a}ְ${c2}ָ${nifalMark}${c3}ִים`,
+        `נִ${a}ְ${c2}ָ${nifalMark}${c3}וֹת`,
+      ]];
     case 'piel':
       return [[`מְ${a}ַ${c2}ֵּ${c3}`, `מְ${a}ַ${c2}ֶּ${c3}ֶת`, `מְ${a}ַ${c2}ְּ${c3}ִים`, `מְ${a}ַ${c2}ְּ${c3}וֹת`]];
     case 'pual':

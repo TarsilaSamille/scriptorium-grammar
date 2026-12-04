@@ -141,7 +141,12 @@ describe('QA Módulo 2 · motor', () => {
   it('M2-BUG-05/09: glosas de pessoa/tempo curadas no motor', () => {
     expect(priorityLemmaGloss('heb', 'יִכְתֹב', '', 'pt')).toContain('escreverá');
     expect(priorityLemmaGloss('heb', 'תִּכְתֹבוּ', '', 'pt')).not.toContain('!');
+    expect(priorityLemmaGloss('heb', 'כְּתֹב', '', 'pt')).toBe('escreve!');
+    expect(priorityLemmaGloss('heb', 'נִכְתַּב', '', 'pt')).toBe('foi escrito');
+    expect(priorityLemmaGloss('heb', 'נִכְתָּב', '', 'pt')).toBe('escrito');
     expect(priorityLemmaGloss('ar', 'كَتَبْتَ', '', 'pt')).toBe('tu escreveste');
+    expect(priorityLemmaGloss('ko', '이다', '이리라', 'pt')).toBe('será; deve ser');
+    expect(priorityLemmaGloss('ko', '이다', '이시니라', 'pt')).toContain('honorífico bíblico');
     expect(priorityLemmaGloss('ru', 'верили', '', 'pt')).toContain('creram');
   });
 
@@ -159,5 +164,19 @@ describe('QA Módulo 2 · motor', () => {
     // O substantivo "ouro" é homógrafo: com posHint NOUN o motor não pode
     // empurrar a ocorrência para o paradigma verbal.
     expect(ar.analyze('ذهب', { posHint: 'noun' })?.kindId).toBe('noun');
+    expect(ar.analyze('ذهب', { posHint: 'verb' })?.kindId).toBe('verb');
+
+    // A forma vocalizada não pode ser colapsada para uma raiz irreconhecível
+    // nem trocar a primeira pessoa ativa pelo padrão passivo.
+    for (const vocalized of ['ذَهَبَ', 'ذَهَبْتُ', 'ذَهَبْتَ', 'أَذْهَبُ', 'اِذْهَبْ']) {
+      expect(ar.analyze(vocalized)?.kindId, vocalized).toBe('verb');
+    }
+    const activePassive = ar
+      .analyze('ذهب', { posHint: 'verb' })
+      ?.tables.flatMap((t) => t.rows.flat()) ?? [];
+    for (const form of ['ذَهَبَ', 'ذَهَبْتُ', 'أَذْهَبُ', 'ذُهِبَ', 'ذُهِبْتُ', 'أُذْهَبُ', 'يُذْهَبُ']) {
+      expect(activePassive, form).toContain(form);
+    }
+    expect(activePassive).not.toContain('اُذْهَبْ');
   });
 });

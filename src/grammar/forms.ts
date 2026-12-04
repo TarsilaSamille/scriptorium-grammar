@@ -10,7 +10,8 @@ import { ALL_TABS } from './tabs';
 import type { LangTab } from '../morphology/adapters';
 import { normWithoutMarksNoArabic } from '../utils/diacritics';
 import {
-  canonicalSurfaceKey,
+  hasDistinctiveMarks,
+  surfaceOccurrenceKey,
   shouldEmitBareProperVariant,
 } from '../utils/diacriticPolicy';
 import { closedClassFor } from '../morphology/closedClassDetect';
@@ -67,9 +68,13 @@ export function generateFormsFromTables(
   tables: FlatTable[],
   lemma: string,
   tab: LangTab,
-  opts?: { isProper?: boolean; isClosed?: boolean },
+  opts?: { isProper?: boolean; isClosed?: boolean; isVerb?: boolean },
 ): string[] {
   const cleanLemma = lemma.split(/[;,]/)[0]?.trim() || lemma.trim();
+  const hasPointedArabicForms =
+    tab === 'ar' &&
+    opts?.isVerb &&
+    tables.some((t) => t.rows.some((row) => row.some((cell) => hasDistinctiveMarks('ar', cell))));
   const seenKeys = new Set<string>();
   const forms: string[] = [];
   const addForm = (rawTok: string) => {
@@ -82,13 +87,15 @@ export function generateFormsFromTables(
     // duas partes iguais contava todas as ocorrências da raiz (481x/876x).
     // Não havendo contagem exata da forma reduzida, omita-a (∅).
     if (tab === 'id' && /^(.+)-\1$/.test(tok.toLowerCase())) return;
-    const key = canonicalSurfaceKey(tab, tok) || tok.toLowerCase();
+    const key = surfaceOccurrenceKey(tab, tok) || tok.toLowerCase();
     if (seenKeys.has(key)) return;
     seenKeys.add(key);
     forms.push(tok);
   };
 
-  if (cleanLemma) addForm(cleanLemma);
+  if (cleanLemma && !(hasPointedArabicForms && !hasDistinctiveMarks('ar', cleanLemma))) {
+    addForm(cleanLemma);
+  }
   const JA_VARIANTS: Record<string, string[]> = {
     さいわい: ['幸い'],
     幸い: ['さいわい'],
@@ -130,7 +137,14 @@ export function generateFormsFromTables(
         }
         // Alternativas em uma mesma célula (des Anfangs/es) não são uma forma
         // só: separar evita contar 3982 ocorrências da raiz inteira.
-        const parts = raw.replace(/\([^)]*\)/g, '').split(/[,/]/);
+        const parts = raw.split(/[,/]/).flatMap((part) => {
+          const optionalSuffix = part.match(/\(([^()]*)\)$/);
+          if (optionalSuffix && optionalSuffix[1] && !/\s/.test(optionalSuffix[1])) {
+            const base = part.slice(0, optionalSuffix.index);
+            return [base, `${base}${optionalSuffix[1]}`];
+          }
+          return [part.replace(/\([^)]*\)/g, '')];
+        });
         for (const p of parts) {
           let tok = p.trim();
           if (!closed && parts.length > 1 && tok.length < 3) continue;
@@ -202,6 +216,7 @@ export function generateForms(
     return generateFormsFromTables(tables, cleanLemma, langTab, {
       isProper: false,
       isClosed: Boolean(closed),
+      isVerb: a?.kindId === 'verb',
     });
   } catch {
     return cleanLemma ? [cleanLemma] : [];

@@ -384,7 +384,9 @@ function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec)
       : sc && !spec && (i === 2 || i === 5)
         ? pretStem
         : stem;
-    return applyEsOrtho(display, pst, conj, en);
+    const ending =
+      conj !== 'ar' ? en : i === 3 ? 'ásemos' : `a${en}`;
+    return applyEsOrtho(display, pst, conj, ending);
   });
   const impTuFixed =
     display === 'decir'
@@ -756,7 +758,9 @@ function analyzeSpanishWordImpl(
     };
   }
   const m = word.match(/^(.*?)(ar|er|ir|ír)$/);
-  if (m && m[1].length >= 1 && posHint !== 'noun' && posHint !== 'adjective') {
+  // O infinitivo é uma forma verbal inequívoca; um POS errado do tagger
+  // não pode fazer "amar" cair em substantivo/adjetivo.
+  if (m && m[1].length >= 1) {
     const [, stem, rawConj] = m;
     const conj = rawConj === 'ír' ? 'ir' : rawConj;
     const spec = IRREG_STEM[word];

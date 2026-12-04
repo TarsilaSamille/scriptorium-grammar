@@ -147,23 +147,58 @@ function godanTables(display: string, stem: string, last: string): MorphTable[] 
   const i = A2I[last] ?? 'き',
     e = A2E[last] ?? 'け',
     a = A2A[last] ?? 'か';
+  const isAru = display === 'ある';
+  const curated = JA_GODAN_READING[display];
+  const forms = [
+    display,
+    `${stem}${ta}`,
+    `${stem}${te}`,
+    isAru ? 'ない' : `${stem}${a}ない`,
+    isAru ? 'あります' : `${stem}${i}ます`,
+    isAru ? 'あり得る' : `${stem}${e}る`,
+  ];
+  const rows = [
+    'presente (dicionário)',
+    'passado',
+    'te-form',
+    'negativo',
+    'polido',
+    'potencial',
+  ].map((label, index) =>
+    curated
+      ? [label, forms[index], curated.readings[index], curated.glosses[index]]
+      : [label, forms[index]],
+  );
   return [
     table(
       `Presente · passado · te-form — ${display}`,
-      ['categoria', 'forma'],
-      [
-        ['presente (dicionário)', display],
-        ['passado', `${stem}${ta}`],
-        ['te-form', `${stem}${te}`],
-        ['negativo', display === 'ある' ? 'ない' : `${stem}${a}ない`],
-        ['polido', `${stem}${i}ます`],
-        ['potencial', `${stem}${e}る`],
-      ],
-      'Passado/te seguem o 音便 da fileira (く→いた, う・つ・る→った, ぬ・ぶ・む→んだ, す→した, ぐ→いだ).',
+      curated ? ['categoria', 'forma', 'leitura', 'significado'] : ['categoria', 'forma'],
+      rows,
+      isAru
+        ? 'ある usa あります no polido e あり得る (ありうる／ありえる) para expressar possibilidade; a forma mecânica *あれる não é o uso normal.'
+        : 'Passado/te seguem o 音便 da fileira (く→いた, う・つ・る→った, ぬ・ぶ・む→んだ, す→した, ぐ→いだ).',
       SEC_VERB,
     ),
   ];
 }
+
+const JA_GODAN_READING: Record<string, { readings: string[]; glosses: string[] }> = {
+  ある: {
+    readings: ['aru', 'atta', 'atte', 'nai', 'arimasu', 'ariuru / arieru'],
+    glosses: [
+      'haver; existir',
+      'havia; existia',
+      'havendo; existindo',
+      'não haver',
+      'há; existe (polido)',
+      'ser possível; poder haver',
+    ],
+  },
+  言う: {
+    readings: ['iu', 'itta', 'itte', 'iwanai', 'iimasu', 'ieru'],
+    glosses: ['dizer', 'disse; dizia', 'dizendo', 'não dizer', 'dizer (polido)', 'poder dizer'],
+  },
+};
 
 // Leitura e glosa dos verbos ichidan do texto bíblico. Sem isto a tabela
 // ficava com 2 colunas enquanto 愛する e os adjetivos-i tinham 4 (M2-BUG-07).

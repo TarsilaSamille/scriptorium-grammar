@@ -25,6 +25,13 @@ const GRC_SURFACE_LEMMA: Record<string, string> = {
   απεσταλμενος: 'ἀποστέλλω',
   εγενετο: 'γίνομαι',
   γενεσθαι: 'γίνομαι',
+  γενναω: 'γεννάω',
+  γεννω: 'γεννάω',
+  γεννας: 'γεννάω',
+  γεννα: 'γεννάω',
+  γεννουμεν: 'γεννάω',
+  γεννατε: 'γεννάω',
+  γεννωσι: 'γεννάω',
   φωτος: 'φῶς',
   αληθινον: 'ἀληθινός',
   αυτου: 'αὐτός',
@@ -139,6 +146,10 @@ function reduplicate(stem: string): string {
 // Tira todos os acentos e recoloca o agudo pela regra: última longa → penúltima;
 // última breve → antepenúltima (ou penúltima se só houver 2 sílabas).
 const ACCENTS = /[̀́͂]/g; // U+0300 varia, U+0301 agudo, U+0342 circunflexo
+
+function withoutAccent(word: string): string {
+  return word.normalize('NFD').replace(ACCENTS, '').normalize('NFC');
+}
 const NUCLEUS = /^(αυ|ευ|ηυ|αι|ει|οι|υι|ου|[αεηιοωυ])/;
 const LONG_DIPH = new Set(['αυ', 'ευ', 'ηυ', 'ου', 'ει', 'υι']);
 
@@ -607,6 +618,8 @@ function regularVerbTables(
   const aug = augmentWithPreverb(sig, augment, recessive);
   const augPlain = cv ? augmentWithPreverb(stem, augment, recessive) : '';
   const red = reduplicateWithPreverb(sig, reduplicate);
+  const sigBare = withoutAccent(sig);
+  const redBare = withoutAccent(red);
   const R = recessive; // acento recessivo nos pretéritos
 
   if (cv) {
@@ -1062,15 +1075,15 @@ function regularVerbTables(
             ],
             [
               'médio-passivo',
-              `${red}μην`,
-              `${red}σο`,
-              `${red}το`,
-              `${red}μεθα`,
-              `${red}σθε`,
-              `${red}ντο`,
+              R(`${augmentWithPreverb(red, augment, recessive)}μην`),
+              R(`${augmentWithPreverb(red, augment, recessive)}σο`),
+              R(`${augmentWithPreverb(red, augment, recessive)}το`),
+              R(`${augmentWithPreverb(red, augment, recessive)}μεθα`),
+              R(`${augmentWithPreverb(red, augment, recessive)}σθε`),
+              R(`${augmentWithPreverb(red, augment, recessive)}ντο`),
             ],
           ],
-      'Mais-que-perfeito médio-passivo usa o tema do perfeito sem aumento novo.',
+      'Mais-que-perfeito médio-passivo recebe aumento antes do tema reduplicado.',
     ),
   );
   // Imperativo
@@ -1083,7 +1096,7 @@ function regularVerbTables(
       rows: [
         [
           'pres. ativo',
-          P + ct.imperAct[0],
+          cv === 'α' ? R(P + ct.imperAct[0]) : P + ct.imperAct[0],
           P + ct.imperAct[1],
           P + ct.imperAct[2],
           P + ct.imperAct[3],
@@ -1109,9 +1122,9 @@ function regularVerbTables(
       head: ['tempo', 'ativo (m)', 'médio (m)', 'passivo (m)'],
       rows: [
         ['presente', P + ct.partAct, P + ct.partMp, P + ct.partMp],
-        ['futuro', `${sig}σων`, `${sig}σόμενος`, `${sig}θησόμενος`],
-        ['aoristo', `${sig}σας`, `${sig}σάμενος`, `${sig}θείς`],
-        ['perfeito', `${red}κώς`, `${red}μένος`, `${red}μένος`],
+        ['futuro', `${sig}σων`, R(`${sigBare}σόμενος`), R(`${sigBare}θησόμενος`)],
+        ['aoristo', `${sig}σας`, R(`${sigBare}σάμενος`), `${sigBare}θείς`],
+        ['perfeito', `${redBare}κώς`, `${redBare}μένος`, `${redBare}μένος`],
       ],
       note: 'Femininos em -ουσα/-ασα/-κυῖα; neutros em -ον/-αν/-κός.',
     });
@@ -1142,9 +1155,9 @@ function regularVerbTables(
       head: ['tempo', 'ativo (m)', 'médio (m)', 'passivo (m)'],
       rows: [
         ['presente', `${stem}ων`, `${stem}όμενος`, `${stem}όμενος`],
-        ['futuro', `${sig}σων`, `${sig}σόμενος`, `${sig}θησόμενος`],
-        ['aoristo', `${sig}σας`, `${sig}σάμενος`, `${sig}θείς`],
-        ['perfeito', `${red}κώς`, `${red}μένος`, `${red}μένος`],
+        ['futuro', `${sig}σων`, R(`${sigBare}σόμενος`), R(`${sigBare}θησόμενος`)],
+        ['aoristo', `${sig}σας`, R(`${sigBare}σάμενος`), `${sigBare}θείς`],
+        ['perfeito', `${redBare}κώς`, `${redBare}μένος`, `${redBare}μένος`],
       ],
       note: 'Femininos em -ουσα/-σα/-κυῖα; neutros em -ον/-σαν/-κός. Declinação segue o modelo 3-1-3.',
     });
@@ -1733,6 +1746,7 @@ function analyzeGreekWordImpl(
 const GRC_INDEXED_VERBS = [
   ...Object.keys(IRREGULARS),
   ...Object.keys(GRC_PRINCIPAL_PARTS),
+  'γεννάω',
   'ἀναβαίνω',
   'καταβαίνω',
   'εἰσέρχομαι',

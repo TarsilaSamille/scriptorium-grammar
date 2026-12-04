@@ -49,6 +49,12 @@ export function canonicalSurfaceKey(lang: string, word: string): string {
   return low;
 }
 
+/** Chave para contagem: preserva harakat árabes para separar homógrafos vocálicos. */
+export function surfaceOccurrenceKey(lang: string, word: string): string {
+  const cleaned = word.normalize('NFC').trim().replace(EDGE_PUNCT_RE, '').trim();
+  return lang === 'ar' ? cleaned.toLowerCase() : canonicalSurfaceKey(lang, word);
+}
+
 /**
  * Informa se a palavra carrega marcas diacríticas relevantes para desambiguação
  * (incluindo grego monotônico como `ί` em `βασιλεία` ou politônico em `εἷς`).

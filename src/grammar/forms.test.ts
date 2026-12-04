@@ -144,6 +144,52 @@ describe('generateForms — as formas flexionadas', () => {
     ]);
   });
 
+  it('expande terminações opcionais entre parênteses, como o ν móvel grego', () => {
+    const a = norm(
+      'γεννάω',
+      'verb',
+      'Verbo',
+      [
+        {
+          caption: 'Aoristo',
+          head: ['', '3ª sg'],
+          rows: [['ativo', 'ἐγέννησε(ν)']],
+        },
+      ],
+      [],
+      '',
+      '',
+    );
+    expect(generateForms(adapterQue(a), 'γεννάω', 'pt', undefined, 'grc')).toContain(
+      'ἐγέννησε',
+    );
+    expect(generateForms(adapterQue(a), 'γεννάω', 'pt', undefined, 'grc')).toContain(
+      'ἐγέννησεν',
+    );
+  });
+
+  it('não deduplica formas árabes distintas só porque as harakat foram dobradas', () => {
+    const a = norm(
+      'ذهب',
+      'verb',
+      'Verbo',
+      [
+        {
+          caption: 'Passado',
+          head: ['', '3ª sg'],
+          rows: [['ativo', 'ذَهَبَ'], ['substantivo', 'ذَهَب']],
+        },
+      ],
+      [],
+      '',
+      '',
+    );
+    expect(generateForms(adapterQue(a), 'ذهب', 'pt', undefined, 'ar')).toEqual([
+      'ذَهَبَ',
+      'ذَهَب',
+    ]);
+  });
+
   it('a coluna 0 (rótulo) nunca vira forma', () => {
     const a = norm(
       'λόγος',

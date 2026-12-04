@@ -99,3 +99,25 @@ describe('ja · partícula へ — leitura direcional', () => {
     expect(pairs.rows.some((r) => r[0].includes('へ (e)'))).toBe(true);
   });
 });
+
+describe('jpn · ある — potencial lexicalizado', () => {
+  it('não deriva o potencial mecânico incorreto あれる', () => {
+    const analysis = analyzeJapaneseWord('ある')!;
+    expect(analysis.lemma).toBe('ある');
+    expect(analysis.tables[0].head).toEqual(['categoria', 'forma', 'leitura', 'significado']);
+    const rows = Object.fromEntries(analysis.tables[0].rows.map((row) => [row[0], row]));
+    expect(rows.polido[1]).toBe('あります');
+    expect(rows.potencial[1]).toBe('あり得る');
+    expect(rows.potencial[2]).toBe('ariuru / arieru');
+    expect(rows.negativo[1]).toBe('ない');
+    expect(analysis.tables[0].note).toContain('あれる');
+  });
+
+  it('mantém o mesmo formato de tabela para 言う', () => {
+    const analysis = analyzeJapaneseWord('言う')!;
+    expect(analysis.tables[0].head).toEqual(['categoria', 'forma', 'leitura', 'significado']);
+    const rows = Object.fromEntries(analysis.tables[0].rows.map((row) => [row[0], row]));
+    expect(rows['presente (dicionário)'].slice(1)).toEqual(['言う', 'iu', 'dizer']);
+    expect(rows.passado.slice(1)).toEqual(['言った', 'itta', 'disse; dizia']);
+  });
+});

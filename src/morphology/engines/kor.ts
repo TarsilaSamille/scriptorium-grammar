@@ -130,11 +130,8 @@ const PARTICULAS: Record<string, string> = {
   에게서: 'de (pessoa)',
   보다: 'do que (comparação)',
   처럼: 'como',
-  있다: 'ter / existir',
-  없다: 'não ter',
   하다: 'fazer',
   되다: 'ser / tornar-se',
-  이다: 'ser (identidade)',
   // Substantivos frequentes que tomam partículas (para desambiguação no popup)
   안: 'dentro; interior',
   밖: 'fora; exterior',
@@ -190,16 +187,44 @@ function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
   // 창조하+았다 → 창조했다, 창조하+음 → 창조함. A raiz "creativa" é 창조.
   const h = raiz.endsWith('하');
   const base = h ? raiz.slice(0, -1) : raiz;
-  const polido = h ? `${base}해요` : `${raiz}어요`;
-  // Harmonia vocálica: 믿다/입다 formam o passado em -었다, não *-았다.
-  const KO_PAST_STEM: Record<string, string> = { 믿: '믿었', 입: '입었' };
+  const last = Array.from(raiz).at(-1) ?? '';
+  const code = last.charCodeAt(0) - 44032;
+  const vowel = code >= 0 && code <= 11171 ? Math.floor((code % 588) / 28) : -1;
+  const brightVowel = vowel === 0 || vowel === 8;
+  const hasCoda = code >= 0 && code <= 11171 && code % 28 !== 0;
+  const replaceLastSyllable = (targetVowel: number, final = 0) => {
+    const initial = Math.floor(code / 588);
+    return (
+      raiz.slice(0, -1) +
+      String.fromCharCode(44032 + initial * 588 + targetVowel * 28 + final)
+    );
+  };
+  const appendFinalSsieut = (targetVowel: number) => replaceLastSyllable(targetVowel, 20);
+  let polido: string;
+  if (h) {
+    polido = `${base}해요`;
+  } else if (hasCoda) {
+    polido = `${raiz}${brightVowel ? '아요' : '어요'}`;
+  } else if (vowel === 0 || vowel === 4) {
+    polido = `${raiz}요`;
+  } else if (vowel === 8) {
+    polido = `${replaceLastSyllable(9)}요`;
+  } else if (vowel === 13) {
+    polido = `${replaceLastSyllable(14)}요`;
+  } else {
+    polido = `${raiz}${brightVowel ? '아요' : '어요'}`;
+  }
   const passado = h
     ? `${base}했다`
-    : KO_PAST_STEM[raiz]
-      ? `${KO_PAST_STEM[raiz]}다`
-      : adjetivo
-        ? `${raiz}었다`
-        : `${raiz}았다`;
+    : hasCoda
+      ? `${raiz}${brightVowel ? '았다' : '었다'}`
+      : vowel === 8
+        ? `${appendFinalSsieut(9)}다`
+        : vowel === 13
+          ? `${appendFinalSsieut(14)}다`
+          : vowel === 0 || vowel === 4
+            ? `${appendFinalSsieut(vowel)}다`
+            : `${raiz}${brightVowel ? '았다' : '었다'}`;
   const nominal = h ? `${base}함` : `${raiz}음`;
   return table(
     `Conjugação — ${raiz}다`,
@@ -219,6 +244,51 @@ function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
       : 'O coreano conjuga colando a desinência na raiz, sem alterar as sílabas.',
     'Verbo',
   );
+}
+
+const KO_EXISTENTIAL_SURFACES: Record<string, '있다' | '없다'> = {
+  있다: '있다',
+  없다: '없다',
+  있어요: '있다',
+  없어요: '없다',
+  있었다: '있다',
+  없었다: '없다',
+  있었어요: '있다',
+  없었어요: '없다',
+  있겠다: '있다',
+  없겠다: '없다',
+  있고: '있다',
+  없고: '없다',
+  '있지 않다': '있다',
+  있지않다: '있다',
+};
+
+function existencialAnalysis(word: string, lemma: '있다' | '없다'): KoreanAnalysis {
+  const isPositive = lemma === '있다';
+  return {
+    lemma,
+    kind: 'verb',
+    gloss: isPositive ? 'estar; existir; ter' : 'não existir; não haver; não ter',
+    tables: [
+      table(
+        `Existência — ${lemma}`,
+        ['tempo / modo', 'afirmativo', 'leitura', 'negativo', 'leitura'],
+        [
+          ['forma de dicionário', '있다', 'itda', '없다', 'eopda'],
+          ['presente polido', '있어요', 'isseoyo', '없어요', 'eopseoyo'],
+          ['passado', '있었다', 'isseotda', '없었다', 'eopseotda'],
+          ['futuro / conjectura', '있겠다', 'itgetda', '없겠다', 'eopgetda'],
+          ['negação analítica', '있지 않다', 'itji anta', '—', '—'],
+        ],
+        '있다 e 없다 formam o par lexical existir/não existir. Para negar 있다, 없다 é a forma usual; 있다 + 지 않다 também é possível. A tabela reúne as formas uma só vez.',
+        'Verbo',
+      ),
+    ],
+    notes: [
+      `${word}: verbo de existência${isPositive ? '' : ' negativo'}.`,
+      '있다 = existir/estar/ter; 없다 = não existir/não haver/não ter.',
+    ],
+  };
 }
 
 export function analyzeKoreanWord(input: string): KoreanAnalysis | null {
@@ -258,84 +328,36 @@ export function analyzeKoreanWord(input: string): KoreanAnalysis | null {
     return { lemma: word, kind: 'unknown', tables: [], notes: ['Sem hangul para analisar.'] };
   }
 
-  // M2-BUG-09: 이다 é CÓPULA ("ser"), não partícula de caso — 이/가 é que
-  // marca sujeito. Mostrar o paradigma verbal bíblico, não a nota de partícula.
+  const existentialLemma = KO_EXISTENTIAL_SURFACES[word];
+  if (existentialLemma) return existencialAnalysis(word, existentialLemma);
+
+  // 이다 é cópula, não partícula de caso — 이/가 marca o sujeito.
   if (word === '이다' || /^(입니다|이라|이리라|이시니라|이심을|이로소이다)$/.test(word)) {
-    const copula = table(
-      'Verbo — 이다',
-      ['parte', 'valor', 'papel'],
-      [
-        ['forma completa', '이다', 'cópula — dicionário'],
-        ['raiz', '이', 'tema da cópula'],
-        ['polido', '입니다', 'declarativo formal'],
-        ['passado', '이었다', 'passado narrativo'],
-        ['futuro', '이리라', 'futuro/conjectura bíblico'],
-        ['honorífico', '이시니라', 'honorífico + declarativo bíblico'],
-        ['nominalização', '이심', 'tema nominal honorífico'],
-        ['declarativo bíblico', '이로소이다', 'forma arcaica'],
-      ],
-      '이다 liga sujeito e predicado ("하나님은 빛이시라"); não é partícula — 이/가 é que marca sujeito.',
-      'Verbo',
-    );
     const conjugacao = table(
       'Conjugação — 이다',
-      ['tempo / modo', 'forma'],
+      ['tempo / modo', 'forma', 'leitura'],
       [
-        ['presente (dicionário)', '이다'],
-        ['presente polido', '입니다'],
-        ['passado', '이었다'],
-        ['futuro', '이리라'],
-        ['negativo', '이지 않다'],
-        ['honorífico', '이시니라'],
-        ['nominalização', '이심'],
-        ['declarativo bíblico', '이로소이다'],
+        ['presente (dicionário)', '이다', 'ida'],
+        ['presente formal', '입니다', 'imnida'],
+        ['passado', '이었다', 'ieotda'],
+        ['futuro / conjectura', '이리라', 'irira'],
+        ['negativo', '아니다', 'anida'],
+        ['honorífico bíblico', '이시니라', 'isinira'],
+        ['nominalização', '이심', 'isim'],
+        ['declarativo bíblico', '이로소이다', 'irosoida'],
       ],
-      'A cópula conjuga colando as desinências à raiz 이-; o polido é 입니다.',
+      '이다 liga sujeito e predicado ("하나님은 빛이시라"); não é partícula — 이/가 marca o sujeito. Os valores da tabela incluem romanização revista.',
       'Verbo',
     );
     return {
       lemma: '이다',
       kind: 'verb',
       gloss: 'ser (cópula)',
-      tables: [copula, conjugacao],
+      tables: [conjugacao],
       notes: [
         word === '이다'
           ? '이다 (ida) é a cópula "ser": liga o sujeito ao predicado; não confundir com a partícula de sujeito 이/가.'
           : `Forma flexionada de 이다 (${word}). A cópula liga sujeito e predicado; 이/가 é a partícula de sujeito.`,
-      ],
-    };
-  }
-
-  // Verbos existenciais 있다 / não-existenciais 없다: NÃO são partículas —
-  // conjugam como verbos descritivos (ex.: 있다 = estar, existir, ter).
-  // O branch da partícula (abaixo) não deve capturá-las.
-  if (word === '있다' || word === '없다') {
-    const negativo = word === '없다';
-    const raiz = word.slice(0, -1);
-    return {
-      lemma: word,
-      kind: 'verb',
-      gloss: negativo ? 'não existir; não haver; não ter' : 'estar; existir; ter',
-      tables: [
-        table(
-          `Verbo — ${word}`,
-          ['parte', 'forma', 'papel'],
-          [
-            ['forma completa', word, negativo ? 'não existir / não haver' : 'existir / estar / ter'],
-            ['raiz', raiz, 'tema existencial'],
-            ['presente polido', `${raiz}어요`, 'declarativo informal'],
-            ['passado', `${raiz}었다`, 'passado narrativo'],
-            ['futuro', `${raiz}겠다`, 'futuro / conjectura'],
-            ['negativo', `${word} 지 않다`, negativo ? 'forma negativa dupla (ênfase)' : 'não existir / não haver'],
-          ],
-          `있다 (itda) = estar, existir, ter; 없다 (eopda) = não existir, não haver, não ter. O negativo de 있다 é 없다.`,
-          'Verbo',
-        ),
-        conjugacaoCoreana(raiz, false),
-      ],
-      notes: [
-        `${word} (${transliterateKorean(word)}): verbo de existência${negativo ? ' (negativo)' : ''}.`,
-        'O coreano não flexiona o tema; o tempo vai na desinência colada.',
       ],
     };
   }
@@ -389,7 +411,7 @@ export function analyzeKoreanWord(input: string): KoreanAnalysis | null {
 
   // Nome + partícula no fim (학교에, 책을): é sintaxe, não flexão — mostrar a
   // divisão é mais útil que classificar como verbo.
-  const KO_LEXICON = new Set(['목자', '부족', '푸르', '인도', '안에', '하나님', '예수', '성령']);
+  const KO_LEXICON = new Set(['목자', '부족', '푸르', '인도', '안에', '하나님', '예수', '성령', '말']);
   const KO_SURFACE_FORMS: Record<string, string[]> = {
     목자: ['목자', '목자시니'],
     부족: ['부족', '부족함이'],
@@ -399,6 +421,7 @@ export function analyzeKoreanWord(input: string): KoreanAnalysis | null {
     인도: ['인도하다', '인도', '인도하시는도다'],
     안에: ['안에'],
     하나님이: ['하나님', '하나님이'],
+    말: ['말', '말이', '말은', '말을', '말로', '말에'],
   };
   // Raízes do verbete que são só o tema: o lema exibido é a forma -다.
   const KO_DICT_LEMMA: Record<string, string> = { 푸르: '푸르다', 인도: '인도하다' };
@@ -583,6 +606,9 @@ export function analyzeKoreanWord(input: string): KoreanAnalysis | null {
     // -ㄴ adjectival apaga a vogal do tema (푸르 + ㄴ → 푸른).
     if (terminado.sufixo === '른' && raiz.endsWith('푸')) raiz = `${raiz}르`;
     const lemmaFinal = `${raiz}다`;
+    if (lemmaFinal === '있다' || lemmaFinal === '없다') {
+      return existencialAnalysis(word, lemmaFinal);
+    }
     // Adjetivos em -다 são "verbos descritivos" em coreano, mas o verbete
     // marca ADJ e o painel deve abrir a leitura adjetiva.
     const KO_ADJ = new Set(['푸르다', '아름답다', '착하다', '좋다']);
