@@ -254,6 +254,17 @@ export function filterVerbHomographForms(
       typeof entry.pos === 'string' ? entry.pos : undefined,
     );
     if (!/^(NOUN|ADJ|PROPN)$/i.test(pos ?? '')) return true;
+    // Se pos_counts comprova predominância nominal esmagadora (ex.: es/amo
+    // "senhor/mestre" ou ar/ذَهَب "ouro" com NOUN >> VERB), exclui o homógrafo
+    // da lista de ocorrências verbais mesmo quando há leituras secundárias.
+    if (entry.pos_counts) {
+      const nounCount =
+        (entry.pos_counts.NOUN ?? 0) +
+        (entry.pos_counts.PROPN ?? 0) +
+        (entry.pos_counts.ADJ ?? 0);
+      const verbCount = (entry.pos_counts.VERB ?? 0) + (entry.pos_counts.AUX ?? 0);
+      if (nounCount >= 10 && nounCount >= verbCount * 3) return false;
+    }
     if (typeof entry.pos === 'string' && /VERB/i.test(entry.pos)) return true;
     const root = typeof entry.root === 'string' ? entry.root : '';
     if (!root || root.includes(';')) return true;

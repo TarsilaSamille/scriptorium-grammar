@@ -135,7 +135,7 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
         ['10.000', '万 wàn', '第一万'],
         ['100.000.000', '亿 yì', '第一亿'],
       ],
-      note: 'Sistema decimal posicional: um é o mesmo em 1 (一), 10 (十一) e 1000 (一千). O ordinal é sempre 第 + cardinal — não há palavra nova paraordinal.',
+      note: 'Sistema decimal posicional: um é o mesmo em 1 (一), 10 (十一) e 1000 (一千). O ordinal é sempre 第 + cardinal — não há palavra nova para ordinal.',
     },
     {
       caption: '两 liǎng: o "dois" do classifier',
@@ -183,11 +183,11 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
       rows: [
         ['们 men', 'plural (só em pronomes)', '我们 nós'],
         ['所 suǒ', 'nominalizador', '所见 o que se vê'],
-        ['之 zhī', 'posse literary, objeto (literário)', '神之国 o reino de Deus'],
+        ['之 zhī', 'posse literária, objeto (clássico)', '神之国 o reino de Deus'],
         ['把 bǎ', 'marcador: objeto vai para antes do verbo', '把書放下 — larga o livro'],
         ['被 bèi', 'marcador: passivo', '被钉十字架 foi crucificado'],
       ],
-      note: '把 e 被 são MARCADORES, não preposições: não indicam relação de sentido por si, só dislocam o objeto (把) ou marcam o paciente (被). Por isso vivem aqui.',
+      note: '把 e 被 são MARCADORES, não preposições: não indicam relação de sentido por si, só deslocam o objeto (把) ou marcam o paciente (被). Por isso vivem aqui.',
     },
   ],
 };

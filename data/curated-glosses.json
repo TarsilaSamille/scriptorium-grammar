@@ -2087,6 +2087,58 @@
       "マラキ": {
         "pt": "Malaquias",
         "en": "Malachi"
+      },
+      "が": {
+        "pt": "(partícula de sujeito)",
+        "en": "(subject particle)"
+      },
+      "を": {
+        "pt": "(partícula de objeto direto)",
+        "en": "(direct object particle)"
+      },
+      "に": {
+        "pt": "em; para; a (partícula)",
+        "en": "in; to; at (particle)"
+      },
+      "で": {
+        "pt": "em; com; por meio de (partícula)",
+        "en": "at; in; by means of (particle)"
+      },
+      "へ": {
+        "pt": "para; em direção a (partícula)",
+        "en": "toward; to (particle)"
+      },
+      "の": {
+        "pt": "de (partícula possessiva/genitiva)",
+        "en": "of (possessive/genitive particle)"
+      },
+      "も": {
+        "pt": "também (partícula)",
+        "en": "also; too (particle)"
+      },
+      "や": {
+        "pt": "e (lista aberta — partícula)",
+        "en": "and (non-exhaustive list — particle)"
+      },
+      "から": {
+        "pt": "de; desde; porque (partícula)",
+        "en": "from; because (particle)"
+      },
+      "まで": {
+        "pt": "até (partícula)",
+        "en": "until; up to (particle)"
+      },
+      "か": {
+        "pt": "(partícula interrogativa)",
+        "en": "(question particle)"
+      },
+      "ね": {
+        "pt": "né?; não é? (partícula de confirmação)",
+        "en": "right?; isn't it? (confirmation particle)"
+      },
+      "よ": {
+        "pt": "(partícula de ênfase / afirmação)",
+        "en": "(emphasis / assertion particle)"
       }
     },
     "ar": {
@@ -2623,6 +2675,134 @@
       "كَتَبْتِ": {
         "pt": "tu escreveste (f)",
         "en": "you wrote (f)"
+      },
+      "ذَهَبَ": {
+        "pt": "ele foi; partiu",
+        "en": "he went; departed"
+      },
+      "ذَهَبَتْ": {
+        "pt": "ela foi; partiu",
+        "en": "she went; departed"
+      },
+      "ذَهَبْتَ": {
+        "pt": "tu foste (m); partiste",
+        "en": "you went (m. sg.)"
+      },
+      "ذَهَبْتِ": {
+        "pt": "tu foste (f); partiste",
+        "en": "you went (f. sg.)"
+      },
+      "ذَهَبْتُ": {
+        "pt": "eu fui; parti",
+        "en": "I went; departed"
+      },
+      "ذَهَبْنَا": {
+        "pt": "nós fomos; partimos",
+        "en": "we went; departed"
+      },
+      "ذَهَبْتُمْ": {
+        "pt": "vós fostes (m)",
+        "en": "you went (m. pl.)"
+      },
+      "ذَهَبْتُنَّ": {
+        "pt": "vós fostes (f)",
+        "en": "you went (f. pl.)"
+      },
+      "ذَهَبُوا": {
+        "pt": "eles foram; partiram",
+        "en": "they went (m.)"
+      },
+      "ذَهَبْنَ": {
+        "pt": "elas foram; partiram",
+        "en": "they went (f.)"
+      },
+      "أَذْهَبُ": {
+        "pt": "eu vou; irei",
+        "en": "I go; I will go"
+      },
+      "تَذْهَبُ": {
+        "pt": "tu vais (m); ela vai",
+        "en": "you go (m. sg.); she goes"
+      },
+      "تَذْهَبِينَ": {
+        "pt": "tu vais (f)",
+        "en": "you go (f. sg.)"
+      },
+      "يَذْهَبُ": {
+        "pt": "ele vai; irá",
+        "en": "he goes; he will go"
+      },
+      "نَذْهَبُ": {
+        "pt": "nós vamos; iremos",
+        "en": "we go; we will go"
+      },
+      "تَذْهَبُونَ": {
+        "pt": "vós ides (m)",
+        "en": "you go (m. pl.)"
+      },
+      "تَذْهَبْنَ": {
+        "pt": "vós ides (f)",
+        "en": "you go (f. pl.)"
+      },
+      "يَذْهَبُونَ": {
+        "pt": "eles vão; irão",
+        "en": "they go (m.)"
+      },
+      "يَذْهَبْنَ": {
+        "pt": "elas vão; irão",
+        "en": "they go (f.)"
+      },
+      "أُذْهَبُ": {
+        "pt": "sou levado",
+        "en": "I am taken/led"
+      },
+      "تُذْهَبُ": {
+        "pt": "és levado; ela é levada",
+        "en": "you are taken; she is taken"
+      },
+      "يُذْهَبُ": {
+        "pt": "é levado; vai-se",
+        "en": "he is taken; it is gone"
+      },
+      "نُذْهَبُ": {
+        "pt": "somos levados",
+        "en": "we are taken"
+      },
+      "اِذْهَبْ": {
+        "pt": "vai! (m. sg.)",
+        "en": "go! (m. sg. imperative)"
+      },
+      "اِذْهَبِي": {
+        "pt": "vai! (f. sg.)",
+        "en": "go! (f. sg. imperative)"
+      },
+      "اِذْهَبُوا": {
+        "pt": "ide! (m. pl.)",
+        "en": "go! (m. pl. imperative)"
+      },
+      "اِذْهَبْنَ": {
+        "pt": "ide! (f. pl.)",
+        "en": "go! (f. pl. imperative)"
+      },
+      "ذَهَاب": {
+        "pt": "ida; partida (masdar)",
+        "en": "going; departure (verbal noun)"
+      },
+      "ذَاهِب": {
+        "pt": "indo; que vai (particípio ativo)",
+        "en": "going (active participle)"
+      },
+      "مَذْهُوب": {
+        "pt": "levado; ido (particípio passivo)",
+        "en": "taken; gone (passive participle)"
+      },
+      "إِسْلام": {
+        "pt": "submissão; entrega (raiz س ل م)",
+        "en": "submission; surrender; Islam (root s-l-m)"
+      },
+      "إسلام": {
+        "pt": "submissão; entrega (raiz س ل م)",
+        "en": "submission; surrender; Islam (root s-l-m)"
       }
     },
     "la": {
@@ -3322,19 +3502,19 @@
         "id": "tidak ada"
       },
       "amar": {
-        "pt": "amar",
+        "pt": "ter amor; querer bem; dedicar afeto",
         "en": "love",
         "es": "amar",
         "id": "mencintai"
       },
       "luz": {
-        "pt": "luz",
+        "pt": "claridade; iluminação",
         "en": "light",
         "es": "luz",
         "id": "cahaya"
       },
       "palavra": {
-        "pt": "palavra",
+        "pt": "vocábulo; discurso; mensagem",
         "en": "word",
         "es": "palabra",
         "id": "kata"
@@ -3372,131 +3552,131 @@
         "en": "condemnation; judgment"
       },
       "deus": {
-        "pt": "Deus",
+        "pt": "o Criador; ser supremo",
         "en": "God"
       },
       "senhor": {
-        "pt": "Senhor",
+        "pt": "soberano; mestre; título divino",
         "en": "Lord"
       },
       "céu": {
-        "pt": "céu",
+        "pt": "firmamento; morada divina",
         "en": "heaven"
       },
       "terra": {
-        "pt": "terra",
+        "pt": "solo; chão; mundo; região",
         "en": "earth / land"
       },
       "homem": {
-        "pt": "homem",
+        "pt": "ser humano; varão",
         "en": "man"
       },
       "filho": {
-        "pt": "filho",
+        "pt": "descendente; rebento",
         "en": "son"
       },
       "fé": {
-        "pt": "fé",
+        "pt": "crença; confiança; fidelidade",
         "en": "faith"
       },
       "amor": {
-        "pt": "amor",
+        "pt": "afeto profundo; caridade; devoção",
         "en": "love"
       },
       "pecado": {
-        "pt": "pecado",
+        "pt": "transgressão; falta moral",
         "en": "sin"
       },
       "rei": {
-        "pt": "rei",
+        "pt": "monarca; soberano",
         "en": "king"
       },
       "água": {
-        "pt": "água",
+        "pt": "líquido vital; fonte; mar",
         "en": "water"
       },
       "crer": {
-        "pt": "crer",
+        "pt": "acreditar; ter fé; confiar",
         "en": "believe"
       },
       "dizer": {
-        "pt": "dizer",
+        "pt": "declarar; proferir; enunciar",
         "en": "say"
       },
       "vir": {
-        "pt": "vir",
+        "pt": "chegar; aproximar-se",
         "en": "come"
       },
       "ir": {
-        "pt": "ir",
+        "pt": "dirigir-se; partir; caminhar",
         "en": "go"
       },
       "ver": {
-        "pt": "ver",
+        "pt": "enxergar; contemplar; observar",
         "en": "see"
       },
       "fazer": {
-        "pt": "fazer",
+        "pt": "realizar; executar; criar",
         "en": "do"
       },
       "poder": {
-        "pt": "poder",
+        "pt": "ser capaz de; ter autoridade",
         "en": "can"
       },
       "haver": {
-        "pt": "haver",
+        "pt": "existir; ocorrer; auxiliar",
         "en": "have"
       },
       "saber": {
-        "pt": "saber",
+        "pt": "conhecer; ter ciência de",
         "en": "know"
       },
       "querer": {
-        "pt": "querer",
+        "pt": "desejar; ter vontade de",
         "en": "want"
       },
       "dar": {
-        "pt": "dar",
+        "pt": "conceder; entregar; ofertar",
         "en": "give"
       },
       "falar": {
-        "pt": "falar",
+        "pt": "pronunciar; conversar; discursar",
         "en": "speak"
       },
       "ano": {
-        "pt": "ano",
+        "pt": "período de doze meses",
         "en": "year"
       },
       "dia": {
-        "pt": "dia",
+        "pt": "período de luz; jornada de 24h",
         "en": "day"
       },
       "mulher": {
-        "pt": "mulher",
+        "pt": "ser humano do sexo feminino; esposa",
         "en": "woman"
       },
       "vida": {
-        "pt": "vida",
+        "pt": "existência; vitalidade",
         "en": "life"
       },
       "morte": {
-        "pt": "morte",
+        "pt": "falecimento; fim da vida",
         "en": "death"
       },
       "povo": {
-        "pt": "povo",
+        "pt": "nação; multidão; comunidade",
         "en": "people"
       },
       "espírito": {
-        "pt": "espírito",
+        "pt": "sopro vital; alma; ser espiritual",
         "en": "spirit"
       },
       "carne": {
-        "pt": "carne",
+        "pt": "corpo mortal; natureza humana",
         "en": "flesh"
       },
       "sangue": {
-        "pt": "sangue",
+        "pt": "fluido vital; sacrifício; linhagem",
         "en": "blood"
       },
       "ser": {
@@ -3504,11 +3684,11 @@
         "en": "be — copula; exist"
       },
       "estar": {
-        "pt": "estar",
+        "pt": "encontrar-se; permanecer (estado)",
         "en": "be"
       },
       "ter": {
-        "pt": "ter",
+        "pt": "possuir; deter; conter",
         "en": "have"
       },
       "segundo": {
@@ -3552,7 +3732,7 @@
       },
       "life": {
         "pt": "vida",
-        "en": "life",
+        "en": "existence; vitality; living state",
         "es": "vida",
         "id": "hidup"
       },
@@ -3678,13 +3858,13 @@
       },
       "god": {
         "pt": "Deus",
-        "en": "God",
+        "en": "the Creator; supreme deity",
         "es": "Dios",
         "id": "Tuhan"
       },
       "word": {
         "pt": "palavra",
-        "en": "word",
+        "en": "spoken utterance; message; Logos",
         "es": "palabra",
         "id": "firman"
       },
@@ -3696,7 +3876,7 @@
       },
       "have": {
         "pt": "ter",
-        "en": "have",
+        "en": "to possess; hold; own",
         "es": "tener; poseer",
         "id": "mempunyai"
       },
@@ -3730,7 +3910,7 @@
       },
       "create": {
         "pt": "criar",
-        "en": "to create"
+        "en": "to bring into existence; make"
       },
       "upon": {
         "pt": "sobre; em",
@@ -3750,63 +3930,63 @@
       },
       "lord": {
         "pt": "Senhor",
-        "en": "Lord"
+        "en": "sovereign; master; divine title"
       },
       "heaven": {
         "pt": "céu",
-        "en": "heaven"
+        "en": "the sky; dwelling place of God"
       },
       "man": {
         "pt": "homem",
-        "en": "man"
+        "en": "human being; adult male"
       },
       "son": {
         "pt": "filho",
-        "en": "son"
+        "en": "male offspring; descendant"
       },
       "light": {
         "pt": "luz",
-        "en": "light"
+        "en": "illumination; brightness"
       },
       "faith": {
         "pt": "fé",
-        "en": "faith"
+        "en": "trust; belief; faithfulness"
       },
       "love": {
         "pt": "amor",
-        "en": "love"
+        "en": "deep affection; charity; devotion"
       },
       "sin": {
         "pt": "pecado",
-        "en": "sin"
+        "en": "transgression; moral offense"
       },
       "king": {
         "pt": "rei",
-        "en": "king"
+        "en": "monarch; sovereign ruler"
       },
       "water": {
         "pt": "água",
-        "en": "water"
+        "en": "vital liquid; stream; sea"
       },
       "believe": {
         "pt": "crer",
-        "en": "believe"
+        "en": "to trust; have faith in"
       },
       "say": {
         "pt": "dizer",
-        "en": "say"
+        "en": "to speak; declare; utter"
       },
       "come": {
         "pt": "vir",
-        "en": "come"
+        "en": "to arrive; draw near"
       },
       "go": {
         "pt": "ir",
-        "en": "go"
+        "en": "to depart; move; walk"
       },
       "see": {
         "pt": "ver",
-        "en": "see"
+        "en": "to perceive; behold; observe"
       },
       "make": {
         "pt": "fazer",
@@ -3814,55 +3994,55 @@
       },
       "know": {
         "pt": "saber",
-        "en": "know"
+        "en": "to understand; be aware of"
       },
       "want": {
         "pt": "querer",
-        "en": "want"
+        "en": "to desire; wish for"
       },
       "give": {
         "pt": "dar",
-        "en": "give"
+        "en": "to grant; bestow; hand over"
       },
       "speak": {
         "pt": "falar",
-        "en": "speak"
+        "en": "to utter words; talk; address"
       },
       "year": {
         "pt": "ano",
-        "en": "year"
+        "en": "period of twelve months"
       },
       "day": {
         "pt": "dia",
-        "en": "day"
+        "en": "daylight period; 24-hour span"
       },
       "woman": {
         "pt": "mulher",
-        "en": "woman"
+        "en": "adult female human; wife"
       },
       "death": {
         "pt": "morte",
-        "en": "death"
+        "en": "end of life; mortality"
       },
       "people": {
         "pt": "povo",
-        "en": "people"
+        "en": "nation; crowd; community"
       },
       "spirit": {
         "pt": "espírito",
-        "en": "spirit"
+        "en": "breath of life; soul; spiritual being"
       },
       "flesh": {
         "pt": "carne",
-        "en": "flesh"
+        "en": "mortal body; human nature"
       },
       "blood": {
         "pt": "sangue",
-        "en": "blood"
+        "en": "vital fluid; sacrifice; lineage"
       },
       "be": {
         "pt": "ser",
-        "en": "be"
+        "en": "to exist; copula verb"
       },
       "john": {
         "pt": "Javé é gracioso",
@@ -3994,11 +4174,11 @@
       },
       "comprehend": {
         "pt": "compreender",
-        "en": "comprehend"
+        "en": "to grasp; understand; overtake"
       },
       "open": {
         "pt": "abrir",
-        "en": "open"
+        "en": "to unclose; make accessible"
       },
       "verily": {
         "pt": "em verdade, verdadeiramente",
@@ -4006,7 +4186,7 @@
       },
       "poor": {
         "pt": "pobre",
-        "en": "poor"
+        "en": "needy; lacking wealth; humble"
       },
       "multitude": {
         "pt": "multidão, grande número",
@@ -4018,7 +4198,7 @@
       },
       "wise": {
         "pt": "sábio",
-        "en": "wise"
+        "en": "discerning; having wisdom"
       },
       "women": {
         "pt": "mulheres",
@@ -5029,6 +5209,78 @@
       "אֶת": {
         "pt": "(marcador de objeto direto)",
         "en": "(direct object marker)"
+      },
+      "גֹּמֶא": {
+        "pt": "papiro; junco",
+        "en": "papyrus; bulrush"
+      },
+      "גמא": {
+        "pt": "papiro; junco",
+        "en": "papyrus; bulrush"
+      },
+      "כִּתְבוּ": {
+        "pt": "escrevei!",
+        "en": "write! (plural)"
+      },
+      "כִּתְבִי": {
+        "pt": "escreve! (f. sg.)",
+        "en": "write! (f. sg.)"
+      },
+      "כְּתֹב": {
+        "pt": "escreve!",
+        "en": "write!"
+      },
+      "נִכְתַּב": {
+        "pt": "foi escrito",
+        "en": "was written"
+      },
+      "נִכְתָּב": {
+        "pt": "escrito",
+        "en": "written"
+      },
+      "נִכְתְּבָה": {
+        "pt": "foi escrita (ela)",
+        "en": "she/it was written"
+      },
+      "נִכְתְּבוּ": {
+        "pt": "foram escritos",
+        "en": "they were written"
+      },
+      "יִכָּתֵב": {
+        "pt": "será escrito (ele)",
+        "en": "it/he will be written"
+      },
+      "תִּכָּתֵב": {
+        "pt": "serás escrito; será escrita",
+        "en": "you/she will be written"
+      },
+      "תִּכָּתֵבִי": {
+        "pt": "serás escrita (tu f.)",
+        "en": "you (f. sg.) will be written"
+      },
+      "אֶכָּתֵב": {
+        "pt": "serei escrito",
+        "en": "I will be written"
+      },
+      "יִכָּתֵבוּ": {
+        "pt": "serão escritos (eles)",
+        "en": "they (m.) will be written"
+      },
+      "תִּכָּתֵבוּ": {
+        "pt": "sereis escritos; serão escritas",
+        "en": "you/they (f.) will be written"
+      },
+      "נִכָּתֵב": {
+        "pt": "seremos escritos",
+        "en": "we will be written"
+      },
+      "הִכָּתֵב": {
+        "pt": "sê escrito",
+        "en": "be written"
+      },
+      "לְהִכָּתֵב": {
+        "pt": "ser escrito",
+        "en": "to be written"
       }
     },
     "fr": {
@@ -5617,7 +5869,71 @@
     "heb/לֵוִי",
     "ko/들었더니",
     "pt/terra",
-    "grc/ἦν"
+    "grc/ἦν",
+    "ar/ذَهَبَ",
+    "ar/ذَهَبَتْ",
+    "ar/ذَهَبْتَ",
+    "ar/ذَهَبْتِ",
+    "ar/ذَهَبْتُ",
+    "ar/ذَهَبْنَا",
+    "ar/ذَهَبْتُمْ",
+    "ar/ذَهَبْتُنَّ",
+    "ar/ذَهَبُوا",
+    "ar/ذَهَبْنَ",
+    "ar/أَذْهَبُ",
+    "ar/تَذْهَبُ",
+    "ar/تَذْهَبِينَ",
+    "ar/يَذْهَبُ",
+    "ar/نَذْهَبُ",
+    "ar/تَذْهَبُونَ",
+    "ar/تَذْهَبْنَ",
+    "ar/يَذْهَبُونَ",
+    "ar/يَذْهَبْنَ",
+    "ar/أُذْهَبُ",
+    "ar/تُذْهَبُ",
+    "ar/يُذْهَبُ",
+    "ar/نُذْهَبُ",
+    "ar/اِذْهَبْ",
+    "ar/اِذْهَبِي",
+    "ar/اِذْهَبُوا",
+    "ar/اِذْهَبْنَ",
+    "ar/ذَهَاب",
+    "ar/ذَاهِب",
+    "ar/مَذْهُوب",
+    "ar/إِسْلام",
+    "ar/إسلام",
+    "heb/גֹּמֶא",
+    "heb/גמא",
+    "heb/כִּתְבוּ",
+    "heb/כִּתְבִי",
+    "heb/כְּתֹב",
+    "heb/נִכְתַּב",
+    "heb/נִכְתָּב",
+    "heb/נִכְתְּבָה",
+    "heb/נִכְתְּבוּ",
+    "heb/יִכָּתֵב",
+    "heb/תִּכָּתֵב",
+    "heb/תִּכָּתֵבִי",
+    "heb/אֶכָּתֵב",
+    "heb/יִכָּתֵבוּ",
+    "heb/תִּכָּתֵבוּ",
+    "heb/נִכָּתֵב",
+    "heb/הִכָּתֵב",
+    "heb/לְהִכָּתֵב",
+    "ja/は",
+    "ja/が",
+    "ja/を",
+    "ja/に",
+    "ja/で",
+    "ja/へ",
+    "ja/の",
+    "ja/も",
+    "ja/や",
+    "ja/から",
+    "ja/まで",
+    "ja/か",
+    "ja/ね",
+    "ja/よ"
   ],
   "staticTranslit": {
     "ja": {

@@ -613,7 +613,10 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gend
   if (low.endsWith('ista')) gender = 'comum de dois gêneros';
   let plural = word + 's';
   if (/[aeiouáéíóú]s$/.test(low)) plural = word;
-  else if (/(ción|sión)$/.test(low)) plural = `${word.slice(0, -2)}ones`; // condenación → condenaciones
+  else if (/[áéíóú][ns]$/.test(low)) {
+    const deacc: Record<string, string> = { á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u' };
+    plural = `${word.slice(0, -2)}${deacc[word.slice(-2, -1).toLowerCase()] ?? word.slice(-2, -1)}${word.slice(-1)}es`;
+  }
   else if (/[z]$/.test(low)) plural = word.slice(0, -1) + 'ces';
   else if (/[^aeiouáéíóú]$/.test(low)) plural = word + 'es';
   return {
@@ -679,7 +682,36 @@ function esAdjectiveBase(word: string): string {
   return low;
 }
 
+const ES_IRREG_SURFACE: Record<string, string> = {
+  dijo: 'decir', dije: 'decir', dijeron: 'decir', dijiste: 'decir', dijimos: 'decir',
+  hizo: 'hacer', hice: 'hacer', hicieron: 'hacer', hiciste: 'hacer', hicimos: 'hacer',
+  vino: 'venir', vine: 'venir', vinieron: 'venir', viniste: 'venir', vinimos: 'venir',
+  tuvo: 'tener', tuve: 'tener', tuvieron: 'tener',
+  puso: 'poner', puse: 'poner', pusieron: 'poner',
+  pudo: 'poder', pude: 'poder', pudieron: 'poder',
+  pienso: 'pensar', piensa: 'pensar', piensan: 'pensar',
+  siento: 'sentir', siente: 'sentir', sienten: 'sentir',
+  pierdo: 'perder', pierde: 'perder', pierden: 'perder',
+  entiendo: 'entender', entiende: 'entender', entienden: 'entender',
+  vuelvo: 'volver', vuelve: 'volver', vuelven: 'volver',
+  encuentro: 'encontrar', encuentra: 'encontrar', encuentran: 'encontrar',
+  muero: 'morir', muere: 'morir', mueren: 'morir',
+  duermo: 'dormir', duerme: 'dormir', duermen: 'dormir',
+  pido: 'pedir', pide: 'pedir', piden: 'pedir',
+  sirvo: 'servir', sirve: 'servir', sirven: 'servir',
+  sigo: 'seguir', sigue: 'seguir', siguen: 'seguir',
+  quiso: 'querer', quise: 'querer', quisieron: 'querer',
+  supo: 'saber', supe: 'saber', supieron: 'saber',
+  trajo: 'traer', traje: 'traer', trajeron: 'traer',
+  dio: 'dar', di: 'dar', dieron: 'dar',
+};
+
 export function analyzeSpanishWord(input: string, opts?: MorphAnalyzeOptions): SpanishAnalysis | null {
+  const _esClean = (input || '').trim().toLowerCase();
+  if (!opts?.posHint && ES_IRREG_SURFACE[_esClean]) {
+    const _base = analyzeSpanishWord(ES_IRREG_SURFACE[_esClean], opts);
+    if (_base) return { ..._base, notes: [`Forma flexionada de ${ES_IRREG_SURFACE[_esClean]}.`, ..._base.notes] };
+  }
   return analyzeSpanishWordImpl(input, opts, true);
 }
 

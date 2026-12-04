@@ -75,7 +75,7 @@ const MEMBROS: Partial<Record<LangTab, Membros>> = {
     pronoun:
       'i me my mine you your he him his she her it we us our they them their this that these those who whom whose which thou thee thy thine ye thyself',
     preposition:
-      'in on at to unto into of from with without for by through about after before between against during up upon',
+      'in on at to unto into of from with without for by through about after before between against during up upon under above over beneath beside beyond among',
     conjunction:
       'and or but because since when while until before if unless though although so therefore then for',
     numeral:
@@ -84,7 +84,7 @@ const MEMBROS: Partial<Record<LangTab, Membros>> = {
   es: {
     article: 'el la los las lo un una unos unas',
     pronoun:
-      'yo tú él ella nosotros vosotros ellos ellas mi tu su mis tus nuestros vuestro mío tuyo suyo',
+      'yo tú él ella nosotros vosotros ellos ellas mi tu su mis tus nuestros vuestro mío tuyo suyo este esta estos estas ese esa esos esas aquel aquella aquellos aquellas',
     preposition: 'a de en para por con sin sobre bajo entre hasta desde hacia ante tras contra al del',
     conjunction: 'y o pero porque pues cuando mientras si aunque conforme como para que por lo tanto luego',
     numeral:
@@ -121,7 +121,7 @@ const MEMBROS: Partial<Record<LangTab, Membros>> = {
   pt: {
     article: 'o a os as um uma uns umas',
     pronoun:
-      'eu tu ele ela nós vós me te se lhe vos nosso teu seu meu teu seu este esta esse aquela quem mim comigo ti contigo conosco convosco consigo',
+      'eu tu ele ela nós vós eles elas me te se lhe vos nosso teu seu meu este esta estes estas esse essa esses essas aquele aquela aqueles aquelas quem mim comigo ti contigo conosco convosco consigo',
     preposition:
       'a de para por em sobre sob entre até desde com sem contra perante trás após pelo pela pelos pelas',
     conjunction:
@@ -131,9 +131,9 @@ const MEMBROS: Partial<Record<LangTab, Membros>> = {
   },
   ru: {
     pronoun:
-      'я ты он она оно мы вы они меня тебя нас вас его её их него неё нему ней ним них кто кого кому кем ком что',
+      'я ты он она оно мы вы они меня тебя нас вас его её их него неё нему ней ним них кто кого кому кем ком что этот эта это эти тот та то те свой своя своё свои',
     preposition: 'в на из с по за у к от о об для через чрез между над под без около после до',
-    conjunction: 'и а но или что ибо ибоже понеже потому что когда пока если хотя чтобы поэтому значит',
+    conjunction: 'и а но или что ибо ибоже понеже потому что когда пока если хотя чтобы поэтому значит же да',
     numeral:
       'один два три четыре пять шесть семь восемь девять десять первый второй третий четвёртый пятый',
   },

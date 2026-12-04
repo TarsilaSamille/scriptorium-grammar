@@ -543,9 +543,26 @@ function adjectiveTables(word: string): MorphTable[] {
   ];
 }
 
+const FR_IRREG_SURFACE: Record<string, string> = {
+  vint: 'venir', vinrent: 'venir', vins: 'venir',
+  fit: 'faire', firent: 'faire', fis: 'faire',
+  dit: 'dire', dirent: 'dire',
+  vit: 'voir', virent: 'voir',
+  prit: 'prendre', prirent: 'prendre',
+  mit: 'mettre', mirent: 'mettre',
+  sut: 'savoir', surent: 'savoir',
+  put: 'pouvoir', purent: 'pouvoir',
+  voulut: 'vouloir', voulurent: 'vouloir',
+  alla: 'aller', allèrent: 'aller',
+};
+
 export function analyzeFrenchWord(input: string): FrenchAnalysis | null {
   let word = input.trim().toLowerCase();
   if (!word) return null;
+  if (FR_IRREG_SURFACE[word]) {
+    const _base = analyzeFrenchWord(FR_IRREG_SURFACE[word]);
+    if (_base) return { ..._base, notes: [`Forma flexionada de ${FR_IRREG_SURFACE[word]}.`, ..._base.notes] };
+  }
   // Artigo colado ou citado junto do nome: a Gramática abre o SUBSTANTIVO,
   // não o artigo, e o plural é o do nome (esprit/esprits), nunca *le + esprits.
   const artNoun = word.match(/^(?:le|la|les|l)\s*(?:['’+]|\s)\s*(.+)$/);

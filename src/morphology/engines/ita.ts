@@ -592,7 +592,33 @@ export function analyzeItalianWord(input: string): ItalianAnalysis | null {
   const word = input.trim().toLowerCase();
   if (!word) return null;
   // Lema corrompido pelo tagger (temerei→temereo): a forma é do verbo temere.
-  const IT_SURFACE: Record<string, string> = { temerei: 'temere', temereo: 'temere' };
+  if (word === 'uomini') {
+    return {
+      lemma: 'uomo',
+      kind: 'noun',
+      stem: 'uom',
+      conj: '—',
+      tables: [
+        nounNumberTable({
+          word: 'uomo',
+          plural: 'uomini',
+          note: 'Plural irregular: uomo → uomini (“homem / homens”).',
+          section: SEC_NOUN,
+        }),
+      ],
+      notes: ['“uomini” é o plural irregular de uomo (“homem”).'],
+    };
+  }
+  const IT_SURFACE: Record<string, string> = {
+    temerei: 'temere', temereo: 'temere',
+    disse: 'dire', dissero: 'dire', dissi: 'dire',
+    fece: 'fare', fecero: 'fare', feci: 'fare',
+    venne: 'venire', vennero: 'venire', venni: 'venire',
+    vide: 'vedere', videro: 'vedere', vidi: 'vedere',
+    diede: 'dare', diedero: 'dare', diedi: 'dare',
+    prese: 'prendere', presero: 'prendere',
+    andò: 'andare', andarono: 'andare',
+  };
   if (IT_SURFACE[word]) {
     const base = analyzeItalianWord(IT_SURFACE[word]);
     if (base?.tables.length)

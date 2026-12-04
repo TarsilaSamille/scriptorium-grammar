@@ -35,9 +35,9 @@ const CASOS: [lang: string, forma: string, esperado: string[]][] = [
   ['pt', 'cantou', ['cantar', 'canter', 'cantir']],
   ['pt', 'partiu', []],
   // latim
-  ['la', 'loquitur', ['loquiare', 'loquiere', 'loquiire', 'loquituare', 'loquituere', 'loquituire']],
-  ['la', 'loquimur', ['loquiare', 'loquiere', 'loquiire', 'loquimuare', 'loquimuere', 'loquimuire']],
-  ['la', 'amamus', ['amaare', 'amaere', 'amaire', 'amamuare', 'amamuere', 'amamuire']],
+  ['la', 'loquitur', []],
+  ['la', 'loquimur', []],
+  ['la', 'amamus', []],
   ['la', 'dico', ['dicare', 'dicere', 'dicire']],
   // alemão
   ['de', 'spricht', ['sprichen']],
@@ -57,9 +57,9 @@ const CASOS: [lang: string, forma: string, esperado: string[]][] = [
   ['heb', 'הלכה', ['לכה', 'לכ', 'הלכ']],
   ['heb', 'אתה', ['את']],
   // russo
-  ['ru', 'сказал', ['сказаить', 'сказаать', 'сказаять', 'сказаеть', 'сказать', 'сказати', 'сказачь']],
+  ['ru', 'сказал', ['сказать', 'сказати', 'сказачь']],
   ['ru', 'говорят', ["говорить", "говорать", "говорять", "говореть", "говорть", "говорти", "говорчь"]],
-  ['ru', 'читаю', ['читаить', 'читаать', 'читаять', 'читаеть', 'читать', 'читати', 'читачь']],
+  ['ru', 'читаю', ['читать', 'читати', 'читачь']],
   // árabe
   ['ar', 'كتب', []],
   ['ar', 'بالكتاب', ['الكتاب']],
@@ -107,11 +107,12 @@ describe('reverseCandidates', () => {
     expect(reverseCandidates('es', '  ama  ')).toEqual(['amar', 'amer', 'amir']);
   });
 
-  it('língua sem reverso devolve lista vazia', () => {
+  it('língua sem reverso devolve lista vazia e ja/ko/zh agora têm reverso', () => {
     expect(reverseCandidates('xx', 'ama')).toEqual([]);
-    expect(reverseCandidates('zh', '说')).toEqual([]);
-    expect(reverseCandidates('ja', '話します')).toEqual([]);
-    expect(reverseCandidates('ko', '말합니다')).toEqual([]);
+    expect(reverseCandidates('zh', '说')).toEqual([]); // forma de 1 caractere
+    expect(reverseCandidates('zh', '說了')).toContain('說');
+    expect(reverseCandidates('ja', '話します')).toContain('話す');
+    expect(reverseCandidates('ko', '말합니다')).toContain('말하다');
   });
 
   it('o próprio lema não aparece como candidato dele mesmo', () => {

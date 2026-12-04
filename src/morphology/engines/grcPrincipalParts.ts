@@ -516,10 +516,15 @@ function prefixForm(
   return `${split.preverb}${clean}`;
 }
 
+function stripGreekAccent(s: string): string {
+  return s.normalize('NFD').replace(/[\u0300\u0301\u0342]/g, '').normalize('NFC');
+}
+
 function inflectFuture(fut1sg: string): string[] {
   if (fut1sg.endsWith('ομαι')) {
     const st = fut1sg.slice(0, -4);
-    return [`${st}ομαι`, `${st}ῃ`, `${st}εται`, `${st}όμεθα`, `${st}εσθε`, `${st}ονται`];
+    const stBare = stripGreekAccent(st);
+    return [`${st}ομαι`, `${st}ῃ`, `${st}εται`, `${stBare}όμεθα`, `${st}εσθε`, `${st}ονται`];
   }
   if (fut1sg.endsWith('οῦμαι')) {
     const st = fut1sg.slice(0, -5);

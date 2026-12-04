@@ -2,12 +2,26 @@
 // Só gera candidatos; a verificação (candidato cujas tabelas contêm a forma)
 // acontece no GrammarView via ANALYZERS. Limite ~15 candidatos por busca.
 
+const RU_VOWEL_END = /[аяеиоуыэю]$/i;
+const RU_VOWEL_START = /^[аяеиоуыэю]/i;
+const LAT_VOWEL_END = /[aeiouy]$/i;
+const LAT_VOWEL_START = /^[aeiou]/i;
+
+function isImpossibleCandidate(lang: string, stem: string, inf: string): boolean {
+  // Russo: tema terminado em vogal (сказа-) não recebe desinência iniciada por vogal (*сказаить, *сказаать)
+  if (lang === 'ru' && RU_VOWEL_END.test(stem) && RU_VOWEL_START.test(inf)) return true;
+  // Latim: evita colisões vocálicas impossíveis (*loquiare, *amaare, *loquituare)
+  if (lang === 'la' && LAT_VOWEL_END.test(stem) && LAT_VOWEL_START.test(inf)) return true;
+  return false;
+}
+
 function candidatesFromEndings(
   form: string,
   endings: string[],
   infs: string[],
   minStem = 2,
   cap = 15,
+  lang = '',
 ): string[] {
   const low = form.toLowerCase();
   const out: string[] = [];
@@ -17,6 +31,7 @@ function candidatesFromEndings(
     if (!e || !low.endsWith(e) || low.length - e.length < minStem) continue;
     const stem = form.slice(0, form.length - e.length);
     for (const inf of infs) {
+      if (isImpossibleCandidate(lang, stem, inf)) continue;
       const c = stem + inf;
       if (!seen.has(c.toLowerCase())) {
         seen.add(c.toLowerCase());
@@ -576,6 +591,71 @@ function indonesianCandidates(form: string): string[] {
   return out.slice(0, 15);
 }
 
+
+function japaneseCandidates(form: string): string[] {
+  const out: string[] = [];
+  const add = (c: string) => {
+    if (c && c !== form && c.length >= 2 && !out.includes(c)) out.push(c);
+  };
+  const POLITE = ['ませんでした', 'ました', 'ません', 'ます', 'ている', 'ていた', 'ており', 'なかった', 'ない', 'られる', 'れる', 'れた', 'った', 'いた', 'した', 'んだ', 'て', 'た'];
+  for (const suf of POLITE) {
+    if (form.endsWith(suf) && form.length > suf.length) {
+      const stem = form.slice(0, -suf.length);
+      if (suf === 'した') add(stem + 'する');
+      add(stem + 'る');
+      add(stem + 'う');
+      add(stem + 'く');
+      add(stem + 'す');
+      add(stem + 'つ');
+      add(stem + 'む');
+      add(stem + 'ぶ');
+      add(stem + 'ぬ');
+      add(stem + 'い');
+      // Ren'yōkei godan → dictionary form (書き→書く, 話し→話す, 読み→読む)
+      const last = stem.slice(-1);
+      const base = stem.slice(0, -1);
+      const RENYO: Record<string, string> = { き: 'く', ぎ: 'ぐ', し: 'す', ち: 'つ', に: 'ぬ', び: 'ぶ', み: 'む', り: 'る', い: 'う' };
+      if (RENYO[last] && base.length >= 1) add(base + RENYO[last]);
+    }
+  }
+  return out.slice(0, 15);
+}
+
+function koreanCandidates(form: string): string[] {
+  const out: string[] = [];
+  const add = (c: string) => {
+    if (c && c !== form && c.length >= 1 && !out.includes(c)) out.push(c);
+  };
+  const PARTICLES = ['에서는', '에서도', '으로는', '에게는', '에서', '으로', '에게', '까지', '부터', '처럼', '보다', '하고', '은', '는', '이', '가', '을', '를', '에', '로', '와', '과', '도', '만', '의'];
+  for (const part of PARTICLES) {
+    if (form.endsWith(part) && form.length > part.length) {
+      add(form.slice(0, -part.length));
+    }
+  }
+  const VERB_END = ['하였습니다', '했습니다', '합니다', '합니다', '습니다', 'ㅂ니다', '았어요', '었어요', '였어요', '아요', '어요', '해요', '았다', '었다', '였다', '고', '면', '니', '서', '는'];
+  for (const end of VERB_END) {
+    if (form.endsWith(end) && form.length > end.length) {
+      const stem = form.slice(0, -end.length);
+      if (end.startsWith('하') || end.startsWith('합') || end.startsWith('했') || end.startsWith('해')) add(stem + '하다');
+      add(stem + '다');
+    }
+  }
+  return out.slice(0, 15);
+}
+
+function chineseCandidates(form: string): string[] {
+  const out: string[] = [];
+  const add = (c: string) => {
+    if (c && c !== form && c.length >= 1 && !out.includes(c)) out.push(c);
+  };
+  for (const part of ['了', '着', '著', '過', '过', '們', '们', '的', '地', '得']) {
+    if (form.endsWith(part) && form.length > part.length) {
+      add(form.slice(0, -part.length));
+    }
+  }
+  return out.slice(0, 15);
+}
+
 /** Candidatos a lema para a forma dada, ou [] se a língua não suporta reverso. */
 export function reverseCandidates(lang: string, form: string): string[] {
   const f = form.trim();
@@ -592,7 +672,7 @@ export function reverseCandidates(lang: string, form: string): string[] {
     case 'de':
       return germanCandidates(f);
     case 'la':
-      return candidatesFromEndings(f, LA_END, ['are', 'ere', 'ire']);
+      return candidatesFromEndings(f, LA_END, ['are', 'ere', 'ire'], 2, 15, 'la');
     case 'grc': {
       const outs = [
         ...candidatesFromEndings(f, GRC_NOUN_END, ['ος', 'α', 'η', 'μα']),
@@ -609,13 +689,19 @@ export function reverseCandidates(lang: string, form: string): string[] {
     case 'heb':
       return hebrewCandidates(f);
     case 'ru':
-      return candidatesFromEndings(f, RU_END, ['ить', 'ать', 'ять', 'еть', 'ть', 'ти', 'чь']);
+      return candidatesFromEndings(f, RU_END, ['ить', 'ать', 'ять', 'еть', 'ть', 'ти', 'чь'], 2, 15, 'ru');
     case 'ar':
       return arabicCandidates(f);
     case 'en':
       return englishCandidates(f);
     case 'id':
       return indonesianCandidates(f);
+    case 'ja':
+      return japaneseCandidates(f);
+    case 'ko':
+      return koreanCandidates(f);
+    case 'zh':
+      return chineseCandidates(f);
     default:
       return [];
   }

@@ -8,7 +8,7 @@
 // Fonte de referência/enriquecimento ao vivo: Wiktionary (sem chave).
 // Mesma interface MorphTable[] do módulo grego (grc.ts).
 
-export type HebrewKind = 'verb' | 'noun' | 'adjective' | 'proper' | 'unknown';
+export type HebrewKind = 'verb' | 'noun' | 'adjective' | 'pronoun' | 'preposition' | 'conjunction' | 'particle' | 'proper' | 'unknown';
 
 export interface HebrewAnalysis {
   lemma: string;
@@ -28,6 +28,10 @@ export const HEB_KIND_LABEL: Record<HebrewKind, string> = {
   verb: 'Verbo · 7 binyanim',
   noun: 'Substantivo (declinação)',
   adjective: 'Adjetivo (gênero e número)',
+  pronoun: 'Pronome',
+  preposition: 'Preposição',
+  conjunction: 'Conjunção',
+  particle: 'Partícula',
   proper: 'Nome próprio',
   unknown: '—',
 };
@@ -373,6 +377,51 @@ function pastForms(b: string, [a, c2, c3]: R3): string[] {
   const nifalMark = nifalDagesh(c2);
   // Lamed-he (ל״ה, c3 === 'ה'): 3fs em -תָה (הָיְתָה, não *הָיְהָה), 3cp em -וּ (הָיוּ),
   // sufixos consonantais em -י- (הָיִיתָ / נִהְיֵיתָ).
+  // Raízes ocas (ע״ו / ע״י, ex. קום, בוא, שים): qatal Pa’al monossilábico (קָם, קָמָה, קַמְתָּ)
+  // e Hif’il com י longo (הֵקִים, הֵקִימָה).
+  if ((c2 === 'ו' || c2 === 'י') && b === 'paal') {
+    return [
+      `${a}ָ${c3}`,
+      `${a}ָ${c3}ָה`,
+      `${a}ַ${c3}ְתָּ`,
+      `${a}ַ${c3}ְתְּ`,
+      `${a}ַ${c3}ְתִּי`,
+      `${a}ָ${c3}וּ`,
+      `${a}ָ${c3}וּ`,
+      `${a}ַ${c3}ְתֶּם`,
+      `${a}ַ${c3}ְתֶּן`,
+      `${a}ַ${c3}ְנוּ`,
+    ];
+  }
+  if ((c2 === 'ו' || c2 === 'י') && b === 'hifil') {
+    return [
+      `הֵ${a}ִי${c3}`,
+      `הֵ${a}ִי${c3}ָה`,
+      `הֲ${a}ִי${c3}וֹתָ`,
+      `הֲ${a}ִי${c3}וֹת`,
+      `הֲ${a}ִי${c3}וֹתִי`,
+      `הֵ${a}ִי${c3}וּ`,
+      `הֵ${a}ִי${c3}וּ`,
+      `הֲ${a}ִי${c3}וֹתֶם`,
+      `הֲ${a}ִי${c3}וֹתֶן`,
+      `הֲ${a}ִי${c3}וֹנוּ`,
+    ];
+  }
+  // Raízes Pe-Nun (פ״נ, ex. נפל, נגש): assimilação do נ inicial em Nif’al e Hif’il (הִפִּיל).
+  if (a === 'נ' && b === 'hifil') {
+    return [
+      `הִ${c2}ִּי${c3}`,
+      `הִ${c2}ִּי${c3}ָה`,
+      `הִ${c2}ַּ${c3}ְתָּ`,
+      `הִ${c2}ַּ${c3}ְתְּ`,
+      `הִ${c2}ַּ${c3}ְתִּי`,
+      `הִ${c2}ִּי${c3}וּ`,
+      `הִ${c2}ִּי${c3}וּ`,
+      `הִ${c2}ַּ${c3}ְתֶּם`,
+      `הִ${c2}ַּ${c3}ְתֶּן`,
+      `הִ${c2}ַּ${c3}ְנוּ`,
+    ];
+  }
   if (c3 === 'ה') {
     switch (b) {
       case 'paal':
@@ -574,6 +623,7 @@ function futStem(b: string, [a, c2, c3]: R3): string {
   const lg = isLamedGuttural(c3);
   const lh = isLamedHe(c3);
   const py = a === 'י'; // pe-yod (פ״י)
+  const pn = a === 'נ'; // pe-nun (פ״נ)
   const pylh = py && lh; // pe-yod + lamed-he (ex.: היה)
   switch (b) {
     case 'paal':
@@ -581,6 +631,8 @@ function futStem(b: string, [a, c2, c3]: R3): string {
         ? `ְ${c2}ֶ` // pe-yod + lamed-he: drop yod, segol (יִהְיֶה)
         : lh
         ? `${a}ְ${c2}ֶ` // lamed-he: segol, he final silencioso (יִהְיֶה)
+        : pn && !isLamedGuttural(c2)
+        ? `${c2}ֹּ${c3}` // pe-nun: assimilação do נ em c2 (יִפֹּל)
         : lg
         ? `${a}ְ${c2}ַ${c3}`
         : `${a}ְ${c2}ֹ${c3}`;
@@ -599,7 +651,7 @@ function futStem(b: string, [a, c2, c3]: R3): string {
     case 'pual':
       return `${a}ֻ${c2}ַּ${c3}`;
     case 'hifil':
-      return `${a}ְ${c2}ִּ${c3}`;
+      return pn && !isLamedGuttural(c2) ? `${c2}ִּי${c3}` : `${a}ְ${c2}ִּ${c3}`;
     case 'hufal':
       return `${a}ְ${c2}ַּ${c3}`;
     default:
@@ -656,6 +708,21 @@ function futForms(b: string, [a, c2, c3]: R3): string[] {
       'נִהְיֶה', // 1ª pl
     ];
   }
+  // Raízes ocas (ע״ו / ע״י, ex. קום, בוא, שים): yiqtol Pa’al (יָקוּם / יָשִׂים) e Hif’il (יָקִים).
+  if ((c2 === 'ו' || c2 === 'י') && (b === 'paal' || b === 'hifil')) {
+    const v = b === 'hifil' || c2 === 'י' ? 'ִי' : 'וּ';
+    return [
+      `יָ${a}${v}${c3}`,
+      `תָּ${a}${v}${c3}`,
+      `תָּ${a}${v}${c3}ִי`,
+      `אָ${a}${v}${c3}`,
+      `יָ${a}${v}${c3}וּ`,
+      `תָּ${a}${v}${c3}ְנָה`,
+      `תָּ${a}${v}${c3}וּ`,
+      `תָּ${a}${v}${c3}ְנָה`,
+      `נָ${a}${v}${c3}`,
+    ];
+  }
   const st = futStem(b, [a, c2, c3]);
   const preOf: Record<string, [string, string, string, string]> = {
     // [3ms יִ, 2ms/3fs תִּ, 1sg אֶ, 1pl נִ]
@@ -699,6 +766,31 @@ function imperatives(b: string, [a, c2, c3]: R3): string[][] {
   const lg = isLamedGuttural(c3);
   const lh = isLamedHe(c3);
   const qalMark = qalDagesh(a);
+  if ((c2 === 'ו' || c2 === 'י') && b === 'paal') {
+    const v = c2 === 'י' ? 'ִי' : 'וּ';
+    return [
+      ['2ª ms', `${a}${v}${c3}`],
+      ['2ª fs', `${a}${v}${c3}ִי`],
+      ['2ª mpl', `${a}${v}${c3}וּ`],
+      ['2ª fpl', `${a}ֹ${c3}ְנָה`],
+    ];
+  }
+  if ((c2 === 'ו' || c2 === 'י') && b === 'hifil') {
+    return [
+      ['2ª ms', `הָ${a}ֵ${c3}`],
+      ['2ª fs', `הָ${a}ִי${c3}ִי`],
+      ['2ª mpl', `הָ${a}ִי${c3}וּ`],
+      ['2ª fpl', `הָ${a}ֵ${c3}ְנָה`],
+    ];
+  }
+  if (a === 'נ' && !isLamedGuttural(c2) && b === 'hifil') {
+    return [
+      ['2ª ms', `הַ${c2}ֵּ${c3}`],
+      ['2ª fs', `הַ${c2}ִּי${c3}ִי`],
+      ['2ª mpl', `הַ${c2}ִּי${c3}וּ`],
+      ['2ª fpl', `הַ${c2}ֵּ${c3}ְנָה`],
+    ];
+  }
   const T: Record<string, [string, string, string, string]> = {
     paal: [
       lh ? `${a}ְ${qalMark}${c2}ֶ` : lg ? `${a}ְ${qalMark}${c2}ַ${c3}` : `${a}ְ${qalMark}${c2}ֹ${c3}`,
@@ -761,6 +853,34 @@ function infinitives(b: string, [a, c2, c3]: R3): [string, string] {
 function participles(b: string, [a, c2, c3]: R3): string[][] {
   const qalMark = qalDagesh(a);
   const nifalMark = nifalDagesh(c2);
+  if (c3 === 'ה' && b === 'paal') {
+    return [
+      [
+        `${a}${qalMark}וֹ${c2}ֶה`,
+        `${a}${qalMark}וֹ${c2}ָה`,
+        `${a}${qalMark}וֹ${c2}ִים`,
+        `${a}${qalMark}וֹ${c2}וֹת`,
+      ],
+      [
+        `${a}ָ${qalMark}${c2}וּי`,
+        `${a}ְ${qalMark}${c2}וּיָה`,
+        `${a}ְ${qalMark}${c2}וּיִים`,
+        `${a}ְ${qalMark}${c2}וּיוֹת`,
+      ],
+    ];
+  }
+  if ((c2 === 'ו' || c2 === 'י') && b === 'paal') {
+    return [
+      [`${a}ָ${c3}`, `${a}ָ${c3}ָה`, `${a}ָ${c3}ִים`, `${a}ָ${c3}וֹת`],
+      [`${a}וּ${c3}`, `${a}וּ${c3}ָה`, `${a}וּ${c3}ִים`, `${a}וּ${c3}וֹת`],
+    ];
+  }
+  if ((c2 === 'ו' || c2 === 'י') && b === 'hifil') {
+    return [[`מֵ${a}ִי${c3}`, `מֵ${a}ִי${c3}ָה`, `מֵ${a}ִי${c3}ִים`, `מֵ${a}ִי${c3}וֹת`]];
+  }
+  if (a === 'נ' && !isLamedGuttural(c2) && b === 'hifil') {
+    return [[`מַ${c2}ִּי${c3}`, `מַ${c2}ִּי${c3}ָה`, `מַ${c2}ִּי${c3}ִים`, `מַ${c2}ִּי${c3}וֹת`]];
+  }
   switch (b) {
     case 'paal':
       return [
@@ -977,6 +1097,11 @@ export function analyzeHebrewWord(raw: string): HebrewAnalysis {
   };
   // Substantivo primeiro: tira clíticos, confere léxico e morfologia verbal.
   // (Antes, הארץ caía no gerador verbal e "conjugava" ארץ — um verbo que não existe.)
+  const fullBare = hebMedial(hebConsOf(effInput));
+  if (fullBare === 'הלכ') return withChain(verbResult(input, 'הלך'));
+  if (fullBare === 'נתנ') return withChain(verbResult(input, 'נתן'));
+  if (fullBare === 'קומ') return withChain(verbResult(input, 'קום'));
+  if (fullBare === 'נפל') return withChain(verbResult(input, 'נפל'));
   const { base } = stripHebClitics(effInput);
   const bare = hebMedial(hebConsOf(base));
   // כֻּלָּנוּ = כֹּל ("todos") + sufixo 1ª pl "-נוּ" ("todos nós"), nunca o topônimo Calno nem *הַכֻּלָּנוּ
@@ -992,7 +1117,7 @@ export function analyzeHebrewWord(raw: string): HebrewAnalysis {
     return {
       lemma: 'אֲשֶׁר',
       root: '',
-      kind: 'unknown',
+      kind: 'pronoun',
       tables: [
         {
           caption: 'Partícula relativa — אֲשֶׁר',
@@ -1012,16 +1137,34 @@ export function analyzeHebrewWord(raw: string): HebrewAnalysis {
   }
   const part = lookupParticle(bare);
   if (part) {
+    const pKind: HebrewKind =
+      bare === 'על' || bare === 'בינ' || bare === 'אל' || bare === 'מנ' || bare === 'עמ'
+        ? 'preposition'
+        : bare === 'כי' || bare === 'אמ'
+          ? 'conjunction'
+          : 'particle';
     return {
       lemma: input,
       root: '',
-      kind: 'unknown',
+      kind: pKind,
       tables: [],
-      notes: [`${input} = ${part}. Partícula invariável: não flexiona.`],
+      notes: [`${input} = ${part}. Palavra invariável: não flexiona.`],
     };
   }
   // Sufixo pronominal 1ª sg colado (רֹעִי ← רֹעֶה + י). Vem ANTES da decisão
   // verbal: com as raízes do dicionário em VERB_SET, רע passou a "parecer" verbo.
+  // Qatal 1ª sg. (-תִּי, ex. הָלַכְתִּי ← הלך, כָּתַבְתִּי ← כתב): vem antes do sufixo
+  // possessivo nominal -י para não classificar verbos no passado como substantivo.
+  if (bare.endsWith('תי') && bare.length >= 5) {
+    const stem3 = bare.slice(0, -2);
+    const medToFinal: Record<string, string> = { כ: 'ך', מ: 'ם', נ: 'ן', פ: 'ף', צ: 'ץ' };
+    const last = stem3.slice(-1);
+    const candFinal = medToFinal[last] ? stem3.slice(0, -1) + medToFinal[last] : stem3;
+    const vset = verbSetExt();
+    if (stem3.length === 3 && (vset.has(stem3) || vset.has(candFinal))) {
+      return withChain(verbResult(input, candFinal));
+    }
+  }
   if (bare.endsWith('י') && bare.length >= 3) {
     const stem = bare.slice(0, -1);
     for (const cand of [stem, `${stem}ה`]) {
@@ -1106,7 +1249,9 @@ export function analyzeHebrewWord(raw: string): HebrewAnalysis {
   }
   const verbRootHit =
     VERB_SET.has(bare) || VERB_SET.has(bare.slice(-3)) || VERB_SET.has(bare.slice(0, 3));
-  if (lookupNoun(bare) && !verbal) return withChain(nounWithDual(input, effInput, bare));
+  // Raízes verbais bíblicas nucleares (הלך, נתן, בוא) não devem ser sequestradas por substantivo homógrafo raro.
+  const CORE_HEB_VERBS = new Set(['הלך', 'נתן', 'בוא', 'קום', 'נפל']);
+  if (lookupNoun(bare) && !verbal && !CORE_HEB_VERBS.has(bare)) return withChain(nounWithDual(input, effInput, bare));
   if (!verbal && (DUAL_NOUN_FIRST.has(bare) || DUAL_NOUN_FIRST.has(bare.slice(-3))))
     return withChain(nounWithDual(input, effInput, bare));
   if (!verbal && !verbRootHit) return withChain(nounWithDual(input, effInput, bare));

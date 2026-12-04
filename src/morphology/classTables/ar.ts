@@ -15,9 +15,9 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
       head: ['Tipo', 'Forma'],
       rows: [
         ['Artigo definido', 'الـ (al-)'],
-        ['Aproximação', 'هـ (ha-)'],
+        ['Artigo indefinido', 'não existe (usa-se tanwīn -un/-an/-in)'],
       ],
-      note: 'O árabe tem um único artigo, al-, para todas as três formas: definite e palavra soa idêntica.',
+      note: 'O árabe tem um único artigo definido, al- (الـ), invariável em gênero e número; a indefinição é marcada pelo tanwīn.',
     },
   ],
   pronoun: [

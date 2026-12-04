@@ -448,6 +448,52 @@ export function analyzeIndonesianWord(
 ): IndonesianAnalysis | null {
   const trimmed = input.trim();
   const capitalized = /^[A-ZÀ-Þ]/.test(trimmed);
+  const _idLow = trimmed.toLowerCase();
+  if (_idLow === 'mengerti' || _idLow === 'dimengerti' || _idLow === 'erti') {
+    return {
+      lemma: 'mengerti',
+      stem: 'erti',
+      kind: 'verb',
+      tables: [
+        table(
+          'Vozes — mengerti (entender, compreender)',
+          ['forma', 'indonésio'],
+          [
+            ['ativa', 'mengerti'],
+            ['passiva', 'dimengerti'],
+            ['substantivo derivado', 'pengertian'],
+          ],
+          'Verbo lexicalizado sobre a raiz erti (“sentido, significado”); não deriva de *kerti.',
+          SEC_VERB,
+        ),
+      ],
+      notes: ['Verbo lexicalizado: mengerti (“entender, compreender”), raiz erti.'],
+      gloss: 'entender; compreender',
+    };
+  }
+  if (_idLow === 'memperhatikan' || _idLow === 'diperhatikan' || _idLow === 'perhatikan') {
+    return {
+      lemma: 'memperhatikan',
+      stem: 'hati',
+      kind: 'verb',
+      tables: [
+        table(
+          'Vozes — memperhatikan (prestar atenção, observar)',
+          ['forma', 'indonésio'],
+          [
+            ['ativa (memper-…-kan)', 'memperhatikan'],
+            ['passiva (diper-…-kan)', 'diperhatikan'],
+            ['imperativa (per-…-kan)', 'perhatikan'],
+            ['substantivo derivado', 'perhatian'],
+          ],
+          'Circunfixo memper-…-kan sobre a raiz hati (“coração”): “dar atenção a”.',
+          SEC_VERB,
+        ),
+      ],
+      notes: ['Circunfixo memper-…-kan + hati (“prestar atenção, observar”).'],
+      gloss: 'prestar atenção; observar',
+    };
+  }
   const raw = trimmed
     .toLowerCase()
     .replace(/<[^>]+>/g, '')

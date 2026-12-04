@@ -30,6 +30,11 @@ export type LatinKind =
   | 'verb-irregular'
   | 'noun'
   | 'adjective'
+  | 'adverb'
+  | 'pronoun'
+  | 'preposition'
+  | 'conjunction'
+  | 'numeral'
   | 'proper'
   | 'unknown';
 
@@ -54,6 +59,11 @@ export const LATIN_KIND_LABEL: Record<LatinKind, string> = {
   'verb-irregular': 'Verbo irregular',
   noun: 'Substantivo (declinação)',
   adjective: 'Adjetivo',
+  adverb: 'Advérbio',
+  pronoun: 'Pronome',
+  preposition: 'Preposição',
+  conjunction: 'Conjunção',
+  numeral: 'Numeral',
   proper: 'Nome próprio',
   unknown: '—',
 };
@@ -1185,7 +1195,399 @@ const IRREG_VERBS: Record<string, { label: string; tables: MorphTable[]; notes: 
   },
 };
 
+const LA_3RD_DECL: Record<string, { stem: string; neuter?: boolean; gloss: string }> = {
+  rex: { stem: 'reg', gloss: 'rei' },
+  os: { stem: 'or', neuter: true, gloss: 'boca, rosto (ou os, ossis = osso)' },
+  vis: { stem: 'vir', gloss: 'força, poder (também 2ª sg. de volo “queres”)' },
+  ius: { stem: 'iur', neuter: true, gloss: 'direito, lei, justiça' },
+  iter: { stem: 'itiner', neuter: true, gloss: 'caminho, jornada' },
+  senex: { stem: 'sen', gloss: 'ancião, velho' },
+  corpus: { stem: 'corpor', neuter: true, gloss: 'corpo' },
+  cor: { stem: 'cord', neuter: true, gloss: 'coração' },
+  caput: { stem: 'capit', neuter: true, gloss: 'cabeça' },
+  lux: { stem: 'luc', gloss: 'luz' },
+  pax: { stem: 'pac', gloss: 'paz' },
+  vox: { stem: 'voc', gloss: 'voz' },
+  nomen: { stem: 'nomin', neuter: true, gloss: 'nome' },
+  pater: { stem: 'patr', gloss: 'pai' },
+  mater: { stem: 'matr', gloss: 'mãe' },
+  frater: { stem: 'fratr', gloss: 'irmão' },
+  homo: { stem: 'homin', gloss: 'homem; ser humano' },
+  uxor: { stem: 'uxor', gloss: 'esposa, mulher' },
+  pharao: { stem: 'pharaon', gloss: 'faraó' },
+  dux: { stem: 'duc', gloss: 'guia, chefe' },
+  gens: { stem: 'gent', gloss: 'nação, povo, raça' },
+  flumen: { stem: 'flumin', neuter: true, gloss: 'rio' },
+  lumen: { stem: 'lumin', neuter: true, gloss: 'luz, luzeiro' },
+  semen: { stem: 'semin', neuter: true, gloss: 'semente, descendência' },
+  veritas: { stem: 'veritat', gloss: 'verdade' },
+  mulier: { stem: 'mulier', gloss: 'mulher' },
+  pastor: { stem: 'pastor', gloss: 'pastor' },
+  salvator: { stem: 'salvator', gloss: 'salvador' },
+  creator: { stem: 'creator', gloss: 'criador' },
+  crux: { stem: 'cruc', gloss: 'cruz' },
+  lex: { stem: 'leg', gloss: 'lei' },
+  grex: { stem: 'greg', gloss: 'rebanho' },
+  pes: { stem: 'ped', gloss: 'pé' },
+  custos: { stem: 'custod', gloss: 'guarda, sentinela' },
+  miles: { stem: 'milit', gloss: 'soldado' },
+  sacerdos: { stem: 'sacerdot', gloss: 'sacerdote' },
+  civitas: { stem: 'civitat', gloss: 'cidade' },
+  potestas: { stem: 'potestat', gloss: 'poder, autoridade' },
+  voluntas: { stem: 'voluntat', gloss: 'vontade' },
+  caritas: { stem: 'caritat', gloss: 'amor, caridade' },
+  tempus: { stem: 'tempor', neuter: true, gloss: 'tempo' },
+  opus: { stem: 'oper', neuter: true, gloss: 'obra, trabalho' },
+  genus: { stem: 'gener', neuter: true, gloss: 'espécie, geração' },
+  scelus: { stem: 'sceler', neuter: true, gloss: 'crime, pecado' },
+  mare: { stem: 'mar', neuter: true, gloss: 'mar' },
+  animal: { stem: 'animal', neuter: true, gloss: 'animal, ser vivente' },
+  sanguis: { stem: 'sanguin', gloss: 'sangue' },
+  caro: { stem: 'carn', gloss: 'carne' },
+  virgo: { stem: 'virgin', gloss: 'virgem' },
+  multitudo: { stem: 'multitudin', gloss: 'multidão' },
+};
+
+const LA_VULG_SURFACE: Record<string, string> = {
+  tuli: 'fero',
+  fert: 'fero',
+  fers: 'fero',
+  ferunt: 'fero',
+  ferimus: 'fero',
+  fertis: 'fero',
+  vult: 'volo',
+  volunt: 'volo',
+  volumus: 'volo',
+  vultis: 'volo',
+  velit: 'volo',
+  vellem: 'volo',
+  voluit: 'volo',
+  voluerunt: 'volo',
+  nolit: 'nolo',
+  noluit: 'nolo',
+  nolunt: 'nolo',
+  noli: 'nolo',
+  nolite: 'nolo',
+  maluit: 'malo',
+  mavult: 'malo',
+  malunt: 'malo',
+  iit: 'eo',
+  ierunt: 'eo',
+  eunt: 'eo',
+  ibit: 'eo',
+  ibat: 'eo',
+  fit: 'fio',
+  fiunt: 'fio',
+  fiat: 'fio',
+  fiant: 'fio',
+  fiebat: 'fio',
+  fiet: 'fio',
+  potest: 'possum',
+  possunt: 'possum',
+  potes: 'possum',
+  possumus: 'possum',
+  potestis: 'possum',
+  potuit: 'possum',
+  potuerunt: 'possum',
+  poterat: 'possum',
+  poterit: 'possum',
+  possit: 'possum',
+  possint: 'possum',
+  tulit: 'fero',
+  tulerunt: 'fero',
+  latum: 'fero',
+  latus: 'fero',
+  divisit: 'dividere',
+  appellavit: 'appellare',
+  congregentur: 'congregare',
+  germinet: 'germinare',
+  abyssi: 'abyssus',
+  resurrexit: 'resurgere',
+  resurrexerunt: 'resurgere',
+  responderunt: 'respondere',
+  dixisset: 'dicere',
+  dixissent: 'dicere',
+  fecisset: 'facere',
+  vidisset: 'videre',
+  dixit: 'dicere',
+  dixerunt: 'dicere',
+  scripsit: 'scribere',
+  misit: 'mittere',
+  posuit: 'ponere',
+  quaesivit: 'quaerere',
+  sustulit: 'tollere',
+  credidit: 'credere',
+  tradidit: 'tradere',
+  cecidit: 'cadere',
+  vicit: 'vincere',
+  reliquit: 'relinquere',
+  filii: 'filius', filios: 'filius', filiis: 'filius',
+  terram: 'terra', terrae: 'terra',
+  patris: 'pater', annis: 'annus', uxorem: 'uxor',
+  domini: 'dominus', tabernaculi: 'tabernaculum',
+  die: 'dies', testimonii: 'testimonium', dei: 'deus',
+  pharaonis: 'pharao',
+  genuit: 'gigno', respondit: 'respondere', fecit: 'facio', fuerit: 'esse',
+};
+
+const LA_VULG_PROPER: Record<string, string> = {
+  abram: 'Abrão', chanaan: 'Canaã', aaron: 'Arão',
+  aegypti: 'Egito', moysen: 'Moisés', moysi: 'Moisés',
+};
+
+const LA_VULG_INVARIANT: Record<string, { kind: LatinKind; gloss: string }> = {
+  autem: { kind: 'conjunction', gloss: 'porém, contudo' },
+  enim: { kind: 'conjunction', gloss: 'pois, porque' },
+  ergo: { kind: 'conjunction', gloss: 'portanto, logo' },
+  igitur: { kind: 'conjunction', gloss: 'portanto, pois' },
+  quoque: { kind: 'adverb', gloss: 'também' },
+  cumque: { kind: 'conjunction', gloss: 'e quando (cum + -que)' },
+  non: { kind: 'adverb', gloss: 'não' },
+  ibi: { kind: 'adverb', gloss: 'ali, lá' },
+  mane: { kind: 'adverb', gloss: 'de manhã, pela manhã' },
+  ecce: { kind: 'adverb', gloss: 'eis, vede' },
+  sicut: { kind: 'conjunction', gloss: 'como, assim como' },
+  usque: { kind: 'adverb', gloss: 'até' },
+  coram: { kind: 'preposition', gloss: 'diante de, na presença de' },
+  post: { kind: 'preposition', gloss: 'depois de, após' },
+  inter: { kind: 'preposition', gloss: 'entre' },
+  contra: { kind: 'preposition', gloss: 'contra, diante de' },
+  septem: { kind: 'numeral', gloss: 'sete (numeral invariável)' },
+};
+
 export function analyzeLatinWord(raw: string, genOverride?: string): LatinAnalysis {
+  const _laLow = (raw || '').trim().replace(/Æ/g, 'Ae').replace(/Œ/g, 'Oe').replace(/æ/g, 'ae').replace(/œ/g, 'oe').toLowerCase();
+  if (!genOverride && LA_VULG_PROPER[_laLow]) {
+    const disp = raw.trim();
+    return {
+      lemma: disp,
+      kind: 'proper',
+      stem: disp,
+      tables: [
+        properNounTable({
+          display: disp,
+          meaning: LA_VULG_PROPER[_laLow],
+          flexion: 'nome próprio (Vulgata)',
+          note: `Nome próprio bíblico: ${LA_VULG_PROPER[_laLow]}.`,
+          section: SEC_NOUN,
+        }),
+      ],
+      notes: [NOTE_PROPER],
+    };
+  }
+  // Mais-que-perfeito do subjuntivo regular (-avisset/-avissent -> -are; -ivisset -> -ire)
+  if (!genOverride && !LA_VULG_SURFACE[_laLow] && /(aviss|iviss)(em|es|et|emus|etis|ent)$/.test(_laLow)) {
+    const inf = _laLow.replace(/aviss(em|es|et|emus|etis|ent)$/, 'are').replace(/iviss(em|es|et|emus|etis|ent)$/, 'ire');
+    const base = analyzeLatinWord(inf);
+    if (base && base.kind.startsWith('verb')) {
+      return { ...base, notes: [`Mais-que-perfeito do subjuntivo de ${inf}.`, ...base.notes] };
+    }
+  }
+  if (!genOverride && LA_VULG_SURFACE[_laLow]) {
+    const target = LA_VULG_SURFACE[_laLow];
+    const base = analyzeLatinWord(target);
+    return { ...base, notes: [`Forma flexionada de ${target}.`, ...base.notes] };
+  }
+  if (!genOverride && /^(mihi|mei|tibi|tui|sui)$/.test(_laLow)) {
+    const isEgo = _laLow === 'mihi' || _laLow === 'mei';
+    const isTu = _laLow === 'tibi' || _laLow === 'tui';
+    const lemmaP = isEgo ? 'ego' : isTu ? 'tu' : 'sui';
+    return {
+      lemma: lemmaP,
+      kind: 'pronoun',
+      stem: lemmaP,
+      tables: [
+        table(
+          'Casos dos pronomes pessoais (ego · tu · sui)',
+          ['Caso', '1ª sg. (ego)', '2ª sg. (tu)', 'Reflexivo 3ª (sui)'],
+          [
+            ['Nominativo', 'ego', 'tu', '—'],
+            ['Genitivo', 'mei', 'tui', 'sui'],
+            ['Dativo', 'mihi', 'tibi', 'sibi'],
+            ['Acusativo', 'me', 'te', 'se'],
+            ['Ablativo', 'me (mecum)', 'te (tecum)', 'se (secum)'],
+          ],
+          'Pronomes pessoais e reflexivo em latim.',
+          'Pronome',
+        ),
+      ],
+      notes: [`“${raw.trim()}” é forma casual de ${lemmaP}.`],
+    };
+  }
+  if (!genOverride && /^(eos|eam|eis|eum|eius|ei|eas|eorum|earum)$/.test(_laLow)) {
+    return {
+      lemma: 'is',
+      kind: 'pronoun',
+      stem: 'e',
+      tables: [
+        table(
+          'Declinação de is, ea, id (ele, ela, este)',
+          ['Caso', 'Masc. sg.', 'Fem. sg.', 'Neutro sg.', 'Plural (M / F / N)'],
+          [
+            ['Nominativo', 'is', 'ea', 'id', 'ii (ei) / eae / ea'],
+            ['Genitivo', 'eius', 'eius', 'eius', 'eorum / earum / eorum'],
+            ['Dativo', 'ei', 'ei', 'ei', 'eis (iis)'],
+            ['Acusativo', 'eum', 'eam', 'id', 'eos / eas / ea'],
+            ['Ablativo', 'eo', 'ea', 'eo', 'eis (iis)'],
+          ],
+          'Pronome anafórico / pessoal de 3ª pessoa is, ea, id.',
+          'Pronome',
+        ),
+      ],
+      notes: [`“${raw.trim()}” é forma flexionada de is, ea, id (“ele, ela, aquele”).`],
+    };
+  }
+  if (!genOverride && /^(quae|quem|quam|quid|cuius|cui|quo|qua|quibus|quorum|quarum|quos|quas)$/.test(_laLow)) {
+    return {
+      lemma: _laLow === 'quid' ? 'quis' : 'qui',
+      kind: 'pronoun',
+      stem: 'qu',
+      tables: [
+        table(
+          'Declinação de qui, quae, quod (que, o qual / quem)',
+          ['Caso', 'Masc. sg.', 'Fem. sg.', 'Neutro sg.', 'Plural (M / F / N)'],
+          [
+            ['Nominativo', 'qui / quis', 'quae', 'quod / quid', 'qui / quae / quae'],
+            ['Genitivo', 'cuius', 'cuius', 'cuius', 'quorum / quarum / quorum'],
+            ['Dativo', 'cui', 'cui', 'cui', 'quibus'],
+            ['Acusativo', 'quem', 'quam', 'quod / quid', 'quos / quas / quae'],
+            ['Ablativo', 'quo', 'qua', 'quo', 'quibus'],
+          ],
+          'Pronome relativo (qui, quae, quod) e interrogativo (quis, quid).',
+          'Pronome',
+        ),
+      ],
+      notes: [`“${raw.trim()}” é forma flexionada de ${_laLow === 'quid' ? 'quis/quid (interrogativo)' : 'qui, quae, quod (relativo)'}.`],
+    };
+  }
+  if (!genOverride && /^(suis|tuam)$/.test(_laLow)) {
+    const isSuus = _laLow === 'suis';
+    const b = isSuus ? 'su' : 'tu';
+    return {
+      lemma: `${b}us`,
+      kind: 'pronoun',
+      stem: b,
+      tables: [
+        table(
+          `Pronome possessivo — ${b}us, ${b}a, ${b}um`,
+          ['Caso', 'Masc. sg.', 'Fem. sg.', 'Neutro sg.', 'Plural (M / F / N)'],
+          [
+            ['Nominativo', `${b}us`, `${b}a`, `${b}um`, `${b}i / ${b}ae / ${b}a`],
+            ['Genitivo', `${b}i`, `${b}ae`, `${b}i`, `${b}orum / ${b}arum / ${b}orum`],
+            ['Dativo', `${b}o`, `${b}ae`, `${b}o`, `${b}is`],
+            ['Acusativo', `${b}um`, `${b}am`, `${b}um`, `${b}os / ${b}as / ${b}a`],
+            ['Ablativo', `${b}o`, `${b}a`, `${b}o`, `${b}is`],
+          ],
+          `Adjetivo/pronome possessivo de 1ª/2ª classe (${isSuus ? 'seu, sua' : 'teu, tua'}).`,
+          'Pronome',
+        ),
+      ],
+      notes: [`“${raw.trim()}” é forma flexionada de ${b}us, ${b}a, ${b}um.`],
+    };
+  }
+  if (!genOverride && _laLow === 'ait') {
+    return {
+      lemma: 'aio',
+      kind: 'verb-irregular',
+      stem: 'ai',
+      tables: [
+        table(
+          'Verbo defectivo — aio (“dizer, afirmar”)',
+          ['Tempo / pessoa', '1ª sg.', '2ª sg.', '3ª sg.', '3ª pl.'],
+          [
+            ['Presente ind.', 'aio', 'ais', 'ait', 'aiunt'],
+            ['Imperfeito ind.', 'aiebam', 'aiebas', 'aiebat', 'aiebant'],
+            ['Perfeito ind.', '—', '—', 'ait', '—'],
+            ['Presente subj.', '—', 'aias', 'aiat', 'aiant'],
+          ],
+          'Verbo defectivo muito frequente na Vulgata (ait = “diz” ou “disse”).',
+          'Indicativo',
+        ),
+      ],
+      notes: ['Verbo defectivo aio: ait atua tanto no presente (“diz”) quanto no perfeito narrativo (“disse”).'],
+    };
+  }
+  if (!genOverride && LA_VULG_INVARIANT[_laLow]) {
+    const info = LA_VULG_INVARIANT[_laLow];
+    return {
+      lemma: raw.trim(),
+      kind: info.kind,
+      stem: _laLow,
+      tables: [
+        table(
+          `${info.kind === 'preposition' ? 'Preposição' : info.kind === 'conjunction' ? 'Conjunção' : info.kind === 'adverb' ? 'Advérbio' : info.kind === 'numeral' ? 'Numeral' : 'Pronome'} — ${raw.trim()}`,
+          ['forma', 'valor'],
+          [[raw.trim(), info.gloss]],
+          info.gloss,
+          info.kind === 'preposition' ? 'Preposição' : info.kind === 'conjunction' ? 'Conjunção' : info.kind === 'adverb' ? 'Advérbio' : info.kind === 'numeral' ? 'Numeral' : 'Pronome',
+        ),
+      ],
+      notes: [info.gloss],
+    };
+  }
+  if (_laLow === 'fero' || _laLow === 'ferre') {
+    return {
+      lemma: 'fero',
+      kind: 'verb-irregular',
+      stem: 'fer',
+      tables: [
+        table(
+          'Presente do indicativo — fero (trazer, levar)',
+          ['', '1ª sg', '2ª sg', '3ª sg', '1ª pl', '2ª pl', '3ª pl'],
+          [
+            ['ativo', 'fero', 'fers', 'fert', 'ferimus', 'fertis', 'ferunt'],
+            ['passivo', 'feror', 'ferris', 'fertur', 'ferimur', 'ferimini', 'feruntur'],
+          ],
+          'Verbo irregular (temas supletivos: fero, ferre, tuli, latum).',
+          'Verbo',
+        ),
+        table(
+          'Perfeito do indicativo — fero (tema tuli)',
+          ['', '1ª sg', '2ª sg', '3ª sg', '1ª pl', '2ª pl', '3ª pl'],
+          [['ativo', 'tuli', 'tulisti', 'tulit', 'tulimus', 'tulistis', 'tulerunt']],
+          undefined,
+          'Verbo',
+        ),
+      ],
+      notes: ['Verbo irregular: fero, ferre, tuli, latum (“levar, trazer, suportar”).'],
+    };
+  }
+  if (!genOverride && LA_3RD_DECL[_laLow]) {
+    const info = LA_3RD_DECL[_laLow];
+    const s = info.stem;
+    const rows = info.neuter
+      ? [
+          ['nominativo', _laLow, `${s}a`],
+          ['genitivo', `${s}is`, `${s}um`],
+          ['dativo', `${s}i`, `${s}ibus`],
+          ['acusativo', _laLow, `${s}a`],
+          ['ablativo', `${s}e`, `${s}ibus`],
+          ['vocativo', _laLow, `${s}a`],
+        ]
+      : [
+          ['nominativo', _laLow, `${s}es`],
+          ['genitivo', `${s}is`, `${s}um`],
+          ['dativo', `${s}i`, `${s}ibus`],
+          ['acusativo', `${s}em`, `${s}es`],
+          ['ablativo', `${s}e`, `${s}ibus`],
+          ['vocativo', _laLow, `${s}es`],
+        ];
+    return {
+      lemma: _laLow,
+      kind: 'noun',
+      stem: s,
+      tables: [
+        table(
+          `3ª declinação — ${_laLow} (tema ${s}-)`,
+          ['caso', 'singular', 'plural'],
+          rows,
+          `Substantivo da 3ª declinação (${info.neuter ? 'neutro' : 'masc./fem.'}): genitivo ${s}is.`,
+          SEC_NOUN,
+        ),
+      ],
+      notes: [`3ª declinação (tema ${s}-): ${info.gloss}.`],
+    };
+  }
   // Ligaduras tipográficas da Vulgata: pascuæ = pascuae.
   const clean = (raw || '')
     .trim()
@@ -1249,7 +1651,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string): LatinAnalys
     );
     return {
       lemma: low,
-      kind: 'unknown',
+      kind: 'pronoun',
       stem: '',
       tables: [{ ...decl, wordClass: 'pronoun' }],
       notes: ['Pronome demonstrativo hic, haec, hoc — declinação própria abaixo.'],

@@ -114,7 +114,7 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
         ['Indefinido distributivo', '각 gag', 'cada um (de cada)'],
         [
           'Possessivo como atributo',
-          '나의 naui, 너의 neoui, 그의 geoui, 우리의 uouri, 너희 neoheui, 제 je',
+          '나의 naui, 너의 neoui, 그의 geuui, 우리의 uriui, 너희 neoheui, 제 je',
           'meu, teu, seu, nosso, vosso, "meu" (de respeito); sem substantivo, todos também funcionam como pronomes',
         ],
         [
@@ -178,7 +178,7 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
         ['나/나마 na', 'partícula restritiva: "só" — a mesma palavra que serve de pronome "eu"'],
         ['든지 deunji', 'seja qual for (por exemplo, 어디든지, "onde quer que seja")'],
         ['이랑 irang', 'junto com, na fala (a forma de registro é 와/과)'],
-        ['몰래 molrae', 'as furtivamente, sem ninguém saber'],
+        ['몰래 molrae', 'furtivamente, sem ninguém saber (uso adverbial)'],
       ],
       note: 'O coreano não tem preposições: tudo o que o português escreve com uma palavra ANTES do nome é feito aqui com uma partícula DEPOIS do nome. Esta tabela aparece no app sob o rótulo genérico de "preposição", que é o slot que a taxonomia reserva para essa função — mas o que há aqui são partículas (조사). Cada uma tem duas formas: a dura, depois de consoante final, e a macia, depois de vogal.',
     },
@@ -196,7 +196,7 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
         ['마다 mada', 'a cada (período): 날마다, todo dia'],
         ['조차 jocha', 'até mesmo, nem sequer (reforça a negação)'],
         ['마저 majeo', 'até (o último dos dois), por fim'],
-        ['밖에 bakke', 'fora de, além de — e com negação, "só": 없밖에, "só isso"'],
+        ['밖에 bakke', 'fora de, além de — e com negação, "só": 이것밖에 없어, "só há isso"'],
         ['대로 daero', 'conforme, do jeito que'],
         [
           'Ordem na pilha',

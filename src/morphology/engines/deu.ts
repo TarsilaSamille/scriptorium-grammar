@@ -944,6 +944,36 @@ export function analyzeGermanWord(
   const clean = (raw || '').trim().replace(/^(der|die|das)\s+/i, '');
   const lemma = clean.toLowerCase();
   if (!lemma) return { lemma: '', kind: 'unknown', stem: '', prefix: '', tables: [], notes: [] };
+  const DE_PRETERITE: Record<string, string> = {
+    ging: 'gehen', gingen: 'gehen', kam: 'kommen', kamen: 'kommen',
+    sprach: 'sprechen', gesprochen: 'sprechen', sah: 'sehen', gesehen: 'sehen',
+    gab: 'geben', gegeben: 'geben', nahm: 'nehmen', genommen: 'nehmen',
+    fand: 'finden', gefunden: 'finden', trank: 'trinken', getrunken: 'trinken',
+    sang: 'singen', gesungen: 'singen', schrieb: 'schreiben', geschrieben: 'schreiben',
+    blieb: 'bleiben', geblieben: 'bleiben', fiel: 'fallen', gefallen: 'fallen',
+    hielt: 'halten', gehalten: 'halten', ließ: 'lassen', gelassen: 'lassen',
+    lief: 'laufen', gelaufen: 'laufen', rief: 'rufen', gerufen: 'rufen',
+    trug: 'tragen', getragen: 'tragen', wuchs: 'wachsen', gewachsen: 'wachsen',
+    wusste: 'wissen', gewusst: 'wissen',
+    sahen: 'sehen', sprachen: 'sprechen',
+    gaben: 'geben', nahmen: 'nehmen',
+    war: 'sein', waren: 'sein', hatte: 'haben', hatten: 'haben',
+    wurde: 'werden', wurden: 'werden', stand: 'stehen', standen: 'stehen',
+    tat: 'tun', taten: 'tun', blieben: 'bleiben',
+  };
+  if (!opts?.posHint && DE_PRETERITE[lemma]) {
+    const _base = analyzeGermanWord(DE_PRETERITE[lemma]);
+    return { ..._base, notes: [`Pretérito forte de ${DE_PRETERITE[lemma]}.`, ..._base.notes] };
+  }
+  const DE_UMLAUT_PL: Record<string, string> = {
+    männer: 'Mann', häuser: 'Haus', väter: 'Vater', brüder: 'Bruder',
+    söhne: 'Sohn', götter: 'Gott', bücher: 'Buch', wörter: 'Wort',
+    länder: 'Land', hände: 'Hand', städte: 'Stadt', nächte: 'Nacht',
+  };
+  if (!opts?.posHint && DE_UMLAUT_PL[lemma]) {
+    const _base = analyzeGermanWord(DE_UMLAUT_PL[lemma]);
+    return { ..._base, notes: [`“${clean}” é o plural de ${DE_UMLAUT_PL[lemma]}.`, ..._base.notes] };
+  }
   if (DE_SURFACE_LEMMA[lemma]) {
     const base = analyzeGermanWord(DE_SURFACE_LEMMA[lemma], opts);
     if (base.tables.length) {

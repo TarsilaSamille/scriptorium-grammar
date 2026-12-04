@@ -541,6 +541,78 @@ export function analyzeRussianWord(input: string): RussianAnalysis | null {
       notes: [...FULL[word].notes, ...(pair ? [pair] : [])],
     };
   }
+  const RU_MUTATION_SURFACE: Record<string, string> = {
+    вижу: 'видеть',
+    люблю: 'любить',
+    прошу: 'просить',
+    хожу: 'ходить',
+    пишу: 'писать',
+    сижу: 'сидеть',
+    ношу: 'носить',
+    вожу: 'водить',
+    молюсь: 'молиться',
+  };
+  if (RU_MUTATION_SURFACE[word]) {
+    const base = analyzeRussianWord(RU_MUTATION_SURFACE[word]);
+    if (base) {
+      return {
+        ...base,
+        notes: [`“${word}” é 1ª sg. com alternância consonantal de ${RU_MUTATION_SURFACE[word]}.`, ...base.notes],
+      };
+    }
+  }
+  if (word === 'дети') {
+    return {
+      lemma: 'дети',
+      kind: 'noun',
+      stem: 'дет',
+      conj: '—',
+      tables: [
+        table(
+          'Substantivo plural — дети (crianças)',
+          ['caso', 'plural'],
+          [
+            ['nominativo', 'дети'],
+            ['genitivo', 'детей'],
+            ['dativo', 'детям'],
+            ['acusativo', 'детей'],
+            ['instrumental', 'детьми'],
+            ['preposicional', 'о детях'],
+          ],
+          'Plural supletivo de ребёнок (“criança”). Não é verbo em -ти.',
+          SEC_NOUN,
+        ),
+      ],
+      notes: ['Plural supletivo de ребёнок (“criança”).'],
+      gloss: 'crianças; filhos',
+    };
+  }
+  if (word === 'человек' || word === 'люди') {
+    return {
+      lemma: 'человек',
+      kind: 'noun',
+      stem: 'человек',
+      conj: '—',
+      tables: [
+        table(
+          'Substantivo — человек / люди (supletivo)',
+          ['caso', 'singular', 'plural'],
+          [
+            ['nominativo', 'человек', 'люди'],
+            ['genitivo', 'человека', 'людей'],
+            ['dativo', 'человеку', 'людям'],
+            ['acusativo', 'человека', 'людей'],
+            ['instrumental', 'человеком', 'людьми'],
+            ['preposicional', 'о человеке', 'о людях'],
+          ],
+          'Plural supletivo irregular: человек (sg.) → люди (pl.).',
+          SEC_NOUN,
+        ),
+      ],
+      notes: ['Substantivo com plural supletivo: человек → люди.'],
+      gloss: 'pessoa; ser humano',
+    };
+  }
   if (/^(.*?)(ать|ять|еть|ить|ти|чь|сти)$/.test(word)) {
     const v = verbTables(word, word);
     const pair = russianPairNote(word);

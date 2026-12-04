@@ -74,16 +74,31 @@ function normalizeHebrew(s: string): string {
     .replace(/\u05E9/g, 'ש');
 }
 
+const EDGE_PUNCT = /^[\s.,;:!?…"'()\[\]«»·—–-]+|[\s.,;:!?…"'()\[\]«»·—–-]+$/g;
+const HEB_NIQQUD = /[\u05B0-\u05C7]/;
+
 function lookupForms(lang: string, word: string): string[] {
-  const nfc = word.normalize('NFC');
-  if (lang !== 'heb') return [nfc];
+  const trimmed = word.trim();
+  const stripped = trimmed.replace(EDGE_PUNCT, '');
+  const nfc = (stripped || trimmed).normalize('NFC');
+  if (lang !== 'heb') {
+    const rawNfc = trimmed.normalize('NFC');
+    return rawNfc && rawNfc !== nfc ? [rawNfc, nfc] : [nfc];
+  }
   const table = STATIC_GLOSS.heb ?? {};
   const pointed = nfc.replace(HEBREW_CANTILLATION, '');
   const pointedKeys = Object.keys(table).filter(
     (key) => key.normalize('NFC').replace(HEBREW_CANTILLATION, '') === pointed,
   );
-  const canonical = normalizeHebrew(word);
-  const foldedKeys = Object.keys(table).filter((key) => normalizeHebrew(key) === canonical);
+  const canonical = normalizeHebrew(nfc);
+  const inputHasNiqqud = HEB_NIQQUD.test(pointed);
+  // Se a entrada hebraica está vocalizada (ex.: יִכָּתֵב Nif'al ou כִּתְבוּ Imperativo),
+  // só aceita fallback em chaves SEM niqqud — nunca cruza com outra forma vocalizada.
+  const foldedKeys = Object.keys(table).filter(
+    (key) =>
+      normalizeHebrew(key) === canonical &&
+      (!inputHasNiqqud || !HEB_NIQQUD.test(key)),
+  );
   return [...pointedKeys, pointed, ...foldedKeys, canonical, nfc];
 }
 

@@ -54,8 +54,7 @@ const ES_CLITICS = new Set([
 const ES_CONTRACTIONS = new Set(['del', 'al']);
 const ES_ADJECTIVES = new Set([
   'lleno', 'llena', 'llenos', 'llenas', 'enviado', 'enviada', 'enviados',
-  'enviadas', 'primero', 'primera', 'bueno', 'buena', 'grande', 'santo',
-  'santo', 'nuevo', 'viejo', 'todo', 'toda', 'otro', 'otra', 'mucho', 'mucha',
+  'enviadas', 'primero', 'primera', 'bueno', 'buena', 'grande', 'santo', 'nuevo', 'viejo', 'todo', 'toda', 'otro', 'otra', 'mucho', 'mucha',
 ]);
 const ES_FIXED_NOUNS = new Set(['principio', 'principios']);
 
@@ -99,7 +98,7 @@ export const POS_CORRECTIONS: Record<string, string> = {
   'zh/虽然': 'SCONJ',
   'zh/若是': 'SCONJ',
   // italiano: 'olocausto' marcado como ADP pelo tagger
-  'it/olocausto': 'VERB',
+  'it/olocausto': 'NOUN',
   // coreano: partículas marcadas como ADV pelo tagger
   // 하나님이 é 하나님 + 이 (partícula de sujeito): não abrir como nome próprio
   // com a partícula colada no título.
@@ -111,6 +110,8 @@ export const POS_CORRECTIONS: Record<string, string> = {
   'ko/잠언과': 'ADP',
   // M2-BUG-09: 이다 é cópula/verbo, não partícula de caso.
   'ko/이다': 'VERB',
+  // QA 2.5: 말 ('palavra; discurso; cavalo') é substantivo; o verbo é 말하다/말다.
+  'ko/말': 'NOUN',
   // árabe: o tagger Stanza erra nestas partículas/clíticos. A chave é SEM
   // harakat (a superfície do leitor também é limpa antes da consulta).
   'ar/في': 'ADP',

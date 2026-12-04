@@ -15,6 +15,7 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss & { es?: string
     comigo: { pt: 'com mim', en: 'with me' },
     amo: { pt: 'amar (1ª sg do presente)', en: 'I love (present of amar)', es: 'amar (1.ª sg del presente)', id: 'aku mencintai' },
     amas: { pt: 'amar (2ª sg do presente)', en: 'you love (present of amar)', es: 'amar (2.ª sg del presente)', id: 'engkau mencintai' },
+    terra: { pt: 'solo, chão, planeta Terra, região', en: 'earth / land' },
   },
   es: {
     // Células do presente de `faltar`: só o sentido verbal. O substantivo
@@ -29,7 +30,7 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss & { es?: string
     amas: { pt: 'amar (2ª sg do presente)', en: 'you love (present of amar)', es: 'amar (2.ª sg del presente)', id: 'engkau mencintai' },
     amó: { pt: 'amar (3ª sg do pretérito)', en: 'he/she loved (preterite of amar)', es: 'amar (3.ª sg del pretérito simple)' },
     amaste: { pt: 'amar (2ª sg do pretérito)', en: 'you loved (preterite of amar)', es: 'amar (2.ª sg del pretérito simple)' },
-    amamos: { pt: 'amar (1ª pl do pretérito)', en: 'we loved (preterite of amar)', es: 'amar (1.ª pl del pretérito simple)' },
+    amamos: { pt: 'amamos (1ª pl do presente / pretérito)', en: 'we love / we loved (amar)', es: 'amamos (1.ª pl del presente / pretérito)' },
     amasteis: { pt: 'amar (2ª pl do pretérito)', en: 'you loved (preterite of amar)', es: 'amar (2.ª pl del pretérito simple)' },
     amaron: { pt: 'amar (3ª pl do pretérito)', en: 'they loved (preterite of amar)', es: 'amar (3.ª pl del pretérito simple)' },
     era: { pt: 'era — passado de ser', en: 'was — past of ser' },
@@ -39,7 +40,7 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss & { es?: string
     moved: { pt: 'moveu', en: 'moved' },
   },
   fr: {
-    crééa: { pt: 'criou', en: 'created' },
+    créa: { pt: 'criou', en: 'created' },
     mouvait: { pt: 'movia', en: 'moved' },
     est: { pt: 'é; está (être)', en: 'is (être)' },
     sont: { pt: 'são; estão (être)', en: 'are (être)' },
@@ -54,6 +55,7 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss & { es?: string
   grc: {
     'αὐτοῦ': { pt: 'dele; seu', en: 'of him; his' },
     'αὐτός': { pt: 'ele; mesmo', en: 'himself; he' },
+    'ἦν': { pt: 'era (imperfeito de εἰμί)', en: 'was (imperf. of εἰμί)' },
   },
   ru: {
     словах: { pt: 'palavras (locativo)', en: 'words (locative)' },
@@ -66,6 +68,20 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss & { es?: string
     耐える: { pt: 'suportar; aguentar', en: 'endure; bear' },
     乏しい: { pt: 'pobre; necessitado; sem recursos', en: 'poor; needy; destitute' },
     乏しく: { pt: 'pobre; necessitado (adverbial)', en: 'poorly; in need (adverbial)' },
+    は: { pt: '(partícula de tópico)', en: '(topic particle)' },
+    が: { pt: '(partícula de sujeito)', en: '(subject particle)' },
+    を: { pt: '(partícula de objeto direto)', en: '(direct object particle)' },
+    に: { pt: 'em; para; a (partícula)', en: 'in; to; at (particle)' },
+    で: { pt: 'em; com; por meio de (partícula)', en: 'at; in; by means of (particle)' },
+    へ: { pt: 'para; em direção a (partícula)', en: 'toward; to (particle)' },
+    の: { pt: 'de (partícula possessiva/genitiva)', en: 'of (possessive/genitive particle)' },
+    も: { pt: 'também (partícula)', en: 'also; too (particle)' },
+    や: { pt: 'e (lista aberta — partícula)', en: 'and (non-exhaustive list — particle)' },
+    から: { pt: 'de; desde; porque (partícula)', en: 'from; because (particle)' },
+    まで: { pt: 'até (partícula)', en: 'until; up to (particle)' },
+    か: { pt: '(partícula interrogativa)', en: '(question particle)' },
+    ね: { pt: 'né?; não é? (partícula de confirmação)', en: "right?; isn't it? (confirmation particle)" },
+    よ: { pt: '(partícula de ênfase / afirmação)', en: '(emphasis / assertion particle)' },
   },
   ar: {
     'كَتَبْتَ': { pt: 'tu escreveste', en: 'you wrote' },
@@ -76,6 +92,40 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss & { es?: string
     كثير: { pt: 'muito; muitos', en: 'many; much' },
     كثيرون: { pt: 'muitos', en: 'many' },
     كثيرين: { pt: 'muitos (obl.)', en: 'many (obl.)' },
+    'فَكَانَ': { pt: 'e foi / e houve', en: 'and it was / and there was' },
+    'إِسْلام': { pt: 'submissão; entrega (raiz س ل م)', en: 'submission; surrender; Islam (root s-l-m)' },
+    'إسلام': { pt: 'submissão; entrega (raiz س ل م)', en: 'submission; surrender; Islam (root s-l-m)' },
+    // QA 2.1: paradigma vocalizado de ذهب ('ir') separado do substantivo ذَهَب ('ouro')
+    'ذَهَبَ': { pt: 'ele foi; partiu', en: 'he went; departed' },
+    'ذَهَبَتْ': { pt: 'ela foi; partiu', en: 'she went; departed' },
+    'ذَهَبْتَ': { pt: 'tu foste (m); partiste', en: 'you went (m. sg.)' },
+    'ذَهَبْتِ': { pt: 'tu foste (f); partiste', en: 'you went (f. sg.)' },
+    'ذَهَبْتُ': { pt: 'eu fui; parti', en: 'I went; departed' },
+    'ذَهَبْنَا': { pt: 'nós fomos; partimos', en: 'we went; departed' },
+    'ذَهَبْتُمْ': { pt: 'vós fostes (m)', en: 'you went (m. pl.)' },
+    'ذَهَبْتُنَّ': { pt: 'vós fostes (f)', en: 'you went (f. pl.)' },
+    'ذَهَبُوا': { pt: 'eles foram; partiram', en: 'they went (m.)' },
+    'ذَهَبْنَ': { pt: 'elas foram; partiram', en: 'they went (f.)' },
+    'أَذْهَبُ': { pt: 'eu vou; irei', en: 'I go; I will go' },
+    'تَذْهَبُ': { pt: 'tu vais (m); ela vai', en: 'you go (m. sg.); she goes' },
+    'تَذْهَبِينَ': { pt: 'tu vais (f)', en: 'you go (f. sg.)' },
+    'يَذْهَبُ': { pt: 'ele vai; irá', en: 'he goes; he will go' },
+    'نَذْهَبُ': { pt: 'nós vamos; iremos', en: 'we go; we will go' },
+    'تَذْهَبُونَ': { pt: 'vós ides (m)', en: 'you go (m. pl.)' },
+    'تَذْهَبْنَ': { pt: 'vós ides (f)', en: 'you go (f. pl.)' },
+    'يَذْهَبُونَ': { pt: 'eles vão; irão', en: 'they go (m.)' },
+    'يَذْهَبْنَ': { pt: 'elas vão; irão', en: 'they go (f.)' },
+    'أُذْهَبُ': { pt: 'sou levado', en: 'I am taken/led' },
+    'تُذْهَبُ': { pt: 'és levado; ela é levada', en: 'you are taken; she is taken' },
+    'يُذْهَبُ': { pt: 'é levado; vai-se', en: 'he is taken; it is gone' },
+    'نُذْهَبُ': { pt: 'somos levados', en: 'we are taken' },
+    'اِذْهَبْ': { pt: 'vai! (m. sg.)', en: 'go! (m. sg. imperative)' },
+    'اِذْهَبِي': { pt: 'vai! (f. sg.)', en: 'go! (f. sg. imperative)' },
+    'اِذْهَبُوا': { pt: 'ide! (m. pl.)', en: 'go! (m. pl. imperative)' },
+    'اِذْهَبْنَ': { pt: 'ide! (f. pl.)', en: 'go! (f. pl. imperative)' },
+    'ذَهَاب': { pt: 'ida; partida (masdar)', en: 'going; departure (verbal noun)' },
+    'ذَاهِب': { pt: 'indo; que vai (particípio ativo)', en: 'going (active participle)' },
+    'مَذْهُوب': { pt: 'levado; ido (particípio passivo)', en: 'taken; gone (passive participle)' },
   },
   ko: {
     이리라: { pt: 'será; deve ser', en: 'will be; must be' },
@@ -91,6 +141,7 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss & { es?: string
     악한: { pt: 'mau; perverso; maligno', en: 'evil; wicked' },
     대적하다: { pt: 'resistir; opor-se; enfrentar', en: 'withstand; resist; oppose' },
     대적하고: { pt: 'resistir; opor-se; enfrentar', en: 'withstand; resist' },
+    들었더니: { pt: 'ouviu; escutou', en: 'heard; listened' },
   },
   id: {
     'tiba-tiba': { pt: 'de repente; subitamente', en: 'suddenly' },
@@ -136,6 +187,22 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss & { es?: string
     'הִכָּתֵב': { pt: 'sê escrito', en: 'be written' },
     'הִכָּתֹב': { pt: 'ser escrito', en: 'to be written' },
     'לְהִכָּתֵב': { pt: 'ser escrito', en: 'to be written' },
+    // QA 2.4: Nif'al Futuro (passivo) e demais formas apontadas de כתב
+    'יִכָּתֵב': { pt: 'será escrito (ele)', en: 'it/he will be written' },
+    'תִּכָּתֵב': { pt: 'serás escrito; será escrita', en: 'you/she will be written' },
+    'תִּכָּתֵבִי': { pt: 'serás escrita (tu f.)', en: 'you (f. sg.) will be written' },
+    'אֶכָּתֵב': { pt: 'serei escrito', en: 'I will be written' },
+    'יִכָּתֵבוּ': { pt: 'serão escritos (eles)', en: 'they (m.) will be written' },
+    'תִּכָּתֵבוּ': { pt: 'sereis escritos; serão escritas', en: 'you/they (f.) will be written' },
+    'נִכָּתֵב': { pt: 'seremos escritos', en: 'we will be written' },
+    'נִכְתְּבָה': { pt: 'foi escrita (ela)', en: 'she/it was written' },
+    'נִכְתְּבוּ': { pt: 'foram escritos', en: 'they were written' },
+    'כִּתְבִי': { pt: 'escreve! (f. sg.)', en: 'write! (f. sg.)' },
+    'כְּתֹבְנָה': { pt: 'escrevei! (f. pl.)', en: 'write! (f. pl.)' },
+    // QA 3.2: Êxodo 2 (sem vazamento indonésio)
+    'לֵוִי': { pt: 'Levi; levita', en: 'Levi; Levite' },
+    'גֹּמֶא': { pt: 'papiro; junco', en: 'papyrus; bulrush' },
+    'גמא': { pt: 'papiro; junco', en: 'papyrus; bulrush' },
   },
   zh: {
     沒有: { pt: 'não ter; não haver', en: 'not have; there is not' },
@@ -145,8 +212,22 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss & { es?: string
   },
 };
 
+const EDGE_PUNCT = /^[\s.,;:!?…"'()\[\]«»·—–-]+|[\s.,;:!?…"'()\[\]«»·—–-]+$/g;
+const HEB_NIQQUD = /[\u05B0-\u05C7]/;
+const AR_HARAKAT = /[\u064B-\u065F\u0670]/;
+
+function stripEdgePunct(s: string): string {
+  return s.trim().replace(EDGE_PUNCT, '');
+}
+
+function hasVocalization(lang: string, s: string): boolean {
+  if (lang === 'heb') return HEB_NIQQUD.test(s);
+  if (lang === 'ar') return AR_HARAKAT.test(s);
+  return false;
+}
+
 function normKey(s: string): string {
-  return s
+  return stripEdgePunct(s)
     .normalize('NFD')
     .replace(/[\u0300-\u036F\u1AB0-\u1AFF\u1DC0-\u1DFF\u20D0-\u20FF\u0591-\u05C7\u064B-\u065F\u0670]/g, '')
     .normalize('NFC')
@@ -155,26 +236,42 @@ function normKey(s: string): string {
 
 type PriorityGlossEntry = Gloss & { es?: string; id?: string };
 
-const NORMED: Record<string, Map<string, PriorityGlossEntry>> = Object.fromEntries(
-  Object.entries(PRIORITY_GLOSS).map(([lang, entries]) => [
-    lang,
-    new Map(Object.entries(entries).map(([k, v]) => [normKey(k), v])),
-  ]),
-);
+const NORMED: Record<string, Map<string, PriorityGlossEntry>> = {};
+// Apenas entradas originalmente SEM niqqud/harakat: impede que uma forma
+// vocalizada hebraica/árabe (ex.: יִכָּתֵב Nif'al) caia em outra forma
+// vocalizada distinta (ex.: יִכְתֹב Pa'al) por remoção de vogais.
+const BARE_UNVOCALIZED: Record<string, Map<string, PriorityGlossEntry>> = {};
 
 // Mesma regra do glossLookup: em hebraico a forma apontada exata vence a
 // chave dobrada. Sem isto שָׂמִים e שָׁמַיִם colidiriam em `שמימ`.
 const HEBREW_CANTILLATION = /[\u0591-\u05AF\u05BD\u05C0\u05C3-\u05C6]/g;
 function exactKey(lang: string, s: string): string {
-  const n = s.normalize('NFC').toLowerCase();
+  const n = stripEdgePunct(s).normalize('NFC').toLowerCase();
   return lang === 'heb' ? n.replace(HEBREW_CANTILLATION, '') : n;
 }
-const EXACT: Record<string, Map<string, PriorityGlossEntry>> = Object.fromEntries(
-  Object.entries(PRIORITY_GLOSS).map(([lang, entries]) => [
-    lang,
-    new Map(Object.entries(entries).map(([k, v]) => [exactKey(lang, k), v])),
-  ]),
-);
+const EXACT: Record<string, Map<string, PriorityGlossEntry>> = {};
+
+export function rebuildPriorityGlossIndex(): void {
+  for (const key of Object.keys(NORMED)) delete NORMED[key];
+  for (const key of Object.keys(BARE_UNVOCALIZED)) delete BARE_UNVOCALIZED[key];
+  for (const key of Object.keys(EXACT)) delete EXACT[key];
+  for (const [lang, entries] of Object.entries(PRIORITY_GLOSS)) {
+    const nMap = new Map<string, PriorityGlossEntry>();
+    const uMap = new Map<string, PriorityGlossEntry>();
+    const eMap = new Map<string, PriorityGlossEntry>();
+    for (const [k, v] of Object.entries(entries)) {
+      const nk = normKey(k);
+      nMap.set(nk, v);
+      if (!hasVocalization(lang, k)) uMap.set(nk, v);
+      eMap.set(exactKey(lang, k), v);
+    }
+    NORMED[lang] = nMap;
+    BARE_UNVOCALIZED[lang] = uMap;
+    EXACT[lang] = eMap;
+  }
+}
+
+rebuildPriorityGlossIndex();
 
 /** Glosa prioritária (lemma ou superfície), no idioma do app (pt/en/es/id). */
 export function priorityLemmaGloss(
@@ -186,14 +283,19 @@ export function priorityLemmaGloss(
   const map = NORMED[lang];
   if (!map) return null;
   const exact = EXACT[lang];
+  const bare = BARE_UNVOCALIZED[lang];
+  const lookupFallback = (w: string): PriorityGlossEntry | undefined => {
+    if (!w) return undefined;
+    return hasVocalization(lang, w) ? bare?.get(normKey(w)) : map.get(normKey(w));
+  };
   // Chave exata primeiro em TODOS os idiomas: `amo` (presente) e `amó`
   // (pretérito) normalizam para a mesma chave e o Map de normKey sobrescrevia
   // a entrada do presente com a do pretérito. Heb/ar já seguiam esta regra.
   const g =
     exact?.get(exactKey(lang, lemma)) ??
     exact?.get(exactKey(lang, surface)) ??
-    map.get(normKey(lemma)) ??
-    map.get(normKey(surface));
+    lookupFallback(lemma) ??
+    lookupFallback(surface);
   if (!g) return null;
   if (appLang === 'es' && g.es) return g.es;
   if (appLang === 'id' && g.id) return g.id;

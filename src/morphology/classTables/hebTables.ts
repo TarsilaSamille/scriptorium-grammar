@@ -11,11 +11,11 @@ import type { WordClassId } from '../wordClasses';
 export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
   article: [
     {
-      caption: 'המילה האומתת (o artigo definido)',
+      caption: 'ה"א הידיעה (o artigo definido)',
       head: ['Tipo', 'Forma'],
       rows: [
-        ['Artigo definido (haviyyah)', 'ה־ (h)'],
-        ['Cópia do substantivo para emphaticar', 'הדָּבָר'],
+        ['Artigo definido (ha-yedi’ah)', 'הַ־ (ha-)'],
+        ['Substantivo definido (artigo prefixado)', 'הַדָּבָר'],
       ],
       note: 'O artigo hebraico é a letra he (ה), prefixada. Duas palavras em sequência recebem apenas um artigo (o segundo fica recuado: הַבַּיִת וְהַשָּׁעָר).',
     },

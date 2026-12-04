@@ -1849,7 +1849,7 @@ const ESPERADO_IT: Record<string, unknown[]> = {
           "delle"
         ]
       ],
-      "note": "O italiano usa il/lo, lo/gli secondo a som do substantivo: é o mesmo sistema do português com variante diante de s+consoante, z, gn, ps, y."
+      "note": "O italiano usa il/lo e i/gli segundo o som inicial do substantivo: é o mesmo sistema do português com variante diante de s+consoante, z, gn, ps, y."
     }
   ],
   pronoun: [
@@ -2536,19 +2536,19 @@ const ESPERADO_RU: Record<string, unknown[]> = {
 const ESPERADO_HEB: Record<string, unknown[]> = {
   article: [
     {
-      "caption": "המילה האומתת (o artigo definido)",
+      "caption": "ה\"א הידיעה (o artigo definido)",
       "head": [
         "Tipo",
         "Forma"
       ],
       "rows": [
         [
-          "Artigo definido (haviyyah)",
-          "ה־ (h)"
+          "Artigo definido (ha-yedi’ah)",
+          "הַ־ (ha-)"
         ],
         [
-          "Cópia do substantivo para emphaticar",
-          "הדָּבָר"
+          "Substantivo definido (artigo prefixado)",
+          "הַדָּבָר"
         ]
       ],
       "note": "O artigo hebraico é a letra he (ה), prefixada. Duas palavras em sequência recebem apenas um artigo (o segundo fica recuado: הַבַּיִת וְהַשָּׁעָר)."
@@ -2740,11 +2740,11 @@ const ESPERADO_AR: Record<string, unknown[]> = {
           "الـ (al-)"
         ],
         [
-          "Aproximação",
-          "هـ (ha-)"
+          "Artigo indefinido",
+          "não existe (usa-se tanwīn -un/-an/-in)"
         ]
       ],
-      "note": "O árabe tem um único artigo, al-, para todas as três formas: definite e palavra soa idêntica."
+      "note": "O árabe tem um único artigo definido, al- (الـ), invariável em gênero e número; a indefinição é marcada pelo tanwīn."
     }
   ],
   pronoun: [
@@ -3566,7 +3566,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
           "第一亿"
         ]
       ],
-      "note": "Sistema decimal posicional: um é o mesmo em 1 (一), 10 (十一) e 1000 (一千). O ordinal é sempre 第 + cardinal — não há palavra nova paraordinal."
+      "note": "Sistema decimal posicional: um é o mesmo em 1 (一), 10 (十一) e 1000 (一千). O ordinal é sempre 第 + cardinal — não há palavra nova para ordinal."
     },
     {
       "caption": "两 liǎng: o \"dois\" do classifier",
@@ -3688,7 +3688,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
         ],
         [
           "之 zhī",
-          "posse literary, objeto (literário)",
+          "posse literária, objeto (clássico)",
           "神之国 o reino de Deus"
         ],
         [
@@ -3702,7 +3702,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
           "被钉十字架 foi crucificado"
         ]
       ],
-      "note": "把 e 被 são MARCADORES, não preposições: não indicam relação de sentido por si, só dislocam o objeto (把) ou marcam o paciente (被). Por isso vivem aqui."
+      "note": "把 e 被 são MARCADORES, não preposições: não indicam relação de sentido por si, só deslocam o objeto (把) ou marcam o paciente (被). Por isso vivem aqui."
     }
   ],
 };
@@ -3997,7 +3997,7 @@ const ESPERADO_JA: Record<string, unknown[]> = {
           "ね",
           "ne",
           "confirmação: \"né?\", \"não é?\"",
-          "そうですか — é, não é?"
+          "そうですね — é, não é?"
         ],
         [
           "よ",
@@ -4017,29 +4017,29 @@ const ESPERADO_JA: Record<string, unknown[]> = {
       ],
       "rows": [
         [
-          "に (ni) e で (de)",
-          "に aponta (destino, presença); で diz onde a ação acontece ou por meio de quê",
-          "庭に + 居る = está no jardim; 庭で + 働く = trabalha no jardim"
+          "に (ni) / で (de)",
+          "に: destino/presença; で: local da ação ou meio",
+          "庭に居る (está) vs. 庭で働く (trabalha)"
         ],
         [
-          "に (ni) e へ (e)",
-          "に marca também presença e hora; へ é só direção",
-          "庭に — está no jardim; 庭へ — vai para o jardim"
+          "に (ni) / へ (e)",
+          "に: presença, hora e destino; へ: só direção",
+          "庭に (no jardim) vs. 庭へ (ao jardim)"
         ],
         [
-          "から (kara) e まで (made)",
-          "vêm sempre juntos na expressão de intervalo",
-          "6時から10時まで — das seis às dez"
+          "から (kara) / まで (made)",
+          "marcam início e fim de um intervalo",
+          "6時から10時まで (das 6h às 10h)"
         ],
         [
-          "は (wa) e が (ga)",
-          "は comenta o assunto; が marca o sujeito gramatical e o que é novo na frase",
-          "私は Christian — o assunto é o que eu sou; 私が 驚く — o sujeito é \"eu\", e é ele que surpreende"
+          "は (wa) / が (ga)",
+          "は: tópico; が: sujeito gramatical / foco novo",
+          "私は学生 (tópico) vs. 私が驚く (sujeito)"
         ],
         [
-          "も (mo) e や (ya)",
-          "mo troca o は (também); ya lista palavras (e)",
-          "私も学生 — eu também sou estudante; 本や紙 — livros e papéis"
+          "も (mo) / や (ya)",
+          "も: também (troca は); や: lista aberta (e)",
+          "私も学生 (também) vs. 本や紙 (e)"
         ]
       ],
       "note": "O par que mais aparece na Bíblia é に / で, e o erro sai sempre no mesmo lugar: 家に 住んでいます (mora em casa) contra 家で 働いています (trabalha em casa). Ver lições 3, 9 e 17."
@@ -4484,7 +4484,7 @@ const ESPERADO_KO: Record<string, unknown[]> = {
         ],
         [
           "Possessivo como atributo",
-          "나의 naui, 너의 neoui, 그의 geoui, 우리의 uouri, 너희 neoheui, 제 je",
+          "나의 naui, 너의 neoui, 그의 geuui, 우리의 uriui, 너희 neoheui, 제 je",
           "meu, teu, seu, nosso, vosso, \"meu\" (de respeito); sem substantivo, todos também funcionam como pronomes"
         ],
         [
@@ -4598,7 +4598,7 @@ const ESPERADO_KO: Record<string, unknown[]> = {
         ],
         [
           "몰래 molrae",
-          "as furtivamente, sem ninguém saber"
+          "furtivamente, sem ninguém saber (uso adverbial)"
         ]
       ],
       "note": "O coreano não tem preposições: tudo o que o português escreve com uma palavra ANTES do nome é feito aqui com uma partícula DEPOIS do nome. Esta tabela aparece no app sob o rótulo genérico de \"preposição\", que é o slot que a taxonomia reserva para essa função — mas o que há aqui são partículas (조사). Cada uma tem duas formas: a dura, depois de consoante final, e a macia, depois de vogal."
@@ -4652,7 +4652,7 @@ const ESPERADO_KO: Record<string, unknown[]> = {
         ],
         [
           "밖에 bakke",
-          "fora de, além de — e com negação, \"só\": 없밖에, \"só isso\""
+          "fora de, além de — e com negação, \"só\": 이것밖에 없어, \"só há isso\""
         ],
         [
           "대로 daero",

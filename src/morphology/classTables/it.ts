@@ -19,7 +19,7 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
         ['Maschile plur.', 'i / gli', 'dei / degli'],
         ['Femminile plur.', 'le', 'delle'],
       ],
-      note: 'O italiano usa il/lo, lo/gli secondo a som do substantivo: é o mesmo sistema do português com variante diante de s+consoante, z, gn, ps, y.',
+      note: 'O italiano usa il/lo e i/gli segundo o som inicial do substantivo: é o mesmo sistema do português com variante diante de s+consoante, z, gn, ps, y.',
     },
   ],
   pronoun: [

@@ -404,11 +404,11 @@ function verbTablesAjwaf(display: string, r1: string, r2: string, r3: string): M
     `${r1}${V}${r3}${S}ت${I}`, // 2fs كُنْتِ
     `${r1}${F}ا${r3}${F}`, // 3ms كَانَ
     `${r1}${F}ا${r3}${F}ت${S}`, // 3fs كَانَتْ
-    `${r1}${V}${r3}${S}ن${F}ا`, // 1pl كُنَّا
+    r3 === 'ن' ? `${r1}${V}نّ${F}ا` : `${r1}${V}${r3}${S}ن${F}ا`, // 1pl كُنَّا
     `${r1}${V}${r3}${S}ت${D}م${S}`, // 2mp كُنْتُمْ
     `${r1}${V}${r3}${S}ت${D}نّ${F}`, // 2fp كُنْتُنَّ → kuntunna (antes: كُنْتُنْ → kuntun)
     `${r1}${F}ا${r3}${D}وا`, // 3mp كَانُوا
-    `${r1}${V}${r3}${S}ن${F}`, // 3fp كُنَّ
+    r3 === 'ن' ? `${r1}${V}نّ${F}` : `${r1}${V}${r3}${S}ن${F}`, // 3fp كُنَّ
   ];
   // Presente: يَكُونُ / يَبِيعُ (vogal longa و/ي no tema; encurta em 2fp/3fp)
   const pres = [
@@ -713,7 +713,12 @@ function nounTables(display: string, letters: string): { tables: MorphTable[]; n
 
 // Plurais quebrados frequentes (plural → singular).
 const BROKEN_SINGULAR: Record<string, string> = {
-  كتب: 'كتاب',
+  اخوة: 'أخ',
+  بحار: 'بحر',
+  اشجار: 'شجر',
+  حجارة: 'حجر',
+  اصوات: 'صوت',
+  اسماء: 'اسم',
   رسل: 'رسول',
   انبياء: 'نبي',
   تلاميذ: 'تلميذ',
@@ -849,102 +854,242 @@ interface DerivedInfo {
   build: (r1: string, r2: string, r3: string) => [string, string, string, string, string];
 }
 
+const isWeakFinal = (c: string) => c === 'و' || c === 'ي' || c === 'ى';
+const isWeakMid = (c: string) => c === 'و' || c === 'ي' || c === 'ا';
+
 const DERIVED: DerivedInfo[] = [
   {
     n: 'II',
     name: 'فَعَّلَ',
     sense: 'intensivo ou causativo da I (علَّم “ensinar” ← علم “saber”)',
-    build: (r1, r2, r3) => [
-      `${r1}${F}${r2}${Sh}${F}${r3}${F}`,
-      `ي${D}${r1}${F}${r2}${Sh}${I}${r3}${D}`,
-      `${r1}${F}${r2}${Sh}${I}${r3}${S}`,
-      `ت${F}${r1}${S}${r2}${I}${r3}`,
-      `م${D}${r1}${F}${r2}${Sh}${I}${r3}`,
-    ],
+    build: (r1, r2, r3) => {
+      const m = r2 === 'ا' ? 'و' : r2;
+      if (isWeakFinal(r3)) {
+        return [
+          `${r1}${F}${m}${Sh}${F}ى`,
+          `ي${D}${r1}${F}${m}${Sh}${I}ي`,
+          `${r1}${F}${m}${Sh}${I}`,
+          `ت${F}${r1}${S}${m}${I}ي${F}ة`,
+          `م${D}${r1}${F}${m}${Sh}ٍ`,
+        ];
+      }
+      return [
+        `${r1}${F}${m}${Sh}${F}${r3}${F}`,
+        `ي${D}${r1}${F}${m}${Sh}${I}${r3}${D}`,
+        `${r1}${F}${m}${Sh}${I}${r3}${S}`,
+        `ت${F}${r1}${S}${m}${I}ي${r3}`,
+        `م${D}${r1}${F}${m}${Sh}${I}${r3}`,
+      ];
+    },
   },
   {
     n: 'III',
     name: 'فَاعَلَ',
     sense: 'reciprocidade ou tentativa (قاتَل “combater” ← قتل “matar”)',
-    build: (r1, r2, r3) => [
-      `${r1}${F}ا${r2}${F}${r3}${F}`,
-      `ي${D}${r1}${F}ا${r2}${I}${r3}${D}`,
-      `${r1}${F}ا${r2}${I}${r3}${S}`,
-      `م${D}${r1}${F}ا${r2}${F}${r3}${F}ة`,
-      `م${D}${r1}${F}ا${r2}${I}${r3}`,
-    ],
+    build: (r1, r2, r3) => {
+      const m = r2 === 'ا' ? 'و' : r2;
+      if (isWeakFinal(r3)) {
+        return [
+          `${r1}${F}ا${m}${F}ى`,
+          `ي${D}${r1}${F}ا${m}${I}ي`,
+          `${r1}${F}ا${m}${I}`,
+          `م${D}${r1}${F}ا${m}${F}اة`,
+          `م${D}${r1}${F}ا${m}ٍ`,
+        ];
+      }
+      return [
+        `${r1}${F}ا${m}${F}${r3}${F}`,
+        `ي${D}${r1}${F}ا${m}${I}${r3}${D}`,
+        `${r1}${F}ا${m}${I}${r3}${S}`,
+        `م${D}${r1}${F}ا${m}${F}${r3}${F}ة`,
+        `م${D}${r1}${F}ا${m}${I}${r3}`,
+      ];
+    },
   },
   {
     n: 'IV',
     name: 'أَفْعَلَ',
     sense: 'causativo da I (أَسْلَم “entregar” ← سلم “estar a salvo”)',
-    build: (r1, r2, r3) => [
-      `أ${F}${r1}${S}${r2}${F}${r3}${F}`,
-      `ي${D}${r1}${S}${r2}${I}${r3}${D}`,
-      `أ${F}${r1}${S}${r2}${I}${r3}${S}`,
-      `إ${I}${r1}${S}${r2}${F}${r3}`,
-      `م${D}${r1}${S}${r2}${I}${r3}`,
-    ],
+    build: (r1, r2, r3) => {
+      if (isWeakFinal(r3)) {
+        return [
+          `أ${F}${r1}${S}${r2}${F}ى`,
+          `ي${D}${r1}${S}${r2}${I}ي`,
+          `أ${F}${r1}${S}${r2}${I}`,
+          `إ${I}${r1}${S}${r2}${F}اء`,
+          `م${D}${r1}${S}${r2}ٍ`,
+        ];
+      }
+      if (isWeakMid(r2)) {
+        return [
+          `أ${F}${r1}${F}ا${r3}${F}`,
+          `ي${D}${r1}${I}ي${r3}${D}`,
+          `أ${F}${r1}${I}${r3}${S}`,
+          `إ${I}${r1}${F}ا${r3}${F}ة`,
+          `م${D}${r1}${I}ي${r3}`,
+        ];
+      }
+      return [
+        `أ${F}${r1}${S}${r2}${F}${r3}${F}`,
+        `ي${D}${r1}${S}${r2}${I}${r3}${D}`,
+        `أ${F}${r1}${S}${r2}${I}${r3}${S}`,
+        `إ${I}${r1}${S}${r2}${F}ا${r3}`,
+        `م${D}${r1}${S}${r2}${I}${r3}`,
+      ];
+    },
   },
   {
     n: 'V',
     name: 'تَفَعَّلَ',
     sense: 'reflexivo da II (تَكَلَّم “falar” ← كلم)',
-    build: (r1, r2, r3) => [
-      `ت${F}${r1}${F}${r2}${Sh}${F}${r3}${F}`,
-      `ي${F}ت${F}${r1}${F}${r2}${Sh}${F}${r3}${D}`,
-      `ت${F}${r1}${F}${r2}${Sh}${F}${r3}${S}`,
-      `ت${F}${r1}${F}${r2}${Sh}${D}${r3}`,
-      `م${D}ت${F}${r1}${F}${r2}${Sh}${I}${r3}`,
-    ],
+    build: (r1, r2, r3) => {
+      const m = r2 === 'ا' ? 'و' : r2;
+      if (isWeakFinal(r3)) {
+        return [
+          `ت${F}${r1}${F}${m}${Sh}${F}ى`,
+          `ي${F}ت${F}${r1}${F}${m}${Sh}${F}ى`,
+          `ت${F}${r1}${F}${m}${Sh}${F}`,
+          `ت${F}${r1}${F}${m}${Sh}ٍ`,
+          `م${D}ت${F}${r1}${F}${m}${Sh}ٍ`,
+        ];
+      }
+      return [
+        `ت${F}${r1}${F}${m}${Sh}${F}${r3}${F}`,
+        `ي${F}ت${F}${r1}${F}${m}${Sh}${F}${r3}${D}`,
+        `ت${F}${r1}${F}${m}${Sh}${F}${r3}${S}`,
+        `ت${F}${r1}${F}${m}${Sh}${D}${r3}`,
+        `م${D}ت${F}${r1}${F}${m}${Sh}${I}${r3}`,
+      ];
+    },
   },
   {
     n: 'VI',
     name: 'تَفَاعَلَ',
     sense: 'recíproco (تَسَاءَل “perguntar-se” ← سأل)',
-    build: (r1, r2, r3) => [
-      `ت${F}${r1}${F}ا${r2}${F}${r3}${F}`,
-      `ي${F}ت${F}${r1}${F}ا${r2}${F}${r3}${D}`,
-      `ت${F}${r1}${F}ا${r2}${F}${r3}${S}`,
-      `ت${F}${r1}${F}ا${r2}${D}${r3}`,
-      `م${D}ت${F}${r1}${F}ا${r2}${I}${r3}`,
-    ],
+    build: (r1, r2, r3) => {
+      const m = r2 === 'ا' ? 'و' : r2;
+      if (isWeakFinal(r3)) {
+        return [
+          `ت${F}${r1}${F}ا${m}${F}ى`,
+          `ي${F}ت${F}${r1}${F}ا${m}${F}ى`,
+          `ت${F}${r1}${F}ا${m}${F}`,
+          `ت${F}${r1}${F}ا${m}ٍ`,
+          `م${D}ت${F}${r1}${F}ا${m}ٍ`,
+        ];
+      }
+      return [
+        `ت${F}${r1}${F}ا${m}${F}${r3}${F}`,
+        `ي${F}ت${F}${r1}${F}ا${m}${F}${r3}${D}`,
+        `ت${F}${r1}${F}ا${m}${F}${r3}${S}`,
+        `ت${F}${r1}${F}ا${m}${D}${r3}`,
+        `م${D}ت${F}${r1}${F}ا${m}${I}${r3}`,
+      ];
+    },
   },
   {
     n: 'VII',
     name: 'اِنْفَعَلَ',
     sense: 'passivo/reflexivo (اِنْكَسَرَ “quebrar-se” ← كسر)',
-    build: (r1, r2, r3) => [
-      `ا${I}ن${S}${r1}${F}${r2}${F}${r3}${F}`,
-      `ي${F}ن${S}${r1}${F}${r2}${I}${r3}${D}`,
-      `ا${I}ن${S}${r1}${F}${r2}${I}${r3}${S}`,
-      `ا${I}ن${S}${r1}${I}${r2}${F}${r3}`,
-      `م${D}ن${S}${r1}${F}${r2}${I}${r3}`,
-    ],
+    build: (r1, r2, r3) => {
+      if (isWeakFinal(r3)) {
+        return [
+          `ا${I}ن${S}${r1}${F}${r2}${F}ى`,
+          `ي${F}ن${S}${r1}${F}${r2}${I}ي`,
+          `ا${I}ن${S}${r1}${F}${r2}${I}`,
+          `ا${I}ن${S}${r1}${I}${r2}${F}اء`,
+          `م${D}ن${S}${r1}${F}${r2}ٍ`,
+        ];
+      }
+      if (isWeakMid(r2)) {
+        return [
+          `ا${I}ن${S}${r1}${F}ا${r3}${F}`,
+          `ي${F}ن${S}${r1}${F}ا${r3}${D}`,
+          `ا${I}ن${S}${r1}${F}${r3}${S}`,
+          `ا${I}ن${S}${r1}${I}ي${F}ا${r3}`,
+          `م${D}ن${S}${r1}${F}ا${r3}`,
+        ];
+      }
+      return [
+        `ا${I}ن${S}${r1}${F}${r2}${F}${r3}${F}`,
+        `ي${F}ن${S}${r1}${F}${r2}${I}${r3}${D}`,
+        `ا${I}ن${S}${r1}${F}${r2}${I}${r3}${S}`,
+        `ا${I}ن${S}${r1}${I}${r2}${F}ا${r3}`,
+        `م${D}ن${S}${r1}${F}${r2}${I}${r3}`,
+      ];
+    },
   },
   {
     n: 'VIII',
     name: 'اِفْتَعَلَ',
     sense: 'reflexivo (اِجْتَمَعَ “reunir-se” ← جمع)',
-    build: (r1, r2, r3) => [
-      `ا${I}${r1}${S}ت${F}${r2}${F}${r3}${F}`,
-      `ي${F}${r1}${S}ت${F}${r2}${I}${r3}${D}`,
-      `ا${I}${r1}${S}ت${F}${r2}${I}${r3}${S}`,
-      `ا${I}${r1}${S}ت${F}${r2}${F}${r3}`,
-      `م${D}${r1}${S}ت${F}${r2}${I}${r3}`,
-    ],
+    build: (r1, r2, r3) => {
+      if (r1 === 'و' && !isWeakMid(r2) && !isWeakFinal(r3)) {
+        return [
+          `ا${I}ت${Sh}${F}${r2}${F}${r3}${F}`,
+          `ي${F}ت${Sh}${F}${r2}${I}${r3}${D}`,
+          `ا${I}ت${Sh}${F}${r2}${I}${r3}${S}`,
+          `ا${I}ت${Sh}${I}${r2}${F}ا${r3}`,
+          `م${D}ت${Sh}${F}${r2}${I}${r3}`,
+        ];
+      }
+      if (isWeakFinal(r3)) {
+        return [
+          `ا${I}${r1}${S}ت${F}${r2}${F}ى`,
+          `ي${F}${r1}${S}ت${F}${r2}${I}ي`,
+          `ا${I}${r1}${S}ت${F}${r2}${I}`,
+          `ا${I}${r1}${S}ت${I}${r2}${F}اء`,
+          `م${D}${r1}${S}ت${F}${r2}ٍ`,
+        ];
+      }
+      if (isWeakMid(r2)) {
+        return [
+          `ا${I}${r1}${S}ت${F}ا${r3}${F}`,
+          `ي${F}${r1}${S}ت${F}ا${r3}${D}`,
+          `ا${I}${r1}${S}ت${F}${r3}${S}`,
+          `ا${I}${r1}${S}ت${I}ي${F}ا${r3}`,
+          `م${D}${r1}${S}ت${F}ا${r3}`,
+        ];
+      }
+      return [
+        `ا${I}${r1}${S}ت${F}${r2}${F}${r3}${F}`,
+        `ي${F}${r1}${S}ت${F}${r2}${I}${r3}${D}`,
+        `ا${I}${r1}${S}ت${F}${r2}${I}${r3}${S}`,
+        `ا${I}${r1}${S}ت${I}${r2}${F}ا${r3}`,
+        `م${D}${r1}${S}ت${F}${r2}${I}${r3}`,
+      ];
+    },
   },
   {
     n: 'X',
     name: 'اِسْتَفْعَلَ',
     sense: 'pedido/procura (اِسْتَغْفَرَ “pedir perdão” ← غفر)',
-    build: (r1, r2, r3) => [
-      `ا${I}س${S}ت${F}${r1}${S}${r2}${F}${r3}${F}`,
-      `ي${F}س${S}ت${F}${r1}${S}${r2}${I}${r3}${D}`,
-      `ا${I}س${S}ت${F}${r1}${S}${r2}${I}${r3}${S}`,
-      `ا${I}س${S}ت${F}${r1}${S}${r2}${F}${r3}`,
-      `م${D}س${S}ت${F}${r1}${S}${r2}${I}${r3}`,
-    ],
+    build: (r1, r2, r3) => {
+      if (isWeakFinal(r3)) {
+        return [
+          `ا${I}س${S}ت${F}${r1}${S}${r2}${F}ى`,
+          `ي${F}س${S}ت${F}${r1}${S}${r2}${I}ي`,
+          `ا${I}س${S}ت${F}${r1}${S}${r2}${I}`,
+          `ا${I}س${S}ت${I}${r1}${S}${r2}${F}اء`,
+          `م${D}س${S}ت${F}${r1}${S}${r2}ٍ`,
+        ];
+      }
+      if (isWeakMid(r2)) {
+        return [
+          `ا${I}س${S}ت${F}${r1}${F}ا${r3}${F}`,
+          `ي${F}س${S}ت${F}${r1}${I}ي${r3}${D}`,
+          `ا${I}س${S}ت${F}${r1}${I}${r3}${S}`,
+          `ا${I}س${S}ت${I}${r1}${F}ا${r3}${F}ة`,
+          `م${D}س${S}ت${F}${r1}${I}ي${r3}`,
+        ];
+      }
+      return [
+        `ا${I}س${S}ت${F}${r1}${S}${r2}${F}${r3}${F}`,
+        `ي${F}س${S}ت${F}${r1}${S}${r2}${I}${r3}${D}`,
+        `ا${I}س${S}ت${F}${r1}${S}${r2}${I}${r3}${S}`,
+        `ا${I}س${S}ت${I}${r1}${S}${r2}${F}ا${r3}`,
+        `م${D}س${S}ت${F}${r1}${S}${r2}${I}${r3}`,
+      ];
+    },
   },
 ];
 
@@ -1156,6 +1301,104 @@ export function analyzeArabicWord(
       notes: [],
     };
   }
+  if (letters === 'له' || letters === 'لي') {
+    const is1sg = letters === 'لي';
+    return {
+      lemma: is1sg ? 'لِي' : 'لَهُ',
+      root: 'ل',
+      stem: letters,
+      kind: 'preposition',
+      tables: [
+        table(
+          `Preposição + sufixo — ${is1sg ? 'لِي (a mim)' : 'لَهُ (a ele)'}`,
+          ['componente', 'valor'],
+          [
+            ['preposição', 'لِـ (para, a, posse)'],
+            ['sufixo pronominal', is1sg ? 'ـي (1ª sg: mim/meu)' : 'ـهُ (3ª ms: ele/dele)'],
+          ],
+          'Preposição inseparável لِـ + pronome sufixo.',
+          'Preposição',
+        ),
+      ],
+      notes: [is1sg ? 'لِي = لِـ (a/para) + ـي (mim): “a mim; tenho”.' : 'لَهُ = لِـ (a/para) + ـهُ (ele): “a ele; dele”.'],
+      gloss: is1sg ? 'a mim; para mim' : 'a ele; para ele',
+    };
+  }
+  if (letters === 'ها') {
+    return {
+      lemma: 'هَا',
+      root: 'ها',
+      stem: 'ها',
+      kind: 'particle',
+      tables: [
+        table('Partícula / pronome — هَا', ['forma', 'valor'], [['هَا / ـهَا', 'eis (partícula); ela/dela (sufixo 3ª fs)']], undefined, 'Partícula'),
+      ],
+      notes: ['هَا funciona como partícula demonstrativa (“eis”) ou sufixo pronominal 3ª fs (“ela, dela”).'],
+      gloss: 'eis; ela; dela',
+    };
+  }
+  if (letters === 'يد') {
+    return {
+      lemma: 'يَد',
+      root: 'ي د ي',
+      stem: 'يد',
+      kind: 'noun',
+      tables: [
+        table(
+          'Substantivo biliteral — يَد (mão)',
+          ['número', 'forma', 'transliteração'],
+          [
+            ['singular', 'يَدٌ', 'yadun'],
+            ['dual', 'يَدَانِ / يَدَيْنِ', 'yadāni / yadayni'],
+            ['plural quebrado', 'أَيْدٍ / أَيَادٍ', 'aydin / ayādin'],
+          ],
+          'Substantivo feminino biliteral (raiz ي-د-ي).',
+          'Substantivo',
+        ),
+      ],
+      notes: ['Substantivo feminino: يَد (“mão”), dual يَدَانِ, plural أَيْدٍ.'],
+      gloss: 'mão',
+    };
+  }
+  // Verbos geminados (مضاعف) na Forma I com shadda (ex.: مَدَّ، رَدَّ، حَبَّ):
+  // cleanLetters remove a shadda e deixa 2 consoantes; intercepta antes do corte < 3.
+  if (rawLetters.length === 3 && rawLetters[2] === 'ّ' && !hint) {
+    const r1 = rawLetters[0];
+    const r2 = rawLetters[1];
+    return {
+      lemma: word,
+      kind: 'verb',
+      stem: `${r1}${r2}`,
+      root: `${r1} ${r2} ${r2}`,
+      tables: verbTablesMudaaf(word, r1, r2),
+      notes: [`Verbo geminado (مضاعف) da Forma I — raiz ${r1}-${r2}-${r2}.`],
+    };
+  }
+  const HOLLOW_IMP_MAP: Record<string, string> = {
+    قل: 'قال',
+    كن: 'كان',
+    قم: 'قام',
+    سر: 'سار',
+    خف: 'خاف',
+    نم: 'نام',
+    بع: 'باع',
+    عش: 'عاش',
+    ذق: 'ذاق',
+    تب: 'تاب',
+    زر: 'زار',
+    صم: 'صام',
+    طر: 'طار',
+  };
+  if (!hint && HOLLOW_IMP_MAP[letters]) {
+    const target = HOLLOW_IMP_MAP[letters];
+    const base = analyzeArabicWord(target, { posHint: 'verb' });
+    if (base) {
+      return {
+        ...base,
+        notes: [`“${word}” é imperativo/jussivo do verbo côncavo ${target} (cai a vogal longa medial).`, ...base.notes],
+      };
+    }
+  }
   const rootLetters = Array.from(letters);
   if (rootLetters.length < 3) {
     return {
@@ -1168,6 +1411,44 @@ export function analyzeArabicWord(
     };
   }
   // Nome próprio (يسوع, موسى…): antes caía no paradigma verbal.
+  if (!hint && BROKEN_SINGULAR[letters]) {
+    const nt = nounTables(word, letters);
+    return {
+      lemma: word,
+      kind: 'noun',
+      stem: letters,
+      root: BROKEN_SINGULAR[letters],
+      tables: nt.tables,
+      notes: [`Plural quebrado de ${BROKEN_SINGULAR[letters]}.`, ...nt.notes],
+    };
+  }
+  // Presente plural (يَفْعَلُونَ / تَفْعَلُونَ, ex. يَقُولُونَ ← قال): termina em -ون como
+  // plural nominal são, mas começa com prefixo verbal ي/ت (sem artigo ال).
+  if (!hint && !word.startsWith('ال') && /^[يت][ء-غف-ي]{3,}ون$/.test(letters)) {
+    const stem = letters.slice(1, -2);
+    const hollowCand = stem.length === 3 && (stem[1] === 'و' || stem[1] === 'ي') ? `${stem[0]}ا${stem[2]}` : stem;
+    if (stem.length === 3) {
+      const base = analyzeArabicWord(hollowCand, { posHint: 'verb' });
+      if (base && base.kind.startsWith('verb')) {
+        return {
+          ...base,
+          notes: [`“${word}” é presente plural (${letters[0]}ـ…ون) de ${hollowCand}.`, ...base.notes],
+        };
+      }
+    }
+  }
+  // Particípio passivo Forma I (اسم مفعول — padrão مفعول, ex. مَكْتُوبٌ, مَعْلُومٌ, مَحْبُوبٌ)
+  if (!hint && letters.length === 5 && letters[0] === 'م' && letters[3] === 'و') {
+    const nt = nounTables(word, letters);
+    return {
+      lemma: word,
+      kind: 'adjective',
+      stem: letters,
+      root: `${letters[1]} ${letters[2]} ${letters[4]}`,
+      tables: nt.tables,
+      notes: [`Particípio passivo (اسم مفعول — padrão مَفْعُول) da raiz ${letters[1]}-${letters[2]}-${letters[4]}.`, ...nt.notes],
+    };
+  }
   const properAr = detectProperNoun(stripProclitics(letters)) ?? detectProperNoun(word);
   if (properAr) {
     return {

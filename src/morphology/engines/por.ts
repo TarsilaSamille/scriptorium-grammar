@@ -995,12 +995,31 @@ const PT_ADJ_SURFACE: Record<string, string> = {
   delicadas: 'delicada',
 };
 
+const PT_IRREG_SURFACE: Record<string, string> = {
+  fui: 'ir', foste: 'ir', foi: 'ir', fomos: 'ir', foram: 'ir',
+  fiz: 'fazer', fizeste: 'fazer', fez: 'fazer', fizemos: 'fazer', fizeram: 'fazer',
+  disse: 'dizer', disseste: 'dizer', dissemos: 'dizer', disseram: 'dizer',
+  vim: 'vir', vieste: 'vir', veio: 'vir', viemos: 'vir', vieram: 'vir',
+  dei: 'dar', deste: 'dar', deu: 'dar', demos: 'dar', deram: 'dar',
+  tive: 'ter', teve: 'ter', tiveram: 'ter',
+  pus: 'pôr', pôs: 'pôr', puseram: 'pôr',
+  pude: 'poder', pôde: 'poder', puderam: 'poder',
+  quis: 'querer', quiseram: 'querer',
+  soube: 'saber', souberam: 'saber',
+  trouxe: 'trazer', trouxeram: 'trazer',
+  vi: 'ver', viu: 'ver', viram: 'ver',
+};
+
 export function analyzePortugueseWord(
   input: string,
   opts?: { posHint?: string | null },
 ): PortugueseAnalysis | null {
   const word = input.trim().toLowerCase();
   if (!word) return null;
+  if (!opts?.posHint && PT_IRREG_SURFACE[word]) {
+    const _base = analyzePortugueseWord(PT_IRREG_SURFACE[word], opts);
+    if (_base) return { ..._base, notes: [`Forma flexionada de ${PT_IRREG_SURFACE[word]}.`, ..._base.notes] };
+  }
   const adjLemma = PT_ADJ_SURFACE[word];
   if (adjLemma) {
     const base = analyzePortugueseWord(adjLemma, { ...opts, posHint: 'adjective' });

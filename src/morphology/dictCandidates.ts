@@ -30,11 +30,27 @@ const ARABIC_PREFIXES = [
   'ال', 'ف', 'و', 'ب', 'ل', 'ك', 'س',
 ];
 
+const AR_TASHKEEL = /[\u064B-\u065F\u0670\u0640]/g;
+
+function normalizeArabicHamza(s: string): string {
+  return s.replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي');
+}
+
 export function arabicRootCandidates(word: string): string[] {
   const out: string[] = [word];
-  for (const p of ARABIC_PREFIXES) {
-    if (word.startsWith(p) && word.length > p.length + 1) {
-      out.push(word.slice(p.length));
+  const plain = word.replace(AR_TASHKEEL, '');
+  if (plain && plain !== word) out.push(plain);
+  const bare = normalizeArabicHamza(plain);
+  if (bare && bare !== plain && bare !== word) out.push(bare);
+  for (const base of [word, plain, bare]) {
+    if (!base) continue;
+    for (const p of ARABIC_PREFIXES) {
+      if (base.startsWith(p) && base.length > p.length + 1) {
+        const rest = base.slice(p.length);
+        out.push(rest);
+        const restBare = normalizeArabicHamza(rest.replace(AR_TASHKEEL, ''));
+        if (restBare && restBare !== rest) out.push(restBare);
+      }
     }
   }
   return [...new Set(out)];

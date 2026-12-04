@@ -15,6 +15,8 @@ import { RAW } from './morphology/gloss/glossTable';
 import { rebuildGlossIndex } from './morphology/gloss/glossLookup';
 import { RAW_GOVERNMENT, rebuildGovernmentIndex } from './morphology/government';
 import { applyCuratedGlossesOverlay } from './morphology/gloss/curatedGlosses';
+import { PRIORITY_GLOSS, rebuildPriorityGlossIndex } from './morphology/gloss/priorityGloss';
+import { bumpAdapterCacheEpoch } from './morphology/adapterFactories';
 import type { FlatTable } from './morphology/analysis';
 import type { LangTab } from './morphology/adapters';
 import type { WordClassId } from './morphology/wordClasses';
@@ -24,6 +26,7 @@ export interface GrammarDataOverlay {
   'proper-nouns'?: Array<[string[], string, string, string]>;
   'pos-corrections'?: Record<string, string>;
   'gloss-overrides'?: Record<string, Record<string, { pt: string; en: string }>>;
+  'priority-gloss'?: Record<string, Record<string, { pt: string; en: string; es?: string; id?: string }>>;
   government?: Record<string, Record<string, { pt: string; en: string }>>;
   'curated-glosses'?: {
     staticGloss?: Record<string, Record<string, { pt: string; en: string; es?: string; id?: string }>>;
@@ -79,6 +82,14 @@ export function applyDataOverlay(overlay: GrammarDataOverlay | string): string[]
     applyCuratedGlossesOverlay(data['curated-glosses']);
     applied.push('curated-glosses');
   }
+  if (data['priority-gloss']) {
+    for (const [lang, entries] of Object.entries(data['priority-gloss'])) {
+      Object.assign((PRIORITY_GLOSS[lang] ??= {}), entries);
+    }
+    rebuildPriorityGlossIndex();
+    applied.push('priority-gloss');
+  }
+  if (applied.length > 0) bumpAdapterCacheEpoch();
   return applied;
 }
 

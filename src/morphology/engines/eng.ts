@@ -1082,10 +1082,196 @@ export function englishLemmaOfForm(form: string): string[] {
   return out;
 }
 
+const EN_VES_PLURALS: Record<string, string> = {
+  knives: 'knife', wives: 'wife', lives: 'life', wolves: 'wolf', leaves: 'leaf',
+  loaves: 'loaf', thieves: 'thief', sheaves: 'sheaf', calves: 'calf', halves: 'half',
+  selves: 'self', shelves: 'shelf',
+};
+const EN_IRREG_DEGREE: Record<string, string> = {
+  better: 'good', best: 'good', worse: 'bad', worst: 'bad',
+};
+
 export function analyzeEnglishWord(input: string, opts?: MorphAnalyzeOptions): EnglishAnalysis | null {
   const word = input.trim().toLowerCase();
   if (!word) return null;
+  if (word.includes(';')) {
+    const first = word.split(';')[0]?.trim();
+    if (first) return analyzeEnglishWord(first, opts);
+  }
   const posHint = opts?.posHint ?? null;
+    const KJV_ARCHAIC_MAP: Record<string, { lemma: string; note: string }> = {
+    wrought: { lemma: 'work', note: 'Passado/particípio arcaico (KJV) de work (“operou, fez”).' },
+    slew: { lemma: 'slay', note: 'Passado irregular de slay (“matou”).' },
+    smote: { lemma: 'smite', note: 'Passado irregular de smite (“feriu, golpeou”).' },
+    forsook: { lemma: 'forsake', note: 'Passado irregular de forsake (“abandonou”).' },
+    beheld: { lemma: 'behold', note: 'Passado/particípio irregular de behold (“contemplou, viu”).' },
+    spake: { lemma: 'speak', note: 'Passado arcaico (KJV) de speak (“falou”).' },
+    brake: { lemma: 'break', note: 'Passado arcaico (KJV) de break (“quebrou, partiu”).' },
+    begat: { lemma: 'beget', note: 'Passado arcaico (KJV) de beget (“gerou”).' },
+    clave: { lemma: 'cleave', note: 'Passado arcaico (KJV) de cleave (“apegou-se / fendeu”).' },
+    gat: { lemma: 'get', note: 'Passado arcaico (KJV) de get (“obteve”).' },
+    sware: { lemma: 'swear', note: 'Passado arcaico (KJV) de swear (“jurou”).' },
+    drave: { lemma: 'drive', note: 'Passado arcaico (KJV) de drive (“expulsou, conduziu”).' },
+    shalt: { lemma: 'shall', note: '2ª sg. arcaica (thou shalt) do modal shall.' },
+    wilt: { lemma: 'will', note: '2ª sg. arcaica (thou wilt) do modal will.' },
+    wouldest: { lemma: 'will', note: '2ª sg. arcaica (thou wouldest) de will/would.' },
+    shouldest: { lemma: 'shall', note: '2ª sg. arcaica (thou shouldest) de shall/should.' },
+    couldest: { lemma: 'can', note: '2ª sg. arcaica (thou couldest) de can/could.' },
+    mightest: { lemma: 'may', note: '2ª sg. arcaica (thou mightest) de may/might.' },
+    doeth: { lemma: 'do', note: '3ª sg. arcaica (KJV) de do (“faz”).' },
+    dost: { lemma: 'do', note: '2ª sg. arcaica (thou dost) de do (“fazes”).' },
+    shew: { lemma: 'show', note: 'Grafia arcaica (KJV) de show (“mostrar”).' },
+    shewed: { lemma: 'show', note: 'Passado arcaico (KJV) de show (“mostrou”).' },
+    sheweth: { lemma: 'show', note: '3ª sg. arcaica (KJV) de show (“mostra”).' },
+    sworn: { lemma: 'swear', note: 'Particípio passado irregular de swear (“jurado”).' },
+    torn: { lemma: 'tear', note: 'Particípio passado irregular de tear (“rasgado”).' },
+    worn: { lemma: 'wear', note: 'Particípio passado irregular de wear (“gasto, usado”).' },
+    borne: { lemma: 'bear', note: 'Particípio passado irregular de bear (“carregado, suportado”).' },
+    hewn: { lemma: 'hew', note: 'Particípio passado irregular de hew (“talhado, cortado”).' },
+    slain: { lemma: 'slay', note: 'Particípio passado irregular de slay (“morto”).' },
+    smitten: { lemma: 'smite', note: 'Particípio passado irregular de smite (“ferido”).' },
+    forsaken: { lemma: 'forsake', note: 'Particípio passado irregular de forsake (“abandonado”).' },
+    begotten: { lemma: 'beget', note: 'Particípio passado irregular de beget (“gerado”).' },
+    fled: { lemma: 'flee', note: 'Passado/particípio irregular de flee (“fugiu, fugido”).' },
+    forgiven: { lemma: 'forgive', note: 'Particípio passado irregular de forgive (“perdoado”).' },
+    forgave: { lemma: 'forgive', note: 'Passado irregular de forgive (“perdoou”).' },
+    hidden: { lemma: 'hide', note: 'Particípio passado irregular de hide (“escondido, oculto”).' },
+    hid: { lemma: 'hide', note: 'Passado irregular de hide (“escondeu”).' },
+    trod: { lemma: 'tread', note: 'Passado irregular de tread (“pisou”).' },
+    trodden: { lemma: 'tread', note: 'Particípio passado irregular de tread (“pisado”).' },
+    dwelt: { lemma: 'dwell', note: 'Passado/particípio irregular de dwell (“habitou, morou”).' },
+    wept: { lemma: 'weep', note: 'Passado/particípio irregular de weep (“chorou”).' },
+    slept: { lemma: 'sleep', note: 'Passado/particípio irregular de sleep (“dormiu”).' },
+    kept: { lemma: 'keep', note: 'Passado/particípio irregular de keep (“guardou”).' },
+    crept: { lemma: 'creep', note: 'Passado/particípio irregular de creep (“rastejou”).' },
+    swept: { lemma: 'sweep', note: 'Passado/particípio irregular de sweep (“varreu”).' },
+    knelt: { lemma: 'kneel', note: 'Passado/particípio irregular de kneel (“ajoelhou-se”).' },
+    leapt: { lemma: 'leap', note: 'Passado/particípio irregular de leap (“saltou”).' },
+    clad: { lemma: 'clothe', note: 'Passado/particípio arcaico de clothe (“vestido”).' },
+    shod: { lemma: 'shoe', note: 'Passado/particípio irregular de shoe (“calçado”).' },
+  };
+  if (KJV_ARCHAIC_MAP[word]) {
+    const info = KJV_ARCHAIC_MAP[word];
+    const base = info.lemma !== word ? analyzeEnglishWord(info.lemma, { posHint: 'verb' }) : null;
+    if (base && base.kind !== 'unknown') {
+      return { ...base, notes: [info.note, ...base.notes] };
+    }
+    return {
+      lemma: info.lemma,
+      kind: 'verb-irregular',
+      stem: info.lemma,
+      conj: 'irregular',
+      tables: [
+        table(
+          `Forma arcaica (KJV) — ${word} (${info.lemma})`,
+          ['forma', 'lema', 'uso'],
+          [[word, info.lemma, info.note]],
+          info.note,
+          'Verbo',
+        ),
+      ],
+      notes: [info.note],
+    };
+  }
+  if (!posHint && word.length >= 5 && (word.endsWith('est') || word.endsWith('st'))) {
+    const cands = word.endsWith('est')
+      ? [word.slice(0, -3), word.slice(0, -2)]
+      : [word.slice(0, -2), word.slice(0, -1)];
+    for (const c of cands) {
+      if (c.length >= 3 && c !== word) {
+        const base = analyzeEnglishWord(c, { posHint: 'verb' });
+        if (base && base.kind === 'verb-irregular') {
+          return {
+            ...base,
+            notes: [`“${word}” é 2ª pessoa singular arcaica (KJV) de ${base.lemma}.`, ...base.notes],
+          };
+        }
+      }
+    }
+  }
+  const EN_CORE_EXTRA: Record<string, { kind: 'noun' | 'verb' | 'adjective' | 'adverb' | 'proper'; plural?: string; gloss: string }> = {
+    god: { kind: 'noun', plural: 'gods', gloss: 'Deus; deus' },
+    hebrew: { kind: 'proper', gloss: 'hebraico; hebreu' },
+    heb: { kind: 'proper', gloss: 'hebraico (código)' },
+    form: { kind: 'noun', plural: 'forms', gloss: 'forma' },
+    void: { kind: 'adjective', gloss: 'vazio; informe' },
+    spirit: { kind: 'noun', plural: 'spirits', gloss: 'espírito; sopro' },
+    firmament: { kind: 'noun', plural: 'firmaments', gloss: 'firmamento; expansão' },
+    midst: { kind: 'noun', plural: 'midst', gloss: 'meio; centro' },
+    expansion: { kind: 'noun', plural: 'expansions', gloss: 'expansão; firmamento' },
+    place: { kind: 'noun', plural: 'places', gloss: 'lugar' },
+    grass: { kind: 'noun', plural: 'grasses', gloss: 'relva; erva' },
+    herb: { kind: 'noun', plural: 'herbs', gloss: 'erva; planta' },
+    sign: { kind: 'noun', plural: 'signs', gloss: 'sinal' },
+    rule: { kind: 'verb', gloss: 'governar; reger' },
+    divide: { kind: 'verb', gloss: 'dividir; separar' },
+    appear: { kind: 'verb', gloss: 'aparecer; surgir' },
+    yield: { kind: 'verb', gloss: 'produzir; dar fruto' },
+    tender: { kind: 'adjective', gloss: 'tenro; macio' },
+    greater: { kind: 'adjective', gloss: 'maior (comparativo de great)' },
+    less: { kind: 'adjective', gloss: 'menor; menos (comparativo de little)' },
+    lesser: { kind: 'adjective', gloss: 'menor (comparativo arcaico)' },
+    even: { kind: 'adverb', gloss: 'até mesmo; ainda' },
+    so: { kind: 'adverb', gloss: 'assim; portanto' },
+    together: { kind: 'adverb', gloss: 'junto; juntamente' },
+    forth: { kind: 'adverb', gloss: 'adiante; para fora' },
+    etc: { kind: 'adverb', gloss: 'etc. (abreviação)' },
+  };
+  if (!posHint && EN_CORE_EXTRA[word]) {
+    const info = EN_CORE_EXTRA[word];
+    if (info.kind === 'verb') {
+      const v = analyzeEnglishWord(word, { posHint: 'verb' });
+      if (v && v.kind !== 'unknown') return v;
+    }
+    if (info.kind === 'adjective') {
+      const a = analyzeEnglishWord(word, { posHint: 'adjective' });
+      if (a && a.kind !== 'unknown') return a;
+    }
+    if (info.kind === 'noun') {
+      return {
+        lemma: word,
+        kind: 'noun',
+        stem: word,
+        conj: '—',
+        tables: [table(`Substantivo — ${word}`, ['número', 'forma'], [['singular', word], ['plural', info.plural ?? `${word}s`]], info.gloss, SEC_NOUN)],
+        notes: [info.gloss],
+      };
+    }
+    return {
+      lemma: word,
+      kind: info.kind,
+      stem: word,
+      conj: '—',
+      tables: [table(`${info.kind === 'proper' ? 'Nome próprio' : 'Advérbio'} — ${word}`, ['forma', 'valor'], [[word, info.gloss]], info.gloss, info.kind === 'proper' ? 'Nome próprio' : 'Advérbio')],
+      notes: [info.gloss],
+    };
+  }
+  if (!posHint && EN_VES_PLURALS[word]) {
+    const _sg = EN_VES_PLURALS[word];
+    return {
+      lemma: _sg,
+      kind: 'noun',
+      stem: _sg,
+      conj: '—',
+      tables: [
+        table(
+          `Substantivo (plural irregular) — ${_sg}`,
+          ['número', 'forma'],
+          [
+            ['singular', _sg],
+            ['plural', word],
+          ],
+          `Plural irregular em -ves: ${_sg} → ${word}.`,
+          SEC_NOUN,
+        ),
+      ],
+      notes: [`“${word}” é o plural irregular de ${_sg}.`],
+    };
+  }
+  if (!posHint && EN_IRREG_DEGREE[word]) {
+    const _base = analyzeEnglishWord(EN_IRREG_DEGREE[word], { posHint: 'adjective' });
+    if (_base) return { ..._base, notes: [`Grau irregular de ${EN_IRREG_DEGREE[word]}.`, ..._base.notes] };
+  }
   // Nome próprio (Bethlehem = casa do pão, God): invariável, sem plural -s.
   // Sem gloss aqui: o gate universal completa no idioma do site.
   const proper = detectProperNoun(word);

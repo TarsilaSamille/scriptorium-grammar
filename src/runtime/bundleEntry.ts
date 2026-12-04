@@ -11,6 +11,8 @@ import type { LangTab } from '../morphology/adapters';
 import type { WordClassId } from '../morphology/wordClasses';
 import type { FlatTable, NormAnalysis } from '../morphology/analysis';
 import { reverseCandidates } from '../morphology/reverse';
+import { parseMorphOccurrence } from '../morphology/parseOccurrence';
+import { analyzeInContext, disambiguatePosInContext } from '../morphology/contextDisambiguate';
 import { buildLemmaOptions as buildLemmaOptionsImpl } from '../morphology/morphologyLookup';
 import { closedClassFor } from '../morphology/closedClassDetect';
 import { detectProperNoun, properGloss } from '../morphology/properNouns';
@@ -369,6 +371,22 @@ const api = {
    * Devolve as línguas instaladas. Substitui cada mapa por padrão.
    */
   installVerbLemmas: (json: string): string[] => installVerbLemmasStore(json),
+  parseOccurrence: (lang: string, surface: string, appLanguage?: string): string => {
+    const ui = appLanguage?.toLowerCase().startsWith('es')
+      ? 'es'
+      : appLanguage?.toLowerCase().startsWith('en')
+        ? 'en'
+        : 'pt';
+    return JSON.stringify(parseMorphOccurrence(toTab(lang), surface, undefined, ui));
+  },
+  disambiguatePosInContext: (lang: string, tokensJson: string, index: number): string => {
+    const tokens = JSON.parse(tokensJson) as string[];
+    return JSON.stringify(disambiguatePosInContext(toTab(lang), tokens, index));
+  },
+  analyzeInContext: (lang: string, tokensJson: string, index: number): string => {
+    const tokens = JSON.parse(tokensJson) as string[];
+    return JSON.stringify(analyzeInContext(toTab(lang), tokens, index));
+  },
 };
 
 declare global {

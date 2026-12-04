@@ -17,6 +17,7 @@ export type JapaneseKind =
   | 'adverb'
   | 'copula'
   | 'particle'
+  | 'pronoun'
   | 'noun'
   | 'unknown';
 
@@ -38,6 +39,7 @@ export const JAPANESE_KIND_LABEL: Record<JapaneseKind, string> = {
   adverb: 'Advérbio',
   copula: 'Cópula (だ・です)',
   particle: 'Partícula',
+  pronoun: 'Pronome',
   noun: 'Substantivo',
   unknown: '—',
 };
@@ -143,7 +145,8 @@ const RU_AMBIG = new Set([
 ]);
 
 function godanTables(display: string, stem: string, last: string): MorphTable[] {
-  const [ta, te] = onbinTail(last);
+  const isIku = display === '行く' || display === 'いく';
+  const [ta, te] = isIku ? ['った', 'って'] : onbinTail(last);
   const i = A2I[last] ?? 'き',
     e = A2E[last] ?? 'け',
     a = A2A[last] ?? 'か';
@@ -365,9 +368,11 @@ const JA_ADJECTIVE_READING: Record<
 };
 
 function adjTables(display: string, stem: string): MorphTable[] {
-  const reading = JA_ADJECTIVE_READING[display];
+  const isIi = display === 'いい';
+  const flexStem = isIi ? 'よ' : stem;
+  const reading = JA_ADJECTIVE_READING[display] ?? (isIi ? { romaji: 'ii', gloss: 'bom; correto', neg: 'não é bom; não é correto', adv: 'bem; de forma correta' } : undefined);
   const romaji = reading?.romaji ?? '';
-  const romajiStem = romaji.endsWith('i') ? romaji.slice(0, -1) : romaji;
+  const romajiStem = isIi ? 'yo' : romaji.endsWith('i') ? romaji.slice(0, -1) : romaji;
   const r = (tail: string) => (romaji ? `${romajiStem}${tail}` : '');
   const polite = romaji ? `${romaji} desu` : '';
   const politePast = romaji ? `${romajiStem}katta desu` : '';
@@ -381,11 +386,11 @@ function adjTables(display: string, stem: string): MorphTable[] {
       ['categoria', 'forma', 'leitura', 'significado'],
       [
         ['presente', display, romaji, g('')],
-        ['passado', `${stem}かった`, r('katta'), g(' (passado)')],
-        ['negativo', `${stem}くない`, r('kunai'), reading ? reading.neg : '—'],
-        ['advérbio', `${stem}く`, r('ku'), adv],
+        ['passado', `${flexStem}かった`, r('katta'), g(' (passado)')],
+        ['negativo', `${flexStem}くない`, r('kunai'), reading ? reading.neg : '—'],
+        ['advérbio', `${flexStem}く`, r('ku'), adv],
         ['polido', `${display}です`, polite, g(' (polido)')],
-        ['passado polido', `${stem}かったです`, politePast, g(' (passado polido)')],
+        ['passado polido', `${flexStem}かったです`, politePast, g(' (passado polido)')],
       ],
       'Adjetivo-i flexiona como verbo (美しい→美しかった). Adjetivo-na usa な + だ (静かな).',
       SEC_ADJ,
@@ -446,7 +451,32 @@ export function analyzeJapaneseWord(input: string): JapaneseAnalysis | null {
     乏しく: '乏しい',
     乏しければ: '乏しい',
     乏いです: '乏しい',
+    // Formas flexionadas/fragmentos de JPKJV Gênesis 1
+    あり: 'ある', にあり: 'ある', があり: 'ある', あっ: 'ある', があっ: 'ある', あれ: 'ある',
+    し: 'する', とし: 'する', さ: 'する', され: 'する', とさ: 'する', とされ: 'する',
+    なっ: 'なる', になっ: 'なる', ようになっ: 'なる',
+    なかっ: 'ない', もなかっ: 'ない',
   };
+  const JP_EXTRA_LEX: Record<string, { kind: JapaneseKind; lemma: string; note: string }> = {
+    やみ: { kind: 'noun', lemma: '闇（やみ）', note: 'Substantivo invariável: やみ (yami) = trevas, escuridão.' },
+    その: { kind: 'pronoun', lemma: 'その', note: 'Pronome/determinante demonstrativo: その (sono) = esse, essa.' },
+    ように: { kind: 'particle', lemma: 'ように', note: 'Locução adverbial/conjuntiva: ように (yō ni) = como, de modo que.' },
+    た: { kind: 'particle', lemma: 'た', note: 'Auxiliar verbal de passado/aspecto perfeito (-ta).' },
+    て: { kind: 'particle', lemma: 'て', note: 'Partícula conectiva (forma -te) que encadeia ações.' },
+    られ: { kind: 'particle', lemma: 'られる', note: 'Auxiliar de voz passiva / potencial (-rare-).' },
+    れ: { kind: 'particle', lemma: 'れる', note: 'Auxiliar de voz passiva / potencial (-re-).' },
+    れた: { kind: 'particle', lemma: 'れる', note: 'Passado do auxiliar passivo (-reta).' },
+    い: { kind: 'particle', lemma: 'いる', note: 'Raiz de いる (aspecto contínuo -te iru) ou terminação adjetival.' },
+  };
+  if (JP_EXTRA_LEX[word]) {
+    const info = JP_EXTRA_LEX[word];
+    return {
+      lemma: info.lemma,
+      kind: info.kind,
+      tables: [table(`Palavra — ${info.lemma}`, ['forma', 'função'], [[word, info.note]], info.note, info.kind === 'noun' ? 'Substantivo' : 'Partícula')],
+      notes: [info.note],
+    };
+  }
   if (JP_SURFACE[word]) {
     const base = analyzeJapaneseWord(JP_SURFACE[word]);
     if (base) {
@@ -585,7 +615,15 @@ export function analyzeJapaneseWord(input: string): JapaneseAnalysis | null {
     return {
       lemma: word,
       kind: 'noun',
-      tables: [],
+      tables: [
+        table(
+          `Substantivo — ${word}`,
+          ['forma', 'uso'],
+          [[word, 'Substantivo invariável em gênero e número; função sintática marcada por partículas (は, が, を, に, の).']],
+          'Substantivo invariável em japonês.',
+          'Substantivo',
+        ),
+      ],
       notes: [
         'Substantivo (geralmente kango): sem flexão — gênero/número/caso não existem; use o dicionário para o sentido.',
       ],

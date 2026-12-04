@@ -3,6 +3,39 @@
 // traduzidas — só texto estrutural em português. Sem match → mantém original.
 
 const EXACT: Record<string, string> = {
+  'A palavra': 'The word',
+  'Advérbio': 'Adverb',
+  'Artigo definido': 'Definite article',
+  'Artículos definidos e indefinidos': 'Definite and indefinite articles',
+  'Casos dos pronomes pessoais (ego · tu)': 'Personal pronoun cases (ego · tu)',
+  'Casos dos pronomes pessoais (ego · tu · sui)': 'Personal pronoun cases (ego · tu · sui)',
+  'Conjunção': 'Conjunction',
+  'Conjugação': 'Conjugation',
+  'Cópula': 'Copula',
+  'Declinação de is, ea, id (ele, ela, este)': 'Declension of is, ea, id (he, she, it)',
+  'Declinação de qui, quae, quod (que, o qual / quem)': 'Declension of qui, quae, quod (who, which)',
+  'Demonstrativpronomen': 'Demonstrative pronoun',
+  'Déterminants': 'Determiners',
+  'Existência': 'Existence verb',
+  'Forma não analisada': 'Unanalyzed form',
+  'Forma arcaica (KJV)': 'Archaic form (KJV)',
+  'Nome + partícula': 'Noun + particle',
+  'Numeral': 'Numeral',
+  'Optativo': 'Optative',
+  'Palavra': 'Word',
+  'Partícula / pronome': 'Particle / pronoun',
+  'Partícula relativa': 'Relative particle',
+  'Plurais quebrados (padrões)': 'Broken plurals (patterns)',
+  'Preposição': 'Preposition',
+  'Preposição + sufixo': 'Preposition + suffix',
+  'Pronome / adjetivo': 'Pronoun / adjective',
+  'Pronome possessivo': 'Possessive pronoun',
+  'Pronome recíproco': 'Reciprocal pronoun',
+  'Sufixos pronominais': 'Pronominal suffixes',
+  'Vav-consecutivo (wayyiqtol)': 'Vav-consecutive (wayyiqtol)',
+  'Verbo defectivo': 'Defective verb',
+  '3ª declinação': '3rd declension',
+  '助詞 (partículas)': '助詞 (particles)',
   // pessoas / números
   '1ª sg': '1sg',
   '2ª sg': '2sg',
@@ -412,6 +445,38 @@ const EXACT: Record<string, string> = {
   '助詞 (partículas) — a peça central da gramática': '助詞 (particles) — the core of the grammar',
   '紛らわしい助詞の対 (os pares que o iniciante confunde)':
     '紛らわしい助詞の対 (the pairs beginners mix up)',
+  'Partículas (negação, modalidade e ênfase)':
+    'Particles (negation, modality, and emphasis)',
+  'Declinação de ipse, ipsa, ipsum (o mesmo, ele mesmo)':
+    'Declension of ipse, ipsa, ipsum (himself, the very one)',
+  'Declinação de hic, haec, hoc (este, esta, isto)':
+    'Declension of hic, haec, hoc (this)',
+  'Artigos — definição por gênero e número':
+    'Articles — gender and number agreement',
+  'Personalpronomen — Kasus (declinação por caso)':
+    'Personal pronouns — case declension',
+  'Declinação — он / она / оно / они':
+    'Declension — он / она / оно / они',
+  'Advérbios e partículas invariáveis':
+    'Invariable adverbs and particles',
+  'ה"א הידיעה (o artigo definido)':
+    'ה"א הידיעה (the definite article)',
+  '관사 없음 (não há artigo)':
+    '관사 없음 (no articles)',
+  '대명사 (pronomes pessoais e honoríficos)':
+    '대명사 (personal and honorific pronouns)',
+  '전치사 없음 (não há preposição)':
+    '전치사 없음 (no prepositions)',
+  '조사 (partículas que declaram função na frase)':
+    '조사 (case particles marking sentence function)',
+  '보조사 (partículas que se somam a outra partícula)':
+    '보조사 (auxiliary particles stacked on other particles)',
+  '접속사 (conjunções independentes, escritas com espaço)':
+    '접속사 (independent conjunctions, written with a space)',
+  '접속 어미 (desinências de ligação — a mesma função, colada ao verbo)':
+    '접속 어미 (connective verb endings — same role, attached to the verb)',
+  '고유어 수 (nativo — para pessoas e para o que não se conta um a um)':
+    '고유어 수 (native Korean numerals — for people and general counting)',
   '接続詞・接続助詞 (conjunções e partículas conjuntivas)':
     '接続詞・接続助詞 (conjunctions and conjunctive particles)',
   '仮定 (os três "se", lado a lado)': '仮定 (the three "if", side by side)',
@@ -447,7 +512,7 @@ const EXACT: Record<string, string> = {
   'Preposições principais': 'Main prepositions',
   'Common English prepositions': 'Common English prepositions',
   Preposições: 'Preposições',
-  Prépositions: 'Prépositions',
+  Prépositions: 'Prepositions',
   Preposizioni: 'Preposizioni',
   'Präpositionen (Auswahl)': 'Präpositionen (Auswahl)',
   Предлоги: 'Предлоги (prepositions)',
@@ -571,8 +636,6 @@ const EXACT: Record<string, string> = {
   'O plural não é uma palavra nova: é o pronome + a partícula 们/們. Os três pronomes de 3ª pessoa (tā: 他, 她, 它) têm o mesmo som na fala, mas grafias diferentes na escrita.':
     'The plural is not a new word: it is the pronoun plus the particle 们/們. The three third-person pronouns (tā: 他, 她, 它) sound identical in speech, though distinct in writing.',
   'Preposições e casos regidos': 'Prepositions and governed cases',
-  'Preposição': 'Preposition',
-  'Conjunção': 'Conjunction',
   'Pessoais': 'Personal',
   'Possessivos': 'Possessive',
   'Demonstrativos': 'Demonstrative',
@@ -608,6 +671,15 @@ const EXACT: Record<string, string> = {
 
 // caption heads (antes do " — lema"), longest-first aplicado em runtime
 const FRAG: Record<string, string> = {
+  'Verbo II forma': 'Form II verb',
+  'Verbo III forma': 'Form III verb',
+  'Verbo IV forma': 'Form IV verb',
+  'Verbo V forma': 'Form V verb',
+  'Verbo VI forma': 'Form VI verb',
+  'Verbo VII forma': 'Form VII verb',
+  'Verbo VIII forma': 'Form VIII verb',
+  'Verbo IX forma': 'Form IX verb',
+  'Verbo X forma': 'Form X verb',
   'Presente do indicativo': 'Present indicative',
   'Presente (Präsens)': 'Present',
   'Presente (sentido ativo)': 'Present (active)',
@@ -673,8 +745,183 @@ const FRAG: Record<string, string> = {
 const FRAG_KEYS = Object.keys(FRAG).sort((a, b) => b.length - a.length);
 
 /** Traduz texto estrutural exato (seção, head, rótulo, kind, nota integral). */
+const ES_EXACT: Record<string, string> = {
+  Substantivo: 'Sustantivo',
+  Adjetivo: 'Adjetivo',
+  Verbo: 'Verbo',
+  Advérbio: 'Adverbio',
+  Pronome: 'Pronombre',
+  Artigo: 'Artículo',
+  'Artigo definido': 'Artículo definido',
+  Preposição: 'Preposición',
+  'Preposição + sufixo': 'Preposición + sufijo',
+  Conjunção: 'Conjunción',
+  Numeral: 'Numeral',
+  Partícula: 'Partícula',
+  'Partícula / pronome': 'Partícula / pronombre',
+  'Partícula relativa': 'Partícula relativa',
+  'Nome próprio': 'Nombre propio',
+  Palavra: 'Palabra',
+  'A palavra': 'La palabra',
+  'Forma não analisada': 'Forma no analizada',
+  'Forma arcaica (KJV)': 'Forma arcaica (KJV)',
+  Indicativo: 'Indicativo',
+  Subjuntivo: 'Subjuntivo',
+  Imperativo: 'Imperativo',
+  Infinitivo: 'Infinitivo',
+  Particípio: 'Participio',
+  Optativo: 'Optativo',
+  Conjugação: 'Conjugación',
+  Declinação: 'Declinación',
+  '3ª declinação': '3ª declinación',
+  Cópula: 'Cópula',
+  Existência: 'Verbo de existencia',
+  'Nome + partícula': 'Sustantivo + partícula',
+  'Sufixos pronominais': 'Sufijos pronominales',
+  'Plurais quebrados (padrões)': 'Plurales fractos (patrones)',
+  'Pronome possessivo': 'Pronombre posesivo',
+  'Pronome recíproco': 'Pronombre recíproco',
+  'Pronome / adjetivo': 'Pronombre / adjetivo',
+  'Verbo defectivo': 'Verbo defectivo',
+  'Vav-consecutivo (wayyiqtol)': 'Vav-consecutivo (wayyiqtol)',
+  Singular: 'Singular',
+  Plural: 'Plural',
+  Dual: 'Dual',
+  Caso: 'Caso',
+  Nominativo: 'Nominativo',
+  Genitivo: 'Genitivo',
+  Dativo: 'Dativo',
+  Acusativo: 'Acusativo',
+  Vocativo: 'Vocativo',
+  Ablativo: 'Ablativo',
+  Instrumental: 'Instrumental',
+  Preposicional: 'Preposicional',
+  Presente: 'Presente',
+  Passado: 'Pasado',
+  Futuro: 'Futuro',
+  Imperfeito: 'Imperfecto',
+  Perfeito: 'Perfecto',
+  Aoristo: 'Aoristo',
+  'Mais-que-perfeito': 'Pluscuamperfecto',
+  Ativo: 'Activo',
+  Passivo: 'Pasivo',
+  Médio: 'Medio',
+  'Médio-passivo': 'Medio-pasivo',
+  Masculino: 'Masculino',
+  Feminino: 'Femenino',
+  Neutro: 'Neutro',
+  função: 'función',
+  Observação: 'Observación',
+  Prépositions: 'Preposiciones',
+  Déterminants: 'Determinantes',
+  'Verbo regular em -ω': 'Verbo regular en -ω',
+  'Verbo contrato': 'Verbo contracto',
+  'Verbo depoente': 'Verbo deponente',
+  'Verbo irregular / em -μι': 'Verbo irregular / en -μι',
+  'Substantivo (declinação)': 'Sustantivo (declinación)',
+  'Pronome (declinação)': 'Pronombre (declinación)',
+  'Nome próprio (indeclinável)': 'Nombre propio (indeclinable)',
+  'Verbo · 7 binyanim': 'Verbo · 7 binyanim',
+  // Notas pedagógicas integrais em espanhol
+  'meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.':
+    'meN- = voz activa; di- = pasiva; ter- = accidental/pasiva sin agente; ber- = estado/acción intransitiva; -kan/-i = transitivizadores; -lah = imperativo/énfasis.',
+  'Plural por reduplicação plena (buku-buku = livros).':
+    'Plural por reduplicación plena (buku-buku = libros).',
+  '-ku/-mu/-nya = meu/teu/seu (enclíticos).': '-ku/-mu/-nya = mi/tu/su (enclíticos).',
+  'Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).':
+    'Comparación con lebih (más) / paling (el más); ter- = el más (superlativo prefijado).',
+  'Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.':
+    'Kata dasar: los afijos siguientes son derivativos (forman palabras nuevas), no flexión obligatoria.',
+  'Palavra invariável (preposição, conjunção, pronome relativo, advérbio ou auxiliar).':
+    'Palabra invariable (preposición, conjunción, pronombre relativo, adverbio o auxiliar).',
+  'Nome próprio: sem plural nem comparação (possessivos mantidos).':
+    'Nombre propio: sin plural ni comparación (posesivos conservados).',
+  '-ος pode ser substantivo masculino ou adjetivo. Acima: as duas leituras.':
+    '-ος puede ser sustantivo masculino o adjetivo. Arriba: ambas lecturas.',
+  'Adjetivo longo (declinável); curto é predicativo (нов, нова).':
+    'Adjetivo largo (declinable); el corto es predicativo (нов, нова).',
+  'Advérbio em -mente (invariável).': 'Adverbio en -mente (invariable).',
+  'Alternância г→ж (могу/можешь). Sem imperativo.': 'Alternancia г→ж (могу/можешь). Sin imperativo.',
+  'Auxiliar com particípio concordado (è venuta).': 'Auxiliar con participio concordado (è venuta).',
+  'Auxiliar da maioria dos verbos (ho creduto).': 'Auxiliar de la mayoría de los verbos (ho creduto).',
+  'Auxiliar da maioria dos verbos (j’ai cru).': 'Auxiliar de la mayoría de los verbos (j’ai cru).',
+  'Auxiliar de todos os perfeitos (he amado). Existencial invariável: hay, había, hubo, habrá.':
+    'Auxiliar de todos los perfectos (he amado). Existencial invariable: hay, había, hubo, habrá.',
+  'Auxiliar do perfeito da maioria dos verbos (er hat geglaubt).':
+    'Auxiliar del perfecto de la mayoría de los verbos (er hat geglaubt).',
+  'Auxiliar do perfeito dos verbos de movimento/mudança (er ist gekommen).':
+    'Auxiliar del perfecto de los verbos de movimiento/cambio (er ist gekommen).',
+  'Auxiliar dos perfeitos (tenho amado).': 'Auxiliar de los perfectos (tenho amado).',
+  'Auxiliar dos tempos compostos com particípio concordado (elle est venue).':
+    'Auxiliar de tiempos compuestos con participio concordado (elle est venue).',
+  'Casos (إعراب) marcam-se por vogais finais: -ُ nominativo, -َ acusativo, -ِ genitivo.':
+    'Los casos (إعراب) se marcan con vocales finales: -ُ nominativo, -َ acusativo, -ِ genitivo.',
+  'Classe não identificada automaticamente. Confira o lema no dicionário da aba Leitura.':
+    'Clase no identificada automáticamente. Consulte el lema en el diccionario de la pestaña Lectura.',
+  'Curto demais para extrair raiz — pode ser partícula ou pronome.':
+    'Demasiado corto para extraer raíz — puede ser partícula o pronombre.',
+  'Depoente da 3ª conjugação.': 'Deponente de la 3ª conjugación.',
+  'Feminino da 1ª declinação (puro após ρ/ε/ι; senão pode seguir -η no sg.).':
+    'Femenino de la 1ª declinación (puro tras ρ/ε/ι; si no, puede seguir -η en sg.).',
+  'Forma pode ser adjetivo ou substantivo — ambas as leituras acima.':
+    'Puede ser adjetivo o sustantivo — ambas lecturas arriba.',
+  'Forma pode ser adjetivo ou substantivo.': 'Puede ser adjetivo o sustantivo.',
+  'Masculino da 1ª declinação.': 'Masculino de la 1ª declinación.',
+  'O verbo mais irregular do inglês.': 'El verbo más irregular del inglés.',
+  'Palavra invariável (artigo, conjunção, preposição, advérbio).':
+    'Palabra invariable (artículo, conjunción, preposición, adverbio).',
+  'Palavra invariável (artigo, pronome, advérbio, preposição ou conjunção).':
+    'Palabra invariable (artículo, pronombre, adverbio, preposición o conjunción).',
+  'Partícula invariável (preposição, conjunção ou partícula de negação/futuro).':
+    'Partícula invariable (preposición, conjunción o partícula de negación/futuro).',
+  'Plural: +s; -eau→-eaux, -al→-aux (journal→journaux); -s/-x/-z invariáveis.':
+    'Plural: +s; -eau→-eaux, -al→-aux (journal→journaux); -s/-x/-z invariables.',
+  'Plural: +s; -s/-x/-ch/-sh + -es; consoante+y → -ies; f→-ves (knife→knives).':
+    'Plural: +s; -s/-x/-ch/-sh + -es; consonante+y → -ies; f→-ves (knife→knives).',
+  'Plural: -o→-i (libro→libri), -a→-e (casa→case), -e→-i (cane→cani).':
+    'Plural: -o→-i (libro→libri), -a→-e (casa→case), -e→-i (cane→cani).',
+  'Plural: -s; -m→-ns, -l→-is, -r/-z→-es; -ão→-ãos/-ães/-ões.':
+    'Plural: -s; -m→-ns, -l→-is, -r/-z→-es; -ão→-ãos/-ães/-ões.',
+  'Plural regular: -s após vogal átona, -es após consoante (árbol→árboles), -z→-ces (luz→luces).':
+    'Plural regular: -s tras vocal átona, -es tras consonante (árbol→árboles), -z→-ces (luz→luces).',
+  'Supletivo (vou/ia/fui).': 'Supletivo (vou/ia/fui).',
+  'Supletivo: voy (presente) / fui (pretérito, igual ao de ser).':
+    'Supletivo: voy (presente) / fui (pretérito, igual que ser).',
+  'Verbo atemático: sem vogal temática; memorizar as formas.':
+    'Verbo atemático: sin vocal temática; memorizar las formas.',
+  'Verbo com alternância vocálica ou tema forte (ver notas por tempo).':
+    'Verbo con alternancia vocálica o raíz fuerte (ver notas por tiempo).',
+  'Verbo em -ire com infixo -isc- (finisco, finisci…).':
+    'Verbo en -ire con infijo -isc- (finisco, finisci…).',
+  'Substantivo invariável em japonês.': 'Sustantivo invariable en japonés.',
+  'Substantivo invariável em japonês (não flexiona em gênero ou número; casos marcados por partículas).':
+    'Sustantivo invariable en japonés (no flexiona en género ni número; los casos se marcan con partículas).',
+  'Nome próprio indeclinável.': 'Nombre propio indeclinable.',
+};
+
+function trCaptionTailEs(tail: string): string {
+  return tail
+    .replace(/\(tema /g, '(raíz ')
+    .replace(/ — raiz /g, ' — raíz ')
+    .replace(/ — declinação completa$/, ' — declinación completa')
+    .replace(/ — a peça central da gramática$/, ' — núcleo de la gramática japonesa')
+    .replace(/ — o passado narrativo/, ' — pasado narrativo')
+    .replace(/\(a ele\)/g, '(a él)')
+    .replace(/\(a mim\)/g, '(a mí)');
+}
+
 export function trText(s: string, lang: string): string {
-  if (lang !== 'en' || !s) return s;
+  if (!s) return s;
+  if (lang === 'es') {
+    if (s.startsWith('Gênero: ')) {
+      const rest = s.slice('Gênero: '.length).replace(/\.$/, '');
+      return `Género: ${ES_EXACT[rest] ?? rest}.`;
+    }
+    const flexM = s.match(/^Forma flexionada de (.+)\.$/);
+    if (flexM) return `Forma flexionada de ${flexM[1]}.`;
+    return ES_EXACT[s] ?? s;
+  }
+  if (lang !== 'en') return s;
   if (s.startsWith('Gênero: ')) {
     const rest = s.slice('Gênero: '.length).replace(/\.$/, '');
     return `Gender: ${EXACT[rest] ?? rest}.`;
@@ -685,11 +932,39 @@ export function trText(s: string, lang: string): string {
 }
 
 /** Traduz caption "Cabeça — lema" preservando o lema. */
+function trCaptionTail(tail: string): string {
+  return tail
+    .replace(/\(tema /g, '(stem ')
+    .replace(/ — raiz /g, ' — root ')
+    .replace(/ — presente$/, ' — present')
+    .replace(/ — declinação completa$/, ' — full declension')
+    .replace(/ — a peça central da gramática$/, ' — core of Japanese grammar')
+    .replace(/ — o passado narrativo/, ' — narrative past')
+    .replace(/ — singular/, ' — singular')
+    .replace(/ — plural/, ' — plural')
+    .replace(/\(a ele\)/g, '(to him)')
+    .replace(/\(a mim\)/g, '(to me)')
+    .replace(/“e escreveu”/g, '“and he wrote”')
+    .replace(/“minha terra”, “tua palavra”/g, '“my land”, “your word”')
+    .replace(/“minhas palavras”/g, '“my words”')
+    .replace(/“uns aos outros”/g, '“one another”')
+    .replace(/“outro”/g, '“other”')
+    .replace(/“dizer, afirmar”/g, '“to say, affirm”');
+}
+
 export function trCaption(cap: string, lang: string): string {
-  if (lang !== 'en' || !cap) return cap;
+  if (!cap) return cap;
+  if (lang === 'es') {
+    const sep = cap.indexOf(' — ');
+    const head = sep === -1 ? cap : cap.slice(0, sep);
+    const tail = sep === -1 ? '' : trCaptionTailEs(cap.slice(sep));
+    if (ES_EXACT[head]) return ES_EXACT[head] + tail;
+    return head.replace(/^Verbo ([IVX]+) forma/, 'Verbo forma $1') + tail;
+  }
+  if (lang !== 'en') return cap;
   const sep = cap.indexOf(' — ');
   const head = sep === -1 ? cap : cap.slice(0, sep);
-  const tail = sep === -1 ? '' : cap.slice(sep);
+  const tail = sep === -1 ? '' : trCaptionTail(cap.slice(sep));
   if (EXACT[head]) return EXACT[head] + tail;
   for (const k of FRAG_KEYS) {
     if (head.startsWith(k)) return FRAG[k] + head.slice(k.length) + tail;
@@ -699,6 +974,8 @@ export function trCaption(cap: string, lang: string): string {
 
 /** Traduz prefixos do campo extra ("tema: X", "raiz: X"). */
 export function trExtra(extra: string, lang: string): string {
-  if (lang !== 'en' || !extra) return extra;
+  if (!extra) return extra;
+  if (lang === 'es') return extra.replace(/^raiz: /, 'raíz: ');
+  if (lang !== 'en') return extra;
   return extra.replace(/^tema: /, 'stem: ').replace(/^raiz: /, 'root: ');
 }
