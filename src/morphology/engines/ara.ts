@@ -1635,6 +1635,29 @@ export function analyzeArabicWord(
       notes: [`Substantivo no padrão nominal (raiz ${derivedRoot}).`, ...n.notes],
     };
   }
+  // M2-QA: masdar da Forma IV no padrão إِفْعَال (إ + C1 C2 ا C3, ex.: إِسْلام،
+  // إِكْرام، إِهْلال). Não é verbo: é o nome verbal causativo, com raiz
+  // trilítera C1 C2 C3 que preserva o alif do padrão (إِسْلام → س ل ا م,
+  // exibida س ل م). Sem esta regra a palavra caía no fallback verbal e
+  // mostrava raiz "إسل".
+  if (
+    letters.length === 5 &&
+    !word.includes('ة') &&
+    letters[0] === 'ا' &&
+    letters[3] === 'ا' &&
+    !/[ويى]$/.test(letters)
+  ) {
+    const n = nounTables(word, letters);
+    const derivedRoot = `${letters[1]}${letters[2]}${letters[4]}`;
+    return {
+      lemma: word.replace(DIACR, ''),
+      kind: 'noun',
+      stem: word,
+      root: derivedRoot,
+      tables: n.tables,
+      notes: [`Masdar (nome verbal) no padrão إِفْعَال — raiz ${derivedRoot}.`, ...n.notes],
+    };
+  }
   // Demais trilitéis entram como verbos regulares para exibir Passado,
   // Presente e Imperativo vocalizados no painel de gramática.
   if (/^[ء-غف-ي]{3,}$/.test(letters) && letters.length <= 6 && !word.includes('ة')) {
