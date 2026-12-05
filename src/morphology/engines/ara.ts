@@ -1221,11 +1221,15 @@ export function analyzeArabicWord(
     };
   }
   // Plural são masculino (-ون/-ين) de adjetivos/substantivos (ex.: كَثِيرُونَ → كثير, raiz كثر)
+  // M2-QA: o prefixo do presente (ي/ت/ن/أ) casa com o sufixo -ون/-ين e a forma
+  // verbal يَقُولُونَ/تَكْتُبُونَ era lida como plural nominal (lemma يقول).
+  // Exclui quem começa com prefixo verbal E tem 4+ letras antes do sufixo.
   if (
     hint !== 'verb' &&
     !word.includes('ة') &&
     /^(?:.+)(?:ون|ين)$/.test(letters) &&
-    letters.length >= 5
+    letters.length >= 5 &&
+    !/^[يتنأ][ء-غف-ي]{3,}(?:ون|ين)$/.test(letters)
   ) {
     const sgLetters = letters.slice(0, -2);
     const noDiacr = word.replace(/[ً-ٰٟ]/g, '').replace(/(ون|ين)$/, '');
