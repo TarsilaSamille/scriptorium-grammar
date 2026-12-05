@@ -1160,7 +1160,10 @@ export function analyzeHebrewWord(raw: string): HebrewAnalysis {
     const medToFinal: Record<string, string> = { כ: 'ך', מ: 'ם', נ: 'ן', פ: 'ף', צ: 'ץ' };
     const last = stem3.slice(-1);
     const candFinal = medToFinal[last] ? stem3.slice(0, -1) + medToFinal[last] : stem3;
-    const vset = verbSetExt();
+    // M2-QA: VERB_SET cobre ROOT_GLOSS + EXTRA_VERB_ROOTS (הלך, כתב…), mas
+    // verbSetExt() só lê o store verbLemma (dicionário do corpus). Consultar
+    // só o store fazia הָלַכְתִּי cair como substantivo: הלך não está lá.
+    const vset = new Set([...VERB_SET, ...verbSetExt()]);
     if (stem3.length === 3 && (vset.has(stem3) || vset.has(candFinal))) {
       return withChain(verbResult(input, candFinal));
     }
