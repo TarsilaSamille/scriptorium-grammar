@@ -64,27 +64,38 @@ export function isFormColumn(headLabel: string | undefined, colIdx: number): boo
  * Extrai as formas pesquisáveis a partir de uma lista de tabelas já resolvida,
  * evitando duplicatas por caixa/diacrítico (ex.: God + god, Jerusalén + jerusalen).
  */
+const GREEK_ACCENT_MARKS = /[\u0300\u0301\u0342]/g;
+
+function stripGreekAccent(s: string): string {
+  return s.normalize('NFD').replace(GREEK_ACCENT_MARKS, '').normalize('NFC');
+}
+
 /** Expande formas de citação de particípio grego (nom. sg. m.) nas formas declinadas comuns. */
 export function expandGreekParticipleCell(citationForm: string): string[] {
   const f = citationForm.trim();
   const out = [f];
   if (f.endsWith('ῶν')) {
-    const s = f.slice(0, -2);
-    out.push(`${s}ῶσα`, `${s}ῶντος`, `${s}ῶσαν`, `${s}ῶντα`, `${s}ῶντες`, `${s}ώντων`, `${s}ῶσιν`, `${s}ῶσι`);
+    const s = stripGreekAccent(f.slice(0, -2));
+    out.push(`${s}ῶσα`, `${s}ῶντος`, `${s}ῶντι`, `${s}ῶσαν`, `${s}ῶντα`, `${s}ῶντες`, `${s}ώντων`, `${s}ῶντας`, `${s}ῶσιν`, `${s}ῶσι`, `${s}ώσης`);
   } else if (f.endsWith('ων') && f.length > 3) {
     const s = f.slice(0, -2);
-    out.push(`${s}ουσα`, `${s}ον`, `${s}οντος`, `${s}οντα`, `${s}οντες`, `${s}όντων`, `${s}ουσιν`, `${s}ουσι`);
+    const bare = stripGreekAccent(s);
+    out.push(
+      `${s}ουσα`, `${s}ον`, `${s}οντος`, `${s}οντι`, `${s}οντα`, `${s}οντες`, `${s}οντας`,
+      `${bare}όντων`, `${s}ουσιν`, `${s}ουσι`, `${bare}ούσης`, `${bare}ούσῃ`, `${bare}ούσαν`,
+    );
   } else if (f.endsWith('σας')) {
     const s = f.slice(0, -3);
-    out.push(`${s}σασα`, `${s}σαν`, `${s}σαντος`, `${s}σαντα`, `${s}σαντες`, `${s}σάντων`, `${s}σασαν`);
+    const bare = stripGreekAccent(s);
+    out.push(`${s}σασα`, `${s}σαν`, `${s}σαντος`, `${s}σαντι`, `${s}σαντα`, `${s}σαντες`, `${bare}σάντων`, `${s}σασαν`, `${s}σασιν`, `${s}σασι`);
   } else if (f.endsWith('κώς')) {
-    const s = f.slice(0, -3);
-    out.push(`${s}κυῖα`, `${s}κός`, `${s}κότος`, `${s}κότα`, `${s}κότες`, `${s}κότων`);
+    const s = stripGreekAccent(f.slice(0, -3));
+    out.push(`${s}κυῖα`, `${s}κυίας`, `${s}κυῖαν`, `${s}κός`, `${s}κότος`, `${s}κότι`, `${s}κότα`, `${s}κότες`, `${s}κότων`, `${s}κότας`, `${s}κόσι`, `${s}κόσιν`);
   } else if (f.endsWith('μενος')) {
     const s = f.slice(0, -5);
     out.push(`${s}μένη`, `${s}μενον`, `${s}μένου`, `${s}μένης`, `${s}μένον`, `${s}μένοι`, `${s}μένων`, `${s}μένα`, `${s}μένοις`, `${s}μένους`, `${s}μένας`);
   } else if (f.endsWith('θείς')) {
-    const s = f.slice(0, -4);
+    const s = stripGreekAccent(f.slice(0, -4));
     out.push(`${s}θεῖσα`, `${s}θέν`, `${s}θέντος`, `${s}θέντα`, `${s}θέντες`, `${s}θέντων`, `${s}θέντι`, `${s}θεῖσαν`);
   }
   return [...new Set(out)];
