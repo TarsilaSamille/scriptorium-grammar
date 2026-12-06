@@ -184,6 +184,7 @@ export function buildLemmaOptions(
     if (direct && direct.tables.length) {
       const wordClass = opts.find((o) => o.lemma.toLowerCase() === q.toLowerCase())?.wordClass;
       if (
+        opts.length <= 1 &&
         direct.kindId === 'verb-irregular' &&
         direct.lemma.normalize('NFC').toLowerCase() === q.normalize('NFC').toLowerCase()
       ) {
