@@ -23,9 +23,14 @@ describe('QA Módulo 2 · motor', () => {
     ]);
     expect(impf?.rows[1]).toEqual([
       'médio-passivo',
-      'ἠγαπώμην', 'ἠγάπω', 'ἠγαπᾶτο', 'ἠγαπώμεθα', 'ἠγαπᾶσθε', 'ἠγαπῶντο',
+      'ἠγαπώμην', 'ἠγαπῶ', 'ἠγαπᾶτο', 'ἠγαπώμεθα', 'ἠγαπᾶσθε', 'ἠγαπῶντο',
     ]);
     expect(impf?.rows.flat().join(' ')).not.toMatch(/ἠγαπά\(ν\)|ἠγαπωμέν|ἠγαπατέ/);
+
+    const phileoImpf = grc.analyze('φιλέω')?.tables.find((t) => /Imperfeito do indicativo/.test(t.caption));
+    expect(phileoImpf?.rows[1]?.[2]).toBe('ἐφιλοῦ');
+    const delooImpf = grc.analyze('δηλόω')?.tables.find((t) => /Imperfeito do indicativo/.test(t.caption));
+    expect(delooImpf?.rows[1]?.[2]).toBe('ἐδηλοῦ');
   });
 
   it('M2-BUG-04: ἀγαπάω é verbo (não ADJ) mesmo com tag dominante errada', () => {
@@ -178,5 +183,17 @@ describe('QA Módulo 2 · motor', () => {
       expect(activePassive, form).toContain(form);
     }
     expect(activePassive).not.toContain('اُذْهَبْ');
+  });
+
+  it('GRAM-01: dominus (substantivo puro em -us) não gera paradigma de adjetivo', async () => {
+    const la = await loadMorph('la');
+    const dom = la.analyze('dominus');
+    expect(dom?.tables).toHaveLength(1);
+    const flat = dom?.tables.flatMap((t) => t.rows.flat()) ?? [];
+    expect(flat).not.toContain('domina');
+    expect(flat).not.toContain('dominarum');
+    // Adjetivo em -us continua recebendo leitura adjetival
+    const bonus = la.analyze('bonus');
+    expect(bonus?.tables.length).toBeGreaterThanOrEqual(2);
   });
 });

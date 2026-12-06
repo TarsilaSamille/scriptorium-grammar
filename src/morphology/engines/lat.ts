@@ -1355,7 +1355,39 @@ const LA_VULG_INVARIANT: Record<string, { kind: LatinKind; gloss: string }> = {
   septem: { kind: 'numeral', gloss: 'sete (numeral invariável)' },
 };
 
-export function analyzeLatinWord(raw: string, genOverride?: string): LatinAnalysis {
+const LA_PURE_US_NOUNS = new Set<string>([
+  'abyssus',
+  'angelus',
+  'annus',
+  'apostolus',
+  'christus',
+  'deus',
+  'discipulus',
+  'dominus',
+  'domus',
+  'filius',
+  'fructus',
+  'gladius',
+  'hortus',
+  'iesus',
+  'jesus',
+  'locus',
+  'manus',
+  'modus',
+  'mundus',
+  'numerus',
+  'oculus',
+  'populus',
+  'servus',
+  'somnus',
+  'sonus',
+  'spiritus',
+  'ventus',
+  'vicus',
+  'vultus',
+]);
+
+export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: string): LatinAnalysis {
   const _laLow = (raw || '').trim().replace(/Æ/g, 'Ae').replace(/Œ/g, 'Oe').replace(/æ/g, 'ae').replace(/œ/g, 'oe').toLowerCase();
   if (!genOverride && LA_VULG_PROPER[_laLow]) {
     const disp = raw.trim();
@@ -1871,9 +1903,26 @@ export function analyzeLatinWord(raw: string, genOverride?: string): LatinAnalys
     (LA_GLOSS[low] !== undefined ||
       /(a|us|um|er|ir|es|u|o|ex|ix|as|ns|rs|ps|bs|cs|x|men|tio|sio|tas)$/.test(low))
   ) {
+    const isPureNoun = LA_PURE_US_NOUNS.has(low) || posHint === 'noun';
+    const isPureAdj = low.endsWith('us') && posHint === 'adjective';
+    if (isPureAdj) {
+      const adj = adjectiveTables(clean);
+      return {
+        lemma: clean,
+        kind: 'adjective',
+        stem: clean.slice(0, -2),
+        tables: adj,
+        notes: [
+          ...(LA_GLOSS[low] ? [`Significado base: ${LA_GLOSS[low]}.`] : []),
+          'Adjetivo de 1ª e 2ª declinação (bonus, -a, -um).',
+        ],
+        gloss: LA_GLOSS[low],
+      };
+    }
     const { tables, notes } = nounDeclension(clean, genOverride);
-    const adj = adjectiveTables(clean);
-    const all = low.endsWith('us') ? [...tables, ...adj] : tables;
+    const includeAdj = low.endsWith('us') && !isPureNoun;
+    const adj = includeAdj ? adjectiveTables(clean) : [];
+    const all = includeAdj ? [...tables, ...adj] : tables;
     return {
       lemma: clean,
       kind: 'noun',
@@ -1882,7 +1931,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string): LatinAnalys
       notes: [
         ...notes,
         ...(LA_GLOSS[low] ? [`Significado base: ${LA_GLOSS[low]}.`] : []),
-        ...(low.endsWith('us')
+        ...(includeAdj
           ? ['Terminação -us pode ser substantivo (dominus) ou adjetivo (bonus) — acima, as duas leituras.']
           : []),
       ],

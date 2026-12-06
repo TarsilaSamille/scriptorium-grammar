@@ -679,9 +679,9 @@ function regularVerbTables(
     // recebia 1,2,3… como minSyl, deslocando o acento para a direita
     // (ἠγαπωμέν, ἠγαπατέ, ἠγαπών… — bug M2-BUG-03).
     const IMPF_ACT_PREACCENTED = new Set([3, 4]); // -ῶμεν, -ᾶτε
-    const IMPF_MP_PREACCENTED = new Set([0, 2, 3, 4, 5]); // -ώμην, -ᾶτο, -ώμεθα, -ᾶσθε, -ῶντο
+    const IMPF_MP_PREACCENTED = new Set([0, 1, 2, 3, 4, 5]); // -ώμην, -ῶ, -ᾶτο, -ώμεθα, -ᾶσθε, -ῶντο
     const auImpf = (forms: string[], preaccented: Set<number>) =>
-      forms.map((f, i) => (preaccented.has(i) ? A + f : R(A + f, 1)));
+      forms.map((f, i) => (preaccented.has(i) ? withoutAccent(A) + f : R(A + f, 1)));
     tables.push(
       table('Imperfeito do indicativo (com aumento)', [
         ['ativo', ...auImpf(ct.impfIndAct, IMPF_ACT_PREACCENTED)],

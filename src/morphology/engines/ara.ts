@@ -688,7 +688,7 @@ function nounTables(display: string, letters: string): { tables: MorphTable[]; n
       ['padrão', 'exemplo', 'singular'],
       [
         ['فُعَلاء', 'أَنْبِيَاء (profetas)', 'نَبِيّ'],
-        ['فِعَال', 'كِتَاب ← كُتُب (livros)', '—'],
+        ['فُعُل', 'كُتُب (livros)', 'كِتَاب'],
         ['أَفْعَال', 'أَبْوَاب (portas)', 'بَاب'],
         ['فُعُول', 'مُلُوك (reis)', 'مَلِك'],
         ['مَفَاعِل', 'مَسَاجِد (mesquitas)', 'مَسْجِد'],

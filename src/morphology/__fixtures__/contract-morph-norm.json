@@ -423,15 +423,15 @@
         "expected": {
           "lemma": "dominus",
           "kindLabel": "Substantivo (declinação)",
-          "tablesCount": 2,
-          "notesCount": 2,
+          "tablesCount": 1,
+          "notesCount": 1,
           "extra": ""
         },
         "mobileDiff": {
           "lemma": "dominus",
           "kindLabel": "Substantivo (declinação)",
-          "tablesCount": 2,
-          "notesCount": 2,
+          "tablesCount": 1,
+          "notesCount": 1,
           "extra": "tema: dominus"
         }
       },

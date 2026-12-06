@@ -174,6 +174,7 @@ export const POS_CORRECTIONS: Record<string, string> = {
   'fr/étais': 'AUX',
   'fr/fus': 'AUX',
   'fr/condamnation': 'NOUN',
+  'fr/commencement': 'NOUN',
   // hebraico (chaves sem niqqud; correctedPos also testa a forma raspada)
   'heb/ברא': 'VERB',
   'heb/השמים': 'NOUN',
@@ -322,8 +323,13 @@ export function dominantPos(
   fallback?: string,
 ): string | undefined {
   if (counts && Object.keys(counts).length) {
-    const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
-    if (top && top[1] > 0) return top[0];
+    const entries = Object.entries(counts).filter(([, n]) => n > 0);
+    if (entries.length) {
+      const maxCount = Math.max(...entries.map(([, n]) => n));
+      const tied = entries.filter(([, n]) => n === maxCount).map(([tag]) => tag);
+      if (fallback && tied.includes(fallback)) return fallback;
+      return tied[0];
+    }
   }
   return fallback || undefined;
 }

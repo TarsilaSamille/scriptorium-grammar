@@ -253,7 +253,7 @@ export const ADAPTER_FACTORIES = {
     return {
       analyze: (lemma, stemOrOpts) => {
         const opts = toAnalyzeOpts(stemOrOpts);
-        const a = m.analyzeLatinWord(lemma, opts.stem || undefined);
+        const a = m.analyzeLatinWord(lemma, opts.stem || undefined, opts.posHint || undefined);
         if (!a) return null;
         const g = (a as { gloss?: string }).gloss ?? null;
         return norm(

@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'bun:test';
 import { norm, type FlatTable } from './analysis';
+import { correctedPos, dominantPos } from './resolve';
 
 /**
  * `norm()` é o contrato entre os motores de morfologia (adapters lazy) e a
@@ -98,5 +99,16 @@ describe('norm', () => {
     expect(a.notes).toEqual([]);
     expect(a.extra).toBe('');
     expect(a.wikiUrl).toBe('');
+  });
+});
+
+describe('resolve helpers (DICT-08)', () => {
+  it('dominantPos desempata a favor do fallback', () => {
+    expect(dominantPos({ VERB: 1, NOUN: 1 }, 'NOUN')).toBe('NOUN');
+    expect(dominantPos({ VERB: 2, NOUN: 1 }, 'NOUN')).toBe('VERB');
+  });
+
+  it('correctedPos classifica fr/commencement como NOUN', () => {
+    expect(correctedPos('fr', 'commencement')).toBe('NOUN');
   });
 });

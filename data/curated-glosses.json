@@ -1396,6 +1396,12 @@
         "es": "Dios",
         "id": "Tuhan"
       },
+      "지은": {
+        "pt": "feito; criado",
+        "en": "made; created",
+        "es": "hecho; creado",
+        "id": "dibuat; diciptakan"
+      },
       "하시매": {
         "pt": "dizendo; ao fazer",
         "en": "saying; when he did"
@@ -5868,6 +5874,7 @@
     "ar/فَكَانَ",
     "heb/לֵוִי",
     "ko/들었더니",
+    "ko/지은",
     "pt/terra",
     "grc/ἦν",
     "ar/ذَهَبَ",
@@ -6541,6 +6548,7 @@
     "法利賽人",
     "法利赛人",
     "太初",
+    "起初",
     "裡頭",
     "里头",
     "約翰",
