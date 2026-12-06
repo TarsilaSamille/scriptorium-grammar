@@ -221,6 +221,11 @@ export const ADAPTER_FACTORIES = {
           { gloss: a.gloss ?? null, action: a.rootAction ?? null },
         );
       },
+      lemmaOfForm: (form) => {
+        const a = m.analyzeHebrewWord(form);
+        if (a?.kind === 'verb' && a.root && a.root !== form) return [a.root];
+        return [];
+      },
     };
   },
   de: (m: typeof import('./engines/deu')): MorphAdapter => {

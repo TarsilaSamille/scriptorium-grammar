@@ -2539,19 +2539,22 @@ const ESPERADO_HEB: Record<string, unknown[]> = {
       "caption": "ה\"א הידיעה (o artigo definido)",
       "head": [
         "Tipo",
-        "Forma"
+        "Forma",
+        "Significado"
       ],
       "rows": [
         [
           "Artigo definido (ha-yedi’ah)",
-          "הַ־ (ha-)"
+          "הַ־ (ha-)",
+          "o, a, os, as"
         ],
         [
           "Substantivo definido (artigo prefixado)",
-          "הַדָּבָר"
+          "הַדָּבָר",
+          "a palavra / a coisa"
         ]
       ],
-      "note": "O artigo hebraico é a letra he (ה), prefixada. Duas palavras em sequência recebem apenas um artigo (o segundo fica recuado: הַבַּיִת וְהַשָּׁעָר)."
+      "note": "O artigo hebraico é o prefixo הַ־ (ha-), invariável em gênero e número. Em cadeia construta (“X de Y”), o artigo vai só no 2º termo (בֵּית הַמֶּלֶךְ “a casa do rei”); em termos coordenados com וְ, cada um recebe o seu (הַבַּיִת וְהַשָּׁעָר “a casa e o portão”)."
     }
   ],
   pronoun: [
@@ -2759,27 +2762,27 @@ const ESPERADO_AR: Record<string, unknown[]> = {
         [
           "1ª",
           "أَنَا",
-          "ـي"
+          "ـِي"
         ],
         [
           "2ª masc.",
           "أَنْتَ",
-          "ـك"
+          "ـكَ"
         ],
         [
           "2ª fem.",
           "أَنْتِ",
-          "ـك"
+          "ـكِ"
         ],
         [
           "3ª masc.",
           "هُوَ",
-          "ـه"
+          "ـهُ"
         ],
         [
           "3ª fem.",
           "هِيَ",
-          "ـها"
+          "ـهَا"
         ]
       ],
       "note": "O possessivo é sufixo: كتابي (meu livro) = كتاب + ي."

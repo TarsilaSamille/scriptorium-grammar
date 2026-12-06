@@ -162,6 +162,7 @@ export function buildLemmaOptions(
   // sufixos a/e/o do es/pt/fr/it inventam verbos ("palabra"→palabrar).
   // Filtrar por classe preserva casos legítimos (amo → amar: NOUN/VERB).
   let directIsNoun = false;
+  let directIsVerb = false;
   let directIsDeponent = false;
   const fechadaQ = closedClassFor(lang as LangTab, q);
   if (fechadaQ) {
@@ -182,6 +183,19 @@ export function buildLemmaOptions(
     const direct = analyze(q);
     if (direct && direct.tables.length) {
       const wordClass = opts.find((o) => o.lemma.toLowerCase() === q.toLowerCase())?.wordClass;
+      if (
+        direct.kindId === 'verb-irregular' &&
+        direct.lemma.normalize('NFC').toLowerCase() === q.normalize('NFC').toLowerCase()
+      ) {
+        return [
+          {
+            lemma: direct.lemma,
+            kindLabel: direct.kindLabel,
+            form: findCell(direct.tables, q) ?? q,
+            ...(wordClass ? { wordClass } : {}),
+          },
+        ];
+      }
       if (!seen.has(keyOf(direct.lemma, wordClass))) {
         seen.add(keyOf(direct.lemma, wordClass));
         opts.push({
@@ -192,6 +206,7 @@ export function buildLemmaOptions(
         });
       }
       directIsNoun = kindToClass(direct.kindId) === 'noun';
+      directIsVerb = isVerbKind(direct.kindId);
       directIsDeponent = direct.kindId === 'verb-deponent';
     }
   } catch {
@@ -214,6 +229,7 @@ export function buildLemmaOptions(
         // M2-BUG-01..04: quando a palavra digitada é um substantivo puro, não
         // adicionar candidatos de irregulares que são verbos (palabra→palabrar).
         if (directIsNoun && a && isVerbKind(a.kindId)) continue;
+    if (lang === 'heb' && directIsVerb && a && kindToClass(a.kindId) === 'noun') continue;
         if (lang === 'grc' && directIsDeponent && isKnownGrcDeponent(q) && a && a.kindId !== 'verb-deponent') {
           continue;
         }
@@ -250,6 +266,7 @@ export function buildLemmaOptions(
     // M2-BUG-01..04: quando a palavra digitada é um substantivo puro, não
     // adicionar candidatos de reverso que são verbos (palabra→palabrar).
     if (directIsNoun && a && isVerbKind(a.kindId)) continue;
+    if (lang === 'heb' && directIsVerb && a && kindToClass(a.kindId) === 'noun') continue;
     if (lang === 'grc' && directIsDeponent && isKnownGrcDeponent(q) && a && a.kindId !== 'verb-deponent') {
       continue;
     }

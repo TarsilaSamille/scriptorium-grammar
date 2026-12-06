@@ -64,6 +64,32 @@ export function isFormColumn(headLabel: string | undefined, colIdx: number): boo
  * Extrai as formas pesquisáveis a partir de uma lista de tabelas já resolvida,
  * evitando duplicatas por caixa/diacrítico (ex.: God + god, Jerusalén + jerusalen).
  */
+/** Expande formas de citação de particípio grego (nom. sg. m.) nas formas declinadas comuns. */
+export function expandGreekParticipleCell(citationForm: string): string[] {
+  const f = citationForm.trim();
+  const out = [f];
+  if (f.endsWith('ῶν')) {
+    const s = f.slice(0, -2);
+    out.push(`${s}ῶσα`, `${s}ῶντος`, `${s}ῶσαν`, `${s}ῶντα`, `${s}ῶντες`, `${s}ώντων`, `${s}ῶσιν`, `${s}ῶσι`);
+  } else if (f.endsWith('ων') && f.length > 3) {
+    const s = f.slice(0, -2);
+    out.push(`${s}ουσα`, `${s}ον`, `${s}οντος`, `${s}οντα`, `${s}οντες`, `${s}όντων`, `${s}ουσιν`, `${s}ουσι`);
+  } else if (f.endsWith('σας')) {
+    const s = f.slice(0, -3);
+    out.push(`${s}σασα`, `${s}σαν`, `${s}σαντος`, `${s}σαντα`, `${s}σαντες`, `${s}σάντων`, `${s}σασαν`);
+  } else if (f.endsWith('κώς')) {
+    const s = f.slice(0, -3);
+    out.push(`${s}κυῖα`, `${s}κός`, `${s}κότος`, `${s}κότα`, `${s}κότες`, `${s}κότων`);
+  } else if (f.endsWith('μενος')) {
+    const s = f.slice(0, -5);
+    out.push(`${s}μένη`, `${s}μενον`, `${s}μένου`, `${s}μένης`, `${s}μένον`, `${s}μένοι`, `${s}μένων`, `${s}μένα`, `${s}μένοις`, `${s}μένους`, `${s}μένας`);
+  } else if (f.endsWith('θείς')) {
+    const s = f.slice(0, -4);
+    out.push(`${s}θεῖσα`, `${s}θέν`, `${s}θέντος`, `${s}θέντα`, `${s}θέντες`, `${s}θέντων`, `${s}θέντι`, `${s}θεῖσαν`);
+  }
+  return [...new Set(out)];
+}
+
 export function generateFormsFromTables(
   tables: FlatTable[],
   lemma: string,
@@ -170,6 +196,9 @@ export function generateFormsFromTables(
           }
           if (closed && scriptRe && !scriptRe.test(tok)) continue;
           addForm(tok);
+          if (tab === 'grc' && /partic[ií]p/i.test(`${t.caption} ${t.section ?? ''}`)) {
+            for (const inflected of expandGreekParticipleCell(tok)) addForm(inflected);
+          }
         }
       }
     }

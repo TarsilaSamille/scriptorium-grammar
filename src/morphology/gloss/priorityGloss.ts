@@ -56,6 +56,29 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss & { es?: string
     'αὐτοῦ': { pt: 'dele; seu', en: 'of him; his' },
     'αὐτός': { pt: 'ele; mesmo', en: 'himself; he' },
     'ἦν': { pt: 'era (imperfeito de εἰμί)', en: 'was (imperf. of εἰμί)' },
+    'ὁ': { pt: 'o — artigo definido masc. nom. sg.', en: 'the — def. art. masc. nom. sg.' },
+    'ἡ': { pt: 'a — artigo definido fem. nom. sg.', en: 'the — def. art. fem. nom. sg.' },
+    'τό': { pt: 'o — artigo definido neutro nom./acus. sg.', en: 'the — def. art. neut. nom./acc. sg.' },
+    'τοῦ': { pt: 'do — gen. sg. masc./neutro', en: 'of the — gen. sg. masc./neut.' },
+    'τῆς': { pt: 'da — gen. sg. fem.', en: 'of the — gen. sg. fem.' },
+    'τῷ': { pt: 'ao — dat. sg. masc./neutro', en: 'to/for the — dat. sg. masc./neut.' },
+    'τῇ': { pt: 'à — dat. sg. fem.', en: 'to/for the — dat. sg. fem.' },
+    'τόν': { pt: 'o — acus. sg. masc.', en: 'the — acc. sg. masc.' },
+    'τήν': { pt: 'a — acus. sg. fem.', en: 'the — acc. sg. fem.' },
+    'οἱ': { pt: 'os — nom. pl. masc.', en: 'the — nom. pl. masc.' },
+    'αἱ': { pt: 'as — nom. pl. fem.', en: 'the — nom. pl. fem.' },
+    'τά': { pt: 'os, as — nom./acus. pl. neutro', en: 'the — nom./acc. pl. neut.' },
+    'τῶν': { pt: 'dos, das — gen. pl.', en: 'of the — gen. pl.' },
+    'τοῖς': { pt: 'aos — dat. pl. masc./neutro', en: 'to/for the — dat. pl. masc./neut.' },
+    'ταῖς': { pt: 'às — dat. pl. fem.', en: 'to/for the — dat. pl. fem.' },
+    'τούς': { pt: 'os — acus. pl. masc.', en: 'the — acc. pl. masc.' },
+    'τάς': { pt: 'as — acus. pl. fem.', en: 'the — acc. pl. fem.' },
+    'ὃ': { pt: 'que; o qual — pronome relativo', en: 'who; which — relative pronoun' },
+    'τις': { pt: 'algum, certo — pron. indefinido', en: 'someone, a certain — indef. pron.' },
+    'τι': { pt: 'algo, algum — pron. indefinido neutro', en: 'something, anything — indef. pron. neut.' },
+    'οὐδείς': { pt: 'nenhum — masc.', en: 'no one, none — masc.' },
+    'οὐδεμία': { pt: 'nenhuma — fem.', en: 'no one, none — fem.' },
+    'οὐδέν': { pt: 'nada; nenhum — neutro', en: 'nothing; none — neut.' },
   },
   ru: {
     словах: { pt: 'palavras (locativo)', en: 'words (locative)' },
@@ -203,6 +226,7 @@ export const PRIORITY_GLOSS: Record<string, Record<string, Gloss & { es?: string
     'לֵוִי': { pt: 'Levi; levita', en: 'Levi; Levite' },
     'גֹּמֶא': { pt: 'papiro; junco', en: 'papyrus; bulrush' },
     'גמא': { pt: 'papiro; junco', en: 'papyrus; bulrush' },
+    'הַדָּבָר': { pt: 'a palavra; a coisa', en: 'the word; the thing' },
   },
   zh: {
     沒有: { pt: 'não ter; não haver', en: 'not have; there is not' },
@@ -223,6 +247,7 @@ function stripEdgePunct(s: string): string {
 function hasVocalization(lang: string, s: string): boolean {
   if (lang === 'heb') return HEB_NIQQUD.test(s);
   if (lang === 'ar') return AR_HARAKAT.test(s);
+  if (lang === 'grc') return /[\u0300-\u036F]/.test(s.normalize('NFD'));
   return false;
 }
 

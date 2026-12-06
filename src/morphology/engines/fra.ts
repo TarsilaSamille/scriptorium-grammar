@@ -765,16 +765,18 @@ const isFrVerb = (k: string) => k === 'verb' || k === 'verb-irregular';
 
 export function frenchLemmaOfForm(form: string): string[] {
   const surfaces = decliticizeFr(form);
-  return lemmaOfForm(frenchIdx(), analyzeFrenchWord, isFrVerb, surfaces, (s) =>
+  return lemmaOfForm(frenchIdx(), analyzeFrenchWord, isFrVerb, surfaces, (s) => {
+    // Infinitivos irregulares conhecidos (être, faire, dire...) nunca viram *êtrer.
+    if (FULL[s] || STEM[s]) return [];
     // donne → donner (imperativo sem o -r final). Sem pronomes no restore:
     // 'moi'+r inventaria 'moir' e o particípio 'moi' validaria a invenção.
     // Sem a forma hifenizada: o imperativo 'donne-moi' validaria 'donne-moir'.
-    s.includes('-') || s.endsWith('r') || s.length < 4 || FR_CLIT.has(s)
-      ? []
-      : /(ent|es|e)$/.test(s)
-        ? [...new Set([`${s}r`, `${s.replace(/ent$/, '')}er`, `${s.replace(/e$/, '')}er`])]
-        : [`${s}r`],
-  );
+    if (s.includes('-') || s.endsWith('r') || s.length < 4 || FR_CLIT.has(s)) return [];
+    if (s.endsWith('ent')) return [`${s}r`, `${s.slice(0, -3)}er`];
+    if (s.endsWith('es')) return [`${s}r`, `${s.slice(0, -2)}er`];
+    if (s.endsWith('e')) return [`${s}r`, `${s.slice(0, -1)}er`];
+    return [`${s}r`];
+  });
 }
 
 // Verbos com auxiliar être no passé composé (DR MRS VANDERTRAMP + reflexivos,

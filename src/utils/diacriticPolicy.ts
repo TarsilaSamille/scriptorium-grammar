@@ -140,3 +140,16 @@ export function cellTokenCompareKey(lang: string, token: string): string {
 export function isAccentSensitiveCountLang(lang: string): boolean {
   return lang === 'grc' || LATIN_ACCENT_SENSITIVE_LANGS.has(lang);
 }
+
+/**
+ * Dobra marcas cantilacionais/dagesh (exceto shuruq) do hebraico mantendo
+ * todas as vogais (niqqud) e pontos shin/sin para comparar células de paradigma.
+ */
+export function foldHebrewNiqqudCompare(s: string): string {
+  return s
+    .normalize('NFC')
+    .replace(/[\u0591-\u05AF\u05BD\u05BF\u05BE\u05C0\u05C3]/g, '')
+    .replace(/\u05B9\u05D5/g, 'ו\u05B9')
+    .replace(/\u05C7/g, '\u05B8')
+    .replace(/(?<!ו)\u05BC/g, '');
+}

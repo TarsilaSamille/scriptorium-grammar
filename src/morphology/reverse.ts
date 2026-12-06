@@ -12,8 +12,15 @@ function isImpossibleCandidate(lang: string, stem: string, inf: string): boolean
   if (lang === 'ru' && RU_VOWEL_END.test(stem) && RU_VOWEL_START.test(inf)) return true;
   // Latim: evita colisões vocálicas impossíveis (*loquiare, *amaare, *loquituare)
   if (lang === 'la' && LAT_VOWEL_END.test(stem) && LAT_VOWEL_START.test(inf)) return true;
+  // Francês: evita consoante+r + -re (*êtrre, *prendrre, *fairre)
+  if (lang === 'fr' && /[bcdfghjklmnpqstvxz]r$/i.test(stem) && inf === 're') return true;
   return false;
 }
+
+const FR_KNOWN_IRREGULAR_RE = new Set([
+  'être', 'faire', 'dire', 'prendre', 'mettre', 'croire', 'lire', 'écrire',
+  'boire', 'vivre', 'suivre', 'naître', 'connaître',
+]);
 
 function candidatesFromEndings(
   form: string,
@@ -397,17 +404,33 @@ const HEB_SUF = [
 ];
 
 function hebrewCandidates(form: string): string[] {
+  const bare = form.replace(/[\u0591-\u05C7]/g, '');
+  if (bare.length < 2) return [];
+  const FINAL_CH: Record<string, string> = { כ: 'ך', מ: 'ם', נ: 'נ', פ: 'ף', צ: 'ץ' };
+  FINAL_CH['נ'] = 'ן';
   const out: string[] = [];
-  const seen = new Set<string>([form]);
+  const seen = new Set<string>([form, bare]);
+  const allowFinalHeb = form !== bare;
   const push = (c: string) => {
     if (c.length >= 2 && !seen.has(c)) {
       seen.add(c);
       out.push(c);
     }
+    if (allowFinalHeb && c.length === 3) {
+      const last = c[2];
+      const fin = FINAL_CH[last];
+      if (fin && fin !== last) {
+        const withFinal = c.slice(0, 2) + fin;
+        if (!seen.has(withFinal)) {
+          seen.add(withFinal);
+          out.push(withFinal);
+        }
+      }
+    }
   };
   for (const pre of HEB_PRE) {
-    if (form.startsWith(pre) && form.length - pre.length >= 2) {
-      const base = form.slice(pre.length);
+    if (bare.startsWith(pre) && bare.length - pre.length >= 2) {
+      const base = bare.slice(pre.length);
       push(base);
       for (const suf of HEB_SUF) {
         if (base.endsWith(suf) && base.length - suf.length >= 2)
@@ -416,8 +439,8 @@ function hebrewCandidates(form: string): string[] {
     }
   }
   for (const suf of HEB_SUF) {
-    if (form.endsWith(suf) && form.length - suf.length >= 2)
-      push(form.slice(0, form.length - suf.length));
+    if (bare.endsWith(suf) && bare.length - suf.length >= 2)
+      push(bare.slice(0, bare.length - suf.length));
   }
   return out.slice(0, 15);
 }
@@ -664,7 +687,8 @@ export function reverseCandidates(lang: string, form: string): string[] {
     case 'es':
       return candidatesFromEndings(f, ES_END, ['ar', 'er', 'ir']);
     case 'fr':
-      return candidatesFromEndings(f, FR_END, ['er', 'ir', 're']);
+      if (FR_KNOWN_IRREGULAR_RE.has(f.toLowerCase())) return [];
+      return candidatesFromEndings(f, FR_END, ['er', 'ir', 're'], 2, 15, 'fr');
     case 'it':
       return /(are|ere|ire)$/i.test(f) ? [] : candidatesFromEndings(f, IT_END, ['are', 'ere', 'ire']);
     case 'pt':

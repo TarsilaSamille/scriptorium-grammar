@@ -613,8 +613,8 @@ const EXACT: Record<string, string> = {
     'German has a definite article (der/die/das, 4 cases × 3 genders + plural) and an indefinite article (ein/eine/ein, declined in 4 cases × 3 genders, no plural).',
   'O russo é uma das línguas que não tem artigo: a ausência do artigo é o item "vazio" da classe fechada — um contraexemplo útil.':
     'Russian is one of the languages without articles: the empty slot is itself data — a useful counter-example.',
-  'O artigo hebraico é a letra he (ה), prefixada. Duas palavras em sequência recebem apenas um artigo (o segundo fica recuado: הַבַּיִת וְהַשָּׁעָר).':
-    'The Hebrew article is the letter he (ה), prefixed. Two words in sequence take a single article (הַבַּיִת וְהַשָּׁעָר).',
+  'O artigo hebraico é o prefixo הַ־ (ha-), invariável em gênero e número. Em cadeia construta (“X de Y”), o artigo vai só no 2º termo (בֵּית הַמֶּלֶךְ “a casa do rei”); em termos coordenados com וְ, cada um recebe o seu (הַבַּיִת וְהַשָּׁעָר “a casa e o portão”).':
+    'The Hebrew article is the prefix הַ־ (ha-), invariable in gender and number. In a construct chain (“X of Y”), the article goes only on the 2nd noun (בֵּית הַמֶּלֶךְ “the house of the king”); in coordinated nouns with וְ, each takes its own (הַבַּיִת וְהַשָּׁעָר “the house and the gate”).',
   'O pronome possessivo é um sufixo: בֵּיתִי (minha casa) = בֵּית + י.':
     'The possessive pronoun is a suffix: בֵּיתִי (my house) = בֵּית + י.',
   'As preposições hebraicas mais frequentes têm uma letra só: por isso uma classe fechada em hebraico cabe numa linha.':

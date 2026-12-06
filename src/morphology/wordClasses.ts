@@ -251,6 +251,16 @@ export const classFromTag = (tag: string): WordClassId | null => {
   // Nome próprio não é uma das classes da lista — mas "nome próprio" contém
   // "próprio", e o substantivo ("substantivo próprio") também não.
   if (isProperTag(t)) return null;
+  // Etiqueta fusionada (ex.: VERB+PRON em לֶכְתִּי): resolve pelo núcleo primeiro
+  // para que um verbo com sufixo pronominal não vire "pronome".
+  if (t.includes('+')) {
+    const head = t.split('+')[0]?.trim();
+    if (head) {
+      for (const [re, id] of TAG_CLASSES) {
+        if (re.test(head)) return id;
+      }
+    }
+  }
   for (const [re, id] of TAG_CLASSES) {
     if (re.test(t)) return id;
   }

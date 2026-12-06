@@ -12,12 +12,12 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
   article: [
     {
       caption: 'ה"א הידיעה (o artigo definido)',
-      head: ['Tipo', 'Forma'],
+      head: ['Tipo', 'Forma', 'Significado'],
       rows: [
-        ['Artigo definido (ha-yedi’ah)', 'הַ־ (ha-)'],
-        ['Substantivo definido (artigo prefixado)', 'הַדָּבָר'],
+        ['Artigo definido (ha-yedi’ah)', 'הַ־ (ha-)', 'o, a, os, as'],
+        ['Substantivo definido (artigo prefixado)', 'הַדָּבָר', 'a palavra / a coisa'],
       ],
-      note: 'O artigo hebraico é a letra he (ה), prefixada. Duas palavras em sequência recebem apenas um artigo (o segundo fica recuado: הַבַּיִת וְהַשָּׁעָר).',
+      note: 'O artigo hebraico é o prefixo הַ־ (ha-), invariável em gênero e número. Em cadeia construta (“X de Y”), o artigo vai só no 2º termo (בֵּית הַמֶּלֶךְ “a casa do rei”); em termos coordenados com וְ, cada um recebe o seu (הַבַּיִת וְהַשָּׁעָר “a casa e o portão”).',
     },
   ],
   pronoun: [

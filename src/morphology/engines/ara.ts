@@ -911,6 +911,25 @@ const DERIVED: DerivedInfo[] = [
     name: 'أَفْعَلَ',
     sense: 'causativo da I (أَسْلَم “entregar” ← سلم “estar a salvo”)',
     build: (r1, r2, r3) => {
+      const isHamzaFirst = r1 === 'أ' || r1 === 'ء' || r1 === 'إ' || r1 === 'آ';
+      if (isHamzaFirst && isWeakFinal(r3)) {
+        return [
+          `آ${r2}${F}ى`,
+          `ي${D}ؤ${S}${r2}${I}ي`,
+          `آ${r2}${I}`,
+          `إ${I}ي${r2}${F}اء`,
+          `م${D}ؤ${S}${r2}ٍ`,
+        ];
+      }
+      if (isHamzaFirst) {
+        return [
+          `آ${r2}${F}${r3}${F}`,
+          `ي${D}ؤ${S}${r2}${I}${r3}${D}`,
+          `آ${r2}${I}${r3}${S}`,
+          `إ${I}ي${r2}${F}ا${r3}`,
+          `م${D}ؤ${S}${r2}${I}${r3}`,
+        ];
+      }
       if (isWeakFinal(r3)) {
         return [
           `أ${F}${r1}${S}${r2}${F}ى`,

@@ -48,6 +48,7 @@ describe('kor · existência e cópula', () => {
     const analysis = analyzeKoreanWord('입니다')!;
     expect(analysis.lemma).toBe('이다');
     expect(analysis.tables).toHaveLength(1);
+    expect(analysis.tables[0].note ?? '').not.toContain('*');
     const rows = Object.fromEntries(analysis.tables[0].rows.map((row) => [row[0], row]));
     expect(rows['presente formal'].slice(1)).toEqual(['입니다', 'imnida']);
     expect(rows.negativo.slice(1)).toEqual(['아니다', 'anida']);
