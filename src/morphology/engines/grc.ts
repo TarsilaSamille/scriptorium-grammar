@@ -2061,7 +2061,7 @@ function analyzeGreekWordImpl(
       notes: [...irr.notes, `Significado base: ${irr.label}.`],
     };
   }
-  const deponent = lemma.endsWith('ομαι');
+  const deponent = lemma.endsWith('ομαι') || lemma.endsWith('αμαι');
   const base = deponent ? lemma.slice(0, -4) : stripOmega(lemma);
   if (lemma.endsWith('ω') || deponent || lemma.endsWith('μι')) {
     if (lemma.endsWith('μι') && !deponent) {

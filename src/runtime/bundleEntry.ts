@@ -2,6 +2,7 @@
 // Contrato: zero DOM, zero fetch, zero localStorage, zero React.
 // Toda a comunicação é feita com strings JSON (idénticas dos lados Kotlin/TS).
 
+import pkg from '../../package.json';
 import {
   analyzeWithProperGate,
   loadMorphSync,
@@ -43,7 +44,7 @@ import {
 import { applyDataOverlay } from '../dataOverlay';
 import { installVerbLemmas as installVerbLemmasStore } from '../morphology/verbLemmas';
 
-const VERSION = '1.0.0';
+const VERSION = pkg.version;
 
 interface GrammarResolveInput {
   query: string;

@@ -6,6 +6,7 @@ import { RAW_PROPER_NOUNS } from '../src/morphology/properNouns';
 import { POS_CORRECTIONS } from '../src/morphology/resolve';
 import { RAW as GLOSS_RAW } from '../src/morphology/gloss/glossTable';
 import { RAW_GOVERNMENT } from '../src/morphology/government';
+import { PRIORITY_GLOSS } from '../src/morphology/gloss/priorityGloss';
 
 const out = new URL('../data/', import.meta.url);
 await import('node:fs/promises').then((fs) => fs.mkdir(out, { recursive: true }));
@@ -19,6 +20,7 @@ const files: Array<[string, unknown]> = [
   ['proper-nouns.json', RAW_PROPER_NOUNS],
   ['pos-corrections.json', POS_CORRECTIONS],
   ['gloss-overrides.json', GLOSS_RAW],
+  ['priority-gloss.json', PRIORITY_GLOSS],
   ['government.json', RAW_GOVERNMENT],
 ];
 
