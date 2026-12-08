@@ -752,7 +752,7 @@ function analyzeSpanishWordImpl(
         'Verbo (Logos) / "palavra" em Jo 1:1; também nome da classe de palavras. Plural: verbos.',
         ...n.notes,
       ],
-      gloss: 'verb',
+      gloss: 'verbo',
     };
   }
   if (word === 'repente') {
@@ -764,7 +764,7 @@ function analyzeSpanishWordImpl(
       conj: '—',
       tables: n.tables,
       notes: ['Substantivo masculino (ou locução adverbial "de repente" = subitamente).', ...n.notes],
-      gloss: 'suddenly (de repente)',
+      gloss: 'de repente; súbitamente',
     };
   }
   if (/^(todo|toda|todos|todas)$/.test(word)) {
