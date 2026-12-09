@@ -483,7 +483,7 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
   const subjStem = conj === 'are' ? stem + 'i' : stem + 'a';
   const subj =
     conj === 'are'
-      ? ['', '', '', 'amo', 'ate', 'ino'].map((en) => subjStem + en)
+      ? ['', '', '', 'amo', 'ate', 'no'].map((en) => subjStem + en)
       : ['a', 'a', 'a', 'mo', 'te', 'no'].map((en, i) => (i >= 3 ? stem + 'ia' : stem + 'a') + en);
   const impSubj = ['assi', 'assi', 'asse', 'assimo', 'aste', 'assero'].map((en) => stem + en);
   return [
