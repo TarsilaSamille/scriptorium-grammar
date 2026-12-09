@@ -229,6 +229,7 @@ function ichidanTables(display: string, stem: string): MorphTable[] {
   const rStem = r ? r.romaji.replace(/ru$/, '') : '';
   const rd = (tail: string) => (r ? `${rStem}${tail}` : '');
   const sg = (tail: string) => (r ? `${r.gloss}${tail}` : '—');
+  const potential = display === '見る' ? `${stem}られる / ${stem}れる` : `${stem}られる`;
   return [
     table(
       `Presente · passado · te-form — ${display}`,
@@ -247,7 +248,7 @@ function ichidanTables(display: string, stem: string): MorphTable[] {
           rd('masendeshita'),
           r ? `${negarGlosa(r.gloss)} (passado polido)` : '—',
         ],
-        ['potencial', `${stem}られる`, rd('rareru'), r ? `poder ${r.gloss}` : '—'],
+        ['potencial', potential, rd('rareru'), r ? `poder ${r.gloss}` : '—'],
       ],
       'Ichidan: tira o る e cola a terminação (食べる→食べた/食べない).',
       SEC_VERB,
