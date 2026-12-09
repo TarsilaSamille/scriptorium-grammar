@@ -2,6 +2,11 @@ import { describe, expect, it } from 'bun:test';
 import { analyzeSpanishWord } from './spa';
 
 describe('ES amar QA', () => {
+  it('mantém as glosas em espanhol para verbo e repente', () => {
+    expect(analyzeSpanishWord('verbo')?.gloss).toBe('verbo');
+    expect(analyzeSpanishWord('repente')?.gloss).toBe('de repente; súbitamente');
+  });
+
   it('amar permanece infinitivo verbal mesmo com POS incorreto', () => {
     for (const posHint of ['noun', 'adjective'] as const) {
       const analysis = analyzeSpanishWord('amar', { posHint });
