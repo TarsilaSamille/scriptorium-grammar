@@ -948,17 +948,17 @@
         "input": "الله",
         "expected": {
           "lemma": "الله",
-          "kindLabel": "Verbo (fraco/geminado — aproximado)",
-          "tablesCount": 3,
+          "kindLabel": "Substantivo",
+          "tablesCount": 0,
           "notesCount": 1,
-          "extra": "raiz: الل"
+          "extra": ""
         },
         "mobileDiff": {
           "lemma": "الله",
-          "kindLabel": "Verbo (fraco/geminado — aproximado)",
-          "tablesCount": 3,
+          "kindLabel": "Substantivo",
+          "tablesCount": 0,
           "notesCount": 1,
-          "extra": "raiz الل · tema الله"
+          "extra": "Nome próprio (alá/Deus em árabe)."
         }
       },
       {

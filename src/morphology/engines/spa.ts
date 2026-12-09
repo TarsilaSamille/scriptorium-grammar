@@ -769,7 +769,7 @@ function analyzeSpanishWordImpl(
   }
   // Nomes próprios e substantivos comuns que a heurística verbal poderia
   // classificar incorretamente como verbo (ERR-51: falsos positivos verbais).
-  const NOMINAL_EXCEPTIONS = new Set(['dios', 'caos', 'allah', 'alma', 'vida', 'mar', 'paz', 'guerra', 'tiempo', 'año', 'día', 'noche', 'mano', 'cosa', 'parte', 'grupo', 'gobierno', 'país', 'ciudad', 'casa', 'familia']);
+  const NOMINAL_EXCEPTIONS = new Set(['dios', 'caos', 'allah', 'alma', 'vida', 'mar', 'paz', 'guerra', 'tiempo', 'año', 'día', 'noche', 'mano', 'cosa', 'parte', 'grupo', 'gobierno', 'país', 'ciudad', 'casa', 'familia', 'mt']);
   if (NOMINAL_EXCEPTIONS.has(word)) {
     const n = nounTables(word);
     return {
@@ -834,7 +834,7 @@ function analyzeSpanishWordImpl(
     };
   }
   if (
-      /^(el|la|los|las|un|una|este|esta|estos|estas|ese|esa|esos|esas|aquel|aquella|aquellos|aquellas|mi|tu|su|mis|tus|sus|nuestro|nuestra|nuestros|nuestras|vuestro|vuestra|vuestros|vuestras|verbo|muy|más|menos|tan|algo|nada|siempre|nunca|ahora|conforme|además|asimismo|apenas|hoy|ayer|aquí|ahí|allí|donde|cuando|como|porque|pero|sino|aunque|si|que|de|en|con|por|para|sin|sobre|entre|hasta|desde)$/.test(
+      /^(el|la|los|las|un|una|este|esta|estos|estas|ese|esa|esos|esas|aquel|aquella|aquellos|aquellas|mi|tu|su|mis|tus|sus|nuestro|nuestra|nuestros|nuestras|vuestro|vuestra|vuestros|vuestras|verbo|muy|más|menos|tan|algo|nada|siempre|nunca|ahora|conforme|además|asimismo|apenas|hoy|ayer|aquí|ahí|allí|donde|cuando|como|porque|pero|sino|aunque|si|que|de|en|con|por|para|sin|sobre|entre|hasta|desde|pe)$/.test(
         word,
       )
     ) {

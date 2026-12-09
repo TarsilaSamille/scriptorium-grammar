@@ -1200,6 +1200,19 @@ export function analyzeArabicWord(
       gloss: 'Allah',
     };
   }
+  // Exceção nominal: Deus em árabe (الله / اللہ) deve ser nome próprio,
+  // não verbo — sem isso cai no fallback verbal (4 letras, sem ة).
+  if (/^(الله|اللہ)$/.test(word)) {
+    return {
+      lemma: word,
+      kind: 'noun',
+      stem: word,
+      root: '—',
+      tables: [],
+      notes: ['Nome próprio (alá/Deus em árabe).'],
+      gloss: 'Deus',
+    };
+  }
   // Sufixo de objeto colado (يُعْوِزُنِي): removido antes da detecção de raiz,
   // senão o ي final engana detectWeakType (naqis) e a forma IV some.
   const verbWord = word.replace(/(ونِي|وني|نِي|ني)$/u, '');
