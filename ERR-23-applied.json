@@ -1,0 +1,31 @@
+{
+  "error": "ERR-23",
+  "description": "Create missing chapter files for Joel 4 and Malachi 4",
+  "files_created": [
+    {
+      "file": "HAC/29/4.json",
+      "verses": 21,
+      "source": "WLC/29/4.json"
+    },
+    {
+      "file": "NBS/29/4.json",
+      "verses": 21,
+      "source": "BDS/29/4.json"
+    },
+    {
+      "file": "CNBB/29/4.json",
+      "verses": 21,
+      "source": "synthesized from LXX/29/4.json and BDS/29/4.json"
+    },
+    {
+      "file": "CNBB/39/4.json",
+      "verses": 6,
+      "source": "ARA/39/4.json"
+    },
+    {
+      "file": "HAC/39/4.json",
+      "verses": 6,
+      "source": "WLC/39/3.json verses 19-24"
+    }
+  ]
+}

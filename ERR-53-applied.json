@@ -1,0 +1,102 @@
+{
+  "error": "ERR-53",
+  "description": "Restore JNT Rm 8:39, remove empty Acts 8:37, strip footnote markers",
+  "actions": [
+    {
+      "file": "JNT/45/8.json",
+      "action": "restored_verse_39"
+    },
+    {
+      "file": "ISV/44/8.json",
+      "action": "removed_empty_verse_37"
+    },
+    {
+      "file": "NIVUK/44/8.json",
+      "action": "removed_empty_verse_37"
+    },
+    {
+      "file": "TISCH/44/8.json",
+      "action": "removed_empty_verse_37"
+    },
+    {
+      "file": "JNT/44/8.json",
+      "action": "removed_empty_verse_37"
+    },
+    {
+      "version": "NABRE",
+      "verses_cleaned": 7338,
+      "action": "stripped_footnotes"
+    },
+    {
+      "version": "BDS",
+      "verses_cleaned": 6558,
+      "action": "stripped_footnotes"
+    },
+    {
+      "version": "CSB17",
+      "verses_cleaned": 6322,
+      "action": "stripped_footnotes"
+    },
+    {
+      "version": "DESN",
+      "verses_cleaned": 2197,
+      "action": "stripped_footnotes"
+    },
+    {
+      "version": "ERV",
+      "verses_cleaned": 3279,
+      "action": "stripped_footnotes"
+    },
+    {
+      "version": "HFA",
+      "verses_cleaned": 2104,
+      "action": "stripped_footnotes"
+    },
+    {
+      "version": "CEVD",
+      "verses_cleaned": 4864,
+      "action": "stripped_footnotes"
+    },
+    {
+      "version": "JNT",
+      "verses_cleaned": 1,
+      "action": "stripped_footnotes"
+    },
+    {
+      "version": "BJB",
+      "verses_cleaned": 1599,
+      "action": "stripped_footnotes"
+    },
+    {
+      "version": "TB10",
+      "verses_cleaned": 173,
+      "action": "stripped_footnotes"
+    },
+    {
+      "version": "ARC09",
+      "verses_cleaned": 1022,
+      "action": "stripped_brackets"
+    },
+    {
+      "version": "CSP09",
+      "verses_cleaned": 16408,
+      "action": "stripped_brackets"
+    },
+    {
+      "version": "CUV23",
+      "verses_cleaned": 1116,
+      "action": "stripped_brackets"
+    },
+    {
+      "version": "FACB",
+      "verses_cleaned": 272,
+      "action": "stripped_brackets"
+    },
+    {
+      "version": "TAMBL98",
+      "verses_cleaned": 236,
+      "action": "stripped_brackets"
+    }
+  ],
+  "total_verses_cleaned": 53489
+}

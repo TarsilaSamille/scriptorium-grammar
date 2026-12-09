@@ -1,0 +1,66 @@
+{
+  "error": "ERR-56",
+  "description": "Fix stuck words, manifest issues (LXXE, DESN), remove soft hyphens",
+  "actions": [
+    {
+      "version": "LSB",
+      "verses_fixed": 9298,
+      "action": "fixed_stuck_words"
+    },
+    {
+      "version": "PDT",
+      "verses_fixed": 4113,
+      "action": "fixed_stuck_words"
+    },
+    {
+      "version": "MSG",
+      "verses_fixed": 18593,
+      "action": "fixed_stuck_words"
+    },
+    {
+      "version": "BJB",
+      "verses_fixed": 268,
+      "action": "fixed_stuck_words"
+    },
+    {
+      "version": "NABRE",
+      "verses_fixed": 11441,
+      "action": "fixed_stuck_words"
+    },
+    {
+      "version": "LBLA",
+      "verses_fixed": 2244,
+      "action": "fixed_stuck_words"
+    },
+    {
+      "version": "TB10",
+      "verses_fixed": 1031,
+      "action": "fixed_stuck_words"
+    },
+    {
+      "file": "bolls-index.json",
+      "action": "fixed_LXXE_testament",
+      "old": "both",
+      "new": "OT"
+    },
+    {
+      "file": "bolls-index.json",
+      "action": "added_DESN_holes"
+    },
+    {
+      "action": "removed_soft_hyphens",
+      "count": 203,
+      "versions": [
+        "DESN",
+        "RV2004",
+        "ALM21",
+        "HOM",
+        "NVT",
+        "AUV",
+        "KJA"
+      ]
+    }
+  ],
+  "total_verses_fixed": 46988,
+  "soft_hyphens_removed": 203
+}

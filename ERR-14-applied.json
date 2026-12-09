@@ -1,0 +1,24 @@
+{
+  "error": "ERR-14",
+  "description": "Replace lematized LXX chapters with inflected Greek (Rahlfs/OpenLXX)",
+  "chapters_fixed": [
+    {"book": 15, "chapter": 10, "verses_fixed": 44, "openlxx_source": "2esd ch 10"},
+    {"book": 17, "chapter": 10, "verses_fixed": 14, "openlxx_source": "esth ch 10"},
+    {"book": 21, "chapter": 10, "verses_fixed": 20, "openlxx_source": "eccl ch 10"},
+    {"book": 21, "chapter": 11, "verses_fixed": 10, "openlxx_source": "eccl ch 11"},
+    {"book": 21, "chapter": 12, "verses_fixed": 14, "openlxx_source": "eccl ch 12"},
+    {"book": 27, "chapter": 10, "verses_fixed": 21, "openlxx_source": "dan ch 10"},
+    {"book": 27, "chapter": 11, "verses_fixed": 45, "openlxx_source": "dan ch 11"},
+    {"book": 27, "chapter": 12, "verses_fixed": 13, "openlxx_source": "dan ch 12"},
+    {"book": 38, "chapter": 5, "verses_fixed": 11, "openlxx_source": "zech ch 5"},
+    {"book": 38, "chapter": 6, "verses_fixed": 15, "openlxx_source": "zech ch 6"},
+    {"book": 38, "chapter": 7, "verses_fixed": 14, "openlxx_source": "zech ch 7"},
+    {"book": 38, "chapter": 8, "verses_fixed": 23, "openlxx_source": "zech ch 8"},
+    {"book": 38, "chapter": 9, "verses_fixed": 17, "openlxx_source": "zech ch 9"},
+    {"book": 38, "chapter": 10, "verses_fixed": 12, "openlxx_source": "zech ch 10"},
+    {"book": 38, "chapter": 11, "verses_fixed": 17, "openlxx_source": "zech ch 11"},
+    {"book": 38, "chapter": 12, "verses_fixed": 14, "openlxx_source": "zech ch 12"},
+    {"book": 38, "chapter": 13, "verses_fixed": 9, "openlxx_source": "zech ch 13"},
+    {"book": 38, "chapter": 14, "verses_fixed": 21, "openlxx_source": "zech ch 14"}
+  ]
+}
