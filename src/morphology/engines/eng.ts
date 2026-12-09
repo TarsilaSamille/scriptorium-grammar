@@ -1614,6 +1614,19 @@ const LEXICALIZED_ING_NOUNS = new Set([
       conj: '—',
     });
   }
+  // Nomes comuns que caíam como verbos (ERR-51: falsos positivos verbais).
+  const EN_NOMINAL_EXCEPTIONS = new Set(['thing']);
+  if (EN_NOMINAL_EXCEPTIONS.has(word)) {
+    const n = nounTables(word);
+    return {
+      lemma: word,
+      kind: 'noun',
+      stem: word,
+      conj: '—',
+      tables: n.tables,
+      notes: ['Common noun — nominal exception to avoid incorrect verb classification.', ...n.notes],
+    };
+  }
   // advérbio em -ly → advérbio invariável com base restaurada (verily → very, nunca *veri)
   if (word.endsWith('ly') && word.length > 4) {
     const base = adverbBaseOf(word);

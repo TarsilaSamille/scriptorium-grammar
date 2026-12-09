@@ -637,6 +637,19 @@ export function analyzeRussianWord(input: string): RussianAnalysis | null {
       conj: '—',
     });
   }
+  // Nomes comuns que caíam como verbos (ERR-51: falsos positivos verbais).
+  const RU_NOMINAL_EXCEPTIONS = new Set(['мать', 'дочь']);
+  if (RU_NOMINAL_EXCEPTIONS.has(word)) {
+    const n = nounTables(word);
+    return {
+      lemma: word,
+      kind: 'noun',
+      stem: word,
+      conj: '—',
+      tables: n.tables,
+      notes: ['Substantivo comum — exceção nominal para evitar classificação verbal incorreta.', ...n.notes],
+    };
+  }
   // Formas flexionadas de verbos irregulares em FULL (ex.: было, был, была, были → быть)
   if (/^(был|была|было|были|буду|будешь|будет|будем|будете|будут|есть|суть)$/.test(word)) {
     const base = analyzeRussianWord('быть');

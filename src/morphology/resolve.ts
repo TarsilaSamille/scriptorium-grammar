@@ -289,12 +289,11 @@ export function tagToClass(lang: string, tag?: string, word?: string): WordClass
     if (EN_ADVERBS.has(w)) return 'adverb';
     if (ADJECTIVES.has(w)) return 'adjective';
   }
-  // Partículas coreanas (ex.: 에게, 에, 로) estão na lista de classes fechadas
-  // como 'particle'; mapeamos para 'preposition' para consistência com o resto
-  // do app (o popup usa 'preposition' para essas palavras).
+  // Partículas coreanas (ex.: 에게, 에, 로) são partículas — mantêm como 'particle'
+  // em vez de serem remapeadas para 'preposition' (ERR-51).
   const surface = (word ?? '').trim().toLowerCase();
   const fechada = closedClassOf(lang as LangTab, surface);
-  if (fechada === 'particle') return 'preposition';
+  if (fechada === 'particle') return 'particle';
   const fromTag = classFromTag(t);
   return fromTag;
 }
