@@ -311,3 +311,47 @@ describe('Corretude das tabelas nos 15 idiomas', () => {
     expect(untranslated).toEqual([]);
   });
 });
+
+describe('ERR-51 — falsos positivos verbais (substantivos comuns classificados como verbo)', () => {
+  it('EN thing/things são substantivo, não verbo (exceção nominal antes da flexão -ing/-s)', () => {
+    const en = loadMorphSync('en');
+    expect(en.analyze('thing')?.kindId).toBe('noun');
+    expect(en.analyze('thing')?.lemma).toBe('thing');
+    expect(en.analyze('things')?.kindId).toBe('noun');
+    expect(en.analyze('things')?.lemma).toBe('thing');
+    // Ambiguidade legítima preservada: work/love continuam aceitando leitura verbal.
+    expect(en.analyze('work')?.kindId).toBe('verb');
+    expect(en.analyze('love')?.kindId).toBe('verb');
+  });
+  it('RU мать/дочь são substantivo, não verbo (exceção nominal antes do infinitivo -ать)', () => {
+    const ru = loadMorphSync('ru');
+    expect(ru.analyze('мать')?.kindId).toBe('noun');
+    expect(ru.analyze('дочь')?.kindId).toBe('noun');
+    expect(ru.analyze('рука')?.kindId).toBe('noun');
+  });
+  it('FR titre/oeuvre são substantivo, não verbo (exceção nominal -re)', () => {
+    const fr = loadMorphSync('fr');
+    expect(fr.analyze('titre')?.kindId).toBe('noun');
+    expect(fr.analyze('oeuvre')?.kindId).toBe('noun');
+    expect(fr.analyze('père')?.kindId).toBe('noun');
+  });
+});
+
+describe('ERR-44 — Deus é substantivo/nome próprio, nunca verbo', () => {
+  it('ES dios/Dios e AR الله são substantivo (não caem em paradigma verbal)', () => {
+    const es = loadMorphSync('es');
+    expect(es.analyze('dios')?.kindId).toBe('noun');
+    expect(es.analyze('Dios')?.kindId).toBe('noun');
+    const ar = loadMorphSync('ar');
+    expect(ar.analyze('الله')?.kindId).toBe('noun');
+    expect(ar.analyze('الله')?.tables).toEqual([]);
+  });
+});
+
+describe('ERR-61 — conjugação italiana (somente este subproblema)', () => {
+  it('IT amare: presente do indicativo começa em "amo" (não "amino")', () => {
+    const it = loadMorphSync('it');
+    const pres = it.analyze('amare')?.tables.find((t) => t.caption.startsWith('Presente —'))!;
+    expect(pres.rows[0].slice(1)).toEqual(['amo', 'ami', 'ama', 'amiamo', 'amate', 'amano']);
+  });
+});

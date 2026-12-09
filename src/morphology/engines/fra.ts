@@ -668,7 +668,7 @@ export function analyzeFrenchWord(input: string): FrenchAnalysis | null {
     };
   }
   // Nomes comuns que terminam em -re e não são verbos (ERR-51: falsos positivos verbais).
-  const FR_NOMINAL_EXCEPTIONS = new Set(['père', 'mère', 'terre']);
+  const FR_NOMINAL_EXCEPTIONS = new Set(['père', 'mère', 'terre', 'titre', 'oeuvre']);
   if (FR_NOMINAL_EXCEPTIONS.has(word)) {
     const n = nounTables(word);
     return {

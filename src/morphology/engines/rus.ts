@@ -613,6 +613,21 @@ export function analyzeRussianWord(input: string): RussianAnalysis | null {
       gloss: 'pessoa; ser humano',
     };
   }
+  // Nomes comuns que caíam como verbos (ERR-51: falsos positivos verbais).
+  // Deve ficar ANTES da detecção de infinitivo em -ать, senão "мать" e
+  // "дочь" (substantivos) são classificados como verbos pelo sufixo -ать.
+  const RU_NOMINAL_EXCEPTIONS = new Set(['мать', 'дочь']);
+  if (RU_NOMINAL_EXCEPTIONS.has(word)) {
+    const n = nounTables(word);
+    return {
+      lemma: word,
+      kind: 'noun',
+      stem: word,
+      conj: '—',
+      tables: n.tables,
+      notes: ['Substantivo comum — exceção nominal para evitar classificação verbal incorreta.', ...n.notes],
+    };
+  }
   if (/^(.*?)(ать|ять|еть|ить|ти|чь|сти)$/.test(word)) {
     const v = verbTables(word, word);
     const pair = russianPairNote(word);
@@ -636,19 +651,6 @@ export function analyzeRussianWord(input: string): RussianAnalysis | null {
       note: 'Palavra invariável ou pronome (declinação pronominal à parte).',
       conj: '—',
     });
-  }
-  // Nomes comuns que caíam como verbos (ERR-51: falsos positivos verbais).
-  const RU_NOMINAL_EXCEPTIONS = new Set(['мать', 'дочь']);
-  if (RU_NOMINAL_EXCEPTIONS.has(word)) {
-    const n = nounTables(word);
-    return {
-      lemma: word,
-      kind: 'noun',
-      stem: word,
-      conj: '—',
-      tables: n.tables,
-      notes: ['Substantivo comum — exceção nominal para evitar classificação verbal incorreta.', ...n.notes],
-    };
   }
   // Formas flexionadas de verbos irregulares em FULL (ex.: было, был, была, были → быть)
   if (/^(был|была|было|были|буду|будешь|будет|будем|будете|будут|есть|суть)$/.test(word)) {

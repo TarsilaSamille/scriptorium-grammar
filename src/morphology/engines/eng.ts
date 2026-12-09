@@ -1487,6 +1487,26 @@ const LEXICALIZED_ING_NOUNS = new Set([
       notes: ['Pronome indefinido invariável (sem pluralização nem conjugação verbal).'],
     };
   }
+  // Nomes comuns que caíam como verbos (ERR-51: falsos positivos verbais).
+  // Deve ficar ANTES da detecção de flexão verbal (-ed/-ing/-s), senão "thing"
+  // (e seu plural "things") vira verbo base ("th"/"thing") pelo sufixo -ing/-s.
+  const EN_NOMINAL_EXCEPTIONS = new Set(['thing']);
+  const enNominal = EN_NOMINAL_EXCEPTIONS.has(word)
+    ? word
+    : word.endsWith('s') && EN_NOMINAL_EXCEPTIONS.has(word.slice(0, -1))
+      ? word.slice(0, -1)
+      : null;
+  if (enNominal) {
+    const n = nounTables(enNominal);
+    return {
+      lemma: enNominal,
+      kind: 'noun',
+      stem: enNominal,
+      conj: '—',
+      tables: n.tables,
+      notes: ['Common noun — nominal exception to avoid incorrect verb classification.', ...n.notes],
+    };
+  }
   // forma flexionada regular (-ed/-ing/-es/-s) → verbo base (autoverificado:
   // escolhe o candidato cuja conjugação regenera a forma digitada)
   const flexM = word.match(/^(.*?)(ed|ing)$/);
@@ -1613,19 +1633,6 @@ const LEXICALIZED_ING_NOUNS = new Set([
       note: 'Palavra invariável (artigo, conjunção, preposição, advérbio).',
       conj: '—',
     });
-  }
-  // Nomes comuns que caíam como verbos (ERR-51: falsos positivos verbais).
-  const EN_NOMINAL_EXCEPTIONS = new Set(['thing']);
-  if (EN_NOMINAL_EXCEPTIONS.has(word)) {
-    const n = nounTables(word);
-    return {
-      lemma: word,
-      kind: 'noun',
-      stem: word,
-      conj: '—',
-      tables: n.tables,
-      notes: ['Common noun — nominal exception to avoid incorrect verb classification.', ...n.notes],
-    };
   }
   // advérbio em -ly → advérbio invariável com base restaurada (verily → very, nunca *veri)
   if (word.endsWith('ly') && word.length > 4) {
