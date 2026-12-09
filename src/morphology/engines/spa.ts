@@ -781,7 +781,6 @@ function analyzeSpanishWordImpl(
       notes: ['Substantivo comum — exceção nominal para evitar classificação verbal incorreta.', ...n.notes],
     };
   }
-   }
   if (/^(todo|toda|todos|todas)$/.test(word)) {
     return {
       lemma: 'todo',
