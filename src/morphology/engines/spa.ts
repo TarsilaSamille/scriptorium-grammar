@@ -767,6 +767,21 @@ function analyzeSpanishWordImpl(
       gloss: 'de repente; súbitamente',
     };
   }
+  // Nomes próprios e substantivos comuns que a heurística verbal poderia
+  // classificar incorretamente como verbo (ERR-51: falsos positivos verbais).
+  const NOMINAL_EXCEPTIONS = new Set(['dios', 'caos', 'alma', 'vida', 'mar', 'paz', 'guerra', 'tiempo', 'año', 'día', 'noche', 'mano', 'cosa', 'parte', 'grupo', 'gobierno', 'país', 'ciudad', 'casa', 'familia']);
+  if (NOMINAL_EXCEPTIONS.has(word)) {
+    const n = nounTables(word);
+    return {
+      lemma: word,
+      kind: 'noun',
+      stem: word,
+      conj: '—',
+      tables: n.tables,
+      notes: ['Substantivo comum — exceção nominal para evitar classificação verbal incorreta.', ...n.notes],
+    };
+  }
+   }
   if (/^(todo|toda|todos|todas)$/.test(word)) {
     return {
       lemma: 'todo',

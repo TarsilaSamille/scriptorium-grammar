@@ -428,6 +428,10 @@ function classifyAsVerb(base: string): {
           : undefined,
       };
     }
+    // Kanji + る verbs where the preceding char is kanji (not kana): check known ichidan list
+    if (Object.prototype.hasOwnProperty.call(JA_ICHIDAN_READING, base)) {
+      return { kind: 'verb-ichidan', stem };
+    }
     return { kind: 'verb-godan', stem, last };
   }
   return { kind: 'verb-godan', stem, last };
