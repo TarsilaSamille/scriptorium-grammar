@@ -667,6 +667,19 @@ export function analyzeFrenchWord(input: string): FrenchAnalysis | null {
       notes: FULL[word].notes,
     };
   }
+  // Nomes comuns que terminam em -re e não são verbos (ERR-51: falsos positivos verbais).
+  const FR_NOMINAL_EXCEPTIONS = new Set(['père', 'mère', 'terre']);
+  if (FR_NOMINAL_EXCEPTIONS.has(word)) {
+    const n = nounTables(word);
+    return {
+      lemma: word,
+      kind: 'noun',
+      stem: word,
+      conj: '—',
+      tables: n.tables,
+      notes: ['Substantivo comum — exceção nominal para evitar classificação verbal incorreta.', ...n.notes],
+    };
+  }
   const m = word.match(/^(.*?)(er|ir|re)$/);
   if (m && m[1].length >= 1) {
     const [, stem, conj] = m;

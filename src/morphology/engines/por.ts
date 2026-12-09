@@ -1089,6 +1089,19 @@ export function analyzePortugueseWord(
       };
     }
   }
+  // Nomes comuns que terminam em -r e não são verbos (ERR-51: falsos positivos verbais).
+  const PT_NOMINAL_EXCEPTIONS = new Set(['mar', 'mulher']);
+  if (PT_NOMINAL_EXCEPTIONS.has(word)) {
+    const n = nounTables(word);
+    return {
+      lemma: word,
+      kind: 'noun',
+      stem: word,
+      conj: '—',
+      tables: n.tables,
+      notes: ['Substantivo comum — exceção nominal para evitar classificação verbal incorreta.', ...n.notes],
+    };
+  }
   const m = word.match(/^(.*?)(ar|er|ir|or|ôr)$/);
   if (m && m[1].length >= 1 && (m[2] !== 'or' || STEM[word])) {
     const stem = m[1];
