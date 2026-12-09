@@ -1186,6 +1186,20 @@ export function analyzeArabicWord(
 ): ArabicAnalysis | null {
   const word = input.trim();
   if (!word || !/[ء-غف-ي]/.test(word)) return null;
+  // Exceção nominal: ' Allah' (com al- prefix) deve ser classificado como nome,
+  // não verbo, antes das heurísticas verbais subsequentes.
+  const normalized = word.replace(/^ال/, '');
+  if (normalized.toLowerCase() === 'allah' || normalized.toLowerCase() === 'god') {
+    return {
+      lemma: word,
+      kind: 'noun',
+      stem: normalized,
+      root: '—',
+      tables: [],
+      notes: ['Proper noun (Islamic deity).'],
+      gloss: 'Allah',
+    };
+  }
   // Sufixo de objeto colado (يُعْوِزُنِي): removido antes da detecção de raiz,
   // senão o ي final engana detectWeakType (naqis) e a forma IV some.
   const verbWord = word.replace(/(ونِي|وني|نِي|ني)$/u, '');

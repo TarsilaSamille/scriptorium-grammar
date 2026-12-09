@@ -769,7 +769,7 @@ function analyzeSpanishWordImpl(
   }
   // Nomes próprios e substantivos comuns que a heurística verbal poderia
   // classificar incorretamente como verbo (ERR-51: falsos positivos verbais).
-  const NOMINAL_EXCEPTIONS = new Set(['dios', 'caos', 'alma', 'vida', 'mar', 'paz', 'guerra', 'tiempo', 'año', 'día', 'noche', 'mano', 'cosa', 'parte', 'grupo', 'gobierno', 'país', 'ciudad', 'casa', 'familia']);
+  const NOMINAL_EXCEPTIONS = new Set(['dios', 'caos', 'allah', 'alma', 'vida', 'mar', 'paz', 'guerra', 'tiempo', 'año', 'día', 'noche', 'mano', 'cosa', 'parte', 'grupo', 'gobierno', 'país', 'ciudad', 'casa', 'familia']);
   if (NOMINAL_EXCEPTIONS.has(word)) {
     const n = nounTables(word);
     return {
