@@ -490,10 +490,11 @@ export const ADAPTER_FACTORIES = {
         const a = m.analyzeKoreanWord(lemma, { posHint: opts.posHint });
         if (!a) return null;
         const kindStr: string = a.kind ?? '';
+        const kindLabel = (m.KOREAN_KIND_LABEL as Record<string, string>)[kindStr] ?? '';
         return norm(
           a.lemma,
           kindStr,
-          m.KOREAN_KIND_LABEL[kindStr] ?? '',
+          kindLabel,
           a.tables,
           a.notes ?? [],
           '',
