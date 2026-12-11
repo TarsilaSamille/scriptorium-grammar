@@ -485,13 +485,14 @@ export const ADAPTER_FACTORIES = {
   },
   ko: (m: typeof import('./engines/kor')): MorphAdapter => {
     return {
-      analyze: (lemma) => {
-        const a = m.analyzeKoreanWord(lemma);
+      analyze: (lemma, stemOrOpts) => {
+        const opts = toAnalyzeOpts(stemOrOpts);
+        const a = m.analyzeKoreanWord(lemma, { posHint: opts.posHint });
         if (!a) return null;
         return norm(
           a.lemma,
           a.kind,
-          m.KOREAN_KIND_LABEL[a.kind],
+          m.KOREAN_KIND_LABEL[a.kind] ?? '',
           a.tables,
           a.notes ?? [],
           '',
@@ -504,7 +505,7 @@ export const ADAPTER_FACTORIES = {
       // Expõe isso para que a busca reversa (`buildLemmaOptions` / `analyzeWithProperGate`)
       // funcione para ko como para as outras línguas.
       lemmaOfForm: (form) => {
-        const a = m.analyzeKoreanWord(form);
+        const a = m.analyzeKoreanWord(form, { posHint: 'verb' });
         if (!a || a.lemma === form) return [];
         return [a.lemma];
       },
