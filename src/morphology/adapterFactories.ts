@@ -491,7 +491,7 @@ export const ADAPTER_FACTORIES = {
         if (!a) return null;
         return norm(
           a.lemma,
-          a.kind,
+          a.kind ?? '',
           m.KOREAN_KIND_LABEL[a.kind] ?? '',
           a.tables,
           a.notes ?? [],
