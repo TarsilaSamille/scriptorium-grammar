@@ -485,9 +485,8 @@ export const ADAPTER_FACTORIES = {
   },
   ko: (m: typeof import('./engines/kor')): MorphAdapter => {
     return {
-      analyze: (lemma, stemOrOpts) => {
-        const opts = toAnalyzeOpts(stemOrOpts);
-        const a = m.analyzeKoreanWord(lemma, { posHint: opts.posHint });
+      analyze: (lemma) => {
+        const a = m.analyzeKoreanWord(lemma);
         if (!a) return null;
         return norm(
           a.lemma,
