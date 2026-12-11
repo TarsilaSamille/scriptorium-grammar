@@ -588,7 +588,7 @@ export function analyzeIndonesianWord(
   // 2a) raízes adjetivais (gelap = "escuro") não são substantivo: não têm
   // plural por reduplicação nem possessivos. O substantivo é o derivado
   // ke-…-an (kegelapan = "escuridão"), com verbete próprio.
-  const isAdj = w === 'gelap' || opts?.posHint === 'adjective' || COMMON_ROOTS.has(w);
+  const isAdj = w === 'gelap' || opts?.posHint === 'adjective' || (COMMON_ROOTS.has(w) && !NON_ADJECTIVE_ROOTS.has(w) && w !== 'baik');
   if (isAdj) {
     return {
       lemma: w,

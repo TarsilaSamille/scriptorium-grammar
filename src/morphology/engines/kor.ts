@@ -303,7 +303,7 @@ function existencialAnalysis(word: string, lemma: '있다' | '없다'): KoreanAn
   };
 }
 
-export function analyzeKoreanWord(input: string): KoreanAnalysis | null {
+export function analyzeKoreanWord(input: string, opts?: { posHint?: string }): KoreanAnalysis | null {
   const word = (input || '').trim();
   if (!word) return null;
   const blocos = Array.from(word).filter((ch) => !isPunct(ch));
@@ -441,6 +441,8 @@ export function analyzeKoreanWord(input: string): KoreanAnalysis | null {
     const forms = KO_SURFACE_FORMS[word] ?? [word];
     const lemma = KO_DICT_LEMMA[word] ?? word;
     const kind: KoreanKind =
+      opts?.posHint === 'adjective' ? 'adjective' :
+      opts?.posHint === 'verb' ? 'verb' :
       word === '푸르' ? 'adjective' : word === '인도' ? 'verb' : 'noun';
     // O verbete guarda só a raiz (푸르, 인도). Reanalisar a forma -다 traz a
     // conjugação para o índice, que antes mostrava apenas Formas e Blocos.
@@ -627,9 +629,10 @@ export function analyzeKoreanWord(input: string): KoreanAnalysis | null {
     // M2-BUG-07: 믿다 tem paradigma como 사랑하다. Não usar /다$/ genérico:
     // substantivos como 바다 virariam verbos com conjugação inexistente.
     const KO_VERBS_WITH_PARADIGM = new Set(['입다', '믿다']);
+    const finalKind = opts?.posHint === 'adjective' ? 'adjective' : opts?.posHint === 'verb' ? 'verb' : (KO_ADJ.has(lemmaFinal) ? 'adjective' : 'verb');
     return {
       lemma: lemmaFinal,
-      kind: KO_ADJ.has(lemmaFinal) ? 'adjective' : 'verb',
+      kind: finalKind,
       tables: [
         table(
           `Verbo — ${word}`,
@@ -669,9 +672,10 @@ export function analyzeKoreanWord(input: string): KoreanAnalysis | null {
   }
 
   const silabas = romanizaPorBloco(hangul.join(''));
+  const finalKind = opts?.posHint === 'adjective' ? 'adjective' : opts?.posHint === 'verb' ? 'verb' : 'word';
   return {
     lemma: word,
-    kind: 'word',
+    kind: finalKind,
     tables: [
       table(
         `Blocos — ${word}`,
