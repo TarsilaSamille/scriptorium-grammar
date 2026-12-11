@@ -590,15 +590,15 @@ export function analyzeIndonesianWord(
   // ke-…-an (kegelapan = "escuridão"), com verbete próprio.
   if (
     w === 'gelap' ||
-    (opts?.posHint === 'adjective' && COMMON_ROOTS.has(w))
+    opts?.posHint === 'adjective' || COMMON_ROOTS.has(w)
   ) {
     return {
       lemma: w,
-      kind: 'adjective',
+      kind: isAdj ? 'adjective' : 'noun',
       stem: w,
-      tables: adjectiveTables(w),
+      tables: isAdj ? adjectiveTables(w) : nounTables(w),
       notes: [
-        'Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural *gelap-gelap nem possessivos — o substantivo é kegelapan.',
+        'Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.',
       ],
     };
   }
