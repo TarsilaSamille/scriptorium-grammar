@@ -438,11 +438,51 @@ function classifyAsVerb(base: string): {
   return { kind: 'verb-godan', stem, last };
 }
 
-export function analyzeJapaneseWord(input: string): JapaneseAnalysis | null {
+export function analyzeJapaneseWord(input: string, opts?: { posHint?: string | null }): JapaneseAnalysis | null {
   const word = (input || '')
     .trim()
     .replace(/^[。、！？「」『』（）,.!?;:\s]+|[。、！？「」『』（）,.!?;:\s]+$/g, '');
   if (!word) return null;
+  const hint = opts?.posHint;
+  // Se posHint for verb, priorizar classificação verbal
+  if (hint === 'verb') {
+    // Tente classificar como verbo primeiro
+    const direct = classifyAsVerb(word);
+    if (direct) {
+      if (direct.kind === 'verb-irregular') {
+        const isSuru = direct.stem.endsWith('する') || direct.stem === 'する';
+        return {
+          lemma: word,
+          kind: 'verb-irregular',
+          tables: isSuru ? SURU_TABLES(word) : KURU_TABLES,
+          notes: isSuru && word !== 'する'
+            ? [`Composto de する (“${word.replace(/する$/, '')}” + する).`]
+            : [],
+        };
+      }
+      if (direct.kind === 'verb-ichidan') {
+        return {
+          lemma: word,
+          kind: 'verb-ichidan',
+          tables: ichidanTables(word, direct.stem),
+          notes: direct.note ? [direct.note] : [],
+        };
+      }
+      return {
+        lemma: word,
+        kind: 'verb-godan',
+        tables: godanTables(word, direct.stem, direct.last!),
+        notes: direct.note ? [direct.note] : [],
+      };
+    }
+  }
+  // Se posHint for adjective, priorizar classificação adjetiva
+  if (hint === 'adjective') {
+    if (word.endsWith('い') && word.length >= 2 && isKanaEnd(word)) {
+      const stem = word.slice(0, -1);
+      return { lemma: word, kind: 'adjective-i', tables: adjTables(word, stem), notes: [] };
+    }
+  }
   // Formas bíblicas fora de João 1 (Mateus 5) que a desflexão geral não alcança.
   // Antes de classifyAsVerb: 乏しく termina em く e seria lido como verbo godan.
   const JP_SURFACE: Record<string, string> = {

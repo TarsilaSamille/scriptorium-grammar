@@ -303,7 +303,7 @@ function existencialAnalysis(word: string, lemma: '있다' | '없다'): KoreanAn
   };
 }
 
-export function analyzeKoreanWord(input: string, opts?: { posHint?: string }): KoreanAnalysis | null {
+export function analyzeKoreanWord(input: string, opts?: { posHint?: string | null }): KoreanAnalysis | null {
   const word = (input || '').trim();
   if (!word) return null;
   const blocos = Array.from(word).filter((ch) => !isPunct(ch));

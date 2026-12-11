@@ -462,8 +462,9 @@ export const ADAPTER_FACTORIES = {
   },
   ja: (m: typeof import('./engines/jpn')): MorphAdapter => {
     return {
-      analyze: (lemma) => {
-        const a = m.analyzeJapaneseWord(lemma);
+      analyze: (lemma, stemOrOpts) => {
+        const opts = toAnalyzeOpts(stemOrOpts);
+        const a = m.analyzeJapaneseWord(lemma, { posHint: opts.posHint });
         if (!a) return null;
         return norm(
           a.lemma,
