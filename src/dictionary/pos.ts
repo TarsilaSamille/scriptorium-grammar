@@ -150,16 +150,18 @@ function normalizePosPart(part: string): string | undefined {
 }
 
 /**
- * Tag primária de um verbete: a classe lexical de maior prioridade entre os
- * morfemas ligados por `+` (clíticos) ou `/` (alternativas). Devolve todas as
- * tags em `splitPosTags` para exibição; aqui só a classe dominante interessa.
+ * Tag primária de um verbete. Alternativas ligadas por `/` são opções
+ * declaradas à mão: vence a primeira (ex.: `ADP/ADV` → `ADP`). Dentro de
+ * cada alternativa, morfemas ligados por `+` são clíticos e vence a classe
+ * lexical de maior prioridade (ex.: `CCONJ+VERB` → `VERB`).
  */
 export function primaryPosTag(pos?: string): string | undefined {
   if (!pos) return undefined;
   const trimmed = pos.trim();
   if (!trimmed) return undefined;
-  const parts = trimmed.split(/\s*[+/]\s*/).map((p) => p.trim()).filter(Boolean);
-  if (parts.length < 2) return normalizePosPart(trimmed);
+  const firstAlt = trimmed.split(/\s*\/\s*/)[0]?.trim() || trimmed;
+  const parts = firstAlt.split(/\s*\+\s*/).map((p) => p.trim()).filter(Boolean);
+  if (parts.length < 2) return normalizePosPart(firstAlt);
   const tags = parts.map(normalizePosPart).filter((t): t is string => Boolean(t));
   let best: string | undefined;
   let bestRank = Number.POSITIVE_INFINITY;
