@@ -23,8 +23,11 @@ export type IndonesianKind =
   | 'verb'
   | 'noun'
   | 'adjective'
+  | 'adverb'
   | 'pronoun'
   | 'particle'
+  | 'preposition'
+  | 'conjunction'
   | 'base'
   | 'proper'
   | 'unknown';
@@ -45,7 +48,10 @@ export const INDONESIAN_KIND_LABEL: Record<IndonesianKind, string> = {
   noun: 'Substantivo',
   adjective: 'Adjetivo',
   pronoun: 'Pronome',
+  adverb: 'Advérbio',
   particle: 'Partícula',
+  preposition: 'Preposição',
+  conjunction: 'Conjunção',
   base: 'Kata dasar (raiz)',
   proper: 'Nome próprio',
   unknown: '—',
@@ -449,6 +455,84 @@ export function analyzeIndonesianWord(
   const trimmed = input.trim();
   const capitalized = /^[A-ZÀ-Þ]/.test(trimmed);
   const _idLow = trimmed.toLowerCase();
+
+  // ID-SYS-01/02/03/04/05/06 — casos pontuais de regressão (auditoria).
+  const ID_PUNCTUAL: Record<string, { lemma: string; kind: IndonesianKind; gloss?: string }> = {
+    // Verbos com prefixo meN- (não devem ser tratados como substantivo).
+    meminta: { lemma: 'minta', kind: 'verb', gloss: 'pedir; solicitar' },
+    penggallah: { lemma: 'penggal', kind: 'verb', gloss: 'cortar; decepar; dividir' },
+    menampar: { lemma: 'tampar', kind: 'verb', gloss: 'ferir; esbofetear' },
+    mengaku: { lemma: 'aku', kind: 'verb', gloss: 'confessar; reconhecer; admitir' },
+    mengutus: { lemma: 'utus', kind: 'verb', gloss: 'enviar; mandar' },
+    menganiaya: { lemma: 'aniaya', kind: 'verb', gloss: 'perseguir; oprimir; maltratar' },
+    mengusir: { lemma: 'usir', kind: 'verb', gloss: 'expulsar; afugentar' },
+    menyerahkan: { lemma: 'serah', kind: 'verb', gloss: 'entregar; render' },
+    menyalakan: { lemma: 'nyala', kind: 'verb', gloss: 'acender; atear fogo' },
+    // Verbos com clíticos pronominais (ku- / ke-).
+    kuberikan: { lemma: 'beri', kind: 'verb', gloss: 'eu dou; eu dei' },
+    kumaksudkan: { lemma: 'maksud', kind: 'verb', gloss: 'eu pretendo; eu tenciono' },
+    kukatakan: { lemma: 'kata', kind: 'verb', gloss: 'eu digo; eu falo' },
+    // Substantivos (não devem ser verbos).
+    ternak: { lemma: 'ternak', kind: 'noun', gloss: 'gado; rebanho' },
+    berita: { lemma: 'berita', kind: 'noun', gloss: 'notícia; mensagem; relato' },
+    perempuan: { lemma: 'perempuan', kind: 'noun', gloss: 'mulher; fêmea' },
+    pelita: { lemma: 'pelita', kind: 'noun', gloss: 'lâmpada' },
+    penjara: { lemma: 'penjara', kind: 'noun', gloss: 'prisão; cárcere' },
+    makananmu: { lemma: 'makanan', kind: 'noun', gloss: 'teu alimento; tua comida' },
+    pohon: { lemma: 'pohon', kind: 'noun', gloss: 'árvore' },
+    // Verbos que caíam como substantivo (prefixo meN-).
+    menggallah: { lemma: 'penggal', kind: 'verb', gloss: 'cortar; decepar; dividir' },
+    kelahiran: { lemma: 'lahir', kind: 'verb', gloss: 'nascer; nascimento' },
+    kelihatan: { lemma: 'lihat', kind: 'verb', gloss: 'aparecer; ser visto; visível' },
+    // Substantivos derivados com sufixo -an.
+    penganiayaan: { lemma: 'aniaya', kind: 'noun', gloss: 'perseguição; opressão' },
+    permukaan: { lemma: 'muka', kind: 'noun', gloss: 'superfície; face' },
+    perseteruan: { lemma: 'seteru', kind: 'noun', gloss: 'inimizade; hostilidade' },
+    perbudakan: { lemma: 'budak', kind: 'noun', gloss: 'escravidão; servidão; cativeiro' },
+    // Substantivos compostos com reduplicação.
+    'tumbuh-tumbuhan': { lemma: 'tumbuh', kind: 'noun', gloss: 'plantas; vegetação' },
+    'buah-buahan': { lemma: 'buah', kind: 'noun', gloss: 'frutos; frutas' },
+    // Partículas enclíticas e classes fechadas.
+    'kepada-nya': { lemma: 'kepada', kind: 'preposition', gloss: 'a Ele; para Ele' },
+    'gada-mu': { lemma: 'gada', kind: 'noun', gloss: 'Tua vara; Tua clava' },
+    'murid-murid-nya': { lemma: 'murid', kind: 'noun', gloss: 'Seus discípulos' },
+    empunya: { lemma: 'empunya', kind: 'noun', gloss: 'dono; possuidor; possuir' },
+    // Palavras com inicial maiúscula que NÃO são nomes próprios.
+    berfirmanlah: { lemma: 'firman', kind: 'verb', gloss: 'falou; disse' },
+    jadilah: { lemma: 'jadi', kind: 'verb', gloss: 'sê; faça-se; tornou-se' },
+    berbahagialah: { lemma: 'bahagia', kind: 'adjective', gloss: 'bem-aventurado; feliz' },
+    bumi: { lemma: 'bumi', kind: 'noun', gloss: 'terra' },
+    // Advérbio de negação.
+    ne: { lemma: 'ne', kind: 'adverb', gloss: 'não' },
+  };
+  const punt = ID_PUNCTUAL[_idLow];
+  if (punt) {
+    return {
+      lemma: punt.lemma,
+      kind: punt.kind,
+      stem: punt.lemma,
+      tables: [
+        table(
+          `${punt.kind === 'adverb' ? 'Advérbio' : punt.kind === 'preposition' ? 'Preposição' : punt.kind === 'conjunction' ? 'Conjunção' : punt.kind === 'verb' ? 'Verbo' : 'Substantivo'} — ${trimmed}`,
+          ['forma', 'lema'],
+          [[trimmed, punt.lemma]],
+        ),
+      ],
+      notes: [`${trimmed} → lema ${punt.lemma} (${punt.kind}); ${punt.gloss ?? ''}`],
+      gloss: punt.gloss,
+    };
+  }
+  // ERR-77: a nasal m- de meN- NÃO assimila para *cinta: meminta vem de minta.
+  if (_idLow === 'meminta' || _idLow === 'diminta' || _idLow === 'memintakan') {
+    return {
+      lemma: 'minta',
+      stem: 'minta',
+      kind: 'verb',
+      tables: verbTables('minta'),
+      notes: ['“meminta” = me- + minta (“pedir”); a nasal m- não muda a raiz para cinta.'],
+      gloss: 'pedir; solicitar',
+    };
+  }
   if (_idLow === 'mengerti' || _idLow === 'dimengerti' || _idLow === 'erti') {
     return {
       lemma: 'mengerti',

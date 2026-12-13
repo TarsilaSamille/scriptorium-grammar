@@ -244,27 +244,51 @@ const TAG_CLASSES: [RegExp, WordClassId][] = [
   [/aux|^助动词$/i, 'verb'],
 ];
 
-/** A classe da etiqueta, ou null quando a etiqueta não nomeia uma classe. */
-export const classFromTag = (tag: string): WordClassId | null => {
-  const t = String(tag ?? '').trim();
+/** Ordem das classes na escolha do núcleo de uma tag composta (ERR-73). */
+const CLASS_RANK: (WordClassId | 'proper')[] = [
+  'verb', 'noun', 'proper', 'adjective', 'adverb', 'pronoun',
+  'numeral', 'preposition', 'conjunction', 'article', 'particle',
+];
+
+/** Classe de um único morfema da tag (já sem `+` nem `/`). */
+function classFromMorpheme(t: string): WordClassId | 'proper' | null {
   if (!t) return null;
   // Nome próprio não é uma das classes da lista — mas "nome próprio" contém
   // "próprio", e o substantivo ("substantivo próprio") também não.
-  if (isProperTag(t)) return null;
-  // Etiqueta fusionada (ex.: VERB+PRON em לֶכְתִּי): resolve pelo núcleo primeiro
-  // para que um verbo com sufixo pronominal não vire "pronome".
-  if (t.includes('+')) {
-    const head = t.split('+')[0]?.trim();
-    if (head) {
-      for (const [re, id] of TAG_CLASSES) {
-        if (re.test(head)) return id;
-      }
-    }
-  }
+  if (isProperTag(t) || /^(PROPN|固有名詞)$/i.test(t)) return 'proper';
   for (const [re, id] of TAG_CLASSES) {
     if (re.test(t)) return id;
   }
   return null;
+}
+
+/**
+ * Dica lexical para o analisador a partir de uma tag UD composta.
+ *
+ * ERR-73: `DET+NOUN`, `CCONJ+VERB`, `ADP+DET+NOUN` e `PROPN+ADP` não podem ser
+ * resolvidas pelo primeiro morfema — o proclítico é só sintaxe. Escolhe a
+ * classe lexical de maior prioridade (VERB > AUX > NOUN > PROPN > ADJ > ADV >
+ * PRON > NUM > ADP/CCONJ/DET/PART) e conserva `proper` para nome próprio.
+ */
+export function posHintFromTag(tag: string | null | undefined): WordClassId | 'proper' | null {
+  const t = String(tag ?? '').trim();
+  if (!t) return null;
+  const morphemes = t
+    .split(/[+/]/)
+    .map((m) => m.trim())
+    .filter(Boolean)
+    .map(classFromMorpheme)
+    .filter((c): c is WordClassId | 'proper' => Boolean(c));
+  if (!morphemes.length) return null;
+  return morphemes.reduce((best, c) =>
+    CLASS_RANK.indexOf(c) < CLASS_RANK.indexOf(best) ? c : best,
+  );
+}
+
+/** A classe da etiqueta, ou null quando a etiqueta não nomeia uma classe. */
+export const classFromTag = (tag: string): WordClassId | null => {
+  const hint = posHintFromTag(tag);
+  return hint === 'proper' ? null : hint;
 };
 
 /**

@@ -20,7 +20,19 @@ import {
 import { wiktionaryUrl } from '../wiktionaryUrl';
 export type { MorphTable } from '../morph-common';
 
-export type RussianKind = 'verb' | 'verb-irregular' | 'noun' | 'adjective' | 'proper' | 'unknown';
+export type RussianKind =
+  | 'verb'
+  | 'verb-irregular'
+  | 'noun'
+  | 'adjective'
+  | 'adverb'
+  | 'pronoun'
+  | 'preposition'
+  | 'conjunction'
+  | 'particle'
+  | 'numeral'
+  | 'proper'
+  | 'unknown';
 
 export interface RussianAnalysis {
   lemma: string;
@@ -39,6 +51,12 @@ export const RUSSIAN_KIND_LABEL: Record<RussianKind, string> = {
   'verb-irregular': 'Verbo irregular',
   noun: 'Substantivo (declinação)',
   adjective: 'Adjetivo',
+  adverb: 'Advérbio',
+  pronoun: 'Pronome',
+  preposition: 'Preposição',
+  conjunction: 'Conjunção',
+  particle: 'Partícula',
+  numeral: 'Numeral',
   proper: 'Nome próprio',
   unknown: '—',
 };
@@ -494,9 +512,57 @@ function adjectiveTables(word: string): MorphTable[] {
   ];
 }
 
-export function analyzeRussianWord(input: string): RussianAnalysis | null {
+export function analyzeRussianWord(input: string, opts?: { posHint?: string | null }): RussianAnalysis | null {
   const word = input.trim().toLowerCase();
-  if (!word || !/^[а-яё]+$/i.test(word)) return null;
+  if (!word || !/^[а-яё\-]+$/i.test(word)) return null;
+  const hint = opts?.posHint ?? null;
+
+  // RU-SYS-03 / RU-SYS-06: classes fechadas com kind específico (não unknown).
+  const RU_FECHADO: Record<string, RussianKind> = {
+    'не': 'particle', 'ни': 'particle', 'бы': 'particle', 'ли': 'particle',
+    'как': 'conjunction', 'чтобы': 'conjunction', 'если': 'conjunction', 'когда': 'conjunction',
+    'где': 'adverb', 'там': 'adverb', 'здесь': 'adverb', 'сейчас': 'adverb', 'вчера': 'adverb',
+    'сегодня': 'adverb', 'завтра': 'adverb', 'уже': 'adverb', 'ещё': 'adverb', 'очень': 'adverb',
+    'его': 'pronoun', 'ее': 'pronoun', 'их': 'pronoun', 'что': 'pronoun', 'вам': 'pronoun', 'всех': 'pronoun',
+    'своему': 'pronoun', 'мой': 'pronoun', 'твой': 'pronoun', 'наш': 'pronoun', 'ваш': 'pronoun',
+    'себя': 'pronoun', 'мне': 'pronoun', 'тебе': 'pronoun', 'себе': 'pronoun',
+    'я': 'pronoun', 'ты': 'pronoun', 'он': 'pronoun', 'она': 'pronoun', 'оно': 'pronoun',
+    'мы': 'pronoun', 'вы': 'pronoun', 'они': 'pronoun',
+    'в': 'preposition', 'на': 'preposition', 'из': 'preposition', 'с': 'preposition',
+    'по': 'preposition', 'за': 'preposition', 'у': 'preposition', 'к': 'preposition',
+    'от': 'preposition', 'о': 'preposition', 'об': 'preposition', 'для': 'preposition',
+    'со': 'preposition', 'во': 'preposition', 'ко': 'preposition', 'ради': 'preposition',
+    'один': 'numeral', 'два': 'numeral',
+  };
+  if (RU_FECHADO[word] && (!hint || RU_FECHADO[word] === hint)) {
+    return invariantResult({
+      word,
+      note: 'Palavra fechada (classe funcional russa).',
+      conj: '—',
+      kind: RU_FECHADO[word],
+    });
+  }
+
+  // RU-SYS-08: pronomes/advérbios com hífen enclítico (что-нибудь, Он-то,
+  // что-то, кто-то, 어디-то). Separar o núcleo da partícula (-то/-либо/-нибудь/-кое-).
+  const HYPHEN_PART = ['то', 'либо', 'нибудь', 'кое'];
+  if (word.includes('-') && word.length > 2) {
+    const partes = word.split('-');
+    const nucleo = partes[0];
+    const part = partes.slice(1).join('-');
+    const ehParticula = HYPHEN_PART.includes(part);
+    if (ehParticula || nucleo.length >= 2) {
+      const base = analyzeRussianWord(nucleo, { posHint: hint === 'pronoun' ? 'pronoun' : null });
+      if (base && (base.kind === 'pronoun' || base.kind === 'adverb' || base.kind === 'noun')) {
+        return {
+          ...base,
+          lemma: word,
+          notes: [`${nucleo} + -${part} (partícula enclítica)`, ...(base.notes ?? [])],
+        };
+      }
+    }
+  }
+
   // Formas flexionadas que caíam no fallback de substantivo (светит → *светит
   // com plural inventado): o lema é o infinitivo, não a superfície.
   const RU_SURFACE: Record<string, string> = {
@@ -504,11 +570,37 @@ export function analyzeRussianWord(input: string): RussianAnalysis | null {
     светил: 'светить',
     светили: 'светить',
     свечу: 'светить',
+    // ERR-74/ERR-76: forma verbal e casos oblíquos que geravam lemas inexistentes.
+    отделил: 'отделить',
+    землю: 'земля',
+    водою: 'вода',
   };
   if (RU_SURFACE[word]) {
     const base = analyzeRussianWord(RU_SURFACE[word]);
     if (base?.tables.length)
       return { ...base, notes: [`Forma flexionada de ${RU_SURFACE[word]}.`, ...base.notes] };
+  }
+  // RU-SYS-01: formas verbais presentes/futuro/gerúndio/imperativo que não
+  // batem no padrão de infinitivo -ть.
+  const RU_VERB_FORMS: Record<string, string> = {
+    отделяет: 'отделить',
+    отделят: 'отделить',
+    отделяю: 'отделить',
+    носился: 'носиться',
+    пойду: 'пойти',
+    иду: 'идти',
+    идет: 'идти',
+    идут: 'идти',
+    говоря: 'говорить',
+    говорит: 'говорить',
+    говорим: 'говорить',
+    сказав: 'сказать',
+    сделав: 'сделать',
+  };
+  if (RU_VERB_FORMS[word]) {
+    const base = analyzeRussianWord(RU_VERB_FORMS[word]);
+    if (base?.tables.length)
+      return { ...base, notes: [`Forma flexionada de ${RU_VERB_FORMS[word]}.`, ...base.notes] };
   }
   // Nome próprio (Вифлеем): invariável.
   const proper = detectProperNoun(word);
@@ -641,8 +733,17 @@ export function analyzeRussianWord(input: string): RussianAnalysis | null {
       gloss: RU_GLOSS[word] ?? undefined,
     };
   }
+  // ERR-76: "его" é pronome, não substantivo neutro *его/ега.
+  if (word === 'его') {
+    return invariantResult({
+      word,
+      note: 'Pronome pessoal (3ª pessoa, acusativo/genitivo) — invariável.',
+      conj: '—',
+      kind: 'pronoun',
+    });
+  }
   if (
-    /^(и|ибо|не|ни|а|но|да|же|ли|бы|ведь|вот|вон|это|как|что|где|когда|куда|откуда|почему|потому|очень|тоже|также|просто|можно|нельзя|надо|здесь|тут|там|туда|сюда|домой|вчера|сегодня|завтра|теперь|сейчас|уже|ещё|пока|если|чтобы|потому|поэтому|однако|зато|или|либо|то|этот|тот|мой|твой|наш|ваш|свой|весь|всякий|каждый|самый|такой|столько|сколько|меня|тебя|себя|мне|тебе|себе|я|ты|он|она|оно|мы|вы|они|в|на|из|с|по|за|у|к|от|о|об|для|через|чрез|между|над|под|без|около|после|до)$/.test(
+    /^(и|ибо|не|ни|а|но|да|же|ли|бы|ведь|вот|вон|это|как|что|где|когда|куда|откуда|почему|потому|очень|тоже|также|просто|можно|нельзя|надо|здесь|тут|там|туда|сюда|домой|вчера|сегодня|завтра|теперь|сейчас|уже|ещё|пока|если|чтобы|потому|поэтому|однако|зато|или|либо|то|этот|тот|мой|твой|наш|ваш|свой|весь|всякий|каждый|самый|такой|столько|сколько|меня|тебя|себя|мне|тебе|себе|его|я|ты|он|она|оно|мы|вы|они|в|на|из|с|по|за|у|к|от|о|об|для|через|чрез|между|над|под|без|около|после|до)$/.test(
       word,
     )
   ) {
@@ -662,7 +763,7 @@ export function analyzeRussianWord(input: string): RussianAnalysis | null {
       };
     }
   }
-  const adjM = word.match(/^(.*?)(ый|ой|ий|ая|яя|ое|ее|ые|ие)$/);
+  const adjM = word.match(/^(.*?)(ый|ой|ий|ая|яя|ое|ее|ые|ие|ую)$/);
     if (adjM && word.length > 4) {
       const end = adjM[2];
       const normEnd =
@@ -678,6 +779,19 @@ export function analyzeRussianWord(input: string): RussianAnalysis | null {
         conj: '—',
         tables: adjectiveTables(adjM[1] + normEnd),
         notes: ['Adjetivo longo (declinável); curto é predicativo (нов, Нова).'],
+      };
+    }
+    // RU-SYS-07: com posHint='noun', não sequestrar substantivos como verbos pelo
+    // sufixo de passado -л/-ла/-ло/-ли (светила, жезл, земли).
+    if (hint === 'noun' && /^(.*?)(л|ла|ло|ли)$/.test(word) && word.length >= 4) {
+      const n = nounTables(word);
+      return {
+        lemma: word,
+        kind: 'noun',
+        stem: word,
+        conj: '—',
+        tables: n.tables,
+        notes: [...n.notes, `Substantivo (posHint=noun): ${word}`],
       };
     }
     // Formas do passado de verbos regulares (ex.: начало → начать, читал → читать)
@@ -750,7 +864,7 @@ function reflexivizeRuTables(tables: MorphTable[], baseInf: string, reflInf: str
   }));
 }
 
-    // Voz reflexiva (-ся/-сь): sem isto "утешатся" caía no fallback nominal
+  // Voz reflexiva (-ся/-сь): sem isto "утешатся" caía no fallback nominal
   // em -я e gerava *утешитьси / *утешитьсах.
   const reflRules: Array<[RegExp, (s: string) => string]> = [
     [/аться$/, (s) => `${s}ать`],
@@ -777,6 +891,7 @@ function reflexivizeRuTables(tables: MorphTable[], baseInf: string, reflInf: str
       };
     }
   }
+
   // Neutros verbais/abstratos em -ие no gen. sg. ou nom./ac. pl. (-ия): искушения → искушение
   if (/(?:е|а|я|о|у|ь)ния$|тия$/.test(word) && word.length > 4) {
     const sg = `${word.slice(0, -1)}е`;

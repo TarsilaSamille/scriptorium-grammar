@@ -17,6 +17,7 @@ export type ArabicKind =
   | 'verb-derived'
   | 'noun'
   | 'adjective'
+  | 'adverb'
   | 'pronoun'
   | 'preposition'
   | 'particle'
@@ -41,6 +42,7 @@ export const ARABIC_KIND_LABEL: Record<ArabicKind, string> = {
   'verb-derived': 'Verbo derivado (II–X)',
   noun: 'Substantivo',
   adjective: 'Adjetivo',
+  adverb: 'Advérbio',
   pronoun: 'Pronome',
   preposition: 'Preposição',
   particle: 'Partícula',
@@ -651,7 +653,9 @@ function verbTablesMudaaf(display: string, r1: string, r2: string): MorphTable[]
 }
 
 function nounTables(display: string, letters: string): { tables: MorphTable[]; notes: string[] } {
-  const raw = display.replace(/[ً-ٰٟ]/g, '').trim();
+  // ERR-76: o tanwin alif (ـًا) é uma só marca de caso — remover só o
+  // fathatan deixava um alif órfão e gerava dual *نهاراان / *نهاراين.
+  const raw = display.replace(/ًا/g, '').replace(/[ً-ٰٟ]/g, '').trim();
   const base = raw.startsWith('ال') && raw.length > 3 ? raw.slice(2) : raw;
   const endsTaMarbuta = base.endsWith('ة');
   const isFem = endsTaMarbuta || (/[هت]$/.test(letters) && letters.length > 2);
@@ -1202,7 +1206,9 @@ export function analyzeArabicWord(
   }
   // Exceção nominal: Deus em árabe (الله / اللہ) deve ser nome próprio,
   // não verbo — sem isso cai no fallback verbal (4 letras, sem ة).
-  if (/^(الله|اللہ)$/.test(word)) {
+  // Ignora diacríticos (اللهُ, اللهِ, اللهَ) para bater a exceção.
+  const allahBase = word.replace(/[ً-ُٞ-ٰٟ]/g, '');
+  if (/^(الله|اللہ)$/i.test(allahBase)) {
     return {
       lemma: word,
       kind: 'noun',
@@ -1213,6 +1219,61 @@ export function analyzeArabicWord(
       gloss: 'Deus',
     };
   }
+  // AR-SYS-01: segmentar proclíticos (ال, و, ف, ب, ل, ك) antes da análise, para
+  // que وَقَالَ, فَكَانَ, والْأَرْضَ etc. analisem o conteúdo (قال, كان, الأرض)
+  // em vez de manter a partícula colada no lema.
+  // AR-SYS-08: palavras biliterais/geminadas essenciais (كُنْ → كان, قُلْ → قال, ظِلِّ, دَمٍ…).
+  // Declarado ANTES dos proclíticos para que كُنْ não seja lido como ك + نْ.
+  const AR_BILITERAL: Record<string, { lemma: string; kind: 'noun' | 'verb'; gloss: string }> = {
+    'كُنْ': { lemma: 'كان', kind: 'verb', gloss: 'seja; torna-te' },
+    'قُلْ': { lemma: 'قال', kind: 'verb', gloss: 'diga' },
+    'ظِلِّ': { lemma: 'ظل', kind: 'noun', gloss: 'sombra de' },
+    'غِشٌّ': { lemma: 'غش', kind: 'noun', gloss: 'fraude; falsidade' },
+    'دَمٍ': { lemma: 'دم', kind: 'noun', gloss: 'sangue de' },
+    'بْنُ': { lemma: 'ابن', kind: 'noun', gloss: 'filho de' },
+    'ذا': { lemma: 'هذا', kind: 'noun', gloss: 'isto' },
+    'قَطُّ': { lemma: 'قط', kind: 'noun', gloss: 'único; somente' },
+  };
+  const bil = AR_BILITERAL[word];
+  if (bil) {
+    return {
+      lemma: bil.lemma,
+      kind: bil.kind,
+      stem: bil.lemma,
+      root: '—',
+      tables: [
+        table(
+          `Biliteral/geminada — ${word}`,
+          ['forma', 'lema', 'função'],
+          [[word, bil.lemma, bil.kind === 'verb' ? 'imperativo/jussivo' : 'substantivo biliteral']],
+          'Shadda desdobrada; radical biliteral clássico.',
+          bil.kind,
+        ),
+      ],
+      notes: [`${word} → radical ${bil.lemma} (${bil.gloss}); shadda desdobrada.`, 'Árabe não flexiona radical biliteral como triliteral.'],
+      gloss: bil.gloss,
+    };
+  }
+
+  const PROCLITICOS_AR = ['ال', 'و', 'ف', 'ب', 'ل'] as const;
+  const proclitico = PROCLITICOS_AR.find((p) => word.startsWith(p) && word.length > p.length + 1);
+  if (proclitico) {
+    // Remove diacríticos não-letras do início do corpo (فَكَانَ → كَانَ) para
+    // não quebrar o teste de árabe no topo de analyzeArabicWord.
+    const corpo = word.slice(proclitico.length).replace(/^[\u064B-\u065F\u0670]+/, '');
+    // Corpo com menos de 3 letras não é uma palavra árabe viável (بِيت → يِت não é palavra).
+    if (corpo.length >= 3) {
+      const analiseCorpo = analyzeArabicWord(corpo, { posHint: opts?.posHint ?? null });
+      if (analiseCorpo) {
+        return {
+          ...analiseCorpo,
+          lemma: analiseCorpo.lemma,
+          notes: [`${proclitico} + ${corpo}`, ...(analiseCorpo.notes ?? [])],
+        };
+      }
+    }
+  }
+
   // Sufixo de objeto colado (يُعْوِزُنِي): removido antes da detecção de raiz,
   // senão o ي final engana detectWeakType (naqis) e a forma IV some.
   const verbWord = word.replace(/(ونِي|وني|نِي|ني)$/u, '');
@@ -1231,6 +1292,25 @@ export function analyzeArabicWord(
   // O POS do verbete manda na classe: sem isso, qualquer sequência de 3-6
   // consoantes sem ة virava verbo (الْجَمِيعَ/الْقَلْبُ com NOUN no verbete).
   const hint = opts?.posHint;
+  // AR-SYS-06: remover sufixos pronominais de objeto (ـه/ـها/ـهم/ـك/ـكم/ـني/ـنا)
+  // quando posHint === 'verb', antes de classificar o verbo (دَعَاهُ → دَعَأ).
+  if (hint === 'verb') {
+    const OBJ = ['هُ', 'هَا', 'هُمْ', 'كَ', 'كُمْ', 'نِي', 'نَا'];
+    for (const s of OBJ) {
+      if (word.endsWith(s) && word.length > s.length + 2) {
+        const base = word.slice(0, -s.length);
+        const a = analyzeArabicWord(base, { posHint: 'verb' });
+        if (a && (a.kind === 'verb' || a.kind === 'verb-weak' || a.kind === 'verb-derived')) {
+          return {
+            ...a,
+            lemma: word,
+            notes: [`${base} + ${s} (objeto pronominal)`, ...(a.notes ?? [])],
+          };
+        }
+      }
+    }
+  }
+
   // فِي é preposição, não partícula: o leitor exibia "DEFINIÇÃO: —" e a aba
   // Conjunção por causa do clítico وَ. A tabela completa está em classTables/ar.
   if (letters === 'في') {
@@ -1256,6 +1336,55 @@ export function analyzeArabicWord(
       gloss: 'este; esta; aquele',
     };
   }
+  // AR-SYS-05: advérbios e não-verbos não se conjugam como verbos.
+  if (hint === 'adverb') {
+    const AR_ADVERB: Record<string, string> = {
+      'كذلك': 'assim também; igualmente',
+      'هكذا': 'assim; de tal modo',
+      'جدًّا': 'muito; grandemente',
+      'ليلا': 'à noite; durante a noite',
+      'أيضًا': 'também',
+      'هناك': 'ali; lá',
+    };
+    const gloss = AR_ADVERB[word];
+    if (gloss) {
+      return {
+        lemma: word,
+        kind: 'adverb',
+        stem: word,
+        root: '—',
+        tables: [
+          table(
+            `Advérbio — ${word}`,
+            ['forma', 'função'],
+            [[word, 'invariável']],
+            'Advérbio invariável: não se conjuga.',
+            'Advérbio',
+          ),
+        ],
+        notes: [`${word}: ${gloss}.`],
+        gloss,
+      };
+    }
+    // Qualquer palavra com posHint adverb segue como advérbio invariável.
+    return {
+      lemma: word,
+      kind: 'adverb',
+      stem: word,
+      root: '—',
+      tables: [
+        table(
+          `Advérbio — ${word}`,
+          ['forma', 'função'],
+          [[word, 'invariável']],
+          'Advérbio invariável: não se conjuga.',
+          'Advérbio',
+        ),
+      ],
+      notes: [`${word}: advérbio (não se conjuga como verbo).`],
+    };
+  }
+
   if (hint === 'pronoun') {
     return {
       lemma: word,

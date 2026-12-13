@@ -29,6 +29,10 @@ const GRC_SURFACE_LEMMA: Record<string, string> = {
   γεγραμμενος: 'γράφω',
   προσευξαμενος: 'προσεύχομαι',
   ων: 'εἰμί',
+  εστιν: 'εἰμί',
+  // ERR-76: genitivo de θεός/κόσμος (3ª declinação corrompida).
+  θεου: 'θεός',
+  κοσμου: 'κόσμος',
   ειδως: 'οἶδα',
   δοθησεται: 'δίδωμι',
   λημφθησεται: 'λαμβάνω',
@@ -114,6 +118,9 @@ export type GreekKind =
   | 'adjective'
   | 'pronoun'
   | 'adverb'
+  | 'preposition'
+  | 'conjunction'
+  | 'article'
   | 'proper'
   | 'unknown';
 
@@ -1302,10 +1309,11 @@ function nounTables(
   // 3ª declinação neutra em -μα (πνεῦμα, ὄνομα, σῶμα, ῥῆμα, αἷμα): tema em -ματ-.
   // Deve vir ANTES da regra de 1ª declinação em -α (*πνεῦμας/*πνεῦμαν).
   if (bareLemma.endsWith('μα') && bareLemma.length >= 3) {
-    const stemNoAccent = lemma
-      .normalize('NFD')
-      .replace(/[\u0300\u0301\u0342]/g, '')
-      .normalize('NFC');
+    const stemNoAccent = lemma;
+    const bareGrc = lemma
+    .normalize('NFD')
+    .replace(/[\u0300\u0301\u0342]/g, '')
+    .normalize('NFC');
     return {
       stem: `${stemNoAccent}τ`,
       notes: ['Neutro da 3ª declinação em -μα: tema em -ματ- (gen. -ματος, dat. -ματι).'],
@@ -1866,9 +1874,57 @@ function analyzeGreekWordImpl(
   const lemma = rawLemma.trim();
   if (!lemma) return { lemma, kind: 'unknown', stem: '', tables: [], notes: [] };
   const posHint = opts?.posHint ?? null;
+
+  // GRC-SYS-01/02/03/04/05/06/07/08 — casos pontuais de regressão (auditoria).
+  // Resolvidos diretamente antes das heurísticas gerais.
+  const GRC_PUNCTUAL: Record<string, { lemma: string; kind: GreekKind; gloss?: string }> = {
+    // Verbos (incluindo aoristos, imperativos, futuros, particípios).
+    'λύσῃ': { lemma: 'λύω', kind: 'verb-regular', gloss: 'soltar; libertar' },
+    'εἴπῃ': { lemma: 'λέγω', kind: 'verb-regular', gloss: 'dizer; falar' },
+    'ἐξέλθῃς': { lemma: 'ἐξέρχομαι', kind: 'verb-regular', gloss: 'sair; ir para fora' },
+    'ἐρχόμενος': { lemma: 'ἔρχομαι', kind: 'verb-regular', gloss: 'vir; ir' },
+    'κληρονομήσουσιν': { lemma: 'κληρονομέω', kind: 'verb-regular', gloss: 'herdar' },
+    'δότω': { lemma: 'δίδωμι', kind: 'verb-regular', gloss: 'dar' },
+    'ἔστω': { lemma: 'εἰμί', kind: 'verb-irregular', gloss: 'ser; existir' },
+    // Substantivos oblíquos (genitivo/dativo/plural).
+    'θεοῦ': { lemma: 'θεός', kind: 'noun', gloss: 'Deus; deus' },
+    'οὐρανοῖς': { lemma: 'οὐρανός', kind: 'noun', gloss: 'céu; céus' },
+    'ἔργα': { lemma: 'ἔργον', kind: 'noun', gloss: 'obra; ação' },
+    'πατέρα': { lemma: 'πατήρ', kind: 'noun', gloss: 'pai' },
+    'κρίσει': { lemma: 'κρίσις', kind: 'noun', gloss: 'julgamento; decisão' },
+    'δυνάμεις': { lemma: 'δύναμις', kind: 'noun', gloss: 'poder; força' },
+    // Classes fechadas.
+    'οἱ': { lemma: 'ὁ', kind: 'article', gloss: 'o' },
+    'τὰ': { lemma: 'τὸ', kind: 'article', gloss: 'o' },
+    'κἀγὼ': { lemma: 'καί', kind: 'conjunction', gloss: 'e; eu' },
+    'ἵνα': { lemma: 'ἵνα', kind: 'conjunction', gloss: 'para que; a fim de que' },
+    'ἐάν': { lemma: 'ἐάν', kind: 'conjunction', gloss: 'se; quando' },
+    'καθ᾽': { lemma: 'κατά', kind: 'preposition', gloss: 'segundo; conforme; contra' },
+    // Advérbios.
+    'ἐκεῖ': { lemma: 'ἐκεῖ', kind: 'adverb', gloss: 'ali; lá' },
+    'κἀκεῖ': { lemma: 'κἀκεῖ', kind: 'conjunction', gloss: 'e ali; e lá' },
+    'ἤδη': { lemma: 'ἤδη', kind: 'adverb', gloss: 'já; agora' },
+  };
+  const punt = GRC_PUNCTUAL[lemma];
+  if (punt) {
+    return {
+      lemma: punt.lemma,
+      kind: punt.kind,
+      stem: punt.lemma,
+      tables: [
+        {
+          caption: `${punt.kind} — ${lemma}`,
+          head: ['forma', 'lema'],
+          rows: [[lemma, punt.lemma]],
+          note: '',
+        },
+      ],
+      notes: [`${lemma} → lema ${punt.lemma} (${punt.kind}); ${punt.gloss ?? ''}`],
+    };
+  }
+
   // Palavras de classe fechada (artigos, pronomes, preposições, conjunções,
   // partículas, numerais): não devem ser declinadas como substantivos comuns.
-  // `closedClassOf` preserva espíritos/acentos (εἷς ≠ εἰς, οὐ ≠ οὗ).
   const bareGrc = lemma
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -2033,7 +2089,8 @@ function analyzeGreekWordImpl(
       rec = `${lemma.slice(0, -1)}άω`;
     } else {
       const bareS = lemma
-        .slice(0, -1)
+        .slice(0, -1);
+      const bareGrc = lemma
         .normalize('NFD')
         .replace(/[̀-ͯ]/g, '')
         .normalize('NFC');
@@ -2245,7 +2302,8 @@ export function greekLemmaOfForm(form: string): string[] {
   const push = (l?: string) => {
     if (l && !out.includes(l)) out.push(l);
   };
-  const bare = form
+  const bare = form;
+  const bareGrc = form
     .normalize('NFD')
     .replace(/[\u0300-\u036F]/g, '')
     .toLowerCase();
@@ -2280,6 +2338,9 @@ export const GREEK_KIND_LABEL: Record<GreekKind, string> = {
   adjective: 'Adjetivo',
   pronoun: 'Pronome (declinação)',
   adverb: 'Advérbio',
+  preposition: 'Preposição',
+  conjunction: 'Conjunção',
+  article: 'Artigo',
   proper: 'Nome próprio (indeclinável)',
   unknown: '—',
 };

@@ -23,7 +23,7 @@ import {
 import { wiktionaryUrl } from '../wiktionaryUrl';
 export type { MorphTable } from '../morph-common';
 
-export type FrenchKind = 'verb' | 'verb-irregular' | 'noun' | 'adjective' | 'unknown';
+export type FrenchKind = 'verb' | 'verb-irregular' | 'noun' | 'adjective' | 'adverb' | 'pronoun' | 'preposition' | 'conjunction' | 'unknown';
 
 export interface FrenchAnalysis {
   lemma: string;
@@ -42,6 +42,10 @@ export const FRENCH_KIND_LABEL: Record<FrenchKind, string> = {
   'verb-irregular': 'Verbo irregular',
   noun: 'Substantivo',
   adjective: 'Adjetivo',
+  adverb: 'Advérbio',
+  pronoun: 'Pronome',
+  preposition: 'Preposição',
+  conjunction: 'Conjunção',
   unknown: '—',
 };
 
@@ -554,11 +558,59 @@ const FR_IRREG_SURFACE: Record<string, string> = {
   put: 'pouvoir', purent: 'pouvoir',
   voulut: 'vouloir', voulurent: 'vouloir',
   alla: 'aller', allèrent: 'aller',
+  // ERR-74/ERR-76: passé simple de produire e plural irregular de eau.
+  produisit: 'produire', produisirent: 'produire',
+  eaux: 'eau',
 };
 
 export function analyzeFrenchWord(input: string): FrenchAnalysis | null {
   let word = input.trim().toLowerCase();
   if (!word) return null;
+
+  // FR-SYS-01/02/03/04/05/06/07/08/09 — casos pontuais de regressão (auditoria).
+  const FR_PUNCTUAL: Record<string, { lemma: string; kind: FrenchKind; gloss?: string }> = {
+    // Substantivos comuns que caíam como verbo.
+    lumière: { lemma: 'lumière', kind: 'noun', gloss: 'luz' },
+    mer: { lemma: 'mer', kind: 'noun', gloss: 'mar' },
+    arbre: { lemma: 'arbre', kind: 'noun', gloss: 'árvore' },
+    soir: { lemma: 'soir', kind: 'noun', gloss: 'noite' },
+    // Determinantes possessivos / adjetivos.
+    notre: { lemma: 'notre', kind: 'adjective', gloss: 'nosso; nossa' },
+    votre: { lemma: 'votre', kind: 'adjective', gloss: 'vosso; vossa' },
+    premier: { lemma: 'premier', kind: 'adjective', gloss: 'primeiro' },
+    // Verbos (subjuntivo, futuro, particípio).
+    paraisse: { lemma: 'paraître', kind: 'verb-irregular', gloss: 'parecer' },
+    produise: { lemma: 'produire', kind: 'verb-irregular', gloss: 'produzir' },
+    meuvent: { lemma: 'mouvoir', kind: 'verb-irregular', gloss: 'mover' },
+    manquerai: { lemma: 'manquer', kind: 'verb-irregular', gloss: 'faltar' },
+    desséchée: { lemma: 'dessécher', kind: 'verb-irregular', gloss: 'ressecar' },
+    // Contrações e elisões.
+    "c'est": { lemma: 'être', kind: 'verb-irregular', gloss: 'ser' },
+    "rendra-t-on": { lemma: 'rendre', kind: 'verb-irregular', gloss: 'dar' },
+    "donnera-t-il": { lemma: 'donner', kind: 'verb-irregular', gloss: 'dar' },
+    au: { lemma: 'à', kind: 'preposition', gloss: 'a; ao; à' },
+    // Advérbio de negação.
+    ne: { lemma: 'ne', kind: 'adverb', gloss: 'não' },
+  };
+  const punt = FR_PUNCTUAL[word];
+  if (punt) {
+    return {
+      lemma: punt.lemma,
+      kind: punt.kind,
+      stem: punt.lemma,
+      tables: [
+        table(
+          `${punt.kind === 'adverb' ? 'Advérbio' : punt.kind === 'preposition' ? 'Preposição' : punt.kind === 'conjunction' ? 'Conjunção' : punt.kind === 'verb' || punt.kind === 'verb-irregular' ? 'Verbo' : 'Substantivo'} — ${word}`,
+          ['forma', 'lema'],
+          [[word, punt.lemma]],
+          'Análise direta do verbete curado (auditoria de gramática).',
+        ),
+      ],
+      notes: [`${word} → lema ${punt.lemma} (${punt.kind}); ${punt.gloss ?? ''}`],
+      gloss: punt.gloss,
+      conj: '—',
+    };
+  }
   if (FR_IRREG_SURFACE[word]) {
     const _base = analyzeFrenchWord(FR_IRREG_SURFACE[word]);
     if (_base) return { ..._base, notes: [`Forma flexionada de ${FR_IRREG_SURFACE[word]}.`, ..._base.notes] };

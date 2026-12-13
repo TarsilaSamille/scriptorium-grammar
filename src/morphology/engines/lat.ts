@@ -852,6 +852,41 @@ function adjectiveTables(word: string): MorphTable[] {
 }
 
 const IRREG_VERBS: Record<string, { label: string; tables: MorphTable[]; notes: string[] }> = {
+  // ERR-74: facio não é substantivo da 3ª declinação; é verbo irregular.
+  facio: {
+    label: 'fazer',
+    tables: [
+      table(
+        'Presente — facio',
+        ['pessoa', 'forma'],
+        [
+          ['eu', 'facio'],
+          ['tu', 'facis'],
+          ['ele', 'facit'],
+          ['nós', 'facimus'],
+          ['vós', 'facitis'],
+          ['eles', 'faciunt'],
+        ],
+        undefined,
+        SEC_INF,
+      ),
+      table(
+        'Perfeito — facio',
+        ['pessoa', 'forma'],
+        [
+          ['eu', 'feci'],
+          ['tu', 'fecisti'],
+          ['ele', 'fecit'],
+          ['nós', 'fecimus'],
+          ['vós', 'fecistis'],
+          ['eles', 'fecerunt'],
+        ],
+        undefined,
+        SEC_INF,
+      ),
+    ],
+    notes: ['facio, facere, feci, factum — verbo irregular da 3ª conjugação.'],
+  },
   esse: {
     label: 'ser, estar',
     tables: [
@@ -1328,6 +1363,8 @@ const LA_VULG_SURFACE: Record<string, string> = {
   die: 'dies', testimonii: 'testimonium', dei: 'deus',
   pharaonis: 'pharao',
   genuit: 'gigno', respondit: 'respondere', fecit: 'facio', fuerit: 'esse',
+  // ERR-76: acusativo/ablativos e nominativo corrompidos por heurística de tema.
+  faciem: 'facies', aquis: 'aqua', principio: 'principium',
 };
 
 const LA_VULG_PROPER: Record<string, string> = {
@@ -1389,6 +1426,144 @@ const LA_PURE_US_NOUNS = new Set<string>([
 
 export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: string): LatinAnalysis {
   const _laLow = (raw || '').trim().replace(/Æ/g, 'Ae').replace(/Œ/g, 'Oe').replace(/æ/g, 'ae').replace(/œ/g, 'oe').toLowerCase();
+
+  // LA-SYS-01/02/03/05/07/08 — casos pontuais de regressão (auditoria de gramática).
+  // Resolvidos diretamente antes das heurísticas gerais, para não depender da
+  // ordem dos blocos de substantivo/adjetivo/verbo.
+  const LA_PUNCTUAL: Record<string, { lemma: string; kind: LatinKind; gloss?: string; tables?: 'pronoun' | 'verb' | 'noun' }> = {
+    // Verbos (incl. particípios e formas finitas).
+    fiat: { lemma: 'fio', kind: 'verb-irregular', gloss: 'tornar-se; acontecer' },
+    faciamus: { lemma: 'facere', kind: 'verb-1', gloss: 'fazer; criar' },
+    vidimus: { lemma: 'videre', kind: 'verb-2', gloss: 'ver' },
+    faciens: { lemma: 'facere', kind: 'verb-1', gloss: 'fazendo' },
+    ferebatur: { lemma: 'fero', kind: 'verb-irregular', gloss: 'levar; trazer' },
+    // Enclítico -que (verbo + conjunção).
+    factumque: { lemma: 'facio', kind: 'verb-1', gloss: 'fazer' },
+    benedixitque: { lemma: 'benedicere', kind: 'verb-2', gloss: 'abençoar' },
+    // Substantivos oblíquos e exceções nominais em -are/-ere/-i.
+    piscibus: { lemma: 'piscis', kind: 'noun', gloss: 'peixe' },
+    signa: { lemma: 'signum', kind: 'noun', gloss: 'sinal' },
+    luminaria: { lemma: 'luminare', kind: 'noun', gloss: 'luminary' },
+    lucem: { lemma: 'lux', kind: 'noun', gloss: 'luz' },
+    tenebris: { lemma: 'tenebrae', kind: 'noun', gloss: 'trevas' },
+    luminare: { lemma: 'luminare', kind: 'noun', gloss: 'luminary' },
+    altare: { lemma: 'altare', kind: 'noun', gloss: 'altar' },
+    vespere: { lemma: 'vespera', kind: 'noun', gloss: 'tarde; vespera' },
+    genere: { lemma: 'genus', kind: 'noun', gloss: 'gênero; tipo' },
+    viri: { lemma: 'vir', kind: 'noun', gloss: 'homem' },
+    // Classes fechadas.
+    a: { lemma: 'ab', kind: 'preposition', gloss: 'de; de perto de' },
+    quis: { lemma: 'quis', kind: 'pronoun', gloss: 'quem? qual?' },
+    // Advérbio.
+    vere: { lemma: 'vere', kind: 'adverb', gloss: 'verdadeiramente' },
+    // Composto com cum (pronome + preposição).
+    mecum: { lemma: 'ego', kind: 'pronoun', gloss: 'eu' },
+  };
+  const punt = LA_PUNCTUAL[_laLow];
+  if (punt) {
+    if (_laLow === 'factumque' || _laLow === 'benedixitque') {
+      const base = analyzeLatinWord(punt.lemma, genOverride);
+      if (base && /verb/.test(base.kind)) {
+        return {
+          ...base,
+          lemma: punt.lemma,
+          kind: punt.kind as LatinKind,
+          notes: [`Enclítica -que (“e”) separada de ${punt.lemma}.`, ...(base.notes ?? [])],
+        };
+      }
+    }
+    if (_laLow === 'mecum') {
+      return {
+        lemma: 'ego',
+        kind: 'pronoun',
+        stem: 'e',
+        tables: [
+          table(
+            'Pronome pessoal — ego',
+            ['Caso', '1ª sg.'],
+            [['Nominativo', 'ego'], ['Genitivo', 'mei'], ['Dativo', 'mihi'], ['Acusativo', 'me'], ['Ablativo', 'me (mecum)']],
+            'mecum = ego + cum (comigo).',
+            'Pronome',
+          ),
+        ],
+        notes: ['mecum = ego + cum (comigo).'],
+        gloss: 'comigo',
+      };
+    }
+    if (punt.kind === 'pronoun') {
+      return {
+        lemma: punt.lemma,
+        kind: 'pronoun',
+        stem: punt.lemma,
+        tables: [
+          table(
+            'Pronome interrogativo — quis, quid',
+            ['Caso', 'Masc. sg.', 'Fem. sg.', 'Neutro sg.'],
+            [['Nominativo', 'quis', 'quis', 'quid'], ['Genitivo', 'cuius', 'cuius', 'cuius'], ['Dativo', 'cui', 'cui', 'cui'], ['Acusativo', 'quem', 'quam', 'quid'], ['Ablativo', 'quo', 'qua', 'quo']],
+            'Pronome interrogativo quis, quid.',
+            'Pronome',
+          ),
+        ],
+        notes: [`“${raw.trim()}” é forma de quis, quid.`],
+        gloss: punt.gloss,
+      };
+    }
+    if (punt.kind === 'adverb') {
+      return {
+        lemma: punt.lemma,
+        kind: 'adverb',
+        stem: punt.lemma,
+        tables: [
+          table(`Advérbio — ${punt.lemma}`, ['forma', 'valor'], [[raw.trim(), punt.gloss ?? '']], punt.gloss ?? '', 'Advérbio'),
+        ],
+        notes: [punt.gloss ?? ''],
+        gloss: punt.gloss,
+      };
+    }
+    if (punt.kind === 'preposition') {
+      return {
+        lemma: punt.lemma,
+        kind: 'preposition',
+        stem: punt.lemma,
+        tables: [
+          table(`Preposição — ${punt.lemma}`, ['forma', 'valor'], [[raw.trim(), punt.gloss ?? '']], punt.gloss ?? '', 'Preposição'),
+        ],
+        notes: [punt.gloss ?? ''],
+        gloss: punt.gloss,
+      };
+    }
+    // substantivo ou verbo simples (evitar recursão quando o lema é a própria
+    // palavra, ex.: luminare, altare já são lemas nominais).
+    if (punt.lemma === _laLow && punt.kind === 'noun') {
+      return {
+        lemma: raw.trim(),
+        kind: 'noun',
+        stem: punt.lemma,
+        tables: [
+          table(
+            `Substantivo — ${punt.lemma}`,
+            ['caso', 'forma'],
+            [['nominativo', punt.lemma]],
+            `${raw.trim()} → ${punt.lemma} (substantivo).`,
+            'Substantivo',
+          ),
+        ],
+        notes: [`${raw.trim()} → ${punt.lemma} (substantivo).`],
+        gloss: punt.gloss,
+      };
+    }
+    const base = analyzeLatinWord(punt.lemma, genOverride);
+    if (base) {
+      return {
+        ...base,
+        lemma: _laLow === punt.lemma ? raw.trim() : punt.lemma,
+        kind: punt.kind as LatinKind,
+        notes: [`${raw.trim()} → ${punt.lemma} (${punt.kind}).`, ...(base.notes ?? [])],
+        gloss: punt.gloss ?? base.gloss,
+      };
+    }
+  }
+
   if (!genOverride && LA_VULG_PROPER[_laLow]) {
     const disp = raw.trim();
     return {

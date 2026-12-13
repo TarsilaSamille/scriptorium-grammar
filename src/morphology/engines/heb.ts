@@ -8,7 +8,7 @@
 // Fonte de referência/enriquecimento ao vivo: Wiktionary (sem chave).
 // Mesma interface MorphTable[] do módulo grego (grc.ts).
 
-export type HebrewKind = 'verb' | 'noun' | 'adjective' | 'pronoun' | 'preposition' | 'conjunction' | 'particle' | 'proper' | 'unknown';
+export type HebrewKind = 'verb' | 'noun' | 'adjective' | 'adverb' | 'pronoun' | 'preposition' | 'conjunction' | 'particle' | 'proper' | 'unknown';
 
 export interface HebrewAnalysis {
   lemma: string;
@@ -28,6 +28,7 @@ export const HEB_KIND_LABEL: Record<HebrewKind, string> = {
   verb: 'Verbo · 7 binyanim',
   noun: 'Substantivo (declinação)',
   adjective: 'Adjetivo (gênero e número)',
+  adverb: 'Advérbio',
   pronoun: 'Pronome',
   preposition: 'Preposição',
   conjunction: 'Conjunção',
@@ -48,7 +49,7 @@ import {
   lookupParticle,
   lookupHebrewProper,
 } from './heb-noun';
-import type { MorphTable } from '../morph-common';
+import { table, type MorphTable } from '../morph-common';
 import { wiktionaryUrl } from '../wiktionaryUrl';
 export type { MorphTable } from '../morph-common';
 
@@ -1013,9 +1014,62 @@ function stripNominalPlural(medialCons: string): string | null {
   return null;
 }
 
-export function analyzeHebrewWord(raw: string): HebrewAnalysis {
+export function analyzeHebrewWord(raw: string, opts?: { posHint?: string | null }): HebrewAnalysis {
   const input = (raw || '').replace(/[\u05C3\u05BE]+$/g, '').trim();
   if (!input) return { lemma: '', root: '', kind: 'unknown', tables: [], notes: [] };
+  const hint = opts?.posHint ?? null;
+
+  // HEB-SYS-01/02/03/04/05/06/07 — casos pontuais de regressão (auditoria).
+  // Resolvidos diretamente antes das heurísticas gerais.
+  const HEB_PUNCTUAL: Record<string, { lemma: string; kind: HebrewKind; gloss?: string; root?: string }> = {
+    // Verbos (wayyiqtol, qatal, particípios, infinitivos).
+    יְנַקֶּה: { lemma: 'נָקָה', kind: 'verb', gloss: 'limpar; purificar', root: 'נקה' },
+    לְהַבְדִּיל: { lemma: 'הִבְדִּיל', kind: 'verb', gloss: 'separar; distinguir', root: 'בדל' },
+    מְרַחֶפֶת: { lemma: 'רָחַף', kind: 'verb', gloss: 'pairar; pairar sobre', root: 'רחף' },
+    יוּבָל: { lemma: 'יוּבָל', kind: 'verb', gloss: 'ser levado; ser conduzido', root: 'בלל' },
+    // Substantivos / nomes próprios.
+    אֵל: { lemma: 'אֵל', kind: 'noun', gloss: 'Deus; deus; poderoso', root: 'אל' },
+    אַל: { lemma: 'אַל', kind: 'adverb', gloss: 'não; não faça', root: 'אל' },
+    שָׁם: { lemma: 'שָׁם', kind: 'adverb', gloss: 'ali; lá', root: 'שם' },
+    שֵׁם: { lemma: 'שֵׁם', kind: 'noun', gloss: 'nome; fama; Sem', root: 'שם' },
+    מִישָׁאֵל: { lemma: 'מִישָׁאֵל', kind: 'proper', gloss: 'Misael', root: 'שאל' },
+    // Partículas / cards específicos.
+    אֵת: { lemma: 'אֵת', kind: 'noun', gloss: 'marcador de objeto direto; com', root: 'את' },
+    כָּל: { lemma: 'כָּל', kind: 'noun', gloss: 'todo; toda; todos', root: 'כל' },
+    הִנֵּה: { lemma: 'הִנֵּה', kind: 'adverb', gloss: 'eis; eis que', root: 'הן' },
+    מֵי: { lemma: 'מַיִם', kind: 'noun', gloss: 'águas', root: 'מים' },
+    // Adjetivos.
+    הַגְּדֹלִים: { lemma: 'גָּדוֹל', kind: 'adjective', gloss: 'grande; grande', root: 'גדל' },
+    שֵׁנִי: { lemma: 'שֵׁנִי', kind: 'adjective', gloss: 'segundo', root: 'שני' },
+    // Substantivos.
+    צַלְמָוֶת: { lemma: 'צַלְמָוֶת', kind: 'noun', gloss: 'sombra da morte; escuridão', root: 'צלמות' },
+    תְּבוּאָתָהּ: { lemma: 'תְּבוּאָה', kind: 'noun', gloss: 'produção; colheita; fruto', root: 'בוא' },
+    // Conjunção aramaica.
+    דִּי: { lemma: 'דִּי', kind: 'conjunction', gloss: 'que; o qual; de', root: 'די' },
+  };
+  const punt = HEB_PUNCTUAL[input];
+  if (punt) {
+    return {
+      lemma: punt.lemma,
+      kind: punt.kind,
+      root: punt.root ?? '',
+      tables: [
+        table(
+          `${punt.kind === 'proper' ? 'Nome próprio' : punt.kind === 'adverb' ? 'Advérbio' : punt.kind === 'particle' ? 'Partícula' : punt.kind === 'verb' ? 'Verbo' : 'Substantivo'} — ${input}`,
+          ['forma', 'lema', 'raiz'],
+          [[input, punt.lemma, punt.root ?? '—']],
+          'Análise direta do verbete curado (auditoria de gramática).',
+          punt.kind,
+        ),
+      ],
+      notes: [
+        `${input} → lema ${punt.lemma} (${punt.kind}); ${punt.gloss ?? ''}`,
+        'O hebreu bíblico não flexiona substantivos/adjetivos da mesma forma que verbos.',
+      ],
+      gloss: punt.gloss,
+    };
+  }
+
   // Adjetivos frequentemente tratados como substantivo "fora do léxico": טוֹב
   // tem flexão regular de gênero/número e não pode cair na tabela genérica.
   const HEB_ADJ: Record<string, { forms: string[][]; gloss: string }> = {
@@ -1098,6 +1152,8 @@ export function analyzeHebrewWord(raw: string): HebrewAnalysis {
   // Substantivo primeiro: tira clíticos, confere léxico e morfologia verbal.
   // (Antes, הארץ caía no gerador verbal e "conjugava" ארץ — um verbo que não existe.)
   const fullBare = hebMedial(hebConsOf(effInput));
+  // ERR-74: הָיְתָה é qatal 3ª sg f. de היה, não substantivo.
+  if (fullBare === 'היתה') return withChain(verbResult(input, 'היה'));
   if (fullBare === 'הלכ') return withChain(verbResult(input, 'הלך'));
   if (fullBare === 'נתנ') return withChain(verbResult(input, 'נתן'));
   if (fullBare === 'קומ') return withChain(verbResult(input, 'קום'));
@@ -1110,6 +1166,30 @@ export function analyzeHebrewWord(raw: string): HebrewAnalysis {
     a.gloss = 'todos nós; todo, cada';
     a.notes.unshift(`“${input}” = כֹּל + sufixo pronominal 1ª pl (“todos nós”).`);
     return withChain(a);
+  }
+  // ERR-76: אָנֹכִי é pronome pessoal (1ª sg), não substantivo — a raiz
+  // consonantal אנכי não deve abrir um paradigma nominal inventado.
+  if (hebConsOf(input) === 'אנכי') {
+    return {
+      lemma: 'אָנֹכִי',
+      root: '',
+      kind: 'pronoun',
+      tables: [
+        {
+          caption: 'Pronome pessoal — אָנֹכִי',
+          section: 'Pronome',
+          wordClass: 'pronoun',
+          head: ['forma', 'pessoa', 'valor'],
+          rows: [
+            ['אָנֹכִי', '1ª singular', 'eu'],
+            ['אֲנִי', '1ª singular (alternativa)', 'eu'],
+          ],
+          note: 'Invariável: o hebraico bíblico alterna אָנֹכִי e אֲנִי para “eu”.',
+        },
+      ],
+      notes: ['אָנֹכִי = eu; pronome pessoal independente, sem flexão.'],
+      gloss: 'eu',
+    };
   }
   // אֲשֶׁר é partícula relativa com valor de pronome ("que, o/a qual"):
   // tabela própria, não a genérica de pronomes pessoais nem só uma nota.

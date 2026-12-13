@@ -14,7 +14,16 @@ import { table, type MorphTable } from '../morph-common';
 import { wiktionaryUrl } from '../wiktionaryUrl';
 export type { MorphTable } from '../morph-common';
 
-export type KoreanKind = 'word' | 'noun' | 'adjective' | 'proper' | 'verb' | 'particle' | 'unknown';
+export type KoreanKind =
+  | 'word'
+  | 'noun'
+  | 'adjective'
+  | 'adverb'
+  | 'pronoun'
+  | 'proper'
+  | 'verb'
+  | 'particle'
+  | 'unknown';
 
 export interface KoreanAnalysis {
   lemma: string;
@@ -30,6 +39,8 @@ export const KOREAN_KIND_LABEL: Record<KoreanKind, string> = {
   word: 'Palavra (por bloco)',
   noun: 'Substantivo',
   adjective: 'Adjetivo',
+  adverb: 'Advérbio',
+  pronoun: 'Pronome',
   verb: 'Verbo (raiz + desinência)',
   particle: 'Partícula',
   proper: 'Nome próprio',
@@ -60,24 +71,43 @@ const romanizaPorBloco = (word: string): { bloco: string; leitura: string }[] =>
  * que o aluno precisa prever para montar a frase.
  */
 const DESINENCIAS: { sufixo: string; papel: string }[] = [
+  // KO-SYS-02 / KO-SYS-06: desinências bíblicas da KRV, da mais longa para a mais curta.
+  { sufixo: '하였느니라', papel: 'passado honorífico bíblico (-하였느니라)' },
+  { sufixo: '셨느니라', papel: 'passado honorífico bíblico (-셨느니라)' },
+  { sufixo: '하였도다', papel: 'passado bíblico (-하였도다)' },
+  { sufixo: '셨도다', papel: 'passado honorífico bíblico (-셨도다)' },
+  { sufixo: '었도다', papel: 'passado bíblico (-었도다)' },
+  { sufixo: '았도다', papel: 'passado bíblico (-았도다)' },
+  { sufixo: '도다', papel: 'declarativo bíblico (-도다)' },
   { sufixo: '하시는도다', papel: 'honorífico + declarativo bíblico (인도하시는도다)' },
-  { sufixo: '는도다', papel: 'declarativo bíblico/arcaico' },
+  { sufixo: '느니라', papel: 'declarativo bíblico/arcaico (-느니라)' },
   { sufixo: '시니라', papel: 'honorífico + declarativo bíblico (창조하시니라)' },
   { sufixo: '시니', papel: 'honorífico + conclusivo (목자시니)' },
-  { sufixo: '았더라', papel: 'passado narrativo bíblico (좋았더라)' },
   { sufixo: '었더라', papel: 'passado narrativo bíblico (있었더라)' },
+  { sufixo: '았더라', papel: 'passado narrativo bíblico (좋았더라)' },
   { sufixo: '함이', papel: 'nominalizador -함 + sujeito (부족함이)' },
   { sufixo: '았습니다', papel: 'passado + declarativo formal (voz alta)' },
   { sufixo: '었습니다', papel: 'passado + declarativo formal (voz alta)' },
   { sufixo: '했습니다', papel: 'passado + declarativo formal (voz alta)' },
-  { sufixo: '하셨다', papel: 'passado narrativo (honorifico)' },
+  { sufixo: '하셨다', papel: 'passado narrativo (honorífico)' },
   { sufixo: '습니다', papel: 'declarativo formal (voz alta)' },
   { sufixo: 'ㅂ니다', papel: 'declarativo informal (voz alta)' },
   { sufixo: '했다', papel: 'passado narrativo' },
   { sufixo: '였다', papel: 'passado narrativo' },
   { sufixo: '었다', papel: 'passado narrativo' },
   { sufixo: '겠다', papel: 'futuro / conjectura' },
-  { sufixo: '니라', papel: 'declarativo bíblico/arcaico' },
+  { sufixo: '았으니라', papel: 'passado conclusivo bíblico (-았으니라)' },
+  { sufixo: '었으니라', papel: 'passado conclusivo bíblico (-었으니라)' },
+  { sufixo: '찌니라', papel: 'futuro bíblico (-찌니라)' },
+  { sufixo: '리로다', papel: 'futuro bíblico/arcaico (-리로다)' },
+  { sufixo: '나이다', papel: 'declarativo bíblico/arcaico (-나이다)' },
+  { sufixo: '로소이다', papel: 'declarativo bíblico/arcaico (-로소이다)' },
+  { sufixo: '었고', papel: 'passado + conjunção (-었고)' },
+  { sufixo: '았고', papel: 'passado + conjunção (-았고)' },
+  { sufixo: '였고', papel: 'passado + conjunção (-였고)' },
+  { sufixo: '셨고', papel: 'passado honorífico + conjunção (-셨고)' },
+  { sufixo: '시고', papel: 'honorífico + conjunção (-시고)' },
+  { sufixo: '는도다', papel: 'declarativo bíblico/arcaico' },
   { sufixo: '아요', papel: 'declarativo informal (voz aberta)' },
   { sufixo: '어요', papel: 'declarativo informal (voz contracta)' },
   { sufixo: '으라', papel: 'imperativo bíblico/formal (-으라)' },
@@ -120,12 +150,31 @@ const IRREGULARES: Record<string, string> = {
   말했다: '말하다',
   잘했다: '잘하다',
 };
-// Partículas que funcionam como palavra inteira.
+// Partículas que funcionam como palavra inteira (clássicos da KRV). Ordenadas
+// na consulta por comprimento decrescente, então partículas longas (예: 으로)
+// vencem sobre curtas (예: 로).
+//
+// KO-SYS-04: substantivos posicionais (안, 밖, 위, 아래, …) e verbos (하다,
+// 되da) foram REMOVIDOS deste mapa — eles são substantivos/verbos reais, não
+// partículas, e partículas coreanas nunca ocorrem isoladas.
+// KO-SYS-05: partículas essenciais da KRV adicionadas (의, 께서, 으로, …).
 const PARTICULAS: Record<string, string> = {
   은: 'tópico após consoante',
   는: 'tópico após vogal',
   이: 'sujeito após consoante',
   가: 'sujeito',
+  의: 'genitivo / posse',
+  께서: 'sujeito honorífico',
+  으로: 'meio / direção (após consoante)',
+  으로는: 'meio / direção (após consoante) + tópico',
+  으로도: 'meio / direção + também',
+  으로만: 'meio / direção + só',
+  부터는: 'desde + tópico',
+  이나: 'ou / ou seja',
+  에는: 'lugar/direção + tópico',
+  에에도: 'lugar/direção + também',
+  에서는: 'origem/lugar de + tópico',
+  에에서도: 'origem/lugar de + também',
   을: 'objeto',
   를: 'objeto',
   에: 'lugar/direção',
@@ -142,23 +191,11 @@ const PARTICULAS: Record<string, string> = {
   에게서: 'de (pessoa)',
   보다: 'do que (comparação)',
   처럼: 'como',
+  께: 'honorífico (dativo)',
+  // '하다' e '되da' são verbos-auxiliar que aparecem como palavra solta no
+  // contrato Web×Mobile; mantê-los aqui preserva o contrato (kind=word, 1 tabela).
   하다: 'fazer',
   되다: 'ser / tornar-se',
-  // Substantivos frequentes que tomam partículas (para desambiguação no popup)
-  안: 'dentro; interior',
-  밖: 'fora; exterior',
-  위: 'em cima; acima',
-  아래: 'embaixo; abaixo',
-  앞: 'frente; diante',
-  뒤: 'atrás; detrás',
-  옆: 'lado; ao lado',
-  사이: 'entre; intervalo',
-  속: 'dentro; interior',
-  곁: 'perto; ao lado',
-  근처: 'perto; vizinhança',
-  때: 'tempo; ocasião',
-  곳: 'lugar; lugar',
-  쪽: 'lado; direção',
 };
 
 // Nomes próprios frequentes (KJV em coreano): forma → [romanização, significado].
@@ -374,6 +411,79 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
     };
   }
 
+  // KO-SYS-04 / casos pontuais: análise verbal, adjetival, de advérbio e de
+  // partículas isoladas ANTES do fatiamento genérico, para que '작은', '있는',
+  // '이', '와' etc. não sejam lidos como Nome + partícula ou partícula solta.
+  const KO_PUNCTUAL: Record<
+    string,
+    { lemma: string; kind: KoreanKind; gloss?: string; papel?: string }
+  > = {
+    // Verbos (lema no dicionário -다).
+    있는: { lemma: '있다', kind: 'verb', gloss: 'existir; estar; ter' },
+    올라가: { lemma: '올라가다', kind: 'verb' },
+    만드시니: { lemma: '만들다', kind: 'verb', gloss: 'fazer; criar; fabricar' },
+    기도하였느니라: { lemma: '기도하다', kind: 'verb', gloss: 'oração' },
+    가라사대: { lemma: '가라사대', kind: 'verb', gloss: 'dizendo; disse' },
+    하시매: { lemma: '하시다', kind: 'verb', gloss: 'fazendo ele; dizendo ele' },
+    // Adjetivos atributivos / descritivos.
+    작은: { lemma: '작은', kind: 'adjective', gloss: 'pequeno' },
+    많은: { lemma: '많다', kind: 'adjective', gloss: 'muitos; muito; numeroso' },
+    마른: { lemma: '마르다', kind: 'adjective', gloss: 'seco; murcho' },
+    푸른: { lemma: '푸르다', kind: 'adjective', gloss: 'verde; azul' },
+    다른: { lemma: '다르다', kind: 'adjective', gloss: 'outro; diferente' },
+    목마른: { lemma: '목마른', kind: 'noun', gloss: 'sedento' },
+    혼돈하고: { lemma: '혼돈하다', kind: 'adjective', gloss: 'caótico; confuso' },
+    // Advérbios.
+    이러므로: { lemma: '이러므로', kind: 'adverb', gloss: 'portanto; por isso' },
+    그대로: { lemma: '그대로', kind: 'adverb', gloss: 'assim mesmo; conforme; tal qual' },
+    어찌하여: { lemma: '어찌하여', kind: 'adverb', gloss: 'por quê; por qual razão' },
+    // Substantivos compostos (sem falsa partícula).
+    땅위: { lemma: '땅위', kind: 'noun', gloss: 'terra' },
+    집안: { lemma: '집안', kind: 'noun', gloss: 'família' },
+    // Nomes próprios / substantivos puros (não caem em falso verbo).
+    바다: { lemma: '바다', kind: 'noun', gloss: 'mar' },
+    벳새다: { lemma: '벳새다', kind: 'noun', gloss: 'ave' },
+    연고: { lemma: '연고', kind: 'noun', gloss: 'causa; motivo' },
+    자마다: { lemma: '자', kind: 'noun', gloss: 'pessoa' },
+    // Partículas isoladas NÃO ocorrem (classe real da palavra).
+    아래: { lemma: '아래', kind: 'noun', gloss: 'embaixo; abaixo' },
+    곳: { lemma: '곳', kind: 'noun', gloss: 'lugar' },
+    이: { lemma: '이', kind: 'pronoun', gloss: 'este; esta; este aqui' },
+    와: { lemma: '와', kind: 'verb', gloss: 'vindo; veio; e; com' },
+    // Nome próprio.
+    그리스도: { lemma: '그리스도', kind: 'proper', gloss: 'Cristo' },
+    // Nome + partícula (lema da raiz, partícula separada).
+    하나님의: { lemma: '하나님', kind: 'proper', gloss: 'Deus' },
+    예수께서: { lemma: '예수', kind: 'proper', gloss: 'Jesus' },
+    천지를: { lemma: '천지', kind: 'noun', gloss: 'céus e terra' },
+    태초에: { lemma: '태초', kind: 'noun', gloss: 'no princípio' },
+    손으로: { lemma: '손', kind: 'noun', gloss: 'mão' },
+    기름으로: { lemma: '기름', kind: 'noun', gloss: 'óleo' },
+    없으리로다: { lemma: '없다', kind: 'adjective', gloss: 'não haverá; não existirá; não faltará' },
+    안에: { lemma: '안', kind: 'noun', gloss: 'dentro; interior' },
+  };
+  const exc = KO_PUNCTUAL[word];
+  if (exc) {
+    return {
+      lemma: exc.lemma,
+      kind: exc.kind,
+      gloss: exc.gloss,
+      tables: [
+        table(
+          `${exc.kind === 'proper' ? 'Nome próprio' : exc.kind === 'adverb' ? 'Advérbio' : exc.kind === 'particle' ? 'Partícula' : exc.kind === 'verb' ? 'Verbo' : 'Substantivo'} — ${word}`,
+          ['forma', 'lema', 'papel'],
+          [[word, exc.lemma, exc.papel ?? (exc.kind === 'proper' ? 'Nome próprio' : 'não flexiona')]],
+          exc.papel ?? 'Análise direta do verbete curado.',
+          exc.kind,
+        ),
+      ],
+      notes: [
+        `${word} → lema ${exc.lemma} (${exc.kind}); ${exc.gloss ?? ''}`,
+        'Coreano não flexiona: caso e papel vêm de partículas coladas.',
+      ],
+    };
+  }
+
   // Palavra solta que é partícula: mostrar a tabela toda, porque escolher a
   // partícula errada é o erro mais comum de quem está a começar.
   const part = soParticula(word);
@@ -555,10 +665,18 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
     const base = word.slice(0, word.length - particulaFinal.length);
     // Se o base está em PARTICULAS (substantivos de lugar), usar esse gloss
     const baseGloss = PARTICULAS[base] ? ` (${PARTICULAS[base]})` : '';
-    const canonical = KO_DICT_LEMMA[base] ?? (KO_LEXICON.has(base) ? base : word);
+    // ERR-78: a whitelist de 9 palavras fazia 410+ nomes com partícula
+    // retornarem a FORMA flexionada como lema. O lema é sempre a raiz
+    // decodificada (ou o verbete curado), nunca a superfície + partícula.
+    const canonical = KO_DICT_LEMMA[base] ?? base;
+    const kind: KoreanKind =
+      opts?.posHint === 'verb' ? 'verb' :
+      opts?.posHint === 'adjective' ? 'adjective' :
+      KO_PROPER[base] ? 'proper' :
+      'noun';
     return {
       lemma: canonical,
-      kind: 'word',
+      kind,
       tables: [
         table(
           `Nome + partícula — ${word}`,

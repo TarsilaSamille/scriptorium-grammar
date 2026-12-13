@@ -128,23 +128,60 @@ function fromLocalizedLabel(pos: string): string | undefined {
   return LABEL_TO_POS[pos] ?? LABEL_TO_POS[pos.toLowerCase()];
 }
 
-export function normalizePos(pos?: string): string | undefined {
+/**
+ * Ordem de prioridade das classes lexicais quando o verbete traz uma tag
+ * composta (ERR-73). Proclíticos/enclíticos (DET, CCONJ, ADP, PART) vêm por
+ * último: em `DET+NOUN` o núcleo é o substantivo, em `CCONJ+VERB` é o verbo.
+ */
+const PRIMARY_TAG_RANK = [
+  'VERB', 'AUX', 'NOUN', 'PROPN', 'ADJ', 'ADV', 'PRON', 'NUM',
+  'ADP', 'CCONJ', 'SCONJ', 'DET', 'PART', 'INTJ', 'PUNCT', 'SYM', 'X',
+];
+
+/** Normaliza uma única tag (sem `+` nem `/`). */
+function normalizePosPart(part: string): string | undefined {
+  if (!part) return undefined;
+  if (JA_POS_TO_UD[part]) return JA_POS_TO_UD[part];
+  const localized = fromLocalizedLabel(part);
+  if (localized) return localized;
+  const head = part.split(/[-・,（(]/)[0]?.trim();
+  if (!head) return part;
+  return JA_POS_TO_UD[head] ?? fromLocalizedLabel(head) ?? head;
+}
+
+/**
+ * Tag primária de um verbete: a classe lexical de maior prioridade entre os
+ * morfemas ligados por `+` (clíticos) ou `/` (alternativas). Devolve todas as
+ * tags em `splitPosTags` para exibição; aqui só a classe dominante interessa.
+ */
+export function primaryPosTag(pos?: string): string | undefined {
   if (!pos) return undefined;
   const trimmed = pos.trim();
   if (!trimmed) return undefined;
-  if (JA_POS_TO_UD[trimmed]) return JA_POS_TO_UD[trimmed];
-  const localized = fromLocalizedLabel(trimmed);
-  if (localized) return localized;
-  const head = trimmed.split(/[-・/+,（(]/)[0]?.trim();
-  if (!head) return trimmed;
-  return JA_POS_TO_UD[head] ?? fromLocalizedLabel(head) ?? head;
+  const parts = trimmed.split(/\s*[+/]\s*/).map((p) => p.trim()).filter(Boolean);
+  if (parts.length < 2) return normalizePosPart(trimmed);
+  const tags = parts.map(normalizePosPart).filter((t): t is string => Boolean(t));
+  let best: string | undefined;
+  let bestRank = Number.POSITIVE_INFINITY;
+  for (const tag of tags) {
+    const rank = PRIMARY_TAG_RANK.indexOf(tag.toUpperCase());
+    if (rank >= 0 && rank < bestRank) {
+      best = tag;
+      bestRank = rank;
+    }
+  }
+  return best ?? tags[0] ?? normalizePosPart(trimmed);
+}
+
+export function normalizePos(pos?: string): string | undefined {
+  return primaryPosTag(pos);
 }
 
 /**
  * Separa tags compostas em tags UD normalizadas. `+` une clíticos da mesma
  * palavra (`CCONJ+VERB`); `/` une opções escritas à mão (`CCONJ/ADV`).
- * A lógica (escolha de classe gramatical) usa só a primeira via `normalizePos`;
- * a exibição usa todas para mostrar as opções ao usuário.
+ * A lógica (escolha de classe gramatical) usa `primaryPosTag`, que prioriza a
+ * classe lexical; a exibição usa todas para mostrar as opções ao usuário.
  */
 export function splitPosTags(pos?: string): string[] {
   if (!pos) return [];

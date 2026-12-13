@@ -5,6 +5,7 @@ import {
   CLOSED_CLASSES,
   classLabel,
   classFromTag,
+  posHintFromTag,
   isClosedClass,
   isProperTag,
 } from './wordClasses';
@@ -97,8 +98,13 @@ describe('classe a partir da etiqueta do verbete', () => {
     // "adverb" contém "verb", e "adverbio" (sem acento) contém "verbo".
     expect(classFromTag('adverb')).toBe('adverb');
     expect(classFromTag('adverbio')).toBe('adverb');
-    // "prep/adv" é preposição com advérbio: a preposição vem primeiro.
-    expect(classFromTag('prep/adv')).toBe('preposition');
+    // ERR-73: em tags compostas a classe lexical vence o proclítico ("adverb"
+    // tem prioridade sobre "prep"); a exibição continua mostrando as duas.
+    expect(classFromTag('prep/adv')).toBe('adverb');
+    expect(classFromTag('DET+NOUN')).toBe('noun');
+    expect(classFromTag('CCONJ+VERB')).toBe('verb');
+    expect(classFromTag('ADP+DET+NOUN')).toBe('noun');
+    expect(posHintFromTag('PROPN+ADP')).toBe('proper');
   });
 
   it('nome próprio não é uma classe da lista', () => {

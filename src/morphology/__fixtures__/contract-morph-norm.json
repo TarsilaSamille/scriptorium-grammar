@@ -403,10 +403,10 @@
         "input": "und",
         "expected": {
           "lemma": "und",
-          "kindLabel": "Verbo fraco (regular)",
-          "tablesCount": 6,
-          "notesCount": 0,
-          "extra": "tema: und-"
+          "kindLabel": "Conjunção",
+          "tablesCount": 1,
+          "notesCount": 1,
+          "extra": ""
         },
         "mobileDiff": {
           "lemma": "und",

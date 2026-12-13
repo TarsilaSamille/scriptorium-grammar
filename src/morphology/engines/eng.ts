@@ -29,6 +29,8 @@ export type EnglishKind =
   | 'adjective'
   | 'pronoun'
   | 'proper'
+  | 'preposition'
+  | 'conjunction'
   | 'unknown';
 
 export interface EnglishAnalysis {
@@ -52,6 +54,8 @@ export const ENGLISH_KIND_LABEL: Record<EnglishKind, string> = {
   adjective: 'Adjetivo',
   pronoun: 'Pronome',
   proper: 'Nome próprio',
+  preposition: 'Preposição',
+  conjunction: 'Conjunção',
   unknown: '—',
 };
 
@@ -644,6 +648,9 @@ const ADJECTIVES = new Set([
 ]);
 
 const IRREG_PLURAL_TO_SINGULAR: Record<string, string> = {
+  // ERR-76: plurais regulares que o sequestro verbal impedia de lematizar.
+  waters: 'water',
+  stars: 'star',
   men: 'man',
   women: 'woman',
   children: 'child',
@@ -1612,6 +1619,25 @@ const LEXICALIZED_ING_NOUNS = new Set([
       notes: ['Verbo modal: seguido de infinitivo sem "to".'],
     };
   }
+  // Special case: "between" is a preposition, not a conjunction
+  if (word === 'between') {
+    return {
+      lemma: word,
+      kind: 'preposition',
+      stem: word,
+      conj: '—',
+      tables: [
+        table(
+          `Preposição — ${word}`,
+          ['forma', 'função'],
+          [[word, 'preposição']],
+          'Preposição invariável.',
+          'Preposição',
+        ),
+      ],
+      notes: [`${word}: preposição invariável.`],
+    };
+  }
   // Advérbios de classe fechada ou explícitos por POS: não admitem plural.
   if (ADVERBS.has(word) || posHint === 'adverb') {
     return {
@@ -1624,7 +1650,7 @@ const LEXICALIZED_ING_NOUNS = new Set([
     };
   }
   if (
-    /^(the|a|an|this|that|these|those|and|or|but|because|if|when|while|until|unless|though|although|of|in|on|at|to|unto|for|with|by|from|upon|up|as|than|so|very|too|also|not|no|yes|here|there|now|then|today|always|never|often|all|both|each|every|any|some|such|what|which|who|how|where|why|whereof|whereby|wherein|wherefore|whereunto|wherewith|wherewithal|whereto|whereupon|whereon|whereinto|wheresoever|whereat|thereof|therein|thereby|thereunto|therewith|therefrom|thereon|thereupon|thereat|thereinto|thereout|thereabout|hereof|herein|hereby|hereunto|herewith|hereupon|hereon|hereafter|heretofore|whence|thence|hence|whither|thither|hither)$/.test(
+    /^(and|or|but|because|if|when|while|until|unless|though|although|of|in|on|at|to|unto|for|with|by|from|upon|up|as|than|so|very|too|also|not|no|yes|here|there|now|then|today|always|never|often|all|both|each|every|any|some|such|what|which|who|how|where|why|whereof|whereby|wherein|wherefore|whereunto|wherewith|wherewithal|whereto|whereupon|whereon|whereinto|wheresoever|whereat|thereof|therein|thereby|thereunto|therewith|therefrom|thereon|thereupon|thereat|thereinto|thereout|thereabout|hereof|herein|hereby|hereunto|herewith|hereupon|hereon|hereafter|heretofore|whence|thence|hence|whither|thither|hither|lest|between)$/.test(
       word,
     )
   ) {

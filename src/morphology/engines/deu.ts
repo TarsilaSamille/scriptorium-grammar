@@ -9,7 +9,7 @@
 // Fonte de referência/enriquecimento ao vivo: Wiktionary (sem chave).
 import { detectProperNoun } from '../properNouns';
 import { lazyLemmaIndex, lemmaOfForm } from '../fullIndex';
-import { table, properNounTable, NOTE_PROPER, SEC_IND, HEAD6, type MorphTable } from '../morph-common';
+import { table, properNounTable, NOTE_PROPER, SEC_IND, HEAD6, type MorphTable, invariantResult } from '../morph-common';
 import { wiktionaryUrl } from '../wiktionaryUrl';
 export type { MorphTable } from '../morph-common';
 
@@ -22,6 +22,11 @@ export type GermanKind =
   | 'adjective'
   | 'pronoun'
   | 'proper'
+  | 'numeral'
+  | 'adverb'
+  | 'preposition'
+  | 'conjunction'
+  | 'article'
   | 'unknown';
 
 export interface GermanAnalysis {
@@ -44,6 +49,11 @@ export const GERMAN_KIND_LABEL: Record<GermanKind, string> = {
   noun: 'Substantivo (declinação)',
   adjective: 'Adjetivo (forte/fraca/mista)',
   pronoun: 'Pronome',
+  numeral: 'Numeral',
+  preposition: 'Preposição',
+  conjunction: 'Conjunção',
+  article: 'Artigo',
+  adverb: 'Advérbio',
   proper: 'Nome próprio',
   unknown: '—',
 };
@@ -935,6 +945,52 @@ const DE_SURFACE_LEMMA: Record<string, string> = {
   weidetest: 'weiden',
   weideten: 'weiden',
   geweidet: 'weiden',
+  // ERR-74/ERR-76: pretérito forte, pretérito fraco e dativo plural.
+  schuf: 'schaffen',
+  schwebte: 'schweben',
+  wassern: 'Wasser',
+};
+
+// Classes fechadas que o sufixo verbal sequestrava (und → *unde/undest/undet).
+// O adaptador converte `unknown` pela tabela de classes fechadas do motor.
+// DE-SYS-02: classes fechadas alemãs com kind específico, para não caírem no
+// fallback verb-weak. Inclui artigos, pronomes, preposições, conjunções,
+// advérbios, numerais e contrações.
+const DE_CLOSED: Record<string, GermanKind> = {
+  // Artigos
+  'der': 'article', 'die': 'article', 'das': 'article', 'den': 'article',
+  'dem': 'article', 'des': 'article', 'ein': 'article', 'eine': 'article',
+  'einen': 'article', 'einem': 'article', 'einer': 'article', 'eines': 'article',
+  // Conjunções
+  'und': 'conjunction', 'oder': 'conjunction', 'aber': 'conjunction',
+  'sondern': 'conjunction', 'denn': 'conjunction', 'weil': 'conjunction',
+  'während': 'conjunction', 'bis': 'conjunction', 'bevor': 'conjunction',
+  'wenn': 'conjunction', 'obwohl': 'conjunction', 'damit': 'conjunction',
+  'also': 'conjunction', 'deshalb': 'conjunction', 'da': 'conjunction',
+  // Preposições
+  'in': 'preposition', 'an': 'preposition', 'zu': 'preposition',
+  'auf': 'preposition', 'mit': 'preposition', 'von': 'preposition',
+  'bei': 'preposition', 'nach': 'preposition', 'vor': 'preposition',
+  'über': 'preposition', 'unter': 'preposition', 'durch': 'preposition',
+  'für': 'preposition', 'ohne': 'preposition', 'gegen': 'preposition',
+  'um': 'preposition', 'hinter': 'preposition', 'neben': 'preposition',
+  'zwischen': 'preposition', 'entlang': 'preposition',
+  // Contrações ADP+DET
+  'im': 'preposition', 'ins': 'preposition', 'zum': 'preposition',
+  'zur': 'preposition', 'am': 'preposition',
+  'vom': 'preposition', 'beim': 'preposition', 'aufs': 'preposition',
+  'durchs': 'preposition', 'fürs': 'preposition', 'ums': 'preposition',
+  // Advérbios
+  'nicht': 'adverb', 'ja': 'adverb', 'nein': 'adverb', 'schon': 'adverb',
+  // Substantivos comuns que não devem cair em adverb sem tabela
+  'morgen': 'noun',
+  'wahrlich': 'adverb', 'auch': 'adverb', 'nur': 'adverb', 'sehr': 'adverb',
+  'wieder': 'adverb', 'noch': 'adverb', 'bald': 'adverb', 'heute': 'adverb',
+  'gestern': 'adverb', 'hier': 'adverb', 'dort': 'adverb',
+  // Numerais
+  'eins': 'numeral', 'zwei': 'numeral', 'drei': 'numeral', 'vier': 'numeral',
+  'fünf': 'numeral', 'sechs': 'numeral', 'sieben': 'numeral', 'acht': 'numeral',
+  'neun': 'numeral', 'zehn': 'numeral',
 };
 
 export function analyzeGermanWord(
@@ -944,6 +1000,45 @@ export function analyzeGermanWord(
   const clean = (raw || '').trim().replace(/^(der|die|das)\s+/i, '');
   const lemma = clean.toLowerCase();
   if (!lemma) return { lemma: '', kind: 'unknown', stem: '', prefix: '', tables: [], notes: [] };
+  // DE-SYS-02: classes fechadas minúsculas (die, der, und, im, zum …) não são
+  // verbos fracos. Retorna a classe específica quando disponível.
+  if (DE_CLOSED[lemma]) {
+    const kind = DE_CLOSED[lemma];
+    if (kind === 'noun') {
+      const n = nounTables(clean);
+      return {
+        lemma: clean,
+        kind: 'noun',
+        stem: clean,
+        prefix: '',
+        tables: n.tables,
+        notes: [...n.notes, `Substantivo (classe fechada): ${clean}`],
+        gloss: DE_GLOSS[clean],
+      };
+    }
+    return invariantResult({
+      word: clean,
+      note: 'Palavra fechada alemã (classe funcional).',
+      conj: '—',
+      kind,
+      prefix: '',
+    });
+  }
+  // DE-SYS-03: inicial maiúscula em início de frase não é automaticamente
+  // substantivo. Quando o verbete declara outra classe (pronoun, verb…),
+  // respeitá-la em vez de forçar substantivo.
+  if (/^[A-ZÄÖÜ]/.test(clean) && opts?.posHint && opts.posHint !== 'noun' && opts.posHint !== 'proper') {
+    const hintKind = (opts.posHint === 'verb' ? 'verb' : opts.posHint === 'pronoun' ? 'pronoun' : opts.posHint === 'adjective' ? 'adjective' : opts.posHint === 'preposition' ? 'preposition' : opts.posHint === 'conjunction' ? 'conjunction' : opts.posHint === 'adverb' ? 'adverb' : null) as GermanKind | null;
+    if (hintKind) {
+      return invariantResult({
+        word: clean,
+        note: 'Inicial maiúscula de frase com classe declarada pelo verbete.',
+        conj: '—',
+        kind: hintKind,
+        prefix: '',
+      });
+    }
+  }
   const DE_PRETERITE: Record<string, string> = {
     ging: 'gehen', gingen: 'gehen', kam: 'kommen', kamen: 'kommen',
     sprach: 'sprechen', gesprochen: 'sprechen', sah: 'sehen', gesehen: 'sehen',

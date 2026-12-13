@@ -29,6 +29,11 @@ const ZH_CLASS_MAP: Record<string, WordClassId> = {
   這是: 'pronoun',
   这是: 'pronoun',
   的: 'particle',
+  // ERR-75: segmentos do Intl.Segmenter('zh') que não batem com chaves do
+  // dicionário e precisam de classe curada.
+  起初: 'adverb',
+  為甚麼: 'pronoun',
+  为什么: 'pronoun',
 };
 
 // Leituras curadas: o pinyin-pro escolhe hào (verbo "gostar") para 好 em
@@ -40,6 +45,18 @@ const ZH_READING: Record<string, string> = {
   這是: 'zhè shì',
   这是: 'zhè shì',
   的: 'de',
+  // ERR-75: polifônicos da CUV — leitura contextual, não a padrão do pinyin-pro.
+  為甚麼: 'wèi shén me',
+  为什么: 'wèi shén me',
+  了: 'le',
+  著: 'zhe',
+};
+
+/** Glosas curadas para segmentos que o fallback de dicionário não alcança. */
+const ZH_GLoss: Record<string, string> = {
+  起初: 'no princípio; primeiramente',
+  為甚麼: 'por quê?',
+  为什么: 'por quê?',
 };
 
 export interface ChineseAnalysis {
@@ -169,6 +186,7 @@ export function analyzeChineseWord(
     lemma: word,
     kind: 'word',
     tables: [resolvedWc ? { ...charTable, wordClass: resolvedWc } : charTable],
+    gloss: ZH_GLoss[word],
     notes: [
       `Leitura: ${ZH_READING[word] ?? han.map(reading).join(' ')}.`,
       'Chinês não flexiona: tempo/aspecto vão em partículas (了, 過, 在) e o sentido, nos caracteres.',

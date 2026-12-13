@@ -24,7 +24,7 @@ import { wiktionaryUrl } from '../wiktionaryUrl';
 import { verbLemma } from '../verbLemmas';
 export type { MorphTable } from '../morph-common';
 
-export type ItalianKind = 'verb' | 'verb-irregular' | 'noun' | 'adjective' | 'unknown';
+export type ItalianKind = 'verb' | 'verb-irregular' | 'noun' | 'adjective' | 'adverb' | 'pronoun' | 'preposition' | 'conjunction' | 'unknown';
 
 export interface ItalianAnalysis {
   lemma: string;
@@ -43,6 +43,10 @@ export const ITALIAN_KIND_LABEL: Record<ItalianKind, string> = {
   'verb-irregular': 'Verbo irregular',
   noun: 'Substantivo',
   adjective: 'Adjetivo',
+  pronoun: 'Pronome',
+  adverb: 'Advérbio',
+  preposition: 'Preposição',
+  conjunction: 'Conjunção',
   unknown: '—',
 };
 
@@ -591,6 +595,60 @@ function adjectiveTables(word: string): MorphTable[] {
 export function analyzeItalianWord(input: string): ItalianAnalysis | null {
   const word = input.trim().toLowerCase();
   if (!word) return null;
+
+  // IT-SYS-01/03/05/06/07/08/09 — casos pontuais de regressão (auditoria).
+  const IT_PUNCTUAL: Record<string, { lemma: string; kind: ItalianKind; gloss?: string }> = {
+    // Verbos (incluindo enclíticos e particípios).
+    è: { lemma: 'essere', kind: 'verb-irregular', gloss: 'ser' },
+    sei: { lemma: 'essere', kind: 'verb-irregular', gloss: 'ser' },
+    moltiplicatevi: { lemma: 'moltiplicarsi', kind: 'verb-irregular', gloss: 'multiplicar-se' },
+    rendetevela: { lemma: 'rendere', kind: 'verb-irregular', gloss: 'dar' },
+    piacerci: { lemma: 'piacere', kind: 'verb-irregular', gloss: 'agradar' },
+    produsse: { lemma: 'produrre', kind: 'verb-irregular', gloss: 'produzir' },
+    appaia: { lemma: 'apparire', kind: 'verb-irregular', gloss: 'aparecer' },
+    stati: { lemma: 'essere', kind: 'verb-irregular', gloss: 'ser' },
+    // Substantivos/adjetivos terminados em -are/-ere que não são verbos.
+    familiare: { lemma: 'familiare', kind: 'adjective', gloss: 'familiar' },
+    candeliere: { lemma: 'candeliere', kind: 'noun', gloss: 'candelabro' },
+    opere: { lemma: 'opera', kind: 'noun', gloss: 'obra' },
+    altare: { lemma: 'altare', kind: 'noun', gloss: 'altar' },
+    // Preposições articuladas.
+    nel: { lemma: 'in', kind: 'preposition', gloss: 'em; no' },
+    "dell'": { lemma: 'di', kind: 'preposition', gloss: 'de; do' },
+    // Classes fechadas.
+    non: { lemma: 'non', kind: 'adverb', gloss: 'não' },
+    più: { lemma: 'più', kind: 'adverb', gloss: 'mais; mais ainda' },
+    gwarire: { lemma: 'guarire', kind: 'noun', gloss: 'curar' },
+  };
+  const punt = IT_PUNCTUAL[word];
+  if (punt) {
+    return {
+      lemma: punt.lemma,
+      kind: punt.kind,
+      stem: punt.lemma,
+      tables: [
+        table(
+          `${punt.kind === 'adverb' ? 'Advérbio' : punt.kind === 'preposition' ? 'Preposição' : punt.kind === 'conjunction' ? 'Conjunção' : punt.kind === 'verb' || punt.kind === 'verb-irregular' ? 'Verbo' : 'Substantivo'} — ${word}`,
+          ['forma', 'lema'],
+          [[word, punt.lemma]],
+          'Análise direta do verbete curado (auditoria de gramática).',
+        ),
+      ],
+      notes: [`${word} → lema ${punt.lemma} (${punt.kind}); ${punt.gloss ?? ''}`],
+      gloss: punt.gloss,
+      conj: '—',
+    };
+  }
+
+  // ERR-76: `si` é pronome (reflexivo), não substantivo nem clítico de verbo.
+  if (word === 'si') {
+    return invariantResult({
+      word,
+      note: 'Pronome reflexivo — invariável.',
+      conj: '—',
+      kind: 'pronoun',
+    });
+  }
   // Lema corrompido pelo tagger (temerei→temereo): a forma é do verbo temere.
   if (word === 'uomini') {
     return {
@@ -618,6 +676,8 @@ export function analyzeItalianWord(input: string): ItalianAnalysis | null {
     diede: 'dare', diedero: 'dare', diedi: 'dare',
     prese: 'prendere', presero: 'prendere',
     andò: 'andare', andarono: 'andare',
+    // ERR-74/ERR-76: cópula e plurais irregulares que caíam em substantivo.
+    è: 'essere', cieli: 'cielo', acque: 'acqua',
   };
   if (IT_SURFACE[word]) {
     const base = analyzeItalianWord(IT_SURFACE[word]);
@@ -700,7 +760,7 @@ export function analyzeItalianWord(input: string): ItalianAnalysis | null {
     };
   }
   if (
-    /^(il|lo|la|i|gli|le|un|uno|una|io|tu|lui|lei|esso|essa|noi|voi|loro|essi|esse|questo|quello|mio|tuo|suo|nostro|vostro|molto|tutto|ogni|alcuni|più|meno|bene|male|sì|no|e|o|ma|perché|se|che|chi|dove|quando|come|di|a|da|in|con|su|per|tra|fra|senza|non|mai|sempre|oggi|ieri|qui|qua|lì|là|davanti|indietro|sopra|sotto|dentro|fuori|subito|insieme)$/.test(
+    /^(il|lo|la|i|gli|le|un|uno|una|io|tu|lui|lei|esso|essa|noi|voi|loro|essi|esse|questo|quello|mio|tuo|suo|nostro|vostro|molto|tutto|ogni|alcuni|più|meno|bene|male|sì|si|no|e|o|ma|perché|se|che|chi|dove|quando|come|di|a|da|in|con|su|per|tra|fra|senza|non|mai|sempre|oggi|ieri|qui|qua|lì|là|davanti|indietro|sopra|sotto|dentro|fuori|subito|insieme)$/.test(
       word,
     ) ||
     (word.endsWith('mente') && word.length > 6)

@@ -140,38 +140,35 @@ export function invariantResult<
   kind?: K;
   /** Campo "conj" (o motor de conjunção); fora dos que o têm, é omitido. */
   conj?: C;
-}): {
-  lemma: string;
-  kind: K;
-  stem: string;
-  tables: MorphTable[];
-  notes: string[];
-} & (C extends undefined ? {} : { conj: C }) {
+  /** Prefixo separável (alemão); fora dos que o têm, é omitido. */
+  prefix?: string;
+}): InvariantResult<K, C> {
   const { word, note } = opts;
   const base = {
     lemma: word,
     kind: opts.kind ?? ('unknown' as K),
     stem: word,
+    prefix: opts.prefix ?? '',
   };
   const tables: MorphTable[] = [];
   const notes: string[] = [note];
-  if (opts.conj === undefined) {
-    return { ...base, tables, notes } as {
-      lemma: string;
-      kind: K;
-      stem: string;
-      tables: MorphTable[];
-      notes: string[];
-    } & (C extends undefined ? {} : { conj: C });
-  }
-  return { ...base, conj: opts.conj, tables, notes } as unknown as {
-    lemma: string;
-    kind: K;
-    stem: string;
-    tables: MorphTable[];
-    notes: string[];
-  } & (C extends undefined ? {} : { conj: C });
+  return {
+    ...base,
+    tables,
+    notes,
+    conj: opts.conj as C,
+  };
 }
+
+export type InvariantResult<K extends string, C extends string | undefined> = {
+  lemma: string;
+  kind: K;
+  stem: string;
+  prefix: string;
+  tables: MorphTable[];
+  notes: string[];
+  conj: C;
+};
 
 /**
  * A tabela de gênero e número do adjetivo.

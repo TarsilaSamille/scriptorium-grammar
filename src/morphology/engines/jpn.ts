@@ -19,6 +19,7 @@ export type JapaneseKind =
   | 'particle'
   | 'pronoun'
   | 'noun'
+  | 'conjunction'
   | 'unknown';
 
 export interface JapaneseAnalysis {
@@ -40,6 +41,7 @@ export const JAPANESE_KIND_LABEL: Record<JapaneseKind, string> = {
   copula: 'Cópula (だ・です)',
   particle: 'Partícula',
   pronoun: 'Pronome',
+  conjunction: 'Conjunção',
   noun: 'Substantivo',
   unknown: '—',
 };
@@ -444,6 +446,64 @@ export function analyzeJapaneseWord(input: string, opts?: { posHint?: string | n
     .replace(/^[。、！？「」『』（）,.!?;:\s]+|[。、！？「」『』（）,.!?;:\s]+$/g, '');
   if (!word) return null;
   const hint = opts?.posHint;
+
+  // JA-SYS-01/02/03/04/05/06/07 — casos pontuais de regressão (auditoria).
+  const JA_PUNCTUAL: Record<string, { lemma: string; kind: JapaneseKind; gloss?: string }> = {
+    // Verbos (incluindo clássicos/JPKJV).
+    なり: { lemma: 'なる', kind: 'verb-godan', gloss: 'tornar-se; ser' },
+    せよ: { lemma: 'する', kind: 'verb-irregular', gloss: 'fazer' },
+    なれ: { lemma: 'なる', kind: 'verb-godan', gloss: 'torna-te; sê' },
+    なった: { lemma: 'なる', kind: 'verb-godan', gloss: 'tornou-se' },
+    あって: { lemma: 'ある', kind: 'verb-godan', gloss: 'existindo; tendo' },
+    いた: { lemma: 'いる', kind: 'verb-irregular', gloss: 'estando; existe' },
+    おおって: { lemma: 'おおう', kind: 'verb-godan', gloss: 'cobrindo' },
+    いきかえらせ: { lemma: 'いきかえる', kind: 'verb-ichidan', gloss: 'fazendo voltar; revivendo' },
+    負い: { lemma: '負い', kind: 'verb-godan', gloss: 'carregando; levando' },
+    // Substantivos (não são verbos/adjetivos-i).
+    はじめ: { lemma: 'はじめ', kind: 'noun', gloss: 'princípio; começo; início' },
+    おもて: { lemma: 'おもて', kind: 'noun', gloss: 'face; superfície; frente; exterior' },
+    いこい: { lemma: 'いこい', kind: 'noun', gloss: 'descanso; repouso' },
+    わざわい: { lemma: 'わざわい', kind: 'noun', gloss: 'calamidade; desgraça; infortúnio' },
+    // Advérbios.
+    また: { lemma: 'また', kind: 'adverb', gloss: 'também; novamente; e; além disso' },
+    すべて: { lemma: 'すべて', kind: 'adverb', gloss: 'tudo; todos; inteiramente' },
+    したがって: { lemma: 'したがって', kind: 'adverb', gloss: 'portanto; consequentemente' },
+    むなしく: { lemma: 'むなしく', kind: 'adverb', gloss: 'em vão; inutilmente' },
+    たとい: { lemma: 'たとい', kind: 'adverb', gloss: 'ainda que; mesmo que' },
+    // Partículas (não são verbos/adjetivos).
+    さ: { lemma: 'さ', kind: 'particle', gloss: 'certamente; qualidade; nominalizador' },
+    なく: { lemma: 'ない', kind: 'adverb', gloss: 'não; sem' },
+    // Conjunção.
+    そして: { lemma: 'そして', kind: 'conjunction', gloss: 'e; então; depois' },
+    // Partículas gramaticais (já tratadas, mas listadas para clareza).
+    の: { lemma: 'の', kind: 'particle', gloss: 'de; do; da; possessivo; sujeito; objeto' },
+    は: { lemma: 'は', kind: 'particle', gloss: 'tópico; quanto a' },
+    が: { lemma: 'が', kind: 'particle', gloss: 'sujeito; que; porém' },
+    を: { lemma: 'を', kind: 'particle', gloss: 'objeto direto; a; o' },
+    に: { lemma: 'に', kind: 'particle', gloss: 'em; no; na; para; a' },
+    // Adjetivo corrigido.
+    正い: { lemma: '正しい', kind: 'adjective-i', gloss: 'certo; correto' },
+    良し: { lemma: '良い', kind: 'adjective-i', gloss: 'bom' },
+  };
+  const punt = JA_PUNCTUAL[word];
+  if (word === 'すべて') console.error('DEBUG JA_PUNCTUAL', word, 'punt:', punt);
+  if (punt) {
+    return {
+      lemma: punt.lemma,
+      kind: punt.kind,
+      tables: [
+        table(
+          `${punt.kind === 'adverb' ? 'Advérbio' : punt.kind === 'particle' ? 'Partícula' : punt.kind === 'conjunction' ? 'Conjunção' : punt.kind === 'verb-godan' || punt.kind === 'verb-ichidan' || punt.kind === 'verb-irregular' ? 'Verbo' : punt.kind === 'adjective-i' ? 'Adjetivo-i' : 'Substantivo'} — ${word}`,
+          ['forma', 'lema'],
+          [[word, punt.lemma]],
+          'Análise direta do verbete curado (auditoria de gramática).',
+        ),
+      ],
+      notes: [`${word} → lema ${punt.lemma} (${punt.kind}); ${punt.gloss ?? ''}`],
+      gloss: punt.gloss,
+    };
+  }
+
   // Se posHint for verb, priorizar classificação verbal
   if (hint === 'verb') {
     // Tente classificar como verbo primeiro
@@ -500,6 +560,8 @@ export function analyzeJapaneseWord(input: string, opts?: { posHint?: string | n
     あり: 'ある', にあり: 'ある', があり: 'ある', あっ: 'ある', があっ: 'ある', あれ: 'ある',
     し: 'する', とし: 'する', さ: 'する', され: 'する', とさ: 'する', とされ: 'する',
     なっ: 'なる', になっ: 'なる', ようになっ: 'なる',
+    // ERR-74: formas clássicas/JPKJV que caíam em unknown ou em lemma errado.
+    なった: 'なる', なり: 'なる', せよ: 'する',
     なかっ: 'ない', もなかっ: 'ない',
   };
   const JP_EXTRA_LEX: Record<string, { kind: JapaneseKind; lemma: string; note: string }> = {

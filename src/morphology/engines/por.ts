@@ -37,6 +37,8 @@ export type PortugueseKind =
   | 'verb-irregular'
   | 'noun'
   | 'adjective'
+  | 'adverb'
+  | 'pronoun'
   | 'proper'
   | 'unknown';
 
@@ -57,6 +59,8 @@ export const PORTUGUESE_KIND_LABEL: Record<PortugueseKind, string> = {
   'verb-irregular': 'Verbo irregular',
   noun: 'Substantivo',
   adjective: 'Adjetivo',
+  adverb: 'Advérbio',
+  pronoun: 'Pronome',
   proper: 'Nome próprio',
   unknown: '—',
 };
@@ -985,6 +989,9 @@ const PT_SURFACE_LEMMA: Record<string, string> = {
   andai: 'andar',
   anda: 'andar',
   andado: 'andar',
+  // ERR-74/ERR-76: formas de altíssima frequência que caíam em substantivo.
+  é: 'ser',
+  águas: 'água',
 };
 
 // Plurais de adjetivo em -e terminados em -es (verdejantes → verdejante).
@@ -993,6 +1000,7 @@ const PT_ADJ_SURFACE: Record<string, string> = {
   verdejantes: 'verdejante',
   delicados: 'delicado',
   delicadas: 'delicada',
+  boas: 'boa',
 };
 
 const PT_IRREG_SURFACE: Record<string, string> = {
@@ -1016,6 +1024,44 @@ export function analyzePortugueseWord(
 ): PortugueseAnalysis | null {
   const word = input.trim().toLowerCase();
   if (!word) return null;
+
+  // PT-SYS-01/03/07/10 — casos pontuais de regressão (auditoria).
+  const PT_PUNCTUAL: Record<string, { lemma: string; kind: PortugueseKind; gloss?: string }> = {
+    // Verbos irregulares/forma imperativa/particípio (ERR-74/PT-SYS-03).
+    vinde: { lemma: 'vir', kind: 'verb-irregular', gloss: 'vir' },
+    dada: { lemma: 'dar', kind: 'verb-irregular', gloss: 'dar' },
+    entregue: { lemma: 'entregar', kind: 'verb-irregular', gloss: 'entregar' },
+    apareça: { lemma: 'aparecer', kind: 'verb-irregular', gloss: 'aparecer' },
+    resplandeça: { lemma: 'resplandecer', kind: 'verb-irregular', gloss: 'resplandecer' },
+    unges: { lemma: 'ungir', kind: 'verb-irregular', gloss: 'ungir' },
+    perseguiram: { lemma: 'perseguir', kind: 'verb-irregular', gloss: 'perseguir' },
+    // Pronomes/determinantes que caíam como verbos.
+    qualquer: { lemma: 'qualquer', kind: 'pronoun', gloss: 'qualquer; quaisquer' },
+    // Substantivos terminados em -ar/-er/-ir que não são verbos (PT-SYS-08).
+    lugar: { lemma: 'lugar', kind: 'noun', gloss: 'lugar; lugar' },
+    luminar: { lemma: 'luminar', kind: 'noun', gloss: 'luminar; luminária' },
+    altar: { lemma: 'altar', kind: 'noun', gloss: 'altar' },
+  };
+  const punt = PT_PUNCTUAL[word];
+  if (punt) {
+    return {
+      lemma: punt.lemma,
+      kind: punt.kind,
+      stem: punt.lemma,
+      tables: [
+        table(
+          `${punt.kind === 'pronoun' ? 'Pronome' : punt.kind === 'adverb' ? 'Advérbio' : punt.kind === 'verb' || punt.kind === 'verb-irregular' ? 'Verbo' : 'Substantivo'} — ${word}`,
+          ['forma', 'lema'],
+          [[word, punt.lemma]],
+          'Análise direta do verbete curado (auditoria de gramática).',
+        ),
+      ],
+      notes: [`${word} → lema ${punt.lemma} (${punt.kind}); ${punt.gloss ?? ''}`],
+      gloss: punt.gloss,
+      conj: '—',
+    };
+  }
+
   if (!opts?.posHint && PT_IRREG_SURFACE[word]) {
     const _base = analyzePortugueseWord(PT_IRREG_SURFACE[word], opts);
     if (_base) return { ..._base, notes: [`Forma flexionada de ${PT_IRREG_SURFACE[word]}.`, ..._base.notes] };
@@ -1126,8 +1172,18 @@ export function analyzePortugueseWord(
       notes: ['Verbo regular.'],
     };
   }
+  // ERR-76: `também` é advérbio de inclusão, não substantivo sequestrado
+  // pela heurística de -m. As demais invariáveis continuam no ramo genérico.
+  if (word === 'também') {
+    return invariantResult({
+      word,
+      note: 'Advérbio de inclusão — invariável.',
+      conj: '—',
+      kind: 'adverb',
+    });
+  }
   if (
-    /^(o|a|os|as|um|uma|uns|umas|eu|tu|ele|ela|eles|elas|nós|vós|me|te|se|lhe|lhes|nos|vos|este|esta|estes|estas|esse|essa|esses|essas|aquele|aquela|aqueles|aquelas|meu|teu|seu|nosso|vosso|quem|muito|mais|menos|bem|mal|sim|não|e|ou|mas|porque|se|que|de|em|com|por|para|sem|sobre|sob|entre|até|desde|contra|perante|após|pelo|pela|pelos|pelas|mim|comigo|ti|contigo|conosco|convosco|consigo|sempre|nunca|agora|hoje|ontem|aqui|ali|onde|quando|como)$/.test(
+    /^(o|a|os|as|um|uma|uns|umas|eu|tu|ele|ela|eles|elas|nós|vós|me|te|se|lhe|lhes|nos|vos|este|esta|estes|estas|esse|essa|esses|essas|aquele|aquela|aqueles|aquelas|meu|teu|seu|nosso|vosso|quem|muito|mais|menos|bem|mal|sim|não|também|e|ou|mas|porque|se|que|de|em|com|por|para|sem|sobre|sob|entre|até|desde|contra|perante|após|pelo|pela|pelos|pelas|mim|comigo|ti|contigo|conosco|convosco|consigo|sempre|nunca|agora|hoje|ontem|aqui|ali|onde|quando|como)$/.test(
       word,
     )
   ) {

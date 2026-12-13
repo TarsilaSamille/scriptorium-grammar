@@ -355,8 +355,9 @@ export const ADAPTER_FACTORIES = {
   },
   ru: (m: typeof import('./engines/rus')): MorphAdapter => {
     return {
-      analyze: (lemma) => {
-        const a = m.analyzeRussianWord(lemma);
+      analyze: (lemma, stemOrOpts) => {
+        const o = toAnalyzeOpts(stemOrOpts);
+        const a = m.analyzeRussianWord(lemma, { posHint: o.posHint });
         if (!a) return null;
         const g = (a as { gloss?: string }).gloss ?? null;
         return stampTableWordClasses(
