@@ -19,6 +19,7 @@ const KJV_VERBS = new Set([
   'hopeth', 'calleth', 'asketh', 'seeketh', 'knocketh', 'abideth', 'dwelleth',
   'art', 'wast', 'wert', 'hast', 'hadst', 'didst', 'spake', 'brake', 'came',
   'saw', 'knew', 'gave', 'took', 'wrote', 'rose', 'knowest', 'believest',
+  'multiply', 'forgive', 'forgave',
 ]);
 const KJV_PRONOUNS = new Set(['thou', 'thee', 'thy', 'thine', 'ye', 'thyself']);
 const MODALS = new Set([
@@ -40,6 +41,7 @@ const EN_IRREGULAR_VERBS = new Set([
   'do', 'does', 'did', 'make', 'made', 'say', 'said', 'go', 'went', 'gone',
   'come', 'came', 'see', 'saw', 'seen', 'know', 'knew', 'known', 'take', 'took',
   'taken', 'give', 'gave', 'given', 'find', 'found', 'speak', 'spoke', 'spoken',
+  'forgive', 'forgave', 'forgiven',
 ]);
 
 // Espanhol (RV1960): classes fechadas que caíam no fallback de substantivo.
@@ -56,7 +58,10 @@ const ES_ADJECTIVES = new Set([
   'lleno', 'llena', 'llenos', 'llenas', 'enviado', 'enviada', 'enviados',
   'enviadas', 'primero', 'primera', 'bueno', 'buena', 'grande', 'santo', 'nuevo', 'viejo', 'todo', 'toda', 'otro', 'otra', 'mucho', 'mucha',
 ]);
-const ES_FIXED_NOUNS = new Set(['principio', 'principios']);
+const ES_FIXED_NOUNS = new Set([
+  'principio', 'principios', 'cielo', 'cielos', 'hombre', 'hombres', 'luz', 'luces',
+  'pez', 'peces', 'ley', 'leyes',
+]);
 
 // Grego: substantivos puros em -ος que o motor reconhece e que não devem
 // abrir o paradigma de adjetivo (λόγη, λόγα) quando não há POS no verbete.
@@ -238,6 +243,45 @@ export const POS_CORRECTIONS: Record<string, string> = {
   // ذهب e era são homógrafos: o POS do verbete (VERB/NOUN e AUX/VERB) manda,
   // senão as ocorrências nominais de "ouro" e o auxiliar `era` perdem a classe.
   'fr/créa': 'VERB',
+
+  // === QA v1.4.251 (ERR-92..142): correções de POS por evidência do reteste ===
+  // Francês: pretéritos e imperfeitos caíam como substantivo com plural sintético.
+  'fr/étais': 'VERB', 'fr/était': 'VERB', 'fr/appela': 'VERB', 'fr/seront': 'VERB',
+  'fr/venins': 'VERB', 'fr/venint': 'VERB', 'fr/vinînmes': 'VERB', 'fr/vininrent': 'VERB',
+  'fr/vus': 'VERB', 'fr/vut': 'VERB', 'fr/vurent': 'VERB',
+  'fr/prins': 'VERB', 'fr/print': 'VERB', 'fr/prinrent': 'VERB', 'fr/prirent': 'VERB', 'fr/vint': 'VERB', 'fr/vinrent': 'VERB',
+  'fr/heureux': 'ADJ', 'fr/eaux': 'NOUN',
+  // Italiano: passato remoto e plurais irregulares.
+  'it/creò': 'VERB', 'it/creòi': 'NOUN', 'it/occhi': 'NOUN', 'it/uomini': 'NOUN',
+  'it/beatii': 'ADJ', 'it/dite': 'NOUN', 'it/manii': 'NOUN',
+  // Alemão: adjetivo e substantivos com gênero errado.
+  'de/selig': 'ADJ', 'de/Finsternis': 'NOUN', 'de/Bücher': 'NOUN', 'de/Wassern': 'NOUN',
+  'de/nannte': 'VERB', 'de/vergib': 'VERB',
+  // Português: formas de ser/ir, preposição e plurais.
+  'pt/fosse': 'VERB', 'pt/homens': 'NOUN', 'pt/céus': 'NOUN',
+  'pt/boas': 'ADJ', 'pt/bem-aventurados': 'ADJ',
+  // Espanhol: plurais e subjuntivo de querer/saber.
+  'es/hay': 'VERB', 'es/cielos': 'NOUN', 'es/hombres': 'NOUN', 'es/luces': 'NOUN',
+  'es/bienaventurados': 'ADJ', 'es/peces': 'NOUN', 'es/leyes': 'NOUN',
+  'es/sées': 'VERB', 'es/sée': 'VERB', 'es/séen': 'VERB',
+  // Inglês: -ly não é advérbio em "multiply"; forgive é irregular.
+  'en/multiply': 'VERB', 'en/forgive': 'VERB', 'en/forgived': 'VERB',
+  // Grego: aoristos eram lidos como substantivo; artigos como adjetivo.
+  'grc/ἐποίησεν': 'VERB', 'grc/ἐκάλεσεν': 'VERB', 'grc/θεοῦ': 'DET', 'grc/τῇ': 'DET',
+  'grc/τέκνα': 'NOUN', 'grc/πόλεως': 'NOUN', 'grc/βασιλέως': 'NOUN',
+  'grc/οὐρανόν': 'NOUN', 'grc/μακάριοι': 'ADJ', 'grc/ἔρχομαι': 'VERB',
+  // Coreano: partículas e lemas honríficos.
+  'ko/기도': 'NOUN', 'ko/보시기에': 'VERB', 'ko/영접하는': 'VERB', 'ko/계시니라': 'VERB',
+  'ko/있나니': 'VERB', 'ko/것임이요': 'NOUN',
+  // Indonésio: afixos e classes.
+  'id/terang': 'ADJ', 'id/datang': 'VERB', 'id/pergi': 'VERB', 'id/Firman': 'NOUN',
+  'id/menciptakan': 'VERB', 'id/berfirman': 'VERB', 'id/jadilah': 'VERB',
+  // Árabe: artigo/proclíticos e plural "corações".
+  'ar/الْبَدْءِ': 'NOUN', 'ar/السَّمَاوَاتِ': 'NOUN', 'ar/الأَرْضَ': 'NOUN',
+  'ar/النُّورَ': 'NOUN', 'ar/الْعَالَمُ': 'NOUN', 'ar/طُوبَى': 'NOUN',
+  'ar/قُلُوبِ': 'NOUN', 'ar/ذَهَبَ': 'VERB',
+  // Hebraico: tetragrama e pronomes.
+  'heb/יְהוָה': 'PROPN', 'heb/בָּנִים': 'NOUN', 'heb/אָנֹכִי': 'PRON',
 };
 
 /** Chave exata em NFC, com apóstrofos tipográficos unificados — sem remover
