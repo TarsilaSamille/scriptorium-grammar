@@ -16,7 +16,8 @@ import fsSync from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import ts from 'typescript';
+// typescript 7 (nativo) não expõe mais a API do compilador em JS; a 5.9 entra só para ler AST.
+import ts from 'typescript-api';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SIBLINGS = path.resolve(ROOT, '..');
