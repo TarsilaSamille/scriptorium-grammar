@@ -685,6 +685,18 @@ export function analyzeIndonesianWord(
       notes: [`Forma flexionada de ${R} (plural por reduplicação).`],
     };
   }
+  // Forma verbal buscada (berfirman, mengasihi, berdoa): a Gramática abre o
+  // lema com a classe Verbo, então mostra as vozes e afixos, não a tabela de
+  // substantivo da raiz (ERR-117/141).
+  if (opts?.posHint === 'verb' && (NOUN_ROOTS.has(w) || ID_VERB_ROOTS.has(w))) {
+    return {
+      lemma: w,
+      kind: 'verb',
+      stem: w,
+      tables: verbTables(w),
+      notes: ['Kata dasar verbal: meN- (ativa), di- (passiva), ber-/ter- e -kan/-i derivam as formas abaixo.'],
+    };
+  }
   // 2) substantivos comuns não abrem conjugação verbal mecânica (ex.: manusia → *memanusia)
   if (NOUN_ROOTS.has(w)) {
     return {

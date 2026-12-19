@@ -149,8 +149,8 @@
         "en": "believe"
       },
       "λέγω": {
-        "pt": "dizer",
-        "en": "say"
+        "pt": "dizer; falar",
+        "en": "to say; to speak"
       },
       "ἔρχομαι": {
         "pt": "vir",
@@ -307,6 +307,14 @@
       "παρακαλέω": {
         "pt": "consolar, exortar, encorajar",
         "en": "comfort, urge, encourage"
+      },
+      "εἶπε": {
+        "pt": "disse; falou",
+        "en": "said; spoke"
+      },
+      "εἶπεν": {
+        "pt": "disse; falou",
+        "en": "said; spoke"
       }
     },
     "zh": {
@@ -1725,6 +1733,14 @@
       "말라기": {
         "pt": "Malaquias",
         "en": "Malachi"
+      },
+      "계시다": {
+        "pt": "estar (honorífico de 있다)",
+        "en": "to be (honorific of 있다)"
+      },
+      "계시니라": {
+        "pt": "estava (honorífico)",
+        "en": "was (honorific)"
       }
     },
     "ja": {
@@ -4777,6 +4793,14 @@
       "словах": {
         "pt": "palavras (locativo de слово)",
         "en": "words (locative of слово)"
+      },
+      "назвать": {
+        "pt": "chamar; nomear",
+        "en": "to call; to name"
+      },
+      "назвал": {
+        "pt": "chamou; deu o nome",
+        "en": "called; named"
       }
     },
     "heb": {
@@ -5940,7 +5964,14 @@
     "ja/まで",
     "ja/か",
     "ja/ね",
-    "ja/よ"
+    "ja/よ",
+    "grc/λέγω",
+    "grc/εἶπε",
+    "grc/εἶπεν",
+    "ru/назвать",
+    "ru/назвал",
+    "ko/계시다",
+    "ko/계시니라"
   ],
   "staticTranslit": {
     "ja": {
