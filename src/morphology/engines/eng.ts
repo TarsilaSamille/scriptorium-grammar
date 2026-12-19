@@ -617,8 +617,12 @@ const MODALS = new Set([
 const ADVERBS = new Set([
   'not', 'very', 'too', 'also', 'now', 'then', 'today', 'always', 'never', 'often',
   'here', 'there', 'whence', 'thence', 'hence', 'whither', 'thither', 'hither',
-  'carnally',
+  'carnally', 'perhaps',
 ]);
+
+// Palavras invariáveis que terminam em -s sem ser 3ª pessoa nem plural: sem
+// esta guarda a regra do -s inventava verbos ("this" → "thi", "always" → "alway").
+const INVARIANT_FINAL_S = new Set(['this', 'always', 'perhaps']);
 
 // Adjetivos básicos que caíam no fallback de substantivo ("true" → "trues") ou "Sem classe" ("wise").
 const ADJECTIVES = new Set([
@@ -1627,7 +1631,7 @@ const LEXICALIZED_ING_NOUNS = new Set([
     }
   }
   const sM = word.match(/^(.*?)(es|s)$/);
-  if (sM && word.length > 3 && !word.endsWith('ss') && !word.endsWith('us')) {
+  if (sM && word.length > 3 && !word.endsWith('ss') && !word.endsWith('us') && !INVARIANT_FINAL_S.has(word)) {
     // -ies: radical curto (li-) → -ie (lie); longo (cri-) → -y (cry)
     if (/[^aeiou]ies$/.test(word) && word.length > 4) {
       const u = word.slice(0, -3);
@@ -1721,7 +1725,7 @@ const LEXICALIZED_ING_NOUNS = new Set([
     };
   }
   if (
-    /^(and|or|but|because|if|when|while|until|unless|though|although|of|in|on|at|to|unto|for|with|by|from|upon|up|as|than|so|very|too|also|not|no|yes|here|there|now|then|today|always|never|often|all|both|each|every|any|some|such|what|which|who|how|where|why|whereof|whereby|wherein|wherefore|whereunto|wherewith|wherewithal|whereto|whereupon|whereon|whereinto|wheresoever|whereat|thereof|therein|thereby|thereunto|therewith|therefrom|thereon|thereupon|thereat|thereinto|thereout|thereabout|hereof|herein|hereby|hereunto|herewith|hereupon|hereon|hereafter|heretofore|whence|thence|hence|whither|thither|hither|lest|between)$/.test(
+    /^(the|a|an|this|that|these|those|and|or|but|because|if|when|while|until|unless|though|although|of|in|on|at|to|unto|for|with|by|from|upon|up|as|than|so|very|too|also|not|no|yes|here|there|now|then|today|always|never|often|all|both|each|every|any|some|such|what|which|who|how|where|why|whereof|whereby|wherein|wherefore|whereunto|wherewith|wherewithal|whereto|whereupon|whereon|whereinto|wheresoever|whereat|thereof|therein|thereby|thereunto|therewith|therefrom|thereon|thereupon|thereat|thereinto|thereout|thereabout|hereof|herein|hereby|hereunto|herewith|hereupon|hereon|hereafter|heretofore|whence|thence|hence|whither|thither|hither|lest|between)$/.test(
       word,
     )
   ) {

@@ -10,6 +10,7 @@ import { cleanGloss, resolvedClass, isProper, tagToClass } from './resolve';
 import { TABLES } from './classTables/en';
 import { generateForms } from '../grammar/forms';
 import { loadMorph, analyzeWithProperGate } from './adapters';
+import { loadMorphSync } from './adaptersSync';
 
 const WORDS = [
   'beginning', 'john', 'was', 'made', 'shineth', 'might', 'true',
@@ -130,6 +131,20 @@ describe('auditoria KJV · João 1', () => {
     expect(resolvedClass('en', 'two', 'NUM')).toBe('numeral');
     expect(resolvedClass('en', 'the', 'DET')).toBe('article');
     expect(resolvedClass('en', 'palavra_desconhecida', 'ADJ', false, 'noun')).toBe('adjective');
+  });
+
+  it('artigos, demonstrativos e advérbios em -s não viram verbo nem "sem classe"', () => {
+    const CLASSE: Record<string, string> = {
+      the: 'article', a: 'article', an: 'article',
+      this: 'pronoun', that: 'pronoun', these: 'pronoun', those: 'pronoun',
+      always: 'adverb', perhaps: 'adverb',
+    };
+    for (const [w, classe] of Object.entries(CLASSE)) {
+      const r = loadMorphSync('en')!.analyze(w);
+      expect(`${w}: ${r?.lemma} ${r?.kindId}`).toBe(`${w}: ${w} ${classe}`);
+      expect(r!.tables.length, w).toBeGreaterThan(0);
+      expect(r!.notes.join(' '), w).not.toContain('Sem classificação segura');
+    }
   });
 
   it('corrige a tag PART que o pacote KJV deu a not', () => {

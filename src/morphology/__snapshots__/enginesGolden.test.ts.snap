@@ -135176,7 +135176,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Artigo",
     "lemma": "a",
     "notes": [
-      "Sem classificação segura: o motor não infere classe nem plural.",
+      "Palavra invariável (artigo, conjunção, preposição, advérbio).",
     ],
     "tables": [
       {
@@ -143261,7 +143261,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Pronome",
     "lemma": "that",
     "notes": [
-      "Sem classificação segura: o motor não infere classe nem plural.",
+      "Palavra invariável (artigo, conjunção, preposição, advérbio).",
     ],
     "tables": [
       {
@@ -143337,7 +143337,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Artigo",
     "lemma": "the",
     "notes": [
-      "Sem classificação segura: o motor não infere classe nem plural.",
+      "Palavra invariável (artigo, conjunção, preposição, advérbio).",
     ],
     "tables": [
       {
