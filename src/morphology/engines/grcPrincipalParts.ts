@@ -604,20 +604,14 @@ function inflectPerfect(
   isMp: boolean,
   recessiveFn: (s: string, minSyl?: number) => string = (s) => s,
 ): string[] {
+  // O perfeito finito tem acento recessivo: ἐλήλυθα → ἐληλύθαμεν, εἴρηκα → εἰρήκαμεν.
+  const R = recessiveFn;
   if (isMp) {
     const st = perf1sg.slice(0, -3);
-    return [`${st}μαι`, `${st}σαι`, `${st}ται`, `${st}μεθα`, `${st}σθε`, `${st}νται`];
+    return [R(`${st}μαι`), R(`${st}σαι`), R(`${st}ται`), R(`${st}μεθα`), R(`${st}σθε`), R(`${st}νται`)];
   }
   const st = perf1sg.slice(0, -1);
-  // ERR-140: acento recessivo também no plural (ἐληλύθαμεν, não ἐλήλυθαμεν).
-  return [
-    `${st}α`,
-    `${st}ας`,
-    `${st}ε(ν)`,
-    recessiveFn(`${st}αμεν`),
-    recessiveFn(`${st}ατε`),
-    `${recessiveFn(`${st}ασι`)}(ν)`,
-  ];
+  return [R(`${st}α`), R(`${st}ας`), `${R(`${st}ε`)}(ν)`, R(`${st}αμεν`), R(`${st}ατε`), `${R(`${st}ασι`)}(ν)`];
 }
 
 function inflectAorPass(
@@ -735,16 +729,24 @@ export function buildPrincipalPartTables(
 
   // Imperativo, Infinitivos e Particípios do presente + aoristo real (ex.: ἰδών, ἐλθών)
   const presImp = presentTables.find((t) => t.caption.startsWith('Imperativo'));
-  // ERR-140: depoente (ἔρχομαι) não tem formas ativas no presente — só a
-  // linha médio-passiva do imperativo, e infinitivo/particípio médios.
-  const col = spec.presDeponent ? 2 : 1;
   if (presImp) {
-    const rows = spec.presDeponent ? presImp.rows.slice(1, 2) : presImp.rows.slice(0, 2);
-    tables.push({ ...presImp, rows, wordClass: 'verb' });
+    // Depoente (ἔρχομαι, γίνομαι…): só existe o imperativo médio-passivo (ἔρχου), nunca *ἔρχε.
+    const impRows = spec.presDeponent
+      ? presImp.rows.filter((r) => r[0] !== 'pres. ativo').slice(0, 1)
+      : presImp.rows.slice(0, 2);
+    tables.push({ ...presImp, rows: impRows, wordClass: 'verb' });
   }
   const aorPartForm = prefixForm(spec.aorPart, split, false, recessiveFn);
-  const presInf = presentTables.find((t) => t.caption.startsWith('Infinitivos'))?.rows?.[0]?.[col] ?? `${lemma}`;
-  const presPart = presentTables.find((t) => t.caption.startsWith('Particípios'))?.rows?.[0]?.[col] ?? `${lemma}`;
+  // Depoente: infinitivo/particípio do presente vêm da coluna médio (ἔρχεσθαι, ἐρχόμενος), nunca *ἔρχειν/*ἔρχων.
+  const presCol = spec.presDeponent ? 2 : 1;
+  const presInfRow = presentTables.find((t) => t.caption.startsWith('Infinitivos'))?.rows?.[0];
+  const presPartRow = presentTables.find((t) => t.caption.startsWith('Particípios'))?.rows?.[0];
+  const stemDep = lemma.replace(/ομαι$/, '');
+  const presInf =
+    presInfRow?.[presCol] ?? (spec.presDeponent ? recessiveFn(`${stemDep}εσθαι`) : `${lemma}`);
+  const presPart =
+    presPartRow?.[presCol] ??
+    (spec.presDeponent ? recessiveFn(`${stemDep}όμενος`.normalize('NFD').replace(/[\u0301\u0300\u0342]/g, '').normalize('NFC')) : `${lemma}`);
   tables.push({
     caption: 'Particípios e infinitivos (temas principais)',
     head: ['tempo', 'infinitivo', 'particípio (m)'],
