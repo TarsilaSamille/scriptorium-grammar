@@ -2226,33 +2226,40 @@ const ESPERADO_DE: Record<string, unknown[]> = {
     {
       "caption": "Konjunktionen",
       "head": [
-        "Konjunktion",
-        "Funktion"
+        "Conjunção",
+        "Significado",
+        "Função"
       ],
       "rows": [
         [
           "und, oder, aber, denn",
-          "Addition, Alternative, Opposition, Begründung"
+          "e, ou, mas, pois",
+          "adição, alternativa, oposição, explicação"
         ],
         [
           "weil, da, deshalb, also",
-          "Grund, Folge"
+          "porque, já que, por isso, portanto",
+          "causa, consequência"
         ],
         [
           "wenn, während, bis, bevor",
-          "Zeit, Bedingung"
+          "quando/se, enquanto, até, antes de",
+          "tempo, condição"
         ],
         [
           "obwohl, obgleich, falls",
-          "Konzession, Bedingung"
+          "embora, ainda que, caso",
+          "concessão, condição"
         ],
         [
           "damit, um … zu",
-          "Zweck"
+          "para que, para",
+          "finalidade"
         ],
         [
           "sondern",
-          "Ersetzung"
+          "mas sim",
+          "substituição"
         ]
       ]
     }

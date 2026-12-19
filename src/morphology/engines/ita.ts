@@ -678,6 +678,34 @@ export function analyzeItalianWord(input: string): ItalianAnalysis | null {
     più: { lemma: 'più', kind: 'adverb', gloss: 'mais; mais ainda' },
     gwarire: { lemma: 'guarire', kind: 'noun', gloss: 'curar' },
   };
+  // Preposições articuladas (nel = in + il).
+  const IT_CONTRACTIONS: Record<string, [string, string]> = {
+    nel: ['in + il', 'no; em o'], nella: ['in + la', 'na'], nei: ['in + i', 'nos'], negli: ['in + gli', 'nos'], nelle: ['in + le', 'nas'], nello: ['in + lo', 'no'],
+    del: ['di + il', 'do'], della: ['di + la', 'da'], dei: ['di + i', 'dos'], degli: ['di + gli', 'dos'], delle: ['di + le', 'das'], dello: ['di + lo', 'do'],
+    al: ['a + il', 'ao'], alla: ['a + la', 'à'], ai: ['a + i', 'aos'], agli: ['a + gli', 'aos'], alle: ['a + le', 'às'], allo: ['a + lo', 'ao'],
+    dal: ['da + il', 'do; desde o'], dalla: ['da + la', 'da; desde a'], dai: ['da + i', 'dos'], dagli: ['da + gli', 'dos'], dalle: ['da + le', 'das'],
+    sul: ['su + il', 'sobre o'], sulla: ['su + la', 'sobre a'], sui: ['su + i', 'sobre os'], sugli: ['su + gli', 'sobre os'], sulle: ['su + le', 'sobre as'],
+  };
+  if (IT_CONTRACTIONS[word]) {
+    const [parts, gl] = IT_CONTRACTIONS[word];
+    return {
+      lemma: word,
+      kind: 'preposition',
+      stem: word,
+      tables: [
+        table(
+          `Contração — ${word}`,
+          ['forma', 'decomposição'],
+          [[word, parts]],
+          'Preposição articulada (preposição + artigo definido).',
+          'Preposição',
+        ),
+      ],
+      notes: [`Contração: ${word} = ${parts}.`],
+      gloss: gl,
+      conj: '—',
+    };
+  }
   const punt = IT_PUNCTUAL[word];
   if (punt) {
     return {
