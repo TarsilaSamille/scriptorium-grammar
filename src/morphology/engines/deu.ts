@@ -196,6 +196,33 @@ const STRONG: Record<string, [string, string, string, boolean]> = {
   ziehen: ['zieht', 'zog', 'gezogen', false],
 };
 
+// Verbos mistos (tema muda, desinências fracas): nennen → nannte → genannt.
+const MIXED: Record<string, [string, string, string]> = {
+  nennen: ['nannte', 'genannt', 'nennte'],
+  kennen: ['kannte', 'gekannt', 'kennte'],
+  brennen: ['brannte', 'gebrannt', 'brennte'],
+  rennen: ['rannte', 'gerannt', 'rennte'],
+  senden: ['sandte', 'gesandt', 'sendete'],
+  wenden: ['wandte', 'gewandt', 'wendete'],
+  denken: ['dachte', 'gedacht', 'dächte'],
+  bringen: ['brachte', 'gebracht', 'brächte'],
+  wissen: ['wusste', 'gewusst', 'wüsste'],
+};
+
+const INSEPARABLE = ['miss', 'emp', 'ent', 'zer', 'ver', 'be', 'er', 'ge'];
+
+/** Forte com prefixo inseparável (vergeben, erkennen…): sem ge- no particípio. */
+function inseparableStrong(inf: string): [string, string, string, boolean] | undefined {
+  for (const p of INSEPARABLE) {
+    if (!inf.startsWith(p) || inf.length < p.length + 4) continue;
+    const s = STRONG[inf.slice(p.length)];
+    if (!s) continue;
+    const [sg3, pret3, part2, useSein] = s;
+    return [p + sg3, p + pret3, p + part2.replace(/^ge/, ''), useSein];
+  }
+  return undefined;
+}
+
 // Exceções do conjuntivo II forte (pretérito → tema com umlaut).
 const KONJ2_STEM_FIX: Record<string, string> = {
   starb: 'stürb',
@@ -269,6 +296,13 @@ function konj2Stem(pret3: string): string {
   return pret3.replace(/a/g, 'ä').replace(/o/g, 'ö').replace(/u/g, 'ü');
 }
 
+/** Konjunktiv I: tema do infinitivo + -e/-est/-e/-en/-et/-en. */
+function konj1Forms(inf: string): string[] {
+  const st = stemOf(inf);
+  if (!inf.endsWith('en')) return [`${st}e`, `${st}est`, `${st}e`, inf, `${st}et`, inf];
+  return [`${st}e`, `${st}est`, `${st}e`, `${st}en`, `${st}et`, `${st}en`];
+}
+
 function konj2Forms(pret3: string): string[] {
   const s = konj2Stem(pret3);
   return [`${s}e`, `${s}est`, `${s}e`, `${s}en`, `${s}et`, `${s}en`];
@@ -294,6 +328,7 @@ function fullTables(
   konj2?: string[],
   prefix = '',
   sepNote?: string,
+  impSg?: string,
 ): { tables: MorphTable[]; notes: string[] } {
   const notes = sepNote ? [sepNote] : [];
   const g = (f: string) => (prefix ? `${f} ${prefix}` : f);
@@ -338,7 +373,9 @@ function fullTables(
       `Conjuntivo I / II — ${display}`,
       ['modo', ...HEAD6.slice(1)],
       [
-        ['konj. I', ...pres.map((f) => g(f))],
+        // ERR-136: Konjunktiv I = tema do infinitivo + -e/-est/-e/-en/-et/-en
+        // (gehe, gehest, gehe…), nunca cópia do indicativo (gehst/geht).
+        ['konj. I', ...konj1Forms(display).map((f) => g(f))],
         ['konj. II', ...k2],
       ],
       'Konjunktiv I (discurso indireto) deriva do presente; II (irreal, “se…”) deriva do pretérito com umlaut nos fortes (käme, gäbe).',
@@ -348,10 +385,10 @@ function fullTables(
       `Imperativo · infinitivos · particípios — ${display}`,
       ['categoria', 'forma', 'exemplo'],
       [
-        ['imperativo sg', g(`${stemOf(display)}e`), '—'],
-        ['imperativo pl', g(`${erFormWeak(stemOf(display))}`), '—'],
+        ['imperativo sg', g(impSg ?? `${stemOf(display)}e`), '—'],
+        ['imperativo pl', g(pres[4]), '—'],
         ['infinitivo', `${display}`, `zu ${display}`],
-        ['particípio I', `${stemOf(display)}end`, 'der Betende (o que ora)'],
+        ['particípio I', /n$/.test(display) ? `${display}d` : `${stemOf(display)}end`, 'der Betende (o que ora)'],
         ['particípio II', part2, 'als Adjektiv: der Geheiligte'],
       ],
       undefined,
@@ -685,6 +722,32 @@ function modalFull(inf: string): { tables: MorphTable[]; notes: string[] } {
   };
 }
 
+// Femininos em -nis (os demais -nis são neutros: Geheimnis, Zeugnis).
+const DE_NIS_FEM = new Set([
+  'finsternis', 'kenntnis', 'erkenntnis', 'erlaubnis', 'besorgnis', 'fäulnis',
+  'bedrängnis', 'betrübnis', 'wildnis', 'verdammnis', 'empfängnis',
+]);
+// Masculinos fracos (n-Deklination): den/dem/des Menschen.
+const DE_WEAK_MASC = new Set([
+  'mensch', 'herr', 'knabe', 'hirte', 'prophet', 'fürst', 'held', 'bote', 'löwe',
+  'junge', 'christ', 'nachbar', 'zeuge', 'erbe', 'gefährte', 'jude', 'heide',
+  'apostel', 'name',
+].filter((w) => w !== 'apostel'));
+// ERR-131/GRAM-76: plural (ou dativo plural) → singular do lema.
+const DE_SG_OF_PL: Record<string, string> = {
+  menschen: 'Mensch', kinder: 'Kind', kindern: 'Kind', bücher: 'Buch', büchern: 'Buch',
+  männer: 'Mann', männern: 'Mann', frauen: 'Frau', häuser: 'Haus', häusern: 'Haus',
+  götter: 'Gott', wörter: 'Wort', worte: 'Wort', worten: 'Wort', väter: 'Vater', vätern: 'Vater',
+  mütter: 'Mutter', brüder: 'Bruder', brüdern: 'Bruder', söhne: 'Sohn', söhnen: 'Sohn',
+  hände: 'Hand', händen: 'Hand', nächte: 'Nacht', tage: 'Tag', tagen: 'Tag',
+  himmeln: 'Himmel', wassern: 'Wasser', wasser: 'Wasser', jünger: 'Jünger', jüngern: 'Jünger',
+  herren: 'Herr', propheten: 'Prophet', engel: 'Engel', engeln: 'Engel',
+  völker: 'Volk', völkern: 'Volk', augen: 'Auge', herzen: 'Herz', sünden: 'Sünde',
+  finsternisse: 'Finsternis', geheimnisse: 'Geheimnis', zeichen: 'Zeichen',
+  tiere: 'Tier', tieren: 'Tier', lichter: 'Licht', früchte: 'Frucht', bäume: 'Baum',
+  vögel: 'Vogel', fische: 'Fisch', fischen: 'Fisch', sterne: 'Stern', sternen: 'Stern',
+};
+
 function nounTables(word: string): {
   tables: MorphTable[];
   notes: string[];
@@ -726,9 +789,27 @@ function nounTables(word: string): {
       'volk',
       'jahr',
       'land',
+      'buch',
+      'meer',
+      'feuer',
+      'leben',
+      'reich',
+      'gesetz',
+      'zeichen',
+      'werk',
+      'fleisch',
+      'kreuz',
+      'schwert',
+      'gold',
+      'tier',
+      'gebet',
+      'evangelium',
     ].includes(low)
   )
     gender = 'das (neutro)';
+  // -nis: neutro por padrão (Geheimnis), feminino nos abstratos listados.
+  if (low.endsWith('nis')) gender = DE_NIS_FEM.has(low) ? 'die (fem.)' : 'das (neutro)';
+  if (DE_WEAK_MASC.has(low)) gender = 'der (masc.)';
   const umlautLast = (w: string): string =>
     w.replace(/(au|Au|[aouAOU])([^aouäöüAOUÄÖÜ]*)$/, (_, v: string, tail: string) => {
       const map: Record<string, string> = {
@@ -766,7 +847,10 @@ function nounTables(word: string): {
     zeit: 'Zeiten',
   };
   let plural = PLURAL_IRREG[low] ?? `${word}e`;
-  if (!PLURAL_IRREG[low] && low.endsWith('e')) plural = `${word}n`;
+  const weakMasc = DE_WEAK_MASC.has(low);
+  if (low.endsWith('nis')) plural = `${word}se`;
+  else if (weakMasc) plural = low.endsWith('e') ? `${word}n` : `${word}en`;
+  else if (!PLURAL_IRREG[low] && low.endsWith('e')) plural = `${word}n`;
   else if (PLURAL_IRREG[low]) plural = PLURAL_IRREG[low];
   else if (/vater$|mutter$|bruder$/.test(low)) plural = umlautLast(word);
   else if (/el$|er$|en$/.test(low)) plural = word;
@@ -789,11 +873,11 @@ function nounTables(word: string): {
           ['nominativo', `${art[0]} ${word}`, `die ${plural}`],
           [
             'genitivo',
-            `${art[1]} ${word}${gender.startsWith('die') ? '' : 's/es'}`,
+            `${art[1]} ${weakMasc ? plural : `${word}${gender.startsWith('die') ? '' : 's/es'}`}`,
             `der ${plural}`,
           ],
-          ['dativo', `${art[2]} ${word}`, `den ${plural}${plural.endsWith('n') ? '' : 'n'}`],
-          ['acusativo', `${art[3]} ${word}`, `die ${plural}`],
+          ['dativo', `${art[2]} ${weakMasc ? plural : word}`, `den ${plural}${/[ns]$/.test(plural) ? '' : 'n'}`],
+          ['acusativo', `${art[3]} ${weakMasc ? plural : word}`, `die ${plural}`],
         ],
         'Masculinos fracos (Herr, Mensch, Name) fazem acus./gen./dat. sg. em -(e)n.',
         'Substantivo',
@@ -924,7 +1008,8 @@ const DE_NOUN_ISCH = new Set([
 function isGermanAdjective(lemma: string): boolean {
   if (DE_NOUN_ISCH.has(lemma)) return false;
   if (DE_ADJ_COMMON.has(lemma)) return true;
-  if (lemma.length > 5 && DE_ADJ_END.test(lemma) && !lemma.endsWith('en')) return true;
+  // ERR-136: selig/heilig/ewig (5 letras) também são adjetivos em -ig.
+  if (lemma.length >= 5 && DE_ADJ_END.test(lemma) && !lemma.endsWith('en')) return true;
   return false;
 }
 
@@ -1203,7 +1288,8 @@ export function analyzeGermanWord(
     /^[A-ZÄÖÜ]/.test(clean) ||
     (DE_GLOSS[lemma] !== undefined && !base.endsWith('en') && !base.endsWith('n'))
   ) {
-    const w = clean;
+    const sgLemma = DE_SG_OF_PL[clean.toLowerCase()];
+    const w = sgLemma ?? clean;
     const { tables, notes } = nounTables(w);
     const all = tables;
     return {
@@ -1232,7 +1318,7 @@ export function analyzeGermanWord(
       gloss,
     };
   }
-  const strong = STRONG[base];
+  const strong = STRONG[base] ?? inseparableStrong(base);
   const stem = stemOf(base);
   const sepNote = prefix
     ? `Verbo de prefixo SEPARÁVEL (${prefix}-): na oração principal o prefixo vai para o fim (… ${prefix}). No particípio, ge- entra no meio: ${prefix}ge${stem}t.`
@@ -1260,7 +1346,9 @@ export function analyzeGermanWord(
       `${ps}en`,
     ];
     const k2 = konj2Forms(pret3);
-    const { tables } = fullTables(base, presForms, pret, part2, aux, k2, '', sepNote);
+    // Imperativo sg com e→i (gib, sieh, nimm, sprich, vergib); demais: gehe/bleibe.
+    const impSg = /i/.test(sg3) && !/i/.test(stem) ? sg3.replace(/t$/, '') : undefined;
+    const { tables } = fullTables(base, presForms, pret, part2, aux, k2, '', sepNote, impSg);
     // aplica o prefixo separável às formas e ao particípio real do mapa
     for (const t of tables) {
       for (const row of t.rows) {
@@ -1276,8 +1364,9 @@ export function analyzeGermanWord(
     tables[2].rows[2][1] = `${useSein ? 'war …' : 'hatte …'} ${part2}`;
     tables[3].rows[0][1] = `werde / wird … ${prefix ? base + ' ' + prefix : base}`;
     tables[3].rows[1][1] = `werde … ${part2} ${useSein ? 'sein' : 'haben'}`;
-    tables[5].rows[1][1] = `zu ${prefix ? prefix + ' zu ' : ''}${base}`;
-    tables[5].rows[3][1] = prefix ? `${prefix}…${part2}` : part2;
+    // Linha 2 = infinitivo (zu…), linha 4 = particípio II.
+    tables[5].rows[2][2] = prefix ? `${prefix}zu${base}` : `zu ${base}`;
+    tables[5].rows[4][1] = prefix ? `${prefix}${part2.startsWith(prefix) ? part2.slice(prefix.length) : part2}` : part2;
     return {
       lemma: (prefix ? prefix : '') + base,
       kind: 'verb-strong',
@@ -1289,6 +1378,29 @@ export function analyzeGermanWord(
         `Verbo forte: ${base} → ${pret3} → ${part2} (muda a vogal do tema).`,
         ...(gloss ? [`Significado base: ${gloss}.`] : []),
       ],
+      gloss,
+    };
+  }
+  // ERR-122: verbo misto (nennen → nannte → genannt), sem *nannen/*nennte.
+  const mixed = MIXED[base];
+  if (mixed && !prefix) {
+    const [pret3, part2m, k2base] = mixed;
+    const pst = pret3.slice(0, -1);
+    const presM = base === 'wissen'
+      ? ['weiß', 'weißt', 'weiß', 'wissen', 'wisst', 'wissen']
+      : [`${stem}e`, duForm(stem, erFormWeak(stem)), erFormWeak(stem), base, NEEDS_E(stem) ? `${stem}et` : `${stem}t`, base];
+    const pretM = [pret3, `${pst}est`, pret3, `${pst}en`, `${pst}et`, `${pst}en`];
+    const k2b = k2base.slice(0, -1);
+    const k2m = [k2base, `${k2b}est`, k2base, `${k2b}en`, `${k2b}et`, `${k2b}en`];
+    const { tables } = fullTables(base, presM, pretM, part2m, 'haben', k2m, '', undefined);
+    tables[5].rows[4][1] = part2m;
+    return {
+      lemma: base,
+      kind: 'verb-irregular',
+      stem,
+      prefix: '',
+      tables,
+      notes: [`Verbo misto: ${base} → ${pret3} → ${part2m} (muda a vogal, desinências fracas).`],
       gloss,
     };
   }
@@ -1328,7 +1440,6 @@ export function analyzeGermanWord(
   tables[2].rows[0][1] = `habe / hat … ${prefix ? `${part2} (${prefix} separável no fim: ich habe … ${prefix})` : part2}`;
   tables[2].rows[1][1] = `ich habe ${part2}`;
   tables[3].rows[0][1] = `ich werde ${prefix ? base + ' ' + prefix : base}`;
-  tables[5].rows[1][1] = `zu ${base}`;
   return {
     lemma: (prefix || '') + base,
     kind: 'verb-weak',

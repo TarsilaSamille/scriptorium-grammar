@@ -4,6 +4,7 @@
 // есть, дать...). Substantivo: 3 declinações × 6 casos. Adjetivo: duro/mole.
 // Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
+import { verbLemma } from '../verbLemmas';
 import { detectProperNoun } from '../properNouns';
 import { lazyLemmaIndex, lemmaOfForm } from '../fullIndex';
 import {
@@ -168,6 +169,81 @@ const FULL: Record<string, FullIrreg> = {
     notes: ['Unidirecional × ездить (multidirecional). Imperativo supletivo езжай.'],
   },
 };
+
+// ERR-121/139: verbos de tema alternante que a regra -ать gerava errado
+// (*сказаю, *назваю, *стаю, *пошёать). Gerados por família.
+function addFull(inf: string, label: string, pres: string[], past: string[], imp: string[], note: string): void {
+  if (!FULL[inf]) FULL[inf] = { label, pres, past, imperative: imp, inf, notes: [note] };
+}
+// -йти (идти com prefixo): пойти → пойду / пошёл / пойди.
+const RU_YTI: Array<[string, string, string]> = [
+  ['пойти', 'пой', 'по'], ['прийти', 'при', 'при'], ['уйти', 'уй', 'у'], ['войти', 'вой', 'во'],
+  ['выйти', 'вый', 'вы'], ['найти', 'най', 'на'], ['сойти', 'сой', 'со'], ['пройти', 'прой', 'про'],
+  ['перейти', 'перей', 'пере'], ['подойти', 'подой', 'подо'], ['отойти', 'отой', 'ото'],
+  ['взойти', 'взой', 'взо'], ['зайти', 'зай', 'за'], ['дойти', 'дой', 'до'], ['обойти', 'обой', 'обо'],
+  ['произойти', 'произой', 'произо'], ['снизойти', 'снизой', 'снизо'],
+];
+for (const [inf, ps, pp] of RU_YTI) {
+  const p = inf === 'прийти' ? 'при' : ps; // приду (sem й)
+  const sh = inf === 'выйти' ? 'вышел' : `${pp}шёл`;
+  addFull(
+    inf,
+    'ir/vir (perfectivo de идти com prefixo)',
+    [`${p}ду`, `${p}дёшь`, `${p}дёт`, `${p}дём`, `${p}дёте`, `${p}дут`],
+    [sh, `${pp}шла`, `${pp}шло`, `${pp}шли`, `${pp}шли`, `${pp}шли`],
+    [`${p}ди`, `${p}дите`],
+    'Perfectivo de movimento: futuro sintético (приду) e passado supletivo em -шёл.',
+  );
+}
+// -звать: зову, назову, позову…
+for (const pre of ['', 'на', 'по', 'при', 'со', 'вы', 'от', 'про']) {
+  const inf = `${pre}звать`;
+  const st = `${pre}зов`;
+  addFull(
+    inf,
+    pre ? 'chamar, nomear (perfectivo)' : 'chamar',
+    [`${st}у`, `${st}ёшь`, `${st}ёт`, `${st}ём`, `${st}ёте`, `${st}ут`].map((f) => (pre === 'вы' ? f.replace('ё', 'е') : f)),
+    [`${pre}звал`, `${pre}звала`, `${pre}звало`, `${pre}звали`, `${pre}звали`, `${pre}звали`],
+    [`${st}и`, `${st}ите`],
+    'Tema do presente зов- (зову, назову); passado do infinitivo (назвал).',
+  );
+}
+// -казать: скажу, покажу, расскажу…
+for (const pre of ['с', 'по', 'рас', 'при', 'на', 'от', 'до', 'у', 'пред']) {
+  const st = `${pre}каж`;
+  addFull(
+    `${pre}казать`,
+    'dizer/mostrar (perfectivo)',
+    [`${st}у`, `${st}ешь`, `${st}ет`, `${st}ем`, `${st}ете`, `${st}ут`],
+    [`${pre}казал`, `${pre}казала`, `${pre}казало`, `${pre}казали`, `${pre}казали`, `${pre}казали`],
+    [`${st}и`, `${st}ите`],
+    'Alternância з→ж em todo o presente/futuro (скажу, скажешь).',
+  );
+}
+// стать e compostos: стану / встану / восстану.
+for (const pre of ['', 'в', 'вос', 'пере', 'на', 'до', 'от']) {
+  const st = `${pre}стан`;
+  addFull(
+    `${pre}стать`,
+    pre ? 'levantar-se/tornar-se (perfectivo)' : 'tornar-se; pôr-se (perfectivo)',
+    [`${st}у`, `${st}ешь`, `${st}ет`, `${st}ем`, `${st}ете`, `${st}ут`],
+    [`${pre}стал`, `${pre}стала`, `${pre}стало`, `${pre}стали`, `${pre}стали`, `${pre}стали`],
+    [`${st}ь`, `${st}ьте`],
+    'Tema do futuro стан- (стану, станешь); imperativo стань.',
+  );
+}
+// писать e compostos: пишу, напишу.
+for (const pre of ['', 'на', 'за', 'пере', 'под', 'вы', 'о']) {
+  const st = `${pre}пиш`;
+  addFull(
+    `${pre}писать`,
+    'escrever',
+    [`${st}у`, `${st}ешь`, `${st}ет`, `${st}ем`, `${st}ете`, `${st}ут`],
+    [`${pre}писал`, `${pre}писала`, `${pre}писало`, `${pre}писали`, `${pre}писали`, `${pre}писали`],
+    [`${st}и`, `${st}ите`],
+    'Alternância с→ш (пишу, пишешь).',
+  );
+}
 
 // Pares aspectuais (imperfeito ↔ perfectivo): o russo quase sempre anda em par.
 const ASPECT_PAIRS: Record<string, string> = {
@@ -385,19 +461,23 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gend
     const hard = low.endsWith('а');
     const st = word.slice(0, -1);
     const pl = (s: string) => (hard ? s + yi(s) : s + 'и');
+    // ERR-121/GRAM-76: acusativo sg. -у/-ю (тьму, землю); tema mole -ям/-ями/-ях;
+    // gen. pl. com vogal móvel nos casos conhecidos (земель).
+    const RU_GEN_PL: Record<string, string> = { земля: 'земель', сестра: 'сестёр', душа: 'душ', звезда: 'звёзд', овца: 'овец', тьма: 'тем' };
+    const genPl = RU_GEN_PL[low] ?? (low.endsWith('ия') ? `${st.slice(0, -1)}ий` : hard ? st : `${st}ь`);
     tables.push(
       table(
         `Substantivo fem. -а/-я — ${word}`,
         ['caso', 'singular', 'plural'],
         [
           [CASES[0], word, pl(st)],
-          [CASES[1], st + (hard ? yi(st) : 'и'), st.replace(/й$/, 'е') + ''],
-          [CASES[2], st + 'е', st + 'ам'],
-          [CASES[3], `${word} (inan.)`, pl(st)],
-          [CASES[4], st + (hard ? 'ой' : 'ей'), st + 'ами'],
-          [CASES[5], st + 'е', st + 'ах'],
+          [CASES[1], st + (hard ? yi(st) : 'и'), genPl],
+          [CASES[2], st + 'е', st + (hard ? 'ам' : 'ям')],
+          [CASES[3], st + (hard ? 'у' : 'ю'), `${pl(st)} (inan.)`],
+          [CASES[4], `${st}${hard ? 'ой' : 'ей'} (arc. ${st}${hard ? 'ою' : 'ею'})`, st + (hard ? 'ами' : 'ями')],
+          [CASES[5], st + (low.endsWith('ия') ? 'и' : 'е'), st + (hard ? 'ах' : 'ях')],
         ],
-        'Acusativo = nominativo (inanimado) ou genitivo (animado).',
+        'Acusativo sg. em -у/-ю; no plural = nominativo (inanimado) ou genitivo (animado). Instrumental arcaico -ою/-ею (водою).',
         SEC_NOUN,
       ),
     );
@@ -512,6 +592,76 @@ function adjectiveTables(word: string): MorphTable[] {
   ];
 }
 
+// ERR-121/131/139: substantivos de declinação irregular.
+const RU_IRREG_NOUNS: Record<string, { sg: string[]; pl: string[]; note: string; gloss?: string }> = {
+  небо: {
+    sg: ['небо', 'неба', 'небу', 'небо', 'небом', 'небе'],
+    pl: ['небеса', 'небес', 'небесам', 'небеса', 'небесами', 'небесах'],
+    note: 'Plural com tema небес- (небеса, небес).',
+    gloss: 'céu',
+  },
+  имя: {
+    sg: ['имя', 'имени', 'имени', 'имя', 'именем', 'имени'],
+    pl: ['имена', 'имён', 'именам', 'имена', 'именами', 'именах'],
+    note: 'Neutro em -мя (tema имен-): имени, именем, имена.',
+    gloss: 'nome',
+  },
+  ребёнок: {
+    sg: ['ребёнок', 'ребёнка', 'ребёнку', 'ребёнка', 'ребёнком', 'ребёнке'],
+    pl: ['дети', 'детей', 'детям', 'детей', 'детьми', 'детях'],
+    note: 'Plural supletivo: ребёнок → дети (детей, детьми).',
+    gloss: 'criança; filhos (pl.)',
+  },
+  брат: {
+    sg: ['брат', 'брата', 'брату', 'брата', 'братом', 'брате'],
+    pl: ['братья', 'братьев', 'братьям', 'братьев', 'братьями', 'братьях'],
+    note: 'Masculino animado; plural coletivo em -ья (братья, братьев).',
+    gloss: 'irmão',
+  },
+  мать: {
+    sg: ['мать', 'матери', 'матери', 'мать', 'матерью', 'матери'],
+    pl: ['матери', 'матерей', 'матерям', 'матерей', 'матерями', 'матерях'],
+    note: 'Feminino em -ь com tema матер- (матери, матерью).',
+    gloss: 'mãe',
+  },
+  дочь: {
+    sg: ['дочь', 'дочери', 'дочери', 'дочь', 'дочерью', 'дочери'],
+    pl: ['дочери', 'дочерей', 'дочерям', 'дочерей', 'дочерьми', 'дочерях'],
+    note: 'Feminino em -ь com tema дочер-.',
+    gloss: 'filha',
+  },
+  тьма: {
+    sg: ['тьма', 'тьмы', 'тьме', 'тьму', 'тьмой (тьмою)', 'тьме'],
+    pl: ['тьмы', 'тем', 'тьмам', 'тьмы', 'тьмами', 'тьмах'],
+    note: 'Feminino -а: acusativo тьму.',
+    gloss: 'trevas',
+  },
+  сын: {
+    sg: ['сын', 'сына', 'сыну', 'сына', 'сыном', 'сыне'],
+    pl: ['сыновья', 'сыновей', 'сыновьям', 'сыновей', 'сыновьями', 'сыновьях'],
+    note: 'Plural сыновья (сыновей).',
+    gloss: 'filho',
+  },
+};
+const RU_IRREG_NOUN_OF: Record<string, string> = Object.fromEntries(
+  Object.entries(RU_IRREG_NOUNS).flatMap(([lemma, s]) =>
+    [...s.sg, ...s.pl].flatMap((f) => f.split(/\s*\(|\)/)[0].trim()).filter(Boolean).map((f) => [f, lemma]),
+  ),
+);
+let ruFullIdx: Record<string, string> | null = null;
+function ruFullFormIndex(): Record<string, string> {
+  if (ruFullIdx) return ruFullIdx;
+  const idx: Record<string, string> = {};
+  for (const [inf, f] of Object.entries(FULL)) {
+    for (const form of [...f.pres, ...(f.fut ?? []), ...f.past, ...f.imperative]) {
+      if (form && form !== '—' && !idx[form]) idx[form] = inf;
+    }
+  }
+  ruFullIdx = idx;
+  return idx;
+}
+const RU_SHORT_ADJ = new Set(['блаженный', 'праведный', 'благословенный', 'нищий', 'достойный', 'верный', 'должный', 'смиренный', 'чистый']);
+
 export function analyzeRussianWord(input: string, opts?: { posHint?: string | null }): RussianAnalysis | null {
   const word = input.trim().toLowerCase();
   if (!word || !/^[а-яё\-]+$/i.test(word)) return null;
@@ -575,6 +725,49 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
     землю: 'земля',
     водою: 'вода',
   };
+  const irrN = RU_IRREG_NOUN_OF[word];
+  if (irrN && hint !== 'verb') {
+    const spec = RU_IRREG_NOUNS[irrN];
+    return {
+      lemma: irrN,
+      kind: 'noun',
+      stem: irrN,
+      conj: '—',
+      tables: [
+        table(
+          `Substantivo — ${irrN} (declinação irregular)`,
+          ['caso', 'singular', 'plural'],
+          CASES.map((c, i) => [c, spec.sg[i], spec.pl[i]]),
+          spec.note,
+          SEC_NOUN,
+        ),
+      ],
+      notes: [spec.note, ...(irrN !== word ? [`Forma flexionada de ${irrN}.`] : [])],
+      ...(spec.gloss ? { gloss: spec.gloss } : {}),
+    };
+  }
+  // Adjetivo curto (блаженны → блаженный): predicativo, sem declinação.
+  const shortAdj = word.match(/^(.{3,}?(?:енн|ан|ен|н))(ы|а|о)?$/);
+  if (shortAdj && RU_SHORT_ADJ.has(shortAdj[1] + 'ый')) {
+    const lemma = shortAdj[1] + 'ый';
+    return {
+      lemma,
+      kind: 'adjective',
+      stem: shortAdj[1],
+      conj: '—',
+      tables: [
+        table(
+          `Adjetivo (forma curta) — ${lemma}`,
+          ['forma', 'masc.', 'fem.', 'neutro', 'plural'],
+          [['curta', shortAdj[1].replace(/нн$/, 'н'), `${shortAdj[1]}а`, `${shortAdj[1]}о`, `${shortAdj[1]}ы`]],
+          'Forma curta: só predicativa (Блаженны нищие = bem-aventurados os pobres).',
+          SEC_ADJ,
+        ),
+        ...adjectiveTables(lemma),
+      ],
+      notes: [`Forma curta de ${lemma}.`],
+    };
+  }
   if (RU_SURFACE[word]) {
     const base = analyzeRussianWord(RU_SURFACE[word]);
     if (base?.tables.length)
@@ -793,6 +986,17 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
         tables: n.tables,
         notes: [...n.notes, `Substantivo (posHint=noun): ${word}`],
       };
+    }
+    // ERR-121/139: forma de um verbo de tema alternante (пошёл → пойти,
+    // скажу → сказать) ou do mapa do corpus vence a regra mecânica do -л.
+    const fullOf = ruFullFormIndex()[word];
+    const corpusInf = verbLemma('ru')?.[word];
+    const viaLemma = fullOf ?? (corpusInf && corpusInf !== word ? corpusInf : undefined);
+    if (viaLemma) {
+      const base = analyzeRussianWord(viaLemma);
+      if (base && (base.kind === 'verb' || base.kind === 'verb-irregular')) {
+        return { ...base, notes: [`Forma flexionada de ${viaLemma}.`, ...base.notes] };
+      }
     }
     // Formas do passado de verbos regulares (ex.: начало → начать, читал → читать)
     // Passado: stem + л/ла/ло/ли; stem = infinitivo sem -ть

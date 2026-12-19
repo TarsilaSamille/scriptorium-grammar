@@ -27,6 +27,8 @@ const EXACT: Record<string, string> = {
   'Partícula relativa': 'Relative particle',
   'Plurais quebrados (padrões)': 'Broken plurals (patterns)',
   'Preposição': 'Preposition',
+  'Contração': 'Contraction',
+  'Plurale tantum': 'Plurale tantum',
   'Preposição + sufixo': 'Preposition + suffix',
   'Pronome / adjetivo': 'Pronoun / adjective',
   'Pronome possessivo': 'Possessive pronoun',
@@ -746,6 +748,7 @@ const FRAG_KEYS = Object.keys(FRAG).sort((a, b) => b.length - a.length);
 
 /** Traduz texto estrutural exato (seção, head, rótulo, kind, nota integral). */
 const ES_EXACT: Record<string, string> = {
+  'Contração': 'Contracción',
   Substantivo: 'Sustantivo',
   Adjetivo: 'Adjetivo',
   Verbo: 'Verbo',

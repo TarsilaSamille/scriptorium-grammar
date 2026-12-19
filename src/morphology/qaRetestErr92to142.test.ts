@@ -20,7 +20,7 @@ const POS_CASES: Array<[string, string, string]> = [
   ['es', 'bienaventurados', 'ADJ'], ['es', 'sées', 'VERB'],
   ['en', 'multiply', 'VERB'], ['en', 'forgive', 'VERB'], ['en', 'forgived', 'VERB'],
   ['grc', 'ἐποίησεν', 'VERB'], ['grc', 'ἐκάλεσεν', 'VERB'],
-  ['grc', 'θεοῦ', 'DET'], ['grc', 'τῇ', 'DET'], ['grc', 'τέκνα', 'NOUN'],
+  ['grc', 'θεοῦ', 'NOUN'], ['grc', 'τῇ', 'DET'], ['grc', 'τέκνα', 'NOUN'],
   ['grc', 'πόλεως', 'NOUN'], ['grc', 'μακάριοι', 'ADJ'], ['grc', 'ἔρχομαι', 'VERB'],
   ['ko', '기도', 'NOUN'], ['ko', '보시기에', 'VERB'], ['ko', '영접하는', 'VERB'],
   ['ko', '계시니라', 'VERB'], ['ko', '있나니', 'VERB'], ['ko', '것임이요', 'NOUN'],

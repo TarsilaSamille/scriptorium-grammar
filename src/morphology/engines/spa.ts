@@ -117,7 +117,7 @@ const IRREG_STEM: Record<string, IrregSpec> = {
     subjPres: ['haga', 'hagas', 'haga', 'hagamos', 'hagáis', 'hagan'],
   },
   decir: {
-    presStem: 'dig',
+    presStem: 'dic',
     pretStem: 'dij',
     futStem: 'dir',
     part: 'dicho',
@@ -125,7 +125,7 @@ const IRREG_STEM: Record<string, IrregSpec> = {
     subjPres: ['diga', 'digas', 'diga', 'digamos', 'digáis', 'digan'],
   },
   saber: {
-    presStem: 'sé',
+    presStem: 'sab',
     pretStem: 'sup',
     futStem: 'sabr',
     part: 'sabido',
@@ -354,6 +354,11 @@ function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec)
       const base = pres[0].replace(/o$/, '');
       return base + en;
     }
+    // ERR-138: irregular sem subjuntivo explícito ditonga como o presente
+    // (quiera/quieras/quieran; nunca *quera).
+    if (spec) {
+      return applyEsOrtho(display, i === 3 || i === 4 ? stem : presStem, conj, en);
+    }
     const base =
       sc && !spec
         ? i === 3 || i === 4
@@ -364,13 +369,16 @@ function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec)
         : stem;
     return applyEsOrtho(display, base, conj, en);
   });
+  // Tema forte em -j- perde o -i- da desinência (trajera/trajese, dijera).
+  const jDrop = (pst: string, en: string) =>
+    conj !== 'ar' && /j$/.test(pst) && /^i[eé]/.test(en) ? en.slice(1) : en;
   const impSubj = e.impSubj.map((en, i) => {
     const pst = spec
       ? pretStem
       : sc && !spec && (i === 2 || i === 5)
         ? pretStem
         : pretStemBase(stem, pretStem, sc, spec, i);
-    return applyEsOrtho(display, pst, conj, en);
+    return applyEsOrtho(display, pst, conj, jDrop(pst, en));
   });
   // Variante -se do imperfeito do subjuntivo (cumpliese, hablases…): o
   // motor só gerava -ra, e a forma virava substantivo na Gramática.
@@ -385,7 +393,7 @@ function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec)
         ? pretStem
         : stem;
     const ending =
-      conj !== 'ar' ? en : i === 3 ? 'ásemos' : `a${en}`;
+      conj !== 'ar' ? jDrop(pst, en) : i === 3 ? 'ásemos' : `a${en}`;
     return applyEsOrtho(display, pst, conj, ending);
   });
   const impTuFixed =
@@ -673,6 +681,34 @@ function adjectiveTables(word: string): MorphTable[] {
   ];
 }
 
+const ES_SG_S = new Set([
+  'dios', 'caos', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'crisis', 'tesis',
+  'análisis', 'virus', 'jesús', 'moisés', 'país', 'mes', 'tos', 'gas', 'res', 'pues',
+  'después', 'antes', 'además', 'jamás', 'más', 'menos', 'atrás', 'tras', 'apenas',
+  'dos', 'tres', 'seis', 'nos', 'vos', 'les', 'los', 'las', 'mis', 'tus', 'sus', 'ellos',
+  'ellas', 'nosotros', 'vosotros', 'ustedes', 'todos', 'todas', 'éxtasis', 'génesis', 'tinieblas',
+]);
+const ES_NOUN_PL: Record<string, string> = {
+  leyes: 'ley', reyes: 'rey', bueyes: 'buey', jóvenes: 'joven', orígenes: 'origen',
+  imágenes: 'imagen', vírgenes: 'virgen', caracteres: 'carácter', regímenes: 'régimen',
+};
+const ACUTE: Record<string, string> = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú' };
+
+/** Singular de um plural nominal espanhol, ou null. */
+export function spanishNounSingular(word: string): string | null {
+  const w = word.toLowerCase();
+  if (ES_NOUN_PL[w]) return ES_NOUN_PL[w];
+  if (ES_SG_S.has(w) || w.length < 4 || !w.endsWith('s')) return null;
+  if (w.endsWith('ces')) return w.slice(0, -3) + 'z';
+  // corazones→corazón, naciones→nación (acento volta na última sílaba).
+  const on = w.match(/^(.*)([aeiou])(n|s)es$/);
+  if (on && /(ion|on)es$/.test(w)) return on[1] + ACUTE[on[2]] + on[3];
+  if (/[bcdfgptv][rl]es$/.test(w)) return w.slice(0, -1); // hombres, padres
+  if (/[aeiouáéíóú][dlnrjy]es$/.test(w)) return w.slice(0, -2); // ciudades, mares, mujeres
+  if (/[aeiouáéíóú]s$/.test(w)) return w.slice(0, -1); // cielos, aguas, calles, tardes
+  return null;
+}
+
 function esAdjectiveBase(word: string): string {
   const low = word.toLowerCase();
   if (low.endsWith('os') && low.length > 4) return low.slice(0, -1);
@@ -769,7 +805,7 @@ function analyzeSpanishWordImpl(
   }
   // Nomes próprios e substantivos comuns que a heurística verbal poderia
   // classificar incorretamente como verbo (ERR-51: falsos positivos verbais).
-  const NOMINAL_EXCEPTIONS = new Set(['dios', 'caos', 'allah', 'alma', 'vida', 'mar', 'paz', 'guerra', 'tiempo', 'año', 'día', 'noche', 'mano', 'cosa', 'parte', 'grupo', 'gobierno', 'país', 'ciudad', 'casa', 'familia', 'mt']);
+  const NOMINAL_EXCEPTIONS = new Set(['dios', 'caos', 'allah', 'alma', 'vida', 'mar', 'paz', 'guerra', 'tiempo', 'año', 'día', 'noche', 'mano', 'cosa', 'parte', 'grupo', 'gobierno', 'país', 'ciudad', 'casa', 'familia', 'mt', 'mujer', 'lugar', 'altar', 'amanecer', 'atardecer']);
   if (NOMINAL_EXCEPTIONS.has(word)) {
     const n = nounTables(word);
     return {
@@ -979,7 +1015,9 @@ function analyzeSpanishWordImpl(
       }
       // Imperativo vosotros sem clítico (gozaos → gozad → gozar)
       const vosM = d.match(/^(.+?)(ad|ed|id)$/);
-      if (vosM && vosM[1].length >= 2 && (posHint === 'verb' || d !== word)) {
+      // gozaos = gozad + os (o -d cai); "bienaventurados" não é imperativo + os.
+      const falseVos = d !== word && word.endsWith(`${d}os`);
+      if (vosM && !falseVos && vosM[1].length >= 2 && (posHint === 'verb' || d !== word)) {
         const inf = d === 'id' ? 'ir' : `${vosM[1]}${vosM[2][0]}r`;
         if (FULL_IRREG[inf]) {
           const s = FULL_IRREG[inf];
@@ -1039,6 +1077,19 @@ function analyzeSpanishWordImpl(
       }
     }
   }
+  // Particípio adjetival do corpus (bienaventurados → bienaventurado).
+  const partAdj = verbLemma('es')?.[word];
+  if (partAdj && /[ai]d[oa]$/.test(partAdj) && posHint !== 'noun' && posHint !== 'verb') {
+    const base = partAdj.replace(/a$/, 'o');
+    return {
+      lemma: base,
+      kind: 'adjective',
+      stem: base,
+      conj: '—',
+      tables: adjectiveTables(base),
+      notes: [`Forma flexionada de ${base} (particípio adjetival).`],
+    };
+  }
   if (posHint === 'adjective') {
     const base = esAdjectiveBase(word);
     return {
@@ -1049,6 +1100,14 @@ function analyzeSpanishWordImpl(
       tables: adjectiveTables(base),
       notes: ['Adjetivo: concorda em gênero e número.'],
     };
+  }
+  // ERR-130/138/123: plural nominal → singular (hombres→hombre, luces→luz).
+  const sg = spanishNounSingular(word);
+  if (sg && sg !== word) {
+    const base = analyzeSpanishWordImpl(sg, { ...opts, posHint: 'noun' }, false);
+    if (base && base.kind === 'noun') {
+      return { ...base, notes: [`Plural de ${sg}.`, ...base.notes] };
+    }
   }
   const n = nounTables(word);
   if (posHint === 'noun') {

@@ -380,7 +380,7 @@ function pastForms(b: string, [a, c2, c3]: R3): string[] {
   // sufixos consonantais em -י- (הָיִיתָ / נִהְיֵיתָ).
   // Raízes ocas (ע״ו / ע״י, ex. קום, בוא, שים): qatal Pa’al monossilábico (קָם, קָמָה, קַמְתָּ)
   // e Hif’il com י longo (הֵקִים, הֵקִימָה).
-  if ((c2 === 'ו' || c2 === 'י') && b === 'paal') {
+  if ((c2 === 'ו' || c2 === 'י') && c3 !== 'ה' && b === 'paal') {
     return [
       `${a}ָ${c3}`,
       `${a}ָ${c3}ָה`,
@@ -394,7 +394,7 @@ function pastForms(b: string, [a, c2, c3]: R3): string[] {
       `${a}ַ${c3}ְנוּ`,
     ];
   }
-  if ((c2 === 'ו' || c2 === 'י') && b === 'hifil') {
+  if ((c2 === 'ו' || c2 === 'י') && c3 !== 'ה' && b === 'hifil') {
     return [
       `הֵ${a}ִי${c3}`,
       `הֵ${a}ִי${c3}ָה`,
@@ -710,7 +710,7 @@ function futForms(b: string, [a, c2, c3]: R3): string[] {
     ];
   }
   // Raízes ocas (ע״ו / ע״י, ex. קום, בוא, שים): yiqtol Pa’al (יָקוּם / יָשִׂים) e Hif’il (יָקִים).
-  if ((c2 === 'ו' || c2 === 'י') && (b === 'paal' || b === 'hifil')) {
+  if ((c2 === 'ו' || c2 === 'י') && c3 !== 'ה' && (b === 'paal' || b === 'hifil')) {
     const v = b === 'hifil' || c2 === 'י' ? 'ִי' : 'וּ';
     return [
       `יָ${a}${v}${c3}`,
@@ -767,7 +767,7 @@ function imperatives(b: string, [a, c2, c3]: R3): string[][] {
   const lg = isLamedGuttural(c3);
   const lh = isLamedHe(c3);
   const qalMark = qalDagesh(a);
-  if ((c2 === 'ו' || c2 === 'י') && b === 'paal') {
+  if ((c2 === 'ו' || c2 === 'י') && c3 !== 'ה' && b === 'paal') {
     const v = c2 === 'י' ? 'ִי' : 'וּ';
     return [
       ['2ª ms', `${a}${v}${c3}`],
@@ -776,7 +776,7 @@ function imperatives(b: string, [a, c2, c3]: R3): string[][] {
       ['2ª fpl', `${a}ֹ${c3}ְנָה`],
     ];
   }
-  if ((c2 === 'ו' || c2 === 'י') && b === 'hifil') {
+  if ((c2 === 'ו' || c2 === 'י') && c3 !== 'ה' && b === 'hifil') {
     return [
       ['2ª ms', `הָ${a}ֵ${c3}`],
       ['2ª fs', `הָ${a}ִי${c3}ִי`],
@@ -821,6 +821,26 @@ function imperatives(b: string, [a, c2, c3]: R3): string[][] {
     hufal: ['—', '—', '—', '—'],
     hitpael: [`הִתְ${a}ַ${c2}ֵּ${c3}`, `הִתְ${a}ַ${c2}ְּ${c3}ִי`, `הִתְ${a}ַ${c2}ְּ${c3}וּ`, `הִתְ${a}ַ${c2}ֵּ${c3}ְנָה`],
   };
+  // Lamed-he (ל״ה): ms em -ֵה (עֲשֵׂה, הֱיֵה, גַּלֵּה), fs -ִי, mpl -וּ, fpl -ֶינָה.
+  // A regra geral somava o ה como 3ª radical (הִיְהִי, *גַּלְּהִי).
+  if (lh) {
+    const pre: Record<string, string | null> = {
+      paal: `${a}ְ${qalMark}${c2}`,
+      nifal: `הִ${a}ָּ${c2}`,
+      piel: `${a}ַ${c2}ּ`,
+      hifil: `הַ${a}ְ${c2}`,
+      hitpael: `הִתְ${a}ַ${c2}ּ`,
+    };
+    const st = pre[b];
+    if (st) {
+      return [
+        ['ms', `${st}ֵה`],
+        ['fs', `${st}ִי`],
+        ['mpl', `${st}וּ`],
+        ['fpl', `${st}ֶינָה`],
+      ];
+    }
+  }
   const [ms, fs, mpl, fpl] = T[b];
   return [
     ['ms', ms],
@@ -833,6 +853,17 @@ function imperatives(b: string, [a, c2, c3]: R3): string[][] {
 function infinitives(b: string, [a, c2, c3]: R3): [string, string] {
   const lg = isLamedGuttural(c3);
   const lh = isLamedHe(c3);
+  if (lh) {
+    // לִהְיוֹת, לַעֲשׂוֹת, לְגַלּוֹת, לְהַגְלוֹת, לְהִגָּלוֹת (construto em -וֹת).
+    const cons: Record<string, [string, string]> = {
+      paal: [`לִ${a}ְ${c2}וֹת`, `${a}ָ${c2}ֹה`],
+      nifal: [`לְהִ${a}ָּ${c2}וֹת`, `הִ${a}ָּ${c2}ֵה`],
+      piel: [`לְ${a}ַ${c2}ּוֹת`, `${a}ַ${c2}ֵּה`],
+      hifil: [`לְהַ${a}ְ${c2}וֹת`, `הַ${a}ְ${c2}ֵה`],
+      hitpael: [`לְהִתְ${a}ַ${c2}ּוֹת`, `הִתְ${a}ַ${c2}ֵּה`],
+    };
+    if (cons[b]) return cons[b];
+  }
   switch (b) {
     case 'paal':
       return [lh ? `לִ${a}ְ${c2}ֶ` : lg ? `לִ${a}ְ${c2}ַ${c3}` : `לִ${a}ְ${c2}ֹ${c3}`, lh ? `${a}ָ${c2}ֶה` : `${a}ָ${c2}ֹ${c3}`];
@@ -870,13 +901,13 @@ function participles(b: string, [a, c2, c3]: R3): string[][] {
       ],
     ];
   }
-  if ((c2 === 'ו' || c2 === 'י') && b === 'paal') {
+  if ((c2 === 'ו' || c2 === 'י') && c3 !== 'ה' && b === 'paal') {
     return [
       [`${a}ָ${c3}`, `${a}ָ${c3}ָה`, `${a}ָ${c3}ִים`, `${a}ָ${c3}וֹת`],
       [`${a}וּ${c3}`, `${a}וּ${c3}ָה`, `${a}וּ${c3}ִים`, `${a}וּ${c3}וֹת`],
     ];
   }
-  if ((c2 === 'ו' || c2 === 'י') && b === 'hifil') {
+  if ((c2 === 'ו' || c2 === 'י') && c3 !== 'ה' && b === 'hifil') {
     return [[`מֵ${a}ִי${c3}`, `מֵ${a}ִי${c3}ָה`, `מֵ${a}ִי${c3}ִים`, `מֵ${a}ִי${c3}וֹת`]];
   }
   if (a === 'נ' && !isLamedGuttural(c2) && b === 'hifil') {
@@ -966,8 +997,13 @@ function nounResult(eff: string, display?: string): HebrewAnalysis {
       notes: ['Não reconheci como substantivo nem como verbo. Tente a forma base.'],
     };
   }
+  // ERR-134: plural/forma com clítico que casa com o léxico (בָּנִים, בנ,
+  // לְעוֹלָם) mostra o lema do dicionário (בֵּן, עוֹלָם), não a forma crua.
+  // Com proclítico (בְּרֵאשִׁית, לְעוֹלָם) a forma do texto continua como lema
+  // (contrato Web × Mobile); a tabela "A palavra" já mostra לְ + עוֹלָם.
+  const lexLemma = stripHebClitics(eff).clitics.length ? undefined : n.entry?.v;
   return {
-    lemma: display ?? eff,
+    lemma: lexLemma ?? display ?? eff,
     root: '',
     kind: 'noun',
     tables: n.tables,
@@ -1014,7 +1050,75 @@ function stripNominalPlural(medialCons: string): string | null {
   return null;
 }
 
+// ERR-134: letras finais (ך ם ן ף ץ) só no fim da palavra. A geração por
+// concatenação produzia הָלְךָה, הָלַךְתָּ e um הָלַך final sem a forma sofit.
+const FINAL_TO_MEDIAL: Record<string, string> = { ך: 'כ', ם: 'מ', ן: 'נ', ף: 'פ', ץ: 'צ' };
+const MEDIAL_TO_FINAL: Record<string, string> = { כ: 'ך', מ: 'ם', נ: 'ן', פ: 'ף', צ: 'ץ' };
+export function fixHebrewFinalLetters(text: string): string {
+  return text.replace(/[\u05D0-\u05EA\u0591-\u05C7]+/g, (word) => {
+    const chars = Array.from(word);
+    let last = -1;
+    for (let i = chars.length - 1; i >= 0; i--) {
+      if (/[\u05D0-\u05EA]/.test(chars[i])) {
+        last = i;
+        break;
+      }
+    }
+    if (last < 0) return word;
+    for (let i = 0; i < last; i++) {
+      const m = FINAL_TO_MEDIAL[chars[i]];
+      if (m) chars[i] = m;
+    }
+    const f = MEDIAL_TO_FINAL[chars[last]];
+    // Só converte a última letra quando a palavra está vocalizada (forma gerada);
+    // consoantes cruas (raízes "הלכ") ficam como vieram.
+    if (f && /[\u05B0-\u05BC]/.test(word)) chars[last] = f;
+    if (chars[last] === 'ך' && last === chars.length - 1 && /[\u05B0-\u05BC]/.test(word)) {
+      chars.push('\u05B0');
+    }
+    // Gutural inicial não leva shva simples: הְלַכְתֶּם → הֲלַכְתֶּם.
+    if (/^[אהחע]\u05B0/.test(chars.join(''))) chars.splice(1, 1, '\u05B2');
+    // לִעְשׂוֹת → לַעֲשׂוֹת (ע após prefixo pede hataf-patah).
+    return chars.join('').replace(/^לִעְ/, 'לַעֲ');
+  });
+}
+
+function halakPaal(t: MorphTable): MorphTable {
+  if (!/Pa'al/.test(t.caption)) return t;
+  if (/^Futuro/.test(t.caption)) {
+    const forms = ['יֵלֵךְ', 'תֵּלֵךְ', 'תֵּלְכִי', 'אֵלֵךְ', 'יֵלְכוּ', 'תֵּלַכְנָה', 'תֵּלְכוּ', 'תֵּלַכְנָה', 'נֵלֵךְ'];
+    return { ...t, rows: t.rows.map((r, i) => (forms[i] ? [r[0], forms[i]] : r)) };
+  }
+  if (/^Imperativo/.test(t.caption)) {
+    return {
+      ...t,
+      rows: t.rows.map((r) =>
+        r[0] === 'imperativo'
+          ? ['imperativo', 'לֵךְ', 'לְכִי', 'לְכוּ', 'לֵכְנָה']
+          : r[0] === 'infinitivo'
+            ? ['infinitivo', 'לָלֶכֶת', 'הָלוֹךְ', r[3] ?? '', r[4] ?? '']
+            : r,
+      ),
+    };
+  }
+  return t;
+}
+
 export function analyzeHebrewWord(raw: string, opts?: { posHint?: string | null }): HebrewAnalysis {
+  const a = analyzeHebrewWordImpl(raw, opts);
+  if (!a.kind.startsWith('verb')) return a;
+  // הלך segue o modelo pe-yod no futuro/imperativo/infinitivo (יֵלֵךְ, לֵךְ, לָלֶכֶת).
+  const isHalak = consonants(a.root || a.lemma).replace(/ך$/, 'כ') === 'הלכ';
+  return {
+    ...a,
+    tables: (isHalak ? a.tables.map(halakPaal) : a.tables).map((t) => ({
+      ...t,
+      rows: t.rows.map((r) => r.map((c, i) => (i === 0 ? c : fixHebrewFinalLetters(c)))),
+    })),
+  };
+}
+
+function analyzeHebrewWordImpl(raw: string, opts?: { posHint?: string | null }): HebrewAnalysis {
   const input = (raw || '').replace(/[\u05C3\u05BE]+$/g, '').trim();
   if (!input) return { lemma: '', root: '', kind: 'unknown', tables: [], notes: [] };
   const hint = opts?.posHint ?? null;
@@ -1044,6 +1148,17 @@ export function analyzeHebrewWord(raw: string, opts?: { posHint?: string | null 
     // Substantivos.
     צַלְמָוֶת: { lemma: 'צַלְמָוֶת', kind: 'noun', gloss: 'sombra da morte; escuridão', root: 'צלמות' },
     תְּבוּאָתָהּ: { lemma: 'תְּבוּאָה', kind: 'noun', gloss: 'produção; colheita; fruto', root: 'בוא' },
+    // ERR-126/GRAM-76/ERR-134 (QA): nome divino, pronome e formas com sufixo/wayyiqtol.
+    יְהוָה: { lemma: 'יְהוָה', kind: 'proper', gloss: 'YHWH; o SENHOR (nome divino)', root: 'הוה' },
+    יְהוִה: { lemma: 'יְהוָה', kind: 'proper', gloss: 'YHWH; o SENHOR (nome divino)', root: 'הוה' },
+    אָנֹכִי: { lemma: 'אָנֹכִי', kind: 'pronoun', gloss: 'eu', root: 'אנכי' },
+    אֲנִי: { lemma: 'אֲנִי', kind: 'pronoun', gloss: 'eu', root: 'אני' },
+    שְׁמוֹ: { lemma: 'שֵׁם', kind: 'noun', gloss: 'o nome dele (שֵׁם + sufixo 3ª ms -וֹ)', root: 'שם' },
+    שְׁמִי: { lemma: 'שֵׁם', kind: 'noun', gloss: 'o meu nome (שֵׁם + sufixo 1ª sg -ִי)', root: 'שם' },
+    שְׁמֶךָ: { lemma: 'שֵׁם', kind: 'noun', gloss: 'o teu nome (שֵׁם + sufixo 2ª ms)', root: 'שם' },
+    וַיַּעַשׂ: { lemma: 'עָשָׂה', kind: 'verb', gloss: 'e fez (וַ + yiqtol apocopado de עשה)', root: 'עשה' },
+    יַּעַשׂ: { lemma: 'עָשָׂה', kind: 'verb', gloss: 'fez (yiqtol apocopado de עשה)', root: 'עשה' },
+    וַיְהִי: { lemma: 'הָיָה', kind: 'verb', gloss: 'e foi; e aconteceu (וַ + yiqtol apocopado de היה)', root: 'היה' },
     // Conjunção aramaica.
     דִּי: { lemma: 'דִּי', kind: 'conjunction', gloss: 'que; o qual; de', root: 'די' },
   };
@@ -1055,7 +1170,7 @@ export function analyzeHebrewWord(raw: string, opts?: { posHint?: string | null 
       root: punt.root ?? '',
       tables: [
         table(
-          `${punt.kind === 'proper' ? 'Nome próprio' : punt.kind === 'adverb' ? 'Advérbio' : punt.kind === 'particle' ? 'Partícula' : punt.kind === 'verb' ? 'Verbo' : 'Substantivo'} — ${input}`,
+          `${punt.kind === 'proper' ? 'Nome próprio' : punt.kind === 'pronoun' ? 'Pronome' : punt.kind === 'adverb' ? 'Advérbio' : punt.kind === 'particle' ? 'Partícula' : punt.kind === 'verb' ? 'Verbo' : 'Substantivo'} — ${input}`,
           ['forma', 'lema', 'raiz'],
           [[input, punt.lemma, punt.root ?? '—']],
           'Análise direta do verbete curado (auditoria de gramática).',

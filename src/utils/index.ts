@@ -347,17 +347,52 @@ export const transliterateKorean = (text: string): string => {
     'h',
   ];
 
-  return text
-    .split('')
-    .map((char) => {
-      const code = char.charCodeAt(0) - 44032;
-      if (code < 0 || code > 11171) return char;
-
-      const f = Math.floor(code / 588);
-      const m = Math.floor((code % 588) / 28);
-      const t = code % 28;
-
-      return initial[f] + medial[m] + final[t];
-    })
-    .join('');
+  void final;
+  // Romanização Revista com as mudanças de som que a leitura exige (ERR-125):
+  // 좋았더라 → joatdeora (ㅎ cai antes de vogal, ㅆ neutraliza em t), 좋다 →
+  // jota (ㅎ aspira a seguinte), 있나니 → innani (nasalização), 별로 → byeollo.
+  const NEUTRAL = ['', 'k', 'k', 'k', 'n', 'n', 'n', 't', 'l', 'k', 'm', 'l', 'l', 'l', 'p', 'l', 'm', 'p', 'p', 't', 't', 'ng', 't', 't', 'k', 't', 'p', 't'];
+  const LIAISON = ['', 'g', 'kk', 'ks', 'n', 'nj', 'n', 'd', 'r', 'lg', 'lm', 'lb', 'ls', 'lt', 'lp', 'r', 'm', 'b', 'bs', 's', 'ss', 'ng', 'j', 'ch', 'k', 't', 'p', ''];
+  const chars = Array.from(text);
+  const syl = chars.map((char) => {
+    const code = char.charCodeAt(0) - 44032;
+    if (char.length !== 1 || code < 0 || code > 11171) return null;
+    return { f: Math.floor(code / 588), m: Math.floor((code % 588) / 28), t: code % 28 };
+  });
+  let out = '';
+  for (let i = 0; i < chars.length; i++) {
+    const c = syl[i];
+    if (!c) {
+      out += chars[i];
+      continue;
+    }
+    const prev = i > 0 ? syl[i - 1] : null;
+    const next = i + 1 < chars.length ? syl[i + 1] : null;
+    // inicial (pode ter sido absorvida pela sílaba anterior)
+    let ini = initial[c.f];
+    if (prev && prev.t) {
+      if (c.f === 11 && prev.t !== 21) ini = ''; // ligação: a final anterior já virou a inicial
+      else if (prev.t === 27 || prev.t === 6 || prev.t === 15) {
+        // ㅎ final aspira ㄱ/ㄷ/ㅈ seguinte
+        if (c.f === 0) ini = 'k';
+        else if (c.f === 3) ini = 't';
+        else if (c.f === 12) ini = 'ch';
+      }
+      if (c.f === 5 && (NEUTRAL[prev.t] === 'l' || NEUTRAL[prev.t] === 'n')) ini = 'l';
+    }
+    let fin = '';
+    if (c.t) {
+      if (next && next.f === 11 && c.t !== 21) fin = LIAISON[c.t];
+      else if (next && (c.t === 27) && (next.f === 0 || next.f === 3 || next.f === 12)) fin = '';
+      else if (next && (c.t === 6 || c.t === 15) && (next.f === 0 || next.f === 3 || next.f === 12)) fin = NEUTRAL[c.t];
+      else if (next && (next.f === 2 || next.f === 6)) {
+        // nasalização antes de ㄴ/ㅁ: k→ng, t→n, p→m
+        const n = NEUTRAL[c.t];
+        fin = n === 'k' ? 'ng' : n === 't' ? 'n' : n === 'p' ? 'm' : n;
+      } else if (next && next.f === 5 && NEUTRAL[c.t] === 'n') fin = 'l';
+      else fin = NEUTRAL[c.t];
+    }
+    out += ini + medial[c.m] + fin;
+  }
+  return out;
 };

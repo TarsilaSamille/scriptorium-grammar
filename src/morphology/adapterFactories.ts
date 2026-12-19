@@ -216,7 +216,7 @@ export const ADAPTER_FACTORIES = {
           m.HEB_KIND_LABEL[a.kind],
           a.tables,
           a.notes ?? [],
-          a.titleExtra ?? (a.root ? `raiz: ${a.root[0]}-${a.root[1]}-${a.root[2]}` : ''),
+          a.titleExtra ?? (a.root ? `raiz: ${Array.from(a.root).join('-')}` : ''),
           m.wiktionaryUrlHeb(a.lemma),
           { gloss: a.gloss ?? null, action: a.rootAction ?? null },
         );
@@ -449,8 +449,8 @@ export const ADAPTER_FACTORIES = {
         return stampTableWordClasses(
           norm(
             a.lemma,
-            a.kind,
-            m.CHINESE_KIND_LABEL[a.kind],
+            a.wordClass ?? a.kind,
+            a.wordClass ? classLabel(a.wordClass, 'pt') : m.CHINESE_KIND_LABEL[a.kind],
             a.tables,
             a.notes ?? [],
             '',
@@ -491,13 +491,28 @@ export const ADAPTER_FACTORIES = {
         const opts = toAnalyzeOpts(stemOrOpts);
         const a = m.analyzeKoreanWord(lemma, { posHint: opts.posHint });
         if (!a) return null;
-        const kindStr: string = (a.kind as any) ?? '';
+        let kindStr: string = (a.kind as any) ?? '';
+        // GRAM-78/ERR-125/132: a busca troca 땅을 pelo lema 땅 e a divisão
+        // nome + partícula (땅 + 을, 하나님 + 의) sumia. A tabela da forma do
+        // texto volta na frente quando ela leva ao mesmo lema.
+        let tables = a.tables;
+        if (opts.surface && opts.surface !== lemma) {
+          const sa = m.analyzeKoreanWord(opts.surface, { posHint: opts.posHint });
+          const seg = sa?.tables.find(
+            (t) => t.caption.endsWith(`— ${opts.surface}`) && !t.caption.startsWith('Blocos'),
+          );
+          if (sa && seg && sa.lemma === a.lemma) {
+            tables = [seg, ...a.tables];
+            // 땅 sozinho é "Palavra (por bloco)"; 땅을 já mostrou que é nome.
+            if (kindStr === 'word' && sa.kind === 'noun') kindStr = 'noun';
+          }
+        }
         const kindLabel = (m.KOREAN_KIND_LABEL as Record<string, string>)[kindStr] ?? '';
         return norm(
           a.lemma,
           kindStr,
           kindLabel,
-          a.tables,
+          tables,
           a.notes ?? [],
           '',
           m.wiktionaryUrlKo(a.lemma),
@@ -548,6 +563,8 @@ export function analyzeWithProperGate(
   appLang: string,
 ): NormAnalysis | null {
   const opts = toAnalyzeOpts(stemOrOpts);
+  // ERR-133: letras + dígitos (xyzabc123) não é palavra — estado "não encontrado".
+  if (/\d/.test(lemma) && /\p{L}/u.test(lemma)) return null;
   const parts = splitCompoundLemma(lemma);
   const candidates = parts.length > 0 ? parts : [lemma];
   let a: NormAnalysis | null = null;

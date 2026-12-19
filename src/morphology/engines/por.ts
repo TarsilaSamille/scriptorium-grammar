@@ -39,6 +39,7 @@ export type PortugueseKind =
   | 'adjective'
   | 'adverb'
   | 'pronoun'
+  | 'preposition'
   | 'proper'
   | 'unknown';
 
@@ -61,6 +62,7 @@ export const PORTUGUESE_KIND_LABEL: Record<PortugueseKind, string> = {
   adjective: 'Adjetivo',
   adverb: 'Advérbio',
   pronoun: 'Pronome',
+  preposition: 'Preposição (contração)',
   proper: 'Nome próprio',
   unknown: '—',
 };
@@ -616,7 +618,8 @@ const STEM: Record<string, StemSpec> = {
     pres: ['trago', 'trazes', 'traz', 'trazemos', 'trazeis', 'trazem'],
     pretStem: 'troux',
     strongPret: true,
-    futStem: 'trazer',
+    // ERR-138: futuro/condicional contraídos (trarei/traria, nunca *trazerei).
+    futStem: 'trar',
     subjStem: 'trag',
     part: 'trazido',
   },
@@ -928,7 +931,9 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[] } {
   if (/(o|or|ês|l|m|ão|éu|eu)$/.test(low)) gender = 'masculino (provável)';
   if (/(a|ade|ice|ção|são|gem|tude|ia)$/.test(low)) gender = 'feminino (provável)';
   let plural = word + 's';
-  if (/[aeiou]s$/.test(low)) plural = word;
+  const irregPl = Object.keys(PT_NOUN_PL).find((k) => PT_NOUN_PL[k] === low);
+  if (irregPl) plural = irregPl;
+  else if (/[aeiou]s$/.test(low)) plural = word;
   // -ção/-são já são sufixos de formação de substantivo: o plural é só -ões
   // (condenação → condenações, visão → visões), não a tríplice opção de -ão.
   else if (/(ção|são)$/.test(low)) plural = `${word.slice(0, -2)}ões`;
@@ -954,6 +959,20 @@ function adjectiveTables(word: string): MorphTable[] {
   const low = word.toLowerCase();
   let masc = word,
     fem = word;
+  const ADJ_IRREG: Record<string, [string, string, string]> = {
+    bom: ['boa', 'bons', 'boas'],
+    mau: ['má', 'maus', 'más'],
+  };
+  if (ADJ_IRREG[low]) {
+    const [f, mp, fp] = ADJ_IRREG[low];
+    return [
+      adjectiveGenderTable({
+        word, masc: word, fem: f, mpl: mp, fpl: fp,
+        note: 'Grau: melhor (comparativo de bom), pior (de mau); ótimo/péssimo.',
+        section: SEC_ADJ,
+      }),
+    ];
+  }
   if (low.endsWith('o')) fem = word.slice(0, -1) + 'a';
   else if (low.endsWith('ês') || low.endsWith('or') || low.endsWith('u') || low.endsWith('ão'))
     fem = word + 'a';
@@ -1000,8 +1019,94 @@ const PT_ADJ_SURFACE: Record<string, string> = {
   verdejantes: 'verdejante',
   delicados: 'delicado',
   delicadas: 'delicada',
-  boas: 'boa',
+  boas: 'bom',
+  boa: 'bom',
+  bons: 'bom',
+  má: 'mau',
+  maus: 'mau',
+  más: 'mau',
+  'bem-aventurados': 'bem-aventurado',
+  'bem-aventuradas': 'bem-aventurado',
+  'bem-aventurada': 'bem-aventurado',
 };
+
+// ERR-130/138/GRAM-76: plurais nominais irregulares ou com acento.
+const PT_NOUN_PL: Record<string, string> = {
+  mãos: 'mão', pães: 'pão', cães: 'cão', capitães: 'capitão', alemães: 'alemão',
+  irmãos: 'irmão', cristãos: 'cristão', órfãos: 'órfão', grãos: 'grão',
+  céus: 'céu', homens: 'homem', países: 'país', deuses: 'deus', reis: 'rei',
+  leis: 'lei', bois: 'boi', males: 'mal', méis: 'mel', fiéis: 'fiel',
+  ovelhas: 'ovelha', luzes: 'luz', vozes: 'voz', cruzes: 'cruz', pazes: 'paz',
+};
+// Plurale tantum: só existem no plural (as trevas).
+const PT_PL_TANTUM = new Set(['trevas', 'núpcias', 'férias', 'exéquias', 'parabéns', 'arredores', 'fezes']);
+// Singulares terminados em -s (não são plurais).
+const PT_SG_S = new Set([
+  'lápis', 'ônibus', 'vírus', 'pires', 'tênis', 'cais', 'país', 'deus', 'jesus',
+  'mês', 'português', 'inglês', 'francês', 'freguês', 'marquês', 'gás', 'ás',
+  'atlas', 'óculos', 'simples', 'através', 'após', 'atrás', 'depois', 'pois',
+  'mais', 'menos', 'três', 'seis', 'nós', 'vós', 'lilás', 'retrós', 'arrás',
+]);
+
+/** Singular de um plural nominal (homens→homem, céus→céu), ou null. */
+export function portugueseNounSingular(word: string): string | null {
+  const w = word.toLowerCase();
+  if (PT_NOUN_PL[w]) return PT_NOUN_PL[w];
+  if (PT_SG_S.has(w) || w.length < 4 || !w.endsWith('s')) return null;
+  if (w.endsWith('ns')) return w.slice(0, -2) + 'm';
+  if (w.endsWith('ões')) return w.slice(0, -3) + 'ão';
+  if (w.endsWith('ães') || w.endsWith('ãos')) return w.slice(0, -3) + 'ão';
+  if (w.endsWith('éis')) return w.slice(0, -3) + 'el';
+  if (w.endsWith('óis')) return w.slice(0, -3) + 'ol';
+  if (w.endsWith('ais')) return w.slice(0, -2) + 'l';
+  if (w.endsWith('uis')) return w.slice(0, -2) + 'l';
+  if (PT_PL_TANTUM.has(w)) return null;
+  // -res: árvores/pobres (tema -re, com acento ou grupo consonantal) × mares/flores (tema -r).
+  if (/[bcdfgptv]res$/.test(w) || (/res$/.test(w) && /[áéíóúâêô]/.test(w.slice(0, -3)))) return w.slice(0, -1);
+  if (/[rz]es$/.test(w)) return w.slice(0, -2);
+  if (/[aeiouéêóôáíú]s$/.test(w) && !/[^aeiou]is$/.test(w)) return w.slice(0, -1);
+  return null;
+}
+
+// ERR-133: contrações preposição + artigo/pronome, com a decomposição.
+const PT_CONTRACTIONS: Record<string, string> = {
+  no: 'em + o', na: 'em + a', nas: 'em + as',
+  num: 'em + um', numa: 'em + uma',
+  nele: 'em + ele', nela: 'em + ela', neles: 'em + eles', nelas: 'em + elas',
+  nisto: 'em + isto', nisso: 'em + isso', naquilo: 'em + aquilo',
+  neste: 'em + este', nesta: 'em + esta', nesse: 'em + esse', nessa: 'em + essa',
+  naquele: 'em + aquele', naquela: 'em + aquela',
+  do: 'de + o', da: 'de + a', dos: 'de + os', das: 'de + as',
+  dele: 'de + ele', dela: 'de + ela', deles: 'de + eles', delas: 'de + elas',
+  disto: 'de + isto', disso: 'de + isso', daquilo: 'de + aquilo',
+  deste: 'de + este', desta: 'de + esta', desse: 'de + esse', dessa: 'de + essa',
+  daquele: 'de + aquele', daquela: 'de + aquela', dum: 'de + um', duma: 'de + uma',
+  ao: 'a + o', aos: 'a + os', à: 'a + a', às: 'a + as', àquele: 'a + aquele',
+  àquela: 'a + aquela', àquilo: 'a + aquilo',
+  pelo: 'por (per) + o', pela: 'por (per) + a', pelos: 'por (per) + os', pelas: 'por (per) + as',
+};
+
+/** Tabela de contração (nele = em + ele), ou null. */
+export function portugueseContraction(word: string): PortugueseAnalysis | null {
+  const parts = PT_CONTRACTIONS[word.toLowerCase()];
+  if (!parts) return null;
+  return {
+    lemma: word.toLowerCase(),
+    kind: 'preposition',
+    stem: word,
+    conj: '—',
+    tables: [
+      table(
+        `Contração — ${word}`,
+        ['forma', 'decomposição'],
+        [[word, parts]],
+        'Contração de preposição com artigo/pronome/demonstrativo.',
+        'Preposição',
+      ),
+    ],
+    notes: [`Contração: ${word} = ${parts}.`],
+  };
+}
 
 const PT_IRREG_SURFACE: Record<string, string> = {
   fui: 'ir', foste: 'ir', foi: 'ir', fomos: 'ir', foram: 'ir',
@@ -1112,6 +1217,8 @@ export function analyzePortugueseWord(
       gloss: properPt(proper),
     };
   }
+  const contraction = portugueseContraction(word);
+  if (contraction) return contraction;
   if (FULL[word]) {
     return {
       lemma: word,
@@ -1192,6 +1299,13 @@ export function analyzePortugueseWord(
       note: 'Palavra invariável (artigo, pronome, advérbio, preposição ou conjunção).',
       conj: '—',
     });
+  }
+  const nounSg = portugueseNounSingular(word);
+  if (nounSg && nounSg !== word && opts?.posHint !== 'adjective') {
+    const base = analyzePortugueseWord(nounSg, opts);
+    if (base?.tables.length && (base.kind === 'noun' || base.kind === 'adjective')) {
+      return { ...base, notes: [`Plural de ${nounSg}.`, ...base.notes] };
+    }
   }
   const adjExplicit = opts?.posHint === 'adjective';
   if (adjExplicit) {

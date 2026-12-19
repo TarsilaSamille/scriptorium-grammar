@@ -90,6 +90,8 @@ export const POS_CORRECTIONS: Record<string, string> = {
   // alemão: verbos/substantivos marcados erroneamente como PROPN
   'de/ziehet': 'VERB',
   // japonês: advérbio composto não listado em partículas simples
+  'ja/はじめに': 'ADV',
+  'ja/初めに': 'ADV',
   'ja/いつまでも': 'ADV',
   // chinês: 說/说 marcados como NOUN antes de VERB + palavras ausentes do dicionário
   'zh/說': 'VERB',
@@ -176,7 +178,6 @@ export const POS_CORRECTIONS: Record<string, string> = {
   'fr/sont': 'AUX',
   'fr/est': 'AUX',
   'fr/sommes': 'AUX',
-  'fr/étais': 'AUX',
   'fr/fus': 'AUX',
   'fr/condamnation': 'NOUN',
   'fr/commencement': 'NOUN',
@@ -254,6 +255,7 @@ export const POS_CORRECTIONS: Record<string, string> = {
   // Italiano: passato remoto e plurais irregulares.
   'it/creò': 'VERB', 'it/creòi': 'NOUN', 'it/occhi': 'NOUN', 'it/uomini': 'NOUN',
   'it/beatii': 'ADJ', 'it/dite': 'NOUN', 'it/manii': 'NOUN',
+  'it/beati': 'ADJ', 'it/dita': 'NOUN', 'it/mani': 'NOUN', 'it/tenebre': 'NOUN',
   // Alemão: adjetivo e substantivos com gênero errado.
   'de/selig': 'ADJ', 'de/Finsternis': 'NOUN', 'de/Bücher': 'NOUN', 'de/Wassern': 'NOUN',
   'de/nannte': 'VERB', 'de/vergib': 'VERB',
@@ -267,9 +269,9 @@ export const POS_CORRECTIONS: Record<string, string> = {
   // Inglês: -ly não é advérbio em "multiply"; forgive é irregular.
   'en/multiply': 'VERB', 'en/forgive': 'VERB', 'en/forgived': 'VERB',
   // Grego: aoristos eram lidos como substantivo; artigos como adjetivo.
-  'grc/ἐποίησεν': 'VERB', 'grc/ἐκάλεσεν': 'VERB', 'grc/θεοῦ': 'DET', 'grc/τῇ': 'DET',
+  'grc/ἐποίησεν': 'VERB', 'grc/ἐκάλεσεν': 'VERB', 'grc/θεοῦ': 'NOUN', 'grc/μακάριος': 'ADJ', 'grc/μακαρίου': 'ADJ', 'grc/μακάριοι': 'ADJ', 'grc/τῇ': 'DET',
   'grc/τέκνα': 'NOUN', 'grc/πόλεως': 'NOUN', 'grc/βασιλέως': 'NOUN',
-  'grc/οὐρανόν': 'NOUN', 'grc/μακάριοι': 'ADJ', 'grc/ἔρχομαι': 'VERB',
+  'grc/οὐρανόν': 'NOUN', 'grc/ἔρχομαι': 'VERB',
   // Coreano: partículas e lemas honríficos.
   'ko/기도': 'NOUN', 'ko/보시기에': 'VERB', 'ko/영접하는': 'VERB', 'ko/계시니라': 'VERB',
   'ko/있나니': 'VERB', 'ko/것임이요': 'NOUN',
@@ -480,7 +482,8 @@ export function kindToClass(kind?: string | null): WordClassId | null {
     case 'conjunction': return 'conjunction';
     case 'numeral': return 'numeral';
     case 'particle': return 'particle';
-    default: return null;
+    // de: verb-weak/verb-strong/verb-modal; grc/heb/ar: verb-*.
+    default: return kind && /^verb-/.test(kind) ? 'verb' : null;
   }
 }
 

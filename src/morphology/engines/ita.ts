@@ -410,15 +410,38 @@ function fullTables(display: string, s: FullIrreg): MorphTable[] {
 function stemTables(display: string, spec: StemSpec): MorphTable[] {
   const impBase = spec.impStem.replace(/v$/, '');
   const imp = ['vo', 'vi', 'va', 'vamo', 'vate', 'vano'].map((en) => impBase + en);
-  const pret = ['i', 'esti', 'e', 'emmo', 'este', 'ero'].map((en) => spec.pretStem + en);
+  // ERR-137: passato remoto forte só em 1sg/3sg/3pl (misi, mise, misero);
+  // 2sg/1pl/2pl e o congiuntivo imperfetto usam o tema do infinitivo
+  // (mettesti, mettemmo, mettessi — nunca misesti/misessi).
+  const conjV = /ire$/.test(display) ? 'i' : /are$/.test(display) ? 'a' : 'e';
+  const weak = display.slice(0, -3);
+  const pret =
+    spec.pretStem === weak
+      ? conjV === 'i'
+        ? ['ii', 'isti', 'ì', 'immo', 'iste', 'irono'].map((en) => weak + en)
+        : ['ei', 'esti', 'é', 'emmo', 'este', 'erono'].map((en) => weak + en)
+      : [
+          spec.pretStem + 'i',
+          weak + conjV + 'sti',
+          spec.pretStem + 'e',
+          weak + conjV + 'mmo',
+          weak + conjV + 'ste',
+          spec.pretStem + 'ero',
+        ];
   const fut = ['ò', 'ai', 'à', 'emo', 'ete', 'anno'].map((en) => spec.futStem + en);
   const cond = ['ei', 'esti', 'ebbe', 'emmo', 'este', 'ebbero'].map((en) => spec.futStem + en);
   const subStem = spec.subjStem ?? spec.impStem.replace(/ev$/, '');
-  const subj = ['a', 'a', 'a', 'iamo', 'iate', 'ano'].map((en, i) =>
-    i >= 3 ? spec.impStem.replace(/ev$/, 'i') + en.replace(/^a/, 'a') : subStem + en,
-  );
-  const impSubj = ['essi', 'essi', 'esse', 'essimo', 'este', 'essero'].map(
-    (en) => spec.pretStem + en,
+  // 1pl/2pl do congiuntivo = 1pl do presente (sappiamo/sappiate, mettiamo/mettiate).
+  const subj = [
+    subStem + 'a',
+    subStem + 'a',
+    subStem + 'a',
+    spec.pres[3],
+    spec.pres[3].replace(/iamo$/, 'iate'),
+    subStem + 'ano',
+  ];
+  const impSubj = ['ssi', 'ssi', 'sse', 'ssimo', 'ste', 'ssero'].map(
+    (en) => weak + conjV + en,
   );
   const gerund = spec.ger ?? `${spec.impStem.replace(/[aei]v$/, '')}endo`;
   return [
@@ -449,7 +472,7 @@ function stemTables(display: string, spec: StemSpec): MorphTable[] {
       `Imperativo · forme nominali — ${display}`,
       ['categoria', 'forma'],
       [
-        ['imperativo', `${spec.imp2 ?? spec.pres[1]} / ${spec.pres[4]}`],
+        ['imperativo', `${spec.imp2 ?? spec.pres[1]} / ${spec.imp2 ? subj[4] : spec.pres[4]}`],
         ['infinito', display],
         ['gerundio', gerund],
         ['participio', spec.part],
@@ -488,8 +511,9 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
   const subj =
     conj === 'are'
       ? ['', '', '', 'amo', 'ate', 'no'].map((en) => subjStem + en)
-      : ['a', 'a', 'a', 'mo', 'te', 'no'].map((en, i) => (i >= 3 ? stem + 'ia' : stem + 'a') + en);
-  const impSubj = ['assi', 'assi', 'asse', 'assimo', 'aste', 'assero'].map((en) => stem + en);
+      : ['a', 'a', 'a', 'iamo', 'iate', 'ano'].map((en) => (isc && !/^i/.test(en) ? stem + 'isc' : stem) + en);
+  const tv = conj === 'are' ? 'a' : conj === 'ere' ? 'e' : 'i';
+  const impSubj = ['ssi', 'ssi', 'sse', 'ssimo', 'ste', 'ssero'].map((en) => stem + tv + en);
   return [
     table(`Presente — ${display}`, HEAD6, [['ativo', ...pres]], undefined, SEC_IND),
     table(`Imperfetto — ${display}`, HEAD6, [['ativo', ...imp]], undefined, SEC_IND),
@@ -529,6 +553,31 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
   ];
 }
 
+// ERR-123/132/137: plurais irregulares e plurale tantum (uomini, occhi,
+// dita, mani, tenebre) — o gerador genérico inventava uomi/occhii/dite/manii.
+const IT_IRREG_PL: Record<string, string> = {
+  uomo: 'uomini', mano: 'mani', dito: 'dita', braccio: 'braccia', uovo: 'uova',
+  osso: 'ossa', labbro: 'labbra', ginocchio: 'ginocchia', lenzuolo: 'lenzuola',
+  paio: 'paia', centinaio: 'centinaia', migliaio: 'migliaia', bue: 'buoi',
+  dio: 'dèi', tempio: 'templi', amico: 'amici', nemico: 'nemici', greco: 'greci',
+  medico: 'medici', porco: 'porci',
+};
+const IT_PLURALE_TANTUM = new Set(['tenebre', 'nozze', 'forbici', 'occhiali', 'viscere', 'esequie']);
+const IT_SG_OF_PL: Record<string, string> = {
+  ...Object.fromEntries(Object.entries(IT_IRREG_PL).map(([sg, pl]) => [pl, sg])),
+  occhi: 'occhio', figli: 'figlio', cieli: 'cielo', acque: 'acqua', angeli: 'angelo',
+  discepoli: 'discepolo', popoli: 'popolo', peccati: 'peccato', figliuoli: 'figliuolo',
+  giorni: 'giorno', anni: 'anno', piedi: 'piede', pani: 'pane', pesci: 'pesce',
+  frutti: 'frutto', alberi: 'albero', fratelli: 'fratello', padri: 'padre',
+  madri: 'madre', re: 're', parole: 'parola', opere: 'opera', cose: 'cosa',
+  terre: 'terra', acqua: 'acqua', stelle: 'stella', luci: 'luce',
+};
+const IT_ADJ_PL: Record<string, string> = {
+  beati: 'beato', beate: 'beato', santi: 'santo', sante: 'santo', buoni: 'buono',
+  buone: 'buono', grandi: 'grande', poveri: 'povero', povere: 'povero',
+  mansueti: 'mansueto', misericordiosi: 'misericordioso', puri: 'puro',
+};
+
 function nounTables(word: string): { tables: MorphTable[]; notes: string[] } {
   const low = word.toLowerCase();
   // Substantivos femininos conhecidos que terminam em -e (sem sufixo feminino
@@ -540,9 +589,18 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[] } {
   if (/(o|ore|iere|ale|ore)$/.test(low)) gender = 'masculino (provável)';
   if (/(a|zione|sione|tà|tù|ice|ie)$/.test(low)) gender = 'feminino (provável)';
   let plural = word + 'i';
-  if (low.endsWith('a')) plural = word.slice(0, -1) + 'e';
+  if (IT_PLURALE_TANTUM.has(low)) plural = word;
+  else if (IT_IRREG_PL[low]) plural = IT_IRREG_PL[low];
+  else if (/[àèéìòù]$/.test(low) || /[^aeiou]$/.test(low)) plural = word;
+  else if (/(c|g)a$/.test(low)) plural = word.slice(0, -1) + 'he';
+  else if (low.endsWith('a')) plural = word.slice(0, -1) + 'e';
   else if (low.endsWith('e')) plural = word.slice(0, -1) + 'i';
+  else if (/[^ì]io$/.test(low)) plural = word.slice(0, -1);
+  else if (/[^aeiou](c|g)o$/.test(low) || /^.{0,3}(c|g)o$/.test(low)) plural = word.slice(0, -1) + 'hi';
   else if (low.endsWith('o')) plural = word.slice(0, -1) + 'i';
+  if (IT_PLURALE_TANTUM.has(low)) gender = 'feminino (plurale tantum)';
+  if (IT_IRREG_PL[low] && /a$/.test(IT_IRREG_PL[low])) gender = 'masculino no singular, feminino no plural';
+  if (low === 'mano') gender = 'feminino';
   return {
     tables: [
       nounNumberTable({
@@ -679,6 +737,40 @@ export function analyzeItalianWord(input: string): ItalianAnalysis | null {
     // ERR-74/ERR-76: cópula e plurais irregulares que caíam em substantivo.
     è: 'essere', cieli: 'cielo', acque: 'acqua',
   };
+  if (IT_PLURALE_TANTUM.has(word)) {
+    const n = nounTables(word);
+    return {
+      lemma: word,
+      kind: 'noun',
+      stem: word,
+      conj: '—',
+      tables: n.tables,
+      notes: ['Plurale tantum: só existe no plural (le tenebre = as trevas).'],
+    };
+  }
+  if (IT_ADJ_PL[word]) {
+    const lemma = IT_ADJ_PL[word];
+    return {
+      lemma,
+      kind: 'adjective',
+      stem: lemma,
+      conj: '—',
+      tables: adjectiveTables(lemma),
+      notes: [`Forma flexionada (plural) de ${lemma}.`],
+    };
+  }
+  if (IT_SG_OF_PL[word] && IT_SG_OF_PL[word] !== word) {
+    const lemma = IT_SG_OF_PL[word];
+    const n = nounTables(lemma);
+    return {
+      lemma,
+      kind: 'noun',
+      stem: lemma,
+      conj: '—',
+      tables: n.tables,
+      notes: [`Plural de ${lemma}.`, ...n.notes],
+    };
+  }
   if (IT_SURFACE[word]) {
     const base = analyzeItalianWord(IT_SURFACE[word]);
     if (base?.tables.length)

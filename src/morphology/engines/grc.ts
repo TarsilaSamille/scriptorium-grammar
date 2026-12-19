@@ -107,6 +107,58 @@ const GRC_SURFACE_LEMMA: Record<string, string> = {
   ουδενι: 'οὐδείς',
   ουδενα: 'οὐδείς',
   ουδεμιαν: 'οὐδείς',
+  // ERR-120/131/140: acusativo masculino, neutros plurais e 3ª declinação.
+  ουρανον: 'οὐρανός',
+  ουρανου: 'οὐρανός',
+  ουρανω: 'οὐρανός',
+  ουρανοι: 'οὐρανός',
+  ουρανους: 'οὐρανός',
+  ουρανων: 'οὐρανός',
+  λογον: 'λόγος',
+  θεον: 'θεός',
+  κοσμον: 'κόσμος',
+  ανθρωπον: 'ἄνθρωπος',
+  ανθρωπου: 'ἄνθρωπος',
+  ανθρωποι: 'ἄνθρωπος',
+  ανθρωπων: 'ἄνθρωπος',
+  ανθρωποις: 'ἄνθρωπος',
+  ανθρωπους: 'ἄνθρωπος',
+  κυριον: 'κύριος',
+  υιον: 'υἱός',
+  αρτον: 'ἄρτος',
+  οικον: 'οἶκος',
+  λαον: 'λαός',
+  οχλον: 'ὄχλος',
+  ηλιον: 'ἥλιος',
+  νομον: 'νόμος',
+  θανατον: 'θάνατος',
+  αδελφον: 'ἀδελφός',
+  τεκνα: 'τέκνον',
+  τεκνων: 'τέκνον',
+  τεκνοις: 'τέκνον',
+  τεκνου: 'τέκνον',
+  τεκνω: 'τέκνον',
+  δωρα: 'δῶρον',
+  ονοματος: 'ὄνομα',
+  ονοματι: 'ὄνομα',
+  ονοματα: 'ὄνομα',
+  πολεως: 'πόλις',
+  πολει: 'πόλις',
+  πολιν: 'πόλις',
+  πολεις: 'πόλις',
+  πολεων: 'πόλις',
+  βασιλεως: 'βασιλεύς',
+  βασιλει: 'βασιλεύς',
+  βασιλεα: 'βασιλεύς',
+  βασιλεις: 'βασιλεύς',
+  βασιλεων: 'βασιλεύς',
+  βασιλειας: 'βασιλεία',
+  βασιλειαν: 'βασιλεία',
+  σκοτους: 'σκότος',
+  σκοτει: 'σκότος',
+  μακαριου: 'μακάριος',
+  μακαριον: 'μακάριος',
+  μακαριων: 'μακάριος',
 };
 
 export type GreekKind =
@@ -316,6 +368,64 @@ export function recessive(word: string, minSyl = 0): string {
     .map((s) => s.join(''))
     .join('')
     .normalize('NFC');
+}
+
+/**
+ * Acento persistente (substantivos/adjetivos): o acento fica na sílaba do
+ * nominativo enquanto a lei de limitação deixar (ἄνθρωπος → ἀνθρώπου,
+ * μακάριος → μακαρίου, δῶρον → δώρου). Oxítonos passam a circunflexo no
+ * genitivo/dativo (θεός → θεοῦ, θεῷ, θεῶν, θεοῖς).
+ */
+export function persistentAccent(
+  lemma: string,
+  form: string,
+  opts: { genDat?: boolean; longUltima?: boolean } = {},
+): string {
+  // Maiúscula inicial (Αἰγύπτιος) quebrava a silabação: processa em minúsculas.
+  const first = form.normalize('NFD').charAt(0);
+  if (first && first !== first.toLowerCase()) {
+    const low = persistentAccent(lemma.toLowerCase(), form.toLowerCase(), opts).normalize('NFD');
+    return (low.charAt(0).toUpperCase() + low.slice(1)).normalize('NFC');
+  }
+  const lnfd = lemma.normalize('NFD');
+  const m = lnfd.match(/[\u0301\u0342\u0300]/);
+  if (!m || m.index === undefined) return form;
+  const mark = m[0];
+  const after = lnfd
+    .slice(m.index + 1)
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  const posFromEnd = (after.match(/(αυ|ευ|ηυ|αι|ει|οι|υι|ου|[αεηιοωυ])/g) ?? []).length;
+  const nfd = form.normalize('NFD').replace(ACCENTS, '');
+  const syls = splitSyllables(nfd);
+  if (!syls.length) return form;
+  const uLong = opts.longUltima ?? ultimaLong(syls[syls.length - 1]);
+  let target = syls.length - 1 - posFromEnd;
+  let useMark = '\u0301';
+  if (posFromEnd === 0) {
+    useMark = opts.genDat ? '\u0342' : '\u0301';
+  } else if (posFromEnd >= 2 && uLong) {
+    target = syls.length - 2;
+  } else if (posFromEnd === 1) {
+    // σωτῆρα: penúltima longa + última breve → circunflexo (βασιλεῖαι, δῶρα).
+    useMark = !uLong && (mark === '\u0342' || isLongPenultNucleus(syls[target] ?? [])) ? '\u0342' : '\u0301';
+  }
+  if (target < 0) target = 0;
+  const syl = syls[target];
+  let vowelPos = -1;
+  for (let j = syl.length - 1; j >= 0; j--) {
+    if (isVowel(syl[j])) {
+      vowelPos = j;
+      break;
+    }
+  }
+  if (vowelPos < 0) return form;
+  const out = [...syl];
+  let insertAt = vowelPos + 1;
+  while (insertAt < out.length && /[\u0313\u0314\u0308\u0345]/.test(out[insertAt])) insertAt++;
+  out.splice(insertAt, 0, useMark);
+  syls[target] = out;
+  return syls.map((s) => s.join('')).join('').normalize('NFC');
 }
 
 type Contract = 'α' | 'ε' | 'ο' | null;
@@ -1214,6 +1324,15 @@ function regularVerbTables(
   return { tables, notes };
 }
 
+// Neutros da 3ª declinação em -ος (sem acento): gen. -ους, pl. -η.
+const GRC_NEUTER_S_STEMS = new Set([
+  'σκοτος', 'γενος', 'εθνος', 'ορος', 'ετος', 'μερος', 'πληθος', 'τελος', 'ελεος',
+  'κρατος', 'σκευος', 'μελος', 'βαρος', 'ψευδος', 'θαμβος',
+  'μεγεθος', 'βαθος', 'υψος', 'μηκος', 'πλατος', 'ελκος', 'σκηνος', 'στηθος',
+  'ξιφος', 'κλεος', 'ανθος', 'ειδος', 'ηθος', 'εδαφος', 'τειχος',
+  'λαχος', 'σθενος', 'αισχος', 'ακος', 'ζευγος',
+]);
+
 function nounTables(
   lemma: string,
   stemOverride?: string,
@@ -1231,28 +1350,48 @@ function nounTables(
   // Nominativos gregos chegam acentuados (ἀρχή, φῶς, πτωχός): comparar a
   // terminação com a vogal crua deixava a palavra sem tabela nenhuma.
   const bareLemma = lemma.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  if (bareLemma.endsWith('ος')) {
+  // Acento persistente: genitivo e dativo (linhas 1 e 2) levam circunflexo
+  // nos oxítonos; proparoxítonos descem para a penúltima com última longa.
+  const pa = (forms: string[]): string[] =>
+    forms.map((f, i) => persistentAccent(lemma, f, { genDat: i === 1 || i === 2 }));
+  // 3ª declinação neutra em -ος (σκότος, γένος, ἔθνος): tema em -εσ-.
+  if (GRC_NEUTER_S_STEMS.has(bareLemma)) {
     const s = lemma.slice(0, -2);
+    const b = withoutAccent(s);
+    const nomPl = persistentAccent(lemma, `${b}η`);
     return {
-      stem: s,
+      stem: `${b}ε`,
+      notes: ['Neutro da 3ª declinação em -ος (tema em -εσ-, gen. -ους, tipo γένος).'],
+      tables: [
+        nc(
+          [lemma, persistentAccent(lemma, `${b}ους`), persistentAccent(lemma, `${b}ει`), lemma, lemma],
+          [nomPl, persistentAccent(lemma, `${b}ων`), `${recessive(`${b}εσι`)}(ν)`, nomPl, nomPl],
+        ),
+      ],
+    };
+  }
+  if (bareLemma.endsWith('ος')) {
+    const s = withoutAccent(lemma.slice(0, -2));
+    return {
+      stem: lemma.slice(0, -2),
       notes,
       tables: [
         nc(
-          [`${s}ος`, `${s}ου`, `${s}ῳ`, `${s}ον`, `${s}ε`],
-          [`${s}οι`, `${s}ων`, `${s}οις`, `${s}ους`, `${s}οι`],
+          pa([`${s}ος`, `${s}ου`, `${s}ῳ`, `${s}ον`, `${s}ε`]),
+          pa([`${s}οι`, `${s}ων`, `${s}οις`, `${s}ους`, `${s}οι`]),
         ),
       ],
     };
   }
   if (bareLemma.endsWith('ον')) {
-    const s = lemma.slice(0, -2);
+    const s = withoutAccent(lemma.slice(0, -2));
     return {
-      stem: s,
+      stem: lemma.slice(0, -2),
       notes,
       tables: [
         nc(
-          [`${s}ον`, `${s}ου`, `${s}ῳ`, `${s}ον`, `${s}ον`],
-          [`${s}α`, `${s}ων`, `${s}οις`, `${s}α`, `${s}α`],
+          pa([`${s}ον`, `${s}ου`, `${s}ῳ`, `${s}ον`, `${s}ον`]),
+          pa([`${s}α`, `${s}ων`, `${s}οις`, `${s}α`, `${s}α`]),
         ),
       ],
     };
@@ -1346,7 +1485,13 @@ function nounTables(
       tables: [
         nc(
           [`${s}α`, `${s}ας`, `${s}ᾳ`, `${s}αν`, `${s}α`],
-          [`${s}αι`, `${sBare}ῶν`, `${s}αις`, `${s}ας`, `${s}αι`],
+          [
+            persistentAccent(lemma, `${sBare}αι`),
+            `${sBare}ῶν`,
+            persistentAccent(lemma, `${sBare}αις`, { longUltima: true }),
+            persistentAccent(lemma, `${sBare}ας`, { longUltima: true }),
+            persistentAccent(lemma, `${sBare}αι`),
+          ],
         ),
       ],
     };
@@ -1381,6 +1526,20 @@ function nounTables(
     };
   }
   // 3ª declinação em -ις (-σις/-ξις/-ψις → gen. -εως; -ίς oxítono → gen. -ίδος)
+  // 3ª declinação em -εύς (βασιλεύς, ἱερεύς, γραμματεύς): gen. -έως.
+  if (bareLemma.endsWith('ευς') && bareLemma.length >= 5) {
+    const b = withoutAccent(lemma).slice(0, -3);
+    return {
+      stem: `${b}ευ`,
+      notes: ['Masculino da 3ª declinação em -εύς (gen. -έως, tipo βασιλεύς).'],
+      tables: [
+        nc(
+          [`${b}εύς`, `${b}έως`, `${b}εῖ`, `${b}έα`, `${b}εῦ`],
+          [`${b}εῖς`, `${b}έων`, `${b}εῦσι(ν)`, `${b}εῖς`, `${b}εῖς`],
+        ),
+      ],
+    };
+  }
   if (bareLemma.endsWith('υς') && bareLemma.length >= 4) {
     const base = withoutAccent(lemma.slice(0, -2));
     return {
@@ -1417,8 +1576,20 @@ function nounTables(
         notes: ['Feminino da 3ª declinação em -ις (gen. -εως, tipo πόλις / πίστις).'],
         tables: [
           nc(
-            [lemma, `${sBare}εως`, `${sBare}ει`, `${s}ιν`, `${s}ι`],
-            [`${sBare}εις`, `${sBare}εων`, `${sBare}εσι(ν)`, `${sBare}εις`, `${sBare}εις`],
+            [
+              lemma,
+              recessive(`${sBare}εος`).replace(/ος$/, 'ως'),
+              recessive(`${sBare}ει`),
+              `${s}ιν`,
+              `${s}ι`,
+            ],
+            [
+              recessive(`${sBare}εις`),
+              recessive(`${sBare}εον`).replace(/ον$/, 'ων'),
+              `${recessive(`${sBare}εσι`)}(ν)`,
+              recessive(`${sBare}εις`),
+              recessive(`${sBare}εις`),
+            ],
           ),
         ],
       };
@@ -1496,6 +1667,9 @@ function adjectiveTables(lemma: string): { tables: MorphTable[]; stem: string } 
     : pureAlpha
       ? [`${femLongStem}α`, `${femLongStem}ας`, `${femLongStem}ᾳ`, `${femLongStem}αν`, `${femLongStem}α`]
       : [`${femLongStem}η`, `${femLongStem}ης`, `${femLongStem}ῃ`, `${femLongStem}ην`, `${femLongStem}η`];
+  const b = withoutAccent(s);
+  const A = (f: string, genDat = false, longUltima?: boolean): string =>
+    persistentAccent(lemma, f, { genDat, ...(longUltima ? { longUltima } : {}) });
   return {
     stem: s,
     tables: [
@@ -1505,11 +1679,11 @@ function adjectiveTables(lemma: string): { tables: MorphTable[]; stem: string } 
         wordClass: 'adjective',
         head: ['', 'masc sg', 'fem sg', 'neutro sg', 'masc pl', 'fem pl', 'neutro pl'],
         rows: [
-          ['nominativo', nomSg, femSg[0], `${s}ον`, `${s}οι`, `${s}αι`, `${s}α`],
-          ['genitivo', `${s}ου`, femSg[1], `${s}ου`, `${s}ων`, `${bareCleanStem}ῶν`, `${s}ων`],
-          ['dativo', `${s}ῳ`, femSg[2], `${s}ῳ`, `${s}οις`, `${s}αις`, `${s}οις`],
-          ['acusativo', `${s}ον`, femSg[3], `${s}ον`, `${s}ους`, `${s}ας`, `${s}α`],
-          ['vocativo', `${s}ε`, femSg[4], `${s}ον`, `${s}οι`, `${s}αι`, `${s}α`],
+          ['nominativo', nomSg, femSg[0], A(`${b}ον`), A(`${b}οι`), A(`${b}αι`), A(`${b}α`)],
+          ['genitivo', A(`${b}ου`, true), femSg[1], A(`${b}ου`, true), A(`${b}ων`, true), `${bareCleanStem}ῶν`, A(`${b}ων`, true)],
+          ['dativo', A(`${b}ῳ`, true), femSg[2], A(`${b}ῳ`, true), A(`${b}οις`, true), A(`${b}αις`, true), A(`${b}οις`, true)],
+          ['acusativo', A(`${b}ον`), femSg[3], A(`${b}ον`), A(`${b}ους`), A(`${b}ας`, false, true), A(`${b}α`)],
+          ['vocativo', A(`${b}ε`), femSg[4], A(`${b}ον`), A(`${b}οι`), A(`${b}αι`), A(`${b}α`)],
         ],
         note: pureAlpha
           ? 'Feminino em -α pura após ε/ι/ρ. Comparativo em -τερος, superlativo em -τατος.'

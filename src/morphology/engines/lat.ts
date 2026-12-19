@@ -517,6 +517,7 @@ function nominalTables(
   inf: string,
   part2: string,
   deponent: boolean,
+  perf?: string,
 ): MorphTable[] {
   const impSg =
     conj === 'c1'
@@ -549,7 +550,15 @@ function nominalTables(
       ['forma', 'sg', 'pl'],
       [
         ['presente', impSg, impPl],
-        ['futuro', `${impSg}to`, `${impPl.replace(/e$/, '')}nto`],
+        // ERR-139: futuro = -to (2ª/3ª sg), -tote / -nto (2ª/3ª pl): amato, amatote, amanto;
+        // regito, regitote, regunto (nunca *statnto/*regitnto).
+        [
+          'futuro',
+          `${impPl.replace(/te$/, '')}to`,
+          `${impPl.replace(/te$/, '')}tote / ${
+            conj === 'c1' ? `${stem}anto` : conj === 'c2' ? `${stem}ento` : conj === 'c4' || conj === 'c3io' ? `${stem}iunto` : `${stem}unto`
+          }`,
+        ],
       ],
       deponent ? 'Depoente usa forma passiva com sentido ativo.' : undefined,
       SEC_IMP,
@@ -558,12 +567,13 @@ function nominalTables(
       `Infinitivos · particípios — ${display}`,
       ['categoria', 'ativo', 'passivo'],
       [
-        ['inf. presente', inf, `${inf.replace(/re$/, 'ri')}`],
-        ['inf. perfeito', `${presStem(inf)}isse`, `${part2} esse`],
+        // Passivo da 3ª: tema + -ī (regi, capi), nunca *regeri.
+        ['inf. presente', inf, conj === 'c3' || conj === 'c3io' ? `${stem}i` : `${inf.replace(/re$/, 'ri')}`],
+        ['inf. perfeito', perf ? `${perf}isse` : `${presStem(inf)}isse`, `${part2} esse`],
         [
           'inf. futuro',
           `${part2.replace(/us$/, 'urus')} esse`,
-          `${presStem(inf).replace(/.$/, '')}tum iri`,
+          `${part2.replace(/us$/, 'um')} iri`,
         ],
         ['part. presente', presPart, '—'],
         ['part. perfeito', deponent ? part2 : '—', part2],
@@ -624,12 +634,29 @@ function deponentTables(display: string, stem: string, conj: Conj): MorphTable[]
   ];
 }
 
+// Genitivos conhecidos da 3ª declinação (tema = gen. sem -is).
+const LA_KNOWN_GEN: Record<string, string> = {
+  homo: 'hominis', cor: 'cordis', rex: 'regis', lux: 'lucis', nox: 'noctis',
+  pater: 'patris', mater: 'matris', frater: 'fratris', caro: 'carnis', nomen: 'nominis',
+  corpus: 'corporis', tempus: 'temporis', caput: 'capitis', mare: 'maris', virgo: 'virginis',
+  lex: 'legis', pax: 'pacis', vox: 'vocis', crux: 'crucis', mons: 'montis', pars: 'partis',
+  mens: 'mentis', gens: 'gentis', dux: 'ducis', sanguis: 'sanguinis', ordo: 'ordinis',
+  opus: 'operis', genus: 'generis', flumen: 'fluminis', lumen: 'luminis', sermo: 'sermonis',
+  panis: 'panis', piscis: 'piscis', civis: 'civis', navis: 'navis', urbs: 'urbis',
+  iudex: 'iudicis', miles: 'militis', princeps: 'principis', lapis: 'lapidis', pes: 'pedis',
+};
+const LA_I_STEM = new Set([
+  'cor', 'mare', 'animal', 'mons', 'pars', 'gens', 'mens', 'nox', 'urbs', 'civis',
+  'navis', 'panis', 'piscis', 'exemplar',
+]);
+const LA_PL_TANTUM_1 = new Set(['tenebrae', 'divitiae', 'insidiae', 'nuptiae', 'reliquiae', 'deliciae']);
+
 function nounDeclension(
   word: string,
   genOverride?: string,
 ): { tables: MorphTable[]; notes: string[]; label: string } {
   const low = word.toLowerCase();
-  const gen = (genOverride || '').toLowerCase().replace(/\s*\d.*$/, '');
+  const gen = (genOverride || LA_KNOWN_GEN[low] || '').toLowerCase().replace(/\s*\d.*$/, '');
   const CASES = ['nominativo', 'genitivo', 'dativo', 'acusativo', 'ablativo', 'vocativo'];
   const nc = (label: string, sg: string[], pl: string[], note?: string): MorphTable => ({
     caption: `Declinação — ${word} (${label})`,
@@ -638,6 +665,22 @@ function nounDeclension(
     note,
     section: SEC_NOUN,
   });
+  // ERR-122: plurale tantum da 1ª (tenebrae, -arum), nunca 3ª decl. *tenebraes.
+  if (LA_PL_TANTUM_1.has(low)) {
+    const s = word.slice(0, -2);
+    return {
+      label: '1ª decl. (fem., só plural)',
+      tables: [
+        nc(
+          '1ª declinação · fem. plural (plurale tantum)',
+          ['—', '—', '—', '—', '—', '—'],
+          [`${s}ae`, `${s}arum`, `${s}is`, `${s}as`, `${s}is`, `${s}ae`],
+          'Plurale tantum: só existe no plural (tenebrae, tenebrarum = as trevas).',
+        ),
+      ],
+      notes: [],
+    };
+  }
   // 1ª: -a
   if (low.endsWith('a') && !gen) {
     const s = word.slice(0, -1);
@@ -676,8 +719,9 @@ function nounDeclension(
         tables: [
           nc(
             '2ª declinação · -ius',
-            [`${word}`, `${s}i`, `${s}io`, `${word.slice(0, -2)}um`, `${s}io`, `${s}i`],
-            [`${s}ii`, `${s}iorum`, `${s}iis`, `${s}ios`, `${s}iis`, `${s}ii`],
+            // ERR-131: tema fili- (filii, filio, filiorum, filios) — sem *filiio/*filiiis.
+            [`${word}`, `${s}i`, `${s}o`, `${s}um`, `${s}o`, s],
+            [`${s}i`, `${s}orum`, `${s}is`, `${s}os`, `${s}is`, `${s}i`],
           ),
         ],
         notes: [],
@@ -795,9 +839,11 @@ function nounDeclension(
     'os',
   ].includes(low);
   const sgM = [`${word}`, `${stem}is`, `${stem}i`, `${stem}em`, `${stem}e`, `${word}`];
-  const plM = [`${stem}es`, `${stem}um`, `${stem}ibus`, `${stem}es`, `${stem}ibus`, `${stem}es`];
+  const iStem = LA_I_STEM.has(low);
+  const plM = [`${stem}es`, `${stem}${iStem ? 'ium' : 'um'}`, `${stem}ibus`, `${stem}es`, `${stem}ibus`, `${stem}es`];
   const sgN = [`${word}`, `${stem}is`, `${stem}i`, `${word}`, `${stem}e`, `${word}`];
-  const plN = [`${stem}a`, `${stem}um`, `${stem}ibus`, `${stem}a`, `${stem}ibus`, `${stem}a`];
+  const iN = iStem && low !== 'cor' ? 'ia' : 'a';
+  const plN = [`${stem}${iN}`, `${stem}${iStem ? 'ium' : 'um'}`, `${stem}ibus`, `${stem}${iN}`, `${stem}ibus`, `${stem}${iN}`];
   return {
     label: `3ª decl. (${neutro ? 'n.' : 'm./f.'})`,
     notes: note ? [note] : [],
@@ -906,10 +952,10 @@ const IRREG_VERBS: Record<string, { label: string; tables: MorphTable[]; notes: 
       ),
       table(
         'Imperfeito · futuro — esse',
-        ['tempo', 'eu', 'tu', 'ele', 'nós', 'eles'],
+        ['tempo', 'eu', 'tu', 'ele', 'nós', 'vós', 'eles'],
         [
-          ['imperfeito', 'eram', 'eras', 'erat', 'eramus', 'erant'],
-          ['futuro', 'ero', 'eris', 'erit', 'erimus', 'erunt'],
+          ['imperfeito', 'eram', 'eras', 'erat', 'eramus', 'eratis', 'erant'],
+          ['futuro', 'ero', 'eris', 'erit', 'erimus', 'eritis', 'erunt'],
         ],
         undefined,
         SEC_INF,
@@ -930,10 +976,11 @@ const IRREG_VERBS: Record<string, { label: string; tables: MorphTable[]; notes: 
       ),
       table(
         'Subjuntivo — esse',
-        ['modo', 'eu', 'tu', 'ele', 'nós', 'eles'],
+        ['modo', 'eu', 'tu', 'ele', 'nós', 'vós', 'eles'],
         [
-          ['presente', 'sim', 'sis', 'sit', 'simus', 'sitis'],
-          ['imperfeito', 'essem', 'esses', 'esset', 'essemus', 'essent'],
+          // ERR-139: sitis é 2ª pl (vós); 3ª pl é sint.
+          ['presente', 'sim', 'sis', 'sit', 'simus', 'sitis', 'sint'],
+          ['imperfeito', 'essem', 'esses', 'esset', 'essemus', 'essetis', 'essent'],
         ],
         undefined,
         SEC_SUBJ,
@@ -1170,10 +1217,10 @@ const IRREG_VERBS: Record<string, { label: string; tables: MorphTable[]; notes: 
     tables: [
       table(
         'Presente · perfeito — nolle',
-        ['tempo', 'eu', 'tu', 'ele', 'nós', 'eles'],
+        ['tempo', 'eu', 'tu', 'ele', 'nós', 'vós', 'eles'],
         [
-          ['presente', 'nolo', 'non vis', 'non vult', 'nolumus', 'nolunt'],
-          ['perfeito', 'nolui', 'noluisti', 'noluit', 'noluimus', 'noluerunt'],
+          ['presente', 'nolo', 'non vis', 'non vult', 'nolumus', 'non vultis', 'nolunt'],
+          ['perfeito', 'nolui', 'noluisti', 'noluit', 'noluimus', 'noluistis', 'noluerunt'],
         ],
         'ne- + velle.',
         SEC_INF,
@@ -1186,10 +1233,10 @@ const IRREG_VERBS: Record<string, { label: string; tables: MorphTable[]; notes: 
     tables: [
       table(
         'Presente · perfeito — malle',
-        ['tempo', 'eu', 'tu', 'ele', 'nós', 'eles'],
+        ['tempo', 'eu', 'tu', 'ele', 'nós', 'vós', 'eles'],
         [
-          ['presente', 'malo', 'mavis', 'mavult', 'malumus', 'malunt'],
-          ['perfeito', 'malui', 'maluisti', 'maluit', 'maluimus', 'maluerunt'],
+          ['presente', 'malo', 'mavis', 'mavult', 'malumus', 'mavultis', 'malunt'],
+          ['perfeito', 'malui', 'maluisti', 'maluit', 'maluimus', 'maluistis', 'maluerunt'],
         ],
         'magis + velle.',
         SEC_INF,
@@ -1202,11 +1249,11 @@ const IRREG_VERBS: Record<string, { label: string; tables: MorphTable[]; notes: 
     tables: [
       table(
         'Presente · imperfeito · futuro — fieri',
-        ['tempo', 'eu', 'tu', 'ele', 'nós', 'eles'],
+        ['tempo', 'eu', 'tu', 'ele', 'nós', 'vós', 'eles'],
         [
-          ['presente', 'fio', 'fis', 'fit', 'fimus', 'fiunt'],
-          ['imperfeito', 'fiebam', 'fiebat', 'fiebant'],
-          ['futuro', 'fiam', 'fiet', 'fient'],
+          ['presente', 'fio', 'fis', 'fit', 'fimus', 'fitis', 'fiunt'],
+          ['imperfeito', 'fiebam', 'fiebas', 'fiebat', 'fiebamus', 'fiebatis', 'fiebant'],
+          ['futuro', 'fiam', 'fies', 'fiet', 'fiemus', 'fietis', 'fient'],
         ],
         'Supre a passiva de facio no infectum.',
         SEC_INF,
@@ -1365,6 +1412,14 @@ const LA_VULG_SURFACE: Record<string, string> = {
   genuit: 'gigno', respondit: 'respondere', fecit: 'facio', fuerit: 'esse',
   // ERR-76: acusativo/ablativos e nominativo corrompidos por heurística de tema.
   faciem: 'facies', aquis: 'aqua', principio: 'principium',
+  // ERR-122/131/139: homo, cor, tenebrae e o perfeito de dare.
+  homines: 'homo', hominum: 'homo', hominibus: 'homo', hominem: 'homo', hominis: 'homo',
+  homini: 'homo', homine: 'homo',
+  corda: 'cor', cordis: 'cor', cordi: 'cor', corde: 'cor', cordium: 'cor', cordibus: 'cor',
+  tenebrarum: 'tenebrae', tenebras: 'tenebrae',
+  dedit: 'dare', dedi: 'dare', dedisti: 'dare', dedimus: 'dare', dedistis: 'dare',
+  dederunt: 'dare', dederat: 'dare', dabit: 'dare', dabo: 'dare', dabat: 'dare', datus: 'dare',
+  erunt: 'esse', erat: 'esse', erant: 'esse', eris: 'esse', erit: 'esse',
 };
 
 const LA_VULG_PROPER: Record<string, string> = {
@@ -1762,10 +1817,11 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
   if (!genOverride && LA_3RD_DECL[_laLow]) {
     const info = LA_3RD_DECL[_laLow];
     const s = info.stem;
+    const gpl = LA_I_STEM.has(_laLow) ? `${s}ium` : `${s}um`;
     const rows = info.neuter
       ? [
           ['nominativo', _laLow, `${s}a`],
-          ['genitivo', `${s}is`, `${s}um`],
+          ['genitivo', `${s}is`, gpl],
           ['dativo', `${s}i`, `${s}ibus`],
           ['acusativo', _laLow, `${s}a`],
           ['ablativo', `${s}e`, `${s}ibus`],
@@ -1773,7 +1829,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
         ]
       : [
           ['nominativo', _laLow, `${s}es`],
-          ['genitivo', `${s}is`, `${s}um`],
+          ['genitivo', `${s}is`, gpl],
           ['dativo', `${s}i`, `${s}ibus`],
           ['acusativo', `${s}em`, `${s}es`],
           ['ablativo', `${s}e`, `${s}ibus`],
@@ -1949,7 +2005,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
       ...infectumTables(low, isIo ? 'c3io' : conj, isIo ? stem + 'i' : stem),
       ...perfectumTables(low, perf, certain, part2),
       ...subjTables(low, conj, stem, low),
-      ...nominalTables(low, conj, stem, low, part2, false),
+      ...nominalTables(low, conj, stem, low, part2, false, perf),
     ];
     const notes = [
       ...(certain

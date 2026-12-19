@@ -216,7 +216,24 @@ function properTables(word: string): MorphTable[] {
   ];
 }
 
+// ERR-117/128/141, GRAM-77: raízes verbais (cipta, datang, beri, terima…).
+// Sem esta lista toda raiz conhecida virava "Adjetivo" (lebih cipta, paling datang).
+export const ID_VERB_ROOTS = new Set([
+  'jadi', 'buat', 'cipta', 'kata', 'bicara', 'ucap', 'tanya', 'jawab', 'panggil', 'seru',
+  'dengar', 'lihat', 'pandang', 'datang', 'pergi', 'pulang', 'kembali', 'balik', 'masuk',
+  'keluar', 'naik', 'turun', 'jatuh', 'bangkit', 'bangun', 'duduk', 'tidur', 'jaga', 'lari',
+  'ikut', 'kejar', 'cari', 'temu', 'dapat', 'peroleh', 'terima', 'beri', 'ambil',
+  'bawa', 'angkat', 'pikul', 'tanggung', 'letak', 'taruh', 'simpan', 'buang', 'lempar',
+  'tolak', 'usir', 'kumpul', 'pisah', 'bagi', 'potong', 'belah', 'pecah', 'bunuh', 'lahir',
+  'tumbuh', 'tanam', 'tabur', 'tuai', 'makan', 'minum', 'pakai', 'tutup', 'buka', 'bakar',
+  'cuci', 'basuh', 'tulis', 'baca', 'hitung', 'tahu', 'kenal', 'ajar', 'ingat', 'lupa',
+  'pikir', 'tolong', 'bantu', 'kerja', 'coba', 'jual', 'beli', 'bayar', 'tunggu', 'percaya',
+  'langgar', 'hapus', 'tiba', 'jumpa', 'minta', 'ampun', 'doa', 'sembah', 'puji', 'utus',
+  'kirim', 'sebut', 'tinggal', 'mulai', 'isi', 'pukul', 'pelihara', 'curi', 'tangis', 'ratap',
+]);
+
 const NOUN_ROOTS = new Set([
+  'firman',
   'manusia',
   'orang',
   'anak',
@@ -448,6 +465,12 @@ function describeAffixes(affixes: string[], possessive: boolean): string {
   return parts.join(' + ');
 }
 
+/** Raiz indonésia conhecida (léxico do motor), para filtrar raízes inventadas. */
+export function isKnownIndonesianRoot(w: string): boolean {
+  const l = w.toLowerCase();
+  return COMMON_ROOTS.has(l) || ID_VERB_ROOTS.has(l) || NOUN_ROOTS.has(l);
+}
+
 export function analyzeIndonesianWord(
   input: string,
   opts?: { posHint?: string | null },
@@ -642,7 +665,10 @@ export function analyzeIndonesianWord(
     });
   }
   // Nome próprio: léxico ou entrada capitalizada (Bilha, Allah).
-  if (PROPER.has(w) || (capitalized && w.length >= 3)) {
+  // "Firman" (Palavra) e outros substantivos com maiúscula reverencial não são
+  // nomes próprios: raiz conhecida vence a maiúscula.
+  const knownRoot = NOUN_ROOTS.has(w) || ID_VERB_ROOTS.has(w) || COMMON_ROOTS.has(w);
+  if (PROPER.has(w) || (capitalized && w.length >= 3 && !knownRoot)) {
     const display = w.charAt(0).toUpperCase() + w.slice(1);
     return { lemma: display, kind: 'proper', stem: display, tables: properTables(display), notes: [] };
   }
@@ -672,6 +698,15 @@ export function analyzeIndonesianWord(
   // 2a) raízes adjetivais (gelap = "escuro") não são substantivo: não têm
   // plural por reduplicação nem possessivos. O substantivo é o derivado
   // ke-…-an (kegelapan = "escuridão"), com verbete próprio.
+  if (ID_VERB_ROOTS.has(w) && opts?.posHint !== 'adjective' && opts?.posHint !== 'noun') {
+    return {
+      lemma: w,
+      kind: 'verb',
+      stem: w,
+      tables: [...verbTables(w), ...nounTables(w)],
+      notes: ['Kata dasar verbal: meN- (ativa), di- (passiva), ber-/ter- e -kan/-i derivam as formas abaixo.'],
+    };
+  }
   const isAdj = w === 'gelap' || opts?.posHint === 'adjective' || (COMMON_ROOTS.has(w) && !NON_ADJECTIVE_ROOTS.has(w) && w !== 'baik');
   if (isAdj) {
     return {

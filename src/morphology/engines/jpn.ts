@@ -199,6 +199,23 @@ const JA_GODAN_READING: Record<string, { readings: string[]; glosses: string[] }
       'ser possível; poder haver',
     ],
   },
+  // ERR-124/142 (QA): verbos do texto que abriam a tabela sem leitura.
+  呼ぶ: {
+    readings: ['yobu', 'yonda', 'yonde', 'yobanai', 'yobimasu', 'yoberu'],
+    glosses: ['chamar', 'chamou', 'chamando', 'não chamar', 'chamar (polido)', 'poder chamar'],
+  },
+  知る: {
+    readings: ['shiru', 'shitta', 'shitte', 'shiranai', 'shirimasu', 'shireru'],
+    glosses: ['saber; conhecer', 'soube; conheceu', 'sabendo (知っている = saber)', 'não saber', 'saber (polido)', 'poder saber'],
+  },
+  祈る: {
+    readings: ['inoru', 'inotta', 'inotte', 'inoranai', 'inorimasu', 'inoreru'],
+    glosses: ['orar; rezar', 'orou', 'orando', 'não orar', 'orar (polido)', 'poder orar'],
+  },
+  なる: {
+    readings: ['naru', 'natta', 'natte', 'naranai', 'narimasu', 'nareru'],
+    glosses: ['tornar-se; vir a ser', 'tornou-se; houve', 'tornando-se', 'não se tornar', 'tornar-se (polido)', 'poder tornar-se'],
+  },
   言う: {
     readings: ['iu', 'itta', 'itte', 'iwanai', 'iimasu', 'ieru'],
     glosses: ['dizer', 'disse; dizia', 'dizendo', 'não dizer', 'dizer (polido)', 'poder dizer'],
@@ -215,6 +232,7 @@ const JA_ICHIDAN_READING: Record<string, { romaji: string; gloss: string }> = {
   受ける: { romaji: 'ukeru', gloss: 'receber' },
   耐える: { romaji: 'taeru', gloss: 'suportar; aguentar' },
   慰める: { romaji: 'nagusameru', gloss: 'consolar' },
+  受け入れる: { romaji: 'ukeireru', gloss: 'aceitar; receber; acolher' },
 };
 
 // M2-BUG-11: negar TODOS os termos — "crer; acreditar" →

@@ -78,12 +78,12 @@ const CASOS: [lang: string, forma: string, esperado: string[]][] = [
   ['en', 'church', []],
   ['en', 'go', []],
   // indonésio
-  ['id', 'mencintai', ['mencinta', 'cinta', 'ncinta', 'mcinta', 'ngcinta', 'nycinta', 'ccinta', 'jcinta', 'tcinta', 'pcinta', 'scinta', 'kcinta', 'cintai', 'ncintai', 'mcintai']],
-  ['id', 'kuberikan', ['kuberi', 'kuberik', 'berikan', 'ikan', 'rikan']],
-  ['id', 'kata-kata', ['kata', 'katakata']],
-  ['id', 'membaca', ['baca', 'nbaca', 'mbaca', 'ngbaca', 'nybaca', 'cbaca', 'jbaca', 'tbaca', 'pbaca', 'sbaca', 'kbaca']],
-  ['id', 'berbicara', ['bicara', 'rbicara']],
-  ['id', 'memakai', ['memaka', 'aka', 'naka', 'maka', 'ngaka', 'nyaka', 'caka', 'jaka', 'taka', 'paka', 'saka', 'kaka', 'akai', 'nakai', 'makai']],
+  ['id', 'mencintai', ['cinta']],
+  ['id', 'kuberikan', ['beri']],
+  ['id', 'kata-kata', ['kata']],
+  ['id', 'membaca', ['baca']],
+  ['id', 'berbicara', ['bicara']],
+  ['id', 'memakai', ['pakai']],
   ['id', 'diajualkan', ['diajual', 'diajualk', 'ajual', 'ajualk', 'ajualkan']],
 ];
 

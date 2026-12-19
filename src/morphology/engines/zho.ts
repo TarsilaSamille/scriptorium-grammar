@@ -34,6 +34,14 @@ const ZH_CLASS_MAP: Record<string, WordClassId> = {
   起初: 'adverb',
   為甚麼: 'pronoun',
   为什么: 'pronoun',
+  // ERR-124/142 (QA): classe no cabeçalho.
+  有福: 'adjective',
+  必得: 'verb',
+  祈禱: 'verb',
+  祈祷: 'verb',
+  了: 'particle',
+  著: 'particle',
+  着: 'particle',
 };
 
 // Leituras curadas: o pinyin-pro escolhe hào (verbo "gostar") para 好 em
@@ -57,6 +65,13 @@ const ZH_GLoss: Record<string, string> = {
   起初: 'no princípio; primeiramente',
   為甚麼: 'por quê?',
   为什么: 'por quê?',
+  地: 'terra; chão (também partícula adverbial -地)',
+  有福: 'bem-aventurado; feliz',
+  必得: 'certamente obterá; receberá',
+  祈禱: 'orar; oração',
+  祈祷: 'orar; oração',
+  了: 'partícula de aspecto perfectivo (le)',
+  著: 'partícula de aspecto durativo (zhe)',
 };
 
 export interface ChineseAnalysis {
@@ -65,6 +80,8 @@ export interface ChineseAnalysis {
   tables: MorphTable[];
   notes: string[];
   gloss?: string;
+  /** Classe curada (起初 advérbio, 祈禱 verbo) para o cabeçalho. */
+  wordClass?: WordClassId;
 }
 
 export const wiktionaryUrlZh = (lemma: string): string => wiktionaryUrl(lemma, 'Chinese');
@@ -185,6 +202,7 @@ export function analyzeChineseWord(
   return {
     lemma: word,
     kind: 'word',
+    ...(resolvedWc ? { wordClass: resolvedWc } : {}),
     tables: [resolvedWc ? { ...charTable, wordClass: resolvedWc } : charTable],
     gloss: ZH_GLoss[word],
     notes: [

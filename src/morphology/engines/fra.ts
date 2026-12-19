@@ -138,6 +138,12 @@ interface StemSpec {
   subjStem?: string;
   part: string;
   ger?: string;
+  /** Vogal temática do passé simple: -is (vis), -us (sus) ou -ins (vins). */
+  pretType?: 'i' | 'u' | 'in';
+  /** Subjuntivo com o mesmo tema em todas as pessoas (sachions, puissions). */
+  subjAll?: boolean;
+  /** Imperativo irregular (sache/sachons/sachez); [] = sem imperativo. */
+  imperative?: string[];
 }
 // Tema do imperfeito/subjuntivo deriva do 1pl do presente; aqui vai direto.
 const STEM: Record<string, StemSpec> = {
@@ -148,6 +154,7 @@ const STEM: Record<string, StemSpec> = {
     futStem: 'dir',
     subjStem: 'dis',
     part: 'dit',
+    pretType: 'i',
   },
   pouvoir: {
     pres: ['peux', 'peux', 'peut', 'pouvons', 'pouvez', 'peuvent'],
@@ -156,6 +163,9 @@ const STEM: Record<string, StemSpec> = {
     futStem: 'pourr',
     subjStem: 'puiss',
     part: 'pu',
+    pretType: 'u',
+    subjAll: true,
+    imperative: [],
   },
   savoir: {
     pres: ['sais', 'sais', 'sait', 'savons', 'savez', 'savent'],
@@ -164,6 +174,10 @@ const STEM: Record<string, StemSpec> = {
     futStem: 'saur',
     subjStem: 'sach',
     part: 'su',
+    pretType: 'u',
+    subjAll: true,
+    imperative: ['sache', 'sachons', 'sachez'],
+    ger: 'en sachant',
   },
   vouloir: {
     pres: ['veux', 'veux', 'veut', 'voulons', 'voulez', 'veulent'],
@@ -172,6 +186,8 @@ const STEM: Record<string, StemSpec> = {
     futStem: 'voudr',
     subjStem: 'veuill',
     part: 'voulu',
+    pretType: 'u',
+    imperative: ['veuille', 'veuillons', 'veuillez'],
   },
   devoir: {
     pres: ['dois', 'dois', 'doit', 'devons', 'devez', 'doivent'],
@@ -180,6 +196,7 @@ const STEM: Record<string, StemSpec> = {
     futStem: 'devr',
     subjStem: 'doiv',
     part: 'dû',
+    pretType: 'u',
   },
   recevoir: {
     pres: ['reçois', 'reçois', 'reçoit', 'recevons', 'recevez', 'reçoivent'],
@@ -188,14 +205,16 @@ const STEM: Record<string, StemSpec> = {
     futStem: 'recevr',
     subjStem: 'reçoiv',
     part: 'reçu',
+    pretType: 'u',
   },
   venir: {
     pres: ['viens', 'viens', 'vient', 'venons', 'venez', 'viennent'],
     impStem: 'ven',
-    pretStem: 'vin',
+    pretStem: 'v',
     futStem: 'viendr',
     subjStem: 'vienn',
     part: 'venu',
+    pretType: 'in',
   },
   prendre: {
     pres: ['prends', 'prends', 'prend', 'prenons', 'prenez', 'prennent'],
@@ -204,6 +223,7 @@ const STEM: Record<string, StemSpec> = {
     futStem: 'prendr',
     subjStem: 'prenn',
     part: 'pris',
+    pretType: 'i',
   },
   mettre: {
     pres: ['mets', 'mets', 'met', 'mettons', 'mettez', 'mettent'],
@@ -212,6 +232,7 @@ const STEM: Record<string, StemSpec> = {
     futStem: 'mettr',
     subjStem: 'mett',
     part: 'mis',
+    pretType: 'i',
   },
   voir: {
     pres: ['vois', 'vois', 'voit', 'voyons', 'voyez', 'voient'],
@@ -220,6 +241,7 @@ const STEM: Record<string, StemSpec> = {
     futStem: 'verr',
     subjStem: 'voi',
     part: 'vu',
+    pretType: 'i',
   },
   croire: {
     pres: ['crois', 'crois', 'croit', 'croyons', 'croyez', 'croient'],
@@ -228,6 +250,7 @@ const STEM: Record<string, StemSpec> = {
     futStem: 'croir',
     subjStem: 'croi',
     part: 'cru',
+    pretType: 'u',
   },
   lire: {
     pres: ['lis', 'lis', 'lit', 'lisons', 'lisez', 'lisent'],
@@ -236,6 +259,7 @@ const STEM: Record<string, StemSpec> = {
     futStem: 'lir',
     subjStem: 'lis',
     part: 'lu',
+    pretType: 'u',
   },
   écrire: {
     pres: ['écris', 'écris', 'écrit', 'écrivons', 'écrivez', 'écrivent'],
@@ -244,6 +268,7 @@ const STEM: Record<string, StemSpec> = {
     futStem: 'écrir',
     subjStem: 'écriv',
     part: 'écrit',
+    pretType: 'i',
   },
   boire: {
     pres: ['bois', 'bois', 'boit', 'buvons', 'buvez', 'boivent'],
@@ -252,6 +277,7 @@ const STEM: Record<string, StemSpec> = {
     futStem: 'boir',
     subjStem: 'boiv',
     part: 'bu',
+    pretType: 'u',
   },
   vivre: {
     pres: ['vis', 'vis', 'vit', 'vivons', 'vivez', 'vivent'],
@@ -260,6 +286,7 @@ const STEM: Record<string, StemSpec> = {
     futStem: 'vivr',
     subjStem: 'viv',
     part: 'vécu',
+    pretType: 'u',
   },
   suivre: {
     pres: ['suis', 'suis', 'suit', 'suivons', 'suivez', 'suivent'],
@@ -268,6 +295,7 @@ const STEM: Record<string, StemSpec> = {
     futStem: 'suivr',
     subjStem: 'suiv',
     part: 'suivi',
+    pretType: 'i',
   },
   mourir: {
     pres: ['meurs', 'meurs', 'meurt', 'mourons', 'mourez', 'meurent'],
@@ -276,14 +304,16 @@ const STEM: Record<string, StemSpec> = {
     futStem: 'mourr',
     subjStem: 'meur',
     part: 'mort',
+    pretType: 'u',
   },
   naître: {
-    pres: ['naîs', 'naîs', 'naît', 'naissons', 'naissez', 'naissent'],
+    pres: ['nais', 'nais', 'naît', 'naissons', 'naissez', 'naissent'],
     impStem: 'naiss',
     pretStem: 'naqu',
     futStem: 'naîtr',
     subjStem: 'naiss',
     part: 'né',
+    pretType: 'i',
   },
   partir: {
     pres: ['pars', 'pars', 'part', 'partons', 'partez', 'partent'],
@@ -292,6 +322,7 @@ const STEM: Record<string, StemSpec> = {
     futStem: 'partir',
     subjStem: 'part',
     part: 'parti',
+    pretType: 'i',
   },
   sortir: {
     pres: ['sors', 'sors', 'sort', 'sortons', 'sortez', 'sortent'],
@@ -300,6 +331,7 @@ const STEM: Record<string, StemSpec> = {
     futStem: 'sortir',
     subjStem: 'sort',
     part: 'sorti',
+    pretType: 'i',
   },
   dormir: {
     pres: ['dors', 'dors', 'dort', 'dormons', 'dormez', 'dorment'],
@@ -308,6 +340,7 @@ const STEM: Record<string, StemSpec> = {
     futStem: 'dormir',
     subjStem: 'dorm',
     part: 'dormi',
+    pretType: 'i',
   },
   servir: {
     pres: ['sers', 'sers', 'sert', 'servons', 'servez', 'servent'],
@@ -316,6 +349,7 @@ const STEM: Record<string, StemSpec> = {
     futStem: 'servir',
     subjStem: 'serv',
     part: 'servi',
+    pretType: 'i',
   },
   pleuvoir: {
     pres: ['pleut', 'pleut', 'pleut', 'pleuvent', 'pleuvent', 'pleuvent'],
@@ -324,6 +358,8 @@ const STEM: Record<string, StemSpec> = {
     futStem: 'pleuvr',
     subjStem: 'pleuv',
     part: 'plu',
+    pretType: 'u',
+    imperative: [],
   },
 };
 
@@ -369,37 +405,37 @@ function fullTables(display: string, s: FullIrreg): MorphTable[] {
 function stemTables(display: string, _stem: string, conj: string, spec: StemSpec): MorphTable[] {
   const IMP_END = ['ais', 'ais', 'ait', 'ions', 'iez', 'aient'];
   const imp = IMP_END.map((en) => spec.impStem + en);
-  let pret: string[];
-  if (conj === 'er') {
-    pret = ['ai', 'as', 'a', 'âmes', 'âtes', 'èrent'].map((en) => spec.pretStem + en);
-  } else {
-    pret = ['is', 'is', 'it', 'îmes', 'îtes', 'irent'].map((en) => spec.pretStem + en);
-  }
-  if (['d', 'p', 's', 'v', 'l', 'cr', 'b', 'pl'].includes(spec.pretStem)) {
-    // -u- no pretérito (dus, pus, sus, vus, lus, crus, bus, plus)
-    pret = ['us', 'us', 'ut', 'ûmes', 'ûtes', 'urent'].map((en) => spec.pretStem + en);
-  }
-  if (spec.pretStem === 'vin' || spec.pretStem === 'pr' || spec.pretStem === 'm') {
-    pret = ['ins', 'ins', 'int', 'înmes', 'întes', 'inrent'].map((en) => spec.pretStem + en);
-  }
-  if (spec.pretStem === 'véc' || spec.pretStem === 'reç' || spec.pretStem === 'naqu') {
-    pret = ['us', 'us', 'ut', 'ûmes', 'ûtes', 'urent'].map((en) => spec.pretStem + en);
-  }
+  const PRET_END: Record<'a' | 'i' | 'u' | 'in', string[]> = {
+    a: ['ai', 'as', 'a', 'âmes', 'âtes', 'èrent'],
+    i: ['is', 'is', 'it', 'îmes', 'îtes', 'irent'],
+    u: ['us', 'us', 'ut', 'ûmes', 'ûtes', 'urent'],
+    in: ['ins', 'ins', 'int', 'înmes', 'întes', 'inrent'],
+  };
+  const IMPSUBJ_END: Record<'a' | 'i' | 'u' | 'in', string[]> = {
+    a: ['asse', 'asses', 'ât', 'assions', 'assiez', 'assent'],
+    i: ['isse', 'isses', 'ît', 'issions', 'issiez', 'issent'],
+    u: ['usse', 'usses', 'ût', 'ussions', 'ussiez', 'ussent'],
+    in: ['insse', 'insses', 'înt', 'inssions', 'inssiez', 'inssent'],
+  };
+  // ERR-127/137: a vogal temática vem do verbete (vins, vis, pris, mis, sus),
+  // nunca de heurística pelo tema (gerava vinins, vus, prins, mins).
+  const pType = spec.pretType ?? (conj === 'er' ? 'a' : 'i');
+  const pret = PRET_END[pType].map((en) => spec.pretStem + en);
   const fut = ['ai', 'as', 'a', 'ons', 'ez', 'ont'].map((en) => spec.futStem + en);
   const cond = ['ais', 'ais', 'ait', 'ions', 'iez', 'aient'].map((en) => spec.futStem + en);
   const subStem = spec.subjStem ?? spec.impStem;
+  // 1ª/2ª pl usam o tema do imperfeito (venions); 3ª pl volta ao tema forte
+  // (viennent). savoir/pouvoir mantêm sach-/puiss- em todas as pessoas.
   const subj = ['e', 'es', 'e', 'ions', 'iez', 'ent'].map((en, i) => {
-    const st = i >= 3 ? spec.impStem : subStem;
+    const st = !spec.subjAll && (i === 3 || i === 4) ? spec.impStem : subStem;
     return st + en;
   });
-  const impSubjStem = spec.pretStem;
-  const impSubj = (
-    conj === 'er'
-      ? ['asse', 'asses', 'ât', 'assions', 'assiez', 'assent']
-      : ['isse', 'isses', 'ît', 'issions', 'issiez', 'issent']
-  ).map((en) => impSubjStem + en);
+  const impSubj = IMPSUBJ_END[pType].map((en) => spec.pretStem + en);
   const gerund = spec.ger ?? `en ${spec.impStem}ant`;
-  const impForms = [spec.pres[0].replace(/s$/, ''), spec.pres[3], spec.pres[4]];
+  // Imperativo de verbos não -er conserva o -s (viens, mets, prends).
+  const impForms =
+    spec.imperative ??
+    [conj === 'er' ? spec.pres[0].replace(/s$/, '') : spec.pres[0], spec.pres[3], spec.pres[4]];
   return [
     table(`Presente — ${display}`, HEAD6, [['ativo', ...spec.pres]], undefined, SEC_IND),
     table(`Imperfeito — ${display}`, HEAD6, [['ativo', ...imp]], undefined, SEC_IND),
@@ -420,7 +456,7 @@ function stemTables(display: string, _stem: string, conj: string, spec: StemSpec
       `Imperativo · formas nominais — ${display}`,
       ['categoria', 'forma'],
       [
-        ['imperativo', impForms.join(' / ')],
+        ['imperativo', impForms.length ? impForms.join(' / ') : '—'],
         ['infinitivo', display],
         ['gerúndio', gerund],
         ['particípio', spec.part],
@@ -431,11 +467,35 @@ function stemTables(display: string, _stem: string, conj: string, spec: StemSpec
   ];
 }
 
+// -eler/-eter que dobram a consoante (os demais levam è: acheter, geler).
+const FR_DOUBLE_ER = new Set([
+  'appeler', 'rappeler', 'jeter', 'rejeter', 'projeter', 'renouveler', 'épeler', 'ficeler',
+  'étinceler', 'ruisseler', 'chanceler', 'niveler', 'feuilleter', 'cacheter', 'épousseter',
+  'atteler', 'dételer', 'interjeter', 'déjeter', 'empaqueter', 'voleter', 'grommeler',
+]);
+
 function regularTables(display: string, stem: string, conj: string): MorphTable[] {
   let pres: string[];
   let part: string;
+  // ERR-127 (QA): alternância de tema nos -er (appeler → appelle, jeter →
+  // jette, lever → lève, acheter → achète, espérer → espère).
+  let strong = stem;
+  let futOverride: string | null = null;
   if (conj === 'er') {
-    pres = [stem + 'e', stem + 'es', stem + 'e', stem + 'ons', stem + 'ez', stem + 'ent'];
+    const m1 = stem.match(/^(.*)e([^aeiouyéèêëh])$/);
+    const m2 = stem.match(/^(.*)é([^aeiouyéèêë][rl]?)$/);
+    if (FR_DOUBLE_ER.has(display)) {
+      strong = stem + stem.slice(-1);
+      futOverride = `${strong}er`;
+    } else if (m1 && m1[1].length >= 1) {
+      strong = `${m1[1]}è${m1[2]}`;
+      futOverride = `${strong}er`;
+    } else if (m2 && m2[1].length >= 1) {
+      strong = `${m2[1]}è${m2[2]}`;
+    }
+  }
+  if (conj === 'er') {
+    pres = [strong + 'e', strong + 'es', strong + 'e', stem + 'ons', stem + 'ez', strong + 'ent'];
     part = stem + 'é';
   } else if (conj === 'ir') {
     const fin = stem.endsWith('iss') ? stem : stem;
@@ -461,12 +521,12 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
       ? ['ai', 'as', 'a', 'âmes', 'âtes', 'èrent']
       : ['is', 'is', 'it', 'îmes', 'îtes', 'irent']
   ).map((en) => stem + en);
-  const futStem = conj === 're' ? display.slice(0, -1) : display;
+  const futStem = futOverride ?? (conj === 're' ? display.slice(0, -1) : display);
   const fut = ['ai', 'as', 'a', 'ons', 'ez', 'ont'].map((en) => futStem + en);
   const cond = IMP_END.map((en) => futStem + en);
   const subjStem = pres[5].slice(0, -3);
   const subj = ['e', 'es', 'e', 'ions', 'iez', 'ent'].map(
-    (en, i) => (i >= 3 ? impStem : subjStem) + en,
+    (en, i) => (i === 3 || i === 4 ? impStem : subjStem) + en,
   );
   return [
     table(`Presente — ${display}`, HEAD6, [['ativo', ...pres]], undefined, SEC_IND),
@@ -479,7 +539,7 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
       `Imperativo · formas nominais — ${display}`,
       ['categoria', 'forma'],
       [
-        ['imperativo', `${pres[0].replace(/s$/, '')} / ${pres[3]} / ${pres[4]}`],
+        ['imperativo', `${conj === 'er' ? pres[0].replace(/s$/, '') : pres[0]} / ${pres[3]} / ${pres[4]}`],
         ['infinitivo', display],
         ['gerúndio', `en ${impStem}ant`],
         ['particípio', part],
@@ -496,7 +556,9 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[] } {
   if (/(age|ment|eau|isme|al|er|oir|teur)$/.test(low)) gender = 'masculino (provável)';
   if (/(tion|sion|té|ance|ence|ure|ette|elle|aison|ade)$/.test(low)) gender = 'feminino (provável)';
   let plural = word + 's';
-  if (/[sxz]$/.test(low)) plural = word;
+  const irregPl = Object.keys(FR_PL_IRREG).find((k) => FR_PL_IRREG[k] === low);
+  if (irregPl) plural = irregPl;
+  else if (/[sxz]$/.test(low)) plural = word;
   else if (low.endsWith('eau')) plural = word.slice(0, -3) + 'eaux';
   else if (low.endsWith('al')) plural = word.slice(0, -2) + 'aux';
   return {
@@ -532,7 +594,8 @@ function adjectiveTables(word: string): MorphTable[] {
   } else {
     fem = word + 'e';
   }
-  const mpl = masc + 's',
+  // ERR-137: -s/-x são invariáveis no masculino plural (heureux, gris).
+  const mpl = /[sx]$/.test(masc.toLowerCase()) ? masc : /al$/.test(masc.toLowerCase()) ? masc.slice(0, -2) + 'aux' : masc + 's',
     fpl = fem + 's';
   return [
     adjectiveGenderTable({
@@ -562,6 +625,35 @@ const FR_IRREG_SURFACE: Record<string, string> = {
   produisit: 'produire', produisirent: 'produire',
   eaux: 'eau',
 };
+
+const FR_PL_IRREG: Record<string, string> = {
+  yeux: 'œil', cieux: 'ciel', aïeux: 'aïeul', travaux: 'travail', vitraux: 'vitrail',
+  messieurs: 'monsieur', mesdames: 'madame', bœufs: 'bœuf',
+};
+// Singulares terminados em -s/-x/-z (não são plurais).
+const FR_SG_S = new Set([
+  'temps', 'corps', 'fils', 'pas', 'bras', 'dos', 'repas', 'pays', 'fois', 'mois',
+  'avis', 'paradis', 'parvis', 'souris', 'tapis', 'prix', 'voix', 'croix', 'paix',
+  'noix', 'choix', 'poids', 'bois', 'lis', 'jus', 'abus', 'refus', 'vieux', 'heureux',
+  'gros', 'mauvais', 'gras', 'bas', 'las', 'divers', 'frais', 'épais', 'remords',
+  'univers', 'succès', 'progrès', 'procès', 'excès', 'accès', 'décès', 'ours',
+  'cours', 'discours', 'secours', 'concours', 'parcours', 'recours', 'velours',
+  'puits', 'fonds', 'relais', 'palais', 'marais', 'gens', 'mœurs', 'ténèbres',
+  'nez', 'riz', 'gaz', 'faux', 'doux', 'roux', 'jaloux', 'époux', 'courroux',
+  'perdrix', 'flux', 'larynx', 'sphinx', 'lynx', 'houx', 'taux', 'choux',
+]);
+
+/** Singular de um plural nominal regular/irregular, ou null. */
+function frenchNounSingular(word: string): string | null {
+  const w = word.toLowerCase();
+  if (FR_PL_IRREG[w]) return FR_PL_IRREG[w];
+  if (FR_SG_S.has(w) || w.length < 4) return null;
+  if (/eaux$/.test(w)) return w.slice(0, -1);
+  if (/eux$/.test(w)) return w.slice(0, -1);
+  if (/aux$/.test(w)) return w.slice(0, -3) + 'al';
+  if (/[^s]s$/.test(w) && !/(ais|ois|us|is|os|ès|as)$/.test(w)) return w.slice(0, -1);
+  return null;
+}
 
 export function analyzeFrenchWord(input: string): FrenchAnalysis | null {
   let word = input.trim().toLowerCase();
@@ -776,6 +868,14 @@ export function analyzeFrenchWord(input: string): FrenchAnalysis | null {
       tables: adjectiveTables('patient'),
       notes: ['Adjetivo: concorda em gênero e número (patient, patiente, patients, patientes).'],
     };
+  }
+  // ERR-130/GRAM-76: plural nominal → singular (hommes→homme, yeux→œil).
+  const plLemma = frenchNounSingular(word);
+  if (plLemma && plLemma !== word) {
+    const base = analyzeFrenchWord(plLemma);
+    if (base && base.kind === 'noun') {
+      return { ...base, notes: [`Plural de ${plLemma}.`, ...base.notes] };
+    }
   }
   const n = nounTables(word);
   if (/e$|eur$|teur$|er$|x$|f$/.test(word) && word.length > 3) {

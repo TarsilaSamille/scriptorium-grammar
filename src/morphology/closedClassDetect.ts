@@ -55,8 +55,9 @@ const MEMBROS: Partial<Record<LangTab, Membros>> = {
     // "و" é conjunção (CCONJ no verbete); mantê-la em preposition fazia a
     // Gramática discordar do popup e da própria tabela de conjunções.
     preposition: 'من إلى في على عن ب لـ كي مع حتى',
-    conjunction: 'و أو بل لأن إذا إن حتى ف أم لا ثم قد لم لن',
-    particle: 'أيضا ايضا',
+    conjunction: 'و أو بل لأن إذا إن حتى ف أم ثم',
+    // ERR-129: لَمْ/لَنْ/لا são partículas de negação (لَمْ + jussivo), قَدْ de aspecto.
+    particle: 'أيضا ايضا لا قد لم لن',
     numeral: 'واحد اثنان ثلاثة أربعة خمسة ستة سبعة ثمانية تسعة عشر',
   },
   de: {
@@ -352,6 +353,9 @@ export const closedClassFor = (
   // Um VERBO irregular (ex.: alemão "sein") não é classe fechada, mesmo que
   // a forma esteja na lista de pronomes — o motor decide essa homografia.
   if (fromTag === 'verb') return null;
+  // ERR-124: 地 é partícula adverbial (-地) ou o substantivo “terra”; quando o
+  // verbete diz NOUN (天地, 遍地), vale o substantivo.
+  if (lang === 'zh' && fromTag === 'noun' && word.trim() === '地') return null;
   // אֵת (marcador de objeto direto) é preposição, não pronome — a raiz sem
   // niqqud את colide com o pronome אתּ/את, e a etiqueta do verbete não deve
   // sobrepor a distinção pontuada.

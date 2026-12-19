@@ -121,8 +121,15 @@ function verbTables(
   switch (weakType) {
     case 'hamza-first': // ex.: أخذ، أمر، أكل - hamza como primeiro radical
       return verbTablesHamzaFirst(display);
-    case 'ajwaf': // ex.: قال، كان، باع - médio fraco (و/ي)
-      return verbTablesAjwaf(display, r1, r2, r3);
+    case 'ajwaf': { // ex.: قال، كان، باع - médio fraco (و/ي)
+      // ERR-129: o ا de جاء/سار/باع esconde um ي medial (جِئْتُ, يَجِيءُ).
+      const r3n = r3.replace(/[أإآ]/g, 'ء');
+      const mid = r2 === 'ا' && AJWAF_YA.has(`${r1}${r3n}`) ? 'ي' : r2 === 'ا' ? 'و' : r2;
+      return verbTablesAjwaf(display, r1, mid, r3n).map((t) => ({
+        ...t,
+        rows: t.rows.map((r) => r.map((c, i) => (i === 0 ? c : arabicHamzaSeat(c)))),
+      }));
+    }
     case 'naqis': // ex.: دعا، رمى - final fraco (و/ي)
       return verbTablesNaqis(display, r1, r2);
     case 'mudaaf': // ex.: مدّ، ردّ - geminada
@@ -391,6 +398,43 @@ function verbTablesHamzaFirst(display: string): MorphTable[] {
   ];
 }
 
+// Ocos de ي medial (ي no presente: يَجِيءُ, يَسِيرُ, يَبِيعُ). Chave = 1ª+3ª radical.
+const AJWAF_YA = new Set(['جء', 'سر', 'بع', 'طر', 'صر', 'شء', 'عش', 'بت', 'زد', 'مل', 'طب', 'غب', 'ضف', 'كل', 'سل', 'فض', 'عب']);
+
+/** Cadeira da hamza nas formas geradas: ِءْ → ِئْ (جِئْتُ), يءِ/يءُ + sufixo → يئ (جِيئِي, يَجِيئُونَ). */
+function arabicHamzaSeat(form: string): string {
+  return form
+    .replace(/ائِء$/, 'اءٍ')
+    .replace(/ِء/g, 'ِئ')
+    .replace(/يء([ُِ])(?=[^\s])/g, 'يئ$1');
+}
+
+const AR_SURFACE_LEMMA: Record<
+  string,
+  { lemma: string; analyzeAs: string; root: string; note: string; pos?: string }
+> = (() => {
+  const out: Record<string, { lemma: string; analyzeAs: string; root: string; note: string; pos?: string }> = {};
+  const add = (forms: string[], lemma: string, analyzeAs: string, root: string, note: string, pos?: string) => {
+    for (const f of forms) out[f] = { lemma, analyzeAs, root, note: note.replace('{f}', f), ...(pos ? { pos } : {}) };
+  };
+  add(['كانت', 'كانوا', 'كنت', 'كنا', 'يكون', 'تكون', 'نكون', 'أكون', 'يكونون', 'يكن', 'تكن'], 'كان', 'كَانَ', 'كون',
+    '{f} → كَانَ (raiz ك-و-ن, verbo oco).', 'verb');
+  add(['يقول', 'تقول', 'نقول', 'أقول', 'يقولون', 'قالت', 'قالوا', 'قلت'], 'قال', 'قَالَ', 'قول',
+    '{f} → قَالَ (raiz ق-و-ل, verbo oco).', 'verb');
+  add(['يجيء', 'يجيئ', 'تجيء', 'أجيء', 'جئت', 'جئنا', 'جاءت', 'جاءوا', 'جاؤوا'], 'جاء', 'جَاءَ', 'جيء',
+    '{f} → جَاءَ (raiz ج-ي-ء: oco de ي + hamza final).', 'verb');
+  add(['يؤمن', 'تؤمن', 'نؤمن', 'أؤمن', 'يؤمنون', 'تؤمنون', 'آمن', 'آمنوا', 'آمنت'], 'آمن', 'آمَنَ', 'أمن',
+    '{f} → آمَنَ (Forma IV أَفْعَلَ da raiz ء-م-ن, “crer”).', 'verb');
+  add(['أعطى', 'أعطاهم', 'أعطاه', 'أعطاها', 'أعطاني', 'يعطي', 'يعطيهم', 'أعطيت', 'أعطوا'], 'أعطى', 'أَعْطَى', 'عطو',
+    '{f} → أَعْطَى (Forma IV da raiz ع-ط-و, “dar”); -هُمْ/-هُ = pronome objeto.', 'verb');
+  add(['نهارا', 'نهار'], 'نهار', 'نَهَار', 'نهر', '{f} → نَهَار (“dia”); -ًا = tanwin acusativo.', 'noun');
+  add(['قلوب', 'القلوب', 'قلوبهم', 'قلوبكم'], 'قلب', 'قَلْب', 'قلب', '{f} → قَلْب (“coração”), plural quebrado قُلُوب.', 'noun');
+  add(['السماوات', 'سماوات', 'السموات'], 'سماء', 'سَمَاء', 'سمو', '{f} → سَمَاء (“céu”), plural سَمَاوَات.', 'noun');
+  add(['العالم'], 'عالم', 'عَالَم', 'علم', '{f} → عَالَم (“mundo”), ال + substantivo.', 'noun');
+  add(['طوبى'], 'طوبى', 'طُوبَى', 'طيب', '{f}: substantivo “bem-aventurança” (طُوبَى لِـ “bem-aventurado”).', 'noun');
+  return out;
+})();
+
 function verbTablesAjwaf(display: string, r1: string, r2: string, r3: string): MorphTable[] {
   // Verbo أجوف (médio fraco و/ي): قال/كون → كَانَ/يَكُونُ/كُنْتُ; باع/بيع → بَاعَ/يَبِيعُ/بِعْتُ
   const F = 'َ',
@@ -426,7 +470,7 @@ function verbTablesAjwaf(display: string, r1: string, r2: string, r3: string): M
     `ي${F}${r1}${V}${r3}${S}ن${F}`,
   ];
   const imperative = [`${r1}${V}${r3}${S}`, `${r1}${V}${L}${r3}${I}ي`, `${r1}${V}${L}${r3}${D}وا`];
-  const masdar = `${r1}${F}${L}${S}${r3}`;
+  const masdar = isYa && r3 === 'ء' ? `م${F}${r1}${I}ي${r3}` : `${r1}${F}${L}${S}${r3}`;
   return [
     table(
       `Passado (الماضي) — ${display}`,
@@ -1219,6 +1263,29 @@ export function analyzeArabicWord(
       gloss: 'Deus',
     };
   }
+  // QA ERR-118/129/135, GRAM-76: superfícies flexionadas frequentes → lema.
+  // O prefixo do imperfeito (يـ/تـ/نـ/أـ), o sufixo -هُمْ e o tanwin -ًا eram
+  // mantidos no lema (يكون, أعطاهم, نهارا).
+  const surfBare = word.replace(DIACR, '').replace(/ـ/g, '').replace(/^[وف](?=.{3,})/, '');
+  const surf = AR_SURFACE_LEMMA[surfBare];
+  if (
+    surf &&
+    (surf.analyzeAs.replace(DIACR, '') !== surfBare || (surf.pos && !opts?.posHint))
+  ) {
+    const base = analyzeArabicWord(surf.analyzeAs, { posHint: opts?.posHint ?? surf.pos ?? null });
+    if (base) {
+      const clitic = word.replace(DIACR, '') !== surfBare.replace(DIACR, '') ? word.replace(DIACR, '')[0] : '';
+      return {
+        ...base,
+        lemma: surf.lemma,
+        root: surf.root,
+        notes: [
+          `${clitic ? `${clitic} + ` : ''}${surf.note}`,
+          ...(base.notes ?? []),
+        ],
+      };
+    }
+  }
   // AR-SYS-01: segmentar proclíticos (ال, و, ف, ب, ل, ك) antes da análise, para
   // que وَقَالَ, فَكَانَ, والْأَرْضَ etc. analisem o conteúdo (قال, كان, الأرض)
   // em vez de manter a partícula colada no lema.
@@ -1841,11 +1908,17 @@ export function analyzeArabicWord(
   // Presente e Imperativo vocalizados no painel de gramática.
   if (/^[ء-غف-ي]{3,}$/.test(letters) && letters.length <= 6 && !word.includes('ة')) {
     const display = word.replace(DIACR, '');
+    // Oco (كان, قال, جاء): o ا é a forma de superfície do radical و/ي.
+    const r3n = (r[2] ?? '').replace(/[أإآ]/g, 'ء');
+    const rootStr =
+      wt === 'ajwaf' && r[1] === 'ا'
+        ? `${r[0]}${AJWAF_YA.has(`${r[0]}${r3n}`) ? 'ي' : 'و'}${r3n}`
+        : r.filter(Boolean).join('');
     return {
       lemma: display,
       kind: weak ? 'verb-weak' : 'verb',
       stem: display,
-      root: r.filter(Boolean).join(''),
+      root: rootStr,
       tables: verbTables(display, r[0], r[1] || r[0], r[2] || r[1] || r[0], weak, wt),
       notes: weak
         ? ['Raiz fraca/geminada: formas reais alternam (قال/يقول، مدّ/يمدّ) — acima o esquema são.']

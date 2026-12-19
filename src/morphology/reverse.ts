@@ -1,3 +1,4 @@
+import { isKnownIndonesianRoot, menForm, penForm } from './engines/ind';
 // Busca reversa: forma flexionada → lemas candidatos a verificar nas tabelas.
 // Só gera candidatos; a verificação (candidato cujas tabelas contêm a forma)
 // acontece no GrammarView via ANALYZERS. Limite ~15 candidatos por busca.
@@ -611,6 +612,32 @@ function indonesianCandidates(form: string): string[] {
     }
     if (out.length >= 15) break;
   }
+  // ERR-117/128/141: quando há raiz conhecida (minta, terima, pergi, doa), as
+  // raízes inventadas pelo corte de afixo (inta, ninta, perg, rgi, rdoa, firm)
+  // saem. A própria palavra conhecida (terang, pergi) não gera candidatos.
+  // Preferência: raiz conhecida cuja derivação regenera a palavra exata
+  // (kuberikan = ku + beri + kan; meminta = meN + minta, não *mencinta).
+  const wn = w.replace(/-/g, '');
+  const PRE_R = (c: string) => [c, menForm(c), penForm(c), `di${c}`, `ber${c}`, `be${c}`, `ter${c}`, `ku${c}`, `kau${c}`, `per${c}`, `memper${c}`, `diper${c}`, `ke${c}`, `se${c}`];
+  const SUF_R = ['', 'kan', 'i', 'an', 'lah', 'kah', 'pun', 'nya', 'ku', 'mu', 'kanlah', 'ilah', 'nyalah', 'kannya', 'inya', 'annya'];
+  const regenerates = (c: string) => PRE_R(c).some((p) => SUF_R.some((x) => p + x === wn));
+  const extra: string[] = [];
+  // raiz dentro de proclítico + sufixo (kuberikan → beri) que o corte simples não gera
+  for (const pc of ['kau', 'ku', 'di', 'ber', 'ter']) {
+    if (!wn.startsWith(pc)) continue;
+    const b = wn.slice(pc.length);
+    for (const x of SUF_R) if (x && b.endsWith(x) && b.length - x.length >= 3) extra.push(b.slice(0, -x.length));
+  }
+  const pool = [...new Set([...out, ...extra])];
+  const strong = pool.filter((c) => isKnownIndonesianRoot(c) && regenerates(c));
+  if (strong.length) return strong.slice(0, 15);
+  // Senão, a raiz restaurada tem de reaparecer na palavra (meminta ⊅ mencinta).
+  const known = out.filter(
+    (c) =>
+      isKnownIndonesianRoot(c) &&
+      (wn.includes(c) || w.includes(menForm(c)) || w.includes(penForm(c))),
+  );
+  if (known.length || isKnownIndonesianRoot(w)) return known.slice(0, 15);
   return out.slice(0, 15);
 }
 

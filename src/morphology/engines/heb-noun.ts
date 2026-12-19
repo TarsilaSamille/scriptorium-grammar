@@ -921,7 +921,6 @@ export function analyzeHebrewNoun(rawInput: string): NounAnalysis | null {
   // T4 — sufixos sobre o plural
   if (entry?.pl) {
     const plStem = stripVowels(entry.pl).replace(/ם$/, '');
-    const cplStem = entry.cpl ? stripVowels(entry.cpl) : '';
     const femPl = medial(consOf(entry.pl)).endsWith('ות');
     const forms = femPl
       ? [
@@ -936,18 +935,29 @@ export function analyzeHebrewNoun(rawInput: string): NounAnalysis | null {
           `${plStem}ֵיהֶם`,
           `${plStem}ֵיהֶן`,
         ]
-      : [
-          `${plStem}ַי`,
-          `${plStem}ֶיךָ`,
-          `${plStem}ַיִךְ`,
-          `${plStem}ָיו`,
-          `${plStem}ֶיהָ`,
-          `${plStem}ֵינוּ`,
-          `${cplStem || plStem}כֶם`,
-          `${cplStem || plStem}כֶן`,
-          `${cplStem || plStem}הֶם`,
-          `${cplStem || plStem}הֶן`,
-        ];
+      : (() => {
+          // ERR-134: o plural masculino já termina em -ִים; somar -ַי ao tema
+          // consonantal "בני" duplicava o yod (בניַי). Tema leve = plural
+          // absoluto sem -ִים (בָּנַי); tema pesado = construto sem -ֵי (בְּנֵיכֶם).
+          const light = /\u05B4?ים$/.test(entry.pl)
+            ? entry.pl.replace(/\u05B4?ים$/, '')
+            : plStem.replace(/י$/, '');
+          const heavy = entry.cpl && /\u05B5י$/.test(entry.cpl)
+            ? entry.cpl.replace(/\u05B5י$/, '')
+            : light;
+          return [
+            `${light}ַי`,
+            `${light}ֶיךָ`,
+            `${light}ַיִךְ`,
+            `${light}ָיו`,
+            `${light}ֶיהָ`,
+            `${light}ֵינוּ`,
+            `${heavy}ֵיכֶם`,
+            `${heavy}ֵיכֶן`,
+            `${heavy}ֵיהֶם`,
+            `${heavy}ֵיהֶן`,
+          ];
+        })();
     tables.push({
       caption: 'Sufixos pronominais — plural (“minhas palavras”…) ',
       head: ['pessoa', 'forma'],

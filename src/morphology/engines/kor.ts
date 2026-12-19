@@ -71,6 +71,9 @@ const romanizaPorBloco = (word: string): { bloco: string; leitura: string }[] =>
  * que o aluno precisa prever para montar a frase.
  */
 const DESINENCIAS: { sufixo: string; papel: string }[] = [
+  // ERR-125/142: 보시기에 = 보 + 시 (honorífico) + 기에 (“ao/porque”); 있나니 = 있 + 나니.
+  { sufixo: '시기에', papel: 'honorífico + -기에 (“ao…, porque…”)' },
+  { sufixo: '나니', papel: 'conectivo/declarativo bíblico (-나니)' },
   // KO-SYS-02 / KO-SYS-06: desinências bíblicas da KRV, da mais longa para a mais curta.
   { sufixo: '하였느니라', papel: 'passado honorífico bíblico (-하였느니라)' },
   { sufixo: '셨느니라', papel: 'passado honorífico bíblico (-셨느니라)' },
@@ -274,7 +277,14 @@ function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
           : vowel === 0 || vowel === 4
             ? `${appendFinalSsieut(vowel)}다`
             : `${raiz}${brightVowel ? '았다' : '었다'}`;
-  const nominal = h ? `${base}함` : `${raiz}음`;
+  // Tema terminado em vogal leva só ㅁ (보 → 봄, 가 → 감); com 받침, -음 (먹음).
+  const lastCode = raiz.charCodeAt(raiz.length - 1) - 0xac00;
+  const openSyl = lastCode >= 0 && lastCode <= 11171 && lastCode % 28 === 0;
+  const nominal = h
+    ? `${base}함`
+    : openSyl
+      ? `${raiz.slice(0, -1)}${String.fromCharCode(0xac00 + lastCode + 16)}`
+      : `${raiz}음`;
   return table(
     `Conjugação — ${raiz}다`,
     ['tempo / modo', 'forma'],
@@ -453,7 +463,6 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
     // Nome próprio.
     그리스도: { lemma: '그리스도', kind: 'proper', gloss: 'Cristo' },
     // Nome + partícula (lema da raiz, partícula separada).
-    하나님의: { lemma: '하나님', kind: 'proper', gloss: 'Deus' },
     예수께서: { lemma: '예수', kind: 'proper', gloss: 'Jesus' },
     천지를: { lemma: '천지', kind: 'noun', gloss: 'céus e terra' },
     태초에: { lemma: '태초', kind: 'noun', gloss: 'no princípio' },
@@ -461,6 +470,9 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
     기름으로: { lemma: '기름', kind: 'noun', gloss: 'óleo' },
     없으리로다: { lemma: '없다', kind: 'adjective', gloss: 'não haverá; não existirá; não faltará' },
     안에: { lemma: '안', kind: 'noun', gloss: 'dentro; interior' },
+    // ERR-142: 것 + 임 (이다 nominalizado) + 이요 (cópula conectiva).
+    것임이요: { lemma: '것', kind: 'noun', gloss: 'é que…; pois é (것 + 이다)', papel: '것 (coisa/fato) + 임 (이다 nominalizado) + 이요 (cópula, “e”)' },
+    것임이라: { lemma: '것', kind: 'noun', gloss: 'é que…; pois é (것 + 이다)', papel: '것 (coisa/fato) + 임 (이다 nominalizado) + 이라 (cópula)' },
   };
   const exc = KO_PUNCTUAL[word];
   if (exc) {
@@ -487,7 +499,8 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
   // Palavra solta que é partícula: mostrar a tabela toda, porque escolher a
   // partícula errada é o erro mais comum de quem está a começar.
   const part = soParticula(word);
-  if (part) {
+  // 보다 = “ver” (verbo) ou “do que” (partícula): com POS verbal, é o verbo.
+  if (part && !(opts?.posHint === 'verb' && word.endsWith('다') && word !== '하다' && word !== '되다')) {
     // PARTICULAS também serve de glossário para palavras cheias (하다, 있다,
     // 되다, 없다). Só as partículas de verdade recebem a classe "particle";
     // as outras continuam "Palavra (por bloco)", como no contrato Web×Mobile.
@@ -533,7 +546,7 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
 
   // Nome + partícula no fim (학교에, 책을): é sintaxe, não flexão — mostrar a
   // divisão é mais útil que classificar como verbo.
-  const KO_LEXICON = new Set(['목자', '부족', '푸르', '인도', '안에', '하나님', '예수', '성령', '말']);
+  const KO_LEXICON = new Set(['목자', '부족', '푸르', '인도', '안에', '하나님', '예수', '성령', '말', '기도']);
   const KO_SURFACE_FORMS: Record<string, string[]> = {
     목자: ['목자', '목자시니'],
     부족: ['부족', '부족함이'],
@@ -544,6 +557,8 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
     안에: ['안에'],
     하나님이: ['하나님', '하나님이'],
     말: ['말', '말이', '말은', '말을', '말로', '말에'],
+    // ERR-142: 기도 (“oração”) é uma palavra só, não 기 + partícula 도.
+    기도: ['기도', '기도하다', '기도하라', '기도하였느니라'],
   };
   // Raízes do verbete que são só o tema: o lema exibido é a forma -다.
   const KO_DICT_LEMMA: Record<string, string> = { 푸르: '푸르다', 인도: '인도하다' };
@@ -595,6 +610,30 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
       return {
         ...analise,
         notes: [`Forma flexionada de ${base}.`, ...analise.notes],
+      };
+  }
+  // ERR-125: 보시기에 = 보다 + 시 (honorífico) + 기에 — o 에 final não é partícula de lugar.
+  const sigie = word.match(/^(.+?)(?:시기에|기에)$/);
+  if (sigie && sigie[1].length >= 1 && !KO_PROPER[sigie[1]]) {
+    const base = `${sigie[1]}다`;
+    const analise = analyzeKoreanWord(base, { posHint: 'verb' });
+    if (analise)
+      return {
+        ...analise,
+        lemma: base,
+        kind: 'verb',
+        notes: [`${word} = ${sigie[1]} + ${word.slice(sigie[1].length)} (honorífico -시- + -기에 “ao/porque”) → ${base}.`, ...analise.notes],
+      };
+  }
+  // ERR-132: 영접하는/영접하신/영접하시는 (atributivo) → 영접하다.
+  const haAttr = word.match(/^(.{2,})하(?:시는|신|는|던)$/);
+  if (haAttr) {
+    const base = `${haAttr[1]}하다`;
+    const analise = analyzeKoreanWord(base);
+    if (analise)
+      return {
+        ...analise,
+        notes: [`Forma atributiva de ${base} (${word}).`, ...analise.notes],
       };
   }
   if ((word.endsWith('하고') || word.endsWith('하여')) && word.length >= 4) {
@@ -746,7 +785,7 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
     const KO_ADJ = new Set(['푸르다', '아름답다', '착하다', '좋다']);
     // M2-BUG-07: 믿다 tem paradigma como 사랑하다. Não usar /다$/ genérico:
     // substantivos como 바다 virariam verbos com conjugação inexistente.
-    const KO_VERBS_WITH_PARADIGM = new Set(['입다', '믿다']);
+    const KO_VERBS_WITH_PARADIGM = new Set(['입다', '믿다', '보다']);
     const finalKind = opts?.posHint === 'adjective' ? 'adjective' : opts?.posHint === 'verb' ? 'verb' : (KO_ADJ.has(lemmaFinal) ? 'adjective' : 'verb');
     return {
       lemma: lemmaFinal,

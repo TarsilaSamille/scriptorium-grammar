@@ -8,7 +8,8 @@ import { detectProperNoun } from './properNouns';
 import { bareKey as bareKeyOf } from '../utils/diacritics';
 import { classLabel, type WordClassId } from './wordClasses';
 import { closedClassFor } from './closedClassDetect';
-import { kindToClass } from './resolve';
+import { correctedPos, kindToClass } from './resolve';
+import { verbLemma } from './verbLemmas';
 import type { LangTab } from './adapters';
 
 export interface ReverseOption {
@@ -112,6 +113,84 @@ export function findCell(tables: FlatTable[], form: string): string | null {
 
 export type AnalyzeFn = (lemma: string, stem?: string) => NormAnalysis | null;
 
+function corpusVerbLemma(lang: string, q: string): string | undefined {
+  const map = verbLemma(lang);
+  if (!map) return undefined;
+  const nfc = q.normalize('NFC');
+  return map[nfc] ?? map[nfc.toLowerCase()] ?? map[q];
+}
+
+/** Verbo gerado por regra (não irregular/depoente/curado). */
+function isRegularVerbKind(kindId: string): boolean {
+  return kindToClass(kindId) === 'verb' && !/irregular|deponent|modal|strong|contract/.test(kindId);
+}
+
+// Verbos da 1ª conj. muito frequentes cujo tema coincide com um falso -ere.
+function hasAreTwin(st: string): boolean {
+  const map = verbLemma('la');
+  if (!map) return false;
+  // amat → amare (1ª): se a 3ª sg em -at está no corpus, o tema é da 1ª.
+  return Boolean(map[`${st}at`] || map[`${st}avit`] || map[`${st}are`]);
+}
+
+const knownLemmaCache = new Map<string, { map: object; set: Set<string> }>();
+/** true se o mapa do corpus não existe/é pequeno (sem evidência) ou conhece o lema. */
+function isKnownCorpusVerb(lang: string, lemma: string): boolean {
+  const map = verbLemma(lang);
+  if (!map) return true;
+  let entry = knownLemmaCache.get(lang);
+  if (!entry || entry.map !== map) {
+    entry = { map, set: new Set(Object.values(map).map((l) => l.normalize('NFC').toLowerCase())) };
+    knownLemmaCache.set(lang, entry);
+  }
+  if (entry.set.size < 500 || lang === 'ar' || lang === 'heb') return true;
+  const l = lemma.normalize('NFC').toLowerCase();
+  if (entry.set.has(l)) return true;
+  // Latim: o corpus guarda a 1ª sg (facio, amo); o motor, o infinitivo.
+  if (lang === 'la' && /(are|ere|ire)$/.test(l)) {
+    const st = l.slice(0, -3);
+    const has = (f: string) => entry!.set.has(f);
+    if (l.endsWith('are')) return has(`${st}o`) || has(`${st}or`);
+    if (l.endsWith('ire')) return has(`${st}io`) || has(`${st}ior`);
+    // -ere: 2ª (moneo) ou 3ª (rego/capio); "amo" é de amare, não de *amere.
+    return has(`${st}eo`) || has(`${st}io`) || (has(`${st}o`) && !hasAreTwin(st));
+  }
+  return false;
+}
+
+/** Opção única vinda do mapa forma → lema verbal do corpus, se verificável. */
+// Pretérito perfeito, mais-que-perfeito e subjuntivos idênticos em ser e ir.
+const PT_SER_IR = new Set([
+  'fui', 'foste', 'foi', 'fomos', 'fostes', 'foram', 'fora', 'foras', 'fôramos', 'fôreis',
+  'fosse', 'fosses', 'fôssemos', 'fôsseis', 'fossem', 'for', 'fores', 'formos', 'fordes', 'forem',
+]);
+
+function corpusVerbOption(
+  analyze: AnalyzeFn,
+  lang: string,
+  q: string,
+  posHint: WordClassId | null,
+): ReverseOption | null {
+  if (posHint && posHint !== 'verb') return null;
+  const fixed = correctedPos(lang, q);
+  if (fixed && !/^(VERB|AUX)$/i.test(fixed)) return null;
+  const lemma = corpusVerbLemma(lang, q);
+  if (!lemma || lemma.normalize('NFC').toLowerCase() === q.normalize('NFC').toLowerCase()) return null;
+  let a: NormAnalysis | null = null;
+  try {
+    a = analyze(lemma);
+  } catch {
+    a = null;
+  }
+  if (!a || !a.tables.length || kindToClass(a.kindId) !== 'verb') return null;
+  return {
+    lemma: a.lemma,
+    kindLabel: a.kindLabel,
+    form: findCell(a.tables, q) ?? q,
+    wordClass: 'verb',
+  };
+}
+
 /** Opções de lema para a busca (desambiguação) ou [] . */
 export function buildLemmaOptions(
   analyze: AnalyzeFn,
@@ -123,6 +202,9 @@ export function buildLemmaOptions(
 ): ReverseOption[] {
   const q = q0.trim();
   if (!q) return [];
+  // ERR-133: "xyzabc123" (letras + dígitos) não é palavra: sem opções, para a
+  // busca cair no estado "não encontrado" em vez de inventar um substantivo.
+  if (/\d/.test(q) && /\p{L}/u.test(q)) return [];
   // Trava universal: nome próprio não gera candidatos verbais (belem→belar).
   const proper = detectProperNoun(q);
   if (proper) {
@@ -145,6 +227,36 @@ export function buildLemmaOptions(
     } catch {
       /* noop */
     }
+  }
+  // QA v1.4.251 (GRAM-74, ERR-119/121/122/124/131/139/142): o mapa forma →
+  // lema verbal do corpus (verb-lemmas) é a fonte mais confiável para formas
+  // conjugadas (créa→créer, отделил→отделить, fecit→facio, なった→なる).
+  // Sem ele o reverso por sufixo inventava lemas (отделиать, nannen, 知く) e
+  // o fallback nominal fabricava plurais (étaits, creòi).
+  const corpusVerb = corpusVerbOption(analyze, lang, q, posHint ?? null);
+  if (corpusVerb) {
+    const extra: ReverseOption[] = [];
+    // ERR-130: fosse/foi/fora… são formas comuns de ser e de ir — as duas entram.
+    if (lang === 'pt' && /^(ser|ir)$/.test(corpusVerb.lemma) && PT_SER_IR.has(q.toLowerCase())) {
+      const other = corpusVerb.lemma === 'ir' ? 'ser' : 'ir';
+      let b: NormAnalysis | null = null;
+      try {
+        b = analyze(other);
+      } catch {
+        b = null;
+      }
+      if (b && b.tables.length) {
+        const both = [
+          corpusVerb,
+          { lemma: b.lemma, kindLabel: b.kindLabel, form: findCell(b.tables, q) ?? q, wordClass: 'verb' as const },
+        ];
+        // ser primeiro (uso mais frequente: “se fosse”, “foi feito”)
+        return both.sort((x, y) => Number(y.lemma === 'ser') - Number(x.lemma === 'ser'));
+      }
+    }
+    const fechada = closedClassFor(lang as LangTab, q);
+    if (fechada) extra.push({ lemma: q, kindLabel: classLabel(fechada, 'pt'), form: q, wordClass: fechada });
+    return [corpusVerb, ...extra];
   }
   // M2-BUG-01..04: quando a entrada digitada é um substantivo puro, os
   // sufixos a/e/o do es/pt/fr/it inventam verbos ("palabra"→palabrar).
@@ -229,7 +341,9 @@ export function buildLemmaOptions(
         if (!classOk(a)) continue;
         // M2-BUG-01..04: quando a palavra digitada é um substantivo puro, não
         // adicionar candidatos de irregulares que são verbos (palabra→palabrar).
-        if (directIsNoun && a && isVerbKind(a.kindId)) continue;
+        // Exceção: hit no índice de irregulares (seront→être, était→être) é
+        // evidência forte — o "substantivo" direto era só o fallback nominal.
+        if (directIsNoun && a && isVerbKind(a.kindId) && !(a.kindId === 'verb-irregular' && findCell(a.tables, q))) continue;
     if (lang === 'heb' && directIsVerb && a && kindToClass(a.kindId) === 'noun') continue;
         if (lang === 'grc' && directIsDeponent && isKnownGrcDeponent(q) && a && a.kindId !== 'verb-deponent') {
           continue;
@@ -238,6 +352,7 @@ export function buildLemmaOptions(
         // entra pela classe, para a busca direta não devolver "não identificado".
         const fechada = closedClassFor(lang as LangTab, l);
         if ((!a || !a.tables.length) && !fechada) continue;
+        if (a && isRegularVerbKind(a.kindId) && !isKnownCorpusVerb(lang, a.lemma)) continue;
         seen.add(keyOf(a?.lemma ?? l, fechada ?? undefined));
         opts.push(
           a?.tables.length
@@ -272,6 +387,9 @@ export function buildLemmaOptions(
       continue;
     }
     if (!a || !a.tables.length || seen.has(keyOf(a.lemma))) continue;
+    // ERR-123/GRAM-74: verbo regular reconstruído por sufixo (dissar, creir,
+    // estabar, llamer, dissere) só entra se o corpus conhece esse lema.
+    if (isRegularVerbKind(a.kindId) && !isKnownCorpusVerb(lang, a.lemma)) continue;
     const hit = findCell(a.tables, q);
     if (!hit) continue;
     seen.add(keyOf(a.lemma));
@@ -289,6 +407,64 @@ export function buildLemmaOptions(
     // γίνομαι é depoente: o "γίνω" regular é só candidato por sufixo.
     'grc/γίνομαι',
   ]);
+  // Alemão: forma capitalizada é substantivo — "menschen"/"kinder" como
+  // verbo fraco reconstruído são lixo (ERR-131).
+  if (lang === 'de' && /^[A-ZÄÖÜ]/.test(q) && opts.some((o) => /substantivo/i.test(o.kindLabel))) {
+    const kept = opts.filter((o) => !(o.wordClass === 'verb' || /verbo/i.test(o.kindLabel)));
+    opts.splice(0, opts.length, ...kept);
+  }
+  // Indonésio: a mesma raiz chegava duas vezes (jadi/ampun via motor e via
+  // reverso, com wordClass diferente).
+  if (lang === 'id') {
+    const seenL = new Set<string>();
+    const kept = opts.filter((o) => {
+      const k = o.lemma.toLowerCase();
+      if (seenL.has(k)) return false;
+      seenL.add(k);
+      return true;
+    });
+    opts.splice(0, opts.length, ...kept);
+  }
+  // Grego: τέκνα/δῶρον/ὄνομα/βασιλεία geravam um "τέκνος/δῶρος/ὄνομος/
+  // βασιλείος" de 2ª declinação (o -α/-ον casava com a tabela de adjetivo).
+  // Se a mesma raiz já tem lema neutro/feminino, o -ος reconstruído sai.
+  if (lang === 'grc' && opts.length > 1) {
+    const bare = (w: string) =>
+      w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const qb = bare(q);
+    const m = qb.match(/^(.+?)(ον|μα|α|η)$/);
+    const oxyOn = /όν$/.test(q.normalize('NFC'));
+    if (m && !oxyOn) {
+      const root = qb.endsWith('μα') ? qb.slice(0, -1) : m[1];
+      const hasOther = opts.some((o) => {
+        const lb = bare(o.lemma);
+        return lb.startsWith(root) && !lb.endsWith('ος');
+      });
+      if (hasOther) {
+        const kept = opts.filter((o) => {
+          const lb = bare(o.lemma);
+          return !(lb.endsWith('ος') && lb.slice(0, -2) === root);
+        });
+        if (kept.length) opts.splice(0, opts.length, ...kept);
+      }
+    }
+  }
+  // Correção explícita de POS (QA v1.4.251): a leitura nominal sintética
+  // (seront → "Substantivo", plural seronts) não entra como opção.
+  const fixedPos = correctedPos(lang, q);
+  if (fixedPos && opts.length > 1) {
+    const isVerbOpt = (o: ReverseOption) => o.wordClass === 'verb' || /verbo|verb/i.test(o.kindLabel);
+    const qnf = q.normalize('NFC');
+    const exact = opts.filter((o) => o.lemma.normalize('NFC') === qnf);
+    // Classe fechada/nome próprio (אָנֹכִי PRON, יְהוָה PROPN): a forma é o
+    // próprio lema; candidatos reversos (אנכ, אנך) são lixo de sufixo.
+    const kept = /^(PRON|PROPN|DET|ADP|CCONJ|SCONJ|PART|INTJ|NUM)$/i.test(fixedPos) && exact.length
+      ? exact
+      : /^(VERB|AUX)$/i.test(fixedPos)
+        ? opts.filter(isVerbOpt)
+        : opts.filter((o) => !isVerbOpt(o));
+    if (kept.length) opts.splice(0, opts.length, ...kept);
+  }
   const qn = q.normalize('NFC').toLowerCase();
   const isExato = (o: ReverseOption) => o.lemma.normalize('NFC').toLowerCase() === qn;
   if (EXATO_VENCE.has(`${lang}/${qn}`)) {
