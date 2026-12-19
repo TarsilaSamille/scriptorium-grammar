@@ -355,7 +355,9 @@ export const closedClassFor = (
   if (fromTag === 'verb') return null;
   // ERR-124: 地 é partícula adverbial (-地) ou o substantivo “terra”; quando o
   // verbete diz NOUN (天地, 遍地), vale o substantivo.
-  if (lang === 'zh' && fromTag === 'noun' && word.trim() === '地') return null;
+  // Sozinho, sem etiqueta de partícula, 地 é quase sempre “terra” no texto
+  // bíblico (Gn 1:1-2): o cartão abria como Partícula com glosa “terra”.
+  if (lang === 'zh' && fromTag !== 'particle' && word.trim() === '地') return null;
   // אֵת (marcador de objeto direto) é preposição, não pronome — a raiz sem
   // niqqud את colide com o pronome אתּ/את, e a etiqueta do verbete não deve
   // sobrepor a distinção pontuada.
