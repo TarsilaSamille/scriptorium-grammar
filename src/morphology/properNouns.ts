@@ -203,6 +203,10 @@ export function detectProperNoun(word: string): ProperEntry | null {
   if (hit) return hit;
   if (k.startsWith('ال') && k.length > 4) return MAP.get(k.slice(2)) ?? null;
   if (/^[وفبل]ال/.test(k) && k.length > 5) return MAP.get(k.slice(3)) ?? null;
+  // ERR-99: preposição/conjunção de uma letra colada ao nome (بموسى = "por
+  // meio de Moisés"). Sem isto, o ب saía e موسى caía no dicionário comum
+  // ("navalha").
+  if (/^[وفبلك][^ا]/.test(k) && k.length >= 4) return MAP.get(k.slice(1)) ?? null;
   return null;
 }
 

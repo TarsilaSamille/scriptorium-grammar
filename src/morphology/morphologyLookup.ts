@@ -192,12 +192,37 @@ function corpusVerbOption(
 }
 
 /** Opções de lema para a busca (desambiguação) ou [] . */
+// GRAM-73: em árabe, a forma com artigo definido (الْبَدْءِ, وَالْكَلِمَةُ,
+// بِالْ…) é sempre nominal — o artigo não se prende a verbo. O reverso por
+// raiz achava بدء e rotulava "Verbo I"; aqui a leitura verbal vira nome.
+const AR_MARKS = /[\u064B-\u0652\u0670\u0640]/g;
+function arHasArticle(q: string): boolean {
+  const bare = q.replace(AR_MARKS, '');
+  return /^(?:[وفبلك])?ال\S{2,}$/.test(bare);
+}
+
 export function buildLemmaOptions(
   analyze: AnalyzeFn,
   lang: string,
   q0: string,
   extraLemmas?: (form: string) => string[],
   /** Classe conhecida da forma digitada (ex.: verbete NOUN do dicionário). */
+  posHint?: WordClassId | null,
+): ReverseOption[] {
+  const opts = buildLemmaOptionsInner(analyze, lang, q0, extraLemmas, posHint);
+  if (lang !== 'ar' || !arHasArticle(q0.trim())) return opts;
+  return opts.map((o) =>
+    o.wordClass === 'verb' || /^Verbo/i.test(o.kindLabel)
+      ? { ...o, kindLabel: 'Substantivo', wordClass: 'noun' as WordClassId, form: q0.trim() }
+      : o,
+  );
+}
+
+function buildLemmaOptionsInner(
+  analyze: AnalyzeFn,
+  lang: string,
+  q0: string,
+  extraLemmas?: (form: string) => string[],
   posHint?: WordClassId | null,
 ): ReverseOption[] {
   const q = q0.trim();
