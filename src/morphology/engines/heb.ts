@@ -672,7 +672,17 @@ const WAYY_PREFIX: Record<string, [string, string, string, string]> = {
 };
 
 /** Passado narrativo (wayyiqtol): וַ + prefixo geminado + tema do futuro. */
+// Wayyiqtol irregular dos dois verbos mais frequentes da narrativa (QA 19/12/2026):
+// וַיְהִי (היה, ~750× no AT) e וַיֵּלֶךְ (הלך). O gerador regular produzia
+// formas truncadas (וַיִּהְיֶ, וַתִּהְיִֶי) e a de verbo forte (וַיִּהְלֹךְ).
+const WAYY_IRREGULAR: Record<string, string[]> = {
+  היה: ['וַיְהִי', 'וַתְּהִי', 'וַתִּהְיִי', 'וָאֱהִי', 'וַיִּהְיוּ', 'וַנְּהִי'],
+  הלך: ['וַיֵּלֶךְ', 'וַתֵּלֶךְ', 'וַתֵּלְכִי', 'וָאֵלֵךְ', 'וַיֵּלְכוּ', 'וַנֵּלֶךְ'],
+};
+
 function wayyiqtolRow(b: string, r3: R3): string[] {
+  const key = r3.join('').replace(/ך/g, 'כ').replace(/כ$/, 'ך');
+  if (b === 'paal' && WAYY_IRREGULAR[key]) return WAYY_IRREGULAR[key];
   const full = futStem(b, r3);
   const st = b === 'hitpael' ? full.slice(2) : full; // hitpael: o prefixo traz o próprio ת
   const [y, t, , n1] = WAYY_PREFIX[b];
@@ -681,6 +691,20 @@ function wayyiqtolRow(b: string, r3: R3): string[] {
   const npre = `וַ${n1}`;
   const aVav =
     b === 'piel' || b === 'pual' ? 'וָאֲ' : b === 'hifil' ? 'וָאַ' : b === 'hufal' ? 'וָאָ' : 'וָאֶ';
+  // ל״ה (III-he): o tema do yiqtol termina em segol (בְנֶ-). Sem isso as
+  // formas saíam truncadas (וַיִּבְנֶ) ou com duas vogais (וַתִּבְנִֶי).
+  // Singular: forma longa com ה (וַיִּבְנֶה, atestada); 2fs/plural: sem a vogal final.
+  if (r3[2] === 'ה' && /\u05B6$/.test(st)) {
+    const bare = st.replace(/\u05B6$/, '');
+    return [
+      `${vav}${st}ה`,
+      `${tpre}${st}ה`,
+      `${tpre}${bare}ִי`,
+      `${aVav}${st}ה`,
+      `${vav}${bare}וּ`,
+      `${npre}${st}ה`,
+    ];
+  }
   return [
     `${vav}${st}`,
     `${tpre}${st}`,
