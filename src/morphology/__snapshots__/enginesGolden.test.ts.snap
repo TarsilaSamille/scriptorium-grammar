@@ -126815,14 +126815,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "gloss": null,
     "kindId": "verb-weak",
     "kindLabel": "Verbo (fraco/geminado — aproximado)",
-    "lemma": "يها",
+    "lemma": "اليها",
     "notes": [
-      "ال + يها",
       "Raiz fraca/geminada: formas reais alternam (قال/يقول، مدّ/يمدّ) — acima o esquema são.",
     ],
     "tables": [
       {
-        "caption": "Passado (الماضي) — يها",
+        "caption": "Passado (الماضي) — اليها",
         "head": [
           "",
           "1ª sg",
@@ -126856,7 +126855,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "verb",
       },
       {
-        "caption": "Presente (المضارع) — يها",
+        "caption": "Presente (المضارع) — اليها",
         "head": [
           "",
           "1ª sg",
@@ -126890,7 +126889,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "verb",
       },
       {
-        "caption": "Imperativo · masdar — يها",
+        "caption": "Imperativo · masdar — اليها",
         "head": [
           "categoria",
           "forma",
@@ -126926,7 +126925,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "verb",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%D9%8A%D9%87%D8%A7#Arabic",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%D8%A7%D9%84%D9%8A%D9%87%D8%A7#Arabic",
   },
   "الْكَلِمَةُ": {
     "action": null,
@@ -127767,14 +127766,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "gloss": null,
     "kindId": "noun",
     "kindLabel": "Substantivo",
-    "lemma": "ارة",
+    "lemma": "بارة",
     "notes": [
-      "ب + ارة",
       "Casos (إعراب) marcam-se pela vogal final: ḍamma (u) = nominativo, fatha (a) = acusativo, kasra (i) = genitivo.",
     ],
     "tables": [
       {
-        "caption": "Substantivo — ارة",
+        "caption": "Substantivo — بارة",
         "head": [
           "gênero",
           "singular",
@@ -127785,9 +127783,9 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "feminino",
-            "ارة",
-            "ارتان / ارتين",
-            "ارات",
+            "بارة",
+            "بارتان / بارتين",
+            "بارات",
           ],
         ],
         "section": "Substantivo (الأسماء)",
@@ -127842,7 +127840,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "noun",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%D8%A7%D8%B1%D8%A9#Arabic",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%D8%A8%D8%A7%D8%B1%D8%A9#Arabic",
   },
   "ببعل": {
     "action": null,
@@ -128326,122 +128324,50 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "بَارّ": {
     "action": null,
-    "extra": "raiz: ا ر ر",
+    "extra": "raiz: بار",
     "gloss": null,
-    "kindId": "verb",
-    "kindLabel": "Verbo I forma (são)",
-    "lemma": "ارّ",
+    "kindId": "verb-derived",
+    "kindLabel": "Verbo derivado (II–X)",
+    "lemma": "بار",
     "notes": [
-      "ب + ارّ",
-      "Verbo geminado (مضاعف) da Forma I — raiz ا-ر-ر.",
+      "Forma II: intensivo ou causativo da I (علَّم “ensinar” ← علم “saber”).",
+      "Acima o esquema da forma; a I forma da raiz dá o sentido base.",
     ],
     "tables": [
       {
-        "caption": "Passado (الماضي) — ارّ",
-        "head": [
-          "",
-          "1ª sg",
-          "2ª sg m",
-          "2ª sg f",
-          "3ª sg m",
-          "3ª sg f",
-          "1ª pl",
-          "2ª pl m",
-          "2ª pl f",
-          "3ª pl m",
-          "3ª pl f",
-        ],
-        "note": "Verbo مُضَاعَف (geminado): radical médio e final idênticos (مُدّ، رَدّ).",
-        "rows": [
-          [
-            "ativo",
-            "اَرْرْتُ",
-            "اَرْرْتَ",
-            "اَرْرْتِ",
-            "اَرَرَ",
-            "اَرَرَتْ",
-            "اَرْرْنَا",
-            "اَرْرْتُمْ",
-            "اَرْرْتُنَّ",
-            "اَرَرُوا",
-            "اَرْرْنَ",
-          ],
-        ],
-        "section": "Verbo (تصريف الأفعال)",
-        "wordClass": "verb",
-      },
-      {
-        "caption": "Presente (المضارع) — ارّ",
-        "head": [
-          "",
-          "1ª sg",
-          "2ª sg m",
-          "2ª sg f",
-          "3ª sg m",
-          "3ª sg f",
-          "1ª pl",
-          "2ª pl m",
-          "2ª pl f",
-          "3ª pl m",
-          "3ª pl f",
-        ],
-        "note": "Presente: يَفْعُلُ com shadda no radical médio (يَمُدُّ).",
-        "rows": [
-          [
-            "ativo",
-            "أاْرُرُ",
-            "تاْرُرُ",
-            "تاْرُرُينْ",
-            "ياْرُرُ",
-            "تاْرُرُ",
-            "ناْرُرُ",
-            "تاْرُرُونْ",
-            "تاْرُرُنَ",
-            "ياْرُرُونْ",
-            "ياْرُرُنَ",
-          ],
-        ],
-        "section": "Verbo (تصريف الأفعال)",
-        "wordClass": "verb",
-      },
-      {
-        "caption": "Imperativo · masdar — ارّ",
+        "caption": "Verbo II forma (فَعَّلَ) — raiz بار",
         "head": [
           "categoria",
           "forma",
         ],
-        "note": "Verbo مُضَاعَف — radical médio = final.",
+        "note": "intensivo ou causativo da I (علَّم “ensinar” ← علم “saber”)",
         "rows": [
           [
-            "imperativo 2ª m",
-            "اِاْرَر",
+            "passado 3sg m",
+            "بَوَّرَ",
           ],
           [
-            "imperativo 2ª f",
-            "اِاْرَري",
+            "presente 3sg m",
+            "يُبَوِّرُ",
           ],
           [
-            "imperativo 2ª pl m",
-            "اِاْرَروا",
+            "imperativo 2sg m",
+            "بَوِّرْ",
           ],
           [
-            "masdar (nome verbal)",
-            "اَرْر",
+            "masdar",
+            "تَبْوِير",
           ],
           [
             "particípio ativo",
-            "اََرِر",
-          ],
-          [
-            "particípio passivo",
-            "مَاْرُر",
+            "مُبَوِّر",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
         "wordClass": "verb",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%D8%A7%D8%B1%D9%91#Arabic",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%D8%A8%D8%A7%D8%B1#Arabic",
   },
   "تقت": {
     "action": null,
@@ -130459,14 +130385,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "gloss": null,
     "kindId": "verb",
     "kindLabel": "Verbo I forma (são)",
-    "lemma": "علت",
+    "lemma": "فعلت",
     "notes": [
-      "ف + علت",
       "Verbo I forma, raiz sã (فَعَلَ / يَفْعُلُ).",
     ],
     "tables": [
       {
-        "caption": "Passado (الماضي) — علت",
+        "caption": "Passado (الماضي) — فعلت",
         "head": [
           "",
           "1ª sg",
@@ -130500,7 +130425,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "verb",
       },
       {
-        "caption": "Presente (المضارع) — علت",
+        "caption": "Presente (المضارع) — فعلت",
         "head": [
           "",
           "1ª sg",
@@ -130534,7 +130459,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "verb",
       },
       {
-        "caption": "Imperativo · masdar — علت",
+        "caption": "Imperativo · masdar — فعلت",
         "head": [
           "categoria",
           "forma",
@@ -130574,7 +130499,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "verb",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%D8%B9%D9%84%D8%AA#Arabic",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%D9%81%D8%B9%D9%84%D8%AA#Arabic",
   },
   "فقال": {
     "action": null,
@@ -145739,39 +145664,137 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "adjective",
-    "kindLabel": "Adjetivo",
+    "kindId": "base",
+    "kindLabel": "Kata dasar (raiz)",
     "lemma": "benda",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — benda",
+        "caption": "Vozes e afixos — benda",
         "head": [
-          "grau",
+          "voz",
           "forma",
         ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
+        "note": "meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.",
         "rows": [
           [
-            "positivo",
+            "ativa",
+            "membenda",
+          ],
+          [
+            "ativa + -kan",
+            "membendakan",
+          ],
+          [
+            "ativa + -i",
+            "membendai",
+          ],
+          [
+            "passiva",
+            "dibenda",
+          ],
+          [
+            "passiva + -kan",
+            "dibendakan",
+          ],
+          [
+            "passiva + -i",
+            "dibendai",
+          ],
+          [
+            "acidental (ter-)",
+            "terbenda",
+          ],
+          [
+            "intransitiva (ber-)",
+            "berbenda",
+          ],
+          [
+            "forma com per-",
+            "perbenda",
+          ],
+          [
+            "causativa (memper-)",
+            "memperbenda",
+          ],
+          [
+            "imperativo",
+            "bendalah",
+          ],
+          [
+            "proclítico ku- (eu)",
+            "kubenda",
+          ],
+          [
+            "proclítico kau- (tu)",
+            "kaubenda",
+          ],
+          [
+            "ku- + -kan (eu)",
+            "kubendakan",
+          ],
+          [
+            "kau- + -kan (tu)",
+            "kaubendakan",
+          ],
+          [
+            "nominalização (peN-)",
+            "pembenda",
+          ],
+          [
+            "nominalização + -an",
+            "pembendaan",
+          ],
+          [
+            "abstrato (ke-…-an)",
+            "kebendaan",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Substantivo — benda",
+        "head": [
+          "número",
+          "forma",
+        ],
+        "note": "Plural por reduplicação plena (buku-buku = livros).",
+        "rows": [
+          [
+            "singular",
             "benda",
           ],
           [
-            "comparativo",
-            "lebih benda",
-          ],
-          [
-            "superlativo",
-            "paling benda",
-          ],
-          [
-            "superlativo (ter-)",
-            "terbenda",
+            "plural",
+            "benda-benda",
           ],
         ],
-        "section": "Adjetivo",
+        "section": "Substantivo",
+      },
+      {
+        "caption": "Possessivos — benda",
+        "head": [
+          "possessivo",
+          "forma",
+        ],
+        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
+        "rows": [
+          [
+            "1ª sg",
+            "bendaku",
+          ],
+          [
+            "2ª sg",
+            "bendamu",
+          ],
+          [
+            "3ª",
+            "bendanya",
+          ],
+        ],
+        "section": "Substantivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/benda#Indonesian",
@@ -145946,39 +145969,137 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "adjective",
-    "kindLabel": "Adjetivo",
+    "kindId": "base",
+    "kindLabel": "Kata dasar (raiz)",
     "lemma": "bentuk",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — bentuk",
+        "caption": "Vozes e afixos — bentuk",
         "head": [
-          "grau",
+          "voz",
           "forma",
         ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
+        "note": "meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.",
         "rows": [
           [
-            "positivo",
+            "ativa",
+            "membentuk",
+          ],
+          [
+            "ativa + -kan",
+            "membentukkan",
+          ],
+          [
+            "ativa + -i",
+            "membentuki",
+          ],
+          [
+            "passiva",
+            "dibentuk",
+          ],
+          [
+            "passiva + -kan",
+            "dibentukkan",
+          ],
+          [
+            "passiva + -i",
+            "dibentuki",
+          ],
+          [
+            "acidental (ter-)",
+            "terbentuk",
+          ],
+          [
+            "intransitiva (ber-)",
+            "berbentuk",
+          ],
+          [
+            "forma com per-",
+            "perbentuk",
+          ],
+          [
+            "causativa (memper-)",
+            "memperbentuk",
+          ],
+          [
+            "imperativo",
+            "bentuklah",
+          ],
+          [
+            "proclítico ku- (eu)",
+            "kubentuk",
+          ],
+          [
+            "proclítico kau- (tu)",
+            "kaubentuk",
+          ],
+          [
+            "ku- + -kan (eu)",
+            "kubentukkan",
+          ],
+          [
+            "kau- + -kan (tu)",
+            "kaubentukkan",
+          ],
+          [
+            "nominalização (peN-)",
+            "pembentuk",
+          ],
+          [
+            "nominalização + -an",
+            "pembentukan",
+          ],
+          [
+            "abstrato (ke-…-an)",
+            "kebentukan",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Substantivo — bentuk",
+        "head": [
+          "número",
+          "forma",
+        ],
+        "note": "Plural por reduplicação plena (buku-buku = livros).",
+        "rows": [
+          [
+            "singular",
             "bentuk",
           ],
           [
-            "comparativo",
-            "lebih bentuk",
-          ],
-          [
-            "superlativo",
-            "paling bentuk",
-          ],
-          [
-            "superlativo (ter-)",
-            "terbentuk",
+            "plural",
+            "bentuk-bentuk",
           ],
         ],
-        "section": "Adjetivo",
+        "section": "Substantivo",
+      },
+      {
+        "caption": "Possessivos — bentuk",
+        "head": [
+          "possessivo",
+          "forma",
+        ],
+        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
+        "rows": [
+          [
+            "1ª sg",
+            "bentukku",
+          ],
+          [
+            "2ª sg",
+            "bentukmu",
+          ],
+          [
+            "3ª",
+            "bentuknya",
+          ],
+        ],
+        "section": "Substantivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/bentuk#Indonesian",
@@ -146635,39 +146756,129 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "adjective",
-    "kindLabel": "Adjetivo",
+    "kindId": "base",
+    "kindLabel": "Kata dasar (raiz)",
     "lemma": "biji",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — biji",
+        "caption": "Vozes e afixos — biji",
         "head": [
-          "grau",
+          "voz",
           "forma",
         ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
+        "note": "meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.",
         "rows": [
           [
-            "positivo",
+            "ativa",
+            "membiji",
+          ],
+          [
+            "ativa + -kan",
+            "membijikan",
+          ],
+          [
+            "passiva",
+            "dibiji",
+          ],
+          [
+            "passiva + -kan",
+            "dibijikan",
+          ],
+          [
+            "acidental (ter-)",
+            "terbiji",
+          ],
+          [
+            "intransitiva (ber-)",
+            "berbiji",
+          ],
+          [
+            "forma com per-",
+            "perbiji",
+          ],
+          [
+            "causativa (memper-)",
+            "memperbiji",
+          ],
+          [
+            "imperativo",
+            "bijilah",
+          ],
+          [
+            "proclítico ku- (eu)",
+            "kubiji",
+          ],
+          [
+            "proclítico kau- (tu)",
+            "kaubiji",
+          ],
+          [
+            "ku- + -kan (eu)",
+            "kubijikan",
+          ],
+          [
+            "kau- + -kan (tu)",
+            "kaubijikan",
+          ],
+          [
+            "nominalização (peN-)",
+            "pembiji",
+          ],
+          [
+            "nominalização + -an",
+            "pembijian",
+          ],
+          [
+            "abstrato (ke-…-an)",
+            "kebijian",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Substantivo — biji",
+        "head": [
+          "número",
+          "forma",
+        ],
+        "note": "Plural por reduplicação plena (buku-buku = livros).",
+        "rows": [
+          [
+            "singular",
             "biji",
           ],
           [
-            "comparativo",
-            "lebih biji",
-          ],
-          [
-            "superlativo",
-            "paling biji",
-          ],
-          [
-            "superlativo (ter-)",
-            "terbiji",
+            "plural",
+            "biji-biji",
           ],
         ],
-        "section": "Adjetivo",
+        "section": "Substantivo",
+      },
+      {
+        "caption": "Possessivos — biji",
+        "head": [
+          "possessivo",
+          "forma",
+        ],
+        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
+        "rows": [
+          [
+            "1ª sg",
+            "bijiku",
+          ],
+          [
+            "2ª sg",
+            "bijimu",
+          ],
+          [
+            "3ª",
+            "bijinya",
+          ],
+        ],
+        "section": "Substantivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/biji#Indonesian",
@@ -146676,39 +146887,137 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "adjective",
-    "kindLabel": "Adjetivo",
+    "kindId": "base",
+    "kindLabel": "Kata dasar (raiz)",
     "lemma": "buah",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — buah",
+        "caption": "Vozes e afixos — buah",
         "head": [
-          "grau",
+          "voz",
           "forma",
         ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
+        "note": "meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.",
         "rows": [
           [
-            "positivo",
+            "ativa",
+            "membuah",
+          ],
+          [
+            "ativa + -kan",
+            "membuahkan",
+          ],
+          [
+            "ativa + -i",
+            "membuahi",
+          ],
+          [
+            "passiva",
+            "dibuah",
+          ],
+          [
+            "passiva + -kan",
+            "dibuahkan",
+          ],
+          [
+            "passiva + -i",
+            "dibuahi",
+          ],
+          [
+            "acidental (ter-)",
+            "terbuah",
+          ],
+          [
+            "intransitiva (ber-)",
+            "berbuah",
+          ],
+          [
+            "forma com per-",
+            "perbuah",
+          ],
+          [
+            "causativa (memper-)",
+            "memperbuah",
+          ],
+          [
+            "imperativo",
+            "buahlah",
+          ],
+          [
+            "proclítico ku- (eu)",
+            "kubuah",
+          ],
+          [
+            "proclítico kau- (tu)",
+            "kaubuah",
+          ],
+          [
+            "ku- + -kan (eu)",
+            "kubuahkan",
+          ],
+          [
+            "kau- + -kan (tu)",
+            "kaubuahkan",
+          ],
+          [
+            "nominalização (peN-)",
+            "pembuah",
+          ],
+          [
+            "nominalização + -an",
+            "pembuahan",
+          ],
+          [
+            "abstrato (ke-…-an)",
+            "kebuahan",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Substantivo — buah",
+        "head": [
+          "número",
+          "forma",
+        ],
+        "note": "Plural por reduplicação plena (buku-buku = livros).",
+        "rows": [
+          [
+            "singular",
             "buah",
           ],
           [
-            "comparativo",
-            "lebih buah",
-          ],
-          [
-            "superlativo",
-            "paling buah",
-          ],
-          [
-            "superlativo (ter-)",
-            "terbuah",
+            "plural",
+            "buah-buah",
           ],
         ],
-        "section": "Adjetivo",
+        "section": "Substantivo",
+      },
+      {
+        "caption": "Possessivos — buah",
+        "head": [
+          "possessivo",
+          "forma",
+        ],
+        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
+        "rows": [
+          [
+            "1ª sg",
+            "buahku",
+          ],
+          [
+            "2ª sg",
+            "buahmu",
+          ],
+          [
+            "3ª",
+            "buahnya",
+          ],
+        ],
+        "section": "Substantivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/buah#Indonesian",
@@ -148570,39 +148879,137 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "adjective",
-    "kindLabel": "Adjetivo",
+    "kindId": "base",
+    "kindLabel": "Kata dasar (raiz)",
     "lemma": "hasil",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — hasil",
+        "caption": "Vozes e afixos — hasil",
         "head": [
-          "grau",
+          "voz",
           "forma",
         ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
+        "note": "meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.",
         "rows": [
           [
-            "positivo",
+            "ativa",
+            "menghasil",
+          ],
+          [
+            "ativa + -kan",
+            "menghasilkan",
+          ],
+          [
+            "ativa + -i",
+            "menghasili",
+          ],
+          [
+            "passiva",
+            "dihasil",
+          ],
+          [
+            "passiva + -kan",
+            "dihasilkan",
+          ],
+          [
+            "passiva + -i",
+            "dihasili",
+          ],
+          [
+            "acidental (ter-)",
+            "terhasil",
+          ],
+          [
+            "intransitiva (ber-)",
+            "berhasil",
+          ],
+          [
+            "forma com per-",
+            "perhasil",
+          ],
+          [
+            "causativa (memper-)",
+            "memperhasil",
+          ],
+          [
+            "imperativo",
+            "hasillah",
+          ],
+          [
+            "proclítico ku- (eu)",
+            "kuhasil",
+          ],
+          [
+            "proclítico kau- (tu)",
+            "kauhasil",
+          ],
+          [
+            "ku- + -kan (eu)",
+            "kuhasilkan",
+          ],
+          [
+            "kau- + -kan (tu)",
+            "kauhasilkan",
+          ],
+          [
+            "nominalização (peN-)",
+            "penghasil",
+          ],
+          [
+            "nominalização + -an",
+            "penghasilan",
+          ],
+          [
+            "abstrato (ke-…-an)",
+            "kehasilan",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Substantivo — hasil",
+        "head": [
+          "número",
+          "forma",
+        ],
+        "note": "Plural por reduplicação plena (buku-buku = livros).",
+        "rows": [
+          [
+            "singular",
             "hasil",
           ],
           [
-            "comparativo",
-            "lebih hasil",
-          ],
-          [
-            "superlativo",
-            "paling hasil",
-          ],
-          [
-            "superlativo (ter-)",
-            "terhasil",
+            "plural",
+            "hasil-hasil",
           ],
         ],
-        "section": "Adjetivo",
+        "section": "Substantivo",
+      },
+      {
+        "caption": "Possessivos — hasil",
+        "head": [
+          "possessivo",
+          "forma",
+        ],
+        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
+        "rows": [
+          [
+            "1ª sg",
+            "hasilku",
+          ],
+          [
+            "2ª sg",
+            "hasilmu",
+          ],
+          [
+            "3ª",
+            "hasilnya",
+          ],
+        ],
+        "section": "Substantivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/hasil#Indonesian",
@@ -148925,39 +149332,137 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "adjective",
-    "kindLabel": "Adjetivo",
+    "kindId": "base",
+    "kindLabel": "Kata dasar (raiz)",
     "lemma": "jenis",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — jenis",
+        "caption": "Vozes e afixos — jenis",
         "head": [
-          "grau",
+          "voz",
           "forma",
         ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
+        "note": "meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.",
         "rows": [
           [
-            "positivo",
+            "ativa",
+            "menjenis",
+          ],
+          [
+            "ativa + -kan",
+            "menjeniskan",
+          ],
+          [
+            "ativa + -i",
+            "menjenisi",
+          ],
+          [
+            "passiva",
+            "dijenis",
+          ],
+          [
+            "passiva + -kan",
+            "dijeniskan",
+          ],
+          [
+            "passiva + -i",
+            "dijenisi",
+          ],
+          [
+            "acidental (ter-)",
+            "terjenis",
+          ],
+          [
+            "intransitiva (ber-)",
+            "berjenis",
+          ],
+          [
+            "forma com per-",
+            "perjenis",
+          ],
+          [
+            "causativa (memper-)",
+            "memperjenis",
+          ],
+          [
+            "imperativo",
+            "jenislah",
+          ],
+          [
+            "proclítico ku- (eu)",
+            "kujenis",
+          ],
+          [
+            "proclítico kau- (tu)",
+            "kaujenis",
+          ],
+          [
+            "ku- + -kan (eu)",
+            "kujeniskan",
+          ],
+          [
+            "kau- + -kan (tu)",
+            "kaujeniskan",
+          ],
+          [
+            "nominalização (peN-)",
+            "penjenis",
+          ],
+          [
+            "nominalização + -an",
+            "penjenisan",
+          ],
+          [
+            "abstrato (ke-…-an)",
+            "kejenisan",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Substantivo — jenis",
+        "head": [
+          "número",
+          "forma",
+        ],
+        "note": "Plural por reduplicação plena (buku-buku = livros).",
+        "rows": [
+          [
+            "singular",
             "jenis",
           ],
           [
-            "comparativo",
-            "lebih jenis",
-          ],
-          [
-            "superlativo",
-            "paling jenis",
-          ],
-          [
-            "superlativo (ter-)",
-            "terjenis",
+            "plural",
+            "jenis-jenis",
           ],
         ],
-        "section": "Adjetivo",
+        "section": "Substantivo",
+      },
+      {
+        "caption": "Possessivos — jenis",
+        "head": [
+          "possessivo",
+          "forma",
+        ],
+        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
+        "rows": [
+          [
+            "1ª sg",
+            "jenisku",
+          ],
+          [
+            "2ª sg",
+            "jenismu",
+          ],
+          [
+            "3ª",
+            "jenisnya",
+          ],
+        ],
+        "section": "Substantivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/jenis#Indonesian",
@@ -148966,39 +149471,137 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "adjective",
-    "kindLabel": "Adjetivo",
+    "kindId": "base",
+    "kindLabel": "Kata dasar (raiz)",
     "lemma": "kedua",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — kedua",
+        "caption": "Vozes e afixos — kedua",
         "head": [
-          "grau",
+          "voz",
           "forma",
         ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
+        "note": "meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.",
         "rows": [
           [
-            "positivo",
+            "ativa",
+            "mengedua",
+          ],
+          [
+            "ativa + -kan",
+            "mengeduakan",
+          ],
+          [
+            "ativa + -i",
+            "mengeduai",
+          ],
+          [
+            "passiva",
+            "dikedua",
+          ],
+          [
+            "passiva + -kan",
+            "dikeduakan",
+          ],
+          [
+            "passiva + -i",
+            "dikeduai",
+          ],
+          [
+            "acidental (ter-)",
+            "terkedua",
+          ],
+          [
+            "intransitiva (ber-)",
+            "berkedua",
+          ],
+          [
+            "forma com per-",
+            "perkedua",
+          ],
+          [
+            "causativa (memper-)",
+            "memperkedua",
+          ],
+          [
+            "imperativo",
+            "kedualah",
+          ],
+          [
+            "proclítico ku- (eu)",
+            "kukedua",
+          ],
+          [
+            "proclítico kau- (tu)",
+            "kaukedua",
+          ],
+          [
+            "ku- + -kan (eu)",
+            "kukeduakan",
+          ],
+          [
+            "kau- + -kan (tu)",
+            "kaukeduakan",
+          ],
+          [
+            "nominalização (peN-)",
+            "pengedua",
+          ],
+          [
+            "nominalização + -an",
+            "pengeduaan",
+          ],
+          [
+            "abstrato (ke-…-an)",
+            "kekeduaan",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Substantivo — kedua",
+        "head": [
+          "número",
+          "forma",
+        ],
+        "note": "Plural por reduplicação plena (buku-buku = livros).",
+        "rows": [
+          [
+            "singular",
             "kedua",
           ],
           [
-            "comparativo",
-            "lebih kedua",
-          ],
-          [
-            "superlativo",
-            "paling kedua",
-          ],
-          [
-            "superlativo (ter-)",
-            "terkedua",
+            "plural",
+            "kedua-kedua",
           ],
         ],
-        "section": "Adjetivo",
+        "section": "Substantivo",
+      },
+      {
+        "caption": "Possessivos — kedua",
+        "head": [
+          "possessivo",
+          "forma",
+        ],
+        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
+        "rows": [
+          [
+            "1ª sg",
+            "keduaku",
+          ],
+          [
+            "2ª sg",
+            "keduamu",
+          ],
+          [
+            "3ª",
+            "keduanya",
+          ],
+        ],
+        "section": "Substantivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/kedua#Indonesian",
@@ -149114,39 +149717,137 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "adjective",
-    "kindLabel": "Adjetivo",
+    "kindId": "base",
+    "kindLabel": "Kata dasar (raiz)",
     "lemma": "ketiga",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — ketiga",
+        "caption": "Vozes e afixos — ketiga",
         "head": [
-          "grau",
+          "voz",
           "forma",
         ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
+        "note": "meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.",
         "rows": [
           [
-            "positivo",
+            "ativa",
+            "mengetiga",
+          ],
+          [
+            "ativa + -kan",
+            "mengetigakan",
+          ],
+          [
+            "ativa + -i",
+            "mengetigai",
+          ],
+          [
+            "passiva",
+            "diketiga",
+          ],
+          [
+            "passiva + -kan",
+            "diketigakan",
+          ],
+          [
+            "passiva + -i",
+            "diketigai",
+          ],
+          [
+            "acidental (ter-)",
+            "terketiga",
+          ],
+          [
+            "intransitiva (ber-)",
+            "berketiga",
+          ],
+          [
+            "forma com per-",
+            "perketiga",
+          ],
+          [
+            "causativa (memper-)",
+            "memperketiga",
+          ],
+          [
+            "imperativo",
+            "ketigalah",
+          ],
+          [
+            "proclítico ku- (eu)",
+            "kuketiga",
+          ],
+          [
+            "proclítico kau- (tu)",
+            "kauketiga",
+          ],
+          [
+            "ku- + -kan (eu)",
+            "kuketigakan",
+          ],
+          [
+            "kau- + -kan (tu)",
+            "kauketigakan",
+          ],
+          [
+            "nominalização (peN-)",
+            "pengetiga",
+          ],
+          [
+            "nominalização + -an",
+            "pengetigaan",
+          ],
+          [
+            "abstrato (ke-…-an)",
+            "keketigaan",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Substantivo — ketiga",
+        "head": [
+          "número",
+          "forma",
+        ],
+        "note": "Plural por reduplicação plena (buku-buku = livros).",
+        "rows": [
+          [
+            "singular",
             "ketiga",
           ],
           [
-            "comparativo",
-            "lebih ketiga",
-          ],
-          [
-            "superlativo",
-            "paling ketiga",
-          ],
-          [
-            "superlativo (ter-)",
-            "terketiga",
+            "plural",
+            "ketiga-ketiga",
           ],
         ],
-        "section": "Adjetivo",
+        "section": "Substantivo",
+      },
+      {
+        "caption": "Possessivos — ketiga",
+        "head": [
+          "possessivo",
+          "forma",
+        ],
+        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
+        "rows": [
+          [
+            "1ª sg",
+            "ketigaku",
+          ],
+          [
+            "2ª sg",
+            "ketigamu",
+          ],
+          [
+            "3ª",
+            "ketiganya",
+          ],
+        ],
+        "section": "Substantivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/ketiga#Indonesian",
@@ -149477,39 +150178,137 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "adjective",
-    "kindLabel": "Adjetivo",
+    "kindId": "base",
+    "kindLabel": "Kata dasar (raiz)",
     "lemma": "laut",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — laut",
+        "caption": "Vozes e afixos — laut",
         "head": [
-          "grau",
+          "voz",
           "forma",
         ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
+        "note": "meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.",
         "rows": [
           [
-            "positivo",
+            "ativa",
+            "melaut",
+          ],
+          [
+            "ativa + -kan",
+            "melautkan",
+          ],
+          [
+            "ativa + -i",
+            "melauti",
+          ],
+          [
+            "passiva",
+            "dilaut",
+          ],
+          [
+            "passiva + -kan",
+            "dilautkan",
+          ],
+          [
+            "passiva + -i",
+            "dilauti",
+          ],
+          [
+            "acidental (ter-)",
+            "terlaut",
+          ],
+          [
+            "intransitiva (ber-)",
+            "berlaut",
+          ],
+          [
+            "forma com per-",
+            "perlaut",
+          ],
+          [
+            "causativa (memper-)",
+            "memperlaut",
+          ],
+          [
+            "imperativo",
+            "lautlah",
+          ],
+          [
+            "proclítico ku- (eu)",
+            "kulaut",
+          ],
+          [
+            "proclítico kau- (tu)",
+            "kaulaut",
+          ],
+          [
+            "ku- + -kan (eu)",
+            "kulautkan",
+          ],
+          [
+            "kau- + -kan (tu)",
+            "kaulautkan",
+          ],
+          [
+            "nominalização (peN-)",
+            "pelaut",
+          ],
+          [
+            "nominalização + -an",
+            "pelautan",
+          ],
+          [
+            "abstrato (ke-…-an)",
+            "kelautan",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Substantivo — laut",
+        "head": [
+          "número",
+          "forma",
+        ],
+        "note": "Plural por reduplicação plena (buku-buku = livros).",
+        "rows": [
+          [
+            "singular",
             "laut",
           ],
           [
-            "comparativo",
-            "lebih laut",
-          ],
-          [
-            "superlativo",
-            "paling laut",
-          ],
-          [
-            "superlativo (ter-)",
-            "terlaut",
+            "plural",
+            "laut-laut",
           ],
         ],
-        "section": "Adjetivo",
+        "section": "Substantivo",
+      },
+      {
+        "caption": "Possessivos — laut",
+        "head": [
+          "possessivo",
+          "forma",
+        ],
+        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
+        "rows": [
+          [
+            "1ª sg",
+            "lautku",
+          ],
+          [
+            "2ª sg",
+            "lautmu",
+          ],
+          [
+            "3ª",
+            "lautnya",
+          ],
+        ],
+        "section": "Substantivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/laut#Indonesian",
@@ -149956,39 +150755,137 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "adjective",
-    "kindLabel": "Adjetivo",
+    "kindId": "base",
+    "kindLabel": "Kata dasar (raiz)",
     "lemma": "masa",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — masa",
+        "caption": "Vozes e afixos — masa",
         "head": [
-          "grau",
+          "voz",
           "forma",
         ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
+        "note": "meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.",
         "rows": [
           [
-            "positivo",
+            "ativa",
+            "memasa",
+          ],
+          [
+            "ativa + -kan",
+            "memasakan",
+          ],
+          [
+            "ativa + -i",
+            "memasai",
+          ],
+          [
+            "passiva",
+            "dimasa",
+          ],
+          [
+            "passiva + -kan",
+            "dimasakan",
+          ],
+          [
+            "passiva + -i",
+            "dimasai",
+          ],
+          [
+            "acidental (ter-)",
+            "termasa",
+          ],
+          [
+            "intransitiva (ber-)",
+            "bermasa",
+          ],
+          [
+            "forma com per-",
+            "permasa",
+          ],
+          [
+            "causativa (memper-)",
+            "mempermasa",
+          ],
+          [
+            "imperativo",
+            "masalah",
+          ],
+          [
+            "proclítico ku- (eu)",
+            "kumasa",
+          ],
+          [
+            "proclítico kau- (tu)",
+            "kaumasa",
+          ],
+          [
+            "ku- + -kan (eu)",
+            "kumasakan",
+          ],
+          [
+            "kau- + -kan (tu)",
+            "kaumasakan",
+          ],
+          [
+            "nominalização (peN-)",
+            "pemasa",
+          ],
+          [
+            "nominalização + -an",
+            "pemasaan",
+          ],
+          [
+            "abstrato (ke-…-an)",
+            "kemasaan",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Substantivo — masa",
+        "head": [
+          "número",
+          "forma",
+        ],
+        "note": "Plural por reduplicação plena (buku-buku = livros).",
+        "rows": [
+          [
+            "singular",
             "masa",
           ],
           [
-            "comparativo",
-            "lebih masa",
-          ],
-          [
-            "superlativo",
-            "paling masa",
-          ],
-          [
-            "superlativo (ter-)",
-            "termasa",
+            "plural",
+            "masa-masa",
           ],
         ],
-        "section": "Adjetivo",
+        "section": "Substantivo",
+      },
+      {
+        "caption": "Possessivos — masa",
+        "head": [
+          "possessivo",
+          "forma",
+        ],
+        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
+        "rows": [
+          [
+            "1ª sg",
+            "masaku",
+          ],
+          [
+            "2ª sg",
+            "masamu",
+          ],
+          [
+            "3ª",
+            "masanya",
+          ],
+        ],
+        "section": "Substantivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/masa#Indonesian",
@@ -152775,39 +153672,129 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "adjective",
-    "kindLabel": "Adjetivo",
+    "kindId": "base",
+    "kindLabel": "Kata dasar (raiz)",
     "lemma": "pagi",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — pagi",
+        "caption": "Vozes e afixos — pagi",
         "head": [
-          "grau",
+          "voz",
           "forma",
         ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
+        "note": "meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.",
         "rows": [
           [
-            "positivo",
+            "ativa",
+            "memagi",
+          ],
+          [
+            "ativa + -kan",
+            "memagikan",
+          ],
+          [
+            "passiva",
+            "dipagi",
+          ],
+          [
+            "passiva + -kan",
+            "dipagikan",
+          ],
+          [
+            "acidental (ter-)",
+            "terpagi",
+          ],
+          [
+            "intransitiva (ber-)",
+            "berpagi",
+          ],
+          [
+            "forma com per-",
+            "perpagi",
+          ],
+          [
+            "causativa (memper-)",
+            "memperpagi",
+          ],
+          [
+            "imperativo",
+            "pagilah",
+          ],
+          [
+            "proclítico ku- (eu)",
+            "kupagi",
+          ],
+          [
+            "proclítico kau- (tu)",
+            "kaupagi",
+          ],
+          [
+            "ku- + -kan (eu)",
+            "kupagikan",
+          ],
+          [
+            "kau- + -kan (tu)",
+            "kaupagikan",
+          ],
+          [
+            "nominalização (peN-)",
+            "pemagi",
+          ],
+          [
+            "nominalização + -an",
+            "pemagian",
+          ],
+          [
+            "abstrato (ke-…-an)",
+            "kepagian",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Substantivo — pagi",
+        "head": [
+          "número",
+          "forma",
+        ],
+        "note": "Plural por reduplicação plena (buku-buku = livros).",
+        "rows": [
+          [
+            "singular",
             "pagi",
           ],
           [
-            "comparativo",
-            "lebih pagi",
-          ],
-          [
-            "superlativo",
-            "paling pagi",
-          ],
-          [
-            "superlativo (ter-)",
-            "terpagi",
+            "plural",
+            "pagi-pagi",
           ],
         ],
-        "section": "Adjetivo",
+        "section": "Substantivo",
+      },
+      {
+        "caption": "Possessivos — pagi",
+        "head": [
+          "possessivo",
+          "forma",
+        ],
+        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
+        "rows": [
+          [
+            "1ª sg",
+            "pagiku",
+          ],
+          [
+            "2ª sg",
+            "pagimu",
+          ],
+          [
+            "3ª",
+            "paginya",
+          ],
+        ],
+        "section": "Substantivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/pagi#Indonesian",
@@ -152901,39 +153888,137 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "adjective",
-    "kindLabel": "Adjetivo",
+    "kindId": "base",
+    "kindLabel": "Kata dasar (raiz)",
     "lemma": "pertama",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — pertama",
+        "caption": "Vozes e afixos — pertama",
         "head": [
-          "grau",
+          "voz",
           "forma",
         ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
+        "note": "meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.",
         "rows": [
           [
-            "positivo",
+            "ativa",
+            "memertama",
+          ],
+          [
+            "ativa + -kan",
+            "memertamakan",
+          ],
+          [
+            "ativa + -i",
+            "memertamai",
+          ],
+          [
+            "passiva",
+            "dipertama",
+          ],
+          [
+            "passiva + -kan",
+            "dipertamakan",
+          ],
+          [
+            "passiva + -i",
+            "dipertamai",
+          ],
+          [
+            "acidental (ter-)",
+            "terpertama",
+          ],
+          [
+            "intransitiva (ber-)",
+            "berpertama",
+          ],
+          [
+            "forma com per-",
+            "perpertama",
+          ],
+          [
+            "causativa (memper-)",
+            "memperpertama",
+          ],
+          [
+            "imperativo",
+            "pertamalah",
+          ],
+          [
+            "proclítico ku- (eu)",
+            "kupertama",
+          ],
+          [
+            "proclítico kau- (tu)",
+            "kaupertama",
+          ],
+          [
+            "ku- + -kan (eu)",
+            "kupertamakan",
+          ],
+          [
+            "kau- + -kan (tu)",
+            "kaupertamakan",
+          ],
+          [
+            "nominalização (peN-)",
+            "pemertama",
+          ],
+          [
+            "nominalização + -an",
+            "pemertamaan",
+          ],
+          [
+            "abstrato (ke-…-an)",
+            "kepertamaan",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Substantivo — pertama",
+        "head": [
+          "número",
+          "forma",
+        ],
+        "note": "Plural por reduplicação plena (buku-buku = livros).",
+        "rows": [
+          [
+            "singular",
             "pertama",
           ],
           [
-            "comparativo",
-            "lebih pertama",
-          ],
-          [
-            "superlativo",
-            "paling pertama",
-          ],
-          [
-            "superlativo (ter-)",
-            "terpertama",
+            "plural",
+            "pertama-pertama",
           ],
         ],
-        "section": "Adjetivo",
+        "section": "Substantivo",
+      },
+      {
+        "caption": "Possessivos — pertama",
+        "head": [
+          "possessivo",
+          "forma",
+        ],
+        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
+        "rows": [
+          [
+            "1ª sg",
+            "pertamaku",
+          ],
+          [
+            "2ª sg",
+            "pertamamu",
+          ],
+          [
+            "3ª",
+            "pertamanya",
+          ],
+        ],
+        "section": "Substantivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/pertama#Indonesian",
@@ -152942,39 +154027,137 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "adjective",
-    "kindLabel": "Adjetivo",
+    "kindId": "base",
+    "kindLabel": "Kata dasar (raiz)",
     "lemma": "petang",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — petang",
+        "caption": "Vozes e afixos — petang",
         "head": [
-          "grau",
+          "voz",
           "forma",
         ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
+        "note": "meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.",
         "rows": [
           [
-            "positivo",
+            "ativa",
+            "memetang",
+          ],
+          [
+            "ativa + -kan",
+            "memetangkan",
+          ],
+          [
+            "ativa + -i",
+            "memetangi",
+          ],
+          [
+            "passiva",
+            "dipetang",
+          ],
+          [
+            "passiva + -kan",
+            "dipetangkan",
+          ],
+          [
+            "passiva + -i",
+            "dipetangi",
+          ],
+          [
+            "acidental (ter-)",
+            "terpetang",
+          ],
+          [
+            "intransitiva (ber-)",
+            "berpetang",
+          ],
+          [
+            "forma com per-",
+            "perpetang",
+          ],
+          [
+            "causativa (memper-)",
+            "memperpetang",
+          ],
+          [
+            "imperativo",
+            "petanglah",
+          ],
+          [
+            "proclítico ku- (eu)",
+            "kupetang",
+          ],
+          [
+            "proclítico kau- (tu)",
+            "kaupetang",
+          ],
+          [
+            "ku- + -kan (eu)",
+            "kupetangkan",
+          ],
+          [
+            "kau- + -kan (tu)",
+            "kaupetangkan",
+          ],
+          [
+            "nominalização (peN-)",
+            "pemetang",
+          ],
+          [
+            "nominalização + -an",
+            "pemetangan",
+          ],
+          [
+            "abstrato (ke-…-an)",
+            "kepetangan",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Substantivo — petang",
+        "head": [
+          "número",
+          "forma",
+        ],
+        "note": "Plural por reduplicação plena (buku-buku = livros).",
+        "rows": [
+          [
+            "singular",
             "petang",
           ],
           [
-            "comparativo",
-            "lebih petang",
-          ],
-          [
-            "superlativo",
-            "paling petang",
-          ],
-          [
-            "superlativo (ter-)",
-            "terpetang",
+            "plural",
+            "petang-petang",
           ],
         ],
-        "section": "Adjetivo",
+        "section": "Substantivo",
+      },
+      {
+        "caption": "Possessivos — petang",
+        "head": [
+          "possessivo",
+          "forma",
+        ],
+        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
+        "rows": [
+          [
+            "1ª sg",
+            "petangku",
+          ],
+          [
+            "2ª sg",
+            "petangmu",
+          ],
+          [
+            "3ª",
+            "petangnya",
+          ],
+        ],
+        "section": "Substantivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/petang#Indonesian",
@@ -153636,39 +154819,137 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "adjective",
-    "kindLabel": "Adjetivo",
+    "kindId": "base",
+    "kindLabel": "Kata dasar (raiz)",
     "lemma": "satu",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — satu",
+        "caption": "Vozes e afixos — satu",
         "head": [
-          "grau",
+          "voz",
           "forma",
         ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
+        "note": "meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.",
         "rows": [
           [
-            "positivo",
+            "ativa",
+            "menyatu",
+          ],
+          [
+            "ativa + -kan",
+            "menyatukan",
+          ],
+          [
+            "ativa + -i",
+            "menyatui",
+          ],
+          [
+            "passiva",
+            "disatu",
+          ],
+          [
+            "passiva + -kan",
+            "disatukan",
+          ],
+          [
+            "passiva + -i",
+            "disatui",
+          ],
+          [
+            "acidental (ter-)",
+            "tersatu",
+          ],
+          [
+            "intransitiva (ber-)",
+            "bersatu",
+          ],
+          [
+            "forma com per-",
+            "persatu",
+          ],
+          [
+            "causativa (memper-)",
+            "mempersatu",
+          ],
+          [
+            "imperativo",
+            "satulah",
+          ],
+          [
+            "proclítico ku- (eu)",
+            "kusatu",
+          ],
+          [
+            "proclítico kau- (tu)",
+            "kausatu",
+          ],
+          [
+            "ku- + -kan (eu)",
+            "kusatukan",
+          ],
+          [
+            "kau- + -kan (tu)",
+            "kausatukan",
+          ],
+          [
+            "nominalização (peN-)",
+            "penyatu",
+          ],
+          [
+            "nominalização + -an",
+            "penyatuan",
+          ],
+          [
+            "abstrato (ke-…-an)",
+            "kesatuan",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Substantivo — satu",
+        "head": [
+          "número",
+          "forma",
+        ],
+        "note": "Plural por reduplicação plena (buku-buku = livros).",
+        "rows": [
+          [
+            "singular",
             "satu",
           ],
           [
-            "comparativo",
-            "lebih satu",
-          ],
-          [
-            "superlativo",
-            "paling satu",
-          ],
-          [
-            "superlativo (ter-)",
-            "tersatu",
+            "plural",
+            "satu-satu",
           ],
         ],
-        "section": "Adjetivo",
+        "section": "Substantivo",
+      },
+      {
+        "caption": "Possessivos — satu",
+        "head": [
+          "possessivo",
+          "forma",
+        ],
+        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
+        "rows": [
+          [
+            "1ª sg",
+            "satuku",
+          ],
+          [
+            "2ª sg",
+            "satumu",
+          ],
+          [
+            "3ª",
+            "satunya",
+          ],
+        ],
+        "section": "Substantivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/satu#Indonesian",
@@ -153828,39 +155109,137 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "adjective",
-    "kindLabel": "Adjetivo",
+    "kindId": "base",
+    "kindLabel": "Kata dasar (raiz)",
     "lemma": "siang",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — siang",
+        "caption": "Vozes e afixos — siang",
         "head": [
-          "grau",
+          "voz",
           "forma",
         ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
+        "note": "meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.",
         "rows": [
           [
-            "positivo",
+            "ativa",
+            "menyiang",
+          ],
+          [
+            "ativa + -kan",
+            "menyiangkan",
+          ],
+          [
+            "ativa + -i",
+            "menyiangi",
+          ],
+          [
+            "passiva",
+            "disiang",
+          ],
+          [
+            "passiva + -kan",
+            "disiangkan",
+          ],
+          [
+            "passiva + -i",
+            "disiangi",
+          ],
+          [
+            "acidental (ter-)",
+            "tersiang",
+          ],
+          [
+            "intransitiva (ber-)",
+            "bersiang",
+          ],
+          [
+            "forma com per-",
+            "persiang",
+          ],
+          [
+            "causativa (memper-)",
+            "mempersiang",
+          ],
+          [
+            "imperativo",
+            "sianglah",
+          ],
+          [
+            "proclítico ku- (eu)",
+            "kusiang",
+          ],
+          [
+            "proclítico kau- (tu)",
+            "kausiang",
+          ],
+          [
+            "ku- + -kan (eu)",
+            "kusiangkan",
+          ],
+          [
+            "kau- + -kan (tu)",
+            "kausiangkan",
+          ],
+          [
+            "nominalização (peN-)",
+            "penyiang",
+          ],
+          [
+            "nominalização + -an",
+            "penyiangan",
+          ],
+          [
+            "abstrato (ke-…-an)",
+            "kesiangan",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Substantivo — siang",
+        "head": [
+          "número",
+          "forma",
+        ],
+        "note": "Plural por reduplicação plena (buku-buku = livros).",
+        "rows": [
+          [
+            "singular",
             "siang",
           ],
           [
-            "comparativo",
-            "lebih siang",
-          ],
-          [
-            "superlativo",
-            "paling siang",
-          ],
-          [
-            "superlativo (ter-)",
-            "tersiang",
+            "plural",
+            "siang-siang",
           ],
         ],
-        "section": "Adjetivo",
+        "section": "Substantivo",
+      },
+      {
+        "caption": "Possessivos — siang",
+        "head": [
+          "possessivo",
+          "forma",
+        ],
+        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
+        "rows": [
+          [
+            "1ª sg",
+            "siangku",
+          ],
+          [
+            "2ª sg",
+            "siangmu",
+          ],
+          [
+            "3ª",
+            "siangnya",
+          ],
+        ],
+        "section": "Substantivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/siang#Indonesian",
@@ -153916,39 +155295,137 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "adjective",
-    "kindLabel": "Adjetivo",
+    "kindId": "base",
+    "kindLabel": "Kata dasar (raiz)",
     "lemma": "tahun",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — tahun",
+        "caption": "Vozes e afixos — tahun",
         "head": [
-          "grau",
+          "voz",
           "forma",
         ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
+        "note": "meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.",
         "rows": [
           [
-            "positivo",
+            "ativa",
+            "menahun",
+          ],
+          [
+            "ativa + -kan",
+            "menahunkan",
+          ],
+          [
+            "ativa + -i",
+            "menahuni",
+          ],
+          [
+            "passiva",
+            "ditahun",
+          ],
+          [
+            "passiva + -kan",
+            "ditahunkan",
+          ],
+          [
+            "passiva + -i",
+            "ditahuni",
+          ],
+          [
+            "acidental (ter-)",
+            "tertahun",
+          ],
+          [
+            "intransitiva (ber-)",
+            "bertahun",
+          ],
+          [
+            "forma com per-",
+            "pertahun",
+          ],
+          [
+            "causativa (memper-)",
+            "mempertahun",
+          ],
+          [
+            "imperativo",
+            "tahunlah",
+          ],
+          [
+            "proclítico ku- (eu)",
+            "kutahun",
+          ],
+          [
+            "proclítico kau- (tu)",
+            "kautahun",
+          ],
+          [
+            "ku- + -kan (eu)",
+            "kutahunkan",
+          ],
+          [
+            "kau- + -kan (tu)",
+            "kautahunkan",
+          ],
+          [
+            "nominalização (peN-)",
+            "penahun",
+          ],
+          [
+            "nominalização + -an",
+            "penahunan",
+          ],
+          [
+            "abstrato (ke-…-an)",
+            "ketahunan",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Substantivo — tahun",
+        "head": [
+          "número",
+          "forma",
+        ],
+        "note": "Plural por reduplicação plena (buku-buku = livros).",
+        "rows": [
+          [
+            "singular",
             "tahun",
           ],
           [
-            "comparativo",
-            "lebih tahun",
-          ],
-          [
-            "superlativo",
-            "paling tahun",
-          ],
-          [
-            "superlativo (ter-)",
-            "tertahun",
+            "plural",
+            "tahun-tahun",
           ],
         ],
-        "section": "Adjetivo",
+        "section": "Substantivo",
+      },
+      {
+        "caption": "Possessivos — tahun",
+        "head": [
+          "possessivo",
+          "forma",
+        ],
+        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
+        "rows": [
+          [
+            "1ª sg",
+            "tahunku",
+          ],
+          [
+            "2ª sg",
+            "tahunmu",
+          ],
+          [
+            "3ª",
+            "tahunnya",
+          ],
+        ],
+        "section": "Substantivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/tahun#Indonesian",
@@ -154123,39 +155600,137 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "adjective",
-    "kindLabel": "Adjetivo",
+    "kindId": "base",
+    "kindLabel": "Kata dasar (raiz)",
     "lemma": "tanah",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — tanah",
+        "caption": "Vozes e afixos — tanah",
         "head": [
-          "grau",
+          "voz",
           "forma",
         ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
+        "note": "meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.",
         "rows": [
           [
-            "positivo",
+            "ativa",
+            "menanah",
+          ],
+          [
+            "ativa + -kan",
+            "menanahkan",
+          ],
+          [
+            "ativa + -i",
+            "menanahi",
+          ],
+          [
+            "passiva",
+            "ditanah",
+          ],
+          [
+            "passiva + -kan",
+            "ditanahkan",
+          ],
+          [
+            "passiva + -i",
+            "ditanahi",
+          ],
+          [
+            "acidental (ter-)",
+            "tertanah",
+          ],
+          [
+            "intransitiva (ber-)",
+            "bertanah",
+          ],
+          [
+            "forma com per-",
+            "pertanah",
+          ],
+          [
+            "causativa (memper-)",
+            "mempertanah",
+          ],
+          [
+            "imperativo",
+            "tanahlah",
+          ],
+          [
+            "proclítico ku- (eu)",
+            "kutanah",
+          ],
+          [
+            "proclítico kau- (tu)",
+            "kautanah",
+          ],
+          [
+            "ku- + -kan (eu)",
+            "kutanahkan",
+          ],
+          [
+            "kau- + -kan (tu)",
+            "kautanahkan",
+          ],
+          [
+            "nominalização (peN-)",
+            "penanah",
+          ],
+          [
+            "nominalização + -an",
+            "penanahan",
+          ],
+          [
+            "abstrato (ke-…-an)",
+            "ketanahan",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Substantivo — tanah",
+        "head": [
+          "número",
+          "forma",
+        ],
+        "note": "Plural por reduplicação plena (buku-buku = livros).",
+        "rows": [
+          [
+            "singular",
             "tanah",
           ],
           [
-            "comparativo",
-            "lebih tanah",
-          ],
-          [
-            "superlativo",
-            "paling tanah",
-          ],
-          [
-            "superlativo (ter-)",
-            "tertanah",
+            "plural",
+            "tanah-tanah",
           ],
         ],
-        "section": "Adjetivo",
+        "section": "Substantivo",
+      },
+      {
+        "caption": "Possessivos — tanah",
+        "head": [
+          "possessivo",
+          "forma",
+        ],
+        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
+        "rows": [
+          [
+            "1ª sg",
+            "tanahku",
+          ],
+          [
+            "2ª sg",
+            "tanahmu",
+          ],
+          [
+            "3ª",
+            "tanahnya",
+          ],
+        ],
+        "section": "Substantivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/tanah#Indonesian",
@@ -154164,39 +155739,137 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "adjective",
-    "kindLabel": "Adjetivo",
+    "kindId": "base",
+    "kindLabel": "Kata dasar (raiz)",
     "lemma": "tanda",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — tanda",
+        "caption": "Vozes e afixos — tanda",
         "head": [
-          "grau",
+          "voz",
           "forma",
         ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
+        "note": "meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.",
         "rows": [
           [
-            "positivo",
+            "ativa",
+            "menanda",
+          ],
+          [
+            "ativa + -kan",
+            "menandakan",
+          ],
+          [
+            "ativa + -i",
+            "menandai",
+          ],
+          [
+            "passiva",
+            "ditanda",
+          ],
+          [
+            "passiva + -kan",
+            "ditandakan",
+          ],
+          [
+            "passiva + -i",
+            "ditandai",
+          ],
+          [
+            "acidental (ter-)",
+            "tertanda",
+          ],
+          [
+            "intransitiva (ber-)",
+            "bertanda",
+          ],
+          [
+            "forma com per-",
+            "pertanda",
+          ],
+          [
+            "causativa (memper-)",
+            "mempertanda",
+          ],
+          [
+            "imperativo",
+            "tandalah",
+          ],
+          [
+            "proclítico ku- (eu)",
+            "kutanda",
+          ],
+          [
+            "proclítico kau- (tu)",
+            "kautanda",
+          ],
+          [
+            "ku- + -kan (eu)",
+            "kutandakan",
+          ],
+          [
+            "kau- + -kan (tu)",
+            "kautandakan",
+          ],
+          [
+            "nominalização (peN-)",
+            "penanda",
+          ],
+          [
+            "nominalização + -an",
+            "penandaan",
+          ],
+          [
+            "abstrato (ke-…-an)",
+            "ketandaan",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Substantivo — tanda",
+        "head": [
+          "número",
+          "forma",
+        ],
+        "note": "Plural por reduplicação plena (buku-buku = livros).",
+        "rows": [
+          [
+            "singular",
             "tanda",
           ],
           [
-            "comparativo",
-            "lebih tanda",
-          ],
-          [
-            "superlativo",
-            "paling tanda",
-          ],
-          [
-            "superlativo (ter-)",
-            "tertanda",
+            "plural",
+            "tanda-tanda",
           ],
         ],
-        "section": "Adjetivo",
+        "section": "Substantivo",
+      },
+      {
+        "caption": "Possessivos — tanda",
+        "head": [
+          "possessivo",
+          "forma",
+        ],
+        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
+        "rows": [
+          [
+            "1ª sg",
+            "tandaku",
+          ],
+          [
+            "2ª sg",
+            "tandamu",
+          ],
+          [
+            "3ª",
+            "tandanya",
+          ],
+        ],
+        "section": "Substantivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/tanda#Indonesian",
@@ -154205,39 +155878,137 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "adjective",
-    "kindLabel": "Adjetivo",
+    "kindId": "base",
+    "kindLabel": "Kata dasar (raiz)",
     "lemma": "tempat",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — tempat",
+        "caption": "Vozes e afixos — tempat",
         "head": [
-          "grau",
+          "voz",
           "forma",
         ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
+        "note": "meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.",
         "rows": [
           [
-            "positivo",
+            "ativa",
+            "menempat",
+          ],
+          [
+            "ativa + -kan",
+            "menempatkan",
+          ],
+          [
+            "ativa + -i",
+            "menempati",
+          ],
+          [
+            "passiva",
+            "ditempat",
+          ],
+          [
+            "passiva + -kan",
+            "ditempatkan",
+          ],
+          [
+            "passiva + -i",
+            "ditempati",
+          ],
+          [
+            "acidental (ter-)",
+            "tertempat",
+          ],
+          [
+            "intransitiva (ber-)",
+            "bertempat",
+          ],
+          [
+            "forma com per-",
+            "pertempat",
+          ],
+          [
+            "causativa (memper-)",
+            "mempertempat",
+          ],
+          [
+            "imperativo",
+            "tempatlah",
+          ],
+          [
+            "proclítico ku- (eu)",
+            "kutempat",
+          ],
+          [
+            "proclítico kau- (tu)",
+            "kautempat",
+          ],
+          [
+            "ku- + -kan (eu)",
+            "kutempatkan",
+          ],
+          [
+            "kau- + -kan (tu)",
+            "kautempatkan",
+          ],
+          [
+            "nominalização (peN-)",
+            "penempat",
+          ],
+          [
+            "nominalização + -an",
+            "penempatan",
+          ],
+          [
+            "abstrato (ke-…-an)",
+            "ketempatan",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Substantivo — tempat",
+        "head": [
+          "número",
+          "forma",
+        ],
+        "note": "Plural por reduplicação plena (buku-buku = livros).",
+        "rows": [
+          [
+            "singular",
             "tempat",
           ],
           [
-            "comparativo",
-            "lebih tempat",
-          ],
-          [
-            "superlativo",
-            "paling tempat",
-          ],
-          [
-            "superlativo (ter-)",
-            "tertempat",
+            "plural",
+            "tempat-tempat",
           ],
         ],
-        "section": "Adjetivo",
+        "section": "Substantivo",
+      },
+      {
+        "caption": "Possessivos — tempat",
+        "head": [
+          "possessivo",
+          "forma",
+        ],
+        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
+        "rows": [
+          [
+            "1ª sg",
+            "tempatku",
+          ],
+          [
+            "2ª sg",
+            "tempatmu",
+          ],
+          [
+            "3ª",
+            "tempatnya",
+          ],
+        ],
+        "section": "Substantivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/tempat#Indonesian",
@@ -154633,39 +156404,137 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "adjective",
-    "kindLabel": "Adjetivo",
+    "kindId": "base",
+    "kindLabel": "Kata dasar (raiz)",
     "lemma": "tumbuhan",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — tumbuhan",
+        "caption": "Vozes e afixos — tumbuhan",
         "head": [
-          "grau",
+          "voz",
           "forma",
         ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
+        "note": "meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.",
         "rows": [
           [
-            "positivo",
+            "ativa",
+            "menumbuhan",
+          ],
+          [
+            "ativa + -kan",
+            "menumbuhankan",
+          ],
+          [
+            "ativa + -i",
+            "menumbuhani",
+          ],
+          [
+            "passiva",
+            "ditumbuhan",
+          ],
+          [
+            "passiva + -kan",
+            "ditumbuhankan",
+          ],
+          [
+            "passiva + -i",
+            "ditumbuhani",
+          ],
+          [
+            "acidental (ter-)",
+            "tertumbuhan",
+          ],
+          [
+            "intransitiva (ber-)",
+            "bertumbuhan",
+          ],
+          [
+            "forma com per-",
+            "pertumbuhan",
+          ],
+          [
+            "causativa (memper-)",
+            "mempertumbuhan",
+          ],
+          [
+            "imperativo",
+            "tumbuhanlah",
+          ],
+          [
+            "proclítico ku- (eu)",
+            "kutumbuhan",
+          ],
+          [
+            "proclítico kau- (tu)",
+            "kautumbuhan",
+          ],
+          [
+            "ku- + -kan (eu)",
+            "kutumbuhankan",
+          ],
+          [
+            "kau- + -kan (tu)",
+            "kautumbuhankan",
+          ],
+          [
+            "nominalização (peN-)",
+            "penumbuhan",
+          ],
+          [
+            "nominalização + -an",
+            "penumbuhanan",
+          ],
+          [
+            "abstrato (ke-…-an)",
+            "ketumbuhanan",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Substantivo — tumbuhan",
+        "head": [
+          "número",
+          "forma",
+        ],
+        "note": "Plural por reduplicação plena (buku-buku = livros).",
+        "rows": [
+          [
+            "singular",
             "tumbuhan",
           ],
           [
-            "comparativo",
-            "lebih tumbuhan",
-          ],
-          [
-            "superlativo",
-            "paling tumbuhan",
-          ],
-          [
-            "superlativo (ter-)",
-            "tertumbuhan",
+            "plural",
+            "tumbuhan-tumbuhan",
           ],
         ],
-        "section": "Adjetivo",
+        "section": "Substantivo",
+      },
+      {
+        "caption": "Possessivos — tumbuhan",
+        "head": [
+          "possessivo",
+          "forma",
+        ],
+        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
+        "rows": [
+          [
+            "1ª sg",
+            "tumbuhanku",
+          ],
+          [
+            "2ª sg",
+            "tumbuhanmu",
+          ],
+          [
+            "3ª",
+            "tumbuhannya",
+          ],
+        ],
+        "section": "Substantivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/tumbuhan#Indonesian",
@@ -165348,21 +167217,43 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "word",
-    "kindLabel": "Palavra (por bloco)",
-    "lemma": "날이니라",
+    "kindId": "verb",
+    "kindLabel": "Verbo (raiz + desinência)",
+    "lemma": "날이다",
     "notes": [
-      "Leitura: narinira.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "Raiz: 날이 — nari. Desinência: 니라 (declarativo bíblico/arcaico).",
+      "O verbo coreano conjuga colando: não muda a raiz, acresce-se a desinência.",
     ],
     "tables": [
+      {
+        "caption": "Verbo — 날이니라",
+        "head": [
+          "parte",
+          "forma",
+          "papel",
+        ],
+        "note": "A raiz é 날이 (nari); -니라 é desinência colada (declarativo bíblico/arcaico), não uma palavra à parte.",
+        "rows": [
+          [
+            "forma completa",
+            "날이니라",
+            "ocorrência no texto",
+          ],
+          [
+            "raiz",
+            "날이",
+            "não flexiona",
+          ],
+        ],
+        "section": "Verbo",
+      },
       {
         "caption": "Blocos — 날이니라",
         "head": [
           "bloco",
           "romanização",
         ],
-        "note": "Toque num bloco para ver o dicionário (definição por forma).",
+        "note": "Cada bloco é uma sílaba. A vogal final define a pronúncia e a voz do verbo.",
         "rows": [
           [
             "날",
@@ -165384,7 +167275,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "section": "Blocos",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%EB%82%A0%EC%9D%B4%EB%8B%88%EB%9D%BC#Korean",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%EB%82%A0%EC%9D%B4%EB%8B%A4#Korean",
   },
   "낮": {
     "action": null,
@@ -165522,21 +167413,43 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "word",
-    "kindLabel": "Palavra (por bloco)",
-    "lemma": "되니라",
+    "kindId": "verb",
+    "kindLabel": "Verbo (raiz + desinência)",
+    "lemma": "되다",
     "notes": [
-      "Leitura: doenira.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "Raiz: 되 — doe. Desinência: 니라 (declarativo bíblico/arcaico).",
+      "O verbo coreano conjuga colando: não muda a raiz, acresce-se a desinência.",
     ],
     "tables": [
+      {
+        "caption": "Verbo — 되니라",
+        "head": [
+          "parte",
+          "forma",
+          "papel",
+        ],
+        "note": "A raiz é 되 (doe); -니라 é desinência colada (declarativo bíblico/arcaico), não uma palavra à parte.",
+        "rows": [
+          [
+            "forma completa",
+            "되니라",
+            "ocorrência no texto",
+          ],
+          [
+            "raiz",
+            "되",
+            "não flexiona",
+          ],
+        ],
+        "section": "Verbo",
+      },
       {
         "caption": "Blocos — 되니라",
         "head": [
           "bloco",
           "romanização",
         ],
-        "note": "Toque num bloco para ver o dicionário (definição por forma).",
+        "note": "Cada bloco é uma sílaba. A vogal final define a pronúncia e a voz do verbo.",
         "rows": [
           [
             "되",
@@ -165554,7 +167467,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "section": "Blocos",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%EB%90%98%EB%8B%88%EB%9D%BC#Korean",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%EB%90%98%EB%8B%A4#Korean",
   },
   "되며": {
     "action": null,
@@ -165999,124 +167912,66 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   "맺는": {
     "action": null,
     "extra": "",
-    "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo",
-    "lemma": "맺",
+    "gloss": "dar (fruto); atar",
+    "kindId": "verb",
+    "kindLabel": "Verbo (raiz + desinência)",
+    "lemma": "맺다",
     "notes": [
-      "맺 (maet) + 는: tópico após vogal.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "맺는 → lema 맺다 (verb); dar (fruto); atar",
+      "Coreano não flexiona: caso e papel vêm de partículas coladas.",
     ],
     "tables": [
       {
-        "caption": "Nome + partícula — 맺는",
+        "caption": "Verbo — 맺는",
         "head": [
-          "parte",
           "forma",
+          "lema",
           "papel",
         ],
-        "note": "A partícula é sintaxe: ela diz o papel da palavra, não uma flexão dela.",
+        "note": "Análise direta do verbete curado.",
         "rows": [
           [
-            "forma completa",
             "맺는",
-            "ocorrência no texto",
-          ],
-          [
-            "nome",
-            "맺",
+            "맺다",
             "não flexiona",
           ],
-          [
-            "partícula",
-            "는",
-            "tópico após vogal",
-          ],
         ],
-        "section": "Nome + partícula",
-      },
-      {
-        "caption": "Blocos — 맺는",
-        "head": [
-          "bloco",
-          "romanização",
-        ],
-        "note": "Cada bloco é uma sílaba.",
-        "rows": [
-          [
-            "맺",
-            "maet",
-          ],
-          [
-            "는",
-            "neun",
-          ],
-        ],
-        "section": "Blocos",
+        "section": "verb",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%EB%A7%BA#Korean",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%EB%A7%BA%EB%8B%A4#Korean",
   },
   "모이": {
     "action": null,
     "extra": "",
-    "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo",
-    "lemma": "모",
+    "gloss": "reunir-se; juntar-se",
+    "kindId": "verb",
+    "kindLabel": "Verbo (raiz + desinência)",
+    "lemma": "모이다",
     "notes": [
-      "모 (mo) + 이: sujeito após consoante.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "모이 → lema 모이다 (verb); reunir-se; juntar-se",
+      "Coreano não flexiona: caso e papel vêm de partículas coladas.",
     ],
     "tables": [
       {
-        "caption": "Nome + partícula — 모이",
+        "caption": "Verbo — 모이",
         "head": [
-          "parte",
           "forma",
+          "lema",
           "papel",
         ],
-        "note": "A partícula é sintaxe: ela diz o papel da palavra, não uma flexão dela.",
+        "note": "Análise direta do verbete curado.",
         "rows": [
           [
-            "forma completa",
             "모이",
-            "ocorrência no texto",
-          ],
-          [
-            "nome",
-            "모",
+            "모이다",
             "não flexiona",
           ],
-          [
-            "partícula",
-            "이",
-            "sujeito após consoante",
-          ],
         ],
-        "section": "Nome + partícula",
-      },
-      {
-        "caption": "Blocos — 모이",
-        "head": [
-          "bloco",
-          "romanização",
-        ],
-        "note": "Cada bloco é uma sílaba.",
-        "rows": [
-          [
-            "모",
-            "mo",
-          ],
-          [
-            "이",
-            "i",
-          ],
-        ],
-        "section": "Blocos",
+        "section": "verb",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%EB%AA%A8#Korean",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%EB%AA%A8%EC%9D%B4%EB%8B%A4#Korean",
   },
   "모이고": {
     "action": null,
@@ -168454,71 +170309,34 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   "종류대로": {
     "action": null,
     "extra": "",
-    "gloss": null,
+    "gloss": "espécie; tipo",
     "kindId": "noun",
     "kindLabel": "Substantivo",
-    "lemma": "종류대",
+    "lemma": "종류",
     "notes": [
-      "종류대 (jongryudae) + 로: meio/direção.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "종류대로 → lema 종류 (noun); espécie; tipo",
+      "Coreano não flexiona: caso e papel vêm de partículas coladas.",
     ],
     "tables": [
       {
-        "caption": "Nome + partícula — 종류대로",
+        "caption": "Substantivo — 종류대로",
         "head": [
-          "parte",
           "forma",
+          "lema",
           "papel",
         ],
-        "note": "A partícula é sintaxe: ela diz o papel da palavra, não uma flexão dela.",
+        "note": "종류 (espécie) + 대로 (“segundo, conforme”)",
         "rows": [
           [
-            "forma completa",
             "종류대로",
-            "ocorrência no texto",
-          ],
-          [
-            "nome",
-            "종류대",
-            "não flexiona",
-          ],
-          [
-            "partícula",
-            "로",
-            "meio/direção",
+            "종류",
+            "종류 (espécie) + 대로 (“segundo, conforme”)",
           ],
         ],
-        "section": "Nome + partícula",
-      },
-      {
-        "caption": "Blocos — 종류대로",
-        "head": [
-          "bloco",
-          "romanização",
-        ],
-        "note": "Cada bloco é uma sílaba.",
-        "rows": [
-          [
-            "종",
-            "jong",
-          ],
-          [
-            "류",
-            "ryu",
-          ],
-          [
-            "대",
-            "dae",
-          ],
-          [
-            "로",
-            "ro",
-          ],
-        ],
-        "section": "Blocos",
+        "section": "noun",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%EC%A2%85%EB%A5%98%EB%8C%80#Korean",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%EC%A2%85%EB%A5%98#Korean",
   },
   "좋": {
     "action": null,

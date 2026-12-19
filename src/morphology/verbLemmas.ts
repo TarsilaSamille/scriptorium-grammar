@@ -18,6 +18,7 @@ export interface InstallVerbLemmasOptions {
 
 let store: VerbLemmaStore = Object.create(null) as VerbLemmaStore;
 let version = 0;
+let source: ((lang: string) => VerbLemmaMap | undefined) | undefined;
 
 function asMap(raw: unknown, lang: string): VerbLemmaMap {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
@@ -77,7 +78,20 @@ export function installVerbLemmas(
 
 /** Mapa forma → lema da língua, ou undefined se ainda não foi injetado. */
 export function verbLemma(lang: string): VerbLemmaMap | undefined {
+  if (store[lang] === undefined && source) {
+    const map = source(lang);
+    if (map) store[lang] = map;
+  }
   return store[lang];
+}
+
+/**
+ * Fonte síncrona consultada na primeira leitura de cada língua. Evita carregar
+ * os 12 mapas (~4,7 MB) quando só um, ou nenhum, vai ser usado.
+ */
+export function setVerbLemmaSource(fn: ((lang: string) => VerbLemmaMap | undefined) | undefined): void {
+  source = fn;
+  version += 1;
 }
 
 /** Incrementado a cada instalação/limpeza; use como chave de memoização. */
@@ -88,5 +102,6 @@ export function verbLemmaVersion(): number {
 /** Zera o store (testes / troca de corpus) e invalida os índices derivados. */
 export function clearVerbLemmas(): void {
   store = Object.create(null) as VerbLemmaStore;
+  source = undefined;
   version += 1;
 }

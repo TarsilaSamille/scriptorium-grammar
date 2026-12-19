@@ -683,7 +683,7 @@ function adjectiveTables(word: string): MorphTable[] {
 
 const ES_SG_S = new Set([
   'dios', 'caos', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'crisis', 'tesis',
-  'análisis', 'virus', 'jesús', 'moisés', 'país', 'mes', 'tos', 'gas', 'res', 'pues',
+  'análisis', 'virus', 'jesús', 'jesus', 'moisés', 'país', 'mes', 'tos', 'gas', 'res', 'pues',
   'después', 'antes', 'además', 'jamás', 'más', 'menos', 'atrás', 'tras', 'apenas',
   'dos', 'tres', 'seis', 'nos', 'vos', 'les', 'los', 'las', 'mis', 'tus', 'sus', 'ellos',
   'ellas', 'nosotros', 'vosotros', 'ustedes', 'todos', 'todas', 'éxtasis', 'génesis', 'tinieblas',

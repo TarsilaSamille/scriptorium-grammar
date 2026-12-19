@@ -173,7 +173,12 @@ function adjectiveTables(word: string): MorphTable[] {
 
 // M2-BUG-10: kasih (amor/amar) e kata (palavra/dizer) são raízes nominais/
 // verbais, não adjetivos — não recebem graus de comparação.
-const NON_ADJECTIVE_ROOTS = new Set(['kasih', 'kata']);
+// Substantivos e numerais da lista de raízes: sem dica de classe não são adjetivo
+// (*lebih laut, *paling tanah).
+const NON_ADJECTIVE_ROOTS = new Set([
+  'kasih', 'kata', 'laut', 'tanah', 'benda', 'bentuk', 'biji', 'buah', 'hasil', 'jenis', 'masa',
+  'pagi', 'petang', 'siang', 'tahun', 'tanda', 'tempat', 'tumbuhan', 'satu', 'pertama', 'kedua', 'ketiga',
+]);
 function rootTables(w: string): MorphTable[] {
   return [
     ...verbTables(w),

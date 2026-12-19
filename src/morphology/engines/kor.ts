@@ -102,6 +102,8 @@ const DESINENCIAS: { sufixo: string; papel: string }[] = [
   { sufixo: '았으니라', papel: 'passado conclusivo bíblico (-았으니라)' },
   { sufixo: '었으니라', papel: 'passado conclusivo bíblico (-었으니라)' },
   { sufixo: '찌니라', papel: 'futuro bíblico (-찌니라)' },
+  // Genérico, depois dos compostos: 되니라 → 되다, 하니라 → 하다.
+  { sufixo: '니라', papel: 'declarativo bíblico/arcaico' },
   { sufixo: '리로다', papel: 'futuro bíblico/arcaico (-리로다)' },
   { sufixo: '나이다', papel: 'declarativo bíblico/arcaico (-나이다)' },
   { sufixo: '로소이다', papel: 'declarativo bíblico/arcaico (-로소이다)' },
@@ -431,11 +433,14 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
     // Verbos (lema no dicionário -다).
     있는: { lemma: '있다', kind: 'verb', gloss: 'existir; estar; ter' },
     올라가: { lemma: '올라가다', kind: 'verb' },
+    맺는: { lemma: '맺다', kind: 'verb', gloss: 'dar (fruto); atar' },
+    모이: { lemma: '모이다', kind: 'verb', gloss: 'reunir-se; juntar-se' },
     만드시니: { lemma: '만들다', kind: 'verb', gloss: 'fazer; criar; fabricar' },
     기도하였느니라: { lemma: '기도하다', kind: 'verb', gloss: 'oração' },
     가라사대: { lemma: '가라사대', kind: 'verb', gloss: 'dizendo; disse' },
     하시매: { lemma: '하시다', kind: 'verb', gloss: 'fazendo ele; dizendo ele' },
     // Adjetivos atributivos / descritivos.
+    좋은: { lemma: '좋다', kind: 'adjective', gloss: 'bom; bondoso' },
     작은: { lemma: '작은', kind: 'adjective', gloss: 'pequeno' },
     많은: { lemma: '많다', kind: 'adjective', gloss: 'muitos; muito; numeroso' },
     마른: { lemma: '마르다', kind: 'adjective', gloss: 'seco; murcho' },
@@ -464,6 +469,7 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
     그리스도: { lemma: '그리스도', kind: 'proper', gloss: 'Cristo' },
     // Nome + partícula (lema da raiz, partícula separada).
     예수께서: { lemma: '예수', kind: 'proper', gloss: 'Jesus' },
+    종류대로: { lemma: '종류', kind: 'noun', gloss: 'espécie; tipo', papel: '종류 (espécie) + 대로 (“segundo, conforme”)' },
     천지를: { lemma: '천지', kind: 'noun', gloss: 'céus e terra' },
     태초에: { lemma: '태초', kind: 'noun', gloss: 'no princípio' },
     손으로: { lemma: '손', kind: 'noun', gloss: 'mão' },

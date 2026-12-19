@@ -1228,6 +1228,10 @@ function isDhahabInflectedSurface(word: string): boolean {
   return /^(?:اذهب|أذهب)$/.test(bare);
 }
 
+/** Palavras frequentes cuja letra inicial ف/ب/و/ل (ou ال) pertence à raiz. */
+const AR_RADICAL_INICIAL =
+  /^(?:فعل|فتح|فهم.|فرح|فقد|فكر|وجد|وجه|وضع|وقف|وقع|وقت|وصل|وصي|وعد|ولد|ورث|وثق|بارك|بار[ةّ]?$|بارين|بيت|بحر|بعث|بلغ|بشر|بنت|لبس|لمس|لعن|لحم|لسان|الي(?:ه|ها|هم|هما|هن|ك|كم|نا)$)/;
+
 export function analyzeArabicWord(
   input: string,
   opts?: { posHint?: string | null },
@@ -1323,7 +1327,12 @@ export function analyzeArabicWord(
   }
 
   const PROCLITICOS_AR = ['ال', 'و', 'ف', 'ب', 'ل'] as const;
-  const proclitico = PROCLITICOS_AR.find((p) => word.startsWith(p) && word.length > p.length + 1);
+  // A primeira letra é do radical (فعلت, وجدت, بيتك), não um proclítico; e
+  // اليها/إليكم é a preposição إلى + pronome, não o artigo.
+  const radicalInicial = AR_RADICAL_INICIAL.test(word.replace(DIACR, ''));
+  const proclitico = radicalInicial
+    ? undefined
+    : PROCLITICOS_AR.find((p) => word.startsWith(p) && word.length > p.length + 1);
   if (proclitico) {
     // Remove diacríticos não-letras do início do corpo (فَكَانَ → كَانَ) para
     // não quebrar o teste de árabe no topo de analyzeArabicWord.
