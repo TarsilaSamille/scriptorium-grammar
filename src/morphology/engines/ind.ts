@@ -539,7 +539,8 @@ export function analyzeIndonesianWord(
       lemma: punt.lemma,
       kind: punt.kind,
       stem: punt.lemma,
-      tables: [
+      // O substantivo que já é o lema tem plural e possessivos como os demais.
+      tables: punt.kind === 'noun' && _idLow === punt.lemma ? nounTables(punt.lemma) : [
         table(
           `${punt.kind === 'adverb' ? 'Advérbio' : punt.kind === 'preposition' ? 'Preposição' : punt.kind === 'conjunction' ? 'Conjunção' : punt.kind === 'verb' ? 'Verbo' : 'Substantivo'} — ${trimmed}`,
           ['forma', 'lema'],
