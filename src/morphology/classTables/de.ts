@@ -11,7 +11,7 @@ import type { WordClassId } from '../wordClasses';
 export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
   article: [
     {
-      caption: 'Artikel',
+      caption: 'Artikel (artigos)',
       head: ['Kasus', 'Maskulinum', 'Femininum', 'Neutrum', 'Plural'],
       rows: [
         ['Nominativ', 'der', 'die', 'das', 'die'],
@@ -24,7 +24,7 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
   ],
   pronoun: [
     {
-      caption: 'Pronomen',
+      caption: 'Pronomen (pronomes)',
       head: ['Art', 'Singular', 'Plural'],
       rows: [
         ['Personal', 'ich, du, er/sie/es', 'wir, ihr, sie'],
@@ -61,7 +61,7 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
   ],
   preposition: [
     {
-      caption: 'Präpositionen (Auswahl)',
+      caption: 'Präpositionen (preposições)',
       head: ['Preposição', 'Significado', 'Caso regido'],
       rows: [
         ['mit, von, zu, nach, bei, seit', 'com, de, para, após, junto a, desde', 'Dativ'],
@@ -72,7 +72,7 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
   ],
   conjunction: [
     {
-      caption: 'Konjunktionen',
+      caption: 'Konjunktionen (conjunções)',
       head: ['Conjunção', 'Significado', 'Função'],
       rows: [
         ['und, oder, aber, denn', 'e, ou, mas, pois', 'adição, alternativa, oposição, explicação'],
@@ -86,7 +86,7 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
   ],
   numeral: [
     {
-      caption: 'Zahlwörter',
+      caption: 'Zahlwörter (numerais)',
       head: ['Zahl', 'Kardinal', 'Ordinal'],
       rows: [
         ['1', 'eins', 'erste'],

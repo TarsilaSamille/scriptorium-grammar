@@ -522,6 +522,25 @@ export function analyzeJapaneseWord(input: string, opts?: { posHint?: string | n
     };
   }
 
+  // ERR-124/132/142: forma de ligação (連用形) e forma -te de verbos comuns.
+  // Antes da leitura verbal direta, que lia 知って como 知く.
+  const JA_RENYOU: Record<string, string> = {
+    呼び: '呼ぶ', 呼んで: '呼ぶ', 呼んだ: '呼ぶ',
+    信じ: '信じる', 信じて: '信じる', 信じた: '信じる',
+    知って: '知る', 知っ: '知る', 知った: '知る', 知り: '知る',
+    祈り: '祈る', 祈って: '祈る', 祈った: '祈る',
+  };
+  if (JA_RENYOU[word]) {
+    const base = analyzeJapaneseWord(JA_RENYOU[word], { posHint: 'verb' });
+    if (base) {
+      const nota =
+        word === '祈り'
+          ? `“祈り” é a forma de ligação de 祈る; sozinha, também é o substantivo «oração».`
+          : `“${word}” é forma flexionada de ${JA_RENYOU[word]}.`;
+      return { ...base, notes: [nota, ...base.notes] };
+    }
+  }
+
   // Se posHint for verb, priorizar classificação verbal
   if (hint === 'verb') {
     // Tente classificar como verbo primeiro

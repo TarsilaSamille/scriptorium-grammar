@@ -218,11 +218,16 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
       analysis?.tables?.length && analysis.kindId !== 'unknown'
         ? analysis.tables.filter((t) => t.wordClass === activeClass)
         : [];
+    // ERR-133: a tabela da contração (nele = em + ele, au = à + le) é a
+    // explicação da própria palavra; vem antes da tabela geral da classe.
+    const contractionTables = (analysis?.tables ?? []).filter(
+      (t) => /^Contração\b/.test(t.caption ?? '') && !dedicatedClosedTables.includes(t),
+    );
     if (dedicatedClosedTables.length > 0) {
-      rawTables = dedicatedClosedTables;
+      rawTables = [...contractionTables, ...dedicatedClosedTables];
     } else {
       const closed = closedTables(tab, activeClass);
-      rawTables = closed.length ? closed : (analysis?.tables ?? []);
+      rawTables = closed.length ? [...contractionTables, ...closed] : (analysis?.tables ?? []);
     }
   } else if (analysis?.tables?.length) {
     if (activeClass) {

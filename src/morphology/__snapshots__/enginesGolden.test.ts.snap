@@ -400,9 +400,9 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "ᾕρηκα",
             "ᾕρηκας",
             "ᾕρηκε(ν)",
-            "ᾕρηκαμεν",
-            "ᾕρηκατε",
-            "ᾕρηκασι(ν)",
+            "ᾑρήκαμεν",
+            "ᾑρήκατε",
+            "ᾑρήκασι(ν)",
           ],
         ],
         "wordClass": "verb",
@@ -6385,9 +6385,9 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "ἦρκα",
             "ἦρκας",
             "ἦρκε(ν)",
-            "ἦρκαμεν",
-            "ἦρκατε",
-            "ἦρκασι(ν)",
+            "ἤρκαμεν",
+            "ἤρκατε",
+            "ἤρκασι(ν)",
           ],
         ],
         "wordClass": "verb",
@@ -6434,7 +6434,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "futuro",
-            "ἀρῶ",
+            "ἀρεῖν",
             "—",
           ],
           [
@@ -18522,9 +18522,9 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "ἦχα",
             "ἦχας",
             "ἦχε(ν)",
-            "ἦχαμεν",
-            "ἦχατε",
-            "ἦχασι(ν)",
+            "ἤχαμεν",
+            "ἤχατε",
+            "ἤχασι(ν)",
           ],
         ],
         "wordClass": "verb",
@@ -51856,7 +51856,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Konjunktionen",
+        "caption": "Konjunktionen (conjunções)",
         "head": [
           "Conjunção",
           "Significado",
@@ -51910,7 +51910,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Präpositionen (Auswahl)",
+        "caption": "Präpositionen (preposições)",
         "head": [
           "Preposição",
           "Significado",
@@ -51949,7 +51949,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Präpositionen (Auswahl)",
+        "caption": "Präpositionen (preposições)",
         "head": [
           "Preposição",
           "Significado",
@@ -52688,7 +52688,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Präpositionen (Auswahl)",
+        "caption": "Präpositionen (preposições)",
         "head": [
           "Preposição",
           "Significado",
@@ -53932,7 +53932,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Konjunktionen",
+        "caption": "Konjunktionen (conjunções)",
         "head": [
           "Conjunção",
           "Significado",
@@ -53986,7 +53986,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Artikel",
+        "caption": "Artikel (artigos)",
         "head": [
           "Kasus",
           "Maskulinum",
@@ -54446,7 +54446,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Artikel",
+        "caption": "Artikel (artigos)",
         "head": [
           "Kasus",
           "Maskulinum",
@@ -54501,7 +54501,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Artikel",
+        "caption": "Artikel (artigos)",
         "head": [
           "Kasus",
           "Maskulinum",
@@ -54556,7 +54556,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Artikel",
+        "caption": "Artikel (artigos)",
         "head": [
           "Kasus",
           "Maskulinum",
@@ -55119,7 +55119,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Artikel",
+        "caption": "Artikel (artigos)",
         "head": [
           "Kasus",
           "Maskulinum",
@@ -55220,7 +55220,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Artikel",
+        "caption": "Artikel (artigos)",
         "head": [
           "Kasus",
           "Maskulinum",
@@ -55275,7 +55275,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Artikel",
+        "caption": "Artikel (artigos)",
         "head": [
           "Kasus",
           "Maskulinum",
@@ -59620,7 +59620,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Präpositionen (Auswahl)",
+        "caption": "Präpositionen (preposições)",
         "head": [
           "Preposição",
           "Significado",
@@ -63759,7 +63759,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Konjunktionen",
+        "caption": "Konjunktionen (conjunções)",
         "head": [
           "Conjunção",
           "Significado",
@@ -63813,7 +63813,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Präpositionen (Auswahl)",
+        "caption": "Präpositionen (preposições)",
         "head": [
           "Preposição",
           "Significado",
@@ -64202,7 +64202,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Präpositionen (Auswahl)",
+        "caption": "Präpositionen (preposições)",
         "head": [
           "Preposição",
           "Significado",
@@ -65502,7 +65502,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Präpositionen (Auswahl)",
+        "caption": "Präpositionen (preposições)",
         "head": [
           "Preposição",
           "Significado",
@@ -65716,7 +65716,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Präpositionen (Auswahl)",
+        "caption": "Präpositionen (preposições)",
         "head": [
           "Preposição",
           "Significado",
@@ -82342,7 +82342,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "ativo",
             "hice",
             "hiciste",
-            "hico",
+            "hizo",
             "hicimos",
             "hicisteis",
             "hicieron",
@@ -82792,7 +82792,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "ativo",
             "hice",
             "hiciste",
-            "hico",
+            "hizo",
             "hicimos",
             "hicisteis",
             "hicieron",
@@ -126018,7 +126018,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo I forma (são)",
     "lemma": "جنوب",
     "notes": [
-      "ال + جنوب",
+      "ال + جنوب — ال = «o, a» (artigo), colado à palavra",
       "Verbo I forma, raiz sã (فَعَلَ / يَفْعُلُ).",
     ],
     "tables": [
@@ -126141,7 +126141,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo I forma (são)",
     "lemma": "حلم",
     "notes": [
-      "ال + حلم",
+      "ال + حلم — ال = «o, a» (artigo), colado à palavra",
       "Verbo I forma, raiz sã (فَعَلَ / يَفْعُلُ).",
     ],
     "tables": [
@@ -126395,7 +126395,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo (fraco/geminado — aproximado)",
     "lemma": "ليل",
     "notes": [
-      "ال + ليل",
+      "ال + ليل — ال = «o, a» (artigo), colado à palavra",
       "Raiz fraca/geminada: formas reais alternam (قال/يقول، مدّ/يمدّ) — acima o esquema são.",
     ],
     "tables": [
@@ -126636,7 +126636,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Substantivo",
     "lemma": "مراة",
     "notes": [
-      "ال + مراة",
+      "ال + مراة — ال = «o, a» (artigo), colado à palavra",
       "Casos (إعراب) marcam-se pela vogal final: ḍamma (u) = nominativo, fatha (a) = acusativo, kasra (i) = genitivo.",
     ],
     "tables": [
@@ -126892,7 +126892,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Substantivo",
     "lemma": "كَلِمَةُ",
     "notes": [
-      "ال + كَلِمَةُ",
+      "ال + كَلِمَةُ — ال = «o, a» (artigo), colado à palavra",
       "Casos (إعراب) marcam-se pela vogal final: ḍamma (u) = nominativo, fatha (a) = acusativo, kasra (i) = genitivo.",
     ],
     "tables": [
@@ -127807,7 +127807,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo I forma (são)",
     "lemma": "بعل",
     "notes": [
-      "ب + بعل",
+      "ب + بعل — ب = «com, em, por» (preposição), colado à palavra",
       "Verbo I forma, raiz sã (فَعَلَ / يَفْعُلُ).",
     ],
     "tables": [
@@ -128052,7 +128052,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Substantivo",
     "lemma": "سلامة",
     "notes": [
-      "ب + سلامة",
+      "ب + سلامة — ب = «com, em, por» (preposição), colado à palavra",
       "Casos (إعراب) marcam-se pela vogal final: ḍamma (u) = nominativo, fatha (a) = acusativo, kasra (i) = genitivo.",
     ],
     "tables": [
@@ -129861,7 +129861,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo I forma (são)",
     "lemma": "ارسل",
     "notes": [
-      "ف + ارسل",
+      "ف + ارسل — ف = «e então» (conjunção), colado à palavra",
       "Verbo I forma, raiz sã (فَعَلَ / يَفْعُلُ).",
     ],
     "tables": [
@@ -129984,7 +129984,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo (fraco/geminado — aproximado)",
     "lemma": "انها",
     "notes": [
-      "ف + انها",
+      "ف + انها — ف = «e então» (conjunção), colado à palavra",
       "Raiz fraca/geminada: formas reais alternam (قال/يقول، مدّ/يمدّ) — acima o esquema são.",
     ],
     "tables": [
@@ -130103,7 +130103,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo (fraco/geminado — aproximado)",
     "lemma": "جاء",
     "notes": [
-      "ف + جاء",
+      "ف + جاء — ف = «e então» (conjunção), colado à palavra",
       "Raiz fraca/geminada: formas reais alternam (قال/يقول، مدّ/يمدّ) — acima o esquema são.",
     ],
     "tables": [
@@ -130466,7 +130466,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo (fraco/geminado — aproximado)",
     "lemma": "قال",
     "notes": [
-      "ف + قال",
+      "ف + قال — ف = «e então» (conjunção), colado à palavra",
       "Raiz fraca/geminada: formas reais alternam (قال/يقول، مدّ/يمدّ) — acima o esquema são.",
     ],
     "tables": [
@@ -133549,7 +133549,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo I forma (são)",
     "lemma": "اخذ",
     "notes": [
-      "و + اخذ",
+      "و + اخذ — و = «e» (conjunção), colado à palavra",
       "Verbo I forma, raiz sã (فَعَلَ / يَفْعُلُ).",
     ],
     "tables": [
@@ -133672,7 +133672,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo derivado (II–X)",
     "lemma": "انتقل",
     "notes": [
-      "و + انتقل",
+      "و + انتقل — و = «e» (conjunção), colado à palavra",
       "Forma VII: passivo/reflexivo (اِنْكَسَرَ “quebrar-se” ← كسر).",
       "Acima o esquema da forma; a I forma da raiz dá o sentido base.",
     ],
@@ -133720,7 +133720,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo I forma (são)",
     "lemma": "تغرب",
     "notes": [
-      "و + تغرب",
+      "و + تغرب — و = «e» (conjunção), colado à palavra",
       "Verbo I forma, raiz sã (فَعَلَ / يَفْعُلُ).",
     ],
     "tables": [
@@ -133965,7 +133965,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo I forma (são)",
     "lemma": "سكن",
     "notes": [
-      "و + سكن",
+      "و + سكن — و = «e» (conjunção), colado à palavra",
       "Verbo I forma, raiz sã (فَعَلَ / يَفْعُلُ).",
     ],
     "tables": [
@@ -134088,7 +134088,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo (fraco/geminado — aproximado)",
     "lemma": "شور",
     "notes": [
-      "و + شور",
+      "و + شور — و = «e» (conjunção), colado à palavra",
       "Raiz fraca/geminada: formas reais alternam (قال/يقول، مدّ/يمدّ) — acima o esquema são.",
     ],
     "tables": [
@@ -134207,7 +134207,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo (fraco/geminado — aproximado)",
     "lemma": "قال",
     "notes": [
-      "و + قال",
+      "و + قال — و = «e» (conjunção), colado à palavra",
       "Raiz fraca/geminada: formas reais alternam (قال/يقول، مدّ/يمدّ) — acima o esquema são.",
     ],
     "tables": [
@@ -134326,7 +134326,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Partícula",
     "lemma": "لكن",
     "notes": [
-      "و + لكن",
+      "و + لكن — و = «e» (conjunção), colado à palavra",
       "Partícula invariável (preposição, conjunção ou partícula de negação/futuro).",
     ],
     "tables": [
@@ -134336,11 +134336,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "forma",
           "função",
         ],
-        "note": "و + لكن",
+        "note": "و + لكن — و = «e» (conjunção), colado à palavra",
         "rows": [
           [
             "لكن",
-            "و + لكن",
+            "و + لكن — و = «e» (conjunção), colado à palavra",
           ],
         ],
         "section": "Partícula",
@@ -134357,7 +134357,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Substantivo",
     "lemma": "نقاوة",
     "notes": [
-      "و + نقاوة",
+      "و + نقاوة — و = «e» (conjunção), colado à palavra",
       "Casos (إعراب) marcam-se pela vogal final: ḍamma (u) = nominativo, fatha (a) = acusativo, kasra (i) = genitivo.",
     ],
     "tables": [

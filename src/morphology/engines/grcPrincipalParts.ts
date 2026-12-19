@@ -599,13 +599,25 @@ function inflectAorist(
   ];
 }
 
-function inflectPerfect(perf1sg: string, isMp: boolean): string[] {
+function inflectPerfect(
+  perf1sg: string,
+  isMp: boolean,
+  recessiveFn: (s: string, minSyl?: number) => string = (s) => s,
+): string[] {
   if (isMp) {
     const st = perf1sg.slice(0, -3);
     return [`${st}μαι`, `${st}σαι`, `${st}ται`, `${st}μεθα`, `${st}σθε`, `${st}νται`];
   }
   const st = perf1sg.slice(0, -1);
-  return [`${st}α`, `${st}ας`, `${st}ε(ν)`, `${st}αμεν`, `${st}ατε`, `${st}ασι(ν)`];
+  // ERR-140: acento recessivo também no plural (ἐληλύθαμεν, não ἐλήλυθαμεν).
+  return [
+    `${st}α`,
+    `${st}ας`,
+    `${st}ε(ν)`,
+    recessiveFn(`${st}αμεν`),
+    recessiveFn(`${st}ατε`),
+    `${recessiveFn(`${st}ασι`)}(ν)`,
+  ];
 }
 
 function inflectAorPass(
@@ -713,7 +725,7 @@ export function buildPrincipalPartTables(
   // Perfeito
   if (spec.perf) {
     const perf1 = prefixForm(spec.perf, split, false, recessiveFn);
-    const perfForms = inflectPerfect(perf1, !!spec.perfMp);
+    const perfForms = inflectPerfect(perf1, !!spec.perfMp, recessiveFn);
     tables.push(
       tbl(`Perfeito do indicativo — ${lemma}`, [
         [spec.perfMp ? 'médio-passivo' : 'ativo', ...perfForms],
@@ -723,18 +735,22 @@ export function buildPrincipalPartTables(
 
   // Imperativo, Infinitivos e Particípios do presente + aoristo real (ex.: ἰδών, ἐλθών)
   const presImp = presentTables.find((t) => t.caption.startsWith('Imperativo'));
+  // ERR-140: depoente (ἔρχομαι) não tem formas ativas no presente — só a
+  // linha médio-passiva do imperativo, e infinitivo/particípio médios.
+  const col = spec.presDeponent ? 2 : 1;
   if (presImp) {
-    tables.push({ ...presImp, rows: presImp.rows.slice(0, 2), wordClass: 'verb' });
+    const rows = spec.presDeponent ? presImp.rows.slice(1, 2) : presImp.rows.slice(0, 2);
+    tables.push({ ...presImp, rows, wordClass: 'verb' });
   }
   const aorPartForm = prefixForm(spec.aorPart, split, false, recessiveFn);
-  const presInf = presentTables.find((t) => t.caption.startsWith('Infinitivos'))?.rows?.[0]?.[1] ?? `${lemma}`;
-  const presPart = presentTables.find((t) => t.caption.startsWith('Particípios'))?.rows?.[0]?.[1] ?? `${lemma}`;
+  const presInf = presentTables.find((t) => t.caption.startsWith('Infinitivos'))?.rows?.[0]?.[col] ?? `${lemma}`;
+  const presPart = presentTables.find((t) => t.caption.startsWith('Particípios'))?.rows?.[0]?.[col] ?? `${lemma}`;
   tables.push({
     caption: 'Particípios e infinitivos (temas principais)',
     head: ['tempo', 'infinitivo', 'particípio (m)'],
     rows: [
       ['presente', presInf, presPart],
-      ['futuro', spec.futDeponent ? `${prefixForm(spec.fut.replace(/ομαι$/, 'εσθαι'), split, false, recessiveFn)}` : `${prefixForm(spec.fut.replace(/ω$/, 'ειν'), split, false, recessiveFn)}`, '—'],
+      ['futuro', spec.futDeponent ? `${prefixForm(spec.fut.replace(/ομαι$/, 'εσθαι'), split, false, recessiveFn)}` : `${prefixForm(spec.fut.replace(/ῶ$/, 'εῖν').replace(/ω$/, 'ειν'), split, false, recessiveFn)}`, '—'],
       ['aoristo', '—', aorPartForm],
     ],
     wordClass: 'verb',

@@ -2013,7 +2013,7 @@ const ESPERADO_IT: Record<string, unknown[]> = {
 const ESPERADO_DE: Record<string, unknown[]> = {
   article: [
     {
-      "caption": "Artikel",
+      "caption": "Artikel (artigos)",
       "head": [
         "Kasus",
         "Maskulinum",
@@ -2056,7 +2056,7 @@ const ESPERADO_DE: Record<string, unknown[]> = {
   ],
   pronoun: [
     {
-      "caption": "Pronomen",
+      "caption": "Pronomen (pronomes)",
       "head": [
         "Art",
         "Singular",
@@ -2197,7 +2197,7 @@ const ESPERADO_DE: Record<string, unknown[]> = {
   ],
   preposition: [
     {
-      "caption": "Präpositionen (Auswahl)",
+      "caption": "Präpositionen (preposições)",
       "head": [
         "Preposição",
         "Significado",
@@ -2224,7 +2224,7 @@ const ESPERADO_DE: Record<string, unknown[]> = {
   ],
   conjunction: [
     {
-      "caption": "Konjunktionen",
+      "caption": "Konjunktionen (conjunções)",
       "head": [
         "Conjunção",
         "Significado",
@@ -2266,7 +2266,7 @@ const ESPERADO_DE: Record<string, unknown[]> = {
   ],
   numeral: [
     {
-      "caption": "Zahlwörter",
+      "caption": "Zahlwörter (numerais)",
       "head": [
         "Zahl",
         "Kardinal",

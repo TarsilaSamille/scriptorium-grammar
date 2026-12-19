@@ -212,7 +212,7 @@ export function buildLemmaOptions(
   const opts = buildLemmaOptionsInner(analyze, lang, q0, extraLemmas, posHint);
   // Indonésio: a forma afixada (berfirman, mengasihi) já foi lida como verbo;
   // a classe segue para o lema, senão firman/kasih abriam como substantivo.
-  if (lang === 'id') {
+  if (lang === 'id' || lang === 'ko' || lang === 'ja') {
     return opts.map((o) =>
       !o.wordClass && /^Verbo/i.test(o.kindLabel) && o.lemma.toLowerCase() !== q0.trim().toLowerCase()
         ? { ...o, wordClass: 'verb' as WordClassId }
