@@ -6,9 +6,16 @@ import {
   verbLemmaVersion,
 } from './verbLemmas';
 import { englishLemmaOfForm } from './engines/eng';
+import { readdirSync } from 'node:fs';
 
 const DIR = new URL('../../data/verb-lemmas/', import.meta.url);
-const LANGS = ['en', 'es', 'it', 'ja', 'heb', 'pt'];
+// Todas as línguas de data/verb-lemmas: o afterAll devolve o store inteiro.
+// Com só 6 línguas, clearVerbLemmas() apagava fr/de/ru/grc/la/ar para os
+// arquivos de teste que rodassem depois (o CI falhava conforme a ordem).
+const LANGS = readdirSync(DIR)
+  .filter((f) => f.endsWith('.json'))
+  .map((f) => f.slice(0, -'.json'.length))
+  .sort();
 const ALL: Record<string, Record<string, string>> = {};
 for (const lang of LANGS) {
   ALL[lang] = JSON.parse(await Bun.file(new URL(`${lang}.json`, DIR)).text());

@@ -1456,7 +1456,8 @@
       },
       "좋았더라": {
         "pt": "era bom",
-        "en": "was good"
+        "en": "it was good",
+        "es": "era bueno"
       },
       "그": {
         "pt": "ele; aquele",
@@ -2825,6 +2826,26 @@
       "إسلام": {
         "pt": "submissão; entrega (raiz س ل م)",
         "en": "submission; surrender; Islam (root s-l-m)"
+      },
+      "خلق": {
+        "pt": "criar",
+        "en": "to create",
+        "es": "crear"
+      },
+      "خَلَقَ": {
+        "pt": "criou",
+        "en": "created",
+        "es": "creó"
+      },
+      "وَخَلَقَ": {
+        "pt": "e criou",
+        "en": "and created",
+        "es": "y creó"
+      },
+      "وخلق": {
+        "pt": "e criou",
+        "en": "and created",
+        "es": "y creó"
       }
     },
     "la": {
@@ -4601,6 +4622,11 @@
       "amo": {
         "pt": "amar (1ª sg do presente)",
         "en": "I love (present of amar)"
+      },
+      "hay": {
+        "pt": "há; existe (de haber)",
+        "en": "there is; there are",
+        "es": "hay"
       }
     },
     "ru": {
@@ -5501,6 +5527,16 @@
       "affectionner": {
         "pt": "afeiçoar-se a, inclinar-se para",
         "en": "be fond of, set one’s mind on"
+      },
+      "aujourd'hui": {
+        "pt": "hoje",
+        "en": "today",
+        "es": "hoy"
+      },
+      "aujourd’hui": {
+        "pt": "hoje",
+        "en": "today",
+        "es": "hoy"
       }
     },
     "bju": {
@@ -5971,7 +6007,15 @@
     "ru/назвать",
     "ru/назвал",
     "ko/계시다",
-    "ko/계시니라"
+    "ko/계시니라",
+    "ar/خلق",
+    "ar/خَلَقَ",
+    "ar/وَخَلَقَ",
+    "ar/وخلق",
+    "es/hay",
+    "fr/aujourd'hui",
+    "fr/aujourd’hui",
+    "ko/좋았더라"
   ],
   "staticTranslit": {
     "ja": {
@@ -6084,7 +6128,8 @@
       "창조하다": "changjohada",
       "하나님이": "Hananim",
       "하나님": "Hananim",
-      "있다": "itda"
+      "있다": "itda",
+      "좋았더라": "joatdeora"
     },
     "heb": {
       "אֵת": "et",

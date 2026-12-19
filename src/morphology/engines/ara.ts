@@ -1327,6 +1327,14 @@ export function analyzeArabicWord(
   }
 
   const PROCLITICOS_AR = ['ال', 'و', 'ف', 'ب', 'ل'] as const;
+  // GRAM-73: o proclítico tem sentido próprio, e a tela mostrava só "و + خَلَقَ".
+  const PROCLITICO_SENTIDO: Record<string, string> = {
+    'و': '«e» (conjunção)',
+    'ف': '«e então» (conjunção)',
+    'ب': '«com, em, por» (preposição)',
+    'ل': '«para, de» (preposição)',
+    'ال': '«o, a» (artigo)',
+  };
   // A primeira letra é do radical (فعلت, وجدت, بيتك), não um proclítico; e
   // اليها/إليكم é a preposição إلى + pronome, não o artigo.
   const radicalInicial = AR_RADICAL_INICIAL.test(word.replace(DIACR, ''));
@@ -1344,7 +1352,10 @@ export function analyzeArabicWord(
         return {
           ...analiseCorpo,
           lemma: analiseCorpo.lemma,
-          notes: [`${proclitico} + ${corpo}`, ...(analiseCorpo.notes ?? [])],
+          notes: [
+            `${proclitico} + ${corpo}${PROCLITICO_SENTIDO[proclitico] ? ` — ${proclitico} = ${PROCLITICO_SENTIDO[proclitico]}, colado à palavra` : ''}`,
+            ...(analiseCorpo.notes ?? []),
+          ],
         };
       }
     }

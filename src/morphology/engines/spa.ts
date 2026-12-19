@@ -332,7 +332,8 @@ function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec)
     pret = [
       `${pretStem}e`,
       `${pretStem}iste`,
-      `${pretStem}o`,
+      // hacer: hic- + o → hizo (c antes de o vira z).
+      pretStem.endsWith('c') ? `${pretStem.slice(0, -1)}zo` : `${pretStem}o`,
       `${pretStem}imos`,
       `${pretStem}isteis`,
       jStem ? `${pretStem}eron` : `${pretStem}ieron`,
@@ -740,11 +741,13 @@ const ES_IRREG_SURFACE: Record<string, string> = {
   supo: 'saber', supe: 'saber', supieron: 'saber',
   trajo: 'traer', traje: 'traer', trajeron: 'traer',
   dio: 'dar', di: 'dar', dieron: 'dar',
+  // GRAM-74: "hay" é a forma existencial de haber, não substantivo.
+  hay: 'haber', había: 'haber', hubo: 'haber', habrá: 'haber',
 };
 
 export function analyzeSpanishWord(input: string, opts?: MorphAnalyzeOptions): SpanishAnalysis | null {
   const _esClean = (input || '').trim().toLowerCase();
-  if (!opts?.posHint && ES_IRREG_SURFACE[_esClean]) {
+  if ((!opts?.posHint || opts.posHint === 'verb') && ES_IRREG_SURFACE[_esClean]) {
     const _base = analyzeSpanishWord(ES_IRREG_SURFACE[_esClean], opts);
     if (_base) return { ..._base, notes: [`Forma flexionada de ${ES_IRREG_SURFACE[_esClean]}.`, ..._base.notes] };
   }

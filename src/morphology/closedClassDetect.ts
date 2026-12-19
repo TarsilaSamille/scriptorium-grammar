@@ -151,7 +151,7 @@ const MEMBROS: Partial<Record<LangTab, Membros>> = {
     numeral:
       '零 一 二 两 兩 三 四 五 六 七 八 九 十 百 千 万 萬 亿 億 第一 第二 第三 第四 第五 第六 第七 第八 第九 第十',
     // CUV é texto tradicional: 過/嗎, não 过/吗, aparecem na tabela.
-    particle: '的 了 着 著 過 地 得 所 之 嗎 呢 吧 啊 嘛 呗 啦 们 們 把 被',
+    particle: '的 了 着 著 過 得 所 之 嗎 呢 吧 啊 嘛 呗 啦 们 們 把 被',
   },
   // Japonês: a peça central da gramática é a partícula (助詞), e por isso ela tem
   // classe própria na taxonomia. Pontos de decisão:

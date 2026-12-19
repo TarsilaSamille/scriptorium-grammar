@@ -11,6 +11,7 @@ import { closedClassFor } from './closedClassDetect';
 import { correctedPos, kindToClass } from './resolve';
 import { verbLemma } from './verbLemmas';
 import type { LangTab } from './adapters';
+import { stripHebrewProclitics } from './dictCandidates';
 
 export interface ReverseOption {
   lemma: string;
@@ -212,7 +213,7 @@ export function buildLemmaOptions(
   const opts = buildLemmaOptionsInner(analyze, lang, q0, extraLemmas, posHint);
   // Indonésio: a forma afixada (berfirman, mengasihi) já foi lida como verbo;
   // a classe segue para o lema, senão firman/kasih abriam como substantivo.
-  if (lang === 'id') {
+  if (lang === 'id' || lang === 'ko' || lang === 'ja') {
     return opts.map((o) =>
       !o.wordClass && /^Verbo/i.test(o.kindLabel) && o.lemma.toLowerCase() !== q0.trim().toLowerCase()
         ? { ...o, wordClass: 'verb' as WordClassId }
@@ -359,6 +360,28 @@ function buildLemmaOptionsInner(
   } catch {
     /* noop */
   }
+  // QA 19/12/2026 (Gn 1:2 וְחֹשֶׁךְ, Sl 1:2 לְעוֹלָם…): proclítico ו/ל/ב/כ/ה
+  // colado num nome do léxico. O reverso por sufixo tratava o ךְ final como
+  // sufixo "teu (f)" e inventava o nome "וחש" com paradigma falso. Se a base
+  // sem proclítico é um nome/adjetivo do léxico (tem glosa), ela é o lema.
+  if (lang === 'heb') {
+    const sp = stripHebrewProclitics(q);
+    if (sp.clitics.length && sp.base && sp.base !== q) {
+      let b: NormAnalysis | null = null;
+      try {
+        b = analyze(sp.base);
+      } catch {
+        b = null;
+      }
+      const cls = b ? kindToClass(b.kindId) : null;
+      if (b && b.tables.length && b.gloss && (cls === 'noun' || cls === 'adjective')) {
+        const keep = opts.filter(
+          (o) => o.wordClass && o.lemma.normalize('NFC') !== q.normalize('NFC'),
+        );
+        return [{ lemma: b.lemma, kindLabel: b.kindLabel, form: q }, ...keep];
+      }
+    }
+  }
   // Índice de irregulares do motor (quiero→querer, dit→dire) via adapter.
   // O motor já verificou contra a forma sem clítico (di, donne) — aqui só
   // monta a opção, sem re-verificar com a forma cheia (dime ≠ di nas tabelas).
@@ -451,8 +474,16 @@ function buildLemmaOptionsInner(
   // reverso, com wordClass diferente).
   if (lang === 'id') {
     const seenL = new Set<string>();
+    // QA 19/12/2026: restos da reconstrução de prefixo (rdukacita, roleh,
+    // ncela/mcela/ngcela/nycela/ccela, rmuka) quando a raiz limpa já está na lista.
+    const lemmas = new Set(opts.map((o) => o.lemma.toLowerCase()));
+    const junk = (l: string) =>
+      ['r', 'n', 'm', 'ng', 'ny', 'c'].some(
+        (p) => l.startsWith(p) && l.length > p.length + 2 && lemmas.has(l.slice(p.length)),
+      );
     const kept = opts.filter((o) => {
       const k = o.lemma.toLowerCase();
+      if (junk(k)) return false;
       if (seenL.has(k)) return false;
       seenL.add(k);
       return true;
@@ -501,7 +532,17 @@ function buildLemmaOptionsInner(
   }
   const qn = q.normalize('NFC').toLowerCase();
   const isExato = (o: ReverseOption) => o.lemma.normalize('NFC').toLowerCase() === qn;
-  if (EXATO_VENCE.has(`${lang}/${qn}`)) {
+  // QA 19/12/2026: palavra de classe fechada (id belum, sebelum) e, em indonésio,
+  // palavra sem afixo produtivo (pelita, garam) são o próprio lema — o reverso
+  // por prefixo inventava raízes (belum→"lum" = chaminé, pelita→"ita").
+  const idSemAfixo =
+    lang === 'id' &&
+    !/[-\s]/.test(qn) &&
+    !/^(meng|meny|mem|men|me|di|ber|ter|ke|per|peng|peny|pem|pen|se)/.test(qn) &&
+    // be-/bel- só é afixo com raiz verbal (belajar→ajar, bekerja→kerja); belum não.
+    !(/^be/.test(qn) && opts.some((o) => !isExato(o) && /verbo/i.test(o.kindLabel))) &&
+    !/(kan|nya|lah|kah|pun|an|i|ku|mu)$/.test(qn);
+  if (EXATO_VENCE.has(`${lang}/${qn}`) || (lang === 'id' && fechadaQ && opts.some(isExato)) || (idSemAfixo && opts.some(isExato))) {
     opts.sort((a, b) => (isExato(b) ? 1 : 0) - (isExato(a) ? 1 : 0));
   } else {
     opts.sort(
