@@ -241,7 +241,8 @@ export const ADAPTER_FACTORIES = {
           m.GERMAN_KIND_LABEL[a.kind],
           a.tables,
           a.notes ?? [],
-          a.stem ? `tema: ${a.prefix ? `${a.prefix}- + ` : ''}${a.stem}-` : '',
+          // Palavra invariável (und, aber) não tem tema de flexão.
+          a.stem && a.tables.length ? `tema: ${a.prefix ? `${a.prefix}- + ` : ''}${a.stem}-` : '',
           m.wiktionaryUrlDe(a.lemma),
           { gloss: g },
         );

@@ -1449,10 +1449,6 @@ function nounTables(
   // Deve vir ANTES da regra de 1ª declinação em -α (*πνεῦμας/*πνεῦμαν).
   if (bareLemma.endsWith('μα') && bareLemma.length >= 3) {
     const stemNoAccent = lemma;
-    const bareGrc = lemma
-    .normalize('NFD')
-    .replace(/[\u0300\u0301\u0342]/g, '')
-    .normalize('NFC');
     return {
       stem: `${stemNoAccent}τ`,
       notes: ['Neutro da 3ª declinação em -μα: tema em -ματ- (gen. -ματος, dat. -ματι).'],
@@ -2264,10 +2260,6 @@ function analyzeGreekWordImpl(
     } else {
       const bareS = lemma
         .slice(0, -1);
-      const bareGrc = lemma
-        .normalize('NFD')
-        .replace(/[̀-ͯ]/g, '')
-        .normalize('NFC');
       const last = bareS.slice(-1);
       rec = `${bareS.slice(0, -1)}${ACC[last] ?? last}ω`;
     }
@@ -2477,10 +2469,6 @@ export function greekLemmaOfForm(form: string): string[] {
     if (l && !out.includes(l)) out.push(l);
   };
   const bare = form;
-  const bareGrc = form
-    .normalize('NFD')
-    .replace(/[\u0300-\u036F]/g, '')
-    .toLowerCase();
   push(GRC_SURFACE_LEMMA[bare]);
   for (const l of lemmaOfForm(greekIdx(), (c) => {
     const a = analyzeGreekWordImpl(c, undefined, undefined, false);

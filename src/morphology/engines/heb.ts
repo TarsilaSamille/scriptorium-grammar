@@ -1104,8 +1104,8 @@ function halakPaal(t: MorphTable): MorphTable {
   return t;
 }
 
-export function analyzeHebrewWord(raw: string, opts?: { posHint?: string | null }): HebrewAnalysis {
-  const a = analyzeHebrewWordImpl(raw, opts);
+export function analyzeHebrewWord(raw: string): HebrewAnalysis {
+  const a = analyzeHebrewWordImpl(raw);
   if (!a.kind.startsWith('verb')) return a;
   // הלך segue o modelo pe-yod no futuro/imperativo/infinitivo (יֵלֵךְ, לֵךְ, לָלֶכֶת).
   const isHalak = consonants(a.root || a.lemma).replace(/ך$/, 'כ') === 'הלכ';
@@ -1118,10 +1118,9 @@ export function analyzeHebrewWord(raw: string, opts?: { posHint?: string | null 
   };
 }
 
-function analyzeHebrewWordImpl(raw: string, opts?: { posHint?: string | null }): HebrewAnalysis {
+function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
   const input = (raw || '').replace(/[\u05C3\u05BE]+$/g, '').trim();
   if (!input) return { lemma: '', root: '', kind: 'unknown', tables: [], notes: [] };
-  const hint = opts?.posHint ?? null;
 
   // HEB-SYS-01/02/03/04/05/06/07 — casos pontuais de regressão (auditoria).
   // Resolvidos diretamente antes das heurísticas gerais.

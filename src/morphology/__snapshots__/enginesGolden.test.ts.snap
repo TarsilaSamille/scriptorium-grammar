@@ -51846,7 +51846,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "also": {
     "action": null,
-    "extra": "tema: also-",
+    "extra": "",
     "gloss": null,
     "kindId": "conjunction",
     "kindLabel": "Conjunção",
@@ -51893,7 +51893,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "am": {
     "action": null,
-    "extra": "tema: am-",
+    "extra": "",
     "gloss": null,
     "kindId": "preposition",
     "kindLabel": "Preposição",
@@ -51932,7 +51932,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "an": {
     "action": null,
-    "extra": "tema: an-",
+    "extra": "",
     "gloss": null,
     "kindId": "preposition",
     "kindLabel": "Preposição",
@@ -52671,7 +52671,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "auf": {
     "action": null,
-    "extra": "tema: auf-",
+    "extra": "",
     "gloss": null,
     "kindId": "preposition",
     "kindLabel": "Preposição",
@@ -53915,7 +53915,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "da": {
     "action": null,
-    "extra": "tema: da-",
+    "extra": "",
     "gloss": null,
     "kindId": "conjunction",
     "kindLabel": "Conjunção",
@@ -53962,7 +53962,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "das": {
     "action": null,
-    "extra": "tema: das-",
+    "extra": "",
     "gloss": null,
     "kindId": "article",
     "kindLabel": "Artigo",
@@ -54422,7 +54422,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "dem": {
     "action": null,
-    "extra": "tema: dem-",
+    "extra": "",
     "gloss": null,
     "kindId": "article",
     "kindLabel": "Artigo",
@@ -54477,7 +54477,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "den": {
     "action": null,
-    "extra": "tema: den-",
+    "extra": "",
     "gloss": null,
     "kindId": "article",
     "kindLabel": "Artigo",
@@ -54532,7 +54532,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "der": {
     "action": null,
-    "extra": "tema: der-",
+    "extra": "",
     "gloss": null,
     "kindId": "article",
     "kindLabel": "Artigo",
@@ -55095,7 +55095,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "die": {
     "action": null,
-    "extra": "tema: die-",
+    "extra": "",
     "gloss": null,
     "kindId": "article",
     "kindLabel": "Artigo",
@@ -55196,7 +55196,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "ein": {
     "action": null,
-    "extra": "tema: ein-",
+    "extra": "",
     "gloss": null,
     "kindId": "article",
     "kindLabel": "Artigo",
@@ -55251,7 +55251,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "eine": {
     "action": null,
-    "extra": "tema: eine-",
+    "extra": "",
     "gloss": null,
     "kindId": "article",
     "kindLabel": "Artigo",
@@ -59596,7 +59596,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "nach": {
     "action": null,
-    "extra": "tema: nach-",
+    "extra": "",
     "gloss": null,
     "kindId": "preposition",
     "kindLabel": "Preposição",
@@ -63735,7 +63735,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "und": {
     "action": null,
-    "extra": "tema: und-",
+    "extra": "",
     "gloss": null,
     "kindId": "conjunction",
     "kindLabel": "Conjunção",
@@ -63782,7 +63782,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "unter": {
     "action": null,
-    "extra": "tema: unter-",
+    "extra": "",
     "gloss": null,
     "kindId": "preposition",
     "kindLabel": "Preposição",
@@ -64171,7 +64171,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "von": {
     "action": null,
-    "extra": "tema: von-",
+    "extra": "",
     "gloss": null,
     "kindId": "preposition",
     "kindLabel": "Preposição",
@@ -65471,7 +65471,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "zwischen": {
     "action": null,
-    "extra": "tema: zwischen-",
+    "extra": "",
     "gloss": null,
     "kindId": "preposition",
     "kindLabel": "Preposição",
@@ -65685,7 +65685,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "über": {
     "action": null,
-    "extra": "tema: über-",
+    "extra": "",
     "gloss": null,
     "kindId": "preposition",
     "kindLabel": "Preposição",

@@ -794,6 +794,7 @@ export const COMMON_ROOTS = new Set([
   'kuasa',
   'caya',
   'empuan',
+  'perempuan',
   'diri',
   'sembah',
   'ibadah',
