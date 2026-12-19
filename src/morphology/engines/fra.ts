@@ -363,6 +363,22 @@ const STEM: Record<string, StemSpec> = {
   },
 };
 
+// GRAM-74: verbos em -uire (produire, conduire, construire…) conjugavam como
+// -re regular (produi, produions). Tema em -uis- no plural, imperfeito,
+// passé simple e subjuntivo; particípio em -uit.
+for (const base of ['produire', 'conduire', 'construire', 'détruire', 'instruire', 'réduire', 'traduire', 'séduire', 'introduire', 'reproduire', 'cuire']) {
+  const r = base.slice(0, -2); // produi-
+  STEM[base] = {
+    pres: [`${r}s`, `${r}s`, `${r}t`, `${r}sons`, `${r}sez`, `${r}sent`],
+    impStem: `${r}s`,
+    pretStem: `${r}s`,
+    futStem: `${r}r`,
+    subjStem: `${r}s`,
+    part: `${r}t`,
+    pretType: 'i',
+  };
+}
+
 function fullTables(display: string, s: FullIrreg): MorphTable[] {
   const base = buildFullVerbTables({
     display,
@@ -684,6 +700,30 @@ export function analyzeFrenchWord(input: string): FrenchAnalysis | null {
     // Advérbio de negação.
     ne: { lemma: 'ne', kind: 'adverb', gloss: 'não' },
   };
+  // Contrações de preposição + artigo (au = à + le).
+  const FR_CONTRACTIONS: Record<string, string> = {
+    au: 'à + le', aux: 'à + les', du: 'de + le', des: 'de + les',
+  };
+  if (FR_CONTRACTIONS[word]) {
+    const parts = FR_CONTRACTIONS[word];
+    return {
+      lemma: word,
+      kind: 'preposition',
+      stem: word,
+      tables: [
+        table(
+          `Contração — ${word}`,
+          ['forma', 'decomposição'],
+          [[word, parts]],
+          'Contração de preposição com artigo definido.',
+          'Preposição',
+        ),
+      ],
+      notes: [`Contração: ${word} = ${parts}.`],
+      gloss: word === 'au' || word === 'aux' ? 'a + o(s); ao(s); à(s)' : 'de + o(s); do(s); da(s)',
+      conj: '—',
+    };
+  }
   const punt = FR_PUNCTUAL[word];
   if (punt) {
     return {

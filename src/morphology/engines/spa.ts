@@ -325,7 +325,7 @@ function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec)
       ? ['é', 'aste', 'ó', 'amos', 'asteis', 'aron']
       : ['í', 'iste', 'ió', 'imos', 'isteis', 'ieron'];
   // pretérito forte: -e, -iste, -o, -imos, -isteis, -eron (tuv-, pus-, dij- sem acento no -o)
-  const strongPrets = ['tuv', 'pus', 'hic', 'quis', 'pud', 'sup', 'vin', 'anduv', 'estuv', 'traj'];
+  const strongPrets = ['tuv', 'pus', 'hic', 'quis', 'pud', 'sup', 'vin', 'anduv', 'estuv', 'traj', 'dij'];
   let pret: string[];
   if (strongPrets.some((s) => pretStem === s || (spec && spec.pretStem === s))) {
     const jStem = pretStem === 'dij' || pretStem === 'traj';

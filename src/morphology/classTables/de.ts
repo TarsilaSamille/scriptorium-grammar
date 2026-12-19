@@ -73,14 +73,14 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
   conjunction: [
     {
       caption: 'Konjunktionen',
-      head: ['Konjunktion', 'Funktion'],
+      head: ['Conjunção', 'Significado', 'Função'],
       rows: [
-        ['und, oder, aber, denn', 'Addition, Alternative, Opposition, Begründung'],
-        ['weil, da, deshalb, also', 'Grund, Folge'],
-        ['wenn, während, bis, bevor', 'Zeit, Bedingung'],
-        ['obwohl, obgleich, falls', 'Konzession, Bedingung'],
-        ['damit, um … zu', 'Zweck'],
-        ['sondern', 'Ersetzung'],
+        ['und, oder, aber, denn', 'e, ou, mas, pois', 'adição, alternativa, oposição, explicação'],
+        ['weil, da, deshalb, also', 'porque, já que, por isso, portanto', 'causa, consequência'],
+        ['wenn, während, bis, bevor', 'quando/se, enquanto, até, antes de', 'tempo, condição'],
+        ['obwohl, obgleich, falls', 'embora, ainda que, caso', 'concessão, condição'],
+        ['damit, um … zu', 'para que, para', 'finalidade'],
+        ['sondern', 'mas sim', 'substituição'],
       ],
     },
   ],
