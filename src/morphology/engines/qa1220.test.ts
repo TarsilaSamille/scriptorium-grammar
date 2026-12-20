@@ -49,3 +49,13 @@ describe('QA 20/12 — tabelas hebraicas (A8)', () => {
     expect(cells('הלך').some((c) => c.includes('הִהְ'))).toBe(false);
   });
 });
+
+describe('QA 20/12 — Nif\'al e ponto do shin', () => {
+  const cells = (w: string) => (loadMorphSync('heb').analyze(w)?.tables ?? []).flatMap((t) => t.rows.flat());
+  it("Nif'al de הלך sem dagesh no ל e הוֹשִׁיב com ponto", () => {
+    expect(cells('הלך')).toContain('נִהְלַךְ');
+    expect(cells('הלך')).not.toContain('נִהְלַּךְ');
+    expect(cells('ישב')).toContain('הוֹשִׁיב');
+    expect(cells('שמר')).toContain('נִשְׁמַר');
+  });
+});

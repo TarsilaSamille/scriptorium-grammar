@@ -1153,6 +1153,26 @@ function fixHifilForm(form: string, binyan: 'hifil' | 'hufal', peYod: boolean, w
   return f.normalize('NFC');
 }
 
+/** Raízes comuns em que ש é sin (שׂ); nas demais, o ש do verbo é shin. */
+const SIN_ROOTS = new Set([
+  'שמח', 'שימ', 'שומ', 'עשה', 'שנא', 'נשא', 'שבע', 'שרפ', 'שכל', 'שכר', 'שיח', 'חשכ', 'שטנ', 'שער', 'שרר', 'בשר', 'שמאל', 'שרה', 'שגב', 'שחק',
+]);
+
+/**
+ * QA 20/12 (Tarsila): o ponto do shin/sin some porque o verbo é montado das
+ * consoantes (הוֹשִיב, נִשְמַר); e o dagesh lene só cabe em בגדכפת depois de
+ * shewa (נִהְלַּךְ → נִהְלַךְ). Vale para todos os binyanim.
+ */
+function fixVerbPointing(form: string, sin: boolean): string {
+  if (!form || form === '—') return form;
+  let f = form.normalize('NFD');
+  f = f.replace(/\u05B0([\u05D0-\u05EA])([\u05B0-\u05BB]?)\u05BC/g, (m, c, v) =>
+    /[בגדכפת]/.test(c) ? m : `\u05B0${c}${v}`,
+  );
+  f = f.replace(/\u05E9(?![\u0591-\u05C7]*[\u05C1\u05C2])/g, `\u05E9${sin ? '\u05C2' : '\u05C1'}`);
+  return f.normalize('NFC');
+}
+
 export function analyzeHebrewWord(raw: string): HebrewAnalysis {
   const a = analyzeHebrewWordImpl(raw);
   if (!a.kind.startsWith('verb')) return a;
@@ -1160,6 +1180,8 @@ export function analyzeHebrewWord(raw: string): HebrewAnalysis {
   const rootCons = consonants(a.root || a.lemma).replace(/ך$/, 'כ');
   const isHalak = rootCons === 'הלכ';
   const peYod = isHalak || /^[יו]/.test(rootCons);
+  const lemmaNfd = (a.lemma || '').normalize('NFD');
+  const sinRoot = /\u05C2/.test(lemmaNfd) || (!/\u05C1/.test(lemmaNfd) && SIN_ROOTS.has(rootCons.replace(/[ךםןףץ]$/, (m) => ({ ך: 'כ', ם: 'מ', ן: 'נ', ף: 'פ', ץ: 'צ' })[m] as string)));
   const binOf = (t: MorphTable, rowLabel: string): 'hifil' | 'hufal' | null => {
     const s = `${t.caption ?? ''} ${t.section ?? ''}`;
     if (/Hif'il/.test(rowLabel) || (/Hif'il/.test(s) && !/Huf'al/.test(s))) return 'hifil';
@@ -1174,7 +1196,14 @@ export function analyzeHebrewWord(raw: string): HebrewAnalysis {
         const rowBin = /^(Hif'il|Huf'al)$/.test(r[0]) ? binOf(t, r[0]) : binOf(t, '');
         const wayy = /^(Hif'il|Huf'al)$/.test(r[0]);
         return r.map((c, i) =>
-          i === 0 ? c : fixHebrewFinalLetters(rowBin ? fixHifilForm(c, rowBin, peYod, wayy, /ה$/.test(rootCons)) : c),
+          i === 0
+            ? c
+            : fixHebrewFinalLetters(
+                fixVerbPointing(
+                  rowBin ? fixHifilForm(c, rowBin, peYod, wayy, /ה$/.test(rootCons)) : c,
+                  sinRoot,
+                ),
+              ),
         );
       }),
     })),
