@@ -96,6 +96,8 @@ export const POS_CORRECTIONS: Record<string, string> = {
   // chinês: 說/说 marcados como NOUN antes de VERB + palavras ausentes do dicionário
   // ERR-124: 地 sozinho é o substantivo «terra» (dì); a partícula -地 só vive em compostos.
   'zh/地': 'NOUN',
+  // QA1219-A9: garam = «sal» (substantivo); o dicionário trazia ADJ.
+  'id/garam': 'NOUN',
   'zh/說': 'VERB',
   'zh/说': 'VERB',
   'zh/沒有': 'VERB',

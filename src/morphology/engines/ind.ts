@@ -178,6 +178,10 @@ function adjectiveTables(word: string): MorphTable[] {
 const NON_ADJECTIVE_ROOTS = new Set([
   'kasih', 'kata', 'laut', 'tanah', 'benda', 'bentuk', 'biji', 'buah', 'hasil', 'jenis', 'masa',
   'pagi', 'petang', 'siang', 'tahun', 'tanda', 'tempat', 'tumbuhan', 'satu', 'pertama', 'kedua', 'ketiga',
+  // QA1219-A9: substantivos concretos da lista de raízes comuns (garam = «sal»).
+  'garam', 'roti', 'tepung', 'susu', 'ragi', 'bawang', 'jelai', 'sekam', 'bulir', 'duri', 'lalang',
+  'jaring', 'kail', 'jerat', 'lubang', 'sumur', 'kolam', 'sumber', 'ladang', 'pesta', 'guruh',
+  'kilat', 'badai', 'ombak', 'banjir', 'kemarau', 'sampar', 'wabah', 'kusta',
 ]);
 function rootTables(w: string): MorphTable[] {
   return [

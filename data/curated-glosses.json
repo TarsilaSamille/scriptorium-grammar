@@ -1305,6 +1305,11 @@
       "ihm": {
         "pt": "a ele, lhe",
         "en": "to him"
+      },
+      "und": {
+        "pt": "e",
+        "en": "and",
+        "es": "y"
       }
     },
     "ko": {
@@ -1742,6 +1747,11 @@
       "계시니라": {
         "pt": "estava (honorífico)",
         "en": "was (honorific)"
+      },
+      "보다": {
+        "pt": "ver; olhar",
+        "en": "to see; to look",
+        "es": "ver; mirar"
       }
     },
     "ja": {
@@ -3518,6 +3528,16 @@
       "walaupun": {
         "pt": "embora, ainda que",
         "en": "although, even though"
+      },
+      "garam": {
+        "pt": "sal",
+        "en": "salt",
+        "es": "sal"
+      },
+      "belum": {
+        "pt": "ainda não",
+        "en": "not yet",
+        "es": "todavía no"
       }
     },
     "pt": {
@@ -6015,7 +6035,11 @@
     "es/hay",
     "fr/aujourd'hui",
     "fr/aujourd’hui",
-    "ko/좋았더라"
+    "ko/좋았더라",
+    "de/und",
+    "ko/보다",
+    "id/garam",
+    "id/belum"
   ],
   "staticTranslit": {
     "ja": {
