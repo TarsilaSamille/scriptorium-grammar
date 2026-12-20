@@ -1259,6 +1259,168 @@ function peYodTables(t: MorphTable, root: string): MorphTable {
   return t;
 }
 
+/**
+ * Verbos pe-gutural (1º radical א ה ח ע). O modelo aplicava o esquema forte
+ * e deixava o gutural com sheva simples: יִעְמֹד, נִעְמַד, הִעְמִיד, יִאְמֹר.
+ * O gutural pede sheva composto e muda a vogal do prefixo: יַעֲמֹד, נֶעֱמַד,
+ * הֶעֱמִיד, יֵעָמֵד (sem dagesh, com alongamento compensatório).
+ * אמר/אכל/אבד são pe-aleph quiescentes: יֹאמַר, וַיֹּאמֶר, לֵאמֹר.
+ */
+const PE_ALEPH_QUIESCENT = new Set(['אמר', 'אכל', 'אבד']);
+const HATEPH_SEGOL = '\u05B1';
+const HATEPH_PATACH = '\u05B2';
+const HATEPH_QAMETS = '\u05B3';
+const SEGOL = '\u05B6';
+const PATACH = '\u05B7';
+const TSERE = '\u05B5';
+
+type GutBinyan = 'qal' | 'nifal' | 'hifil' | 'hufal' | null;
+
+function gutBinyanOf(label: string): GutBinyan {
+  if (/Pa'al/.test(label)) return 'qal';
+  if (/Nif'al/.test(label)) return 'nifal';
+  if (/Hif'il/.test(label)) return 'hifil';
+  if (/Huf'al/.test(label)) return 'hufal';
+  return null;
+}
+
+function fixPeGutturalForm(form: string, g: string, bin: GutBinyan, qatal: boolean): string {
+  if (!form || form === '—' || !bin) return form;
+  const f = form.normalize('NFD');
+  const nfc = (x: string) => x.normalize('NFC');
+  const fullFor = (h: string) => (h === HATEPH_SEGOL ? SEGOL : h === HATEPH_QAMETS ? '\u05B8' : PATACH);
+  // prefixo (com vav-consecutivo opcional) + gutural com sheva + consoante seguinte
+  const re = new RegExp(
+    `^((?:\\u05D5[\\u05B7\\u05B8]\\u05BC?)?(?:\\u05DC\\u05B0)?)([\\u05D0-\\u05EA])([\\u05B0-\\u05BB]*)(\\u05BC?)${g}\\u05B0([\\u05D0-\\u05EA])([\\u0591-\\u05C7]*)`,
+  );
+  if (bin === 'nifal' && !qatal) {
+    // יִעָּמֵד → יֵעָמֵד, הִעָּמֵד → הֵעָמֵד
+    const reNif = new RegExp(`^((?:\\u05D5[\\u05B7\\u05B8]\\u05BC?)?(?:\\u05DC\\u05B0)?)([\\u05D0-\\u05EA])[\\u05B4\\u05B6](\\u05BC?)${g}\\u05B8\\u05BC`);
+    return nfc(f.replace(reNif, (_m, pre: string, p: string, dg: string) => `${pre}${p}${TSERE}${dg}${g}\u05B8`));
+  }
+  const m = f.match(re);
+  if (!m) {
+    // imperativo/infinitivo do Pa'al começam no próprio gutural: אֲמֹר → אֱמֹר
+    // (só o imperativo, de tema ֹ; אֲמַרְתֶּם e אֲמוּרָה já estão certos)
+    if (bin === 'qal' && g === 'א') return nfc(f.replace(/^\u05D0\u05B2(?=[\u05D0-\u05EA]\u05B9)/, `\u05D0${HATEPH_SEGOL}`));
+    return form;
+  }
+  const [whole, pre, p, vowels, dg, next, nextMarks] = m;
+  let pv: string;
+  let hateph: string;
+  if (bin === 'qal') {
+    if (p === 'ל') {
+      pv = g === 'א' ? SEGOL : PATACH;
+      hateph = g === 'א' ? HATEPH_SEGOL : HATEPH_PATACH;
+    } else if (p === 'א') {
+      pv = SEGOL;
+      hateph = HATEPH_SEGOL;
+    } else if (g === 'א') {
+      pv = SEGOL;
+      hateph = HATEPH_SEGOL;
+    } else {
+      pv = PATACH;
+      hateph = g === 'ח' ? '\u05B0' : HATEPH_PATACH;
+    }
+  } else if (bin === 'nifal') {
+    pv = SEGOL;
+    hateph = HATEPH_SEGOL;
+  } else if (bin === 'hifil') {
+    if (qatal && p === 'ה') {
+      pv = SEGOL;
+      hateph = HATEPH_SEGOL;
+    } else {
+      pv = vowels.includes('\u05B7') ? PATACH : vowels || PATACH;
+      hateph = HATEPH_PATACH;
+    }
+  } else {
+    pv = vowels || '\u05B8';
+    hateph = HATEPH_QAMETS;
+  }
+  // Sheva composto antes de sheva vira vogal plena: יַעֲמֹד, mas יַעַמְדוּ.
+  if (hateph !== '\u05B0' && /\u05B0/.test(nextMarks)) hateph = fullFor(hateph);
+  const rebuilt = `${pre}${p}${pv}${dg}${g}${hateph}${next}${nextMarks}`;
+  return nfc(f.replace(whole, rebuilt));
+}
+
+function peAlephQuiescentFut(root: string): string[] {
+  const [, c2, c3f] = Array.from(root);
+  const c3 = finalToMedial(c3f);
+  const fin = (x: string) => fixHebrewFinalLetters(x);
+  const base = (p: string) => `${p}\u05B9\u05D0${c2}`; // יֹא + c2
+  const a = (p: string) => fin(`${base(p)}${PATACH}${c3}`);
+  const voc = (p: string, suf: string) => `${base(p)}\u05B0${c3}${suf}`;
+  const fpl = (p: string) => `${base(p)}${PATACH}${c3}\u05B0\u05E0\u05B8\u05D4`;
+  return [
+    a('\u05D9'),
+    a('\u05EA\u05BC'),
+    voc('\u05EA\u05BC', '\u05B4\u05D9'),
+    fin(`\u05D0\u05B9${c2}${PATACH}${c3}`),
+    voc('\u05D9', '\u05D5\u05BC'),
+    fpl('\u05EA\u05BC'),
+    voc('\u05EA\u05BC', '\u05D5\u05BC'),
+    fpl('\u05EA\u05BC'),
+    a('\u05E0'),
+  ].map((x) => x.normalize('NFC'));
+}
+
+function peGutturalTables(t: MorphTable, root: string): MorphTable {
+  const g = root[0];
+  const caption = `${t.caption ?? ''}`;
+  const quiescent = PE_ALEPH_QUIESCENT.has(root);
+  const [, c2, c3f] = Array.from(root);
+  if (/Vav-consecutivo/.test(caption) || /Vav-consecutivo/.test(t.section ?? '')) {
+    return {
+      ...t,
+      rows: t.rows.map((r) => {
+        if (quiescent && r[0] === "Pa'al") {
+          const fut = peAlephQuiescentFut(root);
+          const theme = root === 'אמר' ? SEGOL : PATACH;
+          const c3 = finalToMedial(c3f);
+          const short = (p: string) => fixHebrewFinalLetters(`\u05D5${PATACH}${p}\u05BC\u05B9\u05D0${c2}${theme}${c3}`).normalize('NFC');
+          return [
+            r[0],
+            short('\u05D9'),
+            short('\u05EA'),
+            `\u05D5${PATACH}${fut[2]}`.normalize('NFC'),
+            `\u05D5\u05B8${fut[3]}`.normalize('NFC'),
+            `\u05D5${PATACH}\u05D9\u05BC${fut[4].normalize('NFD').slice(1)}`.normalize('NFC'),
+            short('\u05E0'),
+          ];
+        }
+        const bin = gutBinyanOf(r[0]);
+        return r.map((c, i) => (i === 0 ? c : fixPeGutturalForm(c, g, bin, false)));
+      }),
+    };
+  }
+  const bin = gutBinyanOf(caption);
+  if (!bin) return t;
+  if (quiescent && bin === 'qal' && /^Futuro/.test(caption)) {
+    const fut = peAlephQuiescentFut(root);
+    return { ...t, rows: t.rows.map((r, i) => (fut[i] ? [r[0], fut[i]] : r)) };
+  }
+  return {
+    ...t,
+    rows: t.rows.map((r) => {
+      const isPart = /particípio/.test(r[0]);
+      const rowQatal = /^Passado/.test(caption) || (bin === 'nifal' && isPart);
+      if (quiescent && bin === 'qal' && r[0] === 'infinitivo') {
+        const c3 = finalToMedial(c3f);
+        const cons =
+          root === 'אמר'
+            ? `\u05DC\u05B5\u05D0\u05DE\u05B9\u05E8`
+            : fixHebrewFinalLetters(`\u05DC${SEGOL}\u05D0${HATEPH_SEGOL}${c2}\u05B9${c3}`);
+        return ['infinitivo', cons.normalize('NFC'), ...r.slice(2)];
+      }
+      return r.map((c, i) => {
+        if (i === 0) return c;
+        if (r[0] === 'infinitivo' && i >= 3) return c;
+        return fixPeGutturalForm(c, g, bin, rowQatal);
+      });
+    }),
+  };
+}
+
 function halakPaal(t: MorphTable): MorphTable {
   if (!/Pa'al/.test(t.caption)) return t;
   if (/^Futuro/.test(t.caption)) {
@@ -1341,7 +1503,9 @@ export function analyzeHebrewWord(raw: string): HebrewAnalysis {
     if (/Huf'al/.test(rowLabel) || /Huf'al/.test(s)) return 'hufal';
     return null;
   };
-  return {
+  // היה/חיה mantêm hireq + sheva mudo: יִהְיֶה, יִחְיֶה, לִהְיוֹת.
+  const peGut = !isHalak && /^[אהחע]/.test(rootCons) && rootCons.length === 3 && rootCons !== 'היה' && rootCons !== 'חיה';
+  const fixed: HebrewAnalysis = {
     ...a,
     tables: (isHalak
       ? a.tables.map(halakPaal)
@@ -1366,6 +1530,7 @@ export function analyzeHebrewWord(raw: string): HebrewAnalysis {
       }),
     })),
   };
+  return peGut ? { ...fixed, tables: fixed.tables.map((t) => peGutturalTables(t, rootCons)) } : fixed;
 }
 
 function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
