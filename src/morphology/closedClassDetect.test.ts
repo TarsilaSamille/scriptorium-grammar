@@ -233,6 +233,12 @@ describe('detecção de classe fechada', () => {
     expect(closedClassOf('ar', 'إِلَى')).toBe('preposition');
   });
 
+  it('reconhece o numeral hebraico 8 (שְׁמוֹנֶה / שמונה / שמנה)', () => {
+    expect(closedClassFor('heb', 'שְׁמוֹנֶה')).toBe('numeral');
+    expect(closedClassFor('heb', 'שמונה')).toBe('numeral');
+    expect(closedClassFor('heb', 'שמנה')).toBe('numeral');
+  });
+
   it('zh: as cinco classes fechadas clássicas', () => {
     // pronome
     expect(closedClassOf('zh', '我')).toBe('pronoun');
