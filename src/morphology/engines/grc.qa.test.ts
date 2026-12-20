@@ -52,3 +52,43 @@ describe('GRC contract verb QA', () => {
     ]);
   });
 });
+
+describe('QA1219 — Mateus 5 (lemas e paradigmas)', () => {
+  const cells = (w: string) => analyzeGreekWord(w).tables.flatMap((t) => t.rows.flat());
+  it.each([
+    ['πενθοῦντες', 'πενθέω'],
+    ['καθίσαντος', 'καθίζω'],
+    ['δεδιωγμένοι', 'διώκω'],
+    ['ψευδόμενοι', 'ψεύδομαι'],
+    ['ἐλεήμονες', 'ἐλεήμων'],
+    ['γῆν', 'γῆ'],
+    ['καρδίᾳ', 'καρδία'],
+    ['δικαιοσύνην', 'δικαιοσύνη'],
+    ['προφήτας', 'προφήτης'],
+    ['πραεῖς', 'πραΰς'],
+    ['ἅλας', 'ἅλας'],
+  ])('%s → %s', (form, lemma) => {
+    expect(analyzeGreekWord(form).lemma).toBe(lemma);
+  });
+  it.each([
+    ['καθαροὶ', 'καθαρός'],
+    ['υἱοὶ', 'υἱός'],
+    ['μαθηταὶ', 'μαθητής'],
+    ['πονηρὸν', 'πονηρός'],
+    ['μισθὸς', 'μισθός'],
+  ])('grave de %s não passa para o lema', (form, lemma) => {
+    expect(analyzeGreekWord(form).lemma).toBe(lemma);
+  });
+  it('ἅλας declina no tema ἁλατ-', () => {
+    expect(cells('ἅλας')).toContain('ἅλατος');
+  });
+  it('ἁγιάζω: dental some antes de σ/κ e vira σ antes de μ/θ', () => {
+    const c = cells('ἁγιάζω');
+    for (const f of ['ἁγιάσω', 'ἡγίασα', 'ἡγίακα', 'ἡγίασμαι', 'ἡγιάσθην', 'ἁγίασον', 'ἁγιάσαι']) expect(c).toContain(f);
+    expect(c.some((x) => /ζ[σκμ]/.test(x.normalize('NFD').replace(/[\u0300-\u036f]/g, '')))).toBe(false);
+  });
+  it('penúltima longa leva circunflexo no infinitivo/imperativo', () => {
+    expect(cells('κληρονομέω')).toEqual(expect.arrayContaining(['κληρονομῆσαι', 'κεκληρονομῆσθαι']));
+    expect(cells('λύω')).toEqual(expect.arrayContaining(['λῦσαι', 'λῦσον', 'λελύσθαι']));
+  });
+});

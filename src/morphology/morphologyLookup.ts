@@ -463,6 +463,8 @@ function buildLemmaOptionsInner(
     'es/condenacion',
     // γίνομαι é depoente: o "γίνω" regular é só candidato por sufixo.
     'grc/γίνομαι',
+    // QA1219-A4: ἅλας (“sal”, tema ἁλατ-) — ἅλος/ἅλα/ἅλη eram só sufixos.
+    'grc/ἅλας',
   ]);
   // Alemão: forma capitalizada é substantivo — "menschen"/"kinder" como
   // verbo fraco reconstruído são lixo (ERR-131).
@@ -493,6 +495,25 @@ function buildLemmaOptionsInner(
   // Grego: τέκνα/δῶρον/ὄνομα/βασιλεία geravam um "τέκνος/δῶρος/ὄνομος/
   // βασιλείος" de 2ª declinação (o -α/-ον casava com a tabela de adjetivo).
   // Se a mesma raiz já tem lema neutro/feminino, o -ος reconstruído sai.
+  // QA1219-A2: ἐλεήμονες → ἐλεήμων (adjetivo). O reverso verbal tirava o
+  // "aumento" ἐ- e inventava λεήμονω; com um nome/adjetivo que tem a forma na
+  // tabela, o verbo regular fora do corpus é descartado.
+  if (lang === 'grc' && opts.length > 1) {
+    const qnfc = q.normalize('NFC');
+    const nominalHit = opts.some(
+      (o) => !/verbo/i.test(o.kindLabel) && o.form.normalize('NFC') === qnfc,
+    );
+    if (nominalHit) {
+      const kept = opts.filter(
+        (o) => {
+          if (!/^Verbo regular/i.test(o.kindLabel)) return true;
+          const b = (w: string) => w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+          return isKnownCorpusVerb(lang, o.lemma) && b(o.lemma).slice(0, 2) === b(q).slice(0, 2);
+        },
+      );
+      if (kept.length) opts.splice(0, opts.length, ...kept);
+    }
+  }
   if (lang === 'grc' && opts.length > 1) {
     const bare = (w: string) =>
       w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();

@@ -20,6 +20,24 @@ export type { MorphTable } from '../morph-common';
 /** Superfícies flexionadas frequentes fora de João 1 (ex.: Mateus 5). */
 const GRC_SURFACE_LEMMA: Record<string, string> = {
   μακαριοι: 'μακάριος',
+  // QA1219-A1/A2/A4: particípios e casos oblíquos de Mateus 5 que caíam em
+  // lema inventado (δεδιωγω, ψευδοω, δικαιοσύνος, προφήτος, πραειδ-).
+  πενθουντες: 'πενθέω',
+  καθισαντος: 'καθίζω',
+  δεδιωγμενοι: 'διώκω',
+  ψευδομενοι: 'ψεύδομαι',
+  ελεημονες: 'ἐλεήμων',
+  γην: 'γῆ',
+  δικαιοσυνην: 'δικαιοσύνη',
+  δικαιοσυνης: 'δικαιοσύνη',
+  προφητας: 'προφήτης',
+  προφηται: 'προφήτης',
+  πραεις: 'πραΰς',
+  υιοι: 'υἱός',
+  μαθηται: 'μαθητής',
+  ειρηνοποιοι: 'εἰρηνοποιός',
+  καθαροι: 'καθαρός',
+  πονηρον: 'πονηρός',
   εσταυρωθη: 'σταυρόω',
   ηγερθη: 'ἐγείρω',
   απεκριθη: 'ἀποκρίνομαι',
@@ -757,7 +775,76 @@ const IRREGULARS: Record<string, { label: string; tables: MorphTable[]; notes: s
   },
 };
 
+/**
+ * QA1219-A5: penúltima longa + última breve leva circunflexo (κληρονομῆσαι,
+ * κεκληρονομῆσθαι, πιστεῦσαι, λῦσον). Só para terminações -σαι/-σθαι/-σον,
+ * onde a forma é montada por concatenação e herda o agudo do tema.
+ * `longUI`: ι/υ do tema são longos (λύω → λῦσαι; o perfeito λελύσθαι é breve).
+ */
+function penultCirc(form: string, longUI = false): string {
+  const nfd = form.normalize('NFD');
+  const m = nfd.match(/([αεηιοωυ])([\u0313\u0314\u0308]?)\u0301(σαι|σθαι|σον)$/);
+  if (!m || m.index === undefined) return form;
+  const v = m[1];
+  const prev = nfd[m.index - 1] ?? '';
+  const diph = (v === 'ι' || v === 'υ') && /[αεοη]/.test(prev);
+  const long = v === 'η' || v === 'ω' || diph || (longUI && (v === 'ι' || v === 'υ') && !/[αεοη]/.test(prev));
+  if (!long) return form;
+  const at = m.index + m[1].length + m[2].length;
+  return (nfd.slice(0, at) + '\u0342' + nfd.slice(at + 1)).normalize('NFC');
+}
+
+/**
+ * QA1219-A5: verbos de tema em dental/ζ (ἁγιάζω, σῴζω, ἐλπίζω): o ζ cai antes
+ * de σ e κ e vira σ antes de μ, τ, θ (ἁγιάσω, ἡγίακα, ἡγίασμαι, ἡγιάσθην).
+ */
+function dentalSandhi(form: string): string {
+  return form
+    .normalize('NFD')
+    .replace(/[ζδθτ]([\u0300-\u036f]*)(σ|κ)/g, '$1$2')
+    .replace(/[ζδθ]([\u0300-\u036f]*)(μ|τ|θ)/g, 'σ$1$2')
+    .normalize('NFC');
+}
+
 function regularVerbTables(
+  lemma: string,
+  stem: string,
+  cv: Contract,
+  deponent: boolean,
+): { tables: MorphTable[]; notes: string[] } {
+  const raw = regularVerbTablesRaw(lemma, stem, cv, deponent);
+  const stemB = withoutAccent(stem);
+  const dental = !cv && /[ζδθ]$/.test(stemB);
+  const longUI = !cv && /[^αεοη][υι]$/.test(stemB);
+  const red = reduplicateWithPreverb(sigmaticStem(stem, cv), reduplicate);
+  const ptc = `${withoutAccent(red).slice(0, dental ? -1 : undefined)}σμένοι`;
+  const fix = (cell: string, caption: string, rowLabel: string, col: number): string => {
+    let out = cell;
+    if (dental) {
+      if (/νται$/.test(withoutAccent(out)) && /[ζδθ]νται$/.test(withoutAccent(out))) return `${ptc} εἰσί(ν)`;
+      if (/[ζδθ]ντο$/.test(withoutAccent(out))) return `${ptc} ἦσαν`;
+      out = dentalSandhi(out);
+    }
+    const isInf = /^Infinitivos/.test(caption);
+    const isImp = /^Imperativo/.test(caption);
+    if ((isInf && rowLabel === 'aoristo' && col === 1) || (isImp && /^aor\. (ativo|médio)$/.test(rowLabel) && col === 1)) {
+      out = penultCirc(out, longUI);
+    } else if (isInf && rowLabel === 'perfeito' && col >= 2) {
+      out = penultCirc(out, false);
+    }
+    return out;
+  };
+  const tables = raw.tables.map((t) => ({
+    ...t,
+    rows: t.rows.map((r) => r.map((c, i) => (i === 0 ? c : fix(c, t.caption ?? '', r[0], i)))),
+  }));
+  const notes = dental
+    ? [...raw.notes, `Tema em ${stemB.slice(-1)}: a dental cai antes de σ/κ e vira σ antes de μ/τ/θ (3ª pl. do perfeito médio é perifrástica: ${ptc} εἰσί(ν)).`]
+    : raw.notes;
+  return { tables, notes };
+}
+
+function regularVerbTablesRaw(
   lemma: string,
   stem: string,
   cv: Contract,
@@ -1288,7 +1375,7 @@ function regularVerbTables(
       caption: 'Imperativo (2ª/3ª sg · 2ª/3ª pl)',
       head: ['', '2ª sg', '3ª sg', '2ª pl', '3ª pl'],
       rows: [
-        ['pres. ativo', `${stem}ε`, `${stemBare}έτω`, `${stem}ετε`, `${stemBare}όντων`],
+        ['pres. ativo', R(`${stem}ε`), `${stemBare}έτω`, `${stem}ετε`, `${stemBare}όντων`],
         ['pres. m/p', `${stem}ου`, `${stemBare}έσθω`, `${stem}εσθε`, `${stemBare}έσθων`],
         ['aor. ativo', R(`${sig}σον`), `${sigBare}σάτω`, `${sig}σατε`, `${sigBare}σάντων`],
         ['aor. médio', R(`${sig}σαι`), `${sigBare}σάσθω`, `${sig}σασθε`, `${sigBare}σάσθων`],
@@ -1742,6 +1829,11 @@ export function analyzeGreekWord(
   stemOverride?: string,
   opts?: MorphAnalyzeOptions,
 ): GreekAnalysis {
+  // QA1219-A2: acento grave (καθαροὶ, μισθὸς) só existe dentro da frase; isolada
+  // a palavra leva agudo, então o lema não pode herdar o grave.
+  if (rawLemma && /\u0300/.test(rawLemma.normalize('NFD'))) {
+    rawLemma = rawLemma.normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC');
+  }
   const _gBare = (rawLemma || '').trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   if (GRC_EXTRA_LEX[_gBare]) {
     const info = GRC_EXTRA_LEX[_gBare];
@@ -1893,6 +1985,12 @@ export function analyzeGreekWord(
       pl: ['βόες', 'βοῶν', 'βουσί(ν)', 'βοῦς', 'βόες'],
       note: '3ª declinação em ditongo (βοῦς, βοός = “boi, vaca”).',
     },
+    αλας: {
+      lemma: 'ἅλας', stem: 'ἁλατ',
+      sg: ['ἅλας', 'ἅλατος', 'ἅλατι', 'ἅλας', 'ἅλας'],
+      pl: ['ἅλατα', 'ἁλάτων', 'ἅλασι(ν)', 'ἅλατα', 'ἅλατα'],
+      note: '3ª declinação neutra em dental -ατ (ἅλας, ἅλατος = “sal”).',
+    },
     σωτηρ: {
       lemma: 'σωτήρ', stem: 'σωτηρ',
       sg: ['σωτήρ', 'σωτῆρος', 'σωτῆρι', 'σωτῆρα', 'σῶτερ'],
@@ -1953,6 +2051,32 @@ export function analyzeGreekWord(
         },
       ],
       notes: [info.note],
+    };
+  }
+  // QA1219-A2: ἐλεήμων é adjetivo de 2 terminações da 3ª declinação (tema
+  // ἐλεημον-); sem tabela, ἐλεήμονες caía num verbo inventado (λεήμονω).
+  if (_gBare === 'ελεημων' || _gBare === 'ελεημονες') {
+    return {
+      lemma: 'ἐλεήμων',
+      kind: 'adjective',
+      stem: 'ἐλεημον',
+      tables: [
+        {
+          caption: '3ª declinação — ἐλεήμων, ἐλεῆμον (tema ἐλεημον-)',
+          section: 'Adjetivo',
+          wordClass: 'adjective',
+          head: ['Caso', 'masc/fem sg', 'neutro sg', 'masc/fem pl', 'neutro pl'],
+          rows: [
+            ['Nominativo', 'ἐλεήμων', 'ἐλεῆμον', 'ἐλεήμονες', 'ἐλεήμονα'],
+            ['Genitivo', 'ἐλεήμονος', 'ἐλεήμονος', 'ἐλεημόνων', 'ἐλεημόνων'],
+            ['Dativo', 'ἐλεήμονι', 'ἐλεήμονι', 'ἐλεήμοσι(ν)', 'ἐλεήμοσι(ν)'],
+            ['Acusativo', 'ἐλεήμονα', 'ἐλεῆμον', 'ἐλεήμονας', 'ἐλεήμονα'],
+            ['Vocativo', 'ἐλεῆμον', 'ἐλεῆμον', 'ἐλεήμονες', 'ἐλεήμονα'],
+          ],
+          note: 'Adjetivo de duas terminações em -ων, -ον (“misericordioso”).',
+        },
+      ],
+      notes: ['Adjetivo ἐλεήμων, ἐλεῆμον (“misericordioso”), 3ª declinação.'],
     };
   }
   if (_gBare === 'αιων') {
@@ -2156,6 +2280,8 @@ function analyzeGreekWordImpl(
     'ἀρχαί': 'ἀρχή',
     'ἀρχαῖς': 'ἀρχή',
     'ἀρχάς': 'ἀρχή',
+    'καρδίᾳ': 'καρδία',
+    'καρδίαν': 'καρδία',
   };
   const exactNoun = EXACT_SURFACE_LEMMA[lemma.normalize('NFC').toLowerCase()];
   const surfaceNoun = exactNoun ?? GRC_SURFACE_LEMMA[bareGrc];
