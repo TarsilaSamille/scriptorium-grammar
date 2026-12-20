@@ -619,9 +619,17 @@ function pastForms(b: string, [a, c2, c3]: R3): string[] {
 const isLamedGuttural = (c3: string) => 'אהחע'.includes(c3);
 const isLamedHe = (c3: string) => c3 === 'ה';
 
+// Estativos de tema "a" no Pa'al (QA 20/12): o futuro e o imperativo levam
+// patah, não holem (אהב → יֶאֱהַב, אֱהַב; גדל → יִגְדַּל; למד → יִלְמַד;
+// חזק → יֶחֱזַק). Antes saía יֶאֱהֹב, יִגְדֹּל, יַחְזֹק.
+const QAL_A_THEME = new Set([
+  'אהב', 'גדל', 'למד', 'לבש', 'חזק', 'שכב', 'כבד', 'קרב', 'רכב', 'זקן', 'קדש', 'דבק', 'אשם',
+]);
+const isQalATheme = ([a, c2, c3]: R3) => QAL_A_THEME.has(`${a}${c2}${finalToMedial(c3)}`);
+
 // ---- futuro (yiqtol): tema por binyan (reusado pelo vav-consecutivo) ----
 function futStem(b: string, [a, c2, c3]: R3): string {
-  const lg = isLamedGuttural(c3);
+  const lg = isLamedGuttural(c3) || (b === 'paal' && isQalATheme([a, c2, c3]));
   const lh = isLamedHe(c3);
   const py = a === 'י'; // pe-yod (פ״י)
   const pn = a === 'נ'; // pe-nun (פ״נ)
@@ -839,7 +847,7 @@ function futForms(b: string, [a, c2, c3]: R3): string[] {
 
 // ---- imperativo, infinitivo, particípio por binyan ----
 function imperatives(b: string, [a, c2, c3]: R3): string[][] {
-  const lg = isLamedGuttural(c3);
+  const lg = isLamedGuttural(c3) || (b === 'paal' && isQalATheme([a, c2, c3]));
   const lh = isLamedHe(c3);
   const qalMark = qalDagesh(a);
   if ((c2 === 'ו' || c2 === 'י') && c3 !== 'ה' && b === 'paal') {
@@ -1284,7 +1292,7 @@ function gutBinyanOf(label: string): GutBinyan {
   return null;
 }
 
-function fixPeGutturalForm(form: string, g: string, bin: GutBinyan, qatal: boolean): string {
+function fixPeGutturalForm(form: string, g: string, bin: GutBinyan, qatal: boolean, aTheme = false): string {
   if (!form || form === '—' || !bin) return form;
   const f = form.normalize('NFD');
   const nfc = (x: string) => x.normalize('NFC');
@@ -1302,7 +1310,17 @@ function fixPeGutturalForm(form: string, g: string, bin: GutBinyan, qatal: boole
   if (!m) {
     // imperativo/infinitivo do Pa'al começam no próprio gutural: אֲמֹר → אֱמֹר
     // (só o imperativo, de tema ֹ; אֲמַרְתֶּם e אֲמוּרָה já estão certos)
-    if (bin === 'qal' && g === 'א') return nfc(f.replace(/^\u05D0\u05B2(?=[\u05D0-\u05EA]\u05B9)/, `\u05D0${HATEPH_SEGOL}`));
+    if (bin === 'qal' && g === 'א') {
+      // estativo de tema "a": אֲהַב → אֱהַב; אִהְבִי → אֶהֱבִי, אִהְבוּ → אֶהֱבוּ
+      if (aTheme) {
+        return nfc(
+          f
+            .replace(/^\u05D0\u05B2(?=[\u05D0-\u05EA]\u05BC?\u05B7)/, `\u05D0${HATEPH_SEGOL}`)
+            .replace(/^\u05D0\u05B4([\u05D0-\u05EA])\u05B0([\u05D0-\u05EA])(\u05B4\u05D9|\u05D5\u05BC)$/, `\u05D0${SEGOL}$1${HATEPH_SEGOL}$2$3`),
+        );
+      }
+      return nfc(f.replace(/^\u05D0\u05B2(?=[\u05D0-\u05EA]\u05B9)/, `\u05D0${HATEPH_SEGOL}`));
+    }
     return form;
   }
   const [whole, pre, p, vowels, dg, next, nextMarks] = m;
@@ -1315,7 +1333,8 @@ function fixPeGutturalForm(form: string, g: string, bin: GutBinyan, qatal: boole
     } else if (p === 'א') {
       pv = SEGOL;
       hateph = HATEPH_SEGOL;
-    } else if (g === 'א') {
+    } else if (g === 'א' || (aTheme && g !== 'ע')) {
+      // estativos de tema "a": יֶאֱהַב, יֶחֱזַק (não יַחְזַק)
       pv = SEGOL;
       hateph = HATEPH_SEGOL;
     } else {
@@ -1368,6 +1387,7 @@ function peGutturalTables(t: MorphTable, root: string): MorphTable {
   const g = root[0];
   const caption = `${t.caption ?? ''}`;
   const quiescent = PE_ALEPH_QUIESCENT.has(root);
+  const aTheme = QAL_A_THEME.has(root);
   const [, c2, c3f] = Array.from(root);
   if (/Vav-consecutivo/.test(caption) || /Vav-consecutivo/.test(t.section ?? '')) {
     return {
@@ -1389,7 +1409,10 @@ function peGutturalTables(t: MorphTable, root: string): MorphTable {
           ];
         }
         const bin = gutBinyanOf(r[0]);
-        return r.map((c, i) => (i === 0 ? c : fixPeGutturalForm(c, g, bin, false)));
+        const out = r.map((c, i) => (i === 0 ? c : fixPeGutturalForm(c, g, bin, false, aTheme && bin === 'qal')));
+        // אהב: 1ª sg narrativa וָאֹהַב (Ml 1,2), com o א quiescente
+        if (root === 'אהב' && bin === 'qal') out[4] = 'וָאֹהַב';
+        return out;
       }),
     };
   }
@@ -1415,7 +1438,7 @@ function peGutturalTables(t: MorphTable, root: string): MorphTable {
       return r.map((c, i) => {
         if (i === 0) return c;
         if (r[0] === 'infinitivo' && i >= 3) return c;
-        return fixPeGutturalForm(c, g, bin, rowQatal);
+        return fixPeGutturalForm(c, g, bin, rowQatal, aTheme && bin === 'qal' && !rowQatal);
       });
     }),
   };

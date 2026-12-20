@@ -23,4 +23,17 @@ describe('verbos pe-gutural', () => {
     const c = cells('היה');
     expect(c.has('לִהְיוֹת')).toBe(true);
   });
+
+  it('estativos de tema a: אהב, חזק, גדל', () => {
+    const a = cells('אהב');
+    for (const f of ['יֶאֱהַב', 'תֶּאֱהַב', 'אֶאֱהַב', 'יֶאֶהְבוּ', 'וַיֶּאֱהַב', 'וַתֶּאֱהַב', 'וָאֹהַב', 'אֱהַב', 'אֶהֱבוּ', 'אָהַב']) {
+      expect(a.has(f), f).toBe(true);
+    }
+    expect(a.has('יֶאֱהֹב')).toBe(false);
+    const h = cells('חזק');
+    for (const f of ['יֶחֱזַק', 'וַיֶּחֱזַק', 'חֲזַק', 'חִזְקוּ']) expect(h.has(f), f).toBe(true);
+    const g = cells('גדל');
+    for (const f of ['יִגְדַּל', 'וַיִּגְדַּל', 'גְּדַל']) expect(g.has(f), f).toBe(true);
+    expect(cells('כתב').has('יִכְתֹּב')).toBe(true);
+  });
 });
