@@ -98,8 +98,7 @@ export const POS_CORRECTIONS: Record<string, string> = {
   'zh/地': 'NOUN',
   // QA1219-A9: garam = «sal» (substantivo); o dicionário trazia ADJ.
   'id/garam': 'NOUN',
-  // QA1219-A11: beati (Mt 5) é o adjetivo beato no plural, não substantivo.
-  'it/beati': 'ADJ',
+  // QA1219-A11: beato é adjetivo (o plural beati já está mais abaixo).
   'it/beato': 'ADJ',
   'zh/說': 'VERB',
   'zh/说': 'VERB',
