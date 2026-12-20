@@ -24620,7 +24620,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "בדל",
             "בדל",
-            "הַבדל",
+            "הַבּדל",
           ],
         ],
         "section": "בדל",
@@ -24738,7 +24738,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "בהה",
             "בהַת",
-            "הַבהה",
+            "הַבּהה",
           ],
         ],
         "section": "בהה",
@@ -26254,7 +26254,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "בתוכ",
             "בתוכ",
-            "הַבתוכ",
+            "הַבּתוכ",
           ],
         ],
         "section": "בתוכ",
@@ -26448,7 +26448,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "מַיִם",
             "מְיַמ",
-            "הַמַיִם",
+            "הַמַּיִם",
           ],
         ],
         "section": "מַיִם",
@@ -26571,7 +26571,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "מַיִם",
             "מְיַמ",
-            "הַמַיִם",
+            "הַמַּיִם",
           ],
         ],
         "section": "מַיִם",
@@ -26694,7 +26694,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "plural",
             "שָׁמַיִם",
             "שְׁמֵי",
-            "הַשָׁמַיִם",
+            "הַשָּׁמַיִם",
           ],
         ],
         "section": "שָׁמַיִם",
@@ -30857,7 +30857,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "מַיִם",
             "מְיַמ",
-            "הַמַיִם",
+            "הַמַּיִם",
           ],
         ],
         "section": "מַיִם",
@@ -30980,7 +30980,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "plural",
             "שָׁמַיִם",
             "שְׁמֵי",
-            "הַשָׁמַיִם",
+            "הַשָּׁמַיִם",
           ],
         ],
         "section": "שָׁמַיִם",
@@ -31103,7 +31103,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "plural",
             "שָׁמַיִם",
             "שְׁמֵי",
-            "הַשָׁמַיִם",
+            "הַשָּׁמַיִם",
           ],
         ],
         "section": "שָׁמַיִם",
@@ -31221,7 +31221,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "וְאֵ֥ת",
             "וְאֵ֥ת",
-            "הַוְאֵ֥ת",
+            "הַוְּאֵ֥ת",
           ],
         ],
         "section": "וְאֵ֥ת",
@@ -31935,7 +31935,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "יהִ֣י",
             "יהִ֣י",
-            "הַיהִ֣י",
+            "הַיּהִ֣י",
           ],
         ],
         "section": "יהִ֣י",
@@ -32053,7 +32053,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "וַֽיְהִי",
             "וַֽיְהִי",
-            "הַוַֽיְהִי",
+            "הַוַּֽיְהִי",
           ],
         ],
         "section": "וַֽיְהִי",
@@ -37220,13 +37220,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "וָבֹ֔הוּ": {
     "action": null,
-    "extra": "וָבֹ֔הוּ · substantivo ",
-    "gloss": null,
+    "extra": "בֹּהוּ · substantivo masculino · “vazio; desolação”",
+    "gloss": "vazio; desolação",
     "kindId": "noun",
     "kindLabel": "Substantivo (declinação)",
-    "lemma": "וָבֹ֔הוּ",
+    "lemma": "בֹּהוּ",
     "notes": [
-      "Fora do léxico: classe e formas INFERIDAS pela regra — confira no dicionário da aba Leitura.",
+      "וָבֹהוּ = בֹּהוּ: וָ “e” + בֹהוּ (“e vazia”).",
     ],
     "tables": [
       {
@@ -37238,7 +37238,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "forma no texto",
-            "וָבֹ֔הוּ",
+            "בֹּהוּ",
           ],
           [
             "clíticos",
@@ -37246,22 +37246,26 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "base",
-            "וָבֹ֔הוּ",
+            "בֹּהוּ",
           ],
           [
             "classe",
-            "padrão (inferida — confira)",
+            "modelo qatal",
           ],
           [
             "gênero",
-            "incerto (fora do léxico)",
+            "masculino",
           ],
           [
             "significado",
-            "—",
+            "vazio; desolação",
+          ],
+          [
+            "número",
+            "singular tantum no léxico",
           ],
         ],
-        "section": "וָבֹ֔הוּ",
+        "section": "בֹּהוּ",
       },
       {
         "caption": "Absoluto · construto · com artigo",
@@ -37275,15 +37279,66 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "singular",
-            "וָבֹ֔הוּ",
-            "וָבֹ֔הוּ",
-            "הַוָבֹ֔הוּ",
+            "בֹּהוּ",
+            "בְהַו",
+            "הַבֹּהוּ",
           ],
         ],
-        "section": "וָבֹ֔הוּ",
+        "section": "בֹּהוּ",
+      },
+      {
+        "caption": "Sufixos pronominais — singular (“minha terra”, “tua palavra”…) ",
+        "head": [
+          "pessoa",
+          "forma",
+        ],
+        "note": "Ex.: אַרְצִי “minha terra”, דְּבָרְךָ “tua palavra”, תּוֹרָתוֹ “a lei dele”.",
+        "rows": [
+          [
+            "1ª sg (meu)",
+            "בְהָוִי",
+          ],
+          [
+            "2ª ms (teu)",
+            "בְהָוְךָ",
+          ],
+          [
+            "2ª fs (tua)",
+            "בְהָוֵךְ",
+          ],
+          [
+            "3ª ms (dele)",
+            "בְהָווֹ",
+          ],
+          [
+            "3ª fs (dela)",
+            "בְהָוָהּ",
+          ],
+          [
+            "1ª pl (nosso)",
+            "בְהָוֵנוּ",
+          ],
+          [
+            "2ª mpl (vosso)",
+            "בִהַוְכֶם",
+          ],
+          [
+            "2ª fpl (vossa)",
+            "בִהַוְכֶן",
+          ],
+          [
+            "3ª mpl (deles)",
+            "בְהָוָם",
+          ],
+          [
+            "3ª fpl (delas)",
+            "בְהָוָן",
+          ],
+        ],
+        "section": "בֹּהוּ",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%D7%95%D6%B8%D7%91%D6%B9%D6%94%D7%94%D7%95%D6%BC#Hebrew",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%D7%91%D6%B9%D6%BC%D7%94%D7%95%D6%BC#Hebrew",
   },
   "וּבֵ֥ין": {
     "action": null,
@@ -37404,7 +37459,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "ואת",
             "ואת",
-            "הַואת",
+            "הַוּאת",
           ],
         ],
         "section": "ואת",
@@ -37465,14 +37520,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "ובהו": {
     "action": null,
-    "extra": "בהו · substantivo ",
-    "gloss": null,
+    "extra": "בֹּהוּ · substantivo masculino · “vazio; desolação”",
+    "gloss": "vazio; desolação",
     "kindId": "noun",
     "kindLabel": "Substantivo (declinação)",
     "lemma": "ובהו",
     "notes": [
       "“ובהו” = ו + בהו (palavra base).",
-      "Fora do léxico: classe e formas INFERIDAS pela regra — confira no dicionário da aba Leitura.",
     ],
     "tables": [
       {
@@ -37488,26 +37542,30 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "clíticos",
-            "וְ (= e)",
+            "וְ (= e) + artigo assimilado quando houver",
           ],
           [
             "base",
-            "בהו",
+            "בֹּהוּ",
           ],
           [
             "classe",
-            "segolado masculino (inferida — confira)",
+            "modelo qatal",
           ],
           [
             "gênero",
-            "incerto (fora do léxico)",
+            "masculino",
           ],
           [
             "significado",
-            "—",
+            "vazio; desolação",
+          ],
+          [
+            "número",
+            "singular tantum no léxico",
           ],
         ],
-        "section": "בהו",
+        "section": "בֹּהוּ",
       },
       {
         "caption": "Absoluto · construto · com artigo",
@@ -37521,12 +37579,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "singular",
-            "בהו",
-            "בהו",
-            "הַבהו",
+            "בֹּהוּ",
+            "בְהַו",
+            "הַבֹּהוּ",
           ],
         ],
-        "section": "בהו",
+        "section": "בֹּהוּ",
       },
       {
         "caption": "Sufixos pronominais — singular (“minha terra”, “tua palavra”…) ",
@@ -37538,46 +37596,46 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "1ª sg (meu)",
-            "בַהְוִי",
+            "בְהָוִי",
           ],
           [
             "2ª ms (teu)",
-            "בַהְוְךָ",
+            "בְהָוְךָ",
           ],
           [
             "2ª fs (tua)",
-            "בַהְוֵךְ",
+            "בְהָוֵךְ",
           ],
           [
             "3ª ms (dele)",
-            "בַהְווֹ",
+            "בְהָווֹ",
           ],
           [
             "3ª fs (dela)",
-            "בַהְוָהּ",
+            "בְהָוָהּ",
           ],
           [
             "1ª pl (nosso)",
-            "בַהְוֵנוּ",
+            "בְהָוֵנוּ",
           ],
           [
             "2ª mpl (vosso)",
-            "בַהְוְכֶם",
+            "בִהַוְכֶם",
           ],
           [
             "2ª fpl (vossa)",
-            "בַהְוְכֶן",
+            "בִהַוְכֶן",
           ],
           [
             "3ª mpl (deles)",
-            "בַהְוָם",
+            "בְהָוָם",
           ],
           [
             "3ª fpl (delas)",
-            "בַהְוָן",
+            "בְהָוָן",
           ],
         ],
-        "section": "בהו",
+        "section": "בֹּהוּ",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%D7%95%D7%91%D7%94%D7%95#Hebrew",
@@ -39033,7 +39091,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "יבדל",
             "יבדל",
-            "הַיבדל",
+            "הַיּבדל",
           ],
         ],
         "section": "יבדל",
@@ -39101,7 +39159,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "יהי",
             "יהי",
-            "הַיהי",
+            "הַיּהי",
           ],
         ],
         "section": "יהי",
@@ -41906,7 +41964,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "יְהִ֣י",
             "יְהִ֣י",
-            "הַיְהִ֣י",
+            "הַיְּהִ֣י",
           ],
         ],
         "section": "יְהִ֣י",
@@ -42024,7 +42082,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "יְהִ֥י",
             "יְהִ֥י",
-            "הַיְהִ֥י",
+            "הַיְּהִ֥י",
           ],
         ],
         "section": "יְהִ֥י",
@@ -42142,19 +42200,19 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "יוֹם",
             "יוֹם",
-            "הַיוֹם",
+            "הַיּוֹם",
           ],
           [
             "plural",
             "יָמִים",
             "יְמֵי",
-            "הַיָמִים",
+            "הַיָּמִים",
           ],
           [
             "dual",
             "יוֹמַיִם",
             "—",
-            "הַיוֹמַיִם",
+            "הַיּוֹמַיִם",
           ],
         ],
         "section": "יוֹם",
@@ -42354,19 +42412,19 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "יוֹם",
             "יוֹם",
-            "הַיוֹם",
+            "הַיּוֹם",
           ],
           [
             "plural",
             "יָמִים",
             "יְמֵי",
-            "הַיָמִים",
+            "הַיָּמִים",
           ],
           [
             "dual",
             "יוֹמַיִם",
             "—",
-            "הַיוֹמַיִם",
+            "הַיּוֹמַיִם",
           ],
         ],
         "section": "יוֹם",
@@ -42566,7 +42624,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "יהי",
             "יהי",
-            "הַיהי",
+            "הַיּהי",
           ],
         ],
         "section": "יהי",
@@ -42684,19 +42742,19 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "יוֹם",
             "יוֹם",
-            "הַיוֹם",
+            "הַיּוֹם",
           ],
           [
             "plural",
             "יָמִים",
             "יְמֵי",
-            "הַיָמִים",
+            "הַיָּמִים",
           ],
           [
             "dual",
             "יוֹמַיִם",
             "—",
-            "הַיוֹמַיִם",
+            "הַיּוֹמַיִם",
           ],
         ],
         "section": "יוֹם",
@@ -42896,19 +42954,19 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "יוֹם",
             "יוֹם",
-            "הַיוֹם",
+            "הַיּוֹם",
           ],
           [
             "plural",
             "יָמִים",
             "יְמֵי",
-            "הַיָמִים",
+            "הַיָּמִים",
           ],
           [
             "dual",
             "יוֹמַיִם",
             "—",
-            "הַיוֹמַיִם",
+            "הַיּוֹמַיִם",
           ],
         ],
         "section": "יוֹם",
@@ -43204,13 +43262,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "לַיְלָה",
             "לֵיל",
-            "הַלַיְלָה",
+            "הַלַּיְלָה",
           ],
           [
             "plural",
             "לֵילוֹת",
             "—",
-            "הַלֵילוֹת",
+            "הַלֵּילוֹת",
           ],
         ],
         "section": "לַיְלָה",
@@ -43731,13 +43789,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "לַיְלָה",
             "לֵיל",
-            "הַלַיְלָה",
+            "הַלַּיְלָה",
           ],
           [
             "plural",
             "לֵילוֹת",
             "—",
-            "הַלֵילוֹת",
+            "הַלֵּילוֹת",
           ],
         ],
         "section": "לַיְלָה",
@@ -43977,7 +44035,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "מְרַחֶ֖פֶת",
             "מְרַחֶ֖פֶת",
-            "הַמְרַחֶ֖פֶת",
+            "הַמְּרַחֶ֖פֶת",
           ],
         ],
         "section": "מְרַחֶ֖פֶת",
@@ -44099,7 +44157,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "מַיִם",
             "מְיַמ",
-            "הַמַיִם",
+            "הַמַּיִם",
           ],
         ],
         "section": "מַיִם",
@@ -45248,7 +45306,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "מבדיל",
             "מבדיל",
-            "הַמבדיל",
+            "הַמּבדיל",
           ],
         ],
         "section": "מבדיל",
@@ -45319,7 +45377,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "מַיִם",
             "מְיַמ",
-            "הַמַיִם",
+            "הַמַּיִם",
           ],
         ],
         "section": "מַיִם",
@@ -45441,7 +45499,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "מַיִם",
             "מְיַמ",
-            "הַמַיִם",
+            "הַמַּיִם",
           ],
         ],
         "section": "מַיִם",
@@ -45559,7 +45617,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "מרחפת",
             "מרחפת",
-            "הַמרחפת",
+            "הַמּרחפת",
           ],
         ],
         "section": "מרחפת",
@@ -46047,13 +46105,14 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "פְּנֵ֣י": {
     "action": null,
-    "extra": "פְּנֵ֣י · substantivo ",
-    "gloss": null,
+    "extra": "פָּנִים · substantivo masculino · “rosto”",
+    "gloss": "rosto",
     "kindId": "noun",
     "kindLabel": "Substantivo (declinação)",
-    "lemma": "פְּנֵ֣י",
+    "lemma": "פָּנִים",
     "notes": [
-      "Fora do léxico: classe e formas INFERIDAS pela regra — confira no dicionário da aba Leitura.",
+      "פְּנֵי = פָּנִים: estado construto (“a face de”).",
+      "Só no plural; לִפְנֵי = “diante de”.",
     ],
     "tables": [
       {
@@ -46065,7 +46124,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "forma no texto",
-            "פְּנֵ֣י",
+            "פָּנִים",
           ],
           [
             "clíticos",
@@ -46073,22 +46132,26 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "base",
-            "פְּנֵ֣י",
+            "פָּנִים",
           ],
           [
             "classe",
-            "segolado masculino (inferida — confira)",
+            "padrão",
           ],
           [
             "gênero",
-            "incerto (fora do léxico)",
+            "masculino",
           ],
           [
             "significado",
-            "—",
+            "rosto",
+          ],
+          [
+            "número",
+            "singular tantum no léxico",
           ],
         ],
-        "section": "פְּנֵ֣י",
+        "section": "פָּנִים",
       },
       {
         "caption": "Absoluto · construto · com artigo",
@@ -46102,76 +46165,26 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "singular",
-            "פְּנֵ֣י",
-            "פְּנֵ֣י",
-            "הַפְּנֵ֣י",
+            "פָּנִים",
+            "פָּנִים",
+            "הַפָּנִים",
           ],
         ],
-        "section": "פְּנֵ֣י",
-      },
-      {
-        "caption": "Sufixos pronominais — singular (“minha terra”, “tua palavra”…) ",
-        "head": [
-          "pessoa",
-          "forma",
-        ],
-        "note": "Ex.: אַרְצִי “minha terra”, דְּבָרְךָ “tua palavra”, תּוֹרָתוֹ “a lei dele”.",
-        "rows": [
-          [
-            "1ª sg (meu)",
-            "פַנְיִי",
-          ],
-          [
-            "2ª ms (teu)",
-            "פַנְיְךָ",
-          ],
-          [
-            "2ª fs (tua)",
-            "פַנְיֵךְ",
-          ],
-          [
-            "3ª ms (dele)",
-            "פַנְיוֹ",
-          ],
-          [
-            "3ª fs (dela)",
-            "פַנְיָהּ",
-          ],
-          [
-            "1ª pl (nosso)",
-            "פַנְיֵנוּ",
-          ],
-          [
-            "2ª mpl (vosso)",
-            "פַנְיְכֶם",
-          ],
-          [
-            "2ª fpl (vossa)",
-            "פַנְיְכֶן",
-          ],
-          [
-            "3ª mpl (deles)",
-            "פַנְיָם",
-          ],
-          [
-            "3ª fpl (delas)",
-            "פַנְיָן",
-          ],
-        ],
-        "section": "פְּנֵ֣י",
+        "section": "פָּנִים",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%D7%A4%D6%BC%D6%B0%D7%A0%D6%B5%D6%A3%D7%99#Hebrew",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%D7%A4%D6%B8%D6%BC%D7%A0%D6%B4%D7%99%D7%9D#Hebrew",
   },
   "פְּנֵ֥י": {
     "action": null,
-    "extra": "פְּנֵ֥י · substantivo ",
-    "gloss": null,
+    "extra": "פָּנִים · substantivo masculino · “rosto”",
+    "gloss": "rosto",
     "kindId": "noun",
     "kindLabel": "Substantivo (declinação)",
-    "lemma": "פְּנֵ֥י",
+    "lemma": "פָּנִים",
     "notes": [
-      "Fora do léxico: classe e formas INFERIDAS pela regra — confira no dicionário da aba Leitura.",
+      "פְּנֵי = פָּנִים: estado construto (“a face de”).",
+      "Só no plural; לִפְנֵי = “diante de”.",
     ],
     "tables": [
       {
@@ -46183,7 +46196,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "forma no texto",
-            "פְּנֵ֥י",
+            "פָּנִים",
           ],
           [
             "clíticos",
@@ -46191,22 +46204,26 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "base",
-            "פְּנֵ֥י",
+            "פָּנִים",
           ],
           [
             "classe",
-            "segolado masculino (inferida — confira)",
+            "padrão",
           ],
           [
             "gênero",
-            "incerto (fora do léxico)",
+            "masculino",
           ],
           [
             "significado",
-            "—",
+            "rosto",
+          ],
+          [
+            "número",
+            "singular tantum no léxico",
           ],
         ],
-        "section": "פְּנֵ֥י",
+        "section": "פָּנִים",
       },
       {
         "caption": "Absoluto · construto · com artigo",
@@ -46220,66 +46237,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "singular",
-            "פְּנֵ֥י",
-            "פְּנֵ֥י",
-            "הַפְּנֵ֥י",
+            "פָּנִים",
+            "פָּנִים",
+            "הַפָּנִים",
           ],
         ],
-        "section": "פְּנֵ֥י",
-      },
-      {
-        "caption": "Sufixos pronominais — singular (“minha terra”, “tua palavra”…) ",
-        "head": [
-          "pessoa",
-          "forma",
-        ],
-        "note": "Ex.: אַרְצִי “minha terra”, דְּבָרְךָ “tua palavra”, תּוֹרָתוֹ “a lei dele”.",
-        "rows": [
-          [
-            "1ª sg (meu)",
-            "פַנְיִי",
-          ],
-          [
-            "2ª ms (teu)",
-            "פַנְיְךָ",
-          ],
-          [
-            "2ª fs (tua)",
-            "פַנְיֵךְ",
-          ],
-          [
-            "3ª ms (dele)",
-            "פַנְיוֹ",
-          ],
-          [
-            "3ª fs (dela)",
-            "פַנְיָהּ",
-          ],
-          [
-            "1ª pl (nosso)",
-            "פַנְיֵנוּ",
-          ],
-          [
-            "2ª mpl (vosso)",
-            "פַנְיְכֶם",
-          ],
-          [
-            "2ª fpl (vossa)",
-            "פַנְיְכֶן",
-          ],
-          [
-            "3ª mpl (deles)",
-            "פַנְיָם",
-          ],
-          [
-            "3ª fpl (delas)",
-            "פַנְיָן",
-          ],
-        ],
-        "section": "פְּנֵ֥י",
+        "section": "פָּנִים",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%D7%A4%D6%BC%D6%B0%D7%A0%D6%B5%D6%A5%D7%99#Hebrew",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%D7%A4%D6%B8%D6%BC%D7%A0%D6%B4%D7%99%D7%9D#Hebrew",
   },
   "פני": {
     "action": null,
@@ -46340,7 +46306,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "פני",
             "פני",
-            "הַפני",
+            "הַפּני",
           ],
         ],
         "section": "פני",
@@ -50345,7 +50311,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "שׂים",
             "שׂים",
-            "הַשׂים",
+            "הַשּׂים",
           ],
         ],
         "section": "שׂים",
@@ -50463,7 +50429,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "תְהֹ֑ום",
             "תְהֹ֑ום",
-            "הַתְהֹ֑ום",
+            "הַתְּהֹ֑ום",
           ],
         ],
         "section": "תְהֹ֑ום",
@@ -50473,13 +50439,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "תֹ֙הוּ֙": {
     "action": null,
-    "extra": "תֹ֙הוּ֙ · substantivo ",
-    "gloss": null,
+    "extra": "תֹּהוּ · substantivo masculino · “sem forma; vazio; caos”",
+    "gloss": "sem forma; vazio; caos",
     "kindId": "noun",
     "kindLabel": "Substantivo (declinação)",
-    "lemma": "תֹ֙הוּ֙",
+    "lemma": "תֹּהוּ",
     "notes": [
-      "Fora do léxico: classe e formas INFERIDAS pela regra — confira no dicionário da aba Leitura.",
+      "תֹהוּ = תֹּהוּ: sem dagesh após palavra terminada em vogal.",
     ],
     "tables": [
       {
@@ -50491,7 +50457,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "forma no texto",
-            "תֹ֙הוּ֙",
+            "תֹּהוּ",
           ],
           [
             "clíticos",
@@ -50499,22 +50465,26 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "base",
-            "תֹ֙הוּ֙",
+            "תֹּהוּ",
           ],
           [
             "classe",
-            "segolado masculino (inferida — confira)",
+            "modelo qatal",
           ],
           [
             "gênero",
-            "incerto (fora do léxico)",
+            "masculino",
           ],
           [
             "significado",
-            "—",
+            "sem forma; vazio; caos",
+          ],
+          [
+            "número",
+            "singular tantum no léxico",
           ],
         ],
-        "section": "תֹ֙הוּ֙",
+        "section": "תֹּהוּ",
       },
       {
         "caption": "Absoluto · construto · com artigo",
@@ -50528,12 +50498,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "singular",
-            "תֹ֙הוּ֙",
-            "תֹ֙הוּ֙",
-            "הַתֹ֙הוּ֙",
+            "תֹּהוּ",
+            "תְהַו",
+            "הַתֹּהוּ",
           ],
         ],
-        "section": "תֹ֙הוּ֙",
+        "section": "תֹּהוּ",
       },
       {
         "caption": "Sufixos pronominais — singular (“minha terra”, “tua palavra”…) ",
@@ -50545,60 +50515,58 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "1ª sg (meu)",
-            "תַהְוִי",
+            "תְהָוִי",
           ],
           [
             "2ª ms (teu)",
-            "תַהְוְךָ",
+            "תְהָוְךָ",
           ],
           [
             "2ª fs (tua)",
-            "תַהְוֵךְ",
+            "תְהָוֵךְ",
           ],
           [
             "3ª ms (dele)",
-            "תַהְווֹ",
+            "תְהָווֹ",
           ],
           [
             "3ª fs (dela)",
-            "תַהְוָהּ",
+            "תְהָוָהּ",
           ],
           [
             "1ª pl (nosso)",
-            "תַהְוֵנוּ",
+            "תְהָוֵנוּ",
           ],
           [
             "2ª mpl (vosso)",
-            "תַהְוְכֶם",
+            "תִהַוְכֶם",
           ],
           [
             "2ª fpl (vossa)",
-            "תַהְוְכֶן",
+            "תִהַוְכֶן",
           ],
           [
             "3ª mpl (deles)",
-            "תַהְוָם",
+            "תְהָוָם",
           ],
           [
             "3ª fpl (delas)",
-            "תַהְוָן",
+            "תְהָוָן",
           ],
         ],
-        "section": "תֹ֙הוּ֙",
+        "section": "תֹּהוּ",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%D7%AA%D6%B9%D6%99%D7%94%D7%95%D6%BC%D6%99#Hebrew",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%D7%AA%D6%B9%D6%BC%D7%94%D7%95%D6%BC#Hebrew",
   },
   "תהו": {
     "action": null,
-    "extra": "תהו · substantivo ",
-    "gloss": null,
+    "extra": "תֹּהוּ · substantivo masculino · “sem forma; vazio; caos”",
+    "gloss": "sem forma; vazio; caos",
     "kindId": "noun",
     "kindLabel": "Substantivo (declinação)",
-    "lemma": "תהו",
-    "notes": [
-      "Fora do léxico: classe e formas INFERIDAS pela regra — confira no dicionário da aba Leitura.",
-    ],
+    "lemma": "תֹּהוּ",
+    "notes": [],
     "tables": [
       {
         "caption": "A palavra",
@@ -50617,22 +50585,26 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "base",
-            "תהו",
+            "תֹּהוּ",
           ],
           [
             "classe",
-            "segolado masculino (inferida — confira)",
+            "modelo qatal",
           ],
           [
             "gênero",
-            "incerto (fora do léxico)",
+            "masculino",
           ],
           [
             "significado",
-            "—",
+            "sem forma; vazio; caos",
+          ],
+          [
+            "número",
+            "singular tantum no léxico",
           ],
         ],
-        "section": "תהו",
+        "section": "תֹּהוּ",
       },
       {
         "caption": "Absoluto · construto · com artigo",
@@ -50646,12 +50618,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "singular",
-            "תהו",
-            "תהו",
-            "הַתהו",
+            "תֹּהוּ",
+            "תְהַו",
+            "הַתֹּהוּ",
           ],
         ],
-        "section": "תהו",
+        "section": "תֹּהוּ",
       },
       {
         "caption": "Sufixos pronominais — singular (“minha terra”, “tua palavra”…) ",
@@ -50663,49 +50635,49 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "1ª sg (meu)",
-            "תַהְוִי",
+            "תְהָוִי",
           ],
           [
             "2ª ms (teu)",
-            "תַהְוְךָ",
+            "תְהָוְךָ",
           ],
           [
             "2ª fs (tua)",
-            "תַהְוֵךְ",
+            "תְהָוֵךְ",
           ],
           [
             "3ª ms (dele)",
-            "תַהְווֹ",
+            "תְהָווֹ",
           ],
           [
             "3ª fs (dela)",
-            "תַהְוָהּ",
+            "תְהָוָהּ",
           ],
           [
             "1ª pl (nosso)",
-            "תַהְוֵנוּ",
+            "תְהָוֵנוּ",
           ],
           [
             "2ª mpl (vosso)",
-            "תַהְוְכֶם",
+            "תִהַוְכֶם",
           ],
           [
             "2ª fpl (vossa)",
-            "תַהְוְכֶן",
+            "תִהַוְכֶן",
           ],
           [
             "3ª mpl (deles)",
-            "תַהְוָם",
+            "תְהָוָם",
           ],
           [
             "3ª fpl (delas)",
-            "תַהְוָן",
+            "תְהָוָן",
           ],
         ],
-        "section": "תהו",
+        "section": "תֹּהוּ",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%D7%AA%D7%94%D7%95#Hebrew",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%D7%AA%D6%B9%D6%BC%D7%94%D7%95%D6%BC#Hebrew",
   },
   "תהומ": {
     "action": null,
@@ -50766,7 +50738,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "תהומ",
             "תהומ",
-            "הַתהומ",
+            "הַתּהומ",
           ],
         ],
         "section": "תהומ",
@@ -50833,7 +50805,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "singular",
             "תוך",
             "תוך",
-            "הַתוך",
+            "הַתּוך",
           ],
         ],
         "section": "תוך",
@@ -51846,7 +51818,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "abendend",
-            "der Betende (o que ora)",
+            "der Abendende (substantivado)",
           ],
           [
             "particípio II",
@@ -52153,7 +52125,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "anderend",
-            "der Betende (o que ora)",
+            "der Anderende (substantivado)",
           ],
           [
             "particípio II",
@@ -52328,7 +52300,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "andereend",
-            "der Betende (o que ora)",
+            "der Andereende (substantivado)",
           ],
           [
             "particípio II",
@@ -52503,7 +52475,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "anfangend",
-            "der Betende (o que ora)",
+            "der Anfangende (substantivado)",
           ],
           [
             "particípio II",
@@ -52678,7 +52650,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "artend",
-            "der Betende (o que ora)",
+            "der Artende (substantivado)",
           ],
           [
             "particípio II",
@@ -52896,7 +52868,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "gehend auf",
-            "der Betende (o que ora) auf",
+            "der Gehende (substantivado) auf",
           ],
           [
             "particípio II",
@@ -53071,7 +53043,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "ausend",
-            "der Betende (o que ora)",
+            "der Ausende (substantivado)",
           ],
           [
             "particípio II",
@@ -53572,7 +53544,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "besondereend",
-            "der Betende (o que ora)",
+            "der Besondereende (substantivado)",
           ],
           [
             "particípio II",
@@ -53747,7 +53719,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "besondersend",
-            "der Betende (o que ora)",
+            "der Besondersende (substantivado)",
           ],
           [
             "particípio II",
@@ -53922,7 +53894,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "bäumeend",
-            "der Betende (o que ora)",
+            "der Bäumeende (substantivado)",
           ],
           [
             "particípio II",
@@ -54436,7 +54408,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "daßend",
-            "der Betende (o que ora)",
+            "der Daßende (substantivado)",
           ],
           [
             "particípio II",
@@ -55052,7 +55024,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "der/dasend",
-            "der Betende (o que ora)",
+            "der Der/dasende (substantivado)",
           ],
           [
             "particípio II",
@@ -55495,7 +55467,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "erend",
-            "der Betende (o que ora)",
+            "der Erende (substantivado)",
           ],
           [
             "particípio II",
@@ -55716,7 +55688,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "erstend",
-            "der Betende (o que ora)",
+            "der Erstende (substantivado)",
           ],
           [
             "particípio II",
@@ -55891,7 +55863,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "ersteend",
-            "der Betende (o que ora)",
+            "der Ersteende (substantivado)",
           ],
           [
             "particípio II",
@@ -56066,7 +56038,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "esend",
-            "der Betende (o que ora)",
+            "der Esende (substantivado)",
           ],
           [
             "particípio II",
@@ -56241,7 +56213,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "festeend",
-            "der Betende (o que ora)",
+            "der Festeende (substantivado)",
           ],
           [
             "particípio II",
@@ -56416,7 +56388,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "finsterend",
-            "der Betende (o que ora)",
+            "der Finsterende (substantivado)",
           ],
           [
             "particípio II",
@@ -56637,7 +56609,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "fruchtend",
-            "der Betende (o que ora)",
+            "der Fruchtende (substantivado)",
           ],
           [
             "particípio II",
@@ -57184,7 +57156,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "geschahend",
-            "der Betende (o que ora)",
+            "der Geschahende (substantivado)",
           ],
           [
             "particípio II",
@@ -57359,7 +57331,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "geschehend",
-            "der Betende (o que ora)",
+            "der Geschehende (substantivado)",
           ],
           [
             "particípio II",
@@ -57580,7 +57552,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "gottesend",
-            "der Betende (o que ora)",
+            "der Gottesende (substantivado)",
           ],
           [
             "particípio II",
@@ -57755,7 +57727,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "grasend",
-            "der Betende (o que ora)",
+            "der Grasende (substantivado)",
           ],
           [
             "particípio II",
@@ -58302,7 +58274,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "krautend",
-            "der Betende (o que ora)",
+            "der Krautende (substantivado)",
           ],
           [
             "particípio II",
@@ -58477,7 +58449,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "lasseend",
-            "der Betende (o que ora)",
+            "der Lasseende (substantivado)",
           ],
           [
             "particípio II",
@@ -58652,7 +58624,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "lassend",
-            "der Betende (o que ora)",
+            "der Lassende (substantivado)",
           ],
           [
             "particípio II",
@@ -59038,7 +59010,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "machend",
-            "der Betende (o que ora)",
+            "der Machende (substantivado)",
           ],
           [
             "particípio II",
@@ -59213,7 +59185,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "machteend",
-            "der Betende (o que ora)",
+            "der Machteende (substantivado)",
           ],
           [
             "particípio II",
@@ -59388,7 +59360,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "mand",
-            "der Betende (o que ora)",
+            "der Mande (substantivado)",
           ],
           [
             "particípio II",
@@ -59563,7 +59535,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "meerend",
-            "der Betende (o que ora)",
+            "der Meerende (substantivado)",
           ],
           [
             "particípio II",
@@ -59870,7 +59842,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "nannteend",
-            "der Betende (o que ora)",
+            "der Nannteende (substantivado)",
           ],
           [
             "particípio II",
@@ -60047,7 +60019,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "nennend",
-            "der Betende (o que ora)",
+            "der Nennende (substantivado)",
           ],
           [
             "particípio II",
@@ -60226,7 +60198,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "sehend",
-            "der Betende (o que ora)",
+            "der Sehende (substantivado)",
           ],
           [
             "particípio II",
@@ -60401,7 +60373,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "sammelnd",
-            "der Betende (o que ora)",
+            "der Sammelnde (substantivado)",
           ],
           [
             "particípio II",
@@ -60576,7 +60548,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "sammleend",
-            "der Betende (o que ora)",
+            "der Sammleende (substantivado)",
           ],
           [
             "particípio II",
@@ -60751,7 +60723,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "sammlungend",
-            "der Betende (o que ora)",
+            "der Sammlungende (substantivado)",
           ],
           [
             "particípio II",
@@ -60929,7 +60901,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "schaffend",
-            "der Betende (o que ora)",
+            "der Schaffende (substantivado)",
           ],
           [
             "particípio II",
@@ -61104,7 +61076,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "scheidend",
-            "der Betende (o que ora)",
+            "der Scheidende (substantivado)",
           ],
           [
             "particípio II",
@@ -61279,7 +61251,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "schiedend",
-            "der Betende (o que ora)",
+            "der Schiedende (substantivado)",
           ],
           [
             "particípio II",
@@ -61458,7 +61430,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "schaffend",
-            "der Betende (o que ora)",
+            "der Schaffende (substantivado)",
           ],
           [
             "particípio II",
@@ -61633,7 +61605,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "schwebend",
-            "der Betende (o que ora)",
+            "der Schwebende (substantivado)",
           ],
           [
             "particípio II",
@@ -61810,7 +61782,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "schwebend",
-            "der Betende (o que ora)",
+            "der Schwebende (substantivado)",
           ],
           [
             "particípio II",
@@ -61985,7 +61957,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "seheend",
-            "der Betende (o que ora)",
+            "der Seheende (substantivado)",
           ],
           [
             "particípio II",
@@ -62163,7 +62135,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "sehend",
-            "der Betende (o que ora)",
+            "der Sehende (substantivado)",
           ],
           [
             "particípio II",
@@ -62338,7 +62310,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "seiend",
-            "der Betende (o que ora)",
+            "der Seiende (substantivado)",
           ],
           [
             "particípio II",
@@ -62658,7 +62630,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "seinerend",
-            "der Betende (o que ora)",
+            "der Seinerende (substantivado)",
           ],
           [
             "particípio II",
@@ -62833,7 +62805,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "sichend",
-            "der Betende (o que ora)",
+            "der Sichende (substantivado)",
           ],
           [
             "particípio II",
@@ -63012,7 +62984,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "sprechend",
-            "der Betende (o que ora)",
+            "der Sprechende (substantivado)",
           ],
           [
             "particípio II",
@@ -63190,7 +63162,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "sprechend",
-            "der Betende (o que ora)",
+            "der Sprechende (substantivado)",
           ],
           [
             "particípio II",
@@ -63574,7 +63546,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "trockend",
-            "der Betende (o que ora)",
+            "der Trockende (substantivado)",
           ],
           [
             "particípio II",
@@ -63749,7 +63721,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "trockeneend",
-            "der Betende (o que ora)",
+            "der Trockeneende (substantivado)",
           ],
           [
             "particípio II",
@@ -64017,7 +63989,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "unterscheidend",
-            "der Betende (o que ora)",
+            "der Unterscheidende (substantivado)",
           ],
           [
             "particípio II",
@@ -64192,7 +64164,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "unterschiedend",
-            "der Betende (o que ora)",
+            "der Unterschiedende (substantivado)",
           ],
           [
             "particípio II",
@@ -64552,7 +64524,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "wardend",
-            "der Betende (o que ora)",
+            "der Wardende (substantivado)",
           ],
           [
             "particípio II",
@@ -64820,7 +64792,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "weidend",
-            "der Betende (o que ora)",
+            "der Weidende (substantivado)",
           ],
           [
             "particípio II",
@@ -64997,7 +64969,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "weidend",
-            "der Betende (o que ora)",
+            "der Weidende (substantivado)",
           ],
           [
             "particípio II",
@@ -65172,7 +65144,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "werdeend",
-            "der Betende (o que ora)",
+            "der Werdeende (substantivado)",
           ],
           [
             "particípio II",
@@ -65492,7 +65464,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "wüstend",
-            "der Betende (o que ora)",
+            "der Wüstende (substantivado)",
           ],
           [
             "particípio II",
@@ -65706,7 +65678,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio I",
             "örterend",
-            "der Betende (o que ora)",
+            "der Örterende (substantivado)",
           ],
           [
             "particípio II",

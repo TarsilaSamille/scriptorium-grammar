@@ -1152,6 +1152,9 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
     // Verbos (wayyiqtol, qatal, particípios, infinitivos).
     יְנַקֶּה: { lemma: 'נָקָה', kind: 'verb', gloss: 'limpar; purificar', root: 'נקה' },
     לְהַבְדִּיל: { lemma: 'הִבְדִּיל', kind: 'verb', gloss: 'separar; distinguir', root: 'בדל' },
+    // QA1219-A7: Sl 1:2 e 1:5.
+    יֶהְגֶּה: { lemma: 'הָגָה', kind: 'verb', gloss: 'medita; murmura (yiqtol 3ª ms de הגה)', root: 'הגה' },
+    חַטָּאִים: { lemma: 'חַטָּא', kind: 'noun', gloss: 'pecadores (plural de חַטָּא)', root: 'חטא' },
     מְרַחֶפֶת: { lemma: 'רָחַף', kind: 'verb', gloss: 'pairar; pairar sobre', root: 'רחף' },
     יוּבָל: { lemma: 'יוּבָל', kind: 'verb', gloss: 'ser levado; ser conduzido', root: 'בלל' },
     // Substantivos / nomes próprios.
@@ -1185,6 +1188,27 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
     // Conjunção aramaica.
     דִּי: { lemma: 'דִּי', kind: 'conjunction', gloss: 'que; o qual; de', root: 'די' },
   };
+  // QA1219-A7 (Sl 1, Gn 1:2): formas flexionadas que ficavam como lema de si
+  // mesmas. Redireciona ao lema e mantém o paradigma dele.
+  const HEB_SURFACE_TO_LEMMA: Record<string, [string, string]> = {
+    'רְשָׁעִים': ['רָשָׁע', 'plural (-ִים)'],
+    'תּוֹרַת': ['תּוֹרָה', 'estado construto (“a lei de”)'],
+    'בְּתוֹרַת': ['תּוֹרָה', 'בְּ “em” + estado construto (“na lei de”)'],
+    'וּבְתוֹרָתוֹ': ['תּוֹרָה', 'וּ “e” + בְּ “em” + sufixo 3ª ms -וֹ (“e na lei dele”)'],
+    'בַּעֲצַת': ['עֵצָה', 'בְּ “em” + estado construto (“no conselho de”)'],
+    'פְּנֵי': ['פָּנִים', 'estado construto (“a face de”)'],
+    'חֶפְצוֹ': ['חֵפֶץ', 'sufixo 3ª ms -וֹ (“o prazer dele”)'],
+    'תֹהוּ': ['תֹּהוּ', 'sem dagesh após palavra terminada em vogal'],
+    'וָבֹהוּ': ['בֹּהוּ', 'וָ “e” + בֹהוּ (“e vazia”)'],
+  };
+  const pointedIn = input.normalize('NFC').replace(/[\u0591-\u05AF\u05BD\u05C0\u05C3\u05C6]/g, '');
+  const redir = HEB_SURFACE_TO_LEMMA[pointedIn];
+  if (redir && redir[0] !== pointedIn) {
+    const base = analyzeHebrewWordImpl(redir[0]);
+    if (base.lemma) {
+      return { ...base, notes: [`${pointedIn} = ${redir[0]}: ${redir[1]}.`, ...base.notes] };
+    }
+  }
   const punt = HEB_PUNCTUAL[input];
   if (punt) {
     return {

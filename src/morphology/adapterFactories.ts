@@ -383,13 +383,21 @@ export const ADAPTER_FACTORIES = {
         const opts = toAnalyzeOpts(stemOrOpts);
         const a = m.analyzeArabicWord(lemma, { posHint: opts.posHint });
         if (!a) return null;
+        // GRAM-73: aberta pelo lema (خلق) a partir da forma do texto (وَخَلَقَ),
+        // a nota do proclítico sumia; ela vem da análise da própria forma.
+        let arNotes = a.notes ?? [];
+        if (opts.surface && opts.surface !== lemma) {
+          const s = m.analyzeArabicWord(opts.surface, { posHint: opts.posHint });
+          const procl = s?.notes?.find((n) => /^(ال|و|ف|ب|ل) \+ /.test(n));
+          if (procl && !arNotes.includes(procl)) arNotes = [procl, ...arNotes];
+        }
         return stampTableWordClasses(
           norm(
             a.lemma,
             a.kind,
             m.ARABIC_KIND_LABEL[a.kind],
             a.tables,
-            a.notes ?? [],
+            arNotes,
             a.root && a.root !== '—' ? `raiz: ${a.root}` : '',
             m.wiktionaryUrlAr(a.lemma),
             { gloss: a.gloss ?? null },

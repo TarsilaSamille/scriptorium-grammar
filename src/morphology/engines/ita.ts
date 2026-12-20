@@ -895,7 +895,9 @@ export function analyzeItalianWord(input: string): ItalianAnalysis | null {
   // Substantivos conhecidos que terminam em -e não são adjetivos ("carne"):
   // a tabela de adjetivo vinha primeiro e o painel abria a leitura errada.
   const FIXED_NOUNS = new Set(['carne', 'morte', 'vita', 'luce', 'fede', 'pane']);
-  if (/[oe]$/.test(word) && word.length > 3 && !FIXED_NOUNS.has(word)) {
+  // QA1219-A11: nome com plural irregular (uomo → uomini) não é adjetivo —
+  // a tabela «uomi/uoma/uome» era inventada.
+  if (/[oe]$/.test(word) && word.length > 3 && !FIXED_NOUNS.has(word) && !IT_IRREG_PL[word]) {
     return {
       lemma: word,
       kind: 'noun',

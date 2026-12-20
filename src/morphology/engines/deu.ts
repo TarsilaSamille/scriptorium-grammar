@@ -388,7 +388,11 @@ function fullTables(
         ['imperativo sg', g(impSg ?? `${stemOf(display)}e`), '—'],
         ['imperativo pl', g(pres[4]), '—'],
         ['infinitivo', `${display}`, `zu ${display}`],
-        ['particípio I', /n$/.test(display) ? `${display}d` : `${stemOf(display)}end`, 'der Betende (o que ora)'],
+        (() => {
+          // QA1219-A11: o exemplo era fixo («der Betende») para todo verbo.
+          const p1 = /n$/.test(display) ? `${display}d` : `${stemOf(display)}end`;
+          return ['particípio I', p1, `der ${p1.charAt(0).toUpperCase()}${p1.slice(1)}e (substantivado)`];
+        })(),
         ['particípio II', part2, 'als Adjektiv: der Geheiligte'],
       ],
       undefined,

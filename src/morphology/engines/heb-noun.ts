@@ -248,6 +248,11 @@ export const NOUN_LEXICON: Record<string, NounEntry> = {
   אות: { v: 'אוֹת', g: 'f', gloss: 'sinal', pl: 'אֹתוֹת' },
   מלאך: { v: 'מַלְאָךְ', g: 'm', gloss: 'mensageiro, anjo', pl: 'מַלְאָכִים' },
   חלום: { v: 'חֲלוֹם', g: 'm', gloss: 'sonho', pl: 'חֲלֹמוֹת' },
+  // QA1219-A7: Sl 1 e Gn 1:2.
+  רשע: { v: 'רָשָׁע', g: 'm', gloss: 'ímpio; perverso', pl: 'רְשָׁעִים' },
+  חפץ: { v: 'חֵפֶץ', g: 'm', gloss: 'prazer; deleite; desejo' },
+  תהו: { v: 'תֹּהוּ', g: 'm', gloss: 'sem forma; vazio; caos' },
+  בהו: { v: 'בֹּהוּ', g: 'm', gloss: 'vazio; desolação' },
   פנים: { v: 'פָּנִים', g: 'm', gloss: 'rosto', note: 'Só no plural; לִפְנֵי = “diante de”.' },
   יהוה: {
     v: 'יְהוָה',
@@ -805,6 +810,13 @@ function withArticle(vow: string): string {
   // הַ antes de consoante comum; הָ antes de א/ע/ר átonos
   const first = medial(consOf(vow))[0] ?? '';
   const art = 'אער'.includes(first) ? 'הָ' : 'הַ';
+  // QA1219-A8: o artigo dobra a consoante seguinte (dagesh forte): הַמֶּלֶךְ.
+  // Guturais e ר não levam dagesh (ה/ח só com duplicação virtual).
+  if ('אהחער'.includes(first)) return `${art}${vow}`;
+  const nfd = vow.normalize('NFD');
+  if (nfd.length > 1 && /[\u05D0-\u05EA]/.test(nfd[0]) && !/^.[\u0591-\u05C7]*\u05BC/.test(nfd)) {
+    return `${art}${(nfd[0] + '\u05BC' + nfd.slice(1)).normalize('NFC')}`;
+  }
   return `${art}${vow}`;
 }
 
