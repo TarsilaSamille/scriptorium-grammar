@@ -92,3 +92,15 @@ describe('QA1219 — Mateus 5 (lemas e paradigmas)', () => {
     expect(cells('λύω')).toEqual(expect.arrayContaining(['λῦσαι', 'λῦσον', 'λελύσθαι']));
   });
 });
+
+describe('temas em velar e labial', () => {
+  const cells = (w: string) => analyzeGreekWord(w).tables.flatMap((t) => t.rows.flat());
+  it('διώκω: διώξω, ἐδίωξα, ἐδιώχθην, δεδίωγμαι, δεδιῶχθαι', () => {
+    expect(cells('διώκω')).toEqual(expect.arrayContaining(['διώξω', 'ἐδίωξα', 'ἐδιώχθην', 'δεδίωγμαι', 'δεδιῶχθαι', 'δεδιωγμένος']));
+  });
+  it('γράφω/πέμπω: ἔγραψα, γεγραμμένος, ἔπεμψα, πεπεμμένος', () => {
+    expect(cells('γράφω')).toEqual(expect.arrayContaining(['γράψω', 'ἔγραψα', 'ἐγράφθην', 'γεγραμμένος']));
+    expect(cells('πέμπω')).toEqual(expect.arrayContaining(['ἔπεμψα', 'πεπεμμένος']));
+    expect(cells('πέμπω').some((c) => c.includes('μμμ'))).toBe(false);
+  });
+});

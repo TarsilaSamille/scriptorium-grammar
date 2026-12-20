@@ -5392,7 +5392,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo regular em -ω",
     "lemma": "αἱρετίζω",
     "notes": [
-      "Tema em ζ: a dental cai antes de σ/κ e vira σ antes de μ/τ/θ (3ª pl. do perfeito médio é perifrástica: ηἱρετισμένοι εἰσί(ν)).",
+      "Tema em ζ: a consoante final se assimila antes de σ, κ, μ, τ e θ (ζ cai antes de σ); a 3ª pl. do perfeito médio é perifrástica: ηἱρετισμένοι εἰσί(ν).",
     ],
     "tables": [
       {
@@ -8383,7 +8383,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo regular em -ω",
     "lemma": "ἀγοράζω",
     "notes": [
-      "Tema em ζ: a dental cai antes de σ/κ e vira σ antes de μ/τ/θ (3ª pl. do perfeito médio é perifrástica: ἠγορασμένοι εἰσί(ν)).",
+      "Tema em ζ: a consoante final se assimila antes de σ, κ, μ, τ e θ (ζ cai antes de σ); a 3ª pl. do perfeito médio é perifrástica: ἠγορασμένοι εἰσί(ν).",
     ],
     "tables": [
       {
@@ -11498,7 +11498,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo regular em -ω",
     "lemma": "ἀθροίζω",
     "notes": [
-      "Tema em ζ: a dental cai antes de σ/κ e vira σ antes de μ/τ/θ (3ª pl. do perfeito médio é perifrástica: ἠθροισμένοι εἰσί(ν)).",
+      "Tema em ζ: a consoante final se assimila antes de σ, κ, μ, τ e θ (ζ cai antes de σ); a 3ª pl. do perfeito médio é perifrástica: ἠθροισμένοι εἰσί(ν).",
     ],
     "tables": [
       {
@@ -13118,7 +13118,9 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindId": "verb-regular",
     "kindLabel": "Verbo regular em -ω",
     "lemma": "ἀλείφω",
-    "notes": [],
+    "notes": [
+      "Tema em φ: a consoante final se assimila antes de σ, κ, μ, τ e θ (π + σ = ψ); a 3ª pl. do perfeito médio é perifrástica: ἠλειμμένοι εἰσί(ν).",
+    ],
     "tables": [
       {
         "caption": "Presente do indicativo",
@@ -13271,21 +13273,21 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "ativo",
-            "ἀλείφσω",
-            "ἀλείφσεις",
-            "ἀλείφσει",
-            "ἀλείφσομεν",
-            "ἀλείφσετε",
-            "ἀλείφσουσι(ν)",
+            "ἀλείψω",
+            "ἀλείψεις",
+            "ἀλείψει",
+            "ἀλείψομεν",
+            "ἀλείψετε",
+            "ἀλείψουσι(ν)",
           ],
           [
             "médio",
-            "ἀλείφσομαι",
-            "ἀλείφσῃ",
-            "ἀλείφσεται",
-            "ἀλειφσόμεθα",
-            "ἀλείφσεσθε",
-            "ἀλείφσονται",
+            "ἀλείψομαι",
+            "ἀλείψῃ",
+            "ἀλείψεται",
+            "ἀλειψόμεθα",
+            "ἀλείψεσθε",
+            "ἀλείψονται",
           ],
           [
             "passivo",
@@ -13314,21 +13316,21 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "ativo",
-            "ἤλειφσα",
-            "ἤλειφσας",
-            "ἤλειφσε(ν)",
-            "ἠλείφσαμεν",
-            "ἠλείφσατε",
-            "ἤλειφσαν",
+            "ἤλειψα",
+            "ἤλειψας",
+            "ἤλειψε(ν)",
+            "ἠλείψαμεν",
+            "ἠλείψατε",
+            "ἤλειψαν",
           ],
           [
             "médio",
-            "ἠλειφσάμην",
-            "ἠλείφσω",
-            "ἠλείφσατο",
-            "ἠλειφσάμεθα",
-            "ἠλείφσασθε",
-            "ἠλείφσαντο",
+            "ἠλειψάμην",
+            "ἠλείψω",
+            "ἠλείψατο",
+            "ἠλειψάμεθα",
+            "ἠλείψασθε",
+            "ἠλείψαντο",
           ],
           [
             "passivo",
@@ -13357,21 +13359,21 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "ativo",
-            "ἀλείφσω",
-            "ἀλείφσῃς",
-            "ἀλείφσῃ",
-            "ἀλείφσωμεν",
-            "ἀλείφσητε",
-            "ἀλείφσωσι(ν)",
+            "ἀλείψω",
+            "ἀλείψῃς",
+            "ἀλείψῃ",
+            "ἀλείψωμεν",
+            "ἀλείψητε",
+            "ἀλείψωσι(ν)",
           ],
           [
             "médio",
-            "ἀλείφσωμαι",
-            "ἀλείφσῃ",
-            "ἀλείφσηται",
-            "ἀλειφσώμεθα",
-            "ἀλείφσησθε",
-            "ἀλείφσωνται",
+            "ἀλείψωμαι",
+            "ἀλείψῃ",
+            "ἀλείψηται",
+            "ἀλειψώμεθα",
+            "ἀλείψησθε",
+            "ἀλείψωνται",
           ],
           [
             "passivo",
@@ -13400,12 +13402,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "ativo",
-            "ἀλείφσαιμι",
-            "ἀλείφσαις",
-            "ἀλείφσαι",
-            "ἀλείφσαιμεν",
-            "ἀλείφσαιτε",
-            "ἀλείφσαιεν",
+            "ἀλείψαιμι",
+            "ἀλείψαις",
+            "ἀλείψαι",
+            "ἀλείψαιμεν",
+            "ἀλείψαιτε",
+            "ἀλείψαιεν",
           ],
           [
             "passivo",
@@ -13434,21 +13436,21 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "ativo",
-            "ἤλειφκα",
-            "ἤλειφκας",
-            "ἤλειφκε(ν)",
-            "ἠλείφκαμεν",
-            "ἠλείφκατε",
-            "ἠλείφκασι(ν)",
+            "ἤλειφα",
+            "ἤλειφας",
+            "ἤλειφε(ν)",
+            "ἠλείφαμεν",
+            "ἠλείφατε",
+            "ἠλείφασι(ν)",
           ],
           [
             "médio-passivo",
-            "ἤλειφμαι",
-            "ἤλειφσαι",
-            "ἤλειφται",
-            "ἠλείφμεθα",
-            "ἤλειφσθε",
-            "ἤλειφνται",
+            "ἤλειμμαι",
+            "ἤλειψαι",
+            "ἤλειπται",
+            "ἠλείμμεθα",
+            "ἤλειφθε",
+            "ἠλειμμένοι εἰσί(ν)",
           ],
         ],
         "wordClass": "verb",
@@ -13468,21 +13470,21 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "ativo",
-            "ἠλείφκη",
-            "ἠλείφκης",
-            "ἠλείφκει(ν)",
-            "ἠλείφκεμεν",
-            "ἠλείφκετε",
-            "ἠλείφκεσαν",
+            "ἠλείφη",
+            "ἠλείφης",
+            "ἠλείφει(ν)",
+            "ἠλείφεμεν",
+            "ἠλείφετε",
+            "ἠλείφεσαν",
           ],
           [
             "médio-passivo",
-            "ἠλείφμην",
-            "ἤλειφσο",
-            "ἤλειφτο",
-            "ἠλείφμεθα",
-            "ἤλειφσθε",
-            "ἤλειφντο",
+            "ἠλείμμην",
+            "ἤλειψο",
+            "ἤλειπτο",
+            "ἠλείμμεθα",
+            "ἤλειφθε",
+            "ἠλειμμένοι ἦσαν",
           ],
         ],
         "wordClass": "verb",
@@ -13513,17 +13515,17 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "aor. ativo",
-            "ἄλειφσον",
-            "ἀλειφσάτω",
-            "ἀλείφσατε",
-            "ἀλειφσάντων",
+            "ἄλειψον",
+            "ἀλειψάτω",
+            "ἀλείψατε",
+            "ἀλειψάντων",
           ],
           [
             "aor. médio",
-            "ἄλειφσαι",
-            "ἀλειφσάσθω",
-            "ἀλείφσασθε",
-            "ἀλειφσάσθων",
+            "ἄλειψαι",
+            "ἀλειψάσθω",
+            "ἀλείψασθε",
+            "ἀλειψάσθων",
           ],
           [
             "aor. passivo",
@@ -13552,21 +13554,21 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "futuro",
-            "ἀλείφσειν",
-            "ἀλείφσεσθαι",
+            "ἀλείψειν",
+            "ἀλείψεσθαι",
             "ἀλειφθήσεσθαι",
           ],
           [
             "aoristo",
-            "ἀλείφσαι",
-            "ἀλείφσασθαι",
+            "ἀλείψαι",
+            "ἀλείψασθαι",
             "ἀλειφθῆναι",
           ],
           [
             "perfeito",
-            "ἠλειφκέναι",
-            "ἠλείφσθαι",
-            "ἠλείφσθαι",
+            "ἠλειφέναι",
+            "ἠλεῖφθαι",
+            "ἠλεῖφθαι",
           ],
         ],
         "wordClass": "verb",
@@ -13589,21 +13591,21 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "futuro",
-            "ἀλείφσων",
-            "ἀλειφσόμενος",
+            "ἀλείψων",
+            "ἀλειψόμενος",
             "ἀλειφθησόμενος",
           ],
           [
             "aoristo",
-            "ἀλείφσας",
-            "ἀλειφσάμενος",
+            "ἀλείψας",
+            "ἀλειψάμενος",
             "ἀλειφθείς",
           ],
           [
             "perfeito",
-            "ἠλειφκώς",
-            "ἠλειφμένος",
-            "ἠλειφμένος",
+            "ἠλειφώς",
+            "ἠλειμμένος",
+            "ἠλειμμένος",
           ],
         ],
         "wordClass": "verb",
@@ -15825,7 +15827,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo regular em -ω",
     "lemma": "ἁγιάζω",
     "notes": [
-      "Tema em ζ: a dental cai antes de σ/κ e vira σ antes de μ/τ/θ (3ª pl. do perfeito médio é perifrástica: ἡγιασμένοι εἰσί(ν)).",
+      "Tema em ζ: a consoante final se assimila antes de σ, κ, μ, τ e θ (ζ cai antes de σ); a 3ª pl. do perfeito médio é perifrástica: ἡγιασμένοι εἰσί(ν).",
     ],
     "tables": [
       {
@@ -16327,7 +16329,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo regular em -ω",
     "lemma": "ἁγνίζω",
     "notes": [
-      "Tema em ζ: a dental cai antes de σ/κ e vira σ antes de μ/τ/θ (3ª pl. do perfeito médio é perifrástica: ἡγνισμένοι εἰσί(ν)).",
+      "Tema em ζ: a consoante final se assimila antes de σ, κ, μ, τ e θ (ζ cai antes de σ); a 3ª pl. do perfeito médio é perifrástica: ἡγνισμένοι εἰσί(ν).",
     ],
     "tables": [
       {
@@ -18326,6 +18328,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "ἄγω",
     "notes": [
       "Aoristo 2º com reduplicação ática ἤγαγον (particípio ἀγαγών).",
+      "Tema em γ: a consoante final se assimila antes de σ, κ, μ, τ e θ (κ + σ = ξ); a 3ª pl. do perfeito médio é perifrástica: ἠγμένοι εἰσί(ν).",
     ],
     "tables": [
       {
@@ -19815,7 +19818,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo regular em -ω",
     "lemma": "ᾄδω",
     "notes": [
-      "Tema em δ: a dental cai antes de σ/κ e vira σ antes de μ/τ/θ (3ª pl. do perfeito médio é perifrástica: ἠσμένοι εἰσί(ν)).",
+      "Tema em δ: a consoante final se assimila antes de σ, κ, μ, τ e θ (ζ cai antes de σ); a 3ª pl. do perfeito médio é perifrástica: ἠσμένοι εἰσί(ν).",
     ],
     "tables": [
       {

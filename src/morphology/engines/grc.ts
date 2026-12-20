@@ -783,7 +783,7 @@ const IRREGULARS: Record<string, { label: string; tables: MorphTable[]; notes: s
  */
 function penultCirc(form: string, longUI = false): string {
   const nfd = form.normalize('NFD');
-  const m = nfd.match(/([αεηιοωυ])([\u0313\u0314\u0308]?)\u0301(σαι|σθαι|σον)$/);
+  const m = nfd.match(/([αεηιοωυ])([\u0313\u0314\u0308]?)\u0301(σαι|[σχφ]θαι|σον)$/);
   if (!m || m.index === undefined) return form;
   const v = m[1];
   const prev = nfd[m.index - 1] ?? '';
@@ -795,15 +795,36 @@ function penultCirc(form: string, longUI = false): string {
 }
 
 /**
- * QA1219-A5: verbos de tema em dental/ζ (ἁγιάζω, σῴζω, ἐλπίζω): o ζ cai antes
- * de σ e κ e vira σ antes de μ, τ, θ (ἁγιάσω, ἡγίακα, ἡγίασμαι, ἡγιάσθην).
+ * QA1219-A5: verbos de tema em oclusiva. Dental/ζ (ἁγιάζω): cai antes de σ/κ
+ * e vira σ antes de μ/τ/θ (ἁγιάσω, ἡγίακα, ἡγίασμαι). Velar (διώκω): +σ = ξ,
+ * +θ = χθ, +μ = γμ, +κ = χ (διώξω, ἐδιώχθην, δεδίωγμαι, δεδίωχα). Labial
+ * (πέμπω, γράφω): +σ = ψ, +θ = φθ, +μ = μμ, +κ = φ (πέμψω, γέγραφα).
  */
-function dentalSandhi(form: string): string {
-  return form
-    .normalize('NFD')
-    .replace(/[ζδθτ]([\u0300-\u036f]*)(σ|κ)/g, '$1$2')
-    .replace(/[ζδθ]([\u0300-\u036f]*)(μ|τ|θ)/g, 'σ$1$2')
-    .normalize('NFC');
+type StopClass = 'dental' | 'velar' | 'labial';
+const M = '([\\u0300-\\u036f]*)';
+function stopSandhi(form: string, cls: StopClass): string {
+  let f = form.normalize('NFD');
+  if (cls === 'dental') {
+    f = f.replace(new RegExp(`[ζδθ]${M}(σ|κ)`, 'g'), '$1$2').replace(new RegExp(`[ζδθ]${M}(μ|τ|θ)`, 'g'), 'σ$1$2');
+  } else if (cls === 'velar') {
+    f = f
+      .replace(new RegExp(`[κγχ]${M}σθ`, 'g'), 'χ$1θ')
+      .replace(new RegExp(`[κγχ]${M}σ`, 'g'), 'ξ$1')
+      .replace(new RegExp(`[κγχ]${M}κ`, 'g'), 'χ$1')
+      .replace(new RegExp(`[κγχ]${M}θ`, 'g'), 'χ$1θ')
+      .replace(new RegExp(`[κγχ]${M}μ`, 'g'), 'γ$1μ')
+      .replace(new RegExp(`[κγχ]${M}τ`, 'g'), 'κ$1τ');
+  } else {
+    f = f
+      .replace(new RegExp(`[πβφ]${M}σθ`, 'g'), 'φ$1θ')
+      .replace(new RegExp(`[πβφ]${M}σ`, 'g'), 'ψ$1')
+      .replace(new RegExp(`[πβφ]${M}κ`, 'g'), 'φ$1')
+      .replace(new RegExp(`[πβφ]${M}θ`, 'g'), 'φ$1θ')
+      .replace(new RegExp(`[πβφ]${M}μ`, 'g'), 'μ$1μ')
+      .replace(new RegExp(`[πβφ]${M}τ`, 'g'), 'π$1τ')
+      .replace(/μ([\u0300-\u036f]*)μμ/g, 'μ$1μ'); // πέμπ + μαι → πέπεμμαι
+  }
+  return f.normalize('NFC');
 }
 
 function regularVerbTables(
@@ -814,16 +835,25 @@ function regularVerbTables(
 ): { tables: MorphTable[]; notes: string[] } {
   const raw = regularVerbTablesRaw(lemma, stem, cv, deponent);
   const stemB = withoutAccent(stem);
-  const dental = !cv && /[ζδθ]$/.test(stemB);
+  const stopCls: StopClass | null = cv
+    ? null
+    : /[ζδθ]$/.test(stemB)
+      ? 'dental'
+      : /[κγχ]$/.test(stemB) && !/σκ$/.test(stemB)
+        ? 'velar'
+        : /[πβφ]$/.test(stemB) && !/πτ$/.test(stemB)
+          ? 'labial'
+          : null;
+  const dental = stopCls !== null;
   const longUI = !cv && /[^αεοη][υι]$/.test(stemB);
   const red = reduplicateWithPreverb(sigmaticStem(stem, cv), reduplicate);
-  const ptc = `${withoutAccent(red).slice(0, dental ? -1 : undefined)}σμένοι`;
+  const ptc = stopCls ? stopSandhi(`${withoutAccent(red)}μένοι`, stopCls) : `${withoutAccent(red)}μένοι`;
   const fix = (cell: string, caption: string, rowLabel: string, col: number): string => {
     let out = cell;
     if (dental) {
-      if (/νται$/.test(withoutAccent(out)) && /[ζδθ]νται$/.test(withoutAccent(out))) return `${ptc} εἰσί(ν)`;
-      if (/[ζδθ]ντο$/.test(withoutAccent(out))) return `${ptc} ἦσαν`;
-      out = dentalSandhi(out);
+      if (/[ζδθκγχπβφ]νται$/.test(withoutAccent(out))) return `${ptc} εἰσί(ν)`;
+      if (/[ζδθκγχπβφ]ντο$/.test(withoutAccent(out))) return `${ptc} ἦσαν`;
+      out = stopSandhi(out, stopCls!);
     }
     const isInf = /^Infinitivos/.test(caption);
     const isImp = /^Imperativo/.test(caption);
@@ -839,7 +869,7 @@ function regularVerbTables(
     rows: t.rows.map((r) => r.map((c, i) => (i === 0 ? c : fix(c, t.caption ?? '', r[0], i)))),
   }));
   const notes = dental
-    ? [...raw.notes, `Tema em ${stemB.slice(-1)}: a dental cai antes de σ/κ e vira σ antes de μ/τ/θ (3ª pl. do perfeito médio é perifrástica: ${ptc} εἰσί(ν)).`]
+    ? [...raw.notes, `Tema em ${stemB.slice(-1)}: a consoante final se assimila antes de σ, κ, μ, τ e θ (${stopCls === 'velar' ? 'κ + σ = ξ' : stopCls === 'labial' ? 'π + σ = ψ' : 'ζ cai antes de σ'}); a 3ª pl. do perfeito médio é perifrástica: ${ptc} εἰσί(ν).`]
     : raw.notes;
   return { tables, notes };
 }
