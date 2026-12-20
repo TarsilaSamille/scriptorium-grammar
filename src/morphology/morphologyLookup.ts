@@ -563,6 +563,15 @@ function buildLemmaOptionsInner(
     // be-/bel- só é afixo com raiz verbal (belajar→ajar, bekerja→kerja); belum não.
     !(/^be/.test(qn) && opts.some((o) => !isExato(o) && /verbo/i.test(o.kindLabel))) &&
     !/(kan|nya|lah|kah|pun|an|i|ku|mu)$/.test(qn);
+  // QA1219-A10: com o próprio lema presente, a "raiz" que é só o fim da palavra
+  // (belum → lum, pelita → ita) não entra em "Você quis dizer".
+  if (lang === 'id' && (fechadaQ || idSemAfixo) && opts.some(isExato)) {
+    const kept = opts.filter((o) => {
+      const l = o.lemma.normalize('NFC').toLowerCase();
+      return isExato(o) || !(l.length < qn.length && qn.endsWith(l));
+    });
+    opts.splice(0, opts.length, ...kept);
+  }
   if (EXATO_VENCE.has(`${lang}/${qn}`) || (lang === 'id' && fechadaQ && opts.some(isExato)) || (idSemAfixo && opts.some(isExato))) {
     opts.sort((a, b) => (isExato(b) ? 1 : 0) - (isExato(a) ? 1 : 0));
   } else {
