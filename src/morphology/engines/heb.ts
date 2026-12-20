@@ -635,8 +635,8 @@ function futStem(b: string, [a, c2, c3]: R3): string {
         : pn && !isLamedGuttural(c2)
         ? `${c2}ֹּ${c3}` // pe-nun: assimilação do נ em c2 (יִפֹּל)
         : lg
-        ? `${a}ְ${c2}ַ${c3}`
-        : `${a}ְ${c2}ֹ${c3}`;
+        ? `${a}ְ${c2}${qalDagesh(c2)}ַ${c3}`
+        : `${a}ְ${c2}${qalDagesh(c2)}ֹ${c3}`;
     case 'nifal':
       return lh
         ? `${a}ָּ${c2}ֶ`
@@ -656,7 +656,46 @@ function futStem(b: string, [a, c2, c3]: R3): string {
     case 'hufal':
       return `${a}ְ${c2}ַּ${c3}`;
     default:
-      return `תְ${a}ַ${c2}ֵּ${c3}`; // hitpael (o ת já vem no tema)
+      return `תְ${a}${qalDagesh(a)}ַ${c2}ֵּ${c3}`; // hitpael (o ת já vem no tema)
+  }
+}
+
+/**
+ * QA 20/12: com terminação vocálica (2ª fs -ִי, plurais -וּ) a vogal do tema
+ * cai para shewa (תִּכְתְּבִי, יִכְתְּבוּ, תְּכַתְּבִי); o Hif'il guarda o ִי
+ * (תַּכְתִּיבִי). Antes saía תִּכְתֹבִי / יִכְתֹבוּ.
+ */
+function reduceStem(b: string, st: string): string {
+  if (b === 'hifil') return st;
+  return st.normalize('NFD').replace(/[\u05B5\u05B9\u05B7](\u05BC?)([\u05D0-\u05EA])$/, '\u05B0$1$2').normalize('NFC');
+}
+
+/** 3ª/2ª fpl: tema + ְנָה (תִּכְתֹּבְנָה, תִּכָּתַבְנָה, תַּכְתֵּבְנָה). */
+function fplStem(b: string, st: string): string {
+  const f = st.normalize('NFD');
+  if (b === 'nifal') return f.replace(/\u05B5([\u05D0-\u05EA])$/, '\u05B7$1').normalize('NFC');
+  if (b === 'hifil') return f.replace(/\u05B4(\u05BC?)([\u05D0-\u05EA])$/, '\u05B5$1$2').replace(/\u05B4(\u05BC?)\u05D9([\u05D0-\u05EA])$/, '\u05B5$1$2').normalize('NFC');
+  return st;
+}
+
+/**
+ * ל״ה (III-he): tema do yiqtol SEM a vogal final — a terminação traz a vogal
+ * (יִבְנֶה, תִּבְנִי, יִבְנוּ, תִּבְנֶינָה). Antes o gerador devolvia יִבְןֶ.
+ */
+function lamedHeBase(b: string, [a, c2]: R3): string {
+  // gutural (e ר) não leva dagesh forte: יְרַאֶה, não יְרַאֶּה
+  const dg = 'אהחער'.includes(c2) ? '' : 'ּ';
+  switch (b) {
+    case 'nifal':
+      return `${a}ָּ${c2}`;
+    case 'piel':
+      return `${a}ַ${c2}${dg}`;
+    case 'pual':
+      return `${a}ֻ${c2}${dg}`;
+    case 'hitpael':
+      return `תְ${a}${qalDagesh(a)}ַ${c2}${dg}`;
+    default:
+      return `${a}ְ${c2}`; // paal, hifil, hufal
   }
 }
 
@@ -666,8 +705,8 @@ const WAYY_PREFIX: Record<string, [string, string, string, string]> = {
   nifal: ['יִּ', 'תִּ', 'אֶ', 'נִּ'],
   piel: ['יְ', 'תְּ', 'אֲ', 'נְ'],
   pual: ['יְ', 'תְּ', 'אֲ', 'נְ'],
-  hifil: ['יַּ', 'תַּ', 'אַ', 'נַ'],
-  hufal: ['יָּ', 'תָּ', 'אָ', 'נָ'],
+  hifil: ['יַּ', 'תַּ', 'אַ', 'נַּ'],
+  hufal: ['יָּ', 'תָּ', 'אָ', 'נָּ'],
   hitpael: ['יִּ', 'תִּ', 'אֶ', 'נִּ'],
 };
 
@@ -686,31 +725,34 @@ function wayyiqtolRow(b: string, r3: R3): string[] {
   const full = futStem(b, r3);
   const st = b === 'hitpael' ? full.slice(2) : full; // hitpael: o prefixo traz o próprio ת
   const [y, t, , n1] = WAYY_PREFIX[b];
-  const vav = b === 'hitpael' ? `וַ${y}תְ` : `וַ${y}`;
-  const tpre = `וַ${t}`;
-  const npre = `וַ${n1}`;
+  // Hitpa'el: o ת do binyan vem em todas as pessoas (וַתִּתְכַּתֵּב), não só na 3ª ms.
+  const ht = b === 'hitpael' ? 'תְ' : '';
+  const vav = `וַ${y}${ht}`;
+  const tpre = `וַ${t}${ht}`;
+  const npre = `וַ${n1}${ht}`;
   const aVav =
-    b === 'piel' || b === 'pual' ? 'וָאֲ' : b === 'hifil' ? 'וָאַ' : b === 'hufal' ? 'וָאָ' : 'וָאֶ';
-  // ל״ה (III-he): o tema do yiqtol termina em segol (בְנֶ-). Sem isso as
-  // formas saíam truncadas (וַיִּבְנֶ) ou com duas vogais (וַתִּבְנִֶי).
-  // Singular: forma longa com ה (וַיִּבְנֶה, atestada); 2fs/plural: sem a vogal final.
-  if (r3[2] === 'ה' && /\u05B6$/.test(st)) {
-    const bare = st.replace(/\u05B6$/, '');
+    (b === 'piel' || b === 'pual' ? 'וָאֲ' : b === 'hifil' ? 'וָאַ' : b === 'hufal' ? 'וָאָ' : 'וָאֶ') + ht;
+  // ל״ה (III-he): forma longa com ה no singular (וַיִּבְנֶה, atestada);
+  // 2fs/plural com a vogal da terminação. Vale para todos os binyanim.
+  if (r3[2] === 'ה') {
+    const base0 = lamedHeBase(b, r3);
+    const base = b === 'hitpael' ? base0.slice(2) : base0;
     return [
-      `${vav}${st}ה`,
-      `${tpre}${st}ה`,
-      `${tpre}${bare}ִי`,
-      `${aVav}${st}ה`,
-      `${vav}${bare}וּ`,
-      `${npre}${st}ה`,
+      `${vav}${base}ֶה`,
+      `${tpre}${base}ֶה`,
+      `${tpre}${base}ִי`,
+      `${aVav}${base}ֶה`,
+      `${vav}${base}וּ`,
+      `${npre}${base}ֶה`,
     ];
   }
+  const red = reduceStem(b, st);
   return [
     `${vav}${st}`,
     `${tpre}${st}`,
-    `${tpre}${st}ִי`,
+    `${tpre}${red}ִי`,
     `${aVav}${st}`,
-    `${vav}${st}וּ`,
+    `${vav}${red}וּ`,
     `${npre}${st}`,
   ];
 }
@@ -760,28 +802,37 @@ function futForms(b: string, [a, c2, c3]: R3): string[] {
     hitpael: ['יִ', 'תִּ', 'אֶ', 'נִ'],
   };
   const [p3, p2, p1, p1p] = preOf[b];
-  if (b === 'hitpael') {
+  // ל״ה (III-he): יִבְנֶה, תִּבְנִי, יִבְנוּ, תִּבְנֶינָה (todos os binyanim).
+  if (c3 === 'ה') {
+    const base = lamedHeBase(b, [a, c2, c3]);
     return [
-      `יִ${st}`,
-      `תִּ${st}`,
-      `תִּ${st}ִי`,
-      `אֶ${st}`,
-      `יִ${st}וּ`,
-      `תִּ${st}וּ`,
-      `תִּ${st}וּ`,
-      `תִּ${st}וּ`,
-      `נִ${st}`,
+      `${p3}${base}ֶה`,
+      `${p2}${base}ֶה`,
+      `${p2}${base}ִי`,
+      `${p1}${base}ֶה`,
+      `${p3}${base}וּ`,
+      `${p2}${base}ֶינָה`,
+      `${p2}${base}וּ`,
+      `${p2}${base}ֶינָה`,
+      `${p1p}${base}ֶה`,
     ];
   }
+  // 2ª fs e plurais reduzem a vogal do tema; 3ª/2ª fpl levam -ְנָה.
+  const red = reduceStem(b, st);
+  // ל״א (III-aleph): o א fica quiescente e a vogal vira segol (תִּקְרֶאנָה).
+  const fpl =
+    c3 === 'א'
+      ? `${st.normalize('NFD').replace(/[\u05B4\u05B5\u05B7\u05B9](\u05BC?)\u05D9?\u05D0$/, '\u05B6$1\u05D0').normalize('NFC')}נָה`
+      : `${fplStem(b, st)}ְנָה`;
   return [
     `${p3}${st}`,
     `${p2}${st}`,
-    `${p2}${st}ִי`,
+    `${p2}${red}ִי`,
     `${p1}${st}`,
-    `${p3}${st}וּ`,
-    `${p2}${st}וּ`,
-    `${p2}${st}וּ`,
-    `${p2}${st}וּ`,
+    `${p3}${red}וּ`,
+    `${p2}${fpl}`,
+    `${p2}${red}וּ`,
+    `${p2}${fpl}`,
     `${p1p}${st}`,
   ];
 }
@@ -1107,6 +1158,107 @@ export function fixHebrewFinalLetters(text: string): string {
   });
 }
 
+/**
+ * QA 20/12 (Tarsila): verbos פ״ו (pe-waw originais: ישב, ירד, ילד, יצא, ידע)
+ * perdem o yod no futuro, no imperativo e no infinitivo construto
+ * (יֵשֵׁב, שֵׁב, לָשֶׁבֶת). O gerador regular dava יִיְשֹׁב.
+ */
+const PE_WAW: Record<string, { fut: string[]; imp: string[]; inf: [string, string] }> = {
+  ישב: {
+    fut: ['יֵשֵׁב', 'תֵּשֵׁב', 'תֵּשְׁבִי', 'אֵשֵׁב', 'יֵשְׁבוּ', 'תֵּשַׁבְנָה', 'תֵּשְׁבוּ', 'תֵּשַׁבְנָה', 'נֵשֵׁב'],
+    imp: ['שֵׁב', 'שְׁבִי', 'שְׁבוּ', 'שֵׁבְנָה'],
+    inf: ['לָשֶׁבֶת', 'יָשֹׁב'],
+  },
+  ירד: {
+    fut: ['יֵרֵד', 'תֵּרֵד', 'תֵּרְדִי', 'אֵרֵד', 'יֵרְדוּ', 'תֵּרַדְנָה', 'תֵּרְדוּ', 'תֵּרַדְנָה', 'נֵרֵד'],
+    imp: ['רֵד', 'רְדִי', 'רְדוּ', 'רֵדְנָה'],
+    inf: ['לָרֶדֶת', 'יָרֹד'],
+  },
+  ילד: {
+    fut: ['יֵלֵד', 'תֵּלֵד', 'תֵּלְדִי', 'אֵלֵד', 'יֵלְדוּ', 'תֵּלַדְנָה', 'תֵּלְדוּ', 'תֵּלַדְנָה', 'נֵלֵד'],
+    imp: ['לֵד', 'לְדִי', 'לְדוּ', 'לֵדְנָה'],
+    inf: ['לָלֶדֶת', 'יָלוֹד'],
+  },
+  יצא: {
+    fut: ['יֵצֵא', 'תֵּצֵא', 'תֵּצְאִי', 'אֵצֵא', 'יֵצְאוּ', 'תֵּצֶאנָה', 'תֵּצְאוּ', 'תֵּצֶאנָה', 'נֵצֵא'],
+    imp: ['צֵא', 'צְאִי', 'צְאוּ', 'צֶאנָה'],
+    inf: ['לָצֵאת', 'יָצֹא'],
+  },
+  ידע: {
+    fut: ['יֵדַע', 'תֵּדַע', 'תֵּדְעִי', 'אֵדַע', 'יֵדְעוּ', 'תֵּדַעְנָה', 'תֵּדְעוּ', 'תֵּדַעְנָה', 'נֵדַע'],
+    imp: ['דַּע', 'דְּעִי', 'דְּעוּ', 'דַּעְנָה'],
+    inf: ['לָדַעַת', 'יָדֹעַ'],
+  },
+};
+
+const PE_WAW_WAYY: Record<string, string[]> = {
+  ישב: ['וַיֵּשֶׁב', 'וַתֵּשֶׁב', 'וַתֵּשְׁבִי', 'וָאֵשֵׁב', 'וַיֵּשְׁבוּ', 'וַנֵּשֶׁב'],
+  ירד: ['וַיֵּרֶד', 'וַתֵּרֶד', 'וַתֵּרְדִי', 'וָאֵרֵד', 'וַיֵּרְדוּ', 'וַנֵּרֶד'],
+  ילד: ['וַיֵּלֶד', 'וַתֵּלֶד', 'וַתֵּלְדִי', 'וָאֵלֵד', 'וַיֵּלְדוּ', 'וַנֵּלֶד'],
+  יצא: ['וַיֵּצֵא', 'וַתֵּצֵא', 'וַתֵּצְאִי', 'וָאֵצֵא', 'וַיֵּצְאוּ', 'וַנֵּצֵא'],
+  ידע: ['וַיֵּדַע', 'וַתֵּדַע', 'וַתֵּדְעִי', 'וָאֵדַע', 'וַיֵּדְעוּ', 'וַנֵּדַע'],
+};
+
+/**
+ * Tabelas de verbo פ״י: Pa'al dos pe-waw (acima), Nif'al com ו no lugar do
+ * yod (נוֹשַׁב, יִוָּשֵׁב, הִוָּשֵׁב) e futuro Pa'al dos estativos com
+ * hireq-yod (יִירַשׁ). Antes: נִיְשַׁב, יִיָּשֵׁב, יִיְרַשׁ.
+ */
+function peYodTables(t: MorphTable, root: string): MorphTable {
+  const pw = PE_WAW[root];
+  const caption = t.caption ?? '';
+  const nfc = (x: string) => x.normalize('NFC');
+  if (/Pa'al/.test(caption) && pw) {
+    if (/^Futuro/.test(caption)) return { ...t, rows: t.rows.map((r, i) => (pw.fut[i] ? [r[0], pw.fut[i]] : r)) };
+    if (/^Imperativo/.test(caption)) {
+      return {
+        ...t,
+        rows: t.rows.map((r) =>
+          r[0] === 'imperativo'
+            ? ['imperativo', ...pw.imp]
+            : r[0] === 'infinitivo'
+              ? ['infinitivo', pw.inf[0], pw.inf[1], r[3] ?? '', r[4] ?? '']
+              : r,
+        ),
+      };
+    }
+  }
+  if (/Pa'al/.test(caption) && !pw && /^Futuro/.test(caption)) {
+    // יִיְרַשׁ → יִירַשׁ (yod quiescente com hireq)
+    return { ...t, rows: t.rows.map((r) => r.map((c, i) => (i === 0 ? c : nfc(c.normalize('NFD').replace(/^([יתאנ][\u05B4\u05B6]\u05BC?)\u05D9\u05B0/, '$1\u05D9'))))) };
+  }
+  if (/Nif'al/.test(caption)) {
+    return {
+      ...t,
+      rows: t.rows.map((r) =>
+        r.map((c, i) => {
+          if (i === 0 || !c || c === '—') return c;
+          let f = c.normalize('NFD');
+          // qatal / particípio: נִיְשַׁב → נוֹשַׁב
+          f = f.replace(/^\u05E0\u05B4\u05D9\u05B0([\u05D0-\u05EA])([\u0591-\u05C7]*)/, (_m, c, marks: string) => `\u05E0\u05D5\u05B9${c}${marks.replace(/\u05BC/g, '')}`);
+          // futuro / imperativo / infinitivo: יִיָּשֵׁב → יִוָּשֵׁב, הִיָּשֵׁב → הִוָּשֵׁב
+          f = f.replace(/^((?:\u05DC\u05B0)?[יתאנה][\u05B4\u05B6]\u05BC?)\u05D9(\u05B8\u05BC|\u05BC\u05B8)/, '$1\u05D5\u05B8\u05BC');
+          return nfc(f);
+        }),
+      ),
+    };
+  }
+  if (/Vav-consecutivo/.test(caption) || /Vav-consecutivo/.test(t.section ?? '')) {
+    return {
+      ...t,
+      rows: t.rows.map((r) => {
+        if (r[0] === "Pa'al" && PE_WAW_WAYY[root]) return [r[0], ...PE_WAW_WAYY[root]];
+        if (r[0] === "Nif'al")
+          return r.map((c, i) =>
+            i === 0 ? c : nfc(c.normalize('NFD').replace(/^(\u05D5[\u05B7\u05B8][יתאנ][\u05B4\u05B6]\u05BC?)\u05D9(\u05B8\u05BC|\u05BC\u05B8)/, '$1\u05D5\u05B8\u05BC')),
+          );
+        return r;
+      }),
+    };
+  }
+  return t;
+}
+
 function halakPaal(t: MorphTable): MorphTable {
   if (!/Pa'al/.test(t.caption)) return t;
   if (/^Futuro/.test(t.caption)) {
@@ -1142,7 +1294,8 @@ function fixHifilForm(form: string, binyan: 'hifil' | 'hufal', peYod: boolean, w
   );
   if (binyan === 'hifil' && !lamedHe) {
     // 2) yod do Hif'il: C2 com hireq seguido do 3º radical
-    f = f.replace(/\u05B0([\u05D0-\u05EA])\u05B4(\u05BC?)([\u05D0-\u05EA])/g, '\u05B0$1\u05B4$2\u05D9$3');
+    // (não quando o yod já está lá: הִכְתַּבְתִּי não vira הִכְתַּבְתִּיי)
+    f = f.replace(/\u05B0([\u05D0-\u05EA])\u05B4(\u05BC?)([\u05D0-\u05D8\u05DA-\u05EA])/g, '\u05B0$1\u05B4$2\u05D9$3');
     // 3) wayyiqtol sem terminação: tsere curto (וַיַּכְתֵּב)
     if (wayy) f = f.replace(/\u05B4(\u05BC?)\u05D9([\u05D0-\u05EA]\u05B0?)$/, '\u05B5$1$2');
   }
@@ -1190,7 +1343,12 @@ export function analyzeHebrewWord(raw: string): HebrewAnalysis {
   };
   return {
     ...a,
-    tables: (isHalak ? a.tables.map(halakPaal) : a.tables).map((t) => ({
+    tables: (isHalak
+      ? a.tables.map(halakPaal)
+      : /^י/.test(rootCons)
+        ? a.tables.map((t) => peYodTables(t, rootCons))
+        : a.tables
+    ).map((t) => ({
       ...t,
       rows: t.rows.map((r) => {
         const rowBin = /^(Hif'il|Huf'al)$/.test(r[0]) ? binOf(t, r[0]) : binOf(t, '');

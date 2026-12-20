@@ -59,3 +59,26 @@ describe('QA 20/12 — Nif\'al e ponto do shin', () => {
     expect(cells('שמר')).toContain('נִשְׁמַר');
   });
 });
+
+describe('QA 20/12 — yiqtol, ל״ה e פ״י', () => {
+  const cells = (w: string) => (loadMorphSync('heb').analyze(w)?.tables ?? []).flatMap((t) => t.rows.flat());
+  it('futuro reduz a vogal e o fpl leva -ְנָה', () => {
+    expect(cells('כתב')).toEqual(
+      expect.arrayContaining(['יִכְתֹּב', 'תִּכְתְּבִי', 'יִכְתְּבוּ', 'תִּכְתֹּבְנָה', 'וַתִּתְכַּתֵּב']),
+    );
+  });
+  it('ל״ה: יִבְנֶה, תִּבְנִי, תִּבְנֶינָה', () => {
+    expect(cells('בנה')).toEqual(expect.arrayContaining(['יִבְנֶה', 'תִּבְנִי', 'יִבְנוּ', 'תִּבְנֶינָה']));
+    expect(cells('בנה').some((c) => /ן[\u05B0-\u05BC]/.test(c))).toBe(false);
+  });
+  it("ישב: יֵשֵׁב, שֵׁב, לָשֶׁבֶת, נוֹשַׁב, יִוָּשֵׁב", () => {
+    const c = cells('ישב');
+    expect(c).toEqual(expect.arrayContaining(['יֵשֵׁב', 'שֵׁב', 'לָשֶׁבֶת', 'וַיֵּשֶׁב', 'נוֹשַׁב', 'יִוָּשֵׁב', 'הוֹשַׁבְתִּי']));
+    expect(c).not.toContain('יִיְשֹׁב');
+    expect(c).not.toContain('נִיְשַׁב');
+  });
+  it("Hif'il 1ª sg sem yod a mais", () => {
+    expect(cells('כתב')).toContain('הִכְתַּבְתִּי');
+    expect(cells('כתב')).not.toContain('הִכְתַּבְתִּיי');
+  });
+});
