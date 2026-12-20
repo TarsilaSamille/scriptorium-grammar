@@ -717,7 +717,14 @@ export function guessClass(
     if (cons.length === 3) {
       // Segolado: CֶCֶC (segol em ambas as sílabas, ex. מֶלֶךְ, סֵפֶר, עֶבֶד).
       // דָּבָר, יוֹם, חֹשֶׁךְ etc. são qatal/padrão — NÃO segolados.
-      const isSegol = /[א-ת]ֶ[א-ת]ֶ[א-ת]/.test(entry.v);
+      // QA1219-A8: também os segolados com tsere/holem na 1ª sílaba (סֵפֶר,
+      // חֵפֶץ, קֹדֶשׁ) e os de gutural (נַעַר); pontos/dagesh não atrapalham.
+      const sk = entry.v
+        .normalize('NFD')
+        .replace(/[\u0591-\u05AF\u05BC\u05BD\u05C1\u05C2]/g, '')
+        .replace(/\u05B0$/, '');
+      const isSegol =
+        /^[א-ת][\u05B6\u05B5\u05B9\u05B7][א-ת]\u05B6[א-ת]$/.test(sk) || /^[א-ת]\u05B7[אהחע]\u05B7[א-ת]$/.test(sk);
       return {
         cls: isSegol ? (entry.g === 'f' ? 'seg-f' : 'seg-m') : 'qatal',
         inferred: false,
@@ -747,6 +754,12 @@ const SUF_PERSONS = [
 
 /** Sufixos sobre o singular. Recebe o "tronco" pronto por classe. */
 function sgSuffixes(stemA: string, stemB: string): string[] {
+  // hateph seguido de shewa vira vogal plena (נַעֲר + ְךָ → נַעַרְךָ).
+  const fix = (f: string) =>
+    f.normalize('NFD').replace(/\u05B2([\u05D0-\u05EA]\u05BC?)\u05B0/, '\u05B7$1\u05B0').normalize('NFC');
+  return sgSuffixesRaw(stemA, stemB).map(fix);
+}
+function sgSuffixesRaw(stemA: string, stemB: string): string[] {
   return [
     `${stemA}ִי`,
     `${stemA}ְךָ`,
@@ -761,18 +774,60 @@ function sgSuffixes(stemA: string, stemB: string): string[] {
   ];
 }
 
+/**
+ * QA1219-A8: os troncos são remontados a partir das consoantes, o que apagava
+ * o ponto do shin/sin (רְשָעִי) e o dagesh lene inicial. Devolve à N-ésima
+ * consoante do tronco os pontos que ela tinha na palavra original.
+ */
+function restoreDots(stem: string, vow: string): string {
+  const orig = Array.from(vow.normalize('NFD'));
+  const marks: string[] = [];
+  let ci = -1;
+  for (const ch of orig) {
+    if (/[\u05D0-\u05EA]/.test(ch)) {
+      ci++;
+      marks[ci] = '';
+    } else if (ci >= 0 && /[\u05C1\u05C2]/.test(ch)) {
+      marks[ci] += ch;
+    } else if (ci === 0 && ch === '\u05BC') {
+      marks[0] += ch;
+    }
+  }
+  let out = '';
+  let k = -1;
+  for (const ch of Array.from(stem.normalize('NFD'))) {
+    out += ch;
+    if (/[\u05D0-\u05EA]/.test(ch)) {
+      k++;
+      const m = marks[k] ?? '';
+      if (ch === 'ש' && /[\u05C1\u05C2]/.test(m)) out += m.replace(/\u05BC/g, '');
+      if (k === 0 && m.includes('\u05BC') && /[בגדכפת]/.test(ch)) out += '\u05BC';
+    }
+  }
+  return out.normalize('NFC');
+}
+
 function segStem(vow: string): string {
-  // CֶCֶC → CַCְCְ (אַרְצ־): troca as duas primeiras vogais
+  // CֶCֶC → CַCְCְ (אַרְצ־): troca as duas primeiras vogais. QA1219-A8: o tipo
+  // do segolado vem da 1ª vogal: tsere = qitl (סֵפֶר → סִפְר־; gutural → חֶפְצ־),
+  // holem = qutl (קֹדֶשׁ → קָדְשׁ־), seghol/patah = qatl (מֶלֶךְ → מַלְכּ־).
   const c = consOf(vow);
   const [a, b, d] = Array.from(medial(c)).slice(0, 3);
-  return `${a}ַ${b}ְ${d}`;
+  const nfd = vow.normalize('NFD');
+  const v1 = nfd.match(/[\u05B0-\u05BB\u05C7]/)?.[0] ?? '';
+  const first =
+    v1 === '\u05B5' ? (/[אהחע]/.test(a) ? '\u05B6' : '\u05B4') : v1 === '\u05B9' ? '\u05B8' : '\u05B7';
+  const dl = d && /[בגדכפת]/.test(d) ? '\u05BC' : '';
+  // Gutural no meio leva hateph-patah, não shewa: נַעַר → נַעֲרִי.
+  const mid = /[אהחע]/.test(b) ? '\u05B2' : '\u05B0';
+  return restoreDots(`${a}${first}${b}${mid}${d}${dl}`, vow);
 }
 
 function qatalStems(vow: string): [string, string] {
   const c = Array.from(medial(consOf(vow))).slice(0, 3);
   if (c.length < 3) return [vow, vow];
   const [a, b, d] = c;
-  return [`${a}ְ${b}ָ${d}`, `${a}ִ${b}ַ${d}ְ`]; // דְּבָר / דִּבַרְ
+  return [restoreDots(`${a}ְ${b}ָ${d}`, vow), restoreDots(`${a}ִ${b}ַ${d}ְ`, vow)]; // דְּבָר / דִּבַרְ
 }
 
 function femAhStems(vow: string): [string, string] {
@@ -903,6 +958,12 @@ export function analyzeHebrewNoun(rawInput: string): NounAnalysis | null {
     const s = segStem(baseVow);
     sA = s;
     sB = `${s}ְ`;
+  } else if (cls === 'qatal' && /\u05D5[\u05B9\u05BC]|\u05B4\u05D9/.test(baseVow.normalize('NFD'))) {
+    // QA1219-A8: vogal longa escrita com mater (יוֹם, סוּס, שִׁיר) não reduz:
+    // יוֹמִי, não יְוָמִי.
+    const fixed = baseVow.normalize('NFC').replace(/[ךםןףץ]([\u0591-\u05C7]*)$/, (m, marks) => medial(m[0]) + marks.replace(/\u05B0/g, ''));
+    sA = fixed;
+    sB = `${fixed}ְ`;
   } else if (cls === 'qatal') {
     const [a, b] = qatalStems(baseVow);
     sA = a;

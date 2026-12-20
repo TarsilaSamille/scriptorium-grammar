@@ -1128,16 +1128,55 @@ function halakPaal(t: MorphTable): MorphTable {
   return t;
 }
 
+/**
+ * QA1219-A8: Hif'il/Huf'al. O modelo punha dagesh no 2º radical mesmo fora
+ * das begadkefat (הִהְלִּךְ) e esquecia o yod do Hif'il (הִכְתִּב → הִכְתִּיב).
+ * Verbos pe-yod/pe-waw e הלך usam o tema com וֹ/וּ (הוֹשִׁיב, הוֹלִיךְ, הוּשַׁב).
+ */
+function fixHifilForm(form: string, binyan: 'hifil' | 'hufal', peYod: boolean, wayy: boolean, lamedHe = false): string {
+  if (!form || form === '—') return form;
+  let f = form.normalize('NFD');
+  // 1) dagesh lene só em בגדכפת depois de shewa
+  f = f.replace(/\u05B0([\u05D0-\u05EA])([\u05B0-\u05BB]?)\u05BC/g, (m, c, v) =>
+    /[בגדכפת]/.test(c) ? m : `\u05B0${c}${v}`,
+  );
+  if (binyan === 'hifil' && !lamedHe) {
+    // 2) yod do Hif'il: C2 com hireq seguido do 3º radical
+    f = f.replace(/\u05B0([\u05D0-\u05EA])\u05B4(\u05BC?)([\u05D0-\u05EA])/g, '\u05B0$1\u05B4$2\u05D9$3');
+    // 3) wayyiqtol sem terminação: tsere curto (וַיַּכְתֵּב)
+    if (wayy) f = f.replace(/\u05B4(\u05BC?)\u05D9([\u05D0-\u05EA]\u05B0?)$/, '\u05B5$1$2');
+  }
+  if (peYod) {
+    const v = binyan === 'hifil' ? '\u05D5\u05B9' : '\u05D5\u05BC';
+    f = f.replace(/([הימתאנ])([\u05B4\u05B7\u05B8])(\u05BC?)[\u05D9\u05D4]\u05B0/, (_m, p, _vv, dg) => `${p}${dg}${v}`);
+  }
+  return f.normalize('NFC');
+}
+
 export function analyzeHebrewWord(raw: string): HebrewAnalysis {
   const a = analyzeHebrewWordImpl(raw);
   if (!a.kind.startsWith('verb')) return a;
   // הלך segue o modelo pe-yod no futuro/imperativo/infinitivo (יֵלֵךְ, לֵךְ, לָלֶכֶת).
-  const isHalak = consonants(a.root || a.lemma).replace(/ך$/, 'כ') === 'הלכ';
+  const rootCons = consonants(a.root || a.lemma).replace(/ך$/, 'כ');
+  const isHalak = rootCons === 'הלכ';
+  const peYod = isHalak || /^[יו]/.test(rootCons);
+  const binOf = (t: MorphTable, rowLabel: string): 'hifil' | 'hufal' | null => {
+    const s = `${t.caption ?? ''} ${t.section ?? ''}`;
+    if (/Hif'il/.test(rowLabel) || (/Hif'il/.test(s) && !/Huf'al/.test(s))) return 'hifil';
+    if (/Huf'al/.test(rowLabel) || /Huf'al/.test(s)) return 'hufal';
+    return null;
+  };
   return {
     ...a,
     tables: (isHalak ? a.tables.map(halakPaal) : a.tables).map((t) => ({
       ...t,
-      rows: t.rows.map((r) => r.map((c, i) => (i === 0 ? c : fixHebrewFinalLetters(c)))),
+      rows: t.rows.map((r) => {
+        const rowBin = /^(Hif'il|Huf'al)$/.test(r[0]) ? binOf(t, r[0]) : binOf(t, '');
+        const wayy = /^(Hif'il|Huf'al)$/.test(r[0]);
+        return r.map((c, i) =>
+          i === 0 ? c : fixHebrewFinalLetters(rowBin ? fixHifilForm(c, rowBin, peYod, wayy, /ה$/.test(rootCons)) : c),
+        );
+      }),
     })),
   };
 }

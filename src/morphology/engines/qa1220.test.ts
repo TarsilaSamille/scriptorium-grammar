@@ -34,3 +34,18 @@ describe('QA 20/12 — it, de, ar, heb', () => {
     expect(cells).not.toContain('הַמֶלֶךְ');
   });
 });
+
+describe('QA 20/12 — tabelas hebraicas (A8)', () => {
+  const cells = (w: string) => (loadMorphSync('heb').analyze(w)?.tables ?? []).flatMap((t) => t.rows.flat());
+  it('sufixos de segolados e ponto do shin', () => {
+    expect(cells('חֵפֶץ')).toContain('חֶפְצוֹ');
+    expect(cells('מֶלֶךְ')).toContain('מַלְכִּי');
+    expect(cells('רָשָׁע')).toContain('רְשָׁעִי');
+    expect(cells('יוֹם')).toContain('יוֹמִי');
+  });
+  it("Hif'il: yod, pe-yod e הלך", () => {
+    expect(cells('כתב')).toEqual(expect.arrayContaining(['הִכְתִּיב', 'יַכְתִּיב', 'וַיַּכְתֵּב']));
+    expect(cells('הלך')).toEqual(expect.arrayContaining(['הוֹלִיךְ', 'יוֹלִיךְ', 'מוֹלִיךְ']));
+    expect(cells('הלך').some((c) => c.includes('הִהְ'))).toBe(false);
+  });
+});
