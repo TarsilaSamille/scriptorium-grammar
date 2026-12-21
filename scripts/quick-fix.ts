@@ -15,12 +15,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { caminhoDe, gravarTabela, lerTabela } from './lib/tabelas';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WORKSPACE = path.resolve(ROOT, '..');
-const RESOLVE_PATH = path.join(ROOT, 'src/morphology/resolve.ts');
 const CURATED_PATH = path.join(ROOT, 'data/curated-glosses.json');
-const GLOSS_TABLE_PATH = path.join(ROOT, 'src/morphology/gloss/glossTable.ts');
 const DICT_ROOT = path.join(WORKSPACE, 'bible-reader-web/public/data/dict');
 
 const VALID_UD_TAGS = new Set([
@@ -40,14 +39,6 @@ const VALID_UD_TAGS = new Set([
   'PROPN',
 ]);
 
-function escapeSingleQuoted(s: string): string {
-  return s.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-}
-
-function escapeRegex(s: string): string {
-  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
 function splitLangWord(spec: string): [string, string] {
   const slash = spec.indexOf('/');
   if (slash <= 0 || slash === spec.length - 1) {
@@ -56,7 +47,7 @@ function splitLangWord(spec: string): [string, string] {
   return [spec.slice(0, slash), spec.slice(slash + 1)];
 }
 
-/** Atualiza ou insere uma entrada em POS_CORRECTIONS no resolve.ts. */
+/** Atualiza ou insere uma entrada em tabelas/<lang>/classes-corrigidas.json. */
 function applyPosFix(expr: string): void {
   const eq = expr.indexOf('=');
   if (eq <= 0) throw new Error(`Use --pos <lang/word>=<UD_TAG> (ex: en/there=ADV). Recebido: ${expr}`);
@@ -67,28 +58,16 @@ function applyPosFix(expr: string): void {
     throw new Error(`Tag UD inválida "${tag}". Válidas: ${[...VALID_UD_TAGS].join(', ')}`);
   }
 
-  let src = fs.readFileSync(RESOLVE_PATH, 'utf8');
-  const escapedKey = escapeSingleQuoted(key);
-  const existingRe = new RegExp(`(['"])${escapeRegex(escapedKey)}\\1:\\s*['"][A-Z]+['"],?`);
-
-  if (existingRe.test(src)) {
-    src = src.replace(existingRe, `'${escapedKey}': '${tag}',`);
-    console.log(`[pos] atualizado ${key} -> ${tag} em resolve.ts`);
-  } else {
-    const marker = 'export const POS_CORRECTIONS: Record<string, string> = {';
-    const start = src.indexOf(marker);
-    if (start < 0) throw new Error('POS_CORRECTIONS não encontrado em resolve.ts');
-    const close = src.indexOf('\n};', start);
-    if (close < 0) throw new Error('Fechamento de POS_CORRECTIONS não encontrado em resolve.ts');
-    const insertion = `\n  '${escapedKey}': '${tag}',`;
-    src = src.slice(0, close) + insertion + src.slice(close);
-    console.log(`[pos] inserido ${key} -> ${tag} em resolve.ts`);
-  }
-
-  fs.writeFileSync(RESOLVE_PATH, src, 'utf8');
+  const [lang, word] = splitLangWord(key);
+  const op = `${lang}/classes-corrigidas`;
+  const tabela = lerTabela(op);
+  const antes = tabela[word];
+  tabela[word] = tag;
+  gravarTabela(op, tabela);
+  console.log(`[pos] ${antes ? `atualizado (era ${antes})` : 'inserido'} ${key} -> ${tag} em tabelas/${op}.json`);
 }
 
-/** Atualiza data/curated-glosses.json (staticGloss) e glossTable.ts. */
+/** Atualiza data/curated-glosses.json (staticGloss) e tabelas/<lang>/glosas.json. */
 function applyGlossFix(expr: string): void {
   const eq = expr.indexOf('=');
   if (eq <= 0) throw new Error(`Use --gloss "<lang/word>=<pt>|<en>[|<es>|<id>]". Recebido: ${expr}`);
@@ -113,33 +92,15 @@ function applyGlossFix(expr: string): void {
   fs.writeFileSync(CURATED_PATH, JSON.stringify(curated, null, 2) + '\n', 'utf8');
   console.log(`[gloss] curated-glosses.json: ${lang}/${word} -> pt="${pt}" | en="${en}"`);
 
-  let gt = fs.readFileSync(GLOSS_TABLE_PATH, 'utf8');
-  const escapedWord = escapeSingleQuoted(word);
-  const blockStartRe = new RegExp(`(^|\\n)(\\s{2}${escapeRegex(lang)}:\\s*\\{)`, 'm');
-  const match = blockStartRe.exec(gt);
-  if (!match) {
-    console.log(`[gloss] aviso: bloco "${lang}:" não encontrado em glossTable.ts; atualizado apenas curated-glosses.json`);
+  const op = `${lang}/glosas`;
+  if (!fs.existsSync(caminhoDe(op))) {
+    console.log(`[gloss] aviso: tabelas/${op}.json não existe; atualizado apenas curated-glosses.json`);
     return;
   }
-
-  const blockStart = match.index + match[1].length + match[2].length;
-  const blockEnd = gt.indexOf('\n  },', blockStart);
-  if (blockEnd < 0) throw new Error(`Fim do bloco ${lang} não encontrado em glossTable.ts`);
-
-  const entryStr = `{ pt: '${escapeSingleQuoted(pt)}', en: '${escapeSingleQuoted(en)}' }`;
-  const blockBody = gt.slice(blockStart, blockEnd);
-  const wordKeyRe = new RegExp(`(['"]?)${escapeRegex(escapedWord)}\\1:\\s*\\{[^}]*\\},?`);
-  const formattedKey = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(word) ? word : `'${escapedWord}'`;
-
-  let nextBody: string;
-  if (wordKeyRe.test(blockBody)) {
-    nextBody = blockBody.replace(wordKeyRe, `${formattedKey}: ${entryStr},`);
-  } else {
-    nextBody = `${blockBody}\n    ${formattedKey}: ${entryStr},`;
-  }
-  gt = gt.slice(0, blockStart) + nextBody + gt.slice(blockEnd);
-  fs.writeFileSync(GLOSS_TABLE_PATH, gt, 'utf8');
-  console.log(`[gloss] glossTable.ts: ${lang}/${word} atualizado`);
+  const glosas = lerTabela(op);
+  glosas[word] = { pt, en };
+  gravarTabela(op, glosas);
+  console.log(`[gloss] tabelas/${op}.json: ${word} atualizado`);
 }
 
 /** Atualiza staticTranslit[lang][word] em data/curated-glosses.json. */
@@ -256,8 +217,8 @@ function printHelp(): void {
   console.log(`Uso: bun run quick-fix [opções]
 
 Opções:
-  --pos <lang/word=TAG>       Define tag UD em src/morphology/resolve.ts (ex: en/there=ADV)
-  --gloss <lang/word=pt|en>   Atualiza staticGloss (curated-glosses.json) e glossTable.ts
+  --pos <lang/word=TAG>       Define tag UD em tabelas/<lang>/classes-corrigidas.json (ex: en/there=ADV)
+  --gloss <lang/word=pt|en>   Atualiza staticGloss (curated-glosses.json) e tabelas/<lang>/glosas.json
   --translit <lang/word=val>  Atualiza staticTranslit em data/curated-glosses.json
   --dict <lang/book/word>     Edita entrada em bible-reader-web/public/data/dict/
     --en <val> --pt <val> --es <val> --id <val> --root <val> --pos <val> --translit <val>
