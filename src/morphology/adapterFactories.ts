@@ -543,7 +543,11 @@ export const ADAPTER_FACTORIES = {
           const cand = mm[1] + IROW[mm[2]];
           const a = m.analyzeJapaneseWord(cand, { posHint: 'verb' });
           // A forma polida (行きます) é o 連用形 + ます.
+          // E o verbo tem de existir no corpus: 大き não é 連用形 de *大く.
+          const map = verbLemma('ja');
+          const known = Boolean(map && Object.values(map).includes(cand));
           const has =
+            known &&
             /^verb/.test(String(a?.kind ?? '')) &&
             a?.tables.some((t) => t.rows.some((r) => r.some((c) => String(c) === `${form}ます`)));
           if (has) renyou.push(cand);
