@@ -211,9 +211,7 @@ export function analyzeChineseWord(
   // do leitor (initialForm) e o que as ocorrências contam (ex.: 雖然, 凡事).
   if (word.length > 1) rows.unshift([word, ZH_READING[word] ?? han.map(reading).join(' ')]);
   const resolvedWc =
-    opts?.posHint && opts.posHint !== 'proper'
-      ? opts.posHint
-      : (ZH_CLASS_MAP[word] ?? ZH_CLASS_MAP[han.join('')]);
+    opts?.posHint ? opts.posHint : (ZH_CLASS_MAP[word] ?? ZH_CLASS_MAP[han.join('')]);
   const charTable = table(
     `Caracteres — ${word}`,
     ['caractere', 'pinyin'],
