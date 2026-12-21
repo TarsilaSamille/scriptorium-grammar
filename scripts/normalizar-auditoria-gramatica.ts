@@ -71,8 +71,13 @@ export function toUD(label?: string | null): string | undefined {
 
 /** Classe dentro de um texto de saída ("kindLabel='Advérbio'", "kind=preposition (...)", "classe='Verbo ...'"). */
 function classIn(text: string): string | undefined {
+  // Texto que já começa pela classe ("Verbo lematizado schaffen", "Advérbio 'mane'").
+  const lead = text.match(/^\s*([A-Za-zÀ-ú]+)/)?.[1];
+  const leadUd = lead && /^(verbo|substantivo|adjetivo|adv[ée]rbio|pronome|preposi[çc][ãa]o|conjun[çc][ãa]o|numeral|interjei[çc][ãa]o|artigo|part[íi]cula)$/i.test(lead)
+    ? toUD(lead) : undefined;
   const pats = [
-    /kindLabel\s*=\s*['"]?([^'",;|)]+)/i,
+    /kindLabel\s*=\s*[`'"]?([^`'",;|)]+)/i,
+    /\bclass(?:e)?\s*[=:]?\s*[`'"]([^`'",;|)]+)/i,
     /\bclass(?:e)?\s*=\s*['"]?([^'",;|)]+)/i,
     /\bkind(?:Id)?\s*=\s*['"]?([a-z-]+)/i,
     /\bwordClass\s*=\s*['"]?([a-z-]+)/i,
@@ -85,20 +90,30 @@ function classIn(text: string): string | undefined {
       if (ud) return ud;
     }
   }
-  return undefined;
+  return leadUd;
 }
 
 /** Lema dentro de um texto ("lemma='abençoar'", "lema=מֶלֶךְ", "Lema 'dividere'"). */
 function lemmaIn(text: string): string | undefined {
   const m =
-    text.match(/\blem(?:m)?a\s*[=:]\s*['"]?([^'"\s;,|()]+)/i) ?? text.match(/\blem(?:m)?a\s+['"]([^'"]+)['"]/i);
+    text.match(/\blem(?:m)?a\s*[=:]\s*[`'"]?([^`'"\s;,|()]+)/i) ??
+    text.match(/\blem(?:m)?a\s+[`'"]([^`'"]+)[`'"]/i) ??
+    text.match(/\blematizad[oa]\s+[`'"]?([^`'"\s;,|()]+)/i) ??
+    // "Verbo conjugado (fero)": lema entre parênteses logo após a classe
+    text.match(/^\s*(?:verbo|substantivo|adjetivo|pronome|adv[ée]rbio)[^()]{0,30}\(([^()\s,;]+)\)/i) ??
+    // "Lema correto `dar`", "lema inventado `dadar`": um adjetivo antes do lema citado
+    text.match(/\blem(?:m)?a\s+[a-zà-ú]+\s+[`'"]([^`'"]+)[`'"]/i) ??
+    text.match(/\blem(?:m)?a\s+([^\s;,|()`'"]+)/i);
   const v = m?.[1]?.trim();
   if (!v || /^(none|null|—|-)$/i.test(v)) return undefined;
+  // Palavras da prosa do relatório que não são lema.
+  if (/^(correto|correta|inventado|inventada|esperado|esperada|errado|errada|de|do|da|é|e|o|a|não|nao|igual|vazio|ausente|único|unico)$/i.test(v)) return undefined;
+  if (!/\p{L}/u.test(v)) return undefined;
   return v.normalize('NFC');
 }
 
 function versesOf(o: Record<string, unknown>): string[] {
-  const v = o.verses ?? o.verse;
+  const v = o.verses ?? o.verse ?? o.reference;
   if (Array.isArray(v)) return v.map(String);
   return v == null ? [] : [String(v)];
 }
