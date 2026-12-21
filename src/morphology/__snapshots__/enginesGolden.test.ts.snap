@@ -26487,11 +26487,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl (vosso)",
-            "מִיַמְכֶם",
+            "מְיַמְכֶם",
           ],
           [
             "2ª fpl (vossa)",
-            "מִיַמְכֶן",
+            "מְיַמְכֶן",
           ],
           [
             "3ª mpl (deles)",
@@ -26610,11 +26610,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl (vosso)",
-            "מִיַמְכֶם",
+            "מְיַמְכֶם",
           ],
           [
             "2ª fpl (vossa)",
-            "מִיַמְכֶן",
+            "מְיַמְכֶן",
           ],
           [
             "3ª mpl (deles)",
@@ -30896,11 +30896,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl (vosso)",
-            "מִיַמְכֶם",
+            "מְיַמְכֶם",
           ],
           [
             "2ª fpl (vossa)",
-            "מִיַמְכֶן",
+            "מְיַמְכֶן",
           ],
           [
             "3ª mpl (deles)",
@@ -44196,11 +44196,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl (vosso)",
-            "מִיַמְכֶם",
+            "מְיַמְכֶם",
           ],
           [
             "2ª fpl (vossa)",
-            "מִיַמְכֶן",
+            "מְיַמְכֶן",
           ],
           [
             "3ª mpl (deles)",
@@ -45416,11 +45416,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl (vosso)",
-            "מִיַמְכֶם",
+            "מְיַמְכֶם",
           ],
           [
             "2ª fpl (vossa)",
-            "מִיַמְכֶן",
+            "מְיַמְכֶן",
           ],
           [
             "3ª mpl (deles)",
@@ -45538,11 +45538,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl (vosso)",
-            "מִיַמְכֶם",
+            "מְיַמְכֶם",
           ],
           [
             "2ª fpl (vossa)",
-            "מִיַמְכֶן",
+            "מְיַמְכֶן",
           ],
           [
             "3ª mpl (deles)",
@@ -49534,12 +49534,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "Pa'al",
-            "וַיִּרְאֶה",
-            "וַתִּרְאֶה",
-            "וַתִּרְאִי",
-            "וָאֶרְאֶה",
+            "וַיַּרְא",
+            "וַתֵּרֶא",
+            "וַתֵּרְאִי",
+            "וָאֵרֶא",
             "וַיִּרְאוּ",
-            "וַנִּרְאֶה",
+            "וַנַּרְא",
           ],
           [
             "Nif'al",
@@ -49703,11 +49703,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl (vosso)",
-            "רִאַשְׁכֶם",
+            "רְאַשְׁכֶם",
           ],
           [
             "2ª fpl (vossa)",
-            "רִאַשְׁכֶן",
+            "רְאַשְׁכֶן",
           ],
           [
             "3ª mpl (deles)",
@@ -51823,7 +51823,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "geabendet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die geabendete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -52130,7 +52130,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "geandert",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die geanderte …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -52305,7 +52305,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "geanderet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die geanderete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -52480,7 +52480,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "geanfangt",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die geanfangte …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -52655,7 +52655,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "geartet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die geartete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -52873,7 +52873,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "aufgegangen",
-            "als Adjektiv: der Geheiligte auf",
+            "als Adjektiv: die gegangene … auf",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -53048,7 +53048,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "geaust",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die geauste …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -53549,7 +53549,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gebesonderet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gebesonderete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -53724,7 +53724,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gebesonderst",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gebesonderste …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -53899,7 +53899,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gebäumet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gebäumete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -54413,7 +54413,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gedaßt",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gedaßte …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -55029,7 +55029,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "geder/dast",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die geder/daste …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -55472,7 +55472,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "geert",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die geerte …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -55693,7 +55693,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "geerstet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die geerstete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -55868,7 +55868,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "geerstet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die geerstete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -56043,7 +56043,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "geest",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die geeste …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -56218,7 +56218,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gefestet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gefestete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -56393,7 +56393,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gefinstert",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gefinsterte …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -56614,7 +56614,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gefruchtet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gefruchtete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -57161,7 +57161,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gegeschaht",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gegeschahte …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -57336,7 +57336,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gegescheht",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gegeschehte …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -57557,7 +57557,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gegottest",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gegotteste …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -57732,7 +57732,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gegrast",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gegraste …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -58279,7 +58279,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gekrautet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gekrautete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -58454,7 +58454,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gelasset",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gelassete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -58629,7 +58629,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gelasst",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gelasste …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -59015,7 +59015,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gemacht",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gemachte …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -59190,7 +59190,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gemachtet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gemachtete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -59365,7 +59365,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gemat",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gemate …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -59540,7 +59540,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gemeert",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gemeerte …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -59847,7 +59847,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "genanntet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die genanntete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -60024,7 +60024,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "genannt",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die genannte …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -60203,7 +60203,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gesehen",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gesehene …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -60378,7 +60378,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gesammelt",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gesammelte …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -60553,7 +60553,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gesammlet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gesammlete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -60728,7 +60728,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gesammlungt",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gesammlungte …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -60906,7 +60906,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "geschaffen",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die geschaffene …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -61081,7 +61081,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gescheidet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gescheidete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -61256,7 +61256,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "geschiedet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die geschiedete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -61435,7 +61435,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "geschaffen",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die geschaffene …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -61610,7 +61610,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "geschwebt",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die geschwebte …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -61787,7 +61787,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "geschwebt",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die geschwebte …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -61962,7 +61962,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gesehet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gesehete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -62140,7 +62140,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gesehen",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gesehene …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -62315,7 +62315,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "geseit",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die geseite …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -62635,7 +62635,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "geseinert",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die geseinerte …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -62810,7 +62810,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gesicht",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gesichte …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -62989,7 +62989,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gesprochen",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gesprochene …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -63167,7 +63167,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gesprochen",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gesprochene …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -63551,7 +63551,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "getrockt",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die getrockte …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -63726,7 +63726,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "getrockenet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die getrockenete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -63994,7 +63994,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "geunterscheidet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die geunterscheidete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -64169,7 +64169,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "geunterschiedet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die geunterschiedete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -64529,7 +64529,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gewardet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gewardete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -64797,7 +64797,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "geweidet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die geweidete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -64974,7 +64974,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "geweidet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die geweidete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -65149,7 +65149,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gewerdet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gewerdete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -65469,7 +65469,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "gewüstet",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die gewüstete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -65683,7 +65683,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio II",
             "geörtert",
-            "als Adjektiv: der Geheiligte",
+            "als Adjektiv: die geörterte …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -125999,246 +125999,190 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "الجنوب": {
     "action": null,
-    "extra": "raiz: جنو",
+    "extra": "",
     "gloss": null,
-    "kindId": "verb",
-    "kindLabel": "Verbo I forma (são)",
+    "kindId": "noun",
+    "kindLabel": "Substantivo",
     "lemma": "جنوب",
     "notes": [
       "ال + جنوب — ال = «o, a» (artigo), colado à palavra",
-      "Verbo I forma, raiz sã (فَعَلَ / يَفْعُلُ).",
+      "Casos (إعراب) marcam-se pela vogal final: ḍamma (u) = nominativo, fatha (a) = acusativo, kasra (i) = genitivo.",
     ],
     "tables": [
       {
-        "caption": "Passado (الماضي) — جنوب",
+        "caption": "Substantivo — جنوب",
         "head": [
-          "",
-          "1ª sg",
-          "2ª sg m",
-          "2ª sg f",
-          "3ª sg m",
-          "3ª sg f",
-          "1ª pl",
-          "2ª pl m",
-          "2ª pl f",
-          "3ª pl m",
-          "3ª pl f",
+          "gênero",
+          "singular",
+          "dual (nom./obl.)",
+          "plural",
         ],
-        "note": "Sufixos após o tema فَعَلَ: -تُ، -تَ، -تِ، ـَ، -َتْ، -نَا، -تُمْ، -تُنَّ، -وا، -نَ.",
+        "note": "Palavra masculina (provável) pelo final. Dual sempre -ان/-ين; plural são masculino -ون/-ين, feminino -ات.",
         "rows": [
           [
-            "ativo",
-            "جَنَوْتُ",
-            "جَنَوْتَ",
-            "جَنَوْتِ",
-            "جَنَوَ",
-            "جَنَوَتْ",
-            "جَنَوْنَا",
-            "جَنَوْتُمْ",
-            "جَنَوْتُنَّ",
-            "جَنَوُوا",
-            "جَنَوْنَ",
+            "masculino (nom.)",
+            "جنوب",
+            "جنوبان / جنوبين",
+            "جنوبون",
+          ],
+          [
+            "masculino (obl.)",
+            "جنوب",
+            "جنوبان / جنوبين",
+            "جنوبين",
+          ],
+          [
+            "feminino",
+            "جنوبة",
+            "جنوبتان / جنوبتين",
+            "جنوبات",
           ],
         ],
-        "section": "Verbo (تصريف الأفعال)",
-        "wordClass": "verb",
+        "section": "Substantivo (الأسماء)",
+        "wordClass": "noun",
       },
       {
-        "caption": "Presente (المضارع) — جنوب",
+        "caption": "Plurais quebrados (padrões) — جَمْع التَّكْسِير",
         "head": [
-          "",
-          "1ª sg",
-          "2ª sg m",
-          "2ª sg f",
-          "3ª sg m",
-          "3ª sg f",
-          "1ª pl",
-          "2ª pl m",
-          "2ª pl f",
-          "3ª pl m",
-          "3ª pl f",
+          "padrão",
+          "exemplo",
+          "singular",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "O plural quebrado muda o esqueleto (não é sufixo): decore o par singular↔plural. Abaixo, os frequentes bíblicos.",
         "rows": [
           [
-            "ativo",
-            "أَجْنُوُ",
-            "تَجْنُوُ",
-            "تَجْنُوِينَ",
-            "يَجْنُوُ",
-            "تَجْنُوُ",
-            "نَجْنُوُ",
-            "تَجْنُوُونَ",
-            "تَجْنُوْنَ",
-            "يَجْنُوُونَ",
-            "يَجْنُوْنَ",
+            "فُعَلاء",
+            "أَنْبِيَاء (profetas)",
+            "نَبِيّ",
+          ],
+          [
+            "فُعُل",
+            "كُتُب (livros)",
+            "كِتَاب",
+          ],
+          [
+            "أَفْعَال",
+            "أَبْوَاب (portas)",
+            "بَاب",
+          ],
+          [
+            "فُعُول",
+            "مُلُوك (reis)",
+            "مَلِك",
+          ],
+          [
+            "مَفَاعِل",
+            "مَسَاجِد (mesquitas)",
+            "مَسْجِد",
+          ],
+          [
+            "فُعَل",
+            "رُسُل (mensageiros)",
+            "رَسُول",
+          ],
+          [
+            "فِعْلَان",
+            "إِخْوَان (irmãos)",
+            "أَخ",
           ],
         ],
-        "section": "Verbo (تصريف الأفعال)",
-        "wordClass": "verb",
-      },
-      {
-        "caption": "Imperativo · masdar — جنوب",
-        "head": [
-          "categoria",
-          "forma",
-        ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
-        "rows": [
-          [
-            "imperativo 2ª m",
-            "اُجْنُوْ",
-          ],
-          [
-            "imperativo 2ª f",
-            "اُجْنُوِي",
-          ],
-          [
-            "imperativo 2ª pl m",
-            "اُجْنُوُوا",
-          ],
-          [
-            "imperativo 2ª pl f",
-            "اُجْنُوْنَ",
-          ],
-          [
-            "masdar (nome verbal)",
-            "جَنْو",
-          ],
-          [
-            "particípio ativo",
-            "جَانِو",
-          ],
-          [
-            "particípio passivo",
-            "مَجْنُوو",
-          ],
-        ],
-        "section": "Verbo (تصريف الأفعال)",
-        "wordClass": "verb",
+        "section": "Substantivo (الأسماء)",
+        "wordClass": "noun",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%D8%AC%D9%86%D9%88%D8%A8#Arabic",
   },
   "الحلم": {
     "action": null,
-    "extra": "raiz: حلم",
+    "extra": "",
     "gloss": null,
-    "kindId": "verb",
-    "kindLabel": "Verbo I forma (são)",
+    "kindId": "noun",
+    "kindLabel": "Substantivo",
     "lemma": "حلم",
     "notes": [
       "ال + حلم — ال = «o, a» (artigo), colado à palavra",
-      "Verbo I forma, raiz sã (فَعَلَ / يَفْعُلُ).",
+      "Casos (إعراب) marcam-se pela vogal final: ḍamma (u) = nominativo, fatha (a) = acusativo, kasra (i) = genitivo.",
     ],
     "tables": [
       {
-        "caption": "Passado (الماضي) — حلم",
+        "caption": "Substantivo — حلم",
         "head": [
-          "",
-          "1ª sg",
-          "2ª sg m",
-          "2ª sg f",
-          "3ª sg m",
-          "3ª sg f",
-          "1ª pl",
-          "2ª pl m",
-          "2ª pl f",
-          "3ª pl m",
-          "3ª pl f",
+          "gênero",
+          "singular",
+          "dual (nom./obl.)",
+          "plural",
         ],
-        "note": "Sufixos após o tema فَعَلَ: -تُ، -تَ، -تِ، ـَ، -َتْ، -نَا، -تُمْ، -تُنَّ، -وا، -نَ.",
+        "note": "Palavra masculina (provável) pelo final. Dual sempre -ان/-ين; plural são masculino -ون/-ين, feminino -ات.",
         "rows": [
           [
-            "ativo",
-            "حَلَمْتُ",
-            "حَلَمْتَ",
-            "حَلَمْتِ",
-            "حَلَمَ",
-            "حَلَمَتْ",
-            "حَلَمْنَا",
-            "حَلَمْتُمْ",
-            "حَلَمْتُنَّ",
-            "حَلَمُوا",
-            "حَلَمْنَ",
+            "masculino (nom.)",
+            "حلم",
+            "حلمان / حلمين",
+            "حلمون",
+          ],
+          [
+            "masculino (obl.)",
+            "حلم",
+            "حلمان / حلمين",
+            "حلمين",
+          ],
+          [
+            "feminino",
+            "حلمة",
+            "حلمتان / حلمتين",
+            "حلمات",
           ],
         ],
-        "section": "Verbo (تصريف الأفعال)",
-        "wordClass": "verb",
+        "section": "Substantivo (الأسماء)",
+        "wordClass": "noun",
       },
       {
-        "caption": "Presente (المضارع) — حلم",
+        "caption": "Plurais quebrados (padrões) — جَمْع التَّكْسِير",
         "head": [
-          "",
-          "1ª sg",
-          "2ª sg m",
-          "2ª sg f",
-          "3ª sg m",
-          "3ª sg f",
-          "1ª pl",
-          "2ª pl m",
-          "2ª pl f",
-          "3ª pl m",
-          "3ª pl f",
+          "padrão",
+          "exemplo",
+          "singular",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "O plural quebrado muda o esqueleto (não é sufixo): decore o par singular↔plural. Abaixo, os frequentes bíblicos.",
         "rows": [
           [
-            "ativo",
-            "أَحْلُمُ",
-            "تَحْلُمُ",
-            "تَحْلُمِينَ",
-            "يَحْلُمُ",
-            "تَحْلُمُ",
-            "نَحْلُمُ",
-            "تَحْلُمُونَ",
-            "تَحْلُمْنَ",
-            "يَحْلُمُونَ",
-            "يَحْلُمْنَ",
+            "فُعَلاء",
+            "أَنْبِيَاء (profetas)",
+            "نَبِيّ",
+          ],
+          [
+            "فُعُل",
+            "كُتُب (livros)",
+            "كِتَاب",
+          ],
+          [
+            "أَفْعَال",
+            "أَبْوَاب (portas)",
+            "بَاب",
+          ],
+          [
+            "فُعُول",
+            "مُلُوك (reis)",
+            "مَلِك",
+          ],
+          [
+            "مَفَاعِل",
+            "مَسَاجِد (mesquitas)",
+            "مَسْجِد",
+          ],
+          [
+            "فُعَل",
+            "رُسُل (mensageiros)",
+            "رَسُول",
+          ],
+          [
+            "فِعْلَان",
+            "إِخْوَان (irmãos)",
+            "أَخ",
           ],
         ],
-        "section": "Verbo (تصريف الأفعال)",
-        "wordClass": "verb",
-      },
-      {
-        "caption": "Imperativo · masdar — حلم",
-        "head": [
-          "categoria",
-          "forma",
-        ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
-        "rows": [
-          [
-            "imperativo 2ª m",
-            "اُحْلُمْ",
-          ],
-          [
-            "imperativo 2ª f",
-            "اُحْلُمِي",
-          ],
-          [
-            "imperativo 2ª pl m",
-            "اُحْلُمُوا",
-          ],
-          [
-            "imperativo 2ª pl f",
-            "اُحْلُمْنَ",
-          ],
-          [
-            "masdar (nome verbal)",
-            "حَلْم",
-          ],
-          [
-            "particípio ativo",
-            "حَالِم",
-          ],
-          [
-            "particípio passivo",
-            "مَحْلُوم",
-          ],
-        ],
-        "section": "Verbo (تصريف الأفعال)",
-        "wordClass": "verb",
+        "section": "Substantivo (الأسماء)",
+        "wordClass": "noun",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%D8%AD%D9%84%D9%85#Arabic",
@@ -126376,119 +126320,95 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "الليل": {
     "action": null,
-    "extra": "raiz: ليل",
+    "extra": "",
     "gloss": null,
-    "kindId": "verb-weak",
-    "kindLabel": "Verbo (fraco/geminado — aproximado)",
+    "kindId": "noun",
+    "kindLabel": "Substantivo",
     "lemma": "ليل",
     "notes": [
       "ال + ليل — ال = «o, a» (artigo), colado à palavra",
-      "Raiz fraca/geminada: formas reais alternam (قال/يقول، مدّ/يمدّ) — acima o esquema são.",
+      "Casos (إعراب) marcam-se pela vogal final: ḍamma (u) = nominativo, fatha (a) = acusativo, kasra (i) = genitivo.",
     ],
     "tables": [
       {
-        "caption": "Passado (الماضي) — ليل",
+        "caption": "Substantivo — ليل",
         "head": [
-          "",
-          "1ª sg",
-          "2ª sg m",
-          "2ª sg f",
-          "3ª sg m",
-          "3ª sg f",
-          "1ª pl",
-          "2ª pl m",
-          "2ª pl f",
-          "3ª pl m",
-          "3ª pl f",
+          "gênero",
+          "singular",
+          "dual (nom./obl.)",
+          "plural",
         ],
-        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (كَانَ) e cai diante de sufixo consonantal (كُنْتُ).",
+        "note": "Palavra masculina (provável) pelo final. Dual sempre -ان/-ين; plural são masculino -ون/-ين, feminino -ات.",
         "rows": [
           [
-            "ativo",
-            "لِلْتُ",
-            "لِلْتَ",
-            "لِلْتِ",
-            "لَالَ",
-            "لَالَتْ",
-            "لِلْنَا",
-            "لِلْتُمْ",
-            "لِلْتُنَّ",
-            "لَالُوا",
-            "لِلْنَ",
+            "masculino (nom.)",
+            "ليل",
+            "ليلان / ليلين",
+            "ليلون",
+          ],
+          [
+            "masculino (obl.)",
+            "ليل",
+            "ليلان / ليلين",
+            "ليلين",
+          ],
+          [
+            "feminino",
+            "ليلة",
+            "ليلتان / ليلتين",
+            "ليلات",
           ],
         ],
-        "section": "Verbo (تصريف الأفعال)",
-        "wordClass": "verb",
+        "section": "Substantivo (الأسماء)",
+        "wordClass": "noun",
       },
       {
-        "caption": "Presente (المضارع) — ليل",
+        "caption": "Plurais quebrados (padrões) — جَمْع التَّكْسِير",
         "head": [
-          "",
-          "1ª sg",
-          "2ª sg m",
-          "2ª sg f",
-          "3ª sg m",
-          "3ª sg f",
-          "1ª pl",
-          "2ª pl m",
-          "2ª pl f",
-          "3ª pl m",
-          "3ª pl f",
+          "padrão",
+          "exemplo",
+          "singular",
         ],
-        "note": "Presente: يَفْعِلُ → يَبِيعُ (médio vira ي longa).",
+        "note": "O plural quebrado muda o esqueleto (não é sufixo): decore o par singular↔plural. Abaixo, os frequentes bíblicos.",
         "rows": [
           [
-            "ativo",
-            "أَلِيلُ",
-            "تَلِيلُ",
-            "تَلِيلِينَ",
-            "يَلِيلُ",
-            "تَلِيلُ",
-            "نَلِيلُ",
-            "تَلِيلُونَ",
-            "تَلِلْنَ",
-            "يَلِيلُونَ",
-            "يَلِلْنَ",
+            "فُعَلاء",
+            "أَنْبِيَاء (profetas)",
+            "نَبِيّ",
+          ],
+          [
+            "فُعُل",
+            "كُتُب (livros)",
+            "كِتَاب",
+          ],
+          [
+            "أَفْعَال",
+            "أَبْوَاب (portas)",
+            "بَاب",
+          ],
+          [
+            "فُعُول",
+            "مُلُوك (reis)",
+            "مَلِك",
+          ],
+          [
+            "مَفَاعِل",
+            "مَسَاجِد (mesquitas)",
+            "مَسْجِد",
+          ],
+          [
+            "فُعَل",
+            "رُسُل (mensageiros)",
+            "رَسُول",
+          ],
+          [
+            "فِعْلَان",
+            "إِخْوَان (irmãos)",
+            "أَخ",
           ],
         ],
-        "section": "Verbo (تصريف الأفعال)",
-        "wordClass": "verb",
-      },
-      {
-        "caption": "Imperativo · masdar — ليل",
-        "head": [
-          "categoria",
-          "forma",
-        ],
-        "note": "Verbo أجوف — radical médio fraco (و/ي).",
-        "rows": [
-          [
-            "imperativo 2ª m",
-            "لِلْ",
-          ],
-          [
-            "imperativo 2ª f",
-            "لِيلِي",
-          ],
-          [
-            "imperativo 2ª pl m",
-            "لِيلُوا",
-          ],
-          [
-            "masdar (nome verbal)",
-            "لَيْل",
-          ],
-          [
-            "particípio ativo",
-            "لَائِل",
-          ],
-          [
-            "particípio passivo",
-            "مَلِيل",
-          ],
-        ],
-        "section": "Verbo (تصريف الأفعال)",
-        "wordClass": "verb",
+        "section": "Substantivo (الأسماء)",
+        "wordClass": "noun",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%D9%84%D9%8A%D9%84#Arabic",
@@ -126877,7 +126797,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "gloss": null,
     "kindId": "noun",
     "kindLabel": "Substantivo",
-    "lemma": "كَلِمَةُ",
+    "lemma": "كَلِمَة",
     "notes": [
       "ال + كَلِمَةُ — ال = «o, a» (artigo), colado à palavra",
       "Casos (إعراب) marcam-se pela vogal final: ḍamma (u) = nominativo, fatha (a) = acusativo, kasra (i) = genitivo.",
@@ -126952,7 +126872,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "noun",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%D9%83%D9%8E%D9%84%D9%90%D9%85%D9%8E%D8%A9%D9%8F#Arabic",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%D9%83%D9%8E%D9%84%D9%90%D9%85%D9%8E%D8%A9#Arabic",
   },
   "امراته": {
     "action": null,
@@ -145837,75 +145757,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
-      {
-        "caption": "Substantivo — bendabenda",
-        "head": [
-          "número",
-          "forma",
-        ],
-        "note": "Plural por reduplicação plena (buku-buku = livros).",
-        "rows": [
-          [
-            "singular",
-            "bendabenda",
-          ],
-          [
-            "plural",
-            "bendabenda-bendabenda",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Possessivos — bendabenda",
-        "head": [
-          "possessivo",
-          "forma",
-        ],
-        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
-        "rows": [
-          [
-            "1ª sg",
-            "bendabendaku",
-          ],
-          [
-            "2ª sg",
-            "bendabendamu",
-          ],
-          [
-            "3ª",
-            "bendabendanya",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Adjetivo — bendabenda",
-        "head": [
-          "grau",
-          "forma",
-        ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
-        "rows": [
-          [
-            "positivo",
-            "bendabenda",
-          ],
-          [
-            "comparativo",
-            "lebih bendabenda",
-          ],
-          [
-            "superlativo",
-            "paling bendabenda",
-          ],
-          [
-            "superlativo (ter-)",
-            "terbendabenda",
-          ],
-        ],
-        "section": "Adjetivo",
-      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/bendabenda#Indonesian",
   },
@@ -146633,7 +146484,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Adjetivo",
     "lemma": "besar",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural por reduplicação nem possessivos.",
     ],
     "tables": [
       {
@@ -147116,75 +146967,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
-      {
-        "caption": "Substantivo — buahbuahan",
-        "head": [
-          "número",
-          "forma",
-        ],
-        "note": "Plural por reduplicação plena (buku-buku = livros).",
-        "rows": [
-          [
-            "singular",
-            "buahbuahan",
-          ],
-          [
-            "plural",
-            "buahbuahan-buahbuahan",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Possessivos — buahbuahan",
-        "head": [
-          "possessivo",
-          "forma",
-        ],
-        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
-        "rows": [
-          [
-            "1ª sg",
-            "buahbuahanku",
-          ],
-          [
-            "2ª sg",
-            "buahbuahanmu",
-          ],
-          [
-            "3ª",
-            "buahbuahannya",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Adjetivo — buahbuahan",
-        "head": [
-          "grau",
-          "forma",
-        ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
-        "rows": [
-          [
-            "positivo",
-            "buahbuahan",
-          ],
-          [
-            "comparativo",
-            "lebih buahbuahan",
-          ],
-          [
-            "superlativo",
-            "paling buahbuahan",
-          ],
-          [
-            "superlativo (ter-)",
-            "terbuahbuahan",
-          ],
-        ],
-        "section": "Adjetivo",
-      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/buahbuahan#Indonesian",
   },
@@ -147338,75 +147120,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
-      {
-        "caption": "Substantivo — cakrawala",
-        "head": [
-          "número",
-          "forma",
-        ],
-        "note": "Plural por reduplicação plena (buku-buku = livros).",
-        "rows": [
-          [
-            "singular",
-            "cakrawala",
-          ],
-          [
-            "plural",
-            "cakrawala-cakrawala",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Possessivos — cakrawala",
-        "head": [
-          "possessivo",
-          "forma",
-        ],
-        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
-        "rows": [
-          [
-            "1ª sg",
-            "cakrawalaku",
-          ],
-          [
-            "2ª sg",
-            "cakrawalamu",
-          ],
-          [
-            "3ª",
-            "cakrawalanya",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Adjetivo — cakrawala",
-        "head": [
-          "grau",
-          "forma",
-        ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
-        "rows": [
-          [
-            "positivo",
-            "cakrawala",
-          ],
-          [
-            "comparativo",
-            "lebih cakrawala",
-          ],
-          [
-            "superlativo",
-            "paling cakrawala",
-          ],
-          [
-            "superlativo (ter-)",
-            "tercakrawala",
-          ],
-        ],
-        "section": "Adjetivo",
-      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/cakrawala#Indonesian",
   },
@@ -147550,75 +147263,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
         ],
         "section": "Verbo",
-      },
-      {
-        "caption": "Substantivo — darat",
-        "head": [
-          "número",
-          "forma",
-        ],
-        "note": "Plural por reduplicação plena (buku-buku = livros).",
-        "rows": [
-          [
-            "singular",
-            "darat",
-          ],
-          [
-            "plural",
-            "darat-darat",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Possessivos — darat",
-        "head": [
-          "possessivo",
-          "forma",
-        ],
-        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
-        "rows": [
-          [
-            "1ª sg",
-            "daratku",
-          ],
-          [
-            "2ª sg",
-            "daratmu",
-          ],
-          [
-            "3ª",
-            "daratnya",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Adjetivo — darat",
-        "head": [
-          "grau",
-          "forma",
-        ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
-        "rows": [
-          [
-            "positivo",
-            "darat",
-          ],
-          [
-            "comparativo",
-            "lebih darat",
-          ],
-          [
-            "superlativo",
-            "paling darat",
-          ],
-          [
-            "superlativo (ter-)",
-            "terdarat",
-          ],
-        ],
-        "section": "Adjetivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/darat#Indonesian",
@@ -148433,7 +148077,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Adjetivo",
     "lemma": "gelap",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural *gelap-gelap nem possessivos — o substantivo é kegelapan.",
     ],
     "tables": [
       {
@@ -148559,75 +148203,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
         ],
         "section": "Verbo",
-      },
-      {
-        "caption": "Substantivo — gulita",
-        "head": [
-          "número",
-          "forma",
-        ],
-        "note": "Plural por reduplicação plena (buku-buku = livros).",
-        "rows": [
-          [
-            "singular",
-            "gulita",
-          ],
-          [
-            "plural",
-            "gulita-gulita",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Possessivos — gulita",
-        "head": [
-          "possessivo",
-          "forma",
-        ],
-        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
-        "rows": [
-          [
-            "1ª sg",
-            "gulitaku",
-          ],
-          [
-            "2ª sg",
-            "gulitamu",
-          ],
-          [
-            "3ª",
-            "gulitanya",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Adjetivo — gulita",
-        "head": [
-          "grau",
-          "forma",
-        ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
-        "rows": [
-          [
-            "positivo",
-            "gulita",
-          ],
-          [
-            "comparativo",
-            "lebih gulita",
-          ],
-          [
-            "superlativo",
-            "paling gulita",
-          ],
-          [
-            "superlativo (ter-)",
-            "tergulita",
-          ],
-        ],
-        "section": "Adjetivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/gulita#Indonesian",
@@ -148773,75 +148348,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
         ],
         "section": "Verbo",
-      },
-      {
-        "caption": "Substantivo — harihari",
-        "head": [
-          "número",
-          "forma",
-        ],
-        "note": "Plural por reduplicação plena (buku-buku = livros).",
-        "rows": [
-          [
-            "singular",
-            "harihari",
-          ],
-          [
-            "plural",
-            "harihari-harihari",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Possessivos — harihari",
-        "head": [
-          "possessivo",
-          "forma",
-        ],
-        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
-        "rows": [
-          [
-            "1ª sg",
-            "harihariku",
-          ],
-          [
-            "2ª sg",
-            "hariharimu",
-          ],
-          [
-            "3ª",
-            "hariharinya",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Adjetivo — harihari",
-        "head": [
-          "grau",
-          "forma",
-        ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
-        "rows": [
-          [
-            "positivo",
-            "harihari",
-          ],
-          [
-            "comparativo",
-            "lebih harihari",
-          ],
-          [
-            "superlativo",
-            "paling harihari",
-          ],
-          [
-            "superlativo (ter-)",
-            "terharihari",
-          ],
-        ],
-        "section": "Adjetivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/harihari#Indonesian",
@@ -149651,7 +149157,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Adjetivo",
     "lemma": "kering",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural por reduplicação nem possessivos.",
     ],
     "tables": [
       {
@@ -149831,7 +149337,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Adjetivo",
     "lemma": "kosong",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural por reduplicação nem possessivos.",
     ],
     "tables": [
       {
@@ -150378,75 +149884,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
-      {
-        "caption": "Substantivo — layang",
-        "head": [
-          "número",
-          "forma",
-        ],
-        "note": "Plural por reduplicação plena (buku-buku = livros).",
-        "rows": [
-          [
-            "singular",
-            "layang",
-          ],
-          [
-            "plural",
-            "layang-layang",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Possessivos — layang",
-        "head": [
-          "possessivo",
-          "forma",
-        ],
-        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
-        "rows": [
-          [
-            "1ª sg",
-            "layangku",
-          ],
-          [
-            "2ª sg",
-            "layangmu",
-          ],
-          [
-            "3ª",
-            "layangnya",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Adjetivo — layang",
-        "head": [
-          "grau",
-          "forma",
-        ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
-        "rows": [
-          [
-            "positivo",
-            "layang",
-          ],
-          [
-            "comparativo",
-            "lebih layang",
-          ],
-          [
-            "superlativo",
-            "paling layang",
-          ],
-          [
-            "superlativo (ter-)",
-            "terlayang",
-          ],
-        ],
-        "section": "Adjetivo",
-      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/layang#Indonesian",
   },
@@ -150954,75 +150391,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
         ],
         "section": "Verbo",
-      },
-      {
-        "caption": "Substantivo — masamasa",
-        "head": [
-          "número",
-          "forma",
-        ],
-        "note": "Plural por reduplicação plena (buku-buku = livros).",
-        "rows": [
-          [
-            "singular",
-            "masamasa",
-          ],
-          [
-            "plural",
-            "masamasa-masamasa",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Possessivos — masamasa",
-        "head": [
-          "possessivo",
-          "forma",
-        ],
-        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
-        "rows": [
-          [
-            "1ª sg",
-            "masamasaku",
-          ],
-          [
-            "2ª sg",
-            "masamasamu",
-          ],
-          [
-            "3ª",
-            "masamasanya",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Adjetivo — masamasa",
-        "head": [
-          "grau",
-          "forma",
-        ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
-        "rows": [
-          [
-            "positivo",
-            "masamasa",
-          ],
-          [
-            "comparativo",
-            "lebih masamasa",
-          ],
-          [
-            "superlativo",
-            "paling masamasa",
-          ],
-          [
-            "superlativo (ter-)",
-            "termasamasa",
-          ],
-        ],
-        "section": "Adjetivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/masamasa#Indonesian",
@@ -153096,7 +152464,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Adjetivo",
     "lemma": "muda",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural por reduplicação nem possessivos.",
     ],
     "tables": [
       {
@@ -153222,75 +152590,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
         ],
         "section": "Verbo",
-      },
-      {
-        "caption": "Substantivo — muka",
-        "head": [
-          "número",
-          "forma",
-        ],
-        "note": "Plural por reduplicação plena (buku-buku = livros).",
-        "rows": [
-          [
-            "singular",
-            "muka",
-          ],
-          [
-            "plural",
-            "muka-muka",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Possessivos — muka",
-        "head": [
-          "possessivo",
-          "forma",
-        ],
-        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
-        "rows": [
-          [
-            "1ª sg",
-            "mukaku",
-          ],
-          [
-            "2ª sg",
-            "mukamu",
-          ],
-          [
-            "3ª",
-            "mukanya",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Adjetivo — muka",
-        "head": [
-          "grau",
-          "forma",
-        ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
-        "rows": [
-          [
-            "positivo",
-            "muka",
-          ],
-          [
-            "comparativo",
-            "lebih muka",
-          ],
-          [
-            "superlativo",
-            "paling muka",
-          ],
-          [
-            "superlativo (ter-)",
-            "termuka",
-          ],
-        ],
-        "section": "Adjetivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/muka#Indonesian",
@@ -154478,75 +153777,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
-      {
-        "caption": "Substantivo — pohonpohonan",
-        "head": [
-          "número",
-          "forma",
-        ],
-        "note": "Plural por reduplicação plena (buku-buku = livros).",
-        "rows": [
-          [
-            "singular",
-            "pohonpohonan",
-          ],
-          [
-            "plural",
-            "pohonpohonan-pohonpohonan",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Possessivos — pohonpohonan",
-        "head": [
-          "possessivo",
-          "forma",
-        ],
-        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
-        "rows": [
-          [
-            "1ª sg",
-            "pohonpohonanku",
-          ],
-          [
-            "2ª sg",
-            "pohonpohonanmu",
-          ],
-          [
-            "3ª",
-            "pohonpohonannya",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Adjetivo — pohonpohonan",
-        "head": [
-          "grau",
-          "forma",
-        ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
-        "rows": [
-          [
-            "positivo",
-            "pohonpohonan",
-          ],
-          [
-            "comparativo",
-            "lebih pohonpohonan",
-          ],
-          [
-            "superlativo",
-            "paling pohonpohonan",
-          ],
-          [
-            "superlativo (ter-)",
-            "terpohonpohonan",
-          ],
-        ],
-        "section": "Adjetivo",
-      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/pohonpohonan#Indonesian",
   },
@@ -154558,7 +153788,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Adjetivo",
     "lemma": "raya",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural por reduplicação nem possessivos.",
     ],
     "tables": [
       {
@@ -154740,75 +153970,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
         ],
         "section": "Verbo",
-      },
-      {
-        "caption": "Substantivo — samudera",
-        "head": [
-          "número",
-          "forma",
-        ],
-        "note": "Plural por reduplicação plena (buku-buku = livros).",
-        "rows": [
-          [
-            "singular",
-            "samudera",
-          ],
-          [
-            "plural",
-            "samudera-samudera",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Possessivos — samudera",
-        "head": [
-          "possessivo",
-          "forma",
-        ],
-        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
-        "rows": [
-          [
-            "1ª sg",
-            "samuderaku",
-          ],
-          [
-            "2ª sg",
-            "samuderamu",
-          ],
-          [
-            "3ª",
-            "samuderanya",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Adjetivo — samudera",
-        "head": [
-          "grau",
-          "forma",
-        ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
-        "rows": [
-          [
-            "positivo",
-            "samudera",
-          ],
-          [
-            "comparativo",
-            "lebih samudera",
-          ],
-          [
-            "superlativo",
-            "paling samudera",
-          ],
-          [
-            "superlativo (ter-)",
-            "tersamudera",
-          ],
-        ],
-        "section": "Adjetivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/samudera#Indonesian",
@@ -155522,75 +154683,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
-      {
-        "caption": "Substantivo — tahuntahun",
-        "head": [
-          "número",
-          "forma",
-        ],
-        "note": "Plural por reduplicação plena (buku-buku = livros).",
-        "rows": [
-          [
-            "singular",
-            "tahuntahun",
-          ],
-          [
-            "plural",
-            "tahuntahun-tahuntahun",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Possessivos — tahuntahun",
-        "head": [
-          "possessivo",
-          "forma",
-        ],
-        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
-        "rows": [
-          [
-            "1ª sg",
-            "tahuntahunku",
-          ],
-          [
-            "2ª sg",
-            "tahuntahunmu",
-          ],
-          [
-            "3ª",
-            "tahuntahunnya",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Adjetivo — tahuntahun",
-        "head": [
-          "grau",
-          "forma",
-        ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
-        "rows": [
-          [
-            "positivo",
-            "tahuntahun",
-          ],
-          [
-            "comparativo",
-            "lebih tahuntahun",
-          ],
-          [
-            "superlativo",
-            "paling tahuntahun",
-          ],
-          [
-            "superlativo (ter-)",
-            "tertahuntahun",
-          ],
-        ],
-        "section": "Adjetivo",
-      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/tahuntahun#Indonesian",
   },
@@ -156105,75 +155197,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
-      {
-        "caption": "Substantivo — tengah",
-        "head": [
-          "número",
-          "forma",
-        ],
-        "note": "Plural por reduplicação plena (buku-buku = livros).",
-        "rows": [
-          [
-            "singular",
-            "tengah",
-          ],
-          [
-            "plural",
-            "tengah-tengah",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Possessivos — tengah",
-        "head": [
-          "possessivo",
-          "forma",
-        ],
-        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
-        "rows": [
-          [
-            "1ª sg",
-            "tengahku",
-          ],
-          [
-            "2ª sg",
-            "tengahmu",
-          ],
-          [
-            "3ª",
-            "tengahnya",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Adjetivo — tengah",
-        "head": [
-          "grau",
-          "forma",
-        ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
-        "rows": [
-          [
-            "positivo",
-            "tengah",
-          ],
-          [
-            "comparativo",
-            "lebih tengah",
-          ],
-          [
-            "superlativo",
-            "paling tengah",
-          ],
-          [
-            "superlativo (ter-)",
-            "tertengah",
-          ],
-        ],
-        "section": "Adjetivo",
-      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/tengah#Indonesian",
   },
@@ -156185,7 +155208,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Adjetivo",
     "lemma": "terang",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural por reduplicação nem possessivos.",
     ],
     "tables": [
       {
@@ -156226,7 +155249,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Adjetivo",
     "lemma": "tetap",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.",
+      "Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural por reduplicação nem possessivos.",
     ],
     "tables": [
       {
@@ -156631,75 +155654,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
-      {
-        "caption": "Substantivo — tumbuhtumbuhan",
-        "head": [
-          "número",
-          "forma",
-        ],
-        "note": "Plural por reduplicação plena (buku-buku = livros).",
-        "rows": [
-          [
-            "singular",
-            "tumbuhtumbuhan",
-          ],
-          [
-            "plural",
-            "tumbuhtumbuhan-tumbuhtumbuhan",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Possessivos — tumbuhtumbuhan",
-        "head": [
-          "possessivo",
-          "forma",
-        ],
-        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
-        "rows": [
-          [
-            "1ª sg",
-            "tumbuhtumbuhanku",
-          ],
-          [
-            "2ª sg",
-            "tumbuhtumbuhanmu",
-          ],
-          [
-            "3ª",
-            "tumbuhtumbuhannya",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Adjetivo — tumbuhtumbuhan",
-        "head": [
-          "grau",
-          "forma",
-        ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
-        "rows": [
-          [
-            "positivo",
-            "tumbuhtumbuhan",
-          ],
-          [
-            "comparativo",
-            "lebih tumbuhtumbuhan",
-          ],
-          [
-            "superlativo",
-            "paling tumbuhtumbuhan",
-          ],
-          [
-            "superlativo (ter-)",
-            "tertumbuhtumbuhan",
-          ],
-        ],
-        "section": "Adjetivo",
-      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/tumbuhtumbuhan#Indonesian",
   },
@@ -156797,75 +155751,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
-      {
-        "caption": "Substantivo — tunas",
-        "head": [
-          "número",
-          "forma",
-        ],
-        "note": "Plural por reduplicação plena (buku-buku = livros).",
-        "rows": [
-          [
-            "singular",
-            "tunas",
-          ],
-          [
-            "plural",
-            "tunas-tunas",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Possessivos — tunas",
-        "head": [
-          "possessivo",
-          "forma",
-        ],
-        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
-        "rows": [
-          [
-            "1ª sg",
-            "tunasku",
-          ],
-          [
-            "2ª sg",
-            "tunasmu",
-          ],
-          [
-            "3ª",
-            "tunasnya",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Adjetivo — tunas",
-        "head": [
-          "grau",
-          "forma",
-        ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
-        "rows": [
-          [
-            "positivo",
-            "tunas",
-          ],
-          [
-            "comparativo",
-            "lebih tunas",
-          ],
-          [
-            "superlativo",
-            "paling tunas",
-          ],
-          [
-            "superlativo (ter-)",
-            "tertunas",
-          ],
-        ],
-        "section": "Adjetivo",
-      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/tunas#Indonesian",
   },
@@ -156962,75 +155847,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
         ],
         "section": "Verbo",
-      },
-      {
-        "caption": "Substantivo — tunastunas",
-        "head": [
-          "número",
-          "forma",
-        ],
-        "note": "Plural por reduplicação plena (buku-buku = livros).",
-        "rows": [
-          [
-            "singular",
-            "tunastunas",
-          ],
-          [
-            "plural",
-            "tunastunas-tunastunas",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Possessivos — tunastunas",
-        "head": [
-          "possessivo",
-          "forma",
-        ],
-        "note": "-ku/-mu/-nya = meu/teu/seu (enclíticos).",
-        "rows": [
-          [
-            "1ª sg",
-            "tunastunasku",
-          ],
-          [
-            "2ª sg",
-            "tunastunasmu",
-          ],
-          [
-            "3ª",
-            "tunastunasnya",
-          ],
-        ],
-        "section": "Substantivo",
-      },
-      {
-        "caption": "Adjetivo — tunastunas",
-        "head": [
-          "grau",
-          "forma",
-        ],
-        "note": "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).",
-        "rows": [
-          [
-            "positivo",
-            "tunastunas",
-          ],
-          [
-            "comparativo",
-            "lebih tunastunas",
-          ],
-          [
-            "superlativo",
-            "paling tunastunas",
-          ],
-          [
-            "superlativo (ter-)",
-            "tertunastunas",
-          ],
-        ],
-        "section": "Adjetivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/tunastunas#Indonesian",

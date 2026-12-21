@@ -1234,7 +1234,7 @@ const AR_RADICAL_INICIAL =
 
 export function analyzeArabicWord(
   input: string,
-  opts?: { posHint?: string | null },
+  opts?: { posHint?: string | null; afterArticle?: boolean },
 ): ArabicAnalysis | null {
   const word = input.trim();
   if (!word || !/[ء-غف-ي]/.test(word)) return null;
@@ -1338,7 +1338,9 @@ export function analyzeArabicWord(
   // A primeira letra é do radical (فعلت, وجدت, بيتك), não um proclítico; e
   // اليها/إليكم é a preposição إلى + pronome, não o artigo.
   const radicalInicial = AR_RADICAL_INICIAL.test(word.replace(DIACR, ''));
-  const proclitico = radicalInicial
+  // GRAM-73: depois do artigo não vem outro proclítico (الْبَدْءِ não é
+  // ال + ب + دْء). A preposição/conjunção vem antes do artigo (بِالْ…, وَالْ…).
+  const proclitico = radicalInicial || opts?.afterArticle
     ? undefined
     : PROCLITICOS_AR.find((p) => word.startsWith(p) && word.length > p.length + 1);
   if (proclitico) {
@@ -1347,11 +1349,15 @@ export function analyzeArabicWord(
     const corpo = word.slice(proclitico.length).replace(/^[\u064B-\u065F\u0670]+/, '');
     // Corpo com menos de 3 letras não é uma palavra árabe viável (بِيت → يِت não é palavra).
     if (corpo.length >= 3) {
-      const analiseCorpo = analyzeArabicWord(corpo, { posHint: opts?.posHint ?? null });
+      const analiseCorpo = analyzeArabicWord(corpo, {
+        posHint: opts?.posHint ?? (proclitico === 'ال' ? 'noun' : null),
+        afterArticle: proclitico === 'ال',
+      });
       if (analiseCorpo) {
         return {
           ...analiseCorpo,
-          lemma: analiseCorpo.lemma,
+          // a vogal de caso (إعراب) não faz parte do lema: الْبَدْءِ → بَدْء
+          lemma: proclitico === 'ال' ? analiseCorpo.lemma.replace(/[\u064B-\u0650]+$/u, '') : analiseCorpo.lemma,
           notes: [
             `${proclitico} + ${corpo}${PROCLITICO_SENTIDO[proclitico] ? ` — ${proclitico} = ${PROCLITICO_SENTIDO[proclitico]}, colado à palavra` : ''}`,
             ...(analiseCorpo.notes ?? []),

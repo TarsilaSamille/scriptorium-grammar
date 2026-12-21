@@ -736,8 +736,11 @@ export function analyzeIndonesianWord(
       kind: 'adjective',
       stem: w,
       tables: adjectiveTables(w),
+      // ERR-153: a nota citava gelap/kegelapan em todo adjetivo (37 casos).
       notes: [
-        'Kata sifat (adjetivo-raiz): comparacao com mais/paling, sem plural *gelap-gelap nem possessivos — o substantivo e kegelapan.',
+        w === 'gelap'
+          ? 'Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural *gelap-gelap nem possessivos — o substantivo é kegelapan.'
+          : `Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural por reduplicação nem possessivos.`,
       ],
     };
   }
@@ -887,13 +890,15 @@ export function analyzeIndonesianWord(
       notes: [`Forma flexionada de ${R}${desc ? ` (${desc})` : ''}.`],
     };
   }
-  // 5) raiz nua (kata dasar): mostra o paradigma derivacional completo
+  // 5) raiz nua (kata dasar) fora do léxico: só os afixos derivacionais.
+  //    ERR-153: antes despejava verbo + substantivo + adjetivo (4 tabelas)
+  //    para qualquer palavra desconhecida, inclusive partículas.
   if (!w.includes(' ') && w.length >= 2) {
     return {
       lemma: w,
       kind: 'base',
       stem: w,
-      tables: rootTables(w),
+      tables: verbTables(w),
       notes: [
         'Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.',
       ],

@@ -827,7 +827,9 @@ function qatalStems(vow: string): [string, string] {
   const c = Array.from(medial(consOf(vow))).slice(0, 3);
   if (c.length < 3) return [vow, vow];
   const [a, b, d] = c;
-  return [restoreDots(`${a}ְ${b}ָ${d}`, vow), restoreDots(`${a}ִ${b}ַ${d}ְ`, vow)]; // דְּבָר / דִּבַרְ
+  // QA1219-A8: sufixo pesado sobre o construto: דְּבַרְכֶם (não *דִּבַרְכֶם).
+  const sh = /[אהחע]/.test(a) ? '\u05B2' : '\u05B0';
+  return [restoreDots(`${a}ְ${b}ָ${d}`, vow), restoreDots(`${a}${sh}${b}ַ${d}ְ`, vow)]; // דְּבָר / דְּבַרְ
 }
 
 function femAhStems(vow: string): [string, string] {

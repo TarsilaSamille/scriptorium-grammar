@@ -46,9 +46,10 @@ describe('reteste QA 19/12/2026 — hebraico', () => {
     ]);
     expect(table('heb', 'הלך', 'Vav-consecutivo')?.rows[0][1]).toBe('וַיֵּלֶךְ');
   });
-  it('ל״ה sem formas truncadas (וַיִּבְנֶה, וַיִּבְנוּ)', () => {
+  it('ל״ה sem formas truncadas (וַיִּבֶן apocopado, וַיִּבְנוּ)', () => {
     const row = table('heb', 'בנה', 'Vav-consecutivo')?.rows[0];
-    expect(row?.[1]).toBe('וַיִּבְנֶה');
+    // QA1219-A8: a 3ª ms narrativa é apocopada (וַיִּבֶן), como וַיַּעַשׂ.
+    expect(row?.[1]).toBe('וַיִּבֶן');
     expect(row?.[5]).toBe('וַיִּבְנוּ');
   });
   it.each([

@@ -393,7 +393,8 @@ function fullTables(
           const p1 = /n$/.test(display) ? `${display}d` : `${stemOf(display)}end`;
           return ['particípio I', p1, `der ${p1.charAt(0).toUpperCase()}${p1.slice(1)}e (substantivado)`];
         })(),
-        ['particípio II', part2, 'als Adjektiv: der Geheiligte'],
+        // QA1219-A11: «der Geheiligte» era fixo também aqui (gehen → gegangen).
+        ['particípio II', part2, `als Adjektiv: die ${String(part2).replace(/^.*\s/, '')}e …`],
       ],
       undefined,
       SEC_IMP,

@@ -504,7 +504,6 @@ export function analyzeJapaneseWord(input: string, opts?: { posHint?: string | n
     良し: { lemma: '良い', kind: 'adjective-i', gloss: 'bom' },
   };
   const punt = JA_PUNCTUAL[word];
-  if (word === 'すべて') console.error('DEBUG JA_PUNCTUAL', word, 'punt:', punt);
   if (punt) {
     return {
       lemma: punt.lemma,

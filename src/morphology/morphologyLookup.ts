@@ -210,7 +210,8 @@ export function buildLemmaOptions(
   /** Classe conhecida da forma digitada (ex.: verbete NOUN do dicionário). */
   posHint?: WordClassId | null,
 ): ReverseOption[] {
-  const opts = buildLemmaOptionsInner(analyze, lang, q0, extraLemmas, posHint);
+  const opts0 = buildLemmaOptionsInner(analyze, lang, q0, extraLemmas, posHint);
+  const opts = lang === 'grc' ? dropGrcStemVariants(opts0) : opts0;
   // Indonésio: a forma afixada (berfirman, mengasihi) já foi lida como verbo;
   // a classe segue para o lema, senão firman/kasih abriam como substantivo.
   if (lang === 'id' || lang === 'ko' || lang === 'ja') {
@@ -226,6 +227,31 @@ export function buildLemmaOptions(
       ? { ...o, kindLabel: 'Substantivo', wordClass: 'noun' as WordClassId, form: q0.trim() }
       : o,
   );
+}
+
+/**
+ * QA1219-A4: o reverso nominal do grego propõe o mesmo tema em todas as
+ * declinações (δικαιοσύνη, *δικαιοσύνος; προφήτης, *προφήτος, *προφήτα;
+ * ἅλας, *ἅλος). A primeira leitura é a atestada (vem do mapa forma → lema ou
+ * do léxico); as variantes do mesmo tema com outra terminação são inventadas
+ * e saem da lista de "Você quis dizer".
+ */
+function dropGrcStemVariants(opts: ReverseOption[]): ReverseOption[] {
+  const stemOf = (l: string) =>
+    l
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/(ης|ας|ος|ον|ευς|α|η|ο|ς)$/u, '');
+  const nominal = (o: ReverseOption) => /^Substantivo|^Adjetivo/i.test(o.kindLabel) || o.wordClass === 'noun';
+  const seen = new Set<string>();
+  return opts.filter((o) => {
+    if (!nominal(o)) return true;
+    const k = stemOf(o.lemma);
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
 }
 
 function buildLemmaOptionsInner(
