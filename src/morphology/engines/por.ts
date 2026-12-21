@@ -780,7 +780,7 @@ function stemTables(display: string, stem: string, conj: string, spec: StemSpec)
                       : en),
         )
       : fsEnd!.map((en) => (fsBase === stem ? adjStem(fsBase, display, conj, en[0]) : fsBase) + en);
-  const gerund = spec.ger ?? adjStem(stem, display, conj, 'a') + (conj === 'ar' ? 'ando' : 'endo');
+  const gerund = spec.ger ?? adjStem(stem, display, conj, 'a') + (conj === 'ar' ? 'ando' : conj === 'ir' ? 'indo' : 'endo');
   const part = participleDisplay(display, spec.part);
   return [
     table(`Presente — ${display}`, HEAD6, [['ativo', ...spec.pres]], undefined, SEC_IND),
@@ -916,7 +916,7 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
       [
         ['imperativo', `${pres[1].replace(/s$/, '')} / ${pres[4].replace(/s$/, '')}`],
         ['infinitivo', display],
-        ['gerúndio', A(stem, conj === 'ar' ? 'ando' : 'endo')],
+        ['gerúndio', A(stem, conj === 'ar' ? 'ando' : conj === 'ir' ? 'indo' : 'endo')],
         ['particípio', participleDisplay(display, A(stem, conj === 'ar' ? 'ado' : 'ido'))],
       ],
       'Perfeitos com ter/haver + particípio.',

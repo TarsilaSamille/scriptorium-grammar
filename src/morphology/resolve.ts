@@ -320,7 +320,9 @@ export function tagToClass(lang: string, tag?: string, word?: string): WordClass
   if (isProper(lang, word ?? '', t)) return null;
   // Indonésio não tem artigo: o DET do Stanza marca demonstrativos e
   // quantificadores (itu, suatu, segala) — entram na classe dos pronomes.
-  if (lang === 'id' && /^DET$/i.test(t)) return 'pronoun';
+  // ERR-149: o mesmo vale para latim, russo, chinês, coreano e japonês,
+  // que não têm artigo (la=86, ru=77, zh=26 falsos "Artigo" na auditoria).
+  if (['id', 'la', 'ru', 'zh', 'ko', 'ja'].includes(lang) && /^DET$/i.test(t)) return 'pronoun';
   // Grego: o tagger marca quantificadores como DET (ex.: πᾶσαν); só é artigo se for ὁ/ἡ/τό.
   if (lang === 'grc' && /^DET$/i.test(t)) {
     return closedClassOf('grc', word ?? '') === 'article' ? 'article' : 'adjective';

@@ -227,7 +227,12 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
       rawTables = [...contractionTables, ...dedicatedClosedTables];
     } else {
       const closed = closedTables(tab, activeClass);
-      rawTables = closed.length ? [...contractionTables, ...closed] : (analysis?.tables ?? []);
+      // ERR-148: sem tabela própria da classe, a palavra invariável caía nas
+      // tabelas de flexão do motor (plural, conjugação) — ~2.150 casos nos 15
+      // idiomas. Agora mostra a ficha de palavra invariável.
+      rawTables = closed.length
+        ? [...contractionTables, ...closed]
+        : [...contractionTables, ...buildInvariantTable(targetSurface, activeClass, appLang, tab)];
     }
   } else if (analysis?.tables?.length) {
     if (activeClass) {

@@ -417,6 +417,15 @@ function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec)
                     : display === 'oír'
                       ? 'oye'
                       : pres[2];
+  // ERR-154: dar é -ar mas conjuga o pretérito e o subjuntivo imperfeito como
+  // -er/-ir (diera, diese), e os monossílabos não levam acento (dais, deis),
+  // salvo dé (subjuntivo, distinto da preposição de).
+  if (display === 'dar') {
+    pres.splice(0, 6, 'doy', 'das', 'da', 'damos', 'dais', 'dan');
+    subj.splice(0, 6, 'dé', 'des', 'dé', 'demos', 'deis', 'den');
+    impSubj.splice(0, 6, 'diera', 'dieras', 'diera', 'diéramos', 'dierais', 'dieran');
+    impSubjSe.splice(0, 6, 'diese', 'dieses', 'diese', 'diésemos', 'dieseis', 'diesen');
+  }
   return [
     table(`Presente do indicativo — ${display}`, HEAD6, [['ativo', ...pres]], undefined, SEC_IND),
     table(

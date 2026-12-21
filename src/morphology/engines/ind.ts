@@ -678,7 +678,16 @@ export function analyzeIndonesianWord(
   // "Firman" (Palavra) e outros substantivos com maiúscula reverencial não são
   // nomes próprios: raiz conhecida vence a maiúscula.
   const knownRoot = NOUN_ROOTS.has(w) || ID_VERB_ROOTS.has(w) || COMMON_ROOTS.has(w);
-  if (PROPER.has(w) || (capitalized && w.length >= 3 && !knownRoot)) {
+  // ERR-152: a maiúscula do 1º token do versículo (Maka, Lalu, Berfirmanlah)
+  // promovia palavra comum a nome próprio. Só a maiúscula não basta quando o
+  // dicionário deu outra classe ou a palavra se decompõe numa raiz conhecida.
+  const hintedCommon = !!opts?.posHint && opts.posHint !== 'proper';
+  const affixedKnown =
+    capitalized &&
+    !knownRoot &&
+    stripAll(w).some((c) => NOUN_ROOTS.has(c.root) || ID_VERB_ROOTS.has(c.root) || COMMON_ROOTS.has(c.root));
+  const functionWord = FUNCTION.has(w);
+  if (PROPER.has(w) || (capitalized && w.length >= 3 && !knownRoot && !hintedCommon && !affixedKnown && !functionWord)) {
     const display = w.charAt(0).toUpperCase() + w.slice(1);
     return { lemma: display, kind: 'proper', stem: display, tables: properTables(display), notes: [] };
   }

@@ -516,6 +516,8 @@ function kjvEthOf(base: string): string {
   if (low === 'be') return 'is';
   if (low.endsWith('e')) return `${base}th`;
   if (/[^aeiou]y$/.test(low)) return `${base.slice(0, -1)}ieth`;
+  // ERR-154: KJV dobra a consoante como em -ing (runneth, begetteth, sitteth).
+  if (shouldDoubleFinalConsonant(base)) return `${base}${base.slice(-1)}eth`;
   return `${base}eth`;
 }
 

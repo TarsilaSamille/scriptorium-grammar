@@ -514,6 +514,21 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
       : ['a', 'a', 'a', 'iamo', 'iate', 'ano'].map((en) => (isc && !/^i/.test(en) ? stem + 'isc' : stem) + en);
   const tv = conj === 'are' ? 'a' : conj === 'ere' ? 'e' : 'i';
   const impSubj = ['ssi', 'ssi', 'sse', 'ssimo', 'ste', 'ssero'].map((en) => stem + tv + en);
+  // ERR-154: -care/-gare guardam o som duro antes de i/e (cerchi, preghiamo,
+  // cercherò); -ciare/-giare não dobram o i (cominci, mangiamo, mangerò).
+  if (conj === 'are') {
+    const hard = /[cg]$/.test(stem);
+    const soft = /[cg]i$/.test(stem);
+    const fix = (f: string) => {
+      if (!f.startsWith(stem)) return f;
+      const rest = f.slice(stem.length);
+      if (hard && /^[ie]/.test(rest)) return `${stem}h${rest}`;
+      if (soft && /^[ie]/.test(rest)) return `${stem.slice(0, -1)}${rest}`;
+      if (/i$/.test(stem) && !soft && /^i/.test(rest)) return `${stem}${rest.slice(1)}`;
+      return f;
+    };
+    for (const arr of [pres, fut, cond, subj]) arr.splice(0, arr.length, ...arr.map(fix));
+  }
   return [
     table(`Presente — ${display}`, HEAD6, [['ativo', ...pres]], undefined, SEC_IND),
     table(`Imperfetto — ${display}`, HEAD6, [['ativo', ...imp]], undefined, SEC_IND),

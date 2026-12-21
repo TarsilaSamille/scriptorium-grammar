@@ -184,6 +184,28 @@ export function analyzeChineseWord(
     return { lemma: word, kind: 'unknown', tables: [], notes: ['Sem hanzi para analisar.'] };
   }
   const reading = (s: string) => ZH_READING[s] ?? py(s);
+  // ERR-152: o verbete marcado como nome próprio (posHint 'proper') era
+  // descartado e o nome caía como palavra comum caractere a caractere.
+  if (opts?.posHint === 'proper') {
+    const r = ZH_READING[word] ?? han.map(reading).join(' ');
+    return {
+      lemma: word,
+      kind: 'proper',
+      tables: [
+        table(
+          `Nome próprio — ${word}`,
+          ['campo', 'valor'],
+          [
+            ['leitura', r],
+            ['flexão', 'invariável (chinês não flexiona)'],
+          ],
+          'Nome próprio transliterado: sem gênero, número ou caso.',
+          'Nome próprio',
+        ),
+      ],
+      notes: ['Chinês não tem flexão — a gramática aqui é leitura (pinyin) + significado.'],
+    };
+  }
   const rows = han.map((ch) => [ch, reading(ch)]);
   // A palavra composta também precisa ser uma célula: é o que veio do popup
   // do leitor (initialForm) e o que as ocorrências contam (ex.: 雖然, 凡事).
