@@ -130,8 +130,17 @@ function isRegularVerbKind(kindId: string): boolean {
 function hasAreTwin(st: string): boolean {
   const map = verbLemma('la');
   if (!map) return false;
+  // ERR-150: "dicat" é subjuntivo de dicere, não prova a 1ª conjugação. Com
+  // presente da 3ª no corpus (dicit, dicunt), o tema não é da 1ª.
+  if (hasThirdTwin(st)) return Boolean(map[`${st}avit`] || map[`${st}are`] || map[`${st}abat`]);
   // amat → amare (1ª): se a 3ª sg em -at está no corpus, o tema é da 1ª.
   return Boolean(map[`${st}at`] || map[`${st}avit`] || map[`${st}are`]);
+}
+
+function hasThirdTwin(st: string): boolean {
+  const map = verbLemma('la');
+  if (!map) return false;
+  return Boolean(map[`${st}it`] || map[`${st}unt`] || map[`${st}imus`] || map[`${st}ebat`]);
 }
 
 const knownLemmaCache = new Map<string, { map: object; set: Set<string> }>();
@@ -151,7 +160,8 @@ function isKnownCorpusVerb(lang: string, lemma: string): boolean {
   if (lang === 'la' && /(are|ere|ire)$/.test(l)) {
     const st = l.slice(0, -3);
     const has = (f: string) => entry!.set.has(f);
-    if (l.endsWith('are')) return has(`${st}o`) || has(`${st}or`);
+    // ERR-150: dico é de dicere (dicit, dixit), não de *dicare.
+    if (l.endsWith('are')) return (has(`${st}o`) && (hasAreTwin(st) || !hasThirdTwin(st))) || has(`${st}or`);
     if (l.endsWith('ire')) return has(`${st}io`) || has(`${st}ior`);
     // -ere: 2ª (moneo) ou 3ª (rego/capio); "amo" é de amare, não de *amere.
     return has(`${st}eo`) || has(`${st}io`) || (has(`${st}o`) && !hasAreTwin(st));
@@ -221,11 +231,26 @@ export function buildLemmaOptions(
         : o,
     );
   }
+  // QA1219-A7: em hebraico o lema verbal (הָגָה, רָחַף) termina como um
+  // substantivo feminino em ־ָה e o lema nominal (חַטָּא) parece qal. Sem a
+  // classe da opção, a tela reanalisava o lema e trocava a classe.
+  if (lang === 'heb') {
+    return opts.map((o) => {
+      if (o.wordClass || o.lemma.normalize('NFC') === q0.trim().normalize('NFC')) return o;
+      if (/^Verbo/i.test(o.kindLabel)) return { ...o, wordClass: 'verb' as WordClassId };
+      if (/^Substantivo/i.test(o.kindLabel)) return { ...o, wordClass: 'noun' as WordClassId };
+      if (/^Adjetivo/i.test(o.kindLabel)) return { ...o, wordClass: 'adjective' as WordClassId };
+      return o;
+    });
+  }
   if (lang !== 'ar' || !arHasArticle(q0.trim())) return opts;
   return opts.map((o) =>
     o.wordClass === 'verb' || /^Verbo/i.test(o.kindLabel)
       ? { ...o, kindLabel: 'Substantivo', wordClass: 'noun' as WordClassId, form: q0.trim() }
-      : o,
+      : // GRAM-73: sem a classe, a tela reanalisava بَدْء como verbo.
+        !o.wordClass && /^Substantivo/i.test(o.kindLabel)
+        ? { ...o, wordClass: 'noun' as WordClassId }
+        : o,
   );
 }
 

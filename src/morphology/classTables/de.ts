@@ -72,7 +72,8 @@ export const TABLES: Partial<Record<WordClassId, FlatTable[]>> = {
   ],
   conjunction: [
     {
-      caption: 'Konjunktionen (conjunções)',
+      // ERR-115: título só no idioma da interface (era bilíngue).
+      caption: 'Conjunções alemãs',
       head: ['Conjunção', 'Significado', 'Função'],
       rows: [
         ['und, oder, aber, denn', 'e, ou, mas, pois', 'adição, alternativa, oposição, explicação'],

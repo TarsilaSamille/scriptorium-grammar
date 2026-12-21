@@ -536,6 +536,7 @@ const EXACT: Record<string, string> = {
   Congiunzioni: 'Congiunzioni',
   Konjunktionen: 'Konjunktionen',
   'Konjunktionen (conjunções)': 'Konjunktionen (conjunctions)',
+  'Conjunções alemãs': 'German conjunctions',
   'Artikel (artigos)': 'Artikel (articles)',
   'Pronomen (pronomes)': 'Pronomen (pronouns)',
   'Präpositionen (preposições)': 'Präpositionen (prepositions)',

@@ -2224,7 +2224,7 @@ const ESPERADO_DE: Record<string, unknown[]> = {
   ],
   conjunction: [
     {
-      "caption": "Konjunktionen (conjunções)",
+      "caption": "Conjunções alemãs",
       "head": [
         "Conjunção",
         "Significado",

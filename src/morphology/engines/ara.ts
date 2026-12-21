@@ -1348,7 +1348,8 @@ export function analyzeArabicWord(
     // não quebrar o teste de árabe no topo de analyzeArabicWord.
     const corpo = word.slice(proclitico.length).replace(/^[\u064B-\u065F\u0670]+/, '');
     // Corpo com menos de 3 letras não é uma palavra árabe viável (بِيت → يِت não é palavra).
-    if (corpo.length >= 3) {
+    // GRAM-73: contar letras, não sinais (بَدْء → دْء tem só 2 letras).
+    if (corpo.replace(DIACR, '').length >= 3) {
       const analiseCorpo = analyzeArabicWord(corpo, {
         posHint: opts?.posHint ?? (proclitico === 'ال' ? 'noun' : null),
         afterArticle: proclitico === 'ال',
