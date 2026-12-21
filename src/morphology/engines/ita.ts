@@ -503,8 +503,11 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
   const pret =
     conj === 'are'
       ? ['ai', 'asti', 'ò', 'ammo', 'aste', 'arono'].map((en) => stem + en)
-      : ['ei', 'esti', 'é', 'emmo', 'este', 'erono'].map((en) => stem + en);
-  const futStem = conj === 'are' ? stem + 'er' : conj === 'ere' ? stem + 'er' : display;
+      : conj === 'ire'
+        ? ['ii', 'isti', 'ì', 'immo', 'iste', 'irono'].map((en) => stem + en)
+        : ['ei', 'esti', 'é', 'emmo', 'este', 'erono'].map((en) => stem + en);
+  // ERR-154: o futuro de -ire perde o -e do infinitivo (finirò, não finireò).
+  const futStem = conj === 'ire' ? stem + 'ir' : stem + 'er';
   const fut = ['ò', 'ai', 'à', 'emo', 'ete', 'anno'].map((en) => futStem + en);
   const cond = ['ei', 'esti', 'ebbe', 'emmo', 'este', 'ebbero'].map((en) => futStem + en);
   const subjStem = conj === 'are' ? stem + 'i' : stem + 'a';

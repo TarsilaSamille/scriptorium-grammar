@@ -207,8 +207,51 @@ export const ADAPTER_FACTORIES = {
   },
   heb: (m: typeof import('./engines/heb')): MorphAdapter => {
     return {
-      analyze: (lemma) => {
-        const a = m.analyzeHebrewWord(lemma);
+      analyze: (lemma, stemOrOpts) => {
+        const opts = toAnalyzeOpts(stemOrOpts);
+        let a = m.analyzeHebrewWord(lemma);
+        // QA1219-A7: a classe escolhida na busca vale. O lema verbal pontuado
+        // (הָגָה) parece substantivo em ־ָה; a forma do texto (יֶהְגֶּה) é o verbo. E o
+        // lema nominal (חַטָּא) parece qal; a forma do texto (חַטָּאִים) é o nome.
+        if (a && opts.posHint === 'verb' && !String(a.kind).startsWith('verb')) {
+          const s = opts.surface && opts.surface !== lemma ? m.analyzeHebrewWord(opts.surface) : null;
+          const sameLemma = s && String(s.kind).startsWith('verb') && m.stripNiqqud(s.lemma) === m.stripNiqqud(lemma);
+          // Só com prova: a forma do texto é desse verbo, ou o dicionário
+          // registra a raiz como verbo.
+          if (sameLemma) a = m.analyzeHebrewVerbLemma(lemma) ?? a;
+        } else if (
+          a &&
+          (opts.posHint === 'noun' || opts.posHint === 'adjective') &&
+          String(a.kind).startsWith('verb') &&
+          opts.surface &&
+          opts.surface !== lemma
+        ) {
+          const r = m.analyzeHebrewWord(opts.surface);
+          if (r && !String(r.kind).startsWith('verb') && r.lemma.normalize('NFC') === lemma.normalize('NFC')) a = r;
+        }
+        // A ficha "A palavra" do lema descreve a forma do texto quando ela
+        // leva ao mesmo lema (בַּעֲצַת → עֵצָה: clíticos בַּ).
+        if (a && opts.surface && opts.surface !== lemma && !String(a.kind).startsWith('verb')) {
+          const r = m.analyzeHebrewWord(opts.surface);
+          const card = r?.lemma.normalize('NFC') === a.lemma.normalize('NFC') ? r.tables.find((t) => t.caption === 'A palavra') : undefined;
+          if (card) {
+            const pick = (k: string) => card.rows.find((row) => row[0] === k);
+            const cur = a;
+            a = {
+              ...cur,
+              tables: cur.tables.map((t) =>
+                t.caption === 'A palavra'
+                  ? {
+                      ...t,
+                      rows: t.rows.map((row) =>
+                        row[0] === 'forma no texto' || row[0] === 'clíticos' ? (pick(row[0]) ?? row) : row,
+                      ),
+                    }
+                  : t,
+              ),
+            };
+          }
+        }
         if (!a) return null;
         return norm(
           a.lemma,
@@ -490,7 +533,26 @@ export const ADAPTER_FACTORIES = {
       // 言われた → 言う: o mesmo desinflexionador vira busca reversa no popup.
       lemmaOfForm: (form) => {
         const fromDict = verbLemma('ja')?.[form.toLowerCase()];
-        return [...new Set([...deinflectJapaneseVerb(form), ...(fromDict ? [fromDict] : [])])];
+        // ERR-150: 連用形 solto (行き, 言い): kanji + uma kana da fileira -i é
+        // o verbo no meio da frase. Só entra se a forma polida do
+        // verbo confirmar.
+        const renyou: string[] = [];
+        const mm = /^(\p{Script=Han}+)([いきぎしちにびみり])$/u.exec(form);
+        if (mm) {
+          const IROW: Record<string, string> = { い: 'う', き: 'く', ぎ: 'ぐ', し: 'す', ち: 'つ', に: 'ぬ', び: 'ぶ', み: 'む', り: 'る' };
+          const cand = mm[1] + IROW[mm[2]];
+          const a = m.analyzeJapaneseWord(cand, { posHint: 'verb' });
+          // A forma polida (行きます) é o 連用形 + ます.
+          // E o verbo tem de existir no corpus: 大き não é 連用形 de *大く.
+          const map = verbLemma('ja');
+          const known = Boolean(map && Object.values(map).includes(cand));
+          const has =
+            known &&
+            /^verb/.test(String(a?.kind ?? '')) &&
+            a?.tables.some((t) => t.rows.some((r) => r.some((c) => String(c) === `${form}ます`)));
+          if (has) renyou.push(cand);
+        }
+        return [...new Set([...renyou, ...deinflectJapaneseVerb(form), ...(fromDict ? [fromDict] : [])])];
       },
     };
   },

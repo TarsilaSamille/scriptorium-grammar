@@ -185,6 +185,24 @@ const HEB_LETTERS = 'אבגדהוזחטיכךלמםנןסעפףצץקרשתךף�
 const NIQQUD = /[ְֱֲֳִֵֶַָֹֺֻּֽֿׁׂ]/g;
 const CANTILLATION = /[֑-֮]/g;
 
+
+// ERR-151: demonstrativos do aramaico bíblico (Dn, Ed). A tabela geral de
+// pronomes do hebraico era a de pronomes pessoais.
+const ARC_DEMONSTRATIVE_FORMS = new Set(['דְּנָה', 'דָּא', 'אִלֵּין', 'דֵּךְ', 'דִּכֵּן']);
+function arcDemonstrativeTable(): MorphTable {
+  return table(
+    'Pronome demonstrativo aramaico',
+    ['', 'masculino', 'feminino'],
+    [
+      ['este / esta (sg.)', 'דְּנָה', 'דָּא'],
+      ['estes / estas (pl.)', 'אִלֵּין', 'אִלֵּין'],
+      ['aquele / aquela (sg.)', 'דֵּךְ / דִּכֵּן', 'דָּךְ'],
+    ],
+    'Aramaico bíblico (Daniel, Esdras). Em hebraico: זֶה, זֹאת, אֵלֶּה.',
+    'Pronome',
+  );
+}
+
 export function stripNiqqud(s: string): string {
   return s.replace(NIQQUD, '').replace(CANTILLATION, '').replace(/׀/g, '').trim();
 }
@@ -1518,7 +1536,23 @@ function fixVerbPointing(form: string, sin: boolean): string {
 }
 
 export function analyzeHebrewWord(raw: string): HebrewAnalysis {
-  const a = analyzeHebrewWordImpl(raw);
+  return finishHebrewVerb(analyzeHebrewWordImpl(raw));
+}
+
+/**
+ * QA1219-A7: paradigma verbal de um lema que, sozinho, parece nome
+ * (הָגָה, רָחַף terminam como femininos em ־ָה). Usado quando a busca já
+ * escolheu a classe verbal pela forma do texto (יֶהְגֶּה, מְרַחֶפֶת).
+ */
+export function analyzeHebrewVerbLemma(lemma: string): HebrewAnalysis | null {
+  const root = consonants(stripNiqqud(lemma));
+  if (root.length !== 3) return null;
+  const a = verbResult(lemma, root);
+  if (!a.kind.startsWith('verb') || !a.tables.length) return null;
+  return finishHebrewVerb(a);
+}
+
+function finishHebrewVerb(a: HebrewAnalysis): HebrewAnalysis {
   if (!a.kind.startsWith('verb')) return a;
   // הלך segue o modelo pe-yod no futuro/imperativo/infinitivo (יֵלֵךְ, לֵךְ, לָלֶכֶת).
   const rootCons = consonants(a.root || a.lemma).replace(/ך$/, 'כ');
@@ -1607,6 +1641,12 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
     וַיְהִי: { lemma: 'הָיָה', kind: 'verb', gloss: 'e foi; e aconteceu (וַ + yiqtol apocopado de היה)', root: 'היה' },
     // Conjunção aramaica.
     דִּי: { lemma: 'דִּי', kind: 'conjunction', gloss: 'que; o qual; de', root: 'די' },
+    // ERR-151: demonstrativos aramaicos (Daniel, Esdras), não pronome pessoal.
+    דְּנָה: { lemma: 'דְּנָה', kind: 'pronoun', gloss: 'este; isto (aramaico)', root: 'דנה' },
+    דָּא: { lemma: 'דָּא', kind: 'pronoun', gloss: 'esta (aramaico)', root: 'דא' },
+    אִלֵּין: { lemma: 'אִלֵּין', kind: 'pronoun', gloss: 'estes; estas (aramaico)', root: 'אלין' },
+    דֵּךְ: { lemma: 'דֵּךְ', kind: 'pronoun', gloss: 'aquele; aquela (aramaico)', root: 'דך' },
+    דִּכֵּן: { lemma: 'דִּכֵּן', kind: 'pronoun', gloss: 'aquele (aramaico)', root: 'דכן' },
   };
   // QA1219-A7 (Sl 1, Gn 1:2): formas flexionadas que ficavam como lema de si
   // mesmas. Redireciona ao lema e mantém o paradigma dele.
@@ -1621,28 +1661,64 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
     'תֹהוּ': ['תֹּהוּ', 'sem dagesh após palavra terminada em vogal'],
     'וָבֹהוּ': ['בֹּהוּ', 'וָ “e” + בֹהוּ (“e vazia”)'],
   };
+  const HEB_SURFACE_CLITICS: Record<string, string> = {
+    'בְּתוֹרַת': 'בְּ “em”',
+    'וּבְתוֹרָתוֹ': 'וּ “e” + בְּ “em”',
+    'בַּעֲצַת': 'בַּ “em” (בְּ antes de ֲ)',
+    'וָבֹהוּ': 'וָ “e”',
+  };
   const pointedIn = input.normalize('NFC').replace(/[\u0591-\u05AF\u05BD\u05C0\u05C3\u05C6]/g, '');
   const redir = HEB_SURFACE_TO_LEMMA[pointedIn];
   if (redir && redir[0] !== pointedIn) {
     const base = analyzeHebrewWordImpl(redir[0]);
     if (base.lemma) {
-      return { ...base, notes: [`${pointedIn} = ${redir[0]}: ${redir[1]}.`, ...base.notes] };
+      // QA1219-A7: a ficha "A palavra" mostrava a forma de dicionário e
+      // "clíticos: —" para בַּעֲצַת. Ela descreve a forma do texto.
+      const clitics = HEB_SURFACE_CLITICS[pointedIn];
+      const tables = base.tables.map((t) =>
+        t.caption === 'A palavra'
+          ? {
+              ...t,
+              rows: t.rows.map((r) =>
+                r[0] === 'forma no texto'
+                  ? [r[0], pointedIn]
+                  : r[0] === 'clíticos' && clitics
+                    ? [r[0], clitics]
+                    : r,
+              ),
+            }
+          : t,
+      );
+      return { ...base, tables, notes: [`${pointedIn} = ${redir[0]}: ${redir[1]}.`, ...base.notes] };
     }
   }
   const punt = HEB_PUNCTUAL[input];
   if (punt) {
+    const PUNT_LABEL: Record<string, string> = {
+      proper: 'Nome próprio',
+      pronoun: 'Pronome',
+      adverb: 'Advérbio',
+      particle: 'Partícula',
+      verb: 'Verbo',
+      conjunction: 'Conjunção',
+      adjective: 'Adjetivo',
+      preposition: 'Preposição',
+    };
+    const puntLabel = PUNT_LABEL[punt.kind] ?? 'Substantivo';
     return {
       lemma: punt.lemma,
       kind: punt.kind,
       root: punt.root ?? '',
       tables: [
         table(
-          `${punt.kind === 'proper' ? 'Nome próprio' : punt.kind === 'pronoun' ? 'Pronome' : punt.kind === 'adverb' ? 'Advérbio' : punt.kind === 'particle' ? 'Partícula' : punt.kind === 'verb' ? 'Verbo' : 'Substantivo'} — ${input}`,
+          `${puntLabel} — ${input}`,
           ['forma', 'lema', 'raiz'],
           [[input, punt.lemma, punt.root ?? '—']],
           'Análise direta do verbete curado (auditoria de gramática).',
-          punt.kind,
+          // ERR-151: a seção aparecia em inglês ("conjunction").
+          puntLabel,
         ),
+        ...(ARC_DEMONSTRATIVE_FORMS.has(punt.lemma) ? [arcDemonstrativeTable()] : []),
       ],
       notes: [
         `${input} → lema ${punt.lemma} (${punt.kind}); ${punt.gloss ?? ''}`,
