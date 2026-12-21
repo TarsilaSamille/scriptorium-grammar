@@ -557,7 +557,7 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
       `Imperativo · forme nominali — ${display}`,
       ['categoria', 'forma'],
       [
-        ['imperativo', `${conj === 'are' ? pres[1].replace(/i$/, 'a') : pres[1]} / ${pres[4]}`],
+        ['imperativo', `${conj === 'are' ? pres[2] : pres[1]} / ${pres[4]}`], // 2ª sg do -are = 3ª sg do presente (prega, não *pregha)
         ['infinito', display],
         ['gerundio', stem + 'ando'],
         ['participio', part],
