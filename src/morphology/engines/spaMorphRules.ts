@@ -6,127 +6,11 @@
  * tipado de verbos com mudança vocálica (e>ie, o>ue, e>i, e>ie/i, o>ue/u, u>ue).
  */
 
+import ES_STEM_CHANGE_JSON from '../../../tabelas/es/verbos-alternancia.json';
+import C_ZCO_EXCLUDED_JSON from '../../../tabelas/es/verbos-sem-zco.json';
 export type EsStemChangeKind = 'e>ie' | 'o>ue' | 'e>i' | 'e>ie/i' | 'o>ue/u' | 'u>ue';
 
-export const ES_STEM_CHANGE: Record<string, EsStemChangeKind> = {
-  // e -> ie (-ar, -er)
-  acertar: 'e>ie',
-  alentar: 'e>ie',
-  apretar: 'e>ie',
-  arrendar: 'e>ie',
-  ascender: 'e>ie',
-  asentar: 'e>ie',
-  atender: 'e>ie',
-  atravesar: 'e>ie',
-  calentar: 'e>ie',
-  cegar: 'e>ie',
-  cerrar: 'e>ie',
-  comenzar: 'e>ie',
-  confesar: 'e>ie',
-  contender: 'e>ie',
-  defender: 'e>ie',
-  descender: 'e>ie',
-  despertar: 'e>ie',
-  desterrar: 'e>ie',
-  empezar: 'e>ie',
-  encender: 'e>ie',
-  encerrar: 'e>ie',
-  encomendar: 'e>ie',
-  entender: 'e>ie',
-  enterrar: 'e>ie',
-  extender: 'e>ie',
-  gobernar: 'e>ie',
-  manifestar: 'e>ie',
-  negar: 'e>ie',
-  pensar: 'e>ie',
-  perder: 'e>ie',
-  quebrar: 'e>ie',
-  querer: 'e>ie',
-  recomendar: 'e>ie',
-  segar: 'e>ie',
-  sembrar: 'e>ie',
-  sentar: 'e>ie',
-  sosegar: 'e>ie',
-  temblar: 'e>ie',
-  tender: 'e>ie',
-  tentar: 'e>ie',
-  tropezar: 'e>ie',
-  adquirir: 'e>ie',
-  discernir: 'e>ie',
-  // e -> ie (presente sg/3pl) e e -> i (pretérito 3ª / subjuntivo 1pl/2pl)
-  advertir: 'e>ie/i',
-  arrepentir: 'e>ie/i',
-  consentir: 'e>ie/i',
-  convertir: 'e>ie/i',
-  divertir: 'e>ie/i',
-  herir: 'e>ie/i',
-  hervir: 'e>ie/i',
-  mentir: 'e>ie/i',
-  preferir: 'e>ie/i',
-  referir: 'e>ie/i',
-  requerir: 'e>ie/i',
-  sentir: 'e>ie/i',
-  // o -> ue (-ar, -er)
-  acordar: 'o>ue',
-  acostar: 'o>ue',
-  almorzar: 'o>ue',
-  apostar: 'o>ue',
-  avergonzar: 'o>ue',
-  colgar: 'o>ue',
-  consolar: 'o>ue',
-  contar: 'o>ue',
-  costar: 'o>ue',
-  demostrar: 'o>ue',
-  devolver: 'o>ue',
-  doler: 'o>ue',
-  encontrar: 'o>ue',
-  envolver: 'o>ue',
-  forzar: 'o>ue',
-  llover: 'o>ue',
-  morder: 'o>ue',
-  mostrar: 'o>ue',
-  mover: 'o>ue',
-  oler: 'o>ue',
-  poder: 'o>ue',
-  probar: 'o>ue',
-  recordar: 'o>ue',
-  renovar: 'o>ue',
-  resolver: 'o>ue',
-  absolver: 'o>ue',
-  rogar: 'o>ue',
-  soltar: 'o>ue',
-  sonar: 'o>ue',
-  soñar: 'o>ue',
-  volar: 'o>ue',
-  volver: 'o>ue',
-  // o -> ue / o -> u
-  dormir: 'o>ue/u',
-  morir: 'o>ue/u',
-  // e -> i (-ir)
-  ceñir: 'e>i',
-  concebir: 'e>i',
-  conseguir: 'e>i',
-  corregir: 'e>i',
-  despedir: 'e>i',
-  elegir: 'e>i',
-  freír: 'e>i',
-  gemir: 'e>i',
-  impedir: 'e>i',
-  medir: 'e>i',
-  pedir: 'e>i',
-  perseguir: 'e>i',
-  regir: 'e>i',
-  reír: 'e>i',
-  rendir: 'e>i',
-  reñir: 'e>i',
-  repetir: 'e>i',
-  seguir: 'e>i',
-  servir: 'e>i',
-  sonreír: 'e>i',
-  vestir: 'e>i',
-  // u -> ue
-  jugar: 'u>ue',
-};
+export const ES_STEM_CHANGE: Record<string, EsStemChangeKind> = ES_STEM_CHANGE_JSON as unknown as Record<string, EsStemChangeKind>;
 
 function replaceLastChar(s: string, target: string, repl: string): string {
   const idx = s.lastIndexOf(target);
@@ -167,7 +51,7 @@ export function computeStemChangePair(infinitive: string, kind: EsStemChangeKind
   return [replaceLastChar(stem, 'u', 'ue'), stem];
 }
 
-const C_ZCO_EXCLUDED = new Set(['hacer', 'decir', 'mecer', 'cocer', 'torcer']);
+const C_ZCO_EXCLUDED = new Set<string>(C_ZCO_EXCLUDED_JSON);
 
 /**
  * Aplica alternâncias ortográficas produtivas do espanhol ao combinar radical + desinência:

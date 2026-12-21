@@ -6,6 +6,19 @@
 // dizer, poder...). Substantivo: gênero + plural. Adjetivo: flexão + grau.
 // Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
+import PORTUGUESE_KIND_LABEL_JSON from '../../../tabelas/pt/rotulos.json';
+import FULL_JSON from '../../../tabelas/pt/verbos-irregulares.json';
+import STEM_JSON from '../../../tabelas/pt/verbos-radicais.json';
+import PT_SURFACE_LEMMA_JSON from '../../../tabelas/pt/formas-lemas.json';
+import PT_ADJ_SURFACE_JSON from '../../../tabelas/pt/adjetivos-flexionados.json';
+import PT_NOUN_PL_JSON from '../../../tabelas/pt/plurais.json';
+import PT_PL_TANTUM_JSON from '../../../tabelas/pt/so-plural.json';
+import PT_SG_S_JSON from '../../../tabelas/pt/singulares-em-s.json';
+import PT_CONTRACTIONS_JSON from '../../../tabelas/pt/contracoes.json';
+import PT_IRREG_SURFACE_JSON from '../../../tabelas/pt/formas-verbais.json';
+import PART2_JSON from '../../../tabelas/pt/participios-duplos.json';
+import PT_CLIT_JSON from '../../../tabelas/pt/cliticos.json';
+import PT_MESO_END_JSON from '../../../tabelas/pt/mesoclise-terminacoes.json';
 import { detectProperNoun } from '../properNouns';
 import { lazyLemmaIndex, bareKey, indexLookup } from '../fullIndex';
 import { buildFullVerbTables } from '../fullVerbTables';
@@ -55,17 +68,7 @@ export interface PortugueseAnalysis {
 
 export const wiktionaryUrlPt = (lemma: string): string => wiktionaryUrl(lemma, 'Portuguese');
 
-export const PORTUGUESE_KIND_LABEL: Record<PortugueseKind, string> = {
-  verb: 'Verbo (conjugação regular)',
-  'verb-irregular': 'Verbo irregular',
-  noun: 'Substantivo',
-  adjective: 'Adjetivo',
-  adverb: 'Advérbio',
-  pronoun: 'Pronome',
-  preposition: 'Preposição (contração)',
-  proper: 'Nome próprio',
-  unknown: '—',
-};
+export const PORTUGUESE_KIND_LABEL: Record<PortugueseKind, string> = PORTUGUESE_KIND_LABEL_JSON as unknown as Record<PortugueseKind, string>;
 
 
 
@@ -85,143 +88,7 @@ interface FullIrreg {
   notes: string[];
 }
 
-const FULL: Record<string, FullIrreg> = {
-  ser: {
-    label: 'ser (essência)',
-    pres: ['sou', 'és', 'é', 'somos', 'sois', 'são'],
-    pret: ['fui', 'foste', 'foi', 'fomos', 'fostes', 'foram'],
-    imp: ['era', 'eras', 'era', 'éramos', 'éreis', 'eram'],
-    fut: ['serei', 'serás', 'será', 'seremos', 'sereis', 'serão'],
-    cond: ['seria', 'serias', 'seria', 'seríamos', 'seríeis', 'seriam'],
-    subj: ['seja', 'sejas', 'seja', 'sejamos', 'sejais', 'sejam'],
-    impSubj: ['fosse', 'fosses', 'fosse', 'fôssemos', 'fôsseis', 'fossem'],
-    futSubj: ['for', 'fores', 'for', 'formos', 'fordes', 'forem'],
-    imperative: ['sê', 'seja', 'sejamos', 'sede', 'sejam'],
-    ger: 'sendo',
-    part: 'sido',
-    notes: ['Pretérito e imperfeito do subjuntivo de ser e ir são idênticos (fui, fosse).'],
-  },
-  estar: {
-    label: 'estar (estado, localização)',
-    pres: ['estou', 'estás', 'está', 'estamos', 'estais', 'estão'],
-    pret: ['estive', 'estiveste', 'esteve', 'estivemos', 'estivestes', 'estiveram'],
-    imp: ['estava', 'estavas', 'estava', 'estávamos', 'estáveis', 'estavam'],
-    fut: ['estarei', 'estarás', 'estará', 'estaremos', 'estareis', 'estarão'],
-    cond: ['estaria', 'estarias', 'estaria', 'estaríamos', 'estaríeis', 'estariam'],
-    subj: ['esteja', 'estejas', 'esteja', 'estejamos', 'estejais', 'estejam'],
-    impSubj: ['estivesse', 'estivesses', 'estivesse', 'estivéssemos', 'estivésseis', 'estivessem'],
-    futSubj: ['estiver', 'estiveres', 'estiver', 'estivermos', 'estiverdes', 'estiverem'],
-    imperative: ['está', 'esteja', 'estejamos', 'estai', 'estejam'],
-    ger: 'estando',
-    part: 'estado',
-    notes: [],
-  },
-  ir: {
-    label: 'ir (movimento)',
-    pres: ['vou', 'vais', 'vai', 'vamos', 'ides', 'vão'],
-    pret: ['fui', 'foste', 'foi', 'fomos', 'fostes', 'foram'],
-    imp: ['ia', 'ias', 'ia', 'íamos', 'íeis', 'iam'],
-    fut: ['irei', 'irás', 'irá', 'iremos', 'ireis', 'irão'],
-    cond: ['iria', 'irias', 'iria', 'iríamos', 'iríeis', 'iriam'],
-    subj: ['vá', 'vás', 'vá', 'vamos', 'vades', 'vão'],
-    impSubj: ['fosse', 'fosses', 'fosse', 'fôssemos', 'fôsseis', 'fossem'],
-    futSubj: ['for', 'fores', 'for', 'formos', 'fordes', 'forem'],
-    imperative: ['vai', 'vá', 'vamos', 'ide', 'vão'],
-    ger: 'indo',
-    part: 'ido',
-    notes: ['Supletivo (vou/ia/fui).'],
-  },
-  ter: {
-    label: 'ter (posse + auxiliar)',
-    pres: ['tenho', 'tens', 'tem', 'temos', 'tendes', 'têm'],
-    pret: ['tive', 'tiveste', 'teve', 'tivemos', 'tivestes', 'tiveram'],
-    imp: ['tinha', 'tinhas', 'tinha', 'tínhamos', 'tínheis', 'tinham'],
-    fut: ['terei', 'terás', 'terá', 'teremos', 'tereis', 'terão'],
-    cond: ['teria', 'terias', 'teria', 'teríamos', 'teríeis', 'teriam'],
-    subj: ['tenha', 'tenhas', 'tenha', 'tenhamos', 'tenhais', 'tenham'],
-    impSubj: ['tivesse', 'tivesses', 'tivesse', 'tivéssemos', 'tivésseis', 'tivessem'],
-    futSubj: ['tiver', 'tiveres', 'tiver', 'tivermos', 'tiverdes', 'tiverem'],
-    imperative: ['tem', 'tenha', 'tenhamos', 'tende', 'tenham'],
-    ger: 'tendo',
-    part: 'tido',
-    notes: ['Auxiliar dos perfeitos (tenho amado).'],
-  },
-  haver: {
-    label: 'haver (auxiliar + existencial há)',
-    pres: ['hei', 'hás', 'há', 'havemos', 'haveis', 'hão'],
-    pret: ['houve', 'houveste', 'houve', 'houvemos', 'houvestes', 'houveram'],
-    imp: ['havia', 'havias', 'havia', 'havíamos', 'havíeis', 'haviam'],
-    fut: ['haverei', 'haverás', 'haverá', 'haveremos', 'havereis', 'haverão'],
-    cond: ['haveria', 'haverias', 'haveria', 'haveríamos', 'haveríeis', 'haveriam'],
-    subj: ['haja', 'hajas', 'haja', 'hajamos', 'hajais', 'hajam'],
-    impSubj: ['houvesse', 'houvesses', 'houvesse', 'houvéssemos', 'houvésseis', 'houvessem'],
-    futSubj: ['houver', 'houveres', 'houver', 'houvermos', 'houverdes', 'houverem'],
-    imperative: ['há', 'haja', 'hajamos', 'havei', 'hajam'],
-    ger: 'havendo',
-    part: 'havido',
-    notes: ['Existencial invariável: há, havia, houve, haverá.'],
-  },
-  fazer: {
-    label: 'fazer',
-    pres: ['faço', 'fazes', 'faz', 'fazemos', 'fazeis', 'fazem'],
-    pret: ['fiz', 'fizeste', 'fez', 'fizemos', 'fizestes', 'fizeram'],
-    imp: ['fazia', 'fazias', 'fazia', 'fazíamos', 'fazíeis', 'faziam'],
-    fut: ['farei', 'farás', 'fará', 'faremos', 'fareis', 'farão'],
-    cond: ['faria', 'farias', 'faria', 'faríamos', 'faríeis', 'fariam'],
-    subj: ['faça', 'faças', 'faça', 'façamos', 'façais', 'façam'],
-    impSubj: ['fizesse', 'fizesses', 'fizesse', 'fizéssemos', 'fizésseis', 'fizessem'],
-    futSubj: ['fizer', 'fizeres', 'fizer', 'fizermos', 'fizerdes', 'fizerem'],
-    imperative: ['faz', 'faça', 'façamos', 'fazei', 'façam'],
-    ger: 'fazendo',
-    part: 'feito',
-    notes: [],
-  },
-  dizer: {
-    label: 'dizer',
-    pres: ['digo', 'dizes', 'diz', 'dizemos', 'dizeis', 'dizem'],
-    pret: ['disse', 'disseste', 'disse', 'dissemos', 'dissestes', 'disseram'],
-    imp: ['dizia', 'dizias', 'dizia', 'dizíamos', 'dizíeis', 'diziam'],
-    fut: ['direi', 'dirás', 'dirá', 'diremos', 'direis', 'dirão'],
-    cond: ['diria', 'dirias', 'diria', 'diríamos', 'diríeis', 'diriam'],
-    subj: ['diga', 'digas', 'diga', 'digamos', 'digais', 'digam'],
-    impSubj: ['dissesse', 'dissesses', 'dissesse', 'disséssemos', 'dissésseis', 'dissessem'],
-    futSubj: ['disser', 'disseres', 'disser', 'dissermos', 'disserdes', 'disserem'],
-    imperative: ['diz', 'diga', 'digamos', 'dizei', 'digam'],
-    ger: 'dizendo',
-    part: 'dito',
-    notes: [],
-  },
-  dar: {
-    label: 'dar',
-    pres: ['dou', 'dás', 'dá', 'damos', 'dais', 'dão'],
-    pret: ['dei', 'deste', 'deu', 'demos', 'destes', 'deram'],
-    imp: ['dava', 'davas', 'dava', 'dávamos', 'dáveis', 'davam'],
-    fut: ['darei', 'darás', 'dará', 'daremos', 'dareis', 'darão'],
-    cond: ['daria', 'darias', 'daria', 'daríamos', 'daríeis', 'dariam'],
-    subj: ['dê', 'dês', 'dê', 'demos', 'deis', 'deem'],
-    impSubj: ['desse', 'desses', 'desse', 'déssemos', 'désseis', 'dessem'],
-    futSubj: ['der', 'deres', 'der', 'dermos', 'derdes', 'derem'],
-    imperative: ['dá', 'dê', 'demos', 'dai', 'deem'],
-    ger: 'dando',
-    part: 'dado',
-    notes: [],
-  },
-  vir: {
-    label: 'vir (movimento, cf. ir)',
-    pres: ['venho', 'vens', 'vem', 'vimos', 'vindes', 'vêm'],
-    pret: ['vim', 'vieste', 'veio', 'viemos', 'viestes', 'vieram'],
-    imp: ['vinha', 'vinhas', 'vinha', 'vínhamos', 'vínheis', 'vinham'],
-    fut: ['virei', 'virás', 'virá', 'viremos', 'vireis', 'virão'],
-    cond: ['viria', 'virias', 'viria', 'viríamos', 'viríeis', 'viriam'],
-    subj: ['venha', 'venhas', 'venha', 'venhamos', 'venhais', 'venham'],
-    impSubj: ['viesse', 'viesses', 'viesse', 'viéssemos', 'viésseis', 'viessem'],
-    futSubj: ['vier', 'vieres', 'vier', 'viermos', 'vierdes', 'vierem'],
-    imperative: ['vem', 'venha', 'venhamos', 'vinde', 'venham'],
-    ger: 'vindo',
-    part: 'vindo',
-    notes: [],
-  },
-};
+const FULL: Record<string, FullIrreg> = FULL_JSON as unknown as Record<string, FullIrreg>;
 
 // Derivados por prefixo (imp0 = imperativo tu com acento próprio).
 FULL.provir = prefixFull(FULL.vir, 'pro', 'provém');
@@ -278,408 +145,7 @@ function prefixFull(base: FullIrreg, pre: string, imp0?: string): FullIrreg {
   };
 }
 
-const STEM: Record<string, StemSpec> = {
-  poder: {
-    pres: ['posso', 'podes', 'pode', 'podemos', 'podeis', 'podem'],
-    pret: ['pude', 'pudeste', 'pôde', 'pudemos', 'pudestes', 'puderam'],
-    pretStem: 'pud',
-    strongPret: true,
-    futStem: 'poder',
-    subjStem: 'poss',
-    part: 'podido',
-  },
-  saber: {
-    pres: ['sei', 'sabes', 'sabe', 'sabemos', 'sabeis', 'sabem'],
-    pretStem: 'soub',
-    strongPret: true,
-    futStem: 'saber',
-    subjStem: 'saib',
-    part: 'sabido',
-  },
-  querer: {
-    pres: ['quero', 'queres', 'quer', 'queremos', 'quereis', 'querem'],
-    pret: ['quis', 'quiseste', 'quis', 'quisemos', 'quisestes', 'quiseram'],
-    pretStem: 'quis',
-    strongPret: true,
-    futStem: 'querer',
-    subjStem: 'queir',
-    part: 'querido',
-  },
-  pôr: {
-    pres: ['ponho', 'pões', 'põe', 'pomos', 'pondes', 'põem'],
-    pret: ['pus', 'puseste', 'pôs', 'pusemos', 'pusestes', 'puseram'],
-    imp: ['punha', 'punhas', 'punha', 'púnhamos', 'púnheis', 'punham'],
-    pretStem: 'pus',
-    strongPret: true,
-    futStem: 'por',
-    subjStem: 'ponh',
-    part: 'posto',
-    ger: 'pondo',
-  },
-  ver: {
-    pres: ['vejo', 'vês', 'vê', 'vemos', 'vedes', 'veem'],
-    pret: ['vi', 'viste', 'viu', 'vimos', 'vistes', 'viram'],
-    pretStem: 'v',
-    futStem: 'ver',
-    subjStem: 'vej',
-    impSubj: ['visse', 'visses', 'visse', 'víssemos', 'vísseis', 'vissem'],
-    part: 'visto',
-  },
-  ler: {
-    pres: ['leio', 'lês', 'lê', 'lemos', 'ledes', 'leem'],
-    pretStem: 'l',
-    futStem: 'ler',
-    subjStem: 'lei',
-    part: 'lido',
-  },
-  crer: {
-    pres: ['creio', 'crês', 'crê', 'cremos', 'credes', 'creem'],
-    pretStem: 'cr',
-    futStem: 'crer',
-    subjStem: 'crei',
-    part: 'crido',
-  },
-  caber: {
-    pres: ['caibo', 'cabes', 'cabe', 'cabemos', 'cabeis', 'cabem'],
-    pretStem: 'coub',
-    strongPret: true,
-    futStem: 'caber',
-    subjStem: 'caib',
-    part: 'cabido',
-  },
-  rir: {
-    pres: ['rio', 'ris', 'ri', 'rimos', 'rides', 'riem'],
-    pretStem: 'r',
-    futStem: 'rir',
-    subjStem: 'ri',
-    part: 'rido',
-  },
-  sorrir: {
-    pres: ['sorrio', 'sorris', 'sorri', 'sorrimos', 'sorrides', 'sorriem'],
-    pretStem: 'sorr',
-    futStem: 'sorrir',
-    subjStem: 'sorri',
-    part: 'sorrido',
-  },
-  cair: {
-    pres: ['caio', 'cais', 'cai', 'caímos', 'caís', 'caem'],
-    pret: ['caí', 'caíste', 'caiu', 'caímos', 'caístes', 'caíram'],
-    imp: ['caía', 'caías', 'caía', 'caíamos', 'caíeis', 'caíam'],
-    pretStem: 'ca',
-    futStem: 'cair',
-    subjStem: 'cai',
-    impSubjStem: 'caís',
-    part: 'caído',
-  },
-  sair: {
-    pres: ['saio', 'sais', 'sai', 'saímos', 'saís', 'saem'],
-    pret: ['saí', 'saíste', 'saiu', 'saímos', 'saístes', 'saíram'],
-    imp: ['saía', 'saías', 'saía', 'saíamos', 'saíeis', 'saíam'],
-    pretStem: 'sa',
-    futStem: 'sair',
-    subjStem: 'sai',
-    impSubjStem: 'saís',
-    part: 'saído',
-  },
-  atrair: {
-    pres: ['atraio', 'atrais', 'atrai', 'atraímos', 'atraís', 'atraem'],
-    pret: ['atraí', 'atraíste', 'atraiu', 'atraímos', 'atraístes', 'atraíram'],
-    imp: ['atraía', 'atraías', 'atraía', 'atraíamos', 'atraíeis', 'atraíam'],
-    pretStem: 'atra',
-    futStem: 'atrair',
-    subjStem: 'atrai',
-    impSubjStem: 'atraís',
-    part: 'atraído',
-  },
-  distrair: {
-    pres: ['distraio', 'distrais', 'distrai', 'distraímos', 'distraís', 'distraem'],
-    pret: ['distraí', 'distraíste', 'distraiu', 'distraímos', 'distraístes', 'distraíram'],
-    imp: ['distraía', 'distraías', 'distraía', 'distraíamos', 'distraíeis', 'distraíam'],
-    pretStem: 'distra',
-    futStem: 'distrair',
-    subjStem: 'distrai',
-    impSubjStem: 'distraís',
-    part: 'distraído',
-  },
-  sentir: {
-    pres: ['sinto', 'sentes', 'sente', 'sentimos', 'sentis', 'sentem'],
-    pretStem: 'sent',
-    futStem: 'sentir',
-    subjStem: 'sint',
-    part: 'sentido',
-  },
-  mentir: {
-    pres: ['minto', 'mentes', 'mente', 'mentimos', 'mentis', 'mentem'],
-    pretStem: 'ment',
-    futStem: 'mentir',
-    subjStem: 'mint',
-    part: 'mentido',
-  },
-  servir: {
-    pres: ['sirvo', 'serves', 'serve', 'servimos', 'servis', 'servem'],
-    pretStem: 'serv',
-    futStem: 'servir',
-    subjStem: 'sirv',
-    part: 'servido',
-  },
-  seguir: {
-    pres: ['sigo', 'segues', 'segue', 'seguimos', 'seguis', 'seguem'],
-    pretStem: 'seg',
-    futStem: 'seguir',
-    subjStem: 'sig',
-    part: 'seguido',
-  },
-  vestir: {
-    pres: ['visto', 'vestes', 'veste', 'vestimos', 'vestis', 'vestem'],
-    pretStem: 'vest',
-    futStem: 'vestir',
-    subjStem: 'vist',
-    part: 'vestido',
-  },
-  ferir: {
-    pres: ['firo', 'feres', 'fere', 'ferimos', 'feris', 'ferem'],
-    pretStem: 'fer',
-    futStem: 'ferir',
-    subjStem: 'fir',
-    part: 'ferido',
-  },
-  preferir: {
-    pres: ['prefiro', 'preferes', 'prefere', 'preferimos', 'preferis', 'preferem'],
-    pretStem: 'prefer',
-    futStem: 'preferir',
-    subjStem: 'prefir',
-    part: 'preferido',
-  },
-  conseguir: {
-    pres: ['consigo', 'consegues', 'consegue', 'conseguimos', 'conseguis', 'conseguem'],
-    pretStem: 'conseg',
-    futStem: 'conseguir',
-    subjStem: 'consig',
-    part: 'conseguido',
-  },
-  repetir: {
-    pres: ['repito', 'repetes', 'repete', 'repetimos', 'repetis', 'repetem'],
-    pretStem: 'repet',
-    futStem: 'repetir',
-    subjStem: 'repit',
-    part: 'repetido',
-  },
-  despir: {
-    pres: ['dispo', 'despes', 'despe', 'despimos', 'despis', 'despem'],
-    pretStem: 'desp',
-    futStem: 'despir',
-    subjStem: 'disp',
-    part: 'despido',
-  },
-  competir: {
-    pres: ['compito', 'competes', 'compete', 'competimos', 'competis', 'competem'],
-    pretStem: 'compet',
-    futStem: 'competir',
-    subjStem: 'compit',
-    part: 'competido',
-  },
-  fingir: {
-    pres: ['finjo', 'finges', 'finge', 'fingimos', 'fingis', 'fingem'],
-    pretStem: 'fing',
-    futStem: 'fingir',
-    subjStem: 'finj',
-    part: 'fingido',
-  },
-  exigir: {
-    pres: ['exijo', 'exiges', 'exige', 'exigimos', 'exigis', 'exigem'],
-    pretStem: 'exig',
-    futStem: 'exigir',
-    subjStem: 'exij',
-    part: 'exigido',
-  },
-  corrigir: {
-    pres: ['corrijo', 'corriges', 'corrige', 'corrigimos', 'corrigis', 'corrigem'],
-    pretStem: 'corrig',
-    futStem: 'corrigir',
-    subjStem: 'corrij',
-    part: 'corrigido',
-  },
-  compor: {
-    pres: ['componho', 'compões', 'compõe', 'compomos', 'compondes', 'compõem'],
-    pret: ['compus', 'compuseste', 'compôs', 'compusemos', 'compusestes', 'compuseram'],
-    imp: ['compunha', 'compunhas', 'compunha', 'compúnhamos', 'compúnheis', 'compunham'],
-    pretStem: 'compus',
-    strongPret: true,
-    futStem: 'compor',
-    subjStem: 'componh',
-    part: 'composto',
-    ger: 'compondo',
-  },
-  dispor: {
-    pres: ['disponho', 'dispões', 'dispõe', 'dispomos', 'dispondes', 'dispõem'],
-    pret: ['dispus', 'dispuseste', 'dispôs', 'dispusemos', 'dispusestes', 'dispuseram'],
-    imp: ['dispunha', 'dispunhas', 'dispunha', 'dispúnhamos', 'dispúnheis', 'dispunham'],
-    pretStem: 'dispus',
-    strongPret: true,
-    futStem: 'dispor',
-    subjStem: 'disponh',
-    part: 'disposto',
-    ger: 'dispondo',
-  },
-  propor: {
-    pres: ['proponho', 'propões', 'propõe', 'propomos', 'propondes', 'propõem'],
-    pret: ['propus', 'propuseste', 'propôs', 'propusemos', 'propusestes', 'propuseram'],
-    imp: ['propunha', 'propunhas', 'propunha', 'propúnhamos', 'propúnheis', 'propunham'],
-    pretStem: 'propus',
-    strongPret: true,
-    futStem: 'propor',
-    subjStem: 'proponh',
-    part: 'proposto',
-    ger: 'propondo',
-  },
-  supor: {
-    pres: ['suponho', 'supões', 'supõe', 'supomos', 'supondes', 'supõem'],
-    pret: ['supus', 'supuseste', 'supôs', 'supusemos', 'supusestes', 'supuseram'],
-    imp: ['supunha', 'supunhas', 'supunha', 'supúnhamos', 'supúnheis', 'supunham'],
-    pretStem: 'supus',
-    strongPret: true,
-    futStem: 'supor',
-    subjStem: 'suponh',
-    part: 'suposto',
-    ger: 'supondo',
-  },
-  repor: {
-    pres: ['reponho', 'repões', 'repõe', 'repomos', 'repondes', 'repõem'],
-    pret: ['repus', 'repuseste', 'repôs', 'repusemos', 'repusestes', 'repuseram'],
-    imp: ['repunha', 'repunhas', 'repunha', 'repúnhamos', 'repúnheis', 'repunham'],
-    pretStem: 'repus',
-    strongPret: true,
-    futStem: 'repor',
-    subjStem: 'reponh',
-    part: 'reposto',
-    ger: 'repondo',
-  },
-  rever: {
-    pres: ['revejo', 'revês', 'revê', 'revemos', 'revedes', 'reveem'],
-    pret: ['revi', 'reviste', 'reviu', 'revimos', 'revistes', 'reviram'],
-    pretStem: 'rev',
-    futStem: 'rever',
-    subjStem: 'revej',
-    impSubj: ['revisse', 'revisses', 'revisse', 'revíssemos', 'revísseis', 'revissem'],
-    part: 'revisto',
-  },
-  prever: {
-    pres: ['prevejo', 'prevês', 'prevê', 'prevemos', 'prevedes', 'preveem'],
-    pret: ['previ', 'previste', 'previu', 'previmos', 'previstes', 'previram'],
-    pretStem: 'prev',
-    futStem: 'prever',
-    subjStem: 'prevej',
-    impSubj: ['previsse', 'previsses', 'previsse', 'prevíssemos', 'prevísseis', 'previssem'],
-    part: 'previsto',
-  },
-  reler: {
-    pres: ['releio', 'relês', 'relê', 'relemos', 'reledes', 'releem'],
-    pretStem: 'rel',
-    futStem: 'reler',
-    subjStem: 'relei',
-    part: 'relido',
-  },
-  descrer: {
-    pres: ['descreio', 'descrês', 'descrê', 'descremos', 'descredes', 'descreem'],
-    pretStem: 'descr',
-    futStem: 'descrer',
-    subjStem: 'descrei',
-    part: 'descrido',
-  },
-  requerer: {
-    pres: ['requeiro', 'requeres', 'requer', 'requeremos', 'requereis', 'requerem'],
-    pretStem: 'requer',
-    futStem: 'requerer',
-    subjStem: 'requeir',
-    part: 'requerido',
-  },
-  impedir: {
-    pres: ['impeço', 'impedes', 'impede', 'impedimos', 'impedis', 'impedem'],
-    pretStem: 'imped',
-    futStem: 'impedir',
-    subjStem: 'impeç',
-    part: 'impedido',
-  },
-  despedir: {
-    pres: ['despeço', 'despedes', 'despede', 'despedimos', 'despedis', 'despedem'],
-    pretStem: 'desped',
-    futStem: 'despedir',
-    subjStem: 'despeç',
-    part: 'despedido',
-  },
-  expedir: {
-    pres: ['expeço', 'expedes', 'expede', 'expedimos', 'expedis', 'expedem'],
-    pretStem: 'exped',
-    futStem: 'expedir',
-    subjStem: 'expeç',
-    part: 'expedido',
-  },
-  trazer: {
-    pres: ['trago', 'trazes', 'traz', 'trazemos', 'trazeis', 'trazem'],
-    pretStem: 'troux',
-    strongPret: true,
-    // ERR-138: futuro/condicional contraídos (trarei/traria, nunca *trazerei).
-    futStem: 'trar',
-    subjStem: 'trag',
-    part: 'trazido',
-  },
-  pedir: {
-    pres: ['peço', 'pedes', 'pede', 'pedimos', 'pedis', 'pedem'],
-    pretStem: 'ped',
-    futStem: 'pedir',
-    subjStem: 'peç',
-    part: 'pedido',
-  },
-  ouvir: {
-    pres: ['ouço', 'ouves', 'ouve', 'ouvimos', 'ouvis', 'ouvem'],
-    pretStem: 'ouv',
-    futStem: 'ouvir',
-    subjStem: 'ouç',
-    part: 'ouvido',
-  },
-  dormir: {
-    pres: ['durmo', 'dormes', 'dorme', 'dormimos', 'dormis', 'dormem'],
-    pretStem: 'dorm',
-    futStem: 'dormir',
-    subjStem: 'durm',
-    part: 'dormido',
-  },
-  subir: {
-    pres: ['subo', 'sobes', 'sobe', 'subimos', 'subis', 'sobem'],
-    pretStem: 'sub',
-    futStem: 'subir',
-    subjStem: 'sub',
-    part: 'subido',
-  },
-  fugir: {
-    pres: ['fujo', 'foges', 'foge', 'fugimos', 'fugis', 'fogem'],
-    pretStem: 'fug',
-    futStem: 'fugir',
-    subjStem: 'fuj',
-    part: 'fugido',
-  },
-  medir: {
-    pres: ['meço', 'medes', 'mede', 'medimos', 'medis', 'medem'],
-    pretStem: 'med',
-    futStem: 'medir',
-    subjStem: 'meç',
-    part: 'medido',
-  },
-  perder: {
-    pres: ['perco', 'perdes', 'perde', 'perdemos', 'perdeis', 'perdem'],
-    pretStem: 'perd',
-    futStem: 'perder',
-    subjStem: 'perc',
-    part: 'perdido',
-  },
-  valer: {
-    pres: ['valho', 'vales', 'vale', 'valemos', 'valeis', 'valem'],
-    pretStem: 'val',
-    futStem: 'valer',
-    subjStem: 'valh',
-    part: 'valido',
-  },
-};
+const STEM: Record<string, StemSpec> = STEM_JSON as unknown as Record<string, StemSpec>;
 
 function fullTables(display: string, s: FullIrreg): MorphTable[] {
   return buildFullVerbTables({
@@ -1001,52 +467,18 @@ function adjectiveTables(word: string): MorphTable[] {
 
 // Formas flexionadas frequentes que o verbete guarda como raiz ("andamos"
 // com POS VERB) — sem isto abriam "Palavra — andamos" sem conjugar andar.
-const PT_SURFACE_LEMMA: Record<string, string> = {
-  andamos: 'andar',
-  andava: 'andar',
-  andavam: 'andar',
-  andai: 'andar',
-  anda: 'andar',
-  andado: 'andar',
-  // ERR-74/ERR-76: formas de altíssima frequência que caíam em substantivo.
-  é: 'ser',
-  águas: 'água',
-};
+const PT_SURFACE_LEMMA: Record<string, string> = PT_SURFACE_LEMMA_JSON as unknown as Record<string, string>;
 
 // Plurais de adjetivo em -e terminados em -es (verdejantes → verdejante).
 // Sem isto o motor inventava o substantivo *verdejantes → *verdejantess.
-const PT_ADJ_SURFACE: Record<string, string> = {
-  verdejantes: 'verdejante',
-  delicados: 'delicado',
-  delicadas: 'delicada',
-  boas: 'bom',
-  boa: 'bom',
-  bons: 'bom',
-  má: 'mau',
-  maus: 'mau',
-  más: 'mau',
-  'bem-aventurados': 'bem-aventurado',
-  'bem-aventuradas': 'bem-aventurado',
-  'bem-aventurada': 'bem-aventurado',
-};
+const PT_ADJ_SURFACE: Record<string, string> = PT_ADJ_SURFACE_JSON as unknown as Record<string, string>;
 
 // ERR-130/138/GRAM-76: plurais nominais irregulares ou com acento.
-const PT_NOUN_PL: Record<string, string> = {
-  mãos: 'mão', pães: 'pão', cães: 'cão', capitães: 'capitão', alemães: 'alemão',
-  irmãos: 'irmão', cristãos: 'cristão', órfãos: 'órfão', grãos: 'grão',
-  céus: 'céu', homens: 'homem', países: 'país', deuses: 'deus', reis: 'rei',
-  leis: 'lei', bois: 'boi', males: 'mal', méis: 'mel', fiéis: 'fiel',
-  ovelhas: 'ovelha', luzes: 'luz', vozes: 'voz', cruzes: 'cruz', pazes: 'paz',
-};
+const PT_NOUN_PL: Record<string, string> = PT_NOUN_PL_JSON as unknown as Record<string, string>;
 // Plurale tantum: só existem no plural (as trevas).
-const PT_PL_TANTUM = new Set(['trevas', 'núpcias', 'férias', 'exéquias', 'parabéns', 'arredores', 'fezes']);
+const PT_PL_TANTUM = new Set<string>(PT_PL_TANTUM_JSON);
 // Singulares terminados em -s (não são plurais).
-const PT_SG_S = new Set([
-  'lápis', 'ônibus', 'vírus', 'pires', 'tênis', 'cais', 'país', 'deus', 'jesus',
-  'mês', 'português', 'inglês', 'francês', 'freguês', 'marquês', 'gás', 'ás',
-  'atlas', 'óculos', 'simples', 'através', 'após', 'atrás', 'depois', 'pois',
-  'mais', 'menos', 'três', 'seis', 'nós', 'vós', 'lilás', 'retrós', 'arrás',
-]);
+const PT_SG_S = new Set<string>(PT_SG_S_JSON);
 
 /** Singular de um plural nominal (homens→homem, céus→céu), ou null. */
 export function portugueseNounSingular(word: string): string | null {
@@ -1069,22 +501,7 @@ export function portugueseNounSingular(word: string): string | null {
 }
 
 // ERR-133: contrações preposição + artigo/pronome, com a decomposição.
-const PT_CONTRACTIONS: Record<string, string> = {
-  no: 'em + o', na: 'em + a', nas: 'em + as',
-  num: 'em + um', numa: 'em + uma',
-  nele: 'em + ele', nela: 'em + ela', neles: 'em + eles', nelas: 'em + elas',
-  nisto: 'em + isto', nisso: 'em + isso', naquilo: 'em + aquilo',
-  neste: 'em + este', nesta: 'em + esta', nesse: 'em + esse', nessa: 'em + essa',
-  naquele: 'em + aquele', naquela: 'em + aquela',
-  do: 'de + o', da: 'de + a', dos: 'de + os', das: 'de + as',
-  dele: 'de + ele', dela: 'de + ela', deles: 'de + eles', delas: 'de + elas',
-  disto: 'de + isto', disso: 'de + isso', daquilo: 'de + aquilo',
-  deste: 'de + este', desta: 'de + esta', desse: 'de + esse', dessa: 'de + essa',
-  daquele: 'de + aquele', daquela: 'de + aquela', dum: 'de + um', duma: 'de + uma',
-  ao: 'a + o', aos: 'a + os', à: 'a + a', às: 'a + as', àquele: 'a + aquele',
-  àquela: 'a + aquela', àquilo: 'a + aquilo',
-  pelo: 'por (per) + o', pela: 'por (per) + a', pelos: 'por (per) + os', pelas: 'por (per) + as',
-};
+const PT_CONTRACTIONS: Record<string, string> = PT_CONTRACTIONS_JSON as unknown as Record<string, string>;
 
 /** Tabela de contração (nele = em + ele), ou null. */
 export function portugueseContraction(word: string): PortugueseAnalysis | null {
@@ -1108,20 +525,7 @@ export function portugueseContraction(word: string): PortugueseAnalysis | null {
   };
 }
 
-const PT_IRREG_SURFACE: Record<string, string> = {
-  fui: 'ir', foste: 'ir', foi: 'ir', fomos: 'ir', foram: 'ir',
-  fiz: 'fazer', fizeste: 'fazer', fez: 'fazer', fizemos: 'fazer', fizeram: 'fazer',
-  disse: 'dizer', disseste: 'dizer', dissemos: 'dizer', disseram: 'dizer',
-  vim: 'vir', vieste: 'vir', veio: 'vir', viemos: 'vir', vieram: 'vir',
-  dei: 'dar', deste: 'dar', deu: 'dar', demos: 'dar', deram: 'dar',
-  tive: 'ter', teve: 'ter', tiveram: 'ter',
-  pus: 'pôr', pôs: 'pôr', puseram: 'pôr',
-  pude: 'poder', pôde: 'poder', puderam: 'poder',
-  quis: 'querer', quiseram: 'querer',
-  soube: 'saber', souberam: 'saber',
-  trouxe: 'trazer', trouxeram: 'trazer',
-  vi: 'ver', viu: 'ver', viram: 'ver',
-};
+const PT_IRREG_SURFACE: Record<string, string> = PT_IRREG_SURFACE_JSON as unknown as Record<string, string>;
 
 export function analyzePortugueseWord(
   input: string,
@@ -1337,23 +741,7 @@ export function analyzePortugueseWord(
 }
 
 // ---- particípios duplos (forma regular + curta): pago/pagado, ganho/ganhado…
-const PART2: Record<string, string> = {
-  aceitar: 'aceite',
-  entregar: 'entregue',
-  ganhar: 'ganho',
-  gastar: 'gasto',
-  pagar: 'pago',
-  pegar: 'pego',
-  limpar: 'limpo',
-  salvar: 'salvo',
-  soltar: 'solto',
-  prender: 'preso',
-  suspender: 'suspenso',
-  eleger: 'eleito',
-  emergir: 'emerso',
-  imergir: 'imerso',
-  tingir: 'tinto',
-};
+const PART2: Record<string, string> = PART2_JSON as unknown as Record<string, string>;
 
 /** Exibição do particípio com a forma curta quando existir. */
 export function participleDisplay(display: string, regular: string): string {
@@ -1362,52 +750,8 @@ export function participleDisplay(display: string, regular: string): string {
 }
 
 // ---- ênclise/mesóclise + índice forma→lema (irregulares) ----
-const PT_CLIT = new Set([
-  'me',
-  'te',
-  'se',
-  'nos',
-  'vos',
-  'lhe',
-  'lhes',
-  'o',
-  'a',
-  'os',
-  'as',
-  'lo',
-  'la',
-  'los',
-  'las',
-  'no',
-  'na',
-  'nos',
-  'nas',
-  'mo',
-  'ma',
-  'mos',
-  'mas',
-  'to',
-  'ta',
-  'tos',
-  'tas',
-  'lho',
-  'lha',
-  'lhos',
-  'lhas',
-]);
-const PT_MESO_END = new Set([
-  'ei',
-  'ás',
-  'á',
-  'emos',
-  'eis',
-  'ão',
-  'ia',
-  'ias',
-  'íamos',
-  'íeis',
-  'iam',
-]);
+const PT_CLIT = new Set<string>(PT_CLIT_JSON);
+const PT_MESO_END = new Set<string>(PT_MESO_END_JSON);
 
 /** Formas verbais candidatas a partir de forma com hífen (amá-lo → amá…, fortalecei-vos → fortalecer). */
 export function decliticizePt(form: string): string[] {

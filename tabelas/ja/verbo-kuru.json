@@ -1,0 +1,9 @@
+[
+  {
+    "caption": "来る (くる)",
+    "head": ["categoria", "forma"],
+    "rows": [["presente", "来る／くる"], ["passado", "来た／きた"], ["te-form", "来て／きて"], ["negativo", "来ない／こない"], ["polido", "来ます／きます"]],
+    "note": "来る é o outro irregular (k-irregular).",
+    "section": "Verbo"
+  }
+]

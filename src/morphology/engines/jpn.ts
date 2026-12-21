@@ -4,6 +4,15 @@
 // desinflexionador existente (utils.deinflectJapaneseVerb) para achar a base.
 // Leitura/romaji vêm do wanakana (já no bundle) via FormCell/translit.
 
+import JAPANESE_KIND_LABEL_JSON from '../../../tabelas/ja/rotulos.json';
+import PARTICLES_JSON from '../../../tabelas/ja/particulas.json';
+import RU_AMBIG_JSON from '../../../tabelas/ja/verbos-godan-em-ru.json';
+import JA_GODAN_READING_JSON from '../../../tabelas/ja/leituras-godan.json';
+import JA_ICHIDAN_READING_JSON from '../../../tabelas/ja/leituras-ichidan.json';
+import SURU_PREFIX_ROMAJI_JSON from '../../../tabelas/ja/suru-romaji.json';
+import SURU_COMPOUND_GLOSS_JSON from '../../../tabelas/ja/suru-glosas.json';
+import KURU_TABLES_JSON from '../../../tabelas/ja/verbo-kuru.json';
+import JA_ADJECTIVE_READING_JSON from '../../../tabelas/ja/leituras-adjetivos.json';
 import { deinflectJapaneseVerb } from '../../utils';
 import { table, SEC_VERB, SEC_ADJ, type MorphTable } from '../morph-common';
 import { wiktionaryUrl } from '../wiktionaryUrl';
@@ -32,48 +41,9 @@ export interface JapaneseAnalysis {
 
 export const wiktionaryUrlJa = (lemma: string): string => wiktionaryUrl(lemma, 'Japanese');
 
-export const JAPANESE_KIND_LABEL: Record<JapaneseKind, string> = {
-  'verb-godan': 'Verbo godan (五段)',
-  'verb-ichidan': 'Verbo ichidan (一段)',
-  'verb-irregular': 'Verbo irregular (する・来る)',
-  'adjective-i': 'Adjetivo-i',
-  adverb: 'Advérbio',
-  copula: 'Cópula (だ・です)',
-  particle: 'Partícula',
-  pronoun: 'Pronome',
-  conjunction: 'Conjunção',
-  noun: 'Substantivo',
-  unknown: '—',
-};
+export const JAPANESE_KIND_LABEL: Record<JapaneseKind, string> = JAPANESE_KIND_LABEL_JSON as unknown as Record<JapaneseKind, string>;
 
-const PARTICLES = new Set([
-  'は',
-  'が',
-  'を',
-  'に',
-  'へ',
-  'と',
-  'で',
-  'から',
-  'まで',
-  'より',
-  'や',
-  'か',
-  'ね',
-  'よ',
-  'も',
-  'こそ',
-  'さえ',
-  'しか',
-  'だけ',
-  'ばかり',
-  'など',
-  'って',
-  'のに',
-  'ので',
-  'ても',
-  'でも',
-]);
+const PARTICLES = new Set<string>(PARTICLES_JSON);
 
 const isKanaEnd = (s: string) => /[ぁ-んァ-ヶ]$/.test(s);
 
@@ -131,20 +101,7 @@ function onbinTail(kana: string): [string, string] {
 }
 
 // Verbos る ambíguos (godan com e/i antes: 帰る, 切る…): mostra godan + aviso.
-const RU_AMBIG = new Set([
-  '帰る',
-  '変える',
-  '切る',
-  '知る',
-  '入る',
-  '走る',
-  '減る',
-  '蹴る',
-  '喋る',
-  '要る',
-  '照る',
-  '練る',
-]);
+const RU_AMBIG = new Set<string>(RU_AMBIG_JSON);
 
 function godanTables(display: string, stem: string, last: string): MorphTable[] {
   const isIku = display === '行く' || display === 'いく';
@@ -187,53 +144,11 @@ function godanTables(display: string, stem: string, last: string): MorphTable[] 
   ];
 }
 
-const JA_GODAN_READING: Record<string, { readings: string[]; glosses: string[] }> = {
-  ある: {
-    readings: ['aru', 'atta', 'atte', 'nai', 'arimasu', 'ariuru / arieru'],
-    glosses: [
-      'haver; existir',
-      'havia; existia',
-      'havendo; existindo',
-      'não haver',
-      'há; existe (polido)',
-      'ser possível; poder haver',
-    ],
-  },
-  // ERR-124/142 (QA): verbos do texto que abriam a tabela sem leitura.
-  呼ぶ: {
-    readings: ['yobu', 'yonda', 'yonde', 'yobanai', 'yobimasu', 'yoberu'],
-    glosses: ['chamar', 'chamou', 'chamando', 'não chamar', 'chamar (polido)', 'poder chamar'],
-  },
-  知る: {
-    readings: ['shiru', 'shitta', 'shitte', 'shiranai', 'shirimasu', 'shireru'],
-    glosses: ['saber; conhecer', 'soube; conheceu', 'sabendo (知っている = saber)', 'não saber', 'saber (polido)', 'poder saber'],
-  },
-  祈る: {
-    readings: ['inoru', 'inotta', 'inotte', 'inoranai', 'inorimasu', 'inoreru'],
-    glosses: ['orar; rezar', 'orou', 'orando', 'não orar', 'orar (polido)', 'poder orar'],
-  },
-  なる: {
-    readings: ['naru', 'natta', 'natte', 'naranai', 'narimasu', 'nareru'],
-    glosses: ['tornar-se; vir a ser', 'tornou-se; houve', 'tornando-se', 'não se tornar', 'tornar-se (polido)', 'poder tornar-se'],
-  },
-  言う: {
-    readings: ['iu', 'itta', 'itte', 'iwanai', 'iimasu', 'ieru'],
-    glosses: ['dizer', 'disse; dizia', 'dizendo', 'não dizer', 'dizer (polido)', 'poder dizer'],
-  },
-};
+const JA_GODAN_READING: Record<string, { readings: string[]; glosses: string[] }> = JA_GODAN_READING_JSON as unknown as Record<string, { readings: string[]; glosses: string[] }>;
 
 // Leitura e glosa dos verbos ichidan do texto bíblico. Sem isto a tabela
 // ficava com 2 colunas enquanto 愛する e os adjetivos-i tinham 4 (M2-BUG-07).
-const JA_ICHIDAN_READING: Record<string, { romaji: string; gloss: string }> = {
-  信じる: { romaji: 'shinjiru', gloss: 'crer; acreditar' },
-  食べる: { romaji: 'taberu', gloss: 'comer' },
-  見る: { romaji: 'miru', gloss: 'ver' },
-  与える: { romaji: 'ataeru', gloss: 'dar' },
-  受ける: { romaji: 'ukeru', gloss: 'receber' },
-  耐える: { romaji: 'taeru', gloss: 'suportar; aguentar' },
-  慰める: { romaji: 'nagusameru', gloss: 'consolar' },
-  受け入れる: { romaji: 'ukeireru', gloss: 'aceitar; receber; acolher' },
-};
+const JA_ICHIDAN_READING: Record<string, { romaji: string; gloss: string }> = JA_ICHIDAN_READING_JSON as unknown as Record<string, { romaji: string; gloss: string }>;
 
 // M2-BUG-11: negar TODOS os termos — "crer; acreditar" →
 // "não crer; não acreditar" (antes só o primeiro era negado).
@@ -279,14 +194,8 @@ function ichidanTables(display: string, stem: string): MorphTable[] {
 // Romaji e glosa dos compostos de する que aparecem no texto bíblico. O
 // paradigma NÃO pode usar as formas nuas (する/した/できる): num composto como
 // 愛する a leitura é aisuru e as glosas são de “amar”, não de “fazer/poder”.
-const SURU_PREFIX_ROMAJI: Record<string, string> = {
-  愛: 'ai',
-  創造: 'souzou',
-};
-const SURU_COMPOUND_GLOSS: Record<string, string> = {
-  愛する: 'amar',
-  創造する: 'criar',
-};
+const SURU_PREFIX_ROMAJI: Record<string, string> = SURU_PREFIX_ROMAJI_JSON as unknown as Record<string, string>;
+const SURU_COMPOUND_GLOSS: Record<string, string> = SURU_COMPOUND_GLOSS_JSON as unknown as Record<string, string>;
 
 const SURU_TABLES = (display: string): MorphTable[] => {
   const prefix = display === 'する' ? '' : display.slice(0, -2);
@@ -332,21 +241,7 @@ const SURU_TABLES = (display: string): MorphTable[] => {
   ];
 };
 
-const KURU_TABLES: MorphTable[] = [
-  table(
-    '来る (くる)',
-    ['categoria', 'forma'],
-    [
-      ['presente', '来る／くる'],
-      ['passado', '来た／きた'],
-      ['te-form', '来て／きて'],
-      ['negativo', '来ない／こない'],
-      ['polido', '来ます／きます'],
-    ],
-    '来る é o outro irregular (k-irregular).',
-    SEC_VERB,
-  ),
-];
+const KURU_TABLES: MorphTable[] = KURU_TABLES_JSON as unknown as MorphTable[];
 
 // Leitura e glosa dos adjetivos-i do texto bíblico. A tabela precisa trazer a
 // leitura em coluna própria: a romanização automática das células converte só
@@ -355,38 +250,10 @@ const KURU_TABLES: MorphTable[] = [
 const JA_ADJECTIVE_READING: Record<
   string,
   { romaji: string; gloss: string; neg: string; adv: string }
-> = {
-  美しい: {
-    romaji: 'utsukushii',
-    gloss: 'belo; formoso',
-    neg: 'não é belo; não é formoso',
-    adv: 'belamente; de forma formosa',
-  },
-  乏しい: {
-    romaji: 'toboshii',
-    gloss: 'pobre; necessitado',
-    neg: 'não é pobre; não é necessitado',
-    adv: 'pobremente; com necessidade',
-  },
-  良い: {
-    romaji: 'yoi',
-    gloss: 'bom; correto',
-    neg: 'não é bom; não é correto',
-    adv: 'bem; de forma correta',
-  },
-  かわいい: {
-    romaji: 'kawaii',
-    gloss: 'fofo; querido',
-    neg: 'não é fofo; não é querido',
-    adv: 'com carinho',
-  },
-  ない: {
-    romaji: 'nai',
-    gloss: 'não existe; sem',
-    neg: 'não há; está ausente',
-    adv: 'sem; não',
-  },
-};
+> = JA_ADJECTIVE_READING_JSON as unknown as Record<
+  string,
+  { romaji: string; gloss: string; neg: string; adv: string }
+>;
 
 function adjTables(display: string, stem: string): MorphTable[] {
   const isIi = display === 'いい';

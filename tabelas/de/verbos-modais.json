@@ -1,0 +1,9 @@
+{
+  "können": ["kann", "konnte", "gekonnt"],
+  "müssen": ["muss", "musste", "gemusst"],
+  "dürfen": ["darf", "durfte", "gedurft"],
+  "sollen": ["soll", "sollte", "gesollt"],
+  "wollen": ["will", "wollte", "gewollt"],
+  "mögen": ["mag", "mochte", "gemocht"],
+  "wissen": ["weiß", "wusste", "gewusst"]
+}

@@ -1,0 +1,14 @@
+{
+  "信": { "pt": "objeto direto / 於 (crer em)", "en": "direct object / 於 (believe in)" },
+  "愛": { "pt": "objeto direto (amar)", "en": "direct object (love)" },
+  "看": { "pt": "objeto direto / 見 (ver)", "en": "direct object / 見 (see)" },
+  "聽": { "pt": "objeto direto / 從 (ouvir / obedecer)", "en": "direct object / 從 (hear / obey)" },
+  "說": { "pt": "對 + pessoa (dizer a)", "en": "對 + person (say to)" },
+  "去": { "pt": "到 / 往 (ir para)", "en": "到 / 往 (go to)" },
+  "來": { "pt": "到 (vir a)", "en": "到 (come to)" },
+  "賜": { "pt": "給 + pessoa + objeto (conceder a)", "en": "給 + person + object (grant to)" },
+  "禱告": { "pt": "向 + pessoa (orar a)", "en": "向 + person (pray to)" },
+  "跟從": { "pt": "objeto direto (seguir)", "en": "direct object (follow)" },
+  "敬畏": { "pt": "objeto direto (temer / reverenciar)", "en": "direct object (fear / revere)" },
+  "知道": { "pt": "objeto direto / oração (saber)", "en": "direct object / clause (know)" }
+}

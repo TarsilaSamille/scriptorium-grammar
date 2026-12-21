@@ -5,6 +5,14 @@
 // tener, hacer, decir...). Substantivo: gênero + plural. Adjetivo: grau.
 // Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
+import SPANISH_KIND_LABEL_JSON from '../../../tabelas/es/rotulos.json';
+import ES_KNOWN_INF_JSON from '../../../tabelas/es/infinitivos.json';
+import IRREG_STEM_JSON from '../../../tabelas/es/verbos-radicais.json';
+import FULL_IRREG_JSON from '../../../tabelas/es/verbos-irregulares.json';
+import ES_SG_S_JSON from '../../../tabelas/es/singulares-em-s.json';
+import ES_NOUN_PL_JSON from '../../../tabelas/es/plurais.json';
+import ES_IRREG_SURFACE_JSON from '../../../tabelas/es/formas-verbais.json';
+import ES_CLIT_JSON from '../../../tabelas/es/cliticos.json';
 import { indexLookup, lazyLemmaIndex, lemmaOfForm } from '../fullIndex';
 import { buildFullVerbTables } from '../fullVerbTables';
 import { stripTrailingClitics } from '../decliticize';
@@ -45,19 +53,13 @@ export interface SpanishAnalysis {
 
 export const wiktionaryUrlEs = (lemma: string): string => wiktionaryUrl(lemma, 'Spanish');
 
-export const SPANISH_KIND_LABEL: Record<SpanishKind, string> = {
-  verb: 'Verbo (conjugação regular)',
-  'verb-irregular': 'Verbo irregular',
-  noun: 'Substantivo',
-  adjective: 'Adjetivo',
-  unknown: '—',
-};
+export const SPANISH_KIND_LABEL: Record<SpanishKind, string> = SPANISH_KIND_LABEL_JSON as unknown as Record<SpanishKind, string>;
 
 
 
 // Infinitivos frequentes fora do grupo de irregulares, mas cujas formas
 // flexionadas aparecem no texto (cumpliese → cumplir).
-const ES_KNOWN_INF = new Set(['cumplir']);
+const ES_KNOWN_INF = new Set<string>(ES_KNOWN_INF_JSON);
 
 // Ditongação / fechamento vocálico: construído sistematicamente via `ES_STEM_CHANGE`
 // + exceções de pretérito forte.
@@ -77,189 +79,7 @@ interface IrregSpec {
   subjPres?: string[];
 }
 // -go no presente, -j- no pretérito, futuro com síncope
-const IRREG_STEM: Record<string, IrregSpec> = {
-  tener: {
-    presStem: 'tien',
-    pretStem: 'tuv',
-    futStem: 'tendr',
-    part: 'tenido',
-    gerund: 'teniendo',
-  },
-  venir: {
-    presStem: 'vien',
-    pretStem: 'vin',
-    futStem: 'vendr',
-    part: 'venido',
-    gerund: 'viniendo',
-  },
-  poner: {
-    presStem: 'pon',
-    pretStem: 'pus',
-    futStem: 'pondr',
-    part: 'puesto',
-    gerund: 'poniendo',
-    subjPres: ['ponga', 'pongas', 'ponga', 'pongamos', 'pongáis', 'pongan'],
-  },
-  salir: {
-    presStem: 'sal',
-    pretStem: 'sal',
-    futStem: 'saldr',
-    part: 'salido',
-    gerund: 'saliendo',
-    subjPres: ['salga', 'salgas', 'salga', 'salgamos', 'salgáis', 'salgan'],
-  },
-  hacer: {
-    presStem: 'hac',
-    pretStem: 'hic',
-    futStem: 'har',
-    part: 'hecho',
-    gerund: 'haciendo',
-    subjPres: ['haga', 'hagas', 'haga', 'hagamos', 'hagáis', 'hagan'],
-  },
-  decir: {
-    presStem: 'dic',
-    pretStem: 'dij',
-    futStem: 'dir',
-    part: 'dicho',
-    gerund: 'diciendo',
-    subjPres: ['diga', 'digas', 'diga', 'digamos', 'digáis', 'digan'],
-  },
-  saber: {
-    presStem: 'sab',
-    pretStem: 'sup',
-    futStem: 'sabr',
-    part: 'sabido',
-    gerund: 'sabiendo',
-    subjPres: ['sepa', 'sepas', 'sepa', 'sepamos', 'sepáis', 'sepan'],
-  },
-  poder: { presStem: 'pued', pretStem: 'pud', futStem: 'podr', part: 'podido', gerund: 'pudiendo' },
-  querer: {
-    presStem: 'quier',
-    pretStem: 'quis',
-    futStem: 'querr',
-    part: 'querido',
-    gerund: 'queriendo',
-  },
-  andar: {
-    presStem: 'and',
-    pretStem: 'anduv',
-    futStem: 'andar',
-    part: 'andado',
-    gerund: 'andando',
-  },
-  estar: {
-    presStem: 'est',
-    pretStem: 'estuv',
-    futStem: 'estar',
-    part: 'estado',
-    gerund: 'estando',
-  },
-  dar: { presStem: 'd', pretStem: 'di', futStem: 'dar', part: 'dado', gerund: 'dando' },
-  oír: { presStem: 'oy', pretStem: 'oy', futStem: 'oír', part: 'oído', gerund: 'oyendo' },
-  traer: {
-    presStem: 'tra',
-    pretStem: 'traj',
-    futStem: 'traer',
-    part: 'traído',
-    gerund: 'trayendo',
-    subjPres: ['traiga', 'traigas', 'traiga', 'traigamos', 'traigáis', 'traigan'],
-  },
-  caer: {
-    presStem: 'ca',
-    pretStem: 'cay',
-    futStem: 'caer',
-    part: 'caído',
-    gerund: 'cayendo',
-    subjPres: ['caiga', 'caigas', 'caiga', 'caigamos', 'caigáis', 'caigan'],
-  },
-  huir: {
-    presStem: 'huy',
-    pretStem: 'huy',
-    futStem: 'huir',
-    part: 'huido',
-    gerund: 'huyendo',
-    subjPres: ['huya', 'huyas', 'huya', 'huyamos', 'huyáis', 'huyan'],
-  },
-  // Verbos em -cer/-cir e ditongantes frequentes (alternância -zco tratada por applyEsOrtho)
-  prevalecer: {
-    presStem: 'prevalec',
-    pretStem: 'prevalec',
-    futStem: 'prevalecer',
-    part: 'prevalecido',
-    gerund: 'prevaleciendo',
-  },
-  resplandecer: {
-    presStem: 'resplandec',
-    pretStem: 'resplandec',
-    futStem: 'resplandecer',
-    part: 'resplandecido',
-    gerund: 'resplandeciendo',
-  },
-  convertir: {
-    presStem: 'conviert',
-    pretStem: 'convirt',
-    futStem: 'convertir',
-    part: 'convertido',
-    gerund: 'convirtiendo',
-    subjPres: ['convierta', 'conviertas', 'convierta', 'convirtamos', 'convirtáis', 'conviertan'],
-  },
-  vencer: {
-    presStem: 'venc',
-    pretStem: 'venc',
-    futStem: 'vencer',
-    part: 'vencido',
-    gerund: 'venciendo',
-  },
-  nacer: {
-    presStem: 'nac',
-    pretStem: 'nac',
-    futStem: 'nacer',
-    part: 'nacido',
-    gerund: 'naciendo',
-  },
-  conocer: {
-    presStem: 'conoc',
-    pretStem: 'conoc',
-    futStem: 'conocer',
-    part: 'conocido',
-    gerund: 'conociendo',
-  },
-  agradecer: {
-    presStem: 'agradec',
-    pretStem: 'agradec',
-    futStem: 'agradecer',
-    part: 'agradecido',
-    gerund: 'agradeciendo',
-  },
-  merecer: {
-    presStem: 'merec',
-    pretStem: 'merec',
-    futStem: 'merecer',
-    part: 'merecido',
-    gerund: 'mereciendo',
-  },
-  ofrecer: {
-    presStem: 'ofrec',
-    pretStem: 'ofrec',
-    futStem: 'ofrecer',
-    part: 'ofrecido',
-    gerund: 'ofreciendo',
-  },
-  parecer: {
-    presStem: 'parec',
-    pretStem: 'parec',
-    futStem: 'parecer',
-    part: 'parecido',
-    gerund: 'pareciendo',
-  },
-  obedecer: {
-    presStem: 'obedec',
-    pretStem: 'obedec',
-    futStem: 'obedecer',
-    part: 'obedecido',
-    gerund: 'obedeciendo',
-  },
-};
+const IRREG_STEM: Record<string, IrregSpec> = IRREG_STEM_JSON as unknown as Record<string, IrregSpec>;
 
 function endings(conj: string) {
   if (conj === 'ar') {
@@ -504,89 +324,24 @@ const FULL_IRREG: Record<
     part: string;
     notes: string[];
   }
-> = {
-  ser: {
-    label: 'ser (essência)',
-    pres: ['soy', 'eres', 'es', 'somos', 'sois', 'son'],
-    pret: ['fui', 'fuiste', 'fue', 'fuimos', 'fuisteis', 'fueron'],
-    imp: ['era', 'eras', 'era', 'éramos', 'erais', 'eran'],
-    fut: ['seré', 'serás', 'será', 'seremos', 'seréis', 'serán'],
-    cond: ['sería', 'serías', 'sería', 'seríamos', 'seríais', 'serían'],
-    subj: ['sea', 'seas', 'sea', 'seamos', 'seáis', 'sean'],
-    impSubj: ['fuera', 'fueras', 'fuera', 'fuéramos', 'fuerais', 'fueran'],
-    impTu: 'sé',
-    impVos: 'sed',
-    ger: 'siendo',
-    part: 'sido',
-    notes: [
-      'Pretérito e subjuntivo -ra de ser e ir são idênticos (fui, fuera) — só o contexto distingue.',
-    ],
-  },
-  estar: {
-    label: 'estar (estado, localização)',
-    pres: ['estoy', 'estás', 'está', 'estamos', 'estáis', 'están'],
-    pret: ['estuve', 'estuviste', 'estuvo', 'estuvimos', 'estuvisteis', 'estuvieron'],
-    imp: ['estaba', 'estabas', 'estaba', 'estábamos', 'estabais', 'estaban'],
-    fut: ['estaré', 'estarás', 'estará', 'estaremos', 'estaréis', 'estarán'],
-    cond: ['estaría', 'estarías', 'estaría', 'estaríamos', 'estaríais', 'estarían'],
-    subj: ['esté', 'estés', 'esté', 'estemos', 'estéis', 'estén'],
-    impSubj: ['estuviera', 'estuvieras', 'estuviera', 'estuviéramos', 'estuvierais', 'estuvieran'],
-    impTu: 'está',
-    impVos: 'estad',
-    ger: 'estando',
-    part: 'estado',
-    notes: [],
-  },
-  ir: {
-    label: 'ir (movimento)',
-    pres: ['voy', 'vas', 'va', 'vamos', 'vais', 'van'],
-    pret: ['fui', 'fuiste', 'fue', 'fuimos', 'fuisteis', 'fueron'],
-    imp: ['iba', 'ibas', 'iba', 'íbamos', 'ibais', 'iban'],
-    fut: ['iré', 'irás', 'irá', 'iremos', 'iréis', 'irán'],
-    cond: ['iría', 'irías', 'iría', 'iríamos', 'iríais', 'irían'],
-    subj: ['vaya', 'vayas', 'vaya', 'vayamos', 'vayáis', 'vayan'],
-    impSubj: ['fuera', 'fueras', 'fuera', 'fuéramos', 'fuerais', 'fueran'],
-    impTu: 've',
-    impVos: 'id',
-    ger: 'yendo',
-    part: 'ido',
-    notes: ['Supletivo: voy (presente) / fui (pretérito, igual ao de ser).'],
-  },
-  haber: {
-    label: 'haber (auxiliar + existencial hay)',
-    pres: ['he', 'has', 'ha', 'hemos', 'habéis', 'han'],
-    pret: ['hube', 'hubiste', 'hubo', 'hubimos', 'hubisteis', 'hubieron'],
-    imp: ['había', 'habías', 'había', 'habíamos', 'habíais', 'habían'],
-    fut: ['habré', 'habrás', 'habrá', 'habremos', 'habréis', 'habrán'],
-    cond: ['habría', 'habrías', 'habría', 'habríamos', 'habríais', 'habrían'],
-    subj: ['haya', 'hayas', 'haya', 'hayamos', 'hayáis', 'hayan'],
-    impSubj: ['hubiera', 'hubieras', 'hubiera', 'hubiéramos', 'hubierais', 'hubieran'],
-    impTu: 'he',
-    impVos: 'habed',
-    ger: 'habiendo',
-    part: 'habido',
-    notes: [
-      'Auxiliar de todos os perfeitos (he amado). Existencial invariável: hay, había, hubo, habrá.',
-    ],
-  },
-  ver: {
-    label: 'ver (percepção visual)',
-    pres: ['veo', 'ves', 've', 'vemos', 'veis', 'ven'],
-    pret: ['vi', 'viste', 'vio', 'vimos', 'visteis', 'vieron'],
-    imp: ['veía', 'veías', 'veía', 'veíamos', 'veíais', 'veían'],
-    fut: ['veré', 'verás', 'verá', 'veremos', 'veréis', 'verán'],
-    cond: ['vería', 'verías', 'vería', 'veríamos', 'veríais', 'verían'],
-    subj: ['vea', 'veas', 'vea', 'veamos', 'veáis', 'vean'],
-    impSubj: ['viera', 'vieras', 'viera', 'viéramos', 'vierais', 'vieran'],
-    impTu: 've',
-    impVos: 'ved',
-    ger: 'viendo',
-    part: 'visto',
-    notes: [
-      'Mantém o -e- do radical em veo e no subjuntivo (vea); pretérito sem acento (vi, vio) e particípio irregular (visto).',
-    ],
-  },
-};
+> = FULL_IRREG_JSON as unknown as Record<
+  string,
+  {
+    label: string;
+    pres: string[];
+    pret: string[];
+    imp: string[];
+    fut: string[];
+    cond: string[];
+    subj: string[];
+    impSubj: string[];
+    impTu: string;
+    impVos: string;
+    ger: string;
+    part: string;
+    notes: string[];
+  }
+>;
 
 function fullIrregTables(display: string, s: (typeof FULL_IRREG)['ser']): MorphTable[] {
   return buildFullVerbTables({
@@ -691,17 +446,8 @@ function adjectiveTables(word: string): MorphTable[] {
   ];
 }
 
-const ES_SG_S = new Set([
-  'dios', 'caos', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'crisis', 'tesis',
-  'análisis', 'virus', 'jesús', 'jesus', 'moisés', 'país', 'mes', 'tos', 'gas', 'res', 'pues',
-  'después', 'antes', 'además', 'jamás', 'más', 'menos', 'atrás', 'tras', 'apenas',
-  'dos', 'tres', 'seis', 'nos', 'vos', 'les', 'los', 'las', 'mis', 'tus', 'sus', 'ellos',
-  'ellas', 'nosotros', 'vosotros', 'ustedes', 'todos', 'todas', 'éxtasis', 'génesis', 'tinieblas',
-]);
-const ES_NOUN_PL: Record<string, string> = {
-  leyes: 'ley', reyes: 'rey', bueyes: 'buey', jóvenes: 'joven', orígenes: 'origen',
-  imágenes: 'imagen', vírgenes: 'virgen', caracteres: 'carácter', regímenes: 'régimen',
-};
+const ES_SG_S = new Set<string>(ES_SG_S_JSON);
+const ES_NOUN_PL: Record<string, string> = ES_NOUN_PL_JSON as unknown as Record<string, string>;
 const ACUTE: Record<string, string> = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú' };
 
 /** Singular de um plural nominal espanhol, ou null. */
@@ -728,31 +474,7 @@ function esAdjectiveBase(word: string): string {
   return low;
 }
 
-const ES_IRREG_SURFACE: Record<string, string> = {
-  dijo: 'decir', dije: 'decir', dijeron: 'decir', dijiste: 'decir', dijimos: 'decir',
-  hizo: 'hacer', hice: 'hacer', hicieron: 'hacer', hiciste: 'hacer', hicimos: 'hacer',
-  vino: 'venir', vine: 'venir', vinieron: 'venir', viniste: 'venir', vinimos: 'venir',
-  tuvo: 'tener', tuve: 'tener', tuvieron: 'tener',
-  puso: 'poner', puse: 'poner', pusieron: 'poner',
-  pudo: 'poder', pude: 'poder', pudieron: 'poder',
-  pienso: 'pensar', piensa: 'pensar', piensan: 'pensar',
-  siento: 'sentir', siente: 'sentir', sienten: 'sentir',
-  pierdo: 'perder', pierde: 'perder', pierden: 'perder',
-  entiendo: 'entender', entiende: 'entender', entienden: 'entender',
-  vuelvo: 'volver', vuelve: 'volver', vuelven: 'volver',
-  encuentro: 'encontrar', encuentra: 'encontrar', encuentran: 'encontrar',
-  muero: 'morir', muere: 'morir', mueren: 'morir',
-  duermo: 'dormir', duerme: 'dormir', duermen: 'dormir',
-  pido: 'pedir', pide: 'pedir', piden: 'pedir',
-  sirvo: 'servir', sirve: 'servir', sirven: 'servir',
-  sigo: 'seguir', sigue: 'seguir', siguen: 'seguir',
-  quiso: 'querer', quise: 'querer', quisieron: 'querer',
-  supo: 'saber', supe: 'saber', supieron: 'saber',
-  trajo: 'traer', traje: 'traer', trajeron: 'traer',
-  dio: 'dar', di: 'dar', dieron: 'dar',
-  // GRAM-74: "hay" é a forma existencial de haber, não substantivo.
-  hay: 'haber', había: 'haber', hubo: 'haber', habrá: 'haber',
-};
+const ES_IRREG_SURFACE: Record<string, string> = ES_IRREG_SURFACE_JSON as unknown as Record<string, string>;
 
 export function analyzeSpanishWord(input: string, opts?: MorphAnalyzeOptions): SpanishAnalysis | null {
   const _esClean = (input || '').trim().toLowerCase();
@@ -1147,7 +869,7 @@ function analyzeSpanishWordImpl(
 }
 
 // ---- clíticos + índice forma→lema (irregulares: quiero→querer, dime→decir) ----
-const ES_CLIT = ['me', 'te', 'se', 'nos', 'os', 'le', 'les', 'lo', 'la', 'los', 'las'];
+const ES_CLIT = ES_CLIT_JSON as unknown as string[];
 
 function unstressEsAccented(s: string): string {
   return s

@@ -1,0 +1,4104 @@
+{
+  "ar/antes-de-verbo": { "descricao": "Palavras que anunciam um verbo", "origem": "contextDisambiguate.ts:VERB_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "ar/classes-corrigidas": {
+    "descricao": "Classe (UD) que vence a do dicionário. POS novo vai para o dicionário",
+    "origem": "resolve.ts:POS_CORRECTIONS",
+    "tipo": { "mapa": "texto" }
+  },
+  "ar/classes-fechadas": {
+    "descricao": "Tabelas de artigos, pronomes, preposições, conjunções e numerais",
+    "origem": "classTables/ar.ts:TABLES",
+    "tipo": {
+      "campos": {
+        "verb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "noun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adjective?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adverb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "pronoun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "preposition?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "particle?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "numeral?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "conjunction?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "article?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ar/classes-fechadas-membros": {
+    "descricao": "Palavras que pertencem a cada classe fechada",
+    "origem": "closedClassDetect.ts:MEMBROS",
+    "tipo": {
+      "campos": {
+        "article?": { "conjunto": "texto" },
+        "pronoun?": { "conjunto": "texto" },
+        "preposition?": { "conjunto": "texto" },
+        "conjunction?": { "conjunto": "texto" },
+        "particle?": { "conjunto": "texto" },
+        "numeral?": { "conjunto": "texto" }
+      }
+    }
+  },
+  "ar/exemplos": {
+    "descricao": "Lema de exemplo de cada classe aberta",
+    "origem": "classTables/index.ts:OPEN_EXAMPLES",
+    "tipo": {
+      "campos": {
+        "verb?": "texto",
+        "noun?": "texto",
+        "adjective?": "texto",
+        "adverb?": "texto",
+        "pronoun?": "texto",
+        "preposition?": "texto",
+        "particle?": "texto",
+        "numeral?": "texto",
+        "conjunction?": "texto",
+        "article?": "texto"
+      }
+    }
+  },
+  "ar/glosas": {
+    "descricao": "Lema ou forma -> glosa",
+    "origem": "gloss/glossTable.ts:RAW",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "ar/glosas-prioritarias": {
+    "descricao": "Glosa que vence a do dicionário",
+    "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto", "es?": "texto", "id?": "texto" } } }
+  },
+  "ar/particulas": { "descricao": "Partículas e palavras invariáveis", "origem": "engines/ara.ts:PARTICLES", "tipo": { "lista": "texto" } },
+  "ar/plurais": { "descricao": "Plural quebrado -> singular", "origem": "engines/ara.ts:BROKEN_SINGULAR", "tipo": { "mapa": "texto" } },
+  "ar/prefixos-dicionario": { "descricao": "Prefixos removidos para achar o verbete", "origem": "dictCandidates.ts:ARABIC_PREFIXES", "tipo": { "lista": "texto" } },
+  "ar/procliticos": {
+    "descricao": "Proclíticos que o motor separa do início da palavra",
+    "origem": "engines/ara.ts:PROCLITICS",
+    "tipo": { "lista": "texto" }
+  },
+  "ar/regencia": {
+    "descricao": "Verbo ou preposição -> regência",
+    "origem": "government.ts:RAW_GOVERNMENT",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "ar/rotulos": {
+    "descricao": "Rótulo que a tela mostra para cada tipo de palavra do motor",
+    "origem": "engines/ara.ts:ARABIC_KIND_LABEL",
+    "tipo": {
+      "campos": {
+        "verb": "texto",
+        "verb-weak": "texto",
+        "verb-derived": "texto",
+        "noun": "texto",
+        "adjective": "texto",
+        "adverb": "texto",
+        "pronoun": "texto",
+        "preposition": "texto",
+        "particle": "texto",
+        "proper": "texto",
+        "unknown": "texto"
+      }
+    }
+  },
+  "ar/substantivos-fail": {
+    "descricao": "Palavras de forma فاعل que são substantivos",
+    "origem": "dictCandidates.ts:AR_NOMINAL_FA3IL",
+    "tipo": { "conjunto": "texto" }
+  },
+  "ar/verbos-concavos-ya": { "descricao": "Radicais de verbos côncavos com ي no presente", "origem": "engines/ara.ts:AJWAF_YA", "tipo": { "conjunto": "texto" } },
+  "comum/nomes-proprios": {
+    "descricao": "[formas, glosa pt, glosa en, nome exibido]",
+    "origem": "properNouns.ts:RAW_PROPER_NOUNS",
+    "tipo": { "lista": { "tupla": [{ "lista": "texto" }, "texto", "texto", "texto"] } }
+  },
+  "comum/traducao-en": { "descricao": "Texto de tabela em português -> inglês", "origem": "table-i18n.ts:EXACT", "tipo": { "mapa": "texto" } },
+  "comum/traducao-en-trechos": { "descricao": "Início de texto em português -> inglês", "origem": "table-i18n.ts:FRAG", "tipo": { "mapa": "texto" } },
+  "comum/traducao-es": { "descricao": "Texto de tabela em português -> espanhol", "origem": "table-i18n.ts:ES_EXACT", "tipo": { "mapa": "texto" } },
+  "de/adjetivos": { "descricao": "Adjetivos conhecidos", "origem": "engines/deu.ts:DE_ADJ_COMMON", "tipo": { "conjunto": "texto" } },
+  "de/antes-de-adjetivo": { "descricao": "Palavras que anunciam um adjetivo", "origem": "contextDisambiguate.ts:ADJ_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "de/antes-de-substantivo": { "descricao": "Palavras que anunciam um substantivo", "origem": "contextDisambiguate.ts:NOUN_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "de/antes-de-verbo": { "descricao": "Palavras que anunciam um verbo", "origem": "contextDisambiguate.ts:VERB_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "de/classe-por-palavra": {
+    "descricao": "Palavra invariável -> classe",
+    "origem": "engines/deu.ts:DE_CLOSED",
+    "tipo": {
+      "mapa": {
+        "um": [
+          "verb-weak",
+          "noun",
+          "adjective",
+          "adverb",
+          "pronoun",
+          "preposition",
+          "proper",
+          "unknown",
+          "verb-strong",
+          "verb-irregular",
+          "verb-modal",
+          "numeral",
+          "conjunction",
+          "article"
+        ]
+      }
+    }
+  },
+  "de/classes-corrigidas": {
+    "descricao": "Classe (UD) que vence a do dicionário. POS novo vai para o dicionário",
+    "origem": "resolve.ts:POS_CORRECTIONS",
+    "tipo": { "mapa": "texto" }
+  },
+  "de/classes-fechadas": {
+    "descricao": "Tabelas de artigos, pronomes, preposições, conjunções e numerais",
+    "origem": "classTables/de.ts:TABLES",
+    "tipo": {
+      "campos": {
+        "verb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "noun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adjective?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adverb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "pronoun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "preposition?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "particle?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "numeral?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "conjunction?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "article?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "de/classes-fechadas-membros": {
+    "descricao": "Palavras que pertencem a cada classe fechada",
+    "origem": "closedClassDetect.ts:MEMBROS",
+    "tipo": {
+      "campos": {
+        "article?": { "conjunto": "texto" },
+        "pronoun?": { "conjunto": "texto" },
+        "preposition?": { "conjunto": "texto" },
+        "conjunction?": { "conjunto": "texto" },
+        "particle?": { "conjunto": "texto" },
+        "numeral?": { "conjunto": "texto" }
+      }
+    }
+  },
+  "de/exemplos": {
+    "descricao": "Lema de exemplo de cada classe aberta",
+    "origem": "classTables/index.ts:OPEN_EXAMPLES",
+    "tipo": {
+      "campos": {
+        "verb?": "texto",
+        "noun?": "texto",
+        "adjective?": "texto",
+        "adverb?": "texto",
+        "pronoun?": "texto",
+        "preposition?": "texto",
+        "particle?": "texto",
+        "numeral?": "texto",
+        "conjunction?": "texto",
+        "article?": "texto"
+      }
+    }
+  },
+  "de/femininos-nis": { "descricao": "Substantivos femininos em -nis", "origem": "engines/deu.ts:DE_NIS_FEM", "tipo": { "conjunto": "texto" } },
+  "de/formas-verbais": { "descricao": "Forma do texto -> infinitivo", "origem": "engines/deu.ts:DE_SURFACE_LEMMA", "tipo": { "mapa": "texto" } },
+  "de/glosas": {
+    "descricao": "Lema ou forma -> glosa",
+    "origem": "gloss/glossTable.ts:RAW",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "de/glosas-motor": { "descricao": "Glosa em português do lema", "origem": "engines/deu.ts:DE_GLOSS", "tipo": { "mapa": "texto" } },
+  "de/konjunktiv2-radicais": {
+    "descricao": "Radical do pretérito -> radical do Konjunktiv II",
+    "origem": "engines/deu.ts:KONJ2_STEM_FIX",
+    "tipo": { "mapa": "texto" }
+  },
+  "de/masculinos-fracos": {
+    "descricao": "Masculinos da declinação fraca (n-Deklination)",
+    "origem": "engines/deu.ts:DE_WEAK_MASC",
+    "tipo": { "conjunto": "texto" }
+  },
+  "de/plurais": { "descricao": "Plural -> singular", "origem": "engines/deu.ts:DE_SG_OF_PL", "tipo": { "mapa": "texto" } },
+  "de/prefixos-inseparaveis": { "descricao": "Prefixos verbais inseparáveis", "origem": "engines/deu.ts:INSEPARABLE", "tipo": { "lista": "texto" } },
+  "de/prefixos-separaveis": { "descricao": "Prefixos verbais separáveis", "origem": "engines/deu.ts:SEPARABLE", "tipo": { "lista": "texto" } },
+  "de/regencia": {
+    "descricao": "Verbo ou preposição -> regência",
+    "origem": "government.ts:RAW_GOVERNMENT",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "de/rotulos": {
+    "descricao": "Rótulo que a tela mostra para cada tipo de palavra do motor",
+    "origem": "engines/deu.ts:GERMAN_KIND_LABEL",
+    "tipo": {
+      "campos": {
+        "verb-weak": "texto",
+        "noun": "texto",
+        "adjective": "texto",
+        "adverb": "texto",
+        "pronoun": "texto",
+        "preposition": "texto",
+        "proper": "texto",
+        "unknown": "texto",
+        "verb-strong": "texto",
+        "verb-irregular": "texto",
+        "verb-modal": "texto",
+        "numeral": "texto",
+        "conjunction": "texto",
+        "article": "texto"
+      }
+    }
+  },
+  "de/substantivos-isch": { "descricao": "Substantivos em -isch (não são adjetivos)", "origem": "engines/deu.ts:DE_NOUN_ISCH", "tipo": { "conjunto": "texto" } },
+  "de/verbos-fortes": {
+    "descricao": "Infinitivo -> [presente 3ª sg, pretérito, particípio, usa sein?]",
+    "origem": "engines/deu.ts:STRONG",
+    "tipo": { "mapa": { "tupla": ["texto", "texto", "texto", "booleano"] } }
+  },
+  "de/verbos-irregulares": {
+    "descricao": "Paradigma completo de verbos irregulares",
+    "origem": "engines/deu.ts:IRREGULARS",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "label": "texto",
+          "tables": {
+            "lista": {
+              "campos": {
+                "caption": "texto",
+                "head": { "lista": "texto" },
+                "rows": { "lista": { "lista": "texto" } },
+                "note?": "texto",
+                "section?": "texto",
+                "wordClass?": {
+                  "um": [
+                    "verb",
+                    "noun",
+                    "adjective",
+                    "adverb",
+                    "pronoun",
+                    "preposition",
+                    "particle",
+                    "proper",
+                    "numeral",
+                    "conjunction",
+                    "article"
+                  ]
+                }
+              }
+            }
+          },
+          "notes": { "lista": "texto" }
+        }
+      }
+    }
+  },
+  "de/verbos-mistos": {
+    "descricao": "Infinitivo -> [pretérito, particípio, konj. II]",
+    "origem": "engines/deu.ts:MIXED",
+    "tipo": { "mapa": { "tupla": ["texto", "texto", "texto"] } }
+  },
+  "de/verbos-modais": {
+    "descricao": "Modal -> [presente 3ª sg, pretérito, particípio]",
+    "origem": "engines/deu.ts:MODALS",
+    "tipo": { "mapa": { "tupla": ["texto", "texto", "texto"] } }
+  },
+  "en/adjetivos": { "descricao": "Adjetivos conhecidos", "origem": "engines/eng.ts:ADJECTIVES", "tipo": { "conjunto": "texto" } },
+  "en/adverbios": { "descricao": "Advérbios conhecidos", "origem": "engines/eng.ts:ADVERBS", "tipo": { "conjunto": "texto" } },
+  "en/antes-de-adjetivo": { "descricao": "Palavras que anunciam um adjetivo", "origem": "contextDisambiguate.ts:ADJ_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "en/antes-de-substantivo": { "descricao": "Palavras que anunciam um substantivo", "origem": "contextDisambiguate.ts:NOUN_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "en/antes-de-verbo": { "descricao": "Palavras que anunciam um verbo", "origem": "contextDisambiguate.ts:VERB_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "en/classes-corrigidas": {
+    "descricao": "Classe (UD) que vence a do dicionário. POS novo vai para o dicionário",
+    "origem": "resolve.ts:POS_CORRECTIONS",
+    "tipo": { "mapa": "texto" }
+  },
+  "en/classes-fechadas": {
+    "descricao": "Tabelas de artigos, pronomes, preposições, conjunções e numerais",
+    "origem": "classTables/en.ts:TABLES",
+    "tipo": {
+      "campos": {
+        "verb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "noun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adjective?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adverb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "pronoun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "preposition?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "particle?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "numeral?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "conjunction?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "article?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "en/classes-fechadas-membros": {
+    "descricao": "Palavras que pertencem a cada classe fechada",
+    "origem": "closedClassDetect.ts:MEMBROS",
+    "tipo": {
+      "campos": {
+        "article?": { "conjunto": "texto" },
+        "pronoun?": { "conjunto": "texto" },
+        "preposition?": { "conjunto": "texto" },
+        "conjunction?": { "conjunto": "texto" },
+        "particle?": { "conjunto": "texto" },
+        "numeral?": { "conjunto": "texto" }
+      }
+    }
+  },
+  "en/exemplos": {
+    "descricao": "Lema de exemplo de cada classe aberta",
+    "origem": "classTables/index.ts:OPEN_EXAMPLES",
+    "tipo": {
+      "campos": {
+        "verb?": "texto",
+        "noun?": "texto",
+        "adjective?": "texto",
+        "adverb?": "texto",
+        "pronoun?": "texto",
+        "preposition?": "texto",
+        "particle?": "texto",
+        "numeral?": "texto",
+        "conjunction?": "texto",
+        "article?": "texto"
+      }
+    }
+  },
+  "en/formas-verbais": { "descricao": "Forma do texto -> verbo base", "origem": "engines/eng.ts:IRREG_SURFACE_BASE", "tipo": { "mapa": "texto" } },
+  "en/glosas": {
+    "descricao": "Lema ou forma -> glosa",
+    "origem": "gloss/glossTable.ts:RAW",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "en/glosas-prioritarias": {
+    "descricao": "Glosa que vence a do dicionário",
+    "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto", "es?": "texto", "id?": "texto" } } }
+  },
+  "en/graus-irregulares": {
+    "descricao": "Comparativo/superlativo irregular -> adjetivo base",
+    "origem": "engines/eng.ts:EN_IRREG_DEGREE",
+    "tipo": { "mapa": "texto" }
+  },
+  "en/homografos": {
+    "descricao": "Leituras de homógrafos",
+    "origem": "morphologyLookup.ts:HOMOGRAPHS",
+    "tipo": {
+      "lista": {
+        "campos": {
+          "lemma": "texto",
+          "kindLabel": "texto",
+          "wordClass": { "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "numeral", "conjunction", "article"] }
+        }
+      }
+    }
+  },
+  "en/invariaveis-em-s": { "descricao": "Palavras em -s que não são plural", "origem": "engines/eng.ts:INVARIANT_FINAL_S", "tipo": { "conjunto": "texto" } },
+  "en/kjv-formas-eth": { "descricao": "Forma KJV em -eth -> verbo base", "origem": "engines/eng.ts:KJV_ETH", "tipo": { "mapa": "texto" } },
+  "en/kjv-formas-irregulares": { "descricao": "Forma KJV irregular -> verbo base", "origem": "engines/eng.ts:KJV_IRREGULAR", "tipo": { "mapa": "texto" } },
+  "en/kjv-pronomes": { "descricao": "Pronomes da KJV", "origem": "engines/eng.ts:KJV_PRONOUNS", "tipo": { "conjunto": "texto" } },
+  "en/phrasal-verbs": { "descricao": "Phrasal verb -> glosa", "origem": "engines/eng.ts:PHRASAL", "tipo": { "mapa": "texto" } },
+  "en/plurais": { "descricao": "Plural irregular -> singular", "origem": "engines/eng.ts:IRREG_PLURAL_TO_SINGULAR", "tipo": { "mapa": "texto" } },
+  "en/plurais-ves": { "descricao": "Plural em -ves -> singular", "origem": "engines/eng.ts:EN_VES_PLURALS", "tipo": { "mapa": "texto" } },
+  "en/regencia": {
+    "descricao": "Verbo ou preposição -> regência",
+    "origem": "government.ts:RAW_GOVERNMENT",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "en/roteador-adjetivos": { "descricao": "Adjetivos reconhecidos pelo roteador", "origem": "resolve.ts:ADJECTIVES", "tipo": { "conjunto": "texto" } },
+  "en/roteador-adverbios": { "descricao": "Advérbios reconhecidos pelo roteador", "origem": "resolve.ts:EN_ADVERBS", "tipo": { "conjunto": "texto" } },
+  "en/roteador-kjv-pronomes": { "descricao": "Pronomes KJV reconhecidos pelo roteador", "origem": "resolve.ts:KJV_PRONOUNS", "tipo": { "conjunto": "texto" } },
+  "en/roteador-kjv-verbos": { "descricao": "Verbos KJV reconhecidos pelo roteador", "origem": "resolve.ts:KJV_VERBS", "tipo": { "conjunto": "texto" } },
+  "en/roteador-modais": { "descricao": "Modais reconhecidos pelo roteador", "origem": "resolve.ts:MODALS", "tipo": { "conjunto": "texto" } },
+  "en/roteador-verbos-irregulares": {
+    "descricao": "Formas de verbos irregulares reconhecidas pelo roteador",
+    "origem": "resolve.ts:EN_IRREGULAR_VERBS",
+    "tipo": { "conjunto": "texto" }
+  },
+  "en/rotulos": {
+    "descricao": "Rótulo que a tela mostra para cada tipo de palavra do motor",
+    "origem": "engines/eng.ts:ENGLISH_KIND_LABEL",
+    "tipo": {
+      "campos": {
+        "verb": "texto",
+        "noun": "texto",
+        "adjective": "texto",
+        "adverb": "texto",
+        "pronoun": "texto",
+        "preposition": "texto",
+        "proper": "texto",
+        "unknown": "texto",
+        "verb-irregular": "texto",
+        "conjunction": "texto",
+        "modal": "texto"
+      }
+    }
+  },
+  "en/substantivo-ou-verbo": { "descricao": "Palavras que são substantivo e verbo", "origem": "engines/eng.ts:DUAL_NOUN_VERB", "tipo": { "conjunto": "texto" } },
+  "en/substantivos": { "descricao": "Substantivos conhecidos", "origem": "engines/eng.ts:KNOWN_NOUNS", "tipo": { "conjunto": "texto" } },
+  "en/verbos": { "descricao": "Verbos conhecidos (forma base)", "origem": "engines/eng.ts:BASE_VERBS", "tipo": { "conjunto": "texto" } },
+  "en/verbos-dobram-consoante": { "descricao": "Verbos que dobram a consoante final", "origem": "engines/eng.ts:STRESSED_FINAL_DOUBLE", "tipo": { "conjunto": "texto" } },
+  "en/verbos-irregulares": { "descricao": "Verbo -> [passado, particípio]", "origem": "engines/eng.ts:IRREG", "tipo": { "mapa": { "tupla": ["texto", "texto"] } } },
+  "en/verbos-modais": { "descricao": "Verbos modais", "origem": "engines/eng.ts:MODALS", "tipo": { "conjunto": "texto" } },
+  "es/antes-de-adjetivo": { "descricao": "Palavras que anunciam um adjetivo", "origem": "contextDisambiguate.ts:ADJ_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "es/antes-de-substantivo": { "descricao": "Palavras que anunciam um substantivo", "origem": "contextDisambiguate.ts:NOUN_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "es/antes-de-verbo": { "descricao": "Palavras que anunciam um verbo", "origem": "contextDisambiguate.ts:VERB_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "es/classes-corrigidas": {
+    "descricao": "Classe (UD) que vence a do dicionário. POS novo vai para o dicionário",
+    "origem": "resolve.ts:POS_CORRECTIONS",
+    "tipo": { "mapa": "texto" }
+  },
+  "es/classes-fechadas": {
+    "descricao": "Tabelas de artigos, pronomes, preposições, conjunções e numerais",
+    "origem": "classTables/es.ts:TABLES",
+    "tipo": {
+      "campos": {
+        "verb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "noun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adjective?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adverb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "pronoun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "preposition?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "particle?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "numeral?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "conjunction?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "article?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "es/classes-fechadas-membros": {
+    "descricao": "Palavras que pertencem a cada classe fechada",
+    "origem": "closedClassDetect.ts:MEMBROS",
+    "tipo": {
+      "campos": {
+        "article?": { "conjunto": "texto" },
+        "pronoun?": { "conjunto": "texto" },
+        "preposition?": { "conjunto": "texto" },
+        "conjunction?": { "conjunto": "texto" },
+        "particle?": { "conjunto": "texto" },
+        "numeral?": { "conjunto": "texto" }
+      }
+    }
+  },
+  "es/cliticos": { "descricao": "Pronomes clíticos", "origem": "engines/spa.ts:ES_CLIT", "tipo": { "lista": "texto" } },
+  "es/exemplos": {
+    "descricao": "Lema de exemplo de cada classe aberta",
+    "origem": "classTables/index.ts:OPEN_EXAMPLES",
+    "tipo": {
+      "campos": {
+        "verb?": "texto",
+        "noun?": "texto",
+        "adjective?": "texto",
+        "adverb?": "texto",
+        "pronoun?": "texto",
+        "preposition?": "texto",
+        "particle?": "texto",
+        "numeral?": "texto",
+        "conjunction?": "texto",
+        "article?": "texto"
+      }
+    }
+  },
+  "es/formas-verbais": { "descricao": "Forma do texto -> infinitivo", "origem": "engines/spa.ts:ES_IRREG_SURFACE", "tipo": { "mapa": "texto" } },
+  "es/glosas": {
+    "descricao": "Lema ou forma -> glosa",
+    "origem": "gloss/glossTable.ts:RAW",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "es/glosas-prioritarias": {
+    "descricao": "Glosa que vence a do dicionário",
+    "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto", "es?": "texto", "id?": "texto" } } }
+  },
+  "es/homografos": {
+    "descricao": "Leituras de homógrafos",
+    "origem": "morphologyLookup.ts:HOMOGRAPHS",
+    "tipo": {
+      "lista": {
+        "campos": {
+          "lemma": "texto",
+          "kindLabel": "texto",
+          "wordClass": { "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "numeral", "conjunction", "article"] }
+        }
+      }
+    }
+  },
+  "es/infinitivos": { "descricao": "Infinitivos conhecidos", "origem": "engines/spa.ts:ES_KNOWN_INF", "tipo": { "conjunto": "texto" } },
+  "es/plurais": { "descricao": "Plural -> singular", "origem": "engines/spa.ts:ES_NOUN_PL", "tipo": { "mapa": "texto" } },
+  "es/regencia": {
+    "descricao": "Verbo ou preposição -> regência",
+    "origem": "government.ts:RAW_GOVERNMENT",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "es/roteador-adjetivos": { "descricao": "Adjetivos reconhecidos pelo roteador", "origem": "resolve.ts:ES_ADJECTIVES", "tipo": { "conjunto": "texto" } },
+  "es/roteador-adverbios": { "descricao": "Advérbios reconhecidos pelo roteador", "origem": "resolve.ts:ES_ADVERBS", "tipo": { "conjunto": "texto" } },
+  "es/roteador-cliticos": { "descricao": "Clíticos reconhecidos pelo roteador", "origem": "resolve.ts:ES_CLITICS", "tipo": { "conjunto": "texto" } },
+  "es/roteador-contracoes": { "descricao": "Contrações reconhecidas pelo roteador", "origem": "resolve.ts:ES_CONTRACTIONS", "tipo": { "conjunto": "texto" } },
+  "es/roteador-substantivos": { "descricao": "Substantivos reconhecidos pelo roteador", "origem": "resolve.ts:ES_FIXED_NOUNS", "tipo": { "conjunto": "texto" } },
+  "es/rotulos": {
+    "descricao": "Rótulo que a tela mostra para cada tipo de palavra do motor",
+    "origem": "engines/spa.ts:SPANISH_KIND_LABEL",
+    "tipo": { "campos": { "verb": "texto", "noun": "texto", "adjective": "texto", "unknown": "texto", "verb-irregular": "texto" } }
+  },
+  "es/singulares-em-s": { "descricao": "Singulares em -s (não são plurais)", "origem": "engines/spa.ts:ES_SG_S", "tipo": { "conjunto": "texto" } },
+  "es/verbos-alternancia": {
+    "descricao": "Infinitivo -> alternância vocálica",
+    "origem": "engines/spaMorphRules.ts:ES_STEM_CHANGE",
+    "tipo": { "mapa": { "um": ["e>ie", "o>ue", "e>i", "e>ie/i", "o>ue/u", "u>ue"] } }
+  },
+  "es/verbos-irregulares": {
+    "descricao": "Paradigma completo de verbos irregulares",
+    "origem": "engines/spa.ts:FULL_IRREG",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "label": "texto",
+          "pres": { "lista": "texto" },
+          "pret": { "lista": "texto" },
+          "imp": { "lista": "texto" },
+          "fut": { "lista": "texto" },
+          "cond": { "lista": "texto" },
+          "subj": { "lista": "texto" },
+          "impSubj": { "lista": "texto" },
+          "impTu": "texto",
+          "impVos": "texto",
+          "ger": "texto",
+          "part": "texto",
+          "notes": { "lista": "texto" }
+        }
+      }
+    }
+  },
+  "es/verbos-radicais": {
+    "descricao": "Radicais e formas de verbos semi-irregulares",
+    "origem": "engines/spa.ts:IRREG_STEM",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "presStem": "texto",
+          "pretStem": "texto",
+          "futStem": "texto",
+          "part": "texto",
+          "gerund": "texto",
+          "subjPres?": { "lista": "texto" }
+        }
+      }
+    }
+  },
+  "es/verbos-sem-zco": { "descricao": "Verbos em -cer/-cir sem -zc-", "origem": "engines/spaMorphRules.ts:C_ZCO_EXCLUDED", "tipo": { "conjunto": "texto" } },
+  "fr/antes-de-adjetivo": { "descricao": "Palavras que anunciam um adjetivo", "origem": "contextDisambiguate.ts:ADJ_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "fr/antes-de-substantivo": { "descricao": "Palavras que anunciam um substantivo", "origem": "contextDisambiguate.ts:NOUN_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "fr/antes-de-verbo": { "descricao": "Palavras que anunciam um verbo", "origem": "contextDisambiguate.ts:VERB_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "fr/classes-corrigidas": {
+    "descricao": "Classe (UD) que vence a do dicionário. POS novo vai para o dicionário",
+    "origem": "resolve.ts:POS_CORRECTIONS",
+    "tipo": { "mapa": "texto" }
+  },
+  "fr/classes-fechadas": {
+    "descricao": "Tabelas de artigos, pronomes, preposições, conjunções e numerais",
+    "origem": "classTables/fr.ts:TABLES",
+    "tipo": {
+      "campos": {
+        "verb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "noun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adjective?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adverb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "pronoun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "preposition?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "particle?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "numeral?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "conjunction?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "article?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "fr/classes-fechadas-membros": {
+    "descricao": "Palavras que pertencem a cada classe fechada",
+    "origem": "closedClassDetect.ts:MEMBROS",
+    "tipo": {
+      "campos": {
+        "article?": { "conjunto": "texto" },
+        "pronoun?": { "conjunto": "texto" },
+        "preposition?": { "conjunto": "texto" },
+        "conjunction?": { "conjunto": "texto" },
+        "particle?": { "conjunto": "texto" },
+        "numeral?": { "conjunto": "texto" }
+      }
+    }
+  },
+  "fr/cliticos": { "descricao": "Pronomes clíticos", "origem": "engines/fra.ts:FR_CLIT", "tipo": { "conjunto": "texto" } },
+  "fr/exemplos": {
+    "descricao": "Lema de exemplo de cada classe aberta",
+    "origem": "classTables/index.ts:OPEN_EXAMPLES",
+    "tipo": {
+      "campos": {
+        "verb?": "texto",
+        "noun?": "texto",
+        "adjective?": "texto",
+        "adverb?": "texto",
+        "pronoun?": "texto",
+        "preposition?": "texto",
+        "particle?": "texto",
+        "numeral?": "texto",
+        "conjunction?": "texto",
+        "article?": "texto"
+      }
+    }
+  },
+  "fr/formas-verbais": { "descricao": "Forma do texto -> infinitivo", "origem": "engines/fra.ts:FR_IRREG_SURFACE", "tipo": { "mapa": "texto" } },
+  "fr/glosas": {
+    "descricao": "Lema ou forma -> glosa",
+    "origem": "gloss/glossTable.ts:RAW",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "fr/glosas-prioritarias": {
+    "descricao": "Glosa que vence a do dicionário",
+    "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto", "es?": "texto", "id?": "texto" } } }
+  },
+  "fr/homografos": {
+    "descricao": "Leituras de homógrafos",
+    "origem": "morphologyLookup.ts:HOMOGRAPHS",
+    "tipo": {
+      "lista": {
+        "campos": {
+          "lemma": "texto",
+          "kindLabel": "texto",
+          "wordClass": { "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "numeral", "conjunction", "article"] }
+        }
+      }
+    }
+  },
+  "fr/plurais": { "descricao": "Plural irregular -> singular", "origem": "engines/fra.ts:FR_PL_IRREG", "tipo": { "mapa": "texto" } },
+  "fr/regencia": {
+    "descricao": "Verbo ou preposição -> regência",
+    "origem": "government.ts:RAW_GOVERNMENT",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "fr/rotulos": {
+    "descricao": "Rótulo que a tela mostra para cada tipo de palavra do motor",
+    "origem": "engines/fra.ts:FRENCH_KIND_LABEL",
+    "tipo": {
+      "campos": {
+        "verb": "texto",
+        "noun": "texto",
+        "adjective": "texto",
+        "adverb": "texto",
+        "pronoun": "texto",
+        "preposition": "texto",
+        "unknown": "texto",
+        "verb-irregular": "texto",
+        "conjunction": "texto"
+      }
+    }
+  },
+  "fr/singulares-em-s": { "descricao": "Singulares em -s/-x/-z (não são plurais)", "origem": "engines/fra.ts:FR_SG_S", "tipo": { "conjunto": "texto" } },
+  "fr/verbos-com-etre": { "descricao": "Verbos que usam être no passé composé", "origem": "engines/fra.ts:ETRE_VERBS", "tipo": { "conjunto": "texto" } },
+  "fr/verbos-dobram-consoante": { "descricao": "Verbos em -er que dobram a consoante", "origem": "engines/fra.ts:FR_DOUBLE_ER", "tipo": { "conjunto": "texto" } },
+  "fr/verbos-irregulares": {
+    "descricao": "Paradigma completo de verbos irregulares",
+    "origem": "engines/fra.ts:FULL",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "label": "texto",
+          "pres": { "lista": "texto" },
+          "imp": { "lista": "texto" },
+          "pret": { "lista": "texto" },
+          "fut": { "lista": "texto" },
+          "cond": { "lista": "texto" },
+          "subj": { "lista": "texto" },
+          "impSubj": { "lista": "texto" },
+          "imperative": { "lista": "texto" },
+          "inf": "texto",
+          "ger": "texto",
+          "part": "texto",
+          "notes": { "lista": "texto" }
+        }
+      }
+    }
+  },
+  "fr/verbos-radicais": {
+    "descricao": "Radicais e formas de verbos semi-irregulares",
+    "origem": "engines/fra.ts:STEM",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "pres": { "lista": "texto" },
+          "impStem": "texto",
+          "pretStem": "texto",
+          "futStem": "texto",
+          "subjStem?": "texto",
+          "part": "texto",
+          "ger?": "texto",
+          "pretType?": { "um": ["i", "u", "in"] },
+          "subjAll?": "booleano",
+          "imperative?": { "lista": "texto" }
+        }
+      }
+    }
+  },
+  "grc/antes-de-substantivo": { "descricao": "Palavras que anunciam um substantivo", "origem": "contextDisambiguate.ts:NOUN_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "grc/antes-de-verbo": { "descricao": "Palavras que anunciam um verbo", "origem": "contextDisambiguate.ts:VERB_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "grc/classes-corrigidas": {
+    "descricao": "Classe (UD) que vence a do dicionário. POS novo vai para o dicionário",
+    "origem": "resolve.ts:POS_CORRECTIONS",
+    "tipo": { "mapa": "texto" }
+  },
+  "grc/classes-fechadas": {
+    "descricao": "Tabelas de artigos, pronomes, preposições, conjunções e numerais",
+    "origem": "classTables/grcTables.ts:TABLES",
+    "tipo": {
+      "campos": {
+        "verb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "noun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adjective?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adverb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "pronoun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "preposition?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "particle?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "numeral?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "conjunction?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "article?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "grc/classes-fechadas-membros": {
+    "descricao": "Palavras que pertencem a cada classe fechada",
+    "origem": "closedClassDetect.ts:MEMBROS",
+    "tipo": {
+      "campos": {
+        "article?": { "conjunto": "texto" },
+        "pronoun?": { "conjunto": "texto" },
+        "preposition?": { "conjunto": "texto" },
+        "conjunction?": { "conjunto": "texto" },
+        "particle?": { "conjunto": "texto" },
+        "numeral?": { "conjunto": "texto" }
+      }
+    }
+  },
+  "grc/exemplos": {
+    "descricao": "Lema de exemplo de cada classe aberta",
+    "origem": "classTables/index.ts:OPEN_EXAMPLES",
+    "tipo": {
+      "campos": {
+        "verb?": "texto",
+        "noun?": "texto",
+        "adjective?": "texto",
+        "adverb?": "texto",
+        "pronoun?": "texto",
+        "preposition?": "texto",
+        "particle?": "texto",
+        "numeral?": "texto",
+        "conjunction?": "texto",
+        "article?": "texto"
+      }
+    }
+  },
+  "grc/formas-lemas": { "descricao": "Forma do texto (sem acento) -> lema", "origem": "engines/grc.ts:GRC_SURFACE_LEMMA", "tipo": { "mapa": "texto" } },
+  "grc/glosas": {
+    "descricao": "Lema ou forma -> glosa",
+    "origem": "gloss/glossTable.ts:RAW",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "grc/glosas-prioritarias": {
+    "descricao": "Glosa que vence a do dicionário",
+    "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto", "es?": "texto", "id?": "texto" } } }
+  },
+  "grc/lexico-extra": {
+    "descricao": "Verbetes extras do motor",
+    "origem": "engines/grc.ts:GRC_EXTRA_LEX",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "kind": {
+            "um": [
+              "noun",
+              "adjective",
+              "adverb",
+              "pronoun",
+              "preposition",
+              "proper",
+              "unknown",
+              "verb-irregular",
+              "conjunction",
+              "article",
+              "verb-regular",
+              "verb-contract",
+              "verb-deponent"
+            ]
+          },
+          "lemma": "texto",
+          "note": "texto",
+          "gloss": "texto"
+        }
+      }
+    }
+  },
+  "grc/neutros-em-s": { "descricao": "Neutros da 3ª declinação em -ος", "origem": "engines/grc.ts:GRC_NEUTER_S_STEMS", "tipo": { "conjunto": "texto" } },
+  "grc/nomes-indeclinaveis": {
+    "descricao": "Nomes próprios indeclináveis",
+    "origem": "engines/grc.ts:INDECLINABLE",
+    "tipo": { "mapa": { "campos": { "gloss": "texto", "heb?": "texto" } } }
+  },
+  "grc/nomes-neutros-plurais": {
+    "descricao": "Nomes próprios neutros plurais",
+    "origem": "engines/grc.ts:NEUTER_PL_PROPER",
+    "tipo": { "mapa": { "campos": { "gloss": "texto", "gen": "texto", "dat": "texto" } } }
+  },
+  "grc/partes-principais": {
+    "descricao": "Partes principais dos verbos",
+    "origem": "engines/grcPrincipalParts.ts:GRC_PRINCIPAL_PARTS",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "fut": "texto",
+          "futDeponent?": "booleano",
+          "aor": "texto",
+          "aorKind": { "um": ["1st", "2nd", "root-eta", "root-omega", "deponent-2nd"] },
+          "aorPart": "texto",
+          "perf?": "texto",
+          "perfMp?": "booleano",
+          "aorPass?": "texto",
+          "futPass?": "texto",
+          "impf?": "texto",
+          "presDeponent?": "booleano",
+          "note": "texto"
+        }
+      }
+    }
+  },
+  "grc/preverbios": {
+    "descricao": "Prevérbios e suas variantes",
+    "origem": "engines/grcPrincipalParts.ts:PREVERB_RULES",
+    "tipo": {
+      "lista": { "campos": { "forms": { "lista": "texto" }, "canonical": "texto", "beforeVowel": "texto", "elidesFinalVowel": "booleano" } }
+    }
+  },
+  "grc/preverbios-busca": { "descricao": "Prevérbios tirados na busca", "origem": "morphologyLookup.ts:GRC_PREVERBS", "tipo": { "lista": "texto" } },
+  "grc/radicais-nao-compostos": {
+    "descricao": "Radicais que parecem compostos e não são",
+    "origem": "engines/grcPrincipalParts.ts:NON_COMPOUND_STEMS",
+    "tipo": { "conjunto": "texto" }
+  },
+  "grc/regencia": {
+    "descricao": "Verbo ou preposição -> regência",
+    "origem": "government.ts:RAW_GOVERNMENT",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "grc/roteador-substantivos": {
+    "descricao": "Substantivos que não abrem paradigma de adjetivo",
+    "origem": "resolve.ts:GRC_PURE_NOUNS",
+    "tipo": { "conjunto": "texto" }
+  },
+  "grc/rotulos": {
+    "descricao": "Rótulo que a tela mostra para cada tipo de palavra do motor",
+    "origem": "engines/grc.ts:GREEK_KIND_LABEL",
+    "tipo": {
+      "campos": {
+        "noun": "texto",
+        "adjective": "texto",
+        "adverb": "texto",
+        "pronoun": "texto",
+        "preposition": "texto",
+        "proper": "texto",
+        "unknown": "texto",
+        "verb-irregular": "texto",
+        "conjunction": "texto",
+        "article": "texto",
+        "verb-regular": "texto",
+        "verb-contract": "texto",
+        "verb-deponent": "texto"
+      }
+    }
+  },
+  "grc/verbos-contratos": {
+    "descricao": "Terminações dos verbos contratos em α/ε/ο",
+    "origem": "engines/grc.ts:CONTRACT_TABLES",
+    "tipo": {
+      "campos": {
+        "α": {
+          "campos": {
+            "presIndAct": { "lista": "texto" },
+            "presIndMp": { "lista": "texto" },
+            "impfIndAct": { "lista": "texto" },
+            "impfIndMp": { "lista": "texto" },
+            "subjAct": { "lista": "texto" },
+            "subjMp": { "lista": "texto" },
+            "optAct": { "lista": "texto" },
+            "optMp": { "lista": "texto" },
+            "imperAct": { "tupla": ["texto", "texto", "texto", "texto"] },
+            "imperMp": { "tupla": ["texto", "texto", "texto", "texto"] },
+            "infAct": "texto",
+            "infMp": "texto",
+            "partAct": "texto",
+            "partMp": "texto"
+          }
+        },
+        "ε": {
+          "campos": {
+            "presIndAct": { "lista": "texto" },
+            "presIndMp": { "lista": "texto" },
+            "impfIndAct": { "lista": "texto" },
+            "impfIndMp": { "lista": "texto" },
+            "subjAct": { "lista": "texto" },
+            "subjMp": { "lista": "texto" },
+            "optAct": { "lista": "texto" },
+            "optMp": { "lista": "texto" },
+            "imperAct": { "tupla": ["texto", "texto", "texto", "texto"] },
+            "imperMp": { "tupla": ["texto", "texto", "texto", "texto"] },
+            "infAct": "texto",
+            "infMp": "texto",
+            "partAct": "texto",
+            "partMp": "texto"
+          }
+        },
+        "ο": {
+          "campos": {
+            "presIndAct": { "lista": "texto" },
+            "presIndMp": { "lista": "texto" },
+            "impfIndAct": { "lista": "texto" },
+            "impfIndMp": { "lista": "texto" },
+            "subjAct": { "lista": "texto" },
+            "subjMp": { "lista": "texto" },
+            "optAct": { "lista": "texto" },
+            "optMp": { "lista": "texto" },
+            "imperAct": { "tupla": ["texto", "texto", "texto", "texto"] },
+            "imperMp": { "tupla": ["texto", "texto", "texto", "texto"] },
+            "infAct": "texto",
+            "infMp": "texto",
+            "partAct": "texto",
+            "partMp": "texto"
+          }
+        }
+      }
+    }
+  },
+  "grc/verbos-depoentes": { "descricao": "Verbos depoentes", "origem": "morphologyLookup.ts:KNOWN_GRC_DEPONENTS", "tipo": { "conjunto": "texto" } },
+  "grc/verbos-indexados": { "descricao": "Verbos indexados para a busca forma -> lema", "origem": "engines/grc.ts:GRC_INDEXED_VERBS", "tipo": { "lista": "texto" } },
+  "grc/verbos-irregulares": {
+    "descricao": "Paradigma completo de verbos irregulares",
+    "origem": "engines/grc.ts:IRREGULARS",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "label": "texto",
+          "tables": {
+            "lista": {
+              "campos": {
+                "caption": "texto",
+                "head": { "lista": "texto" },
+                "rows": { "lista": { "lista": "texto" } },
+                "note?": "texto",
+                "section?": "texto",
+                "wordClass?": {
+                  "um": [
+                    "verb",
+                    "noun",
+                    "adjective",
+                    "adverb",
+                    "pronoun",
+                    "preposition",
+                    "particle",
+                    "proper",
+                    "numeral",
+                    "conjunction",
+                    "article"
+                  ]
+                }
+              }
+            }
+          },
+          "notes": { "lista": "texto" }
+        }
+      }
+    }
+  },
+  "heb/antes-de-verbo": { "descricao": "Palavras que anunciam um verbo", "origem": "contextDisambiguate.ts:VERB_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "heb/aramaico-demonstrativos": { "descricao": "Demonstrativos aramaicos", "origem": "engines/heb.ts:ARC_DEMONSTRATIVE_FORMS", "tipo": { "conjunto": "texto" } },
+  "heb/classes-corrigidas": {
+    "descricao": "Classe (UD) que vence a do dicionário. POS novo vai para o dicionário",
+    "origem": "resolve.ts:POS_CORRECTIONS",
+    "tipo": { "mapa": "texto" }
+  },
+  "heb/classes-fechadas": {
+    "descricao": "Tabelas de artigos, pronomes, preposições, conjunções e numerais",
+    "origem": "classTables/hebTables.ts:TABLES",
+    "tipo": {
+      "campos": {
+        "verb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "noun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adjective?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adverb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "pronoun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "preposition?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "particle?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "numeral?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "conjunction?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "article?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "heb/classes-fechadas-membros": {
+    "descricao": "Palavras que pertencem a cada classe fechada",
+    "origem": "closedClassDetect.ts:MEMBROS",
+    "tipo": {
+      "campos": {
+        "article?": { "conjunto": "texto" },
+        "pronoun?": { "conjunto": "texto" },
+        "preposition?": { "conjunto": "texto" },
+        "conjunction?": { "conjunto": "texto" },
+        "particle?": { "conjunto": "texto" },
+        "numeral?": { "conjunto": "texto" }
+      }
+    }
+  },
+  "heb/exemplos": {
+    "descricao": "Lema de exemplo de cada classe aberta",
+    "origem": "classTables/index.ts:OPEN_EXAMPLES",
+    "tipo": {
+      "campos": {
+        "verb?": "texto",
+        "noun?": "texto",
+        "adjective?": "texto",
+        "adverb?": "texto",
+        "pronoun?": "texto",
+        "preposition?": "texto",
+        "particle?": "texto",
+        "numeral?": "texto",
+        "conjunction?": "texto",
+        "article?": "texto"
+      }
+    }
+  },
+  "heb/glosas": {
+    "descricao": "Lema ou forma -> glosa",
+    "origem": "gloss/glossTable.ts:RAW",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "heb/glosas-prioritarias": {
+    "descricao": "Glosa que vence a do dicionário",
+    "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto", "es?": "texto", "id?": "texto" } } }
+  },
+  "heb/nomes-proprios": {
+    "descricao": "Nomes próprios",
+    "origem": "engines/heb-noun.ts:HEBREW_PROPER",
+    "tipo": { "mapa": { "campos": { "v": "texto", "g": { "um": ["m", "f"] }, "gloss": "texto", "note?": "texto", "root?": "texto" } } }
+  },
+  "heb/particulas": { "descricao": "Partícula -> explicação", "origem": "engines/heb-noun.ts:PARTICLES", "tipo": { "mapa": "texto" } },
+  "heb/prefixos": { "descricao": "Prefixos que o motor separa", "origem": "engines/heb.ts:PREFIXES", "tipo": { "lista": "texto" } },
+  "heb/prefixos-dicionario": { "descricao": "Prefixos removidos para achar o verbete", "origem": "dictCandidates.ts:HEBREW_PREFIXES", "tipo": { "lista": "texto" } },
+  "heb/qal-tema-a": { "descricao": "Raízes com vogal a no imperfeito qal", "origem": "engines/heb.ts:QAL_A_THEME", "tipo": { "conjunto": "texto" } },
+  "heb/raizes": { "descricao": "Raiz verbal -> glosa", "origem": "engines/heb.ts:ROOT_GLOSS", "tipo": { "mapa": "texto" } },
+  "heb/raizes-com-sin": { "descricao": "Raízes escritas com שׂ", "origem": "engines/heb.ts:SIN_ROOTS", "tipo": { "conjunto": "texto" } },
+  "heb/raizes-verbais-extras": { "descricao": "Raízes verbais sem glosa própria", "origem": "engines/heb-noun.ts:EXTRA_VERB_ROOTS", "tipo": { "conjunto": "texto" } },
+  "heb/regencia": {
+    "descricao": "Verbo ou preposição -> regência",
+    "origem": "government.ts:RAW_GOVERNMENT",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "heb/rotulos": {
+    "descricao": "Rótulo que a tela mostra para cada tipo de palavra do motor",
+    "origem": "engines/heb.ts:HEB_KIND_LABEL",
+    "tipo": {
+      "campos": {
+        "verb": "texto",
+        "noun": "texto",
+        "adjective": "texto",
+        "adverb": "texto",
+        "pronoun": "texto",
+        "preposition": "texto",
+        "particle": "texto",
+        "proper": "texto",
+        "unknown": "texto",
+        "conjunction": "texto"
+      }
+    }
+  },
+  "heb/substantivo-antes-de-verbo": { "descricao": "Homógrafos em que o substantivo vence", "origem": "engines/heb-noun.ts:DUAL_NOUN_FIRST", "tipo": { "conjunto": "texto" } },
+  "heb/substantivos": {
+    "descricao": "Léxico de substantivos: vocalização, gênero, plural, construto",
+    "origem": "engines/heb-noun.ts:NOUN_LEXICON",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "v": "texto",
+          "g": { "um": ["m", "f"] },
+          "gloss": "texto",
+          "pl?": "texto",
+          "csg?": "texto",
+          "cpl?": "texto",
+          "dual?": "texto",
+          "cdual?": "texto",
+          "note?": "texto",
+          "pluraliaTantum?": "booleano",
+          "root?": "texto",
+          "rootGloss?": "texto"
+        }
+      }
+    }
+  },
+  "heb/sufixos": { "descricao": "Sufixos que o motor separa", "origem": "engines/heb.ts:SUFFIXES", "tipo": { "lista": "texto" } },
+  "heb/verbos-pe-alef": { "descricao": "Raízes pe-alef quiescentes", "origem": "engines/heb.ts:PE_ALEPH_QUIESCENT", "tipo": { "conjunto": "texto" } },
+  "heb/verbos-pe-waw": {
+    "descricao": "Paradigmas pe-waw",
+    "origem": "engines/heb.ts:PE_WAW",
+    "tipo": { "mapa": { "campos": { "fut": { "lista": "texto" }, "imp": { "lista": "texto" }, "inf": { "tupla": ["texto", "texto"] } } } }
+  },
+  "heb/verbos-pe-waw-wayyiqtol": { "descricao": "Wayyiqtol dos verbos pe-waw", "origem": "engines/heb.ts:PE_WAW_WAYY", "tipo": { "mapa": { "lista": "texto" } } },
+  "heb/wayyiqtol-irregular": {
+    "descricao": "Raiz -> formas irregulares do wayyiqtol",
+    "origem": "engines/heb.ts:WAYY_IRREGULAR",
+    "tipo": { "mapa": { "lista": "texto" } }
+  },
+  "id/antes-de-adjetivo": { "descricao": "Palavras que anunciam um adjetivo", "origem": "contextDisambiguate.ts:ADJ_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "id/antes-de-substantivo": { "descricao": "Palavras que anunciam um substantivo", "origem": "contextDisambiguate.ts:NOUN_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "id/antes-de-verbo": { "descricao": "Palavras que anunciam um verbo", "origem": "contextDisambiguate.ts:VERB_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "id/classes-corrigidas": {
+    "descricao": "Classe (UD) que vence a do dicionário. POS novo vai para o dicionário",
+    "origem": "resolve.ts:POS_CORRECTIONS",
+    "tipo": { "mapa": "texto" }
+  },
+  "id/classes-fechadas": {
+    "descricao": "Tabelas de artigos, pronomes, preposições, conjunções e numerais",
+    "origem": "classTables/id.ts:TABLES",
+    "tipo": {
+      "campos": {
+        "verb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "noun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adjective?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adverb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "pronoun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "preposition?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "particle?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "numeral?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "conjunction?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "article?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "id/classes-fechadas-membros": {
+    "descricao": "Palavras que pertencem a cada classe fechada",
+    "origem": "closedClassDetect.ts:MEMBROS",
+    "tipo": {
+      "campos": {
+        "article?": { "conjunto": "texto" },
+        "pronoun?": { "conjunto": "texto" },
+        "preposition?": { "conjunto": "texto" },
+        "conjunction?": { "conjunto": "texto" },
+        "particle?": { "conjunto": "texto" },
+        "numeral?": { "conjunto": "texto" }
+      }
+    }
+  },
+  "id/cliticos": { "descricao": "Clíticos finais", "origem": "engines/ind.tables.ts:CLITICS", "tipo": { "lista": "texto" } },
+  "id/exemplos": {
+    "descricao": "Lema de exemplo de cada classe aberta",
+    "origem": "classTables/index.ts:OPEN_EXAMPLES",
+    "tipo": {
+      "campos": {
+        "verb?": "texto",
+        "noun?": "texto",
+        "adjective?": "texto",
+        "adverb?": "texto",
+        "pronoun?": "texto",
+        "preposition?": "texto",
+        "particle?": "texto",
+        "numeral?": "texto",
+        "conjunction?": "texto",
+        "article?": "texto"
+      }
+    }
+  },
+  "id/formas-verbais": { "descricao": "Forma do texto -> raiz", "origem": "morphologyLookup.ts:ID_VERB_ROOTS", "tipo": { "mapa": "texto" } },
+  "id/glosas": {
+    "descricao": "Lema ou forma -> glosa",
+    "origem": "gloss/glossTable.ts:RAW",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "id/glosas-prioritarias": {
+    "descricao": "Glosa que vence a do dicionário",
+    "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto", "es?": "texto", "id?": "texto" } } }
+  },
+  "id/nomes-proprios": { "descricao": "Nomes próprios", "origem": "engines/ind.tables.ts:PROPER", "tipo": { "conjunto": "texto" } },
+  "id/palavras-funcionais": { "descricao": "Palavras funcionais", "origem": "engines/ind.tables.ts:FUNCTION", "tipo": { "conjunto": "texto" } },
+  "id/prefixos": { "descricao": "Prefixos", "origem": "engines/ind.tables.ts:PREFIXES", "tipo": { "lista": "texto" } },
+  "id/pronomes": { "descricao": "Pronomes pessoais", "origem": "engines/ind.tables.ts:PRONOUNS", "tipo": { "conjunto": "texto" } },
+  "id/raizes": { "descricao": "Raízes conhecidas", "origem": "engines/ind.tables.ts:COMMON_ROOTS", "tipo": { "conjunto": "texto" } },
+  "id/raizes-nao-adjetivas": { "descricao": "Raízes que não são adjetivo", "origem": "engines/ind.ts:NON_ADJECTIVE_ROOTS", "tipo": { "conjunto": "texto" } },
+  "id/raizes-nominais": { "descricao": "Raízes nominais", "origem": "engines/ind.ts:NOUN_ROOTS", "tipo": { "conjunto": "texto" } },
+  "id/raizes-verbais": { "descricao": "Raízes verbais", "origem": "engines/ind.ts:ID_VERB_ROOTS", "tipo": { "conjunto": "texto" } },
+  "id/regencia": {
+    "descricao": "Verbo ou preposição -> regência",
+    "origem": "government.ts:RAW_GOVERNMENT",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "id/rotulos": {
+    "descricao": "Rótulo que a tela mostra para cada tipo de palavra do motor",
+    "origem": "engines/ind.ts:INDONESIAN_KIND_LABEL",
+    "tipo": {
+      "campos": {
+        "verb": "texto",
+        "noun": "texto",
+        "adjective": "texto",
+        "adverb": "texto",
+        "pronoun": "texto",
+        "preposition": "texto",
+        "particle": "texto",
+        "proper": "texto",
+        "unknown": "texto",
+        "conjunction": "texto",
+        "base": "texto"
+      }
+    }
+  },
+  "id/sufixos": { "descricao": "Sufixos", "origem": "engines/ind.tables.ts:SUFFIXES", "tipo": { "lista": "texto" } },
+  "it/adjetivos-flexionados": { "descricao": "Forma flexionada -> adjetivo", "origem": "engines/ita.ts:IT_ADJ_PL", "tipo": { "mapa": "texto" } },
+  "it/antes-de-adjetivo": { "descricao": "Palavras que anunciam um adjetivo", "origem": "contextDisambiguate.ts:ADJ_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "it/antes-de-substantivo": { "descricao": "Palavras que anunciam um substantivo", "origem": "contextDisambiguate.ts:NOUN_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "it/antes-de-verbo": { "descricao": "Palavras que anunciam um verbo", "origem": "contextDisambiguate.ts:VERB_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "it/classes-corrigidas": {
+    "descricao": "Classe (UD) que vence a do dicionário. POS novo vai para o dicionário",
+    "origem": "resolve.ts:POS_CORRECTIONS",
+    "tipo": { "mapa": "texto" }
+  },
+  "it/classes-fechadas": {
+    "descricao": "Tabelas de artigos, pronomes, preposições, conjunções e numerais",
+    "origem": "classTables/it.ts:TABLES",
+    "tipo": {
+      "campos": {
+        "verb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "noun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adjective?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adverb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "pronoun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "preposition?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "particle?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "numeral?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "conjunction?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "article?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "it/classes-fechadas-membros": {
+    "descricao": "Palavras que pertencem a cada classe fechada",
+    "origem": "closedClassDetect.ts:MEMBROS",
+    "tipo": {
+      "campos": {
+        "article?": { "conjunto": "texto" },
+        "pronoun?": { "conjunto": "texto" },
+        "preposition?": { "conjunto": "texto" },
+        "conjunction?": { "conjunto": "texto" },
+        "particle?": { "conjunto": "texto" },
+        "numeral?": { "conjunto": "texto" }
+      }
+    }
+  },
+  "it/cliticos": { "descricao": "Pronomes clíticos", "origem": "engines/ita.ts:IT_CLIT", "tipo": { "lista": "texto" } },
+  "it/exemplos": {
+    "descricao": "Lema de exemplo de cada classe aberta",
+    "origem": "classTables/index.ts:OPEN_EXAMPLES",
+    "tipo": {
+      "campos": {
+        "verb?": "texto",
+        "noun?": "texto",
+        "adjective?": "texto",
+        "adverb?": "texto",
+        "pronoun?": "texto",
+        "preposition?": "texto",
+        "particle?": "texto",
+        "numeral?": "texto",
+        "conjunction?": "texto",
+        "article?": "texto"
+      }
+    }
+  },
+  "it/glosas": {
+    "descricao": "Lema ou forma -> glosa",
+    "origem": "gloss/glossTable.ts:RAW",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "it/plurais": { "descricao": "Plural -> singular", "origem": "engines/ita.ts:IT_SG_OF_PL", "tipo": { "mapa": "texto" } },
+  "it/plurais-irregulares": { "descricao": "Singular -> plural irregular", "origem": "engines/ita.ts:IT_IRREG_PL", "tipo": { "mapa": "texto" } },
+  "it/regencia": {
+    "descricao": "Verbo ou preposição -> regência",
+    "origem": "government.ts:RAW_GOVERNMENT",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "it/rotulos": {
+    "descricao": "Rótulo que a tela mostra para cada tipo de palavra do motor",
+    "origem": "engines/ita.ts:ITALIAN_KIND_LABEL",
+    "tipo": {
+      "campos": {
+        "verb": "texto",
+        "noun": "texto",
+        "adjective": "texto",
+        "adverb": "texto",
+        "pronoun": "texto",
+        "preposition": "texto",
+        "unknown": "texto",
+        "verb-irregular": "texto",
+        "conjunction": "texto"
+      }
+    }
+  },
+  "it/so-plural": { "descricao": "Palavras que só existem no plural", "origem": "engines/ita.ts:IT_PLURALE_TANTUM", "tipo": { "conjunto": "texto" } },
+  "it/verbos-irregulares": {
+    "descricao": "Paradigma completo de verbos irregulares",
+    "origem": "engines/ita.ts:FULL",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "label": "texto",
+          "pres": { "lista": "texto" },
+          "imp": { "lista": "texto" },
+          "pret": { "lista": "texto" },
+          "fut": { "lista": "texto" },
+          "cond": { "lista": "texto" },
+          "subj": { "lista": "texto" },
+          "impSubj": { "lista": "texto" },
+          "imperative": { "lista": "texto" },
+          "ger": "texto",
+          "part": "texto",
+          "notes": { "lista": "texto" }
+        }
+      }
+    }
+  },
+  "it/verbos-isc": { "descricao": "Verbos em -ire com infixo -isc-", "origem": "engines/ita.ts:ISC_VERBS", "tipo": { "lista": "texto" } },
+  "it/verbos-radicais": {
+    "descricao": "Radicais e formas de verbos semi-irregulares",
+    "origem": "engines/ita.ts:STEM",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "pres": { "lista": "texto" },
+          "impStem": "texto",
+          "pretStem": "texto",
+          "futStem": "texto",
+          "subjStem?": "texto",
+          "imp2?": "texto",
+          "part": "texto",
+          "ger?": "texto"
+        }
+      }
+    }
+  },
+  "ja/classes-corrigidas": {
+    "descricao": "Classe (UD) que vence a do dicionário. POS novo vai para o dicionário",
+    "origem": "resolve.ts:POS_CORRECTIONS",
+    "tipo": { "mapa": "texto" }
+  },
+  "ja/classes-fechadas": {
+    "descricao": "Tabelas de artigos, pronomes, preposições, conjunções e numerais",
+    "origem": "classTables/ja.ts:TABLES",
+    "tipo": {
+      "campos": {
+        "verb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "noun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adjective?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adverb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "pronoun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "preposition?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "particle?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "numeral?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "conjunction?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "article?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ja/classes-fechadas-membros": {
+    "descricao": "Palavras que pertencem a cada classe fechada",
+    "origem": "closedClassDetect.ts:MEMBROS",
+    "tipo": {
+      "campos": {
+        "article?": { "conjunto": "texto" },
+        "pronoun?": { "conjunto": "texto" },
+        "preposition?": { "conjunto": "texto" },
+        "conjunction?": { "conjunto": "texto" },
+        "particle?": { "conjunto": "texto" },
+        "numeral?": { "conjunto": "texto" }
+      }
+    }
+  },
+  "ja/exemplos": {
+    "descricao": "Lema de exemplo de cada classe aberta",
+    "origem": "classTables/index.ts:OPEN_EXAMPLES",
+    "tipo": {
+      "campos": {
+        "verb?": "texto",
+        "noun?": "texto",
+        "adjective?": "texto",
+        "adverb?": "texto",
+        "pronoun?": "texto",
+        "preposition?": "texto",
+        "particle?": "texto",
+        "numeral?": "texto",
+        "conjunction?": "texto",
+        "article?": "texto"
+      }
+    }
+  },
+  "ja/glosas": {
+    "descricao": "Lema ou forma -> glosa",
+    "origem": "gloss/glossTable.ts:RAW",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "ja/glosas-prioritarias": {
+    "descricao": "Glosa que vence a do dicionário",
+    "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto", "es?": "texto", "id?": "texto" } } }
+  },
+  "ja/leituras-adjetivos": {
+    "descricao": "Leituras e glosas de adjetivos",
+    "origem": "engines/jpn.ts:JA_ADJECTIVE_READING",
+    "tipo": { "mapa": { "campos": { "romaji": "texto", "gloss": "texto", "neg": "texto", "adv": "texto" } } }
+  },
+  "ja/leituras-godan": {
+    "descricao": "Leituras e glosas de verbos godan",
+    "origem": "engines/jpn.ts:JA_GODAN_READING",
+    "tipo": { "mapa": { "campos": { "readings": { "lista": "texto" }, "glosses": { "lista": "texto" } } } }
+  },
+  "ja/leituras-ichidan": {
+    "descricao": "Leituras e glosas de verbos ichidan",
+    "origem": "engines/jpn.ts:JA_ICHIDAN_READING",
+    "tipo": { "mapa": { "campos": { "romaji": "texto", "gloss": "texto" } } }
+  },
+  "ja/particulas": { "descricao": "Partículas", "origem": "engines/jpn.ts:PARTICLES", "tipo": { "conjunto": "texto" } },
+  "ja/regencia": {
+    "descricao": "Verbo ou preposição -> regência",
+    "origem": "government.ts:RAW_GOVERNMENT",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "ja/rotulos": {
+    "descricao": "Rótulo que a tela mostra para cada tipo de palavra do motor",
+    "origem": "engines/jpn.ts:JAPANESE_KIND_LABEL",
+    "tipo": {
+      "campos": {
+        "noun": "texto",
+        "adverb": "texto",
+        "pronoun": "texto",
+        "particle": "texto",
+        "unknown": "texto",
+        "verb-irregular": "texto",
+        "conjunction": "texto",
+        "verb-godan": "texto",
+        "verb-ichidan": "texto",
+        "adjective-i": "texto",
+        "copula": "texto"
+      }
+    }
+  },
+  "ja/suru-glosas": { "descricao": "Verbo composto する -> glosa", "origem": "engines/jpn.ts:SURU_COMPOUND_GLOSS", "tipo": { "mapa": "texto" } },
+  "ja/suru-romaji": { "descricao": "Prefixo de verbo する -> romaji", "origem": "engines/jpn.ts:SURU_PREFIX_ROMAJI", "tipo": { "mapa": "texto" } },
+  "ja/verbo-kuru": {
+    "descricao": "Paradigma de 来る",
+    "origem": "engines/jpn.ts:KURU_TABLES",
+    "tipo": {
+      "lista": {
+        "campos": {
+          "caption": "texto",
+          "head": { "lista": "texto" },
+          "rows": { "lista": { "lista": "texto" } },
+          "note?": "texto",
+          "section?": "texto",
+          "wordClass?": {
+            "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+          }
+        }
+      }
+    }
+  },
+  "ja/verbos-godan-em-ru": { "descricao": "Verbos em -iru/-eru que são godan", "origem": "engines/jpn.ts:RU_AMBIG", "tipo": { "conjunto": "texto" } },
+  "ko/classes-corrigidas": {
+    "descricao": "Classe (UD) que vence a do dicionário. POS novo vai para o dicionário",
+    "origem": "resolve.ts:POS_CORRECTIONS",
+    "tipo": { "mapa": "texto" }
+  },
+  "ko/classes-fechadas": {
+    "descricao": "Tabelas de artigos, pronomes, preposições, conjunções e numerais",
+    "origem": "classTables/ko.ts:TABLES",
+    "tipo": {
+      "campos": {
+        "verb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "noun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adjective?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adverb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "pronoun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "preposition?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "particle?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "numeral?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "conjunction?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "article?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ko/classes-fechadas-membros": {
+    "descricao": "Palavras que pertencem a cada classe fechada",
+    "origem": "closedClassDetect.ts:MEMBROS",
+    "tipo": {
+      "campos": {
+        "article?": { "conjunto": "texto" },
+        "pronoun?": { "conjunto": "texto" },
+        "preposition?": { "conjunto": "texto" },
+        "conjunction?": { "conjunto": "texto" },
+        "particle?": { "conjunto": "texto" },
+        "numeral?": { "conjunto": "texto" }
+      }
+    }
+  },
+  "ko/desinencias": {
+    "descricao": "Desinências verbais e seu papel",
+    "origem": "engines/kor.ts:DESINENCIAS",
+    "tipo": { "lista": { "campos": { "sufixo": "texto", "papel": "texto" } } }
+  },
+  "ko/exemplos": {
+    "descricao": "Lema de exemplo de cada classe aberta",
+    "origem": "classTables/index.ts:OPEN_EXAMPLES",
+    "tipo": {
+      "campos": {
+        "verb?": "texto",
+        "noun?": "texto",
+        "adjective?": "texto",
+        "adverb?": "texto",
+        "pronoun?": "texto",
+        "preposition?": "texto",
+        "particle?": "texto",
+        "numeral?": "texto",
+        "conjunction?": "texto",
+        "article?": "texto"
+      }
+    }
+  },
+  "ko/formas-existenciais": { "descricao": "Forma -> 있다/없다/이다", "origem": "engines/kor.ts:KO_EXISTENTIAL_SURFACES", "tipo": { "mapa": { "um": ["있다", "없다"] } } },
+  "ko/formas-verbais": { "descricao": "Forma do texto -> lema", "origem": "engines/kor.ts:IRREGULARES", "tipo": { "mapa": "texto" } },
+  "ko/glosas": {
+    "descricao": "Lema ou forma -> glosa",
+    "origem": "gloss/glossTable.ts:RAW",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "ko/glosas-prioritarias": {
+    "descricao": "Glosa que vence a do dicionário",
+    "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto", "es?": "texto", "id?": "texto" } } }
+  },
+  "ko/nomes-proprios": {
+    "descricao": "Nome próprio -> [romanização, glosa]",
+    "origem": "engines/kor.ts:KO_PROPER",
+    "tipo": { "mapa": { "tupla": ["texto", "texto"] } }
+  },
+  "ko/particulas": { "descricao": "Partícula -> papel", "origem": "engines/kor.ts:PARTICULAS", "tipo": { "mapa": "texto" } },
+  "ko/regencia": {
+    "descricao": "Verbo ou preposição -> regência",
+    "origem": "government.ts:RAW_GOVERNMENT",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "ko/rotulos": {
+    "descricao": "Rótulo que a tela mostra para cada tipo de palavra do motor",
+    "origem": "engines/kor.ts:KOREAN_KIND_LABEL",
+    "tipo": {
+      "campos": {
+        "verb": "texto",
+        "noun": "texto",
+        "adjective": "texto",
+        "adverb": "texto",
+        "pronoun": "texto",
+        "particle": "texto",
+        "proper": "texto",
+        "unknown": "texto",
+        "word": "texto"
+      }
+    }
+  },
+  "la/antes-de-substantivo": { "descricao": "Palavras que anunciam um substantivo", "origem": "contextDisambiguate.ts:NOUN_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "la/antes-de-verbo": { "descricao": "Palavras que anunciam um verbo", "origem": "contextDisambiguate.ts:VERB_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "la/classes-corrigidas": {
+    "descricao": "Classe (UD) que vence a do dicionário. POS novo vai para o dicionário",
+    "origem": "resolve.ts:POS_CORRECTIONS",
+    "tipo": { "mapa": "texto" }
+  },
+  "la/classes-fechadas": {
+    "descricao": "Tabelas de artigos, pronomes, preposições, conjunções e numerais",
+    "origem": "classTables/la.ts:TABLES",
+    "tipo": {
+      "campos": {
+        "verb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "noun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adjective?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adverb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "pronoun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "preposition?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "particle?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "numeral?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "conjunction?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "article?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "la/classes-fechadas-membros": {
+    "descricao": "Palavras que pertencem a cada classe fechada",
+    "origem": "closedClassDetect.ts:MEMBROS",
+    "tipo": {
+      "campos": {
+        "article?": { "conjunto": "texto" },
+        "pronoun?": { "conjunto": "texto" },
+        "preposition?": { "conjunto": "texto" },
+        "conjunction?": { "conjunto": "texto" },
+        "particle?": { "conjunto": "texto" },
+        "numeral?": { "conjunto": "texto" }
+      }
+    }
+  },
+  "la/exemplos": {
+    "descricao": "Lema de exemplo de cada classe aberta",
+    "origem": "classTables/index.ts:OPEN_EXAMPLES",
+    "tipo": {
+      "campos": {
+        "verb?": "texto",
+        "noun?": "texto",
+        "adjective?": "texto",
+        "adverb?": "texto",
+        "pronoun?": "texto",
+        "preposition?": "texto",
+        "particle?": "texto",
+        "numeral?": "texto",
+        "conjunction?": "texto",
+        "article?": "texto"
+      }
+    }
+  },
+  "la/formas-lemas": { "descricao": "Forma da Vulgata -> lema", "origem": "engines/lat.ts:LA_VULG_SURFACE", "tipo": { "mapa": "texto" } },
+  "la/genitivos": { "descricao": "Nominativo -> genitivo", "origem": "engines/lat.ts:LA_KNOWN_GEN", "tipo": { "mapa": "texto" } },
+  "la/glosas": {
+    "descricao": "Lema ou forma -> glosa",
+    "origem": "gloss/glossTable.ts:RAW",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "la/glosas-motor": { "descricao": "Glosa em português do lema", "origem": "engines/lat.ts:LA_GLOSS", "tipo": { "mapa": "texto" } },
+  "la/invariaveis": {
+    "descricao": "Palavra invariável -> classe e glosa",
+    "origem": "engines/lat.ts:LA_VULG_INVARIANT",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "kind": {
+            "um": [
+              "noun",
+              "adjective",
+              "adverb",
+              "pronoun",
+              "preposition",
+              "proper",
+              "unknown",
+              "verb-irregular",
+              "numeral",
+              "conjunction",
+              "verb-deponent",
+              "verb-1",
+              "verb-2",
+              "verb-3",
+              "verb-4",
+              "verb-3io"
+            ]
+          },
+          "gloss": "texto"
+        }
+      }
+    }
+  },
+  "la/nomes-proprios": { "descricao": "Nome próprio -> glosa", "origem": "engines/lat.ts:LA_VULG_PROPER", "tipo": { "mapa": "texto" } },
+  "la/regencia": {
+    "descricao": "Verbo ou preposição -> regência",
+    "origem": "government.ts:RAW_GOVERNMENT",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "la/rotulos": {
+    "descricao": "Rótulo que a tela mostra para cada tipo de palavra do motor",
+    "origem": "engines/lat.ts:LATIN_KIND_LABEL",
+    "tipo": {
+      "campos": {
+        "noun": "texto",
+        "adjective": "texto",
+        "adverb": "texto",
+        "pronoun": "texto",
+        "preposition": "texto",
+        "proper": "texto",
+        "unknown": "texto",
+        "verb-irregular": "texto",
+        "numeral": "texto",
+        "conjunction": "texto",
+        "verb-deponent": "texto",
+        "verb-1": "texto",
+        "verb-2": "texto",
+        "verb-3": "texto",
+        "verb-4": "texto",
+        "verb-3io": "texto"
+      }
+    }
+  },
+  "la/so-plural": { "descricao": "1ª declinação só no plural", "origem": "engines/lat.ts:LA_PL_TANTUM_1", "tipo": { "conjunto": "texto" } },
+  "la/substantivos-us": { "descricao": "Substantivos em -us (não são adjetivos)", "origem": "engines/lat.ts:LA_PURE_US_NOUNS", "tipo": { "conjunto": "texto" } },
+  "la/temas-em-i": { "descricao": "Substantivos de tema em -i", "origem": "engines/lat.ts:LA_I_STEM", "tipo": { "conjunto": "texto" } },
+  "la/terceira-declinacao": {
+    "descricao": "Nominativo -> radical e glosa",
+    "origem": "engines/lat.ts:LA_3RD_DECL",
+    "tipo": { "mapa": { "campos": { "stem": "texto", "neuter?": "booleano", "gloss": "texto" } } }
+  },
+  "la/verbos-irregulares": {
+    "descricao": "Paradigma completo de verbos irregulares",
+    "origem": "engines/lat.ts:IRREG_VERBS",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "label": "texto",
+          "tables": {
+            "lista": {
+              "campos": {
+                "caption": "texto",
+                "head": { "lista": "texto" },
+                "rows": { "lista": { "lista": "texto" } },
+                "note?": "texto",
+                "section?": "texto",
+                "wordClass?": {
+                  "um": [
+                    "verb",
+                    "noun",
+                    "adjective",
+                    "adverb",
+                    "pronoun",
+                    "preposition",
+                    "particle",
+                    "proper",
+                    "numeral",
+                    "conjunction",
+                    "article"
+                  ]
+                }
+              }
+            }
+          },
+          "notes": { "lista": "texto" }
+        }
+      }
+    }
+  },
+  "la/verbos-perfeito": { "descricao": "Infinitivo -> radical do perfeito", "origem": "engines/lat.ts:PERFECT_STEM", "tipo": { "mapa": "texto" } },
+  "la/verbos-supino": { "descricao": "Infinitivo -> particípio perfeito", "origem": "engines/lat.ts:SPECIAL_PART2", "tipo": { "mapa": "texto" } },
+  "pt/adjetivos-flexionados": { "descricao": "Forma flexionada -> adjetivo", "origem": "engines/por.ts:PT_ADJ_SURFACE", "tipo": { "mapa": "texto" } },
+  "pt/antes-de-adjetivo": { "descricao": "Palavras que anunciam um adjetivo", "origem": "contextDisambiguate.ts:ADJ_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "pt/antes-de-substantivo": { "descricao": "Palavras que anunciam um substantivo", "origem": "contextDisambiguate.ts:NOUN_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "pt/antes-de-verbo": { "descricao": "Palavras que anunciam um verbo", "origem": "contextDisambiguate.ts:VERB_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "pt/classes-corrigidas": {
+    "descricao": "Classe (UD) que vence a do dicionário. POS novo vai para o dicionário",
+    "origem": "resolve.ts:POS_CORRECTIONS",
+    "tipo": { "mapa": "texto" }
+  },
+  "pt/classes-fechadas": {
+    "descricao": "Tabelas de artigos, pronomes, preposições, conjunções e numerais",
+    "origem": "classTables/pt.ts:TABLES",
+    "tipo": {
+      "campos": {
+        "verb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "noun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adjective?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adverb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "pronoun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "preposition?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "particle?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "numeral?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "conjunction?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "article?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "pt/classes-fechadas-membros": {
+    "descricao": "Palavras que pertencem a cada classe fechada",
+    "origem": "closedClassDetect.ts:MEMBROS",
+    "tipo": {
+      "campos": {
+        "article?": { "conjunto": "texto" },
+        "pronoun?": { "conjunto": "texto" },
+        "preposition?": { "conjunto": "texto" },
+        "conjunction?": { "conjunto": "texto" },
+        "particle?": { "conjunto": "texto" },
+        "numeral?": { "conjunto": "texto" }
+      }
+    }
+  },
+  "pt/cliticos": { "descricao": "Pronomes clíticos", "origem": "engines/por.ts:PT_CLIT", "tipo": { "conjunto": "texto" } },
+  "pt/contracoes": { "descricao": "Contração -> partes", "origem": "engines/por.ts:PT_CONTRACTIONS", "tipo": { "mapa": "texto" } },
+  "pt/exemplos": {
+    "descricao": "Lema de exemplo de cada classe aberta",
+    "origem": "classTables/index.ts:OPEN_EXAMPLES",
+    "tipo": {
+      "campos": {
+        "verb?": "texto",
+        "noun?": "texto",
+        "adjective?": "texto",
+        "adverb?": "texto",
+        "pronoun?": "texto",
+        "preposition?": "texto",
+        "particle?": "texto",
+        "numeral?": "texto",
+        "conjunction?": "texto",
+        "article?": "texto"
+      }
+    }
+  },
+  "pt/formas-lemas": { "descricao": "Forma do texto -> infinitivo", "origem": "engines/por.ts:PT_SURFACE_LEMMA", "tipo": { "mapa": "texto" } },
+  "pt/formas-ser-ir": { "descricao": "Formas comuns a ser e ir", "origem": "morphologyLookup.ts:PT_SER_IR", "tipo": { "conjunto": "texto" } },
+  "pt/formas-verbais": { "descricao": "Forma do texto -> infinitivo", "origem": "engines/por.ts:PT_IRREG_SURFACE", "tipo": { "mapa": "texto" } },
+  "pt/glosas": {
+    "descricao": "Lema ou forma -> glosa",
+    "origem": "gloss/glossTable.ts:RAW",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "pt/glosas-prioritarias": {
+    "descricao": "Glosa que vence a do dicionário",
+    "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto", "es?": "texto", "id?": "texto" } } }
+  },
+  "pt/homografos": {
+    "descricao": "Leituras de homógrafos",
+    "origem": "morphologyLookup.ts:HOMOGRAPHS",
+    "tipo": {
+      "lista": {
+        "campos": {
+          "lemma": "texto",
+          "kindLabel": "texto",
+          "wordClass": { "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "numeral", "conjunction", "article"] }
+        }
+      }
+    }
+  },
+  "pt/mesoclise-terminacoes": { "descricao": "Terminações depois do pronome na mesóclise", "origem": "engines/por.ts:PT_MESO_END", "tipo": { "conjunto": "texto" } },
+  "pt/participios-duplos": { "descricao": "Infinitivo -> particípio irregular", "origem": "engines/por.ts:PART2", "tipo": { "mapa": "texto" } },
+  "pt/plurais": { "descricao": "Plural -> singular", "origem": "engines/por.ts:PT_NOUN_PL", "tipo": { "mapa": "texto" } },
+  "pt/regencia": {
+    "descricao": "Verbo ou preposição -> regência",
+    "origem": "government.ts:RAW_GOVERNMENT",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "pt/rotulos": {
+    "descricao": "Rótulo que a tela mostra para cada tipo de palavra do motor",
+    "origem": "engines/por.ts:PORTUGUESE_KIND_LABEL",
+    "tipo": {
+      "campos": {
+        "verb": "texto",
+        "noun": "texto",
+        "adjective": "texto",
+        "adverb": "texto",
+        "pronoun": "texto",
+        "preposition": "texto",
+        "proper": "texto",
+        "unknown": "texto",
+        "verb-irregular": "texto"
+      }
+    }
+  },
+  "pt/singulares-em-s": { "descricao": "Singulares em -s (não são plurais)", "origem": "engines/por.ts:PT_SG_S", "tipo": { "conjunto": "texto" } },
+  "pt/so-plural": { "descricao": "Palavras que só existem no plural", "origem": "engines/por.ts:PT_PL_TANTUM", "tipo": { "conjunto": "texto" } },
+  "pt/verbos-irregulares": {
+    "descricao": "Paradigma completo de verbos irregulares",
+    "origem": "engines/por.ts:FULL",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "label": "texto",
+          "pres": { "lista": "texto" },
+          "pret": { "lista": "texto" },
+          "imp": { "lista": "texto" },
+          "fut": { "lista": "texto" },
+          "cond": { "lista": "texto" },
+          "subj": { "lista": "texto" },
+          "impSubj": { "lista": "texto" },
+          "futSubj": { "lista": "texto" },
+          "imperative": { "lista": "texto" },
+          "ger": "texto",
+          "part": "texto",
+          "notes": { "lista": "texto" }
+        }
+      }
+    }
+  },
+  "pt/verbos-radicais": {
+    "descricao": "Radicais e formas de verbos semi-irregulares",
+    "origem": "engines/por.ts:STEM",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "pres": { "lista": "texto" },
+          "pretStem": "texto",
+          "futStem": "texto",
+          "subjStem": "texto",
+          "part": "texto",
+          "ger?": "texto",
+          "pret?": { "lista": "texto" },
+          "imp?": { "lista": "texto" },
+          "impSubj?": { "lista": "texto" },
+          "impSubjStem?": "texto",
+          "futSubjStem?": "texto",
+          "strongPret?": "booleano"
+        }
+      }
+    }
+  },
+  "ru/adjetivos-forma-curta": { "descricao": "Adjetivos com forma curta", "origem": "engines/rus.ts:RU_SHORT_ADJ", "tipo": { "conjunto": "texto" } },
+  "ru/antes-de-adjetivo": { "descricao": "Palavras que anunciam um adjetivo", "origem": "contextDisambiguate.ts:ADJ_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "ru/antes-de-substantivo": { "descricao": "Palavras que anunciam um substantivo", "origem": "contextDisambiguate.ts:NOUN_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "ru/antes-de-verbo": { "descricao": "Palavras que anunciam um verbo", "origem": "contextDisambiguate.ts:VERB_TRIGGERS", "tipo": { "conjunto": "texto" } },
+  "ru/classes-corrigidas": {
+    "descricao": "Classe (UD) que vence a do dicionário. POS novo vai para o dicionário",
+    "origem": "resolve.ts:POS_CORRECTIONS",
+    "tipo": { "mapa": "texto" }
+  },
+  "ru/classes-fechadas": {
+    "descricao": "Tabelas de artigos, pronomes, preposições, conjunções e numerais",
+    "origem": "classTables/ru.ts:TABLES",
+    "tipo": {
+      "campos": {
+        "verb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "noun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adjective?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adverb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "pronoun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "preposition?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "particle?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "numeral?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "conjunction?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "article?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ru/classes-fechadas-membros": {
+    "descricao": "Palavras que pertencem a cada classe fechada",
+    "origem": "closedClassDetect.ts:MEMBROS",
+    "tipo": {
+      "campos": {
+        "article?": { "conjunto": "texto" },
+        "pronoun?": { "conjunto": "texto" },
+        "preposition?": { "conjunto": "texto" },
+        "conjunction?": { "conjunto": "texto" },
+        "particle?": { "conjunto": "texto" },
+        "numeral?": { "conjunto": "texto" }
+      }
+    }
+  },
+  "ru/exemplos": {
+    "descricao": "Lema de exemplo de cada classe aberta",
+    "origem": "classTables/index.ts:OPEN_EXAMPLES",
+    "tipo": {
+      "campos": {
+        "verb?": "texto",
+        "noun?": "texto",
+        "adjective?": "texto",
+        "adverb?": "texto",
+        "pronoun?": "texto",
+        "preposition?": "texto",
+        "particle?": "texto",
+        "numeral?": "texto",
+        "conjunction?": "texto",
+        "article?": "texto"
+      }
+    }
+  },
+  "ru/glosas": {
+    "descricao": "Lema ou forma -> glosa",
+    "origem": "gloss/glossTable.ts:RAW",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "ru/glosas-motor": { "descricao": "Glosa em português do lema", "origem": "engines/rus.ts:RU_GLOSS", "tipo": { "mapa": "texto" } },
+  "ru/glosas-prioritarias": {
+    "descricao": "Glosa que vence a do dicionário",
+    "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto", "es?": "texto", "id?": "texto" } } }
+  },
+  "ru/pares-aspecto": { "descricao": "Imperfectivo -> perfectivo", "origem": "engines/rus.ts:ASPECT_PAIRS", "tipo": { "mapa": "texto" } },
+  "ru/primeira-conjugacao-excecoes": { "descricao": "Verbos em -ить de 1ª conjugação", "origem": "engines/rus.ts:FIRST_EXC", "tipo": { "lista": "texto" } },
+  "ru/regencia": {
+    "descricao": "Verbo ou preposição -> regência",
+    "origem": "government.ts:RAW_GOVERNMENT",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "ru/rotulos": {
+    "descricao": "Rótulo que a tela mostra para cada tipo de palavra do motor",
+    "origem": "engines/rus.ts:RUSSIAN_KIND_LABEL",
+    "tipo": {
+      "campos": {
+        "verb": "texto",
+        "noun": "texto",
+        "adjective": "texto",
+        "adverb": "texto",
+        "pronoun": "texto",
+        "preposition": "texto",
+        "particle": "texto",
+        "proper": "texto",
+        "unknown": "texto",
+        "verb-irregular": "texto",
+        "numeral": "texto",
+        "conjunction": "texto"
+      }
+    }
+  },
+  "ru/segunda-conjugacao-excecoes": { "descricao": "Verbos de 2ª conjugação fora de -ить", "origem": "engines/rus.ts:SECOND_EXC", "tipo": { "lista": "texto" } },
+  "ru/substantivos-irregulares": {
+    "descricao": "Declinação completa de substantivos irregulares",
+    "origem": "engines/rus.ts:RU_IRREG_NOUNS",
+    "tipo": { "mapa": { "campos": { "sg": { "lista": "texto" }, "pl": { "lista": "texto" }, "note": "texto", "gloss?": "texto" } } }
+  },
+  "ru/verbos-irregulares": {
+    "descricao": "Paradigma completo de verbos irregulares",
+    "origem": "engines/rus.ts:FULL",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "label": "texto",
+          "pres": { "lista": "texto" },
+          "fut?": { "lista": "texto" },
+          "past": { "lista": "texto" },
+          "imperative": { "lista": "texto" },
+          "inf": "texto",
+          "notes": { "lista": "texto" }
+        }
+      }
+    }
+  },
+  "ru/verbos-movimento": { "descricao": "Notas dos verbos de movimento", "origem": "engines/rus.ts:MOTION_NOTES", "tipo": { "mapa": "texto" } },
+  "ru/verbos-yti": {
+    "descricao": "Compostos de идти: [infinitivo, radical do presente, radical do passado]",
+    "origem": "engines/rus.ts:RU_YTI",
+    "tipo": { "lista": { "tupla": ["texto", "texto", "texto"] } }
+  },
+  "zh/classe-por-palavra": {
+    "descricao": "Palavra -> classe",
+    "origem": "engines/zho.ts:ZH_CLASS_MAP",
+    "tipo": { "mapa": { "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "numeral", "conjunction", "article"] } }
+  },
+  "zh/classes-corrigidas": {
+    "descricao": "Classe (UD) que vence a do dicionário. POS novo vai para o dicionário",
+    "origem": "resolve.ts:POS_CORRECTIONS",
+    "tipo": { "mapa": "texto" }
+  },
+  "zh/classes-fechadas": {
+    "descricao": "Tabelas de artigos, pronomes, preposições, conjunções e numerais",
+    "origem": "classTables/zh.ts:TABLES",
+    "tipo": {
+      "campos": {
+        "verb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "noun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adjective?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "adverb?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "pronoun?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "preposition?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "particle?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "numeral?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "conjunction?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        },
+        "article?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "zh/classes-fechadas-membros": {
+    "descricao": "Palavras que pertencem a cada classe fechada",
+    "origem": "closedClassDetect.ts:MEMBROS",
+    "tipo": {
+      "campos": {
+        "article?": { "conjunto": "texto" },
+        "pronoun?": { "conjunto": "texto" },
+        "preposition?": { "conjunto": "texto" },
+        "conjunction?": { "conjunto": "texto" },
+        "particle?": { "conjunto": "texto" },
+        "numeral?": { "conjunto": "texto" }
+      }
+    }
+  },
+  "zh/exemplos": {
+    "descricao": "Lema de exemplo de cada classe aberta",
+    "origem": "classTables/index.ts:OPEN_EXAMPLES",
+    "tipo": {
+      "campos": {
+        "verb?": "texto",
+        "noun?": "texto",
+        "adjective?": "texto",
+        "adverb?": "texto",
+        "pronoun?": "texto",
+        "preposition?": "texto",
+        "particle?": "texto",
+        "numeral?": "texto",
+        "conjunction?": "texto",
+        "article?": "texto"
+      }
+    }
+  },
+  "zh/glosas": {
+    "descricao": "Lema ou forma -> glosa",
+    "origem": "gloss/glossTable.ts:RAW",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "zh/glosas-motor": { "descricao": "Palavra -> glosa em português", "origem": "engines/zho.ts:ZH_GLoss", "tipo": { "mapa": "texto" } },
+  "zh/glosas-prioritarias": {
+    "descricao": "Glosa que vence a do dicionário",
+    "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto", "es?": "texto", "id?": "texto" } } }
+  },
+  "zh/leituras": { "descricao": "Caractere -> pinyin", "origem": "engines/zho.ts:ZH_READING", "tipo": { "mapa": "texto" } },
+  "zh/nomes-proprios": {
+    "descricao": "Nome próprio -> [pinyin, glosa]",
+    "origem": "engines/zho.ts:ZH_PROPER",
+    "tipo": { "mapa": { "tupla": ["texto", "texto"] } }
+  },
+  "zh/regencia": {
+    "descricao": "Verbo ou preposição -> regência",
+    "origem": "government.ts:RAW_GOVERNMENT",
+    "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "zh/rotulos": {
+    "descricao": "Rótulo que a tela mostra para cada tipo de palavra do motor",
+    "origem": "engines/zho.ts:CHINESE_KIND_LABEL",
+    "tipo": { "campos": { "proper": "texto", "unknown": "texto", "word": "texto" } }
+  }
+}

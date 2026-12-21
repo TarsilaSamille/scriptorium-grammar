@@ -1,10 +1,10 @@
+import HEBREW_PREFIXES_JSON from '../../tabelas/heb/prefixos-dicionario.json';
+import ARABIC_PREFIXES_JSON from '../../tabelas/ar/prefixos-dicionario.json';
+import AR_NOMINAL_FA3IL_JSON from '../../tabelas/ar/substantivos-fail.json';
 import { deinflectJapaneseVerb } from '../utils';
 import { stripProclitics as stripHebProcliticsImpl } from './engines/heb-noun';
 
-const HEBREW_PREFIXES = [
-  'ו', 'ה', 'ב', 'ל', 'כ', 'מ', 'ש',
-  'וֹ', 'וַ', 'הַ', 'בַ', 'לְ', 'כַ', 'מִ', 'שֶׁ', 'הֲ', 'וְ', 'כְ',
-];
+const HEBREW_PREFIXES = HEBREW_PREFIXES_JSON as unknown as string[];
 
 export function hebrewRootCandidates(word: string): string[] {
   const out: string[] = [word];
@@ -23,12 +23,7 @@ export function hebrewRootCandidates(word: string): string[] {
   return [...new Set(out)];
 }
 
-const ARABIC_PREFIXES = [
-  'فال', 'وال', 'بال', 'لال', 'كال',
-  'فس', 'فل', 'فك', 'فو', 'فب',
-  'وس', 'ول', 'وك', 'وب',
-  'ال', 'ف', 'و', 'ب', 'ل', 'ك', 'س',
-];
+const ARABIC_PREFIXES = ARABIC_PREFIXES_JSON as unknown as string[];
 
 const AR_TASHKEEL = /[\u064B-\u065F\u0670\u0640]/g;
 
@@ -125,9 +120,7 @@ export function stripHebrewProclitics(vocalized: string): { base: string; clitic
   return stripHebProcliticsImpl(vocalized);
 }
 
-const AR_NOMINAL_FA3IL = new Set([
-  'راعي', 'قاضي', 'صانع', 'عابد', 'كاتب', 'خالق', 'مخلص', 'سيد', 'ملك', 'رب',
-]);
+const AR_NOMINAL_FA3IL = new Set<string>(AR_NOMINAL_FA3IL_JSON);
 
 export function isArabicNominalWithBareRoot(word: string, rawRoot?: string): boolean {
   if (!word) return false;

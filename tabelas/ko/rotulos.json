@@ -1,0 +1,11 @@
+{
+  "word": "Palavra (por bloco)",
+  "noun": "Substantivo",
+  "adjective": "Adjetivo",
+  "adverb": "Advérbio",
+  "pronoun": "Pronome",
+  "verb": "Verbo (raiz + desinência)",
+  "particle": "Partícula",
+  "proper": "Nome próprio",
+  "unknown": "—"
+}

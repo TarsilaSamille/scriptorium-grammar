@@ -1,0 +1,14 @@
+{
+  "credere": { "pt": "in / a (crer em)", "en": "in / a" },
+  "udire": { "pt": "transitivo direto", "en": "direct transitive" },
+  "vedere": { "pt": "transitivo direto", "en": "direct transitive" },
+  "dire": { "pt": "a (dire a qualcuno)", "en": "a" },
+  "dare": { "pt": "a (dare qc a qn)", "en": "a" },
+  "andare": { "pt": "a / in", "en": "a / in" },
+  "ricordarsi": { "pt": "di (lembrar-se de)", "en": "di" },
+  "fare": { "pt": "+ infinito", "en": "+ infinitive" },
+  "potere": { "pt": "+ infinito", "en": "+ infinitive" },
+  "sapere": { "pt": "+ infinito", "en": "+ infinitive" },
+  "parlare": { "pt": "di / con", "en": "di / con" },
+  "volere": { "pt": "+ infinito", "en": "+ infinitive" }
+}

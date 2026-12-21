@@ -1,0 +1,14 @@
+{
+  "falto": { "pt": "faltar (1ª sg do presente)", "en": "I lack (present of faltar)" },
+  "faltas": { "pt": "faltar (2ª sg do presente)", "en": "you lack (present of faltar)" },
+  "falta": { "pt": "faltar (3ª sg do presente)", "en": "he/she lacks (present of faltar)" },
+  "pastor": { "pt": "pastor", "en": "shepherd" },
+  "amo": { "pt": "amar (1ª sg do presente)", "en": "I love (present of amar)", "es": "amar (1.ª sg del presente)", "id": "aku mencintai" },
+  "amas": { "pt": "amar (2ª sg do presente)", "en": "you love (present of amar)", "es": "amar (2.ª sg del presente)", "id": "engkau mencintai" },
+  "amó": { "pt": "amar (3ª sg do pretérito)", "en": "he/she loved (preterite of amar)", "es": "amar (3.ª sg del pretérito simple)" },
+  "amaste": { "pt": "amar (2ª sg do pretérito)", "en": "you loved (preterite of amar)", "es": "amar (2.ª sg del pretérito simple)" },
+  "amamos": { "pt": "amamos (1ª pl do presente / pretérito)", "en": "we love / we loved (amar)", "es": "amamos (1.ª pl del presente / pretérito)" },
+  "amasteis": { "pt": "amar (2ª pl do pretérito)", "en": "you loved (preterite of amar)", "es": "amar (2.ª pl del pretérito simple)" },
+  "amaron": { "pt": "amar (3ª pl do pretérito)", "en": "they loved (preterite of amar)", "es": "amar (3.ª pl del pretérito simple)" },
+  "era": { "pt": "era — passado de ser", "en": "was — past of ser" }
+}

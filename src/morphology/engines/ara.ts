@@ -4,6 +4,11 @@
 // Substantivo: masc./fem., singular/dual/plural. Pronomes pessoais.
 // Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
+import ARABIC_KIND_LABEL_JSON from '../../../tabelas/ar/rotulos.json';
+import AJWAF_YA_JSON from '../../../tabelas/ar/verbos-concavos-ya.json';
+import BROKEN_SINGULAR_JSON from '../../../tabelas/ar/plurais.json';
+import PARTICLES_JSON from '../../../tabelas/ar/particulas.json';
+import PROCLITICS_JSON from '../../../tabelas/ar/procliticos.json';
 import { detectProperNoun } from '../properNouns';
 import { directSurfaceLemmas } from '../fullIndex';
 import { table, properNounTable, NOTE_PROPER, type MorphTable } from '../morph-common';
@@ -36,19 +41,7 @@ export interface ArabicAnalysis {
 
 export const wiktionaryUrlAr = (lemma: string): string => wiktionaryUrl(lemma, 'Arabic');
 
-export const ARABIC_KIND_LABEL: Record<ArabicKind, string> = {
-  verb: 'Verbo I forma (são)',
-  'verb-weak': 'Verbo (fraco/geminado — aproximado)',
-  'verb-derived': 'Verbo derivado (II–X)',
-  noun: 'Substantivo',
-  adjective: 'Adjetivo',
-  adverb: 'Advérbio',
-  pronoun: 'Pronome',
-  preposition: 'Preposição',
-  particle: 'Partícula',
-  proper: 'Nome próprio',
-  unknown: '—',
-};
+export const ARABIC_KIND_LABEL: Record<ArabicKind, string> = ARABIC_KIND_LABEL_JSON as unknown as Record<ArabicKind, string>;
 
 const HEAD10 = [
   '',
@@ -399,7 +392,7 @@ function verbTablesHamzaFirst(display: string): MorphTable[] {
 }
 
 // Ocos de ي medial (ي no presente: يَجِيءُ, يَسِيرُ, يَبِيعُ). Chave = 1ª+3ª radical.
-const AJWAF_YA = new Set(['جء', 'سر', 'بع', 'طر', 'صر', 'شء', 'عش', 'بت', 'زد', 'مل', 'طب', 'غب', 'ضف', 'كل', 'سل', 'فض', 'عب']);
+const AJWAF_YA = new Set<string>(AJWAF_YA_JSON);
 
 /** Cadeira da hamza nas formas geradas: ِءْ → ِئْ (جِئْتُ), يءِ/يءُ + sufixo → يئ (جِيئِي, يَجِيئُونَ). */
 function arabicHamzaSeat(form: string): string {
@@ -760,45 +753,7 @@ function nounTables(display: string, letters: string): { tables: MorphTable[]; n
 }
 
 // Plurais quebrados frequentes (plural → singular).
-const BROKEN_SINGULAR: Record<string, string> = {
-  اخوة: 'أخ',
-  بحار: 'بحر',
-  اشجار: 'شجر',
-  حجارة: 'حجر',
-  اصوات: 'صوت',
-  اسماء: 'اسم',
-  رسل: 'رسول',
-  انبياء: 'نبي',
-  تلاميذ: 'تلميذ',
-  ملوك: 'ملك',
-  شعوب: 'شعب',
-  امم: 'أمة',
-  مدن: 'مدينة',
-  جبال: 'جبل',
-  انهار: 'نهر',
-  عيون: 'عين',
-  ايام: 'يوم',
-  شهور: 'شهر',
-  سنين: 'سنة',
-  نساء: 'امرأة',
-  رجال: 'رجل',
-  اولاد: 'ولد',
-  اخوه: 'أخ',
-  اباء: 'أب',
-  ابناء: 'ابن',
-  بنات: 'بنت',
-  قلوب: 'قلب',
-  نفوس: 'نفس',
-  ارواح: 'روح',
-  ملايكه: 'ملاك',
-  شياطين: 'شيطان',
-  خطايا: 'خطيئة',
-  ايات: 'آية',
-  ابواب: 'باب',
-  بيوت: 'بيت',
-  نجوم: 'نجم',
-  شيوخ: 'شيخ',
-};
+const BROKEN_SINGULAR: Record<string, string> = BROKEN_SINGULAR_JSON as unknown as Record<string, string>;
 
 function pronounTables(): MorphTable[] {
   return [
@@ -823,46 +778,7 @@ function pronounTables(): MorphTable[] {
   ];
 }
 
-const PARTICLES = [
-  'في',
-  'من',
-  'إلى',
-  'الى',
-  'على',
-  'عن',
-  'مع',
-  'بين',
-  'إن',
-  'أن',
-  'لا',
-  'لم',
-  'لن',
-  'قد',
-  'هل',
-  'ما',
-  'ثم',
-  'أو',
-  'بل',
-  'لكن',
-  'حتى',
-  'كما',
-  'و',
-  'ف',
-  'ب',
-  'ل',
-  'ال',
-  'يا',
-  'أمام',
-  'خلف',
-  'فوق',
-  'تحت',
-  'عند',
-  'غير',
-  'سوف',
-  'س',
-  'أيضا',
-  'ايضا',
-];
+const PARTICLES = PARTICLES_JSON as unknown as string[];
 
 function cleanLetters(w: string): string {
   return w
@@ -874,7 +790,7 @@ function cleanLetters(w: string): string {
     .replace(/[^ء-غف-ي]/g, '');
 }
 
-const PROCLITICS = ['وال', 'بال', 'كال', 'فال', 'لل', 'ال', 'و', 'ب', 'ل', 'ف'];
+const PROCLITICS = PROCLITICS_JSON as unknown as string[];
 
 function stripProclitics(letters: string): string {
   // Prefixo futuro سَـ só ocorre antes de verbo no presente (سَيَكْتُبُ), nunca em palavras como سلام.

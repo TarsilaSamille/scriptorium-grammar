@@ -1,0 +1,11 @@
+{
+  "nennen": ["nannte", "genannt", "nennte"],
+  "kennen": ["kannte", "gekannt", "kennte"],
+  "brennen": ["brannte", "gebrannt", "brennte"],
+  "rennen": ["rannte", "gerannt", "rennte"],
+  "senden": ["sandte", "gesandt", "sendete"],
+  "wenden": ["wandte", "gewandt", "wendete"],
+  "denken": ["dachte", "gedacht", "dächte"],
+  "bringen": ["brachte", "gebracht", "brächte"],
+  "wissen": ["wusste", "gewusst", "wüsste"]
+}

@@ -7,6 +7,22 @@
 // paradigma fraco/forte + prefixo separável. Mesma interface MorphTable[]
 // dos módulos grego (grc.ts), hebraico (heb.ts) e latino (lat.ts).
 // Fonte de referência/enriquecimento ao vivo: Wiktionary (sem chave).
+import GERMAN_KIND_LABEL_JSON from '../../../tabelas/de/rotulos.json';
+import DE_GLOSS_JSON from '../../../tabelas/de/glosas-motor.json';
+import STRONG_JSON from '../../../tabelas/de/verbos-fortes.json';
+import MIXED_JSON from '../../../tabelas/de/verbos-mistos.json';
+import INSEPARABLE_JSON from '../../../tabelas/de/prefixos-inseparaveis.json';
+import KONJ2_STEM_FIX_JSON from '../../../tabelas/de/konjunktiv2-radicais.json';
+import SEPARABLE_JSON from '../../../tabelas/de/prefixos-separaveis.json';
+import IRREGULARS_JSON from '../../../tabelas/de/verbos-irregulares.json';
+import MODALS_JSON from '../../../tabelas/de/verbos-modais.json';
+import DE_NIS_FEM_JSON from '../../../tabelas/de/femininos-nis.json';
+import DE_WEAK_MASC_JSON from '../../../tabelas/de/masculinos-fracos.json';
+import DE_SG_OF_PL_JSON from '../../../tabelas/de/plurais.json';
+import DE_ADJ_COMMON_JSON from '../../../tabelas/de/adjetivos.json';
+import DE_NOUN_ISCH_JSON from '../../../tabelas/de/substantivos-isch.json';
+import DE_SURFACE_LEMMA_JSON from '../../../tabelas/de/formas-verbais.json';
+import DE_CLOSED_JSON from '../../../tabelas/de/classe-por-palavra.json';
 import { detectProperNoun } from '../properNouns';
 import { lazyLemmaIndex, lemmaOfForm } from '../fullIndex';
 import { table, properNounTable, NOTE_PROPER, SEC_IND, HEAD6, type MorphTable, invariantResult } from '../morph-common';
@@ -41,175 +57,20 @@ export interface GermanAnalysis {
 
 export const wiktionaryUrlDe = (lemma: string): string => wiktionaryUrl(lemma, 'German');
 
-export const GERMAN_KIND_LABEL: Record<GermanKind, string> = {
-  'verb-weak': 'Verbo fraco (regular)',
-  'verb-strong': 'Verbo forte',
-  'verb-irregular': 'Verbo irregular',
-  'verb-modal': 'Verbo modal / auxiliar',
-  noun: 'Substantivo (declinação)',
-  adjective: 'Adjetivo (forte/fraca/mista)',
-  pronoun: 'Pronome',
-  numeral: 'Numeral',
-  preposition: 'Preposição',
-  conjunction: 'Conjunção',
-  article: 'Artigo',
-  adverb: 'Advérbio',
-  proper: 'Nome próprio',
-  unknown: '—',
-};
+export const GERMAN_KIND_LABEL: Record<GermanKind, string> = GERMAN_KIND_LABEL_JSON as unknown as Record<GermanKind, string>;
 
 
 
 // Glossário PT dos verbos/substantivos mais frequentes na LUT.
-const DE_GLOSS: Record<string, string> = {
-  sein: 'ser, estar',
-  haben: 'ter',
-  werden: 'tornar-se, ficar',
-  können: 'poder, saber',
-  müssen: 'dever, precisar',
-  dürfen: 'ter permissão',
-  sollen: 'dever',
-  wollen: 'querer',
-  wissen: 'saber',
-  tun: 'fazer',
-  machen: 'fazer',
-  sagen: 'dizer',
-  geben: 'dar',
-  nehmen: 'tomar',
-  kommen: 'vir',
-  gehen: 'ir',
-  sehen: 'ver',
-  hören: 'ouvir',
-  glauben: 'crer',
-  lieben: 'amar',
-  hoffen: 'esperar',
-  beten: 'orar',
-  loben: 'louvar',
-  danken: 'agradecer',
-  segnen: 'abençoar',
-  heiligen: 'santificar',
-  schaffen: 'criar',
-  sprechen: 'falar',
-  rufen: 'chamar',
-  antworten: 'responder',
-  fragen: 'perguntar',
-  bitten: 'pedir',
-  suchen: 'buscar',
-  finden: 'encontrar',
-  bauen: 'construir',
-  wohnen: 'habitar',
-  stehen: 'ficar de pé',
-  fallen: 'cair',
-  sterben: 'morrer',
-  leben: 'viver',
-  essen: 'comer',
-  trinken: 'beber',
-  ruhen: 'descansar',
-  ziehen: 'puxar; vestir',
-  ziehet: 'vestir; puxar',
-  anziehen: 'vestir; colocar',
-  böse: 'mau; maligno',
-  arbeiten: 'trabalhar',
-  herrschen: 'reinar',
-  richten: 'julgar',
-  kämpfen: 'lutar',
-  siegen: 'vencer',
-  retten: 'salvar',
-  vergeben: 'perdoar',
-  fürchten: 'temer',
-  vertrauen: 'confiar',
-  gott: 'Deus',
-  herr: 'Senhor',
-  himmel: 'céu',
-  erde: 'terra',
-  mensch: 'ser humano',
-  mann: 'homem',
-  frau: 'mulher',
-  kind: 'criança',
-  volk: 'povo',
-  könig: 'rei',
-  wort: 'palavra',
-  gesetz: 'lei',
-  bund: 'aliança',
-  glaube: 'fé',
-  liebe: 'amor',
-  gnade: 'graça',
-  sünde: 'pecado',
-  herz: 'coração',
-  seele: 'alma',
-  geist: 'espírito',
-  licht: 'luz',
-  finsternis: 'trevas',
-  wasser: 'água',
-  brot: 'pão',
-  blut: 'sangue',
-  haus: 'casa',
-  stadt: 'cidade',
-  land: 'terra, país',
-  berg: 'monte',
-  weg: 'caminho',
-  tag: 'dia',
-  nacht: 'noite',
-  jahr: 'ano',
-  zeit: 'tempo',
-  hand: 'mão',
-  auge: 'olho',
-};
+const DE_GLOSS: Record<string, string> = DE_GLOSS_JSON as unknown as Record<string, string>;
 
 // Verbos fortes: infinitivo → [3sg presente, pretérito 3sg, particípio II, usa-sein?]
-const STRONG: Record<string, [string, string, string, boolean]> = {
-  geben: ['gibt', 'gab', 'gegeben', false],
-  nehmen: ['nimmt', 'nahm', 'genommen', false],
-  sehen: ['sieht', 'sah', 'gesehen', false],
-  sprechen: ['spricht', 'sprach', 'gesprochen', false],
-  kommen: ['kommt', 'kam', 'gekommen', true],
-  gehen: ['geht', 'ging', 'gegangen', true],
-  stehen: ['steht', 'stand', 'gestanden', true],
-  fallen: ['fällt', 'fiel', 'gefallen', true],
-  finden: ['findet', 'fand', 'gefunden', false],
-  trinken: ['trinkt', 'trank', 'getrunken', false],
-  essen: ['isst', 'aß', 'gegessen', false],
-  rufen: ['ruft', 'rief', 'gerufen', false],
-  schaffen: ['schafft', 'schuf', 'geschaffen', false],
-  tragen: ['trägt', 'trug', 'getragen', false],
-  schlagen: ['schlägt', 'schlug', 'geschlagen', false],
-  fangen: ['fängt', 'fing', 'gefangen', false],
-  laufen: ['läuft', 'lief', 'gelaufen', true],
-  sterben: ['stirbt', 'starb', 'gestorben', true],
-  werfen: ['wirft', 'warf', 'geworfen', false],
-  helfen: ['hilft', 'half', 'geholfen', false],
-  brechen: ['bricht', 'brach', 'gebrochen', false],
-  stehlen: ['stiehlt', 'stahl', 'gestohlen', false],
-  befehlen: ['befiehlt', 'befahl', 'befohlen', false],
-  waschen: ['wäscht', 'wusch', 'gewaschen', false],
-  laden: ['lädt', 'lud', 'geladen', false],
-  schlafen: ['schläft', 'schlief', 'geschlafen', false],
-  halten: ['hält', 'hielt', 'gehalten', false],
-  raten: ['rät', 'riet', 'geraten', false],
-  fahren: ['fährt', 'fuhr', 'gefahren', true],
-  graben: ['gräbt', 'grub', 'gegraben', false],
-  schreiben: ['schreibt', 'schrieb', 'geschrieben', false],
-  bleiben: ['bleibt', 'blieb', 'geblieben', true],
-  leiden: ['leidet', 'litt', 'gelitten', false],
-  schneiden: ['schneidet', 'schnitt', 'geschnitten', false],
-  sitzen: ['sitzt', 'saß', 'gesessen', true],
-  ziehen: ['zieht', 'zog', 'gezogen', false],
-};
+const STRONG: Record<string, [string, string, string, boolean]> = STRONG_JSON as unknown as Record<string, [string, string, string, boolean]>;
 
 // Verbos mistos (tema muda, desinências fracas): nennen → nannte → genannt.
-const MIXED: Record<string, [string, string, string]> = {
-  nennen: ['nannte', 'genannt', 'nennte'],
-  kennen: ['kannte', 'gekannt', 'kennte'],
-  brennen: ['brannte', 'gebrannt', 'brennte'],
-  rennen: ['rannte', 'gerannt', 'rennte'],
-  senden: ['sandte', 'gesandt', 'sendete'],
-  wenden: ['wandte', 'gewandt', 'wendete'],
-  denken: ['dachte', 'gedacht', 'dächte'],
-  bringen: ['brachte', 'gebracht', 'brächte'],
-  wissen: ['wusste', 'gewusst', 'wüsste'],
-};
+const MIXED: Record<string, [string, string, string]> = MIXED_JSON as unknown as Record<string, [string, string, string]>;
 
-const INSEPARABLE = ['miss', 'emp', 'ent', 'zer', 'ver', 'be', 'er', 'ge'];
+const INSEPARABLE = INSEPARABLE_JSON as unknown as string[];
 
 /** Forte com prefixo inseparável (vergeben, erkennen…): sem ge- no particípio. */
 function inseparableStrong(inf: string): [string, string, string, boolean] | undefined {
@@ -224,36 +85,10 @@ function inseparableStrong(inf: string): [string, string, string, boolean] | und
 }
 
 // Exceções do conjuntivo II forte (pretérito → tema com umlaut).
-const KONJ2_STEM_FIX: Record<string, string> = {
-  starb: 'stürb',
-  warf: 'würf',
-  half: 'hülf',
-  verdarb: 'verdürb',
-};
+const KONJ2_STEM_FIX: Record<string, string> = KONJ2_STEM_FIX_JSON as unknown as Record<string, string>;
 
 // Prefixos separáveis comuns.
-const SEPARABLE = [
-  'ab',
-  'an',
-  'auf',
-  'aus',
-  'bei',
-  'ein',
-  'mit',
-  'nach',
-  'vor',
-  'zu',
-  'zurück',
-  'zusammen',
-  'her',
-  'hin',
-  'los',
-  'weg',
-  'weiter',
-  'fest',
-  'frei',
-  'heim',
-];
+const SEPARABLE = SEPARABLE_JSON as unknown as string[];
 
 function splitPrefix(inf: string): { prefix: string; base: string } {
   const low = inf.toLowerCase();
@@ -403,229 +238,9 @@ function fullTables(
   return { tables, notes };
 }
 
-const IRREGULARS: Record<string, IrregularEntry> = {
-  sein: {
-    label: 'ser, estar (auxiliar + verbo pleno)',
-    tables: [
-      table(
-        'Presente (Präsens) — sein',
-        ['', ...HEAD6.slice(1)],
-        [['forma', 'bin', 'bist', 'ist', 'sind', 'seid', 'sind']],
-        undefined,
-        SEC_IND,
-      ),
-      table(
-        'Pretérito (Präteritum) — sein',
-        ['', ...HEAD6.slice(1)],
-        [['forma', 'war', 'warst', 'war', 'waren', 'wart', 'waren']],
-        undefined,
-        SEC_IND,
-      ),
-      table(
-        'Perfeito / futuro — sein',
-        ['tempo', 'forma'],
-        [
-          ['perfeito', 'bin / ist … gewesen'],
-          ['futuro I', 'werde / wird … sein'],
-        ],
-        undefined,
-        SEC_IND,
-      ),
-      table(
-        'Conjuntivo — sein',
-        ['modo', ...HEAD6.slice(1)],
-        [
-          ['konj. I', 'sei', 'seiest', 'sei', 'seien', 'seiet', 'seien'],
-          ['konj. II', 'wäre', 'wärest', 'wäre', 'wären', 'wäret', 'wären'],
-        ],
-        undefined,
-        SEC_KONJ,
-      ),
-      table(
-        'Imperativo · particípios — sein',
-        ['categoria', 'forma', 'nota'],
-        [
-          ['imperativo', 'sei / seid', ''],
-          ['part. I', 'seiend', ''],
-          ['part. II', 'gewesen', ''],
-        ],
-        undefined,
-        SEC_IMP,
-      ),
-    ],
-    notes: ['Auxiliar do perfeito dos verbos de movimento/mudança (er ist gekommen).'],
-  },
-  haben: {
-    label: 'ter (auxiliar + verbo pleno)',
-    tables: [
-      table(
-        'Presente (Präsens) — haben',
-        ['', ...HEAD6.slice(1)],
-        [['forma', 'habe', 'hast', 'hat', 'haben', 'habt', 'haben']],
-        undefined,
-        SEC_IND,
-      ),
-      table(
-        'Pretérito (Präteritum) — haben',
-        ['', ...HEAD6.slice(1)],
-        [['forma', 'hatte', 'hattest', 'hatte', 'hatten', 'hattet', 'hatten']],
-        undefined,
-        SEC_IND,
-      ),
-      table(
-        'Perfeito / futuro — haben',
-        ['tempo', 'forma'],
-        [
-          ['perfeito', 'habe / hat … gehabt'],
-          ['futuro I', 'werde / wird … haben'],
-        ],
-        undefined,
-        SEC_IND,
-      ),
-      table(
-        'Conjuntivo — haben',
-        ['modo', ...HEAD6.slice(1)],
-        [
-          ['konj. I', 'habe', 'habest', 'habe', 'haben', 'habet', 'haben'],
-          ['konj. II', 'hätte', 'hättest', 'hätte', 'hätten', 'hättet', 'hätten'],
-        ],
-        undefined,
-        SEC_KONJ,
-      ),
-      table(
-        'Imperativo · particípios — haben',
-        ['categoria', 'forma', 'nota'],
-        [
-          ['imperativo', 'hab / habe · habt', ''],
-          ['part. I', 'habend', ''],
-          ['part. II', 'gehabt', ''],
-        ],
-        undefined,
-        SEC_IMP,
-      ),
-    ],
-    notes: ['Auxiliar do perfeito da maioria dos verbos (er hat geglaubt).'],
-  },
-  werden: {
-    label: 'tornar-se (auxiliar do futuro e da passiva)',
-    tables: [
-      table(
-        'Presente (Präsens) — werden',
-        ['', ...HEAD6.slice(1)],
-        [['forma', 'werde', 'wirst', 'wird', 'werden', 'werdet', 'werden']],
-        undefined,
-        SEC_IND,
-      ),
-      table(
-        'Pretérito (Präteritum) — werden',
-        ['', ...HEAD6.slice(1)],
-        [['forma', 'wurde', 'wurdest', 'wurde', 'wurden', 'wurdet', 'wurden']],
-        undefined,
-        SEC_IND,
-      ),
-      table(
-        'Perfeito / futuro — werden',
-        ['tempo', 'forma'],
-        [
-          ['perfeito', 'bin / ist … geworden'],
-          ['futuro I', 'werde / wird … werden'],
-        ],
-        undefined,
-        SEC_IND,
-      ),
-      table(
-        'Conjuntivo — werden',
-        ['modo', ...HEAD6.slice(1)],
-        [
-          ['konj. I', 'werde', 'werdest', 'werde', 'werden', 'werdet', 'werden'],
-          ['konj. II', 'würde', 'würdest', 'würde', 'würden', 'würdet', 'würden'],
-        ],
-        undefined,
-        SEC_KONJ,
-      ),
-      table(
-        'Imperativo · particípios — werden',
-        ['categoria', 'forma', 'nota'],
-        [
-          ['imperativo', 'werde · werdet', ''],
-          ['part. I', 'werdend', ''],
-          [
-            'part. II',
-            'geworden / worden (passiva)',
-            'worden na passiva: er wird geliebt worden sein',
-          ],
-        ],
-        undefined,
-        SEC_IMP,
-      ),
-    ],
-    notes: [
-      'würd- + infinitivo forma o “Konjunktiv-Ersatz” (ich würde gehen). Passiva: werden + part. II.',
-    ],
-  },
-  tun: {
-    label: 'fazer (irregular)',
-    tables: [
-      table(
-        'Presente (Präsens) — tun',
-        ['', ...HEAD6.slice(1)],
-        [['forma', 'tue', 'tust', 'tut', 'tun', 'tut', 'tun']],
-        undefined,
-        SEC_IND,
-      ),
-      table(
-        'Pretérito (Präteritum) — tun',
-        ['', ...HEAD6.slice(1)],
-        [['forma', 'tat', 'tatest', 'tat', 'taten', 'tatet', 'taten']],
-        undefined,
-        SEC_IND,
-      ),
-      table(
-        'Perfeito / futuro — tun',
-        ['tempo', 'forma'],
-        [
-          ['perfeito', 'habe / hat … getan'],
-          ['futuro I', 'werde / wird … tun'],
-        ],
-        undefined,
-        SEC_IND,
-      ),
-      table(
-        'Conjuntivo — tun',
-        ['modo', ...HEAD6.slice(1)],
-        [
-          ['konj. I', 'tue', 'tuest', 'tue', 'tuen', 'tuet', 'tuen'],
-          ['konj. II', 'täte', 'tätest', 'täte', 'täten', 'tätet', 'täten'],
-        ],
-        undefined,
-        SEC_KONJ,
-      ),
-      table(
-        'Imperativo · particípios — tun',
-        ['categoria', 'forma', 'nota'],
-        [
-          ['imperativo', 'tu / tue · tut', ''],
-          ['part. I', 'tuend', ''],
-          ['part. II', 'getan', ''],
-        ],
-        undefined,
-        SEC_IMP,
-      ),
-    ],
-    notes: [],
-  },
-};
+const IRREGULARS: Record<string, IrregularEntry> = IRREGULARS_JSON as unknown as Record<string, IrregularEntry>;
 
-const MODALS: Record<string, [string, string, string]> = {
-  // inf → [sg3 presente, pretérito 3sg, part. II]
-  können: ['kann', 'konnte', 'gekonnt'],
-  müssen: ['muss', 'musste', 'gemusst'],
-  dürfen: ['darf', 'durfte', 'gedurft'],
-  sollen: ['soll', 'sollte', 'gesollt'],
-  wollen: ['will', 'wollte', 'gewollt'],
-  mögen: ['mag', 'mochte', 'gemocht'],
-  wissen: ['weiß', 'wusste', 'gewusst'],
-};
+const MODALS: Record<string, [string, string, string]> = MODALS_JSON as unknown as Record<string, [string, string, string]>;
 
 function modalFull(inf: string): { tables: MorphTable[]; notes: string[] } {
   const forms: Record<string, string[][]> = {
@@ -728,30 +343,11 @@ function modalFull(inf: string): { tables: MorphTable[]; notes: string[] } {
 }
 
 // Femininos em -nis (os demais -nis são neutros: Geheimnis, Zeugnis).
-const DE_NIS_FEM = new Set([
-  'finsternis', 'kenntnis', 'erkenntnis', 'erlaubnis', 'besorgnis', 'fäulnis',
-  'bedrängnis', 'betrübnis', 'wildnis', 'verdammnis', 'empfängnis',
-]);
+const DE_NIS_FEM = new Set<string>(DE_NIS_FEM_JSON);
 // Masculinos fracos (n-Deklination): den/dem/des Menschen.
-const DE_WEAK_MASC = new Set([
-  'mensch', 'herr', 'knabe', 'hirte', 'prophet', 'fürst', 'held', 'bote', 'löwe',
-  'junge', 'christ', 'nachbar', 'zeuge', 'erbe', 'gefährte', 'jude', 'heide',
-  'apostel', 'name',
-].filter((w) => w !== 'apostel'));
+const DE_WEAK_MASC = new Set<string>(DE_WEAK_MASC_JSON);
 // ERR-131/GRAM-76: plural (ou dativo plural) → singular do lema.
-const DE_SG_OF_PL: Record<string, string> = {
-  menschen: 'Mensch', kinder: 'Kind', kindern: 'Kind', bücher: 'Buch', büchern: 'Buch',
-  männer: 'Mann', männern: 'Mann', frauen: 'Frau', häuser: 'Haus', häusern: 'Haus',
-  götter: 'Gott', wörter: 'Wort', worte: 'Wort', worten: 'Wort', väter: 'Vater', vätern: 'Vater',
-  mütter: 'Mutter', brüder: 'Bruder', brüdern: 'Bruder', söhne: 'Sohn', söhnen: 'Sohn',
-  hände: 'Hand', händen: 'Hand', nächte: 'Nacht', tage: 'Tag', tagen: 'Tag',
-  himmeln: 'Himmel', wassern: 'Wasser', wasser: 'Wasser', jünger: 'Jünger', jüngern: 'Jünger',
-  herren: 'Herr', propheten: 'Prophet', engel: 'Engel', engeln: 'Engel',
-  völker: 'Volk', völkern: 'Volk', augen: 'Auge', herzen: 'Herz', sünden: 'Sünde',
-  finsternisse: 'Finsternis', geheimnisse: 'Geheimnis', zeichen: 'Zeichen',
-  tiere: 'Tier', tieren: 'Tier', lichter: 'Licht', früchte: 'Frucht', bäume: 'Baum',
-  vögel: 'Vogel', fische: 'Fisch', fischen: 'Fisch', sterne: 'Stern', sternen: 'Stern',
-};
+const DE_SG_OF_PL: Record<string, string> = DE_SG_OF_PL_JSON as unknown as Record<string, string>;
 
 function nounTables(word: string): {
   tables: MorphTable[];
@@ -950,65 +546,9 @@ function adjectiveTables(lemma: string): MorphTable[] {
 
 // Adjetivos minúsculos: sufixos típicos + lista dos frequentes (gut, heilig…).
 const DE_ADJ_END = /(ig|lich|isch|bar|sam|los|voll|haft|ern|iv)$/;
-const DE_ADJ_COMMON = new Set([
-  'gut',
-  'groß',
-  'gross',
-  'klein',
-  'neu',
-  'alt',
-  'jung',
-  'hoch',
-  'heilig',
-  'ewig',
-  'wahr',
-  'falsch',
-  'stark',
-  'schwach',
-  'schnell',
-  'langsam',
-  'teuer',
-  'billig',
-  'warm',
-  'kalt',
-  'hell',
-  'dunkel',
-  'böse',
-  'bose',
-  'gut',
-  'schön',
-  'schon',
-  'fern',
-  'nah',
-  'tief',
-  'breit',
-  'lang',
-  'kurz',
-  'voll',
-  'leer',
-  'rein',
-  'klar',
-  'froh',
-  'treu',
-  'frei',
-  'fromm',
-  'mild',
-  'wild',
-  'sanft',
-  'gleich',
-  'eigen',
-]);
+const DE_ADJ_COMMON = new Set<string>(DE_ADJ_COMMON_JSON);
 
-const DE_NOUN_ISCH = new Set([
-  'harnisch',
-  'tisch',
-  'fisch',
-  'wisch',
-  'mensch',
-  'wunsch',
-  'busch',
-  'marsch',
-]);
+const DE_NOUN_ISCH = new Set<string>(DE_NOUN_ISCH_JSON);
 
 function isGermanAdjective(lemma: string): boolean {
   if (DE_NOUN_ISCH.has(lemma)) return false;
@@ -1029,59 +569,14 @@ function isGermanAdjectiveForm(lemma: string): boolean {
 
 // Formas flexionadas que o dicionário guarda como raiz: sem isto "weidet"
 // era tratado como infinitivo (*weidete → *weidettete).
-const DE_SURFACE_LEMMA: Record<string, string> = {
-  weidet: 'weiden',
-  weidete: 'weiden',
-  weidetest: 'weiden',
-  weideten: 'weiden',
-  geweidet: 'weiden',
-  // ERR-74/ERR-76: pretérito forte, pretérito fraco e dativo plural.
-  schuf: 'schaffen',
-  schwebte: 'schweben',
-  wassern: 'Wasser',
-};
+const DE_SURFACE_LEMMA: Record<string, string> = DE_SURFACE_LEMMA_JSON as unknown as Record<string, string>;
 
 // Classes fechadas que o sufixo verbal sequestrava (und → *unde/undest/undet).
 // O adaptador converte `unknown` pela tabela de classes fechadas do motor.
 // DE-SYS-02: classes fechadas alemãs com kind específico, para não caírem no
 // fallback verb-weak. Inclui artigos, pronomes, preposições, conjunções,
 // advérbios, numerais e contrações.
-const DE_CLOSED: Record<string, GermanKind> = {
-  // Artigos
-  'der': 'article', 'die': 'article', 'das': 'article', 'den': 'article',
-  'dem': 'article', 'des': 'article', 'ein': 'article', 'eine': 'article',
-  'einen': 'article', 'einem': 'article', 'einer': 'article', 'eines': 'article',
-  // Conjunções
-  'und': 'conjunction', 'oder': 'conjunction', 'aber': 'conjunction',
-  'sondern': 'conjunction', 'denn': 'conjunction', 'weil': 'conjunction',
-  'während': 'conjunction', 'bis': 'conjunction', 'bevor': 'conjunction',
-  'wenn': 'conjunction', 'obwohl': 'conjunction', 'damit': 'conjunction',
-  'also': 'conjunction', 'deshalb': 'conjunction', 'da': 'conjunction',
-  // Preposições
-  'in': 'preposition', 'an': 'preposition', 'zu': 'preposition',
-  'auf': 'preposition', 'mit': 'preposition', 'von': 'preposition',
-  'bei': 'preposition', 'nach': 'preposition', 'vor': 'preposition',
-  'über': 'preposition', 'unter': 'preposition', 'durch': 'preposition',
-  'für': 'preposition', 'ohne': 'preposition', 'gegen': 'preposition',
-  'um': 'preposition', 'hinter': 'preposition', 'neben': 'preposition',
-  'zwischen': 'preposition', 'entlang': 'preposition',
-  // Contrações ADP+DET
-  'im': 'preposition', 'ins': 'preposition', 'zum': 'preposition',
-  'zur': 'preposition', 'am': 'preposition',
-  'vom': 'preposition', 'beim': 'preposition', 'aufs': 'preposition',
-  'durchs': 'preposition', 'fürs': 'preposition', 'ums': 'preposition',
-  // Advérbios
-  'nicht': 'adverb', 'ja': 'adverb', 'nein': 'adverb', 'schon': 'adverb',
-  // Substantivos comuns que não devem cair em adverb sem tabela
-  'morgen': 'noun',
-  'wahrlich': 'adverb', 'auch': 'adverb', 'nur': 'adverb', 'sehr': 'adverb',
-  'wieder': 'adverb', 'noch': 'adverb', 'bald': 'adverb', 'heute': 'adverb',
-  'gestern': 'adverb', 'hier': 'adverb', 'dort': 'adverb',
-  // Numerais
-  'eins': 'numeral', 'zwei': 'numeral', 'drei': 'numeral', 'vier': 'numeral',
-  'fünf': 'numeral', 'sechs': 'numeral', 'sieben': 'numeral', 'acht': 'numeral',
-  'neun': 'numeral', 'zehn': 'numeral',
-};
+const DE_CLOSED: Record<string, GermanKind> = DE_CLOSED_JSON as unknown as Record<string, GermanKind>;
 
 export function analyzeGermanWord(
   raw: string,

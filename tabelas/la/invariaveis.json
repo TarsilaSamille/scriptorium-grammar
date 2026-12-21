@@ -1,0 +1,19 @@
+{
+  "autem": { "kind": "conjunction", "gloss": "porém, contudo" },
+  "enim": { "kind": "conjunction", "gloss": "pois, porque" },
+  "ergo": { "kind": "conjunction", "gloss": "portanto, logo" },
+  "igitur": { "kind": "conjunction", "gloss": "portanto, pois" },
+  "quoque": { "kind": "adverb", "gloss": "também" },
+  "cumque": { "kind": "conjunction", "gloss": "e quando (cum + -que)" },
+  "non": { "kind": "adverb", "gloss": "não" },
+  "ibi": { "kind": "adverb", "gloss": "ali, lá" },
+  "mane": { "kind": "adverb", "gloss": "de manhã, pela manhã" },
+  "ecce": { "kind": "adverb", "gloss": "eis, vede" },
+  "sicut": { "kind": "conjunction", "gloss": "como, assim como" },
+  "usque": { "kind": "adverb", "gloss": "até" },
+  "coram": { "kind": "preposition", "gloss": "diante de, na presença de" },
+  "post": { "kind": "preposition", "gloss": "depois de, após" },
+  "inter": { "kind": "preposition", "gloss": "entre" },
+  "contra": { "kind": "preposition", "gloss": "contra, diante de" },
+  "septem": { "kind": "numeral", "gloss": "sete (numeral invariável)" }
+}

@@ -1,0 +1,5 @@
+{
+  "αγγαι": { "kind": "proper", "lemma": "Ἀγγαί", "note": "Nome próprio bíblico (Ageu).", "gloss": "Ageu" },
+  "αγχις": { "kind": "adverb", "lemma": "ἄγχι", "note": "Advérbio (“perto, próximo”).", "gloss": "perto" },
+  "αιε": { "kind": "adverb", "lemma": "ἀεί", "note": "Advérbio (“sempre”).", "gloss": "sempre" }
+}

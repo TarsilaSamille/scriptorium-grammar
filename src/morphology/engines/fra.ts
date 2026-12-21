@@ -5,6 +5,15 @@
 // dire, pouvoir...). Substantivo: gênero + plural. Adjetivo: flexão + grau.
 // Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
+import FRENCH_KIND_LABEL_JSON from '../../../tabelas/fr/rotulos.json';
+import FULL_JSON from '../../../tabelas/fr/verbos-irregulares.json';
+import STEM_JSON from '../../../tabelas/fr/verbos-radicais.json';
+import FR_DOUBLE_ER_JSON from '../../../tabelas/fr/verbos-dobram-consoante.json';
+import FR_IRREG_SURFACE_JSON from '../../../tabelas/fr/formas-verbais.json';
+import FR_PL_IRREG_JSON from '../../../tabelas/fr/plurais.json';
+import FR_SG_S_JSON from '../../../tabelas/fr/singulares-em-s.json';
+import FR_CLIT_JSON from '../../../tabelas/fr/cliticos.json';
+import ETRE_VERBS_JSON from '../../../tabelas/fr/verbos-com-etre.json';
 import { lazyLemmaIndex, lemmaOfForm } from '../fullIndex';
 import { buildFullVerbTables } from '../fullVerbTables';
 import {
@@ -37,17 +46,7 @@ export interface FrenchAnalysis {
 
 export const wiktionaryUrlFr = (lemma: string): string => wiktionaryUrl(lemma, 'French');
 
-export const FRENCH_KIND_LABEL: Record<FrenchKind, string> = {
-  verb: 'Verbo (conjugação regular)',
-  'verb-irregular': 'Verbo irregular',
-  noun: 'Substantivo',
-  adjective: 'Adjetivo',
-  adverb: 'Advérbio',
-  pronoun: 'Pronome',
-  preposition: 'Preposição',
-  conjunction: 'Conjunção',
-  unknown: '—',
-};
+export const FRENCH_KIND_LABEL: Record<FrenchKind, string> = FRENCH_KIND_LABEL_JSON as unknown as Record<FrenchKind, string>;
 
 const PERSONS = ['je', 'tu', 'il/elle', 'nous', 'vous', 'ils/elles'];
 
@@ -67,68 +66,7 @@ interface FullIrreg {
   notes: string[];
 }
 
-const FULL: Record<string, FullIrreg> = {
-  être: {
-    label: 'ser, estar (auxiliar)',
-    pres: ['suis', 'es', 'est', 'sommes', 'êtes', 'sont'],
-    imp: ['étais', 'étais', 'était', 'étions', 'étiez', 'étaient'],
-    pret: ['fus', 'fus', 'fut', 'fûmes', 'fûtes', 'furent'],
-    fut: ['serai', 'seras', 'sera', 'serons', 'serez', 'seront'],
-    cond: ['serais', 'serais', 'serait', 'serions', 'seriez', 'seraient'],
-    subj: ['sois', 'sois', 'soit', 'soyons', 'soyez', 'soient'],
-    impSubj: ['fusse', 'fusses', 'fût', 'fussions', 'fussiez', 'fussent'],
-    imperative: ['sois', 'soyons', 'soyez'],
-    inf: 'être',
-    ger: 'en étant',
-    part: 'été',
-    notes: ['Auxiliar dos tempos compostos com particípio concordado (elle est venue).'],
-  },
-  avoir: {
-    label: 'ter (auxiliar)',
-    pres: ['ai', 'as', 'a', 'avons', 'avez', 'ont'],
-    imp: ['avais', 'avais', 'avait', 'avions', 'aviez', 'avaient'],
-    pret: ['eus', 'eus', 'eut', 'eûmes', 'eûtes', 'eurent'],
-    fut: ['aurai', 'auras', 'aura', 'aurons', 'aurez', 'auront'],
-    cond: ['aurais', 'aurais', 'aurait', 'aurions', 'auriez', 'auraient'],
-    subj: ['aie', 'aies', 'ait', 'ayons', 'ayez', 'aient'],
-    impSubj: ['eusse', 'eusses', 'eût', 'eussions', 'eussiez', 'eussent'],
-    imperative: ['aie', 'ayons', 'ayez'],
-    inf: 'avoir',
-    ger: 'en ayant',
-    part: 'eu',
-    notes: ['Auxiliar da maioria dos verbos (j’ai cru).'],
-  },
-  aller: {
-    label: 'ir (movimento + futuro próximo)',
-    pres: ['vais', 'vas', 'va', 'allons', 'allez', 'vont'],
-    imp: ['allais', 'allais', 'allait', 'allions', 'alliez', 'allaient'],
-    pret: ['allai', 'allas', 'alla', 'allâmes', 'allâtes', 'allèrent'],
-    fut: ['irai', 'iras', 'ira', 'irons', 'irez', 'iront'],
-    cond: ['irais', 'irais', 'irait', 'irions', 'iriez', 'iraient'],
-    subj: ['aille', 'ailles', 'aille', 'allions', 'alliez', 'aillent'],
-    impSubj: ['allasse', 'allasses', 'allât', 'allassions', 'allassiez', 'allassent'],
-    imperative: ['va', 'allons', 'allez'],
-    inf: 'aller',
-    ger: 'en allant',
-    part: 'allé',
-    notes: ['Supletivo (vais/allons/irai). Futuro próximo: aller + infinitivo.'],
-  },
-  faire: {
-    label: 'fazer',
-    pres: ['fais', 'fais', 'fait', 'faisons', 'faites', 'font'],
-    imp: ['faisais', 'faisais', 'faisait', 'faisions', 'faisiez', 'faisaient'],
-    pret: ['fis', 'fis', 'fit', 'fîmes', 'fîtes', 'firent'],
-    fut: ['ferai', 'feras', 'fera', 'ferons', 'ferez', 'feront'],
-    cond: ['ferais', 'ferais', 'ferait', 'ferions', 'feriez', 'feraient'],
-    subj: ['fasse', 'fasses', 'fasse', 'fassions', 'fassiez', 'fassent'],
-    impSubj: ['fisse', 'fisses', 'fît', 'fissions', 'fissiez', 'fissent'],
-    imperative: ['fais', 'faisons', 'faites'],
-    inf: 'faire',
-    ger: 'en faisant',
-    part: 'fait',
-    notes: [],
-  },
-};
+const FULL: Record<string, FullIrreg> = FULL_JSON as unknown as Record<string, FullIrreg>;
 
 interface StemSpec {
   pres: string[];
@@ -146,222 +84,7 @@ interface StemSpec {
   imperative?: string[];
 }
 // Tema do imperfeito/subjuntivo deriva do 1pl do presente; aqui vai direto.
-const STEM: Record<string, StemSpec> = {
-  dire: {
-    pres: ['dis', 'dis', 'dit', 'disons', 'dites', 'disent'],
-    impStem: 'dis',
-    pretStem: 'd',
-    futStem: 'dir',
-    subjStem: 'dis',
-    part: 'dit',
-    pretType: 'i',
-  },
-  pouvoir: {
-    pres: ['peux', 'peux', 'peut', 'pouvons', 'pouvez', 'peuvent'],
-    impStem: 'pouv',
-    pretStem: 'p',
-    futStem: 'pourr',
-    subjStem: 'puiss',
-    part: 'pu',
-    pretType: 'u',
-    subjAll: true,
-    imperative: [],
-  },
-  savoir: {
-    pres: ['sais', 'sais', 'sait', 'savons', 'savez', 'savent'],
-    impStem: 'sav',
-    pretStem: 's',
-    futStem: 'saur',
-    subjStem: 'sach',
-    part: 'su',
-    pretType: 'u',
-    subjAll: true,
-    imperative: ['sache', 'sachons', 'sachez'],
-    ger: 'en sachant',
-  },
-  vouloir: {
-    pres: ['veux', 'veux', 'veut', 'voulons', 'voulez', 'veulent'],
-    impStem: 'voul',
-    pretStem: 'voul',
-    futStem: 'voudr',
-    subjStem: 'veuill',
-    part: 'voulu',
-    pretType: 'u',
-    imperative: ['veuille', 'veuillons', 'veuillez'],
-  },
-  devoir: {
-    pres: ['dois', 'dois', 'doit', 'devons', 'devez', 'doivent'],
-    impStem: 'dev',
-    pretStem: 'd',
-    futStem: 'devr',
-    subjStem: 'doiv',
-    part: 'dû',
-    pretType: 'u',
-  },
-  recevoir: {
-    pres: ['reçois', 'reçois', 'reçoit', 'recevons', 'recevez', 'reçoivent'],
-    impStem: 'recev',
-    pretStem: 'reç',
-    futStem: 'recevr',
-    subjStem: 'reçoiv',
-    part: 'reçu',
-    pretType: 'u',
-  },
-  venir: {
-    pres: ['viens', 'viens', 'vient', 'venons', 'venez', 'viennent'],
-    impStem: 'ven',
-    pretStem: 'v',
-    futStem: 'viendr',
-    subjStem: 'vienn',
-    part: 'venu',
-    pretType: 'in',
-  },
-  prendre: {
-    pres: ['prends', 'prends', 'prend', 'prenons', 'prenez', 'prennent'],
-    impStem: 'pren',
-    pretStem: 'pr',
-    futStem: 'prendr',
-    subjStem: 'prenn',
-    part: 'pris',
-    pretType: 'i',
-  },
-  mettre: {
-    pres: ['mets', 'mets', 'met', 'mettons', 'mettez', 'mettent'],
-    impStem: 'mett',
-    pretStem: 'm',
-    futStem: 'mettr',
-    subjStem: 'mett',
-    part: 'mis',
-    pretType: 'i',
-  },
-  voir: {
-    pres: ['vois', 'vois', 'voit', 'voyons', 'voyez', 'voient'],
-    impStem: 'voy',
-    pretStem: 'v',
-    futStem: 'verr',
-    subjStem: 'voi',
-    part: 'vu',
-    pretType: 'i',
-  },
-  croire: {
-    pres: ['crois', 'crois', 'croit', 'croyons', 'croyez', 'croient'],
-    impStem: 'croy',
-    pretStem: 'cr',
-    futStem: 'croir',
-    subjStem: 'croi',
-    part: 'cru',
-    pretType: 'u',
-  },
-  lire: {
-    pres: ['lis', 'lis', 'lit', 'lisons', 'lisez', 'lisent'],
-    impStem: 'lis',
-    pretStem: 'l',
-    futStem: 'lir',
-    subjStem: 'lis',
-    part: 'lu',
-    pretType: 'u',
-  },
-  écrire: {
-    pres: ['écris', 'écris', 'écrit', 'écrivons', 'écrivez', 'écrivent'],
-    impStem: 'écriv',
-    pretStem: 'écriv',
-    futStem: 'écrir',
-    subjStem: 'écriv',
-    part: 'écrit',
-    pretType: 'i',
-  },
-  boire: {
-    pres: ['bois', 'bois', 'boit', 'buvons', 'buvez', 'boivent'],
-    impStem: 'buv',
-    pretStem: 'b',
-    futStem: 'boir',
-    subjStem: 'boiv',
-    part: 'bu',
-    pretType: 'u',
-  },
-  vivre: {
-    pres: ['vis', 'vis', 'vit', 'vivons', 'vivez', 'vivent'],
-    impStem: 'viv',
-    pretStem: 'véc',
-    futStem: 'vivr',
-    subjStem: 'viv',
-    part: 'vécu',
-    pretType: 'u',
-  },
-  suivre: {
-    pres: ['suis', 'suis', 'suit', 'suivons', 'suivez', 'suivent'],
-    impStem: 'suiv',
-    pretStem: 'suiv',
-    futStem: 'suivr',
-    subjStem: 'suiv',
-    part: 'suivi',
-    pretType: 'i',
-  },
-  mourir: {
-    pres: ['meurs', 'meurs', 'meurt', 'mourons', 'mourez', 'meurent'],
-    impStem: 'mour',
-    pretStem: 'mour',
-    futStem: 'mourr',
-    subjStem: 'meur',
-    part: 'mort',
-    pretType: 'u',
-  },
-  naître: {
-    pres: ['nais', 'nais', 'naît', 'naissons', 'naissez', 'naissent'],
-    impStem: 'naiss',
-    pretStem: 'naqu',
-    futStem: 'naîtr',
-    subjStem: 'naiss',
-    part: 'né',
-    pretType: 'i',
-  },
-  partir: {
-    pres: ['pars', 'pars', 'part', 'partons', 'partez', 'partent'],
-    impStem: 'part',
-    pretStem: 'part',
-    futStem: 'partir',
-    subjStem: 'part',
-    part: 'parti',
-    pretType: 'i',
-  },
-  sortir: {
-    pres: ['sors', 'sors', 'sort', 'sortons', 'sortez', 'sortent'],
-    impStem: 'sort',
-    pretStem: 'sort',
-    futStem: 'sortir',
-    subjStem: 'sort',
-    part: 'sorti',
-    pretType: 'i',
-  },
-  dormir: {
-    pres: ['dors', 'dors', 'dort', 'dormons', 'dormez', 'dorment'],
-    impStem: 'dorm',
-    pretStem: 'dorm',
-    futStem: 'dormir',
-    subjStem: 'dorm',
-    part: 'dormi',
-    pretType: 'i',
-  },
-  servir: {
-    pres: ['sers', 'sers', 'sert', 'servons', 'servez', 'servent'],
-    impStem: 'serv',
-    pretStem: 'serv',
-    futStem: 'servir',
-    subjStem: 'serv',
-    part: 'servi',
-    pretType: 'i',
-  },
-  pleuvoir: {
-    pres: ['pleut', 'pleut', 'pleut', 'pleuvent', 'pleuvent', 'pleuvent'],
-    impStem: 'pleuv',
-    pretStem: 'pl',
-    futStem: 'pleuvr',
-    subjStem: 'pleuv',
-    part: 'plu',
-    pretType: 'u',
-    imperative: [],
-  },
-};
+const STEM: Record<string, StemSpec> = STEM_JSON as unknown as Record<string, StemSpec>;
 
 // GRAM-74: verbos em -uire (produire, conduire, construire…) conjugavam como
 // -re regular (produi, produions). Tema em -uis- no plural, imperfeito,
@@ -484,11 +207,7 @@ function stemTables(display: string, _stem: string, conj: string, spec: StemSpec
 }
 
 // -eler/-eter que dobram a consoante (os demais levam è: acheter, geler).
-const FR_DOUBLE_ER = new Set([
-  'appeler', 'rappeler', 'jeter', 'rejeter', 'projeter', 'renouveler', 'épeler', 'ficeler',
-  'étinceler', 'ruisseler', 'chanceler', 'niveler', 'feuilleter', 'cacheter', 'épousseter',
-  'atteler', 'dételer', 'interjeter', 'déjeter', 'empaqueter', 'voleter', 'grommeler',
-]);
+const FR_DOUBLE_ER = new Set<string>(FR_DOUBLE_ER_JSON);
 
 function regularTables(display: string, stem: string, conj: string): MorphTable[] {
   let pres: string[];
@@ -626,38 +345,11 @@ function adjectiveTables(word: string): MorphTable[] {
   ];
 }
 
-const FR_IRREG_SURFACE: Record<string, string> = {
-  vint: 'venir', vinrent: 'venir', vins: 'venir',
-  fit: 'faire', firent: 'faire', fis: 'faire',
-  dit: 'dire', dirent: 'dire',
-  vit: 'voir', virent: 'voir',
-  prit: 'prendre', prirent: 'prendre',
-  mit: 'mettre', mirent: 'mettre',
-  sut: 'savoir', surent: 'savoir',
-  put: 'pouvoir', purent: 'pouvoir',
-  voulut: 'vouloir', voulurent: 'vouloir',
-  alla: 'aller', allèrent: 'aller',
-  // ERR-74/ERR-76: passé simple de produire e plural irregular de eau.
-  produisit: 'produire', produisirent: 'produire',
-  eaux: 'eau',
-};
+const FR_IRREG_SURFACE: Record<string, string> = FR_IRREG_SURFACE_JSON as unknown as Record<string, string>;
 
-const FR_PL_IRREG: Record<string, string> = {
-  yeux: 'œil', cieux: 'ciel', aïeux: 'aïeul', travaux: 'travail', vitraux: 'vitrail',
-  messieurs: 'monsieur', mesdames: 'madame', bœufs: 'bœuf',
-};
+const FR_PL_IRREG: Record<string, string> = FR_PL_IRREG_JSON as unknown as Record<string, string>;
 // Singulares terminados em -s/-x/-z (não são plurais).
-const FR_SG_S = new Set([
-  'temps', 'corps', 'fils', 'pas', 'bras', 'dos', 'repas', 'pays', 'fois', 'mois',
-  'avis', 'paradis', 'parvis', 'souris', 'tapis', 'prix', 'voix', 'croix', 'paix',
-  'noix', 'choix', 'poids', 'bois', 'lis', 'jus', 'abus', 'refus', 'vieux', 'heureux',
-  'gros', 'mauvais', 'gras', 'bas', 'las', 'divers', 'frais', 'épais', 'remords',
-  'univers', 'succès', 'progrès', 'procès', 'excès', 'accès', 'décès', 'ours',
-  'cours', 'discours', 'secours', 'concours', 'parcours', 'recours', 'velours',
-  'puits', 'fonds', 'relais', 'palais', 'marais', 'gens', 'mœurs', 'ténèbres',
-  'nez', 'riz', 'gaz', 'faux', 'doux', 'roux', 'jaloux', 'époux', 'courroux',
-  'perdrix', 'flux', 'larynx', 'sphinx', 'lynx', 'houx', 'taux', 'choux',
-]);
+const FR_SG_S = new Set<string>(FR_SG_S_JSON);
 
 /** Singular de um plural nominal regular/irregular, ou null. */
 function frenchNounSingular(word: string): string | null {
@@ -932,22 +624,7 @@ export function analyzeFrenchWord(input: string): FrenchAnalysis | null {
 }
 
 // ---- clíticos + índice forma→lema (irregulares: vais→aller, dit→dire) ----
-const FR_CLIT = new Set([
-  'moi',
-  'toi',
-  'lui',
-  'leur',
-  'nous',
-  'vous',
-  'me',
-  'te',
-  'se',
-  'le',
-  'la',
-  'les',
-  'y',
-  'en',
-]);
+const FR_CLIT = new Set<string>(FR_CLIT_JSON);
 
 /** donne-moi → donne; parle-t-il → parle (-t- eufônico ignorado). */
 export function decliticizeFr(form: string): string[] {
@@ -986,27 +663,7 @@ export function frenchLemmaOfForm(form: string): string[] {
 
 // Verbos com auxiliar être no passé composé (DR MRS VANDERTRAMP + reflexivos,
 // que o motor marca à parte). Todo o resto usa avoir.
-const ETRE_VERBS = new Set([
-  'aller',
-  'venir',
-  'revenir',
-  'devenir',
-  'arriver',
-  'partir',
-  'repartir',
-  'entrer',
-  'rentrer',
-  'sortir',
-  'monter',
-  'descendre',
-  'naître',
-  'mourir',
-  'tomber',
-  'rester',
-  'retourner',
-  'passer',
-  'naitre',
-]);
+const ETRE_VERBS = new Set<string>(ETRE_VERBS_JSON);
 
 /** Nota de auxiliar para o cartão do verbo (être × avoir + concordância). */
 export function frenchAuxNote(lemma: string): string | null {

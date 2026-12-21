@@ -1,0 +1,21 @@
+{
+  "πιστευω": { "pt": "+ dativo (crer em) / εἰς + acusativo", "en": "+ dative / εἰς + accusative" },
+  "ἀκουω": { "pt": "+ genitivo (ouvir de) / + acusativo (ouvir algo)", "en": "+ genitive / + accusative" },
+  "ὁραω": { "pt": "+ acusativo", "en": "+ accusative" },
+  "λεγω": { "pt": "+ dativo (dizer a) / πρός + acusativo", "en": "+ dative / πρός + accusative" },
+  "διδωμι": { "pt": "+ dativo (dar a) + acusativo (algo)", "en": "+ dative + accusative" },
+  "ἐρχομαι": { "pt": "εἰς / πρός + acusativo (vir a)", "en": "εἰς / πρός + accusative" },
+  "πορευομαι": { "pt": "εἰς + acusativo", "en": "εἰς + accusative" },
+  "ἁπτομαι": { "pt": "+ genitivo (tocar em)", "en": "+ genitive" },
+  "ἀγαπαω": { "pt": "+ acusativo", "en": "+ accusative" },
+  "εὐχαριστεω": { "pt": "+ dativo (agradecer a)", "en": "+ dative" },
+  "ποιέω": { "pt": "+ acusativo", "en": "+ accusative" },
+  "δύναμαι": { "pt": "+ infinitivo", "en": "+ infinitive" },
+  "οἶδα": { "pt": "+ acusativo / + infinitivo", "en": "+ accusative / + infinitive" },
+  "γίνομαι": { "pt": "+ nominativo (predicativo)", "en": "+ nominative" },
+  "ἔχω": { "pt": "+ acusativo", "en": "+ accusative" },
+  "προς": {
+    "pt": "+ genitivo (movimento) / + dativo (junto a) / + acusativo (direção, pessoa)",
+    "en": "+ genitive (motion) / + dative (near) / + accusative (direction, person)"
+  }
+}

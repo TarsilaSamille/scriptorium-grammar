@@ -2,6 +2,36 @@
 // Infere um posHint confiável (noun | verb | adjective) quando não há etiqueta do dicionário,
 // olhando o token imediatamente anterior (artigo, preposição, pronome sujeito, auxiliar, negação).
 
+import NOUN_TRIGGERS_JSON_pt from '../../tabelas/pt/antes-de-substantivo.json';
+import NOUN_TRIGGERS_JSON_es from '../../tabelas/es/antes-de-substantivo.json';
+import NOUN_TRIGGERS_JSON_fr from '../../tabelas/fr/antes-de-substantivo.json';
+import NOUN_TRIGGERS_JSON_it from '../../tabelas/it/antes-de-substantivo.json';
+import NOUN_TRIGGERS_JSON_en from '../../tabelas/en/antes-de-substantivo.json';
+import NOUN_TRIGGERS_JSON_de from '../../tabelas/de/antes-de-substantivo.json';
+import NOUN_TRIGGERS_JSON_grc from '../../tabelas/grc/antes-de-substantivo.json';
+import NOUN_TRIGGERS_JSON_la from '../../tabelas/la/antes-de-substantivo.json';
+import NOUN_TRIGGERS_JSON_ru from '../../tabelas/ru/antes-de-substantivo.json';
+import NOUN_TRIGGERS_JSON_id from '../../tabelas/id/antes-de-substantivo.json';
+import VERB_TRIGGERS_JSON_pt from '../../tabelas/pt/antes-de-verbo.json';
+import VERB_TRIGGERS_JSON_es from '../../tabelas/es/antes-de-verbo.json';
+import VERB_TRIGGERS_JSON_fr from '../../tabelas/fr/antes-de-verbo.json';
+import VERB_TRIGGERS_JSON_it from '../../tabelas/it/antes-de-verbo.json';
+import VERB_TRIGGERS_JSON_en from '../../tabelas/en/antes-de-verbo.json';
+import VERB_TRIGGERS_JSON_de from '../../tabelas/de/antes-de-verbo.json';
+import VERB_TRIGGERS_JSON_grc from '../../tabelas/grc/antes-de-verbo.json';
+import VERB_TRIGGERS_JSON_la from '../../tabelas/la/antes-de-verbo.json';
+import VERB_TRIGGERS_JSON_ru from '../../tabelas/ru/antes-de-verbo.json';
+import VERB_TRIGGERS_JSON_heb from '../../tabelas/heb/antes-de-verbo.json';
+import VERB_TRIGGERS_JSON_ar from '../../tabelas/ar/antes-de-verbo.json';
+import VERB_TRIGGERS_JSON_id from '../../tabelas/id/antes-de-verbo.json';
+import ADJ_TRIGGERS_JSON_pt from '../../tabelas/pt/antes-de-adjetivo.json';
+import ADJ_TRIGGERS_JSON_es from '../../tabelas/es/antes-de-adjetivo.json';
+import ADJ_TRIGGERS_JSON_fr from '../../tabelas/fr/antes-de-adjetivo.json';
+import ADJ_TRIGGERS_JSON_it from '../../tabelas/it/antes-de-adjetivo.json';
+import ADJ_TRIGGERS_JSON_en from '../../tabelas/en/antes-de-adjetivo.json';
+import ADJ_TRIGGERS_JSON_de from '../../tabelas/de/antes-de-adjetivo.json';
+import ADJ_TRIGGERS_JSON_ru from '../../tabelas/ru/antes-de-adjetivo.json';
+import ADJ_TRIGGERS_JSON_id from '../../tabelas/id/antes-de-adjetivo.json';
 import { loadMorphSync, type LangTab } from './adaptersSync';
 import type { NormAnalysis } from './analysis';
 import type { WordClassId } from './wordClasses';
@@ -20,42 +50,42 @@ const NORM_TOKEN = (s: string): string =>
     .toLowerCase();
 
 const NOUN_TRIGGERS: Partial<Record<LangTab, Set<string>>> = {
-  pt: new Set(['o', 'a', 'os', 'as', 'um', 'uma', 'uns', 'umas', 'do', 'da', 'dos', 'das', 'no', 'na', 'nos', 'nas', 'ao', 'à', 'aos', 'às', 'pelo', 'pela', 'meu', 'minha', 'teu', 'tua', 'seu', 'sua', 'nosso', 'nossa', 'este', 'esta', 'esse', 'essa', 'aquele', 'aquela']),
-  es: new Set(['el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'del', 'al', 'mi', 'tu', 'su', 'mis', 'tus', 'sus', 'nuestro', 'nuestra', 'este', 'esta', 'ese', 'esa', 'aquel', 'aquella']),
-  fr: new Set(['le', 'la', 'les', 'un', 'une', 'des', 'du', 'au', 'aux', 'mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'son', 'sa', 'ses', 'notre', 'votre', 'leur', 'ce', 'cet', 'cette', 'ces']),
-  it: new Set(['il', 'lo', 'la', 'i', 'gli', 'le', 'un', 'uno', 'una', 'del', 'dello', 'della', 'dei', 'degli', 'delle', 'al', 'nel', 'sul', 'mio', 'mia', 'tuo', 'tua', 'suo', 'sua', 'questo', 'questa', 'quello', 'quella']),
-  en: new Set(['the', 'a', 'an', 'my', 'thy', 'your', 'his', 'her', 'its', 'our', 'their', 'this', 'that', 'these', 'those', 'every', 'each']),
-  de: new Set(['der', 'die', 'das', 'des', 'dem', 'den', 'ein', 'eine', 'einen', 'einem', 'einer', 'mein', 'dein', 'sein', 'ihr', 'unser', 'euer', 'dieser', 'diese', 'dieses']),
-  grc: new Set(['ὁ', 'ἡ', 'τό', 'τοῦ', 'τῆς', 'τῷ', 'τῇ', 'τόν', 'τήν', 'οἱ', 'αἱ', 'τά', 'τῶν', 'τοῖς', 'ταῖς', 'τούς', 'τάς']),
-  la: new Set(['in', 'ad', 'ex', 'de', 'cum', 'per', 'pro', 'sub', 'super', 'inter', 'coram', 'contra', 'ante', 'post']),
-  ru: new Set(['в', 'на', 'из', 'с', 'по', 'к', 'от', 'о', 'об', 'у', 'под', 'над', 'мой', 'твой', 'свой', 'наш', 'ваш', 'этот', 'эта', 'это', 'тот', 'та', 'то']),
-  id: new Set(['sang', 'para', 'seorang', 'sebuah', 'di', 'ke', 'dari', 'pada', 'dalam']),
+  pt: new Set(NOUN_TRIGGERS_JSON_pt),
+  es: new Set(NOUN_TRIGGERS_JSON_es),
+  fr: new Set(NOUN_TRIGGERS_JSON_fr),
+  it: new Set(NOUN_TRIGGERS_JSON_it),
+  en: new Set(NOUN_TRIGGERS_JSON_en),
+  de: new Set(NOUN_TRIGGERS_JSON_de),
+  grc: new Set(NOUN_TRIGGERS_JSON_grc),
+  la: new Set(NOUN_TRIGGERS_JSON_la),
+  ru: new Set(NOUN_TRIGGERS_JSON_ru),
+  id: new Set(NOUN_TRIGGERS_JSON_id),
 };
 
 const VERB_TRIGGERS: Partial<Record<LangTab, Set<string>>> = {
-  pt: new Set(['eu', 'tu', 'ele', 'ela', 'nós', 'vós', 'eles', 'elas', 'não', 'nunca', 'jamais', 'já', 'ainda', 'se', 'me', 'te', 'lhe', 'nos', 'vos']),
-  es: new Set(['yo', 'tú', 'él', 'ella', 'nosotros', 'vosotros', 'ellos', 'ellas', 'no', 'nunca', 'jamás', 'ya', 'se', 'me', 'te', 'le', 'nos', 'os', 'he', 'has', 'ha', 'hemos', 'han']),
-  fr: new Set(['je', 'tu', 'il', 'elle', 'nous', 'vous', 'ils', 'elles', 'ne', 'n', 'ai', 'as', 'a', 'avons', 'avez', 'ont']),
-  it: new Set(['io', 'tu', 'lui', 'lei', 'noi', 'voi', 'loro', 'non', 'ho', 'hai', 'ha', 'abbiamo', 'avete', 'hanno']),
-  en: new Set(['i', 'thou', 'he', 'she', 'we', 'ye', 'you', 'they', 'to', 'will', 'shall', 'would', 'should', 'can', 'could', 'may', 'might', 'must', 'do', 'does', 'did', 'doth', 'didst', 'shalt', 'wilt', 'not']),
-  de: new Set(['ich', 'du', 'er', 'sie', 'es', 'wir', 'ihr', 'nicht', 'kann', 'will', 'soll', 'muss', 'darf', 'mag', 'hat', 'habe', 'haben', 'wird', 'werden']),
-  grc: new Set(['οὐ', 'οὐκ', 'οὐχ', 'μή', 'ἐγώ', 'σύ', 'ἡμεῖς', 'ὑμεῖς']),
-  la: new Set(['ego', 'tu', 'nos', 'vos', 'non', 'ne', 'ut']),
-  ru: new Set(['я', 'ты', 'он', 'она', 'оно', 'мы', 'вы', 'они', 'не', 'буду', 'будешь', 'будет', 'будем', 'будете', 'будут']),
-  heb: new Set(['לֹא', 'לא', 'אַל', 'אל', 'אֲנִי', 'אני', 'אָנֹכִי', 'אנכי', 'אַתָּה', 'אתה', 'הוּא', 'הוא', 'הִיא', 'היא']),
-  ar: new Set(['لا', 'لَا', 'لم', 'لَمْ', 'لن', 'لَنْ', 'قد', 'قَدْ', 'سوف', 'سَوْفَ', 'أنا', 'أنت', 'هو', 'هي', 'نحن', 'هم']),
-  id: new Set(['tidak', 'akan', 'telah', 'sudah', 'sedang', 'harus', 'dapat', 'boleh', 'saya', 'aku', 'engkau', 'kamu', 'ia', 'dia', 'kami', 'kita', 'mereka']),
+  pt: new Set(VERB_TRIGGERS_JSON_pt),
+  es: new Set(VERB_TRIGGERS_JSON_es),
+  fr: new Set(VERB_TRIGGERS_JSON_fr),
+  it: new Set(VERB_TRIGGERS_JSON_it),
+  en: new Set(VERB_TRIGGERS_JSON_en),
+  de: new Set(VERB_TRIGGERS_JSON_de),
+  grc: new Set(VERB_TRIGGERS_JSON_grc),
+  la: new Set(VERB_TRIGGERS_JSON_la),
+  ru: new Set(VERB_TRIGGERS_JSON_ru),
+  heb: new Set(VERB_TRIGGERS_JSON_heb),
+  ar: new Set(VERB_TRIGGERS_JSON_ar),
+  id: new Set(VERB_TRIGGERS_JSON_id),
 };
 
 const ADJ_TRIGGERS: Partial<Record<LangTab, Set<string>>> = {
-  pt: new Set(['muito', 'tão', 'mais', 'menos', 'bastante', 'extremamente']),
-  es: new Set(['muy', 'tan', 'más', 'menos', 'sumamente']),
-  fr: new Set(['très', 'trop', 'plus', 'moins', 'si', 'fort']),
-  it: new Set(['molto', 'troppo', 'più', 'meno', 'così']),
-  en: new Set(['very', 'too', 'more', 'most', 'quite', 'so', 'exceedingly']),
-  de: new Set(['sehr', 'zu', 'ganz', 'höchst']),
-  ru: new Set(['очень', 'весьма', 'слишком', 'более']),
-  id: new Set(['sangat', 'amat', 'terlalu', 'paling']),
+  pt: new Set(ADJ_TRIGGERS_JSON_pt),
+  es: new Set(ADJ_TRIGGERS_JSON_es),
+  fr: new Set(ADJ_TRIGGERS_JSON_fr),
+  it: new Set(ADJ_TRIGGERS_JSON_it),
+  en: new Set(ADJ_TRIGGERS_JSON_en),
+  de: new Set(ADJ_TRIGGERS_JSON_de),
+  ru: new Set(ADJ_TRIGGERS_JSON_ru),
+  id: new Set(ADJ_TRIGGERS_JSON_id),
 };
 
 /**

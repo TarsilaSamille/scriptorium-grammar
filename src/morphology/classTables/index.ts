@@ -15,6 +15,21 @@
 //
 // Ver docs/planos/CLASSES-DE-PALAVRAS.md.
 
+import OPEN_EXAMPLES_JSON_grc from '../../../tabelas/grc/exemplos.json';
+import OPEN_EXAMPLES_JSON_la from '../../../tabelas/la/exemplos.json';
+import OPEN_EXAMPLES_JSON_heb from '../../../tabelas/heb/exemplos.json';
+import OPEN_EXAMPLES_JSON_de from '../../../tabelas/de/exemplos.json';
+import OPEN_EXAMPLES_JSON_es from '../../../tabelas/es/exemplos.json';
+import OPEN_EXAMPLES_JSON_fr from '../../../tabelas/fr/exemplos.json';
+import OPEN_EXAMPLES_JSON_it from '../../../tabelas/it/exemplos.json';
+import OPEN_EXAMPLES_JSON_pt from '../../../tabelas/pt/exemplos.json';
+import OPEN_EXAMPLES_JSON_ru from '../../../tabelas/ru/exemplos.json';
+import OPEN_EXAMPLES_JSON_ar from '../../../tabelas/ar/exemplos.json';
+import OPEN_EXAMPLES_JSON_en from '../../../tabelas/en/exemplos.json';
+import OPEN_EXAMPLES_JSON_id from '../../../tabelas/id/exemplos.json';
+import OPEN_EXAMPLES_JSON_zh from '../../../tabelas/zh/exemplos.json';
+import OPEN_EXAMPLES_JSON_ja from '../../../tabelas/ja/exemplos.json';
+import OPEN_EXAMPLES_JSON_ko from '../../../tabelas/ko/exemplos.json';
 import type { FlatTable } from '../analysis';
 import type { LangTab } from '../adapters';
 import type { WordClassId } from '../wordClasses';
@@ -49,22 +64,22 @@ export const hasClosedTables = (lang: LangTab): boolean => !!CLOSED_TABLES[lang]
  * leva ao paradigma desse exemplo no motor de morfologia já existente.
  */
 const OPEN_EXAMPLES: Partial<Record<LangTab, Partial<Record<WordClassId, string>>>> = {
-  grc: { noun: 'λόγος', verb: 'ἀγαπάω', adjective: 'ἀγαθός', adverb: 'μᾶλλον' },
-  la: { noun: 'verbum', verb: 'amare', adjective: 'bonus', adverb: 'mox' },
-  heb: { noun: 'דָּבָר', verb: 'שָׁמַע', adjective: 'טוֹב', adverb: 'מְאֹד' },
-  de: { noun: 'Wort', verb: 'glauben', adjective: 'gut', adverb: 'sehr' },
-  es: { noun: 'palabra', verb: 'amar', adjective: 'bueno', adverb: 'muy' },
-  fr: { noun: 'parole', verb: 'aimer', adjective: 'bon', adverb: 'très' },
-  it: { noun: 'parola', verb: 'amare', adjective: 'buono', adverb: 'molto' },
-  pt: { noun: 'palavra', verb: 'amar', adjective: 'bom', adverb: 'muito' },
-  ru: { noun: 'слово', verb: 'любить', adjective: 'добрый', adverb: 'очень' },
-  ar: { noun: 'كلمة', verb: 'آمَن', adjective: 'جميل', adverb: 'جدًّا' },
-  en: { noun: 'word', verb: 'love', adjective: 'good', adverb: 'very' },
-  id: { noun: 'kata', verb: 'mencintai', adjective: 'baik', adverb: 'sangat' },
-  zh: { noun: '道', verb: '爱', adjective: '善', adverb: '很' },
-  ja: { noun: '言葉', verb: '愛する', adjective: '良い', adverb: 'とても' },
-  ko: { noun: '말', verb: '사랑하다', adjective: '좋은', adverb: '매우' },
-};
+  grc: OPEN_EXAMPLES_JSON_grc,
+  la: OPEN_EXAMPLES_JSON_la,
+  heb: OPEN_EXAMPLES_JSON_heb,
+  de: OPEN_EXAMPLES_JSON_de,
+  es: OPEN_EXAMPLES_JSON_es,
+  fr: OPEN_EXAMPLES_JSON_fr,
+  it: OPEN_EXAMPLES_JSON_it,
+  pt: OPEN_EXAMPLES_JSON_pt,
+  ru: OPEN_EXAMPLES_JSON_ru,
+  ar: OPEN_EXAMPLES_JSON_ar,
+  en: OPEN_EXAMPLES_JSON_en,
+  id: OPEN_EXAMPLES_JSON_id,
+  zh: OPEN_EXAMPLES_JSON_zh,
+  ja: OPEN_EXAMPLES_JSON_ja,
+  ko: OPEN_EXAMPLES_JSON_ko,
+} as unknown as Partial<Record<LangTab, Partial<Record<WordClassId, string>>>>;
 
 /** Lema de exemplo de uma classe aberta nesta língua (se houver). */
 export const openExample = (lang: LangTab, klass: WordClassId): string | undefined =>

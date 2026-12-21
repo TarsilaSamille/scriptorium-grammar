@@ -1,0 +1,12 @@
+{
+  "آمن": { "pt": "بِ (crer em)", "en": "بِ" },
+  "قال": { "pt": "لِ (dizer a)", "en": "لِ" },
+  "ذهب": { "pt": "إلى (ir a)", "en": "إلى" },
+  "سمع": { "pt": "transitivo direto", "en": "direct transitive" },
+  "رأى": { "pt": "transitivo direto", "en": "direct transitive" },
+  "فعل": { "pt": "transitivo direto", "en": "direct transitive" },
+  "علم": { "pt": "+ acusativo / أَنَّ", "en": "+ accusative" },
+  "قدر": { "pt": "عَلَى", "en": "عَلَى" },
+  "أعطى": { "pt": "+ acusativo + لِ", "en": "+ accusative + لِ" },
+  "كان": { "pt": "frase nominal", "en": "nominal sentence" }
+}

@@ -1,0 +1,13 @@
+{
+  "verb-godan": "Verbo godan (五段)",
+  "verb-ichidan": "Verbo ichidan (一段)",
+  "verb-irregular": "Verbo irregular (する・来る)",
+  "adjective-i": "Adjetivo-i",
+  "adverb": "Advérbio",
+  "copula": "Cópula (だ・です)",
+  "particle": "Partícula",
+  "pronoun": "Pronome",
+  "conjunction": "Conjunção",
+  "noun": "Substantivo",
+  "unknown": "—"
+}

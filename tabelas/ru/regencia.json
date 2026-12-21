@@ -1,0 +1,15 @@
+{
+  "верить": { "pt": "в + acusativo (crer em)", "en": "в + accusative" },
+  "видеть": { "pt": "+ acusativo", "en": "+ accusative" },
+  "слышать": { "pt": "+ acusativo", "en": "+ accusative" },
+  "сказать": { "pt": "+ dativo (dizer a)", "en": "+ dative" },
+  "дать": { "pt": "+ dativo + acusativo", "en": "+ dative + accusative" },
+  "идти": { "pt": "в / на + acusativo", "en": "в / на + accusative" },
+  "бояться": { "pt": "+ genitivo (ter medo de)", "en": "+ genitive" },
+  "ждать": { "pt": "+ genitivo / acusativo (esperar)", "en": "+ genitive / accusative" },
+  "делать": { "pt": "+ acusativo", "en": "+ accusative" },
+  "мочь": { "pt": "+ infinitivo", "en": "+ infinitive" },
+  "знать": { "pt": "+ acusativo", "en": "+ accusative" },
+  "хотеть": { "pt": "+ infinitivo / + genitivo", "en": "+ infinitive / + genitive" },
+  "говорить": { "pt": "о + prepositivo / с + instrumental", "en": "о + prepositional / с + instrumental" }
+}

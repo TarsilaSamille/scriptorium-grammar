@@ -1,0 +1,7 @@
+{
+  "美しい": { "romaji": "utsukushii", "gloss": "belo; formoso", "neg": "não é belo; não é formoso", "adv": "belamente; de forma formosa" },
+  "乏しい": { "romaji": "toboshii", "gloss": "pobre; necessitado", "neg": "não é pobre; não é necessitado", "adv": "pobremente; com necessidade" },
+  "良い": { "romaji": "yoi", "gloss": "bom; correto", "neg": "não é bom; não é correto", "adv": "bem; de forma correta" },
+  "かわいい": { "romaji": "kawaii", "gloss": "fofo; querido", "neg": "não é fofo; não é querido", "adv": "com carinho" },
+  "ない": { "romaji": "nai", "gloss": "não existe; sem", "neg": "não há; está ausente", "adv": "sem; não" }
+}

@@ -1,0 +1,16 @@
+{
+  "verb-weak": "Verbo fraco (regular)",
+  "verb-strong": "Verbo forte",
+  "verb-irregular": "Verbo irregular",
+  "verb-modal": "Verbo modal / auxiliar",
+  "noun": "Substantivo (declinação)",
+  "adjective": "Adjetivo (forte/fraca/mista)",
+  "pronoun": "Pronome",
+  "numeral": "Numeral",
+  "preposition": "Preposição",
+  "conjunction": "Conjunção",
+  "article": "Artigo",
+  "adverb": "Advérbio",
+  "proper": "Nome próprio",
+  "unknown": "—"
+}

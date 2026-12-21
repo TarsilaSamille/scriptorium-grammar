@@ -1,0 +1,201 @@
+{
+  "εἰμί": {
+    "label": "ser/estar",
+    "tables": [
+      {
+        "caption": "Presente — ser",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "εἰμί", "εἶ", "ἐστί(ν)", "ἐσμέν", "ἐστέ", "εἰσί(ν)"]]
+      },
+      {
+        "caption": "Imperfeito — ser",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "ἤμην", "ἦς", "ἦν", "ἦμεν", "ἦτε", "ἦσαν"]]
+      },
+      {
+        "caption": "Futuro — ser",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "ἔσομαι", "ἔσῃ", "ἔσται", "ἐσόμεθα", "ἔσεσθε", "ἔσονται"]]
+      },
+      { "caption": "Infinitivos", "head": ["tempo", "forma"], "rows": [["presente", "εἶναι"], ["futuro", "ἔσεσθαι"]] }
+    ],
+    "notes": ["Verbo atemático: sem vogal temática; memorizar as formas."]
+  },
+  "οἶδα": {
+    "label": "saber (perfeito com sentido de presente)",
+    "tables": [
+      {
+        "caption": "Perfeito (sentido presente) — saber",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "οἶδα", "οἶδας", "οἶδε(ν)", "οἴδαμεν", "οἴδατε", "οἴδασι(ν)"]]
+      },
+      {
+        "caption": "Mais-que-perfeito — saber",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "ᾔδη", "ᾔδης", "ᾔδει", "ᾔδεμεν", "ᾔδετε", "ᾔδεσαν"]]
+      },
+      {
+        "caption": "Futuro — saber",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "εἰδήσω", "εἰδήσεις", "εἰδήσει", "εἰδήσομεν", "εἰδήσετε", "εἰδήσουσι(ν)"]]
+      }
+    ],
+    "notes": ["Forma de perfeito, tradução no presente: «sei»."]
+  },
+  "φημί": {
+    "label": "dizer",
+    "tables": [
+      {
+        "caption": "Presente — dizer",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "φημί", "φῄς", "φησί(ν)", "φαμέν", "φατέ", "φασί(ν)"]]
+      },
+      {
+        "caption": "Imperfeito — dizer",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "ἔφην", "ἔφησθα", "ἔφη", "ἔφαμεν", "ἔφατε", "ἔφασαν"]]
+      },
+      {
+        "caption": "Futuro — dizer",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "φήσω", "φήσεις", "φήσει", "φήσομεν", "φήσετε", "φήσουσι(ν)"]]
+      },
+      {
+        "caption": "Aoristo — dizer",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "ἔφησα", "ἔφησας", "ἔφησε(ν)", "ἐφήσαμεν", "ἐφήσατε", "ἔφησαν"]]
+      }
+    ],
+    "notes": ["Atemático no presente/imperfeito; regular (sigmatico) no futuro/aoristo."]
+  },
+  "δίδωμι": {
+    "label": "dar",
+    "tables": [
+      {
+        "caption": "Presente — dar",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "δίδωμι", "δίδως", "δίδωσι(ν)", "δίδομεν", "δίδοτε", "διδόασι(ν)"]]
+      },
+      {
+        "caption": "Imperfeito — dar",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "ἐδίδουν", "ἐδίδους", "ἐδίδου", "ἐδίδομεν", "ἐδίδοτε", "ἐδίδοσαν"]]
+      },
+      {
+        "caption": "Aoristo — dar",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "ἔδωκα", "ἔδωκας", "ἔδωκε(ν)", "ἐδώκαμεν", "ἐδώκατε", "ἔδωκαν"]]
+      },
+      {
+        "caption": "Perfeito — dar",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "δέδωκα", "δέδωκας", "δέδωκε(ν)", "δεδώκαμεν", "δεδώκατε", "δεδώκασι(ν)"]]
+      }
+    ],
+    "notes": ["Verbo em -μι com reduplicação no presente (δι-δω-)."]
+  },
+  "τίθημι": {
+    "label": "pôr/colocar",
+    "tables": [
+      {
+        "caption": "Presente — pôr",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "τίθημι", "τίθης", "τίθησι(ν)", "τίθεμεν", "τίθετε", "τιθέασι(ν)"]]
+      },
+      {
+        "caption": "Imperfeito — pôr",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "ἐτίθην", "ἐτίθεις", "ἐτίθει", "ἐτίθεμεν", "ἐτίθετε", "ἐτίθεσαν"]]
+      },
+      {
+        "caption": "Aoristo — pôr",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "ἔθηκα", "ἔθηκας", "ἔθηκε(ν)", "ἐθήκαμεν", "ἐθήκατε", "ἔθηκαν"]]
+      }
+    ],
+    "notes": ["Verbo em -μι com reduplicação no presente (τι-θη-)."]
+  },
+  "ἵστημι": {
+    "label": "pôr de pé / estar de pé",
+    "tables": [
+      {
+        "caption": "Presente — pôr de pé",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "ἵστημι", "ἵστης", "ἵστησι(ν)", "ἵσταμεν", "ἵστατε", "ἱστᾶσι(ν)"]]
+      },
+      {
+        "caption": "Aoristo 1º (transitivo) — pôr de pé",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "ἔστησα", "ἔστησας", "ἔστησε(ν)", "ἐστήσαμεν", "ἐστήσατε", "ἔστησαν"]]
+      },
+      {
+        "caption": "Aoristo 2º / perfeito (intransitivo) — estar de pé",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [
+          [
+            "ativo",
+            "ἔστην · ἕστηκα",
+            "ἔστης · ἕστηκας",
+            "ἔστη · ἕστηκε(ν)",
+            "ἔστημεν · ἑστήκαμεν",
+            "ἔστητε · ἑστήκατε",
+            "ἔστησαν · ἑστᾶσι(ν)"
+          ]
+        ]
+      }
+    ],
+    "notes": ["Aoristo 1º transitivo («pus de pé»); aoristo 2º/perfeito intransitivo («estou de pé»)."]
+  },
+  "ἀπόλλυμι": {
+    "label": "destruir; (médio) perecer",
+    "tables": [
+      {
+        "caption": "Presente — destruir",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "ἀπόλλυμι", "ἀπόλλυς", "ἀπόλλυσι(ν)", "ἀπόλλυμεν", "ἀπόλλυτε", "ἀπολλύασι(ν)"]]
+      },
+      {
+        "caption": "Imperfeito — destruir",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "ἀπώλλυν", "ἀπώλλυς", "ἀπώλλυ", "ἀπώλλυμεν", "ἀπώλλυτε", "ἀπώλλυσαν"]]
+      },
+      {
+        "caption": "Aoristo — destruir",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "ἀπώλεσα", "ἀπώλεσας", "ἀπώλεσε(ν)", "ἀπωλέσαμεν", "ἀπωλέσατε", "ἀπώλεσαν"]]
+      },
+      {
+        "caption": "Perfeito — destruir",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "ἀπολώλεκα", "ἀπολώλεκας", "ἀπολώλεκε(ν)", "ἀπολωλέκαμεν", "ἀπολωλέκατε", "ἀπολωλέκασι(ν)"]]
+      }
+    ],
+    "notes": ["Verbo em -μι (classe -νυ-); no médio significa «perecer, estar perdido» (Lc 15: o filho perdido)."]
+  },
+  "δείκνυμι": {
+    "label": "mostrar",
+    "tables": [
+      {
+        "caption": "Presente — mostrar",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "δείκνυμι", "δείκνυς", "δείκνυσι(ν)", "δείκνυμεν", "δείκνυτε", "δεικνύασι(ν)"]]
+      },
+      {
+        "caption": "Imperfeito — mostrar",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "ἐδείκνυν", "ἐδείκνυς", "ἐδείκνυ", "ἐδείκνυμεν", "ἐδείκνυτε", "ἐδείκνυσαν"]]
+      },
+      {
+        "caption": "Aoristo — mostrar",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "ἔδειξα", "ἔδειξας", "ἔδειξε(ν)", "ἐδείξαμεν", "ἐδείξατε", "ἔδειξαν"]]
+      },
+      {
+        "caption": "Perfeito — mostrar",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "δέδειχα", "δέδειχας", "δέδειχε(ν)", "δεδείχαμεν", "δεδείχατε", "δεδείχασι(ν)"]]
+      }
+    ],
+    "notes": ["Verbo em -μι (classe -νυ-); aoristo e perfeito seguem o tema δεικ-."]
+  }
+}

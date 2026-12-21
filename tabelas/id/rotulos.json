@@ -1,0 +1,13 @@
+{
+  "verb": "Verbo (voz ativa/passiva)",
+  "noun": "Substantivo",
+  "adjective": "Adjetivo",
+  "pronoun": "Pronome",
+  "adverb": "Advérbio",
+  "particle": "Partícula",
+  "preposition": "Preposição",
+  "conjunction": "Conjunção",
+  "base": "Kata dasar (raiz)",
+  "proper": "Nome próprio",
+  "unknown": "—"
+}

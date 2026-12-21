@@ -1,0 +1,18 @@
+{
+  "verb-1": "Verbo · 1ª conjugação (-āre)",
+  "verb-2": "Verbo · 2ª conjugação (-ēre)",
+  "verb-3": "Verbo · 3ª conjugação (-ere)",
+  "verb-4": "Verbo · 4ª conjugação (-īre)",
+  "verb-3io": "Verbo · 3ª conjugação em -io (capio)",
+  "verb-deponent": "Verbo depoente (forma passiva, sentido ativo)",
+  "verb-irregular": "Verbo irregular",
+  "noun": "Substantivo (declinação)",
+  "adjective": "Adjetivo",
+  "adverb": "Advérbio",
+  "pronoun": "Pronome",
+  "preposition": "Preposição",
+  "conjunction": "Conjunção",
+  "numeral": "Numeral",
+  "proper": "Nome próprio",
+  "unknown": "—"
+}

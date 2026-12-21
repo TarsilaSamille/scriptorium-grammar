@@ -1,0 +1,13 @@
+{
+  "שמע": { "pt": "בְּ / לְ (ouvir, obedecer)", "en": "בְּ / לְ" },
+  "ראה": { "pt": "אֶת + acusativo (ver algo)", "en": "אֶת + accusative" },
+  "אמר": { "pt": "לְ (dizer a) / אֶל", "en": "לְ / אֶל" },
+  "הלך": { "pt": "בְּ / אֶל (andar por/a)", "en": "בְּ / אֶל" },
+  "בוא": { "pt": "אֶל / בְּ (vir a/em)", "en": "אֶל / בְּ" },
+  "אהב": { "pt": "אֶת + acusativo (amar alguém)", "en": "אֶת + accusative" },
+  "עשה": { "pt": "+ acusativo (אֶת)", "en": "+ accusative" },
+  "ידע": { "pt": "+ acusativo / כִּי", "en": "+ accusative" },
+  "יכול": { "pt": "לְ + infinitivo", "en": "לְ + infinitive" },
+  "נתן": { "pt": "לְ + acusativo", "en": "לְ + accusative" },
+  "היה": { "pt": "frase nominal (predicativo)", "en": "nominal sentence" }
+}

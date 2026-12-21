@@ -1,0 +1,172 @@
+{
+  "potere": {
+    "pres": ["posso", "puoi", "può", "possiamo", "potete", "possono"],
+    "impStem": "potev",
+    "pretStem": "pot",
+    "futStem": "potr",
+    "subjStem": "poss",
+    "part": "potuto"
+  },
+  "sapere": {
+    "pres": ["so", "sai", "sa", "sappiamo", "sapete", "sanno"],
+    "impStem": "sapev",
+    "pretStem": "sepp",
+    "futStem": "sapr",
+    "subjStem": "sappi",
+    "imp2": "sappi",
+    "part": "saputo"
+  },
+  "volere": {
+    "pres": ["voglio", "vuoi", "vuole", "vogliamo", "volete", "vogliono"],
+    "impStem": "volev",
+    "pretStem": "voll",
+    "futStem": "vorr",
+    "subjStem": "vogli",
+    "imp2": "vogli",
+    "part": "voluto"
+  },
+  "dovere": {
+    "pres": ["devo", "devi", "deve", "dobbiamo", "dovete", "devono"],
+    "impStem": "dovev",
+    "pretStem": "dov",
+    "futStem": "dovr",
+    "subjStem": "debb",
+    "part": "dovuto"
+  },
+  "venire": {
+    "pres": ["vengo", "vieni", "viene", "veniamo", "venite", "vengono"],
+    "impStem": "veniv",
+    "pretStem": "venn",
+    "futStem": "verr",
+    "subjStem": "veng",
+    "part": "venuto"
+  },
+  "rimanere": {
+    "pres": ["rimango", "rimani", "rimane", "rimaniamo", "rimanete", "rimangono"],
+    "impStem": "rimanev",
+    "pretStem": "rimas",
+    "futStem": "rimarr",
+    "subjStem": "rimang",
+    "part": "rimasto"
+  },
+  "bere": {
+    "pres": ["bevo", "bevi", "beve", "beviamo", "bevete", "bevono"],
+    "impStem": "bevev",
+    "pretStem": "bevv",
+    "futStem": "berr",
+    "subjStem": "bev",
+    "part": "bevuto"
+  },
+  "piacere": {
+    "pres": ["piaccio", "piaci", "piace", "piacciamo", "piacete", "piacciono"],
+    "impStem": "piacev",
+    "pretStem": "piacqu",
+    "futStem": "piacer",
+    "subjStem": "piacci",
+    "part": "piaciuto"
+  },
+  "leggere": {
+    "pres": ["leggo", "leggi", "legge", "leggiamo", "leggete", "leggono"],
+    "impStem": "leggev",
+    "pretStem": "less",
+    "futStem": "legger",
+    "subjStem": "legg",
+    "part": "letto"
+  },
+  "scrivere": {
+    "pres": ["scrivo", "scrivi", "scrive", "scriviamo", "scrivete", "scrivono"],
+    "impStem": "scrivev",
+    "pretStem": "scriss",
+    "futStem": "scriver",
+    "subjStem": "scriv",
+    "part": "scritto"
+  },
+  "vedere": {
+    "pres": ["vedo", "vedi", "vede", "vediamo", "vedete", "vedono"],
+    "impStem": "vedev",
+    "pretStem": "vid",
+    "futStem": "vedr",
+    "subjStem": "ved",
+    "part": "visto"
+  },
+  "chiedere": {
+    "pres": ["chiedo", "chiedi", "chiede", "chiediamo", "chiedete", "chiedono"],
+    "impStem": "chiedev",
+    "pretStem": "chies",
+    "futStem": "chieder",
+    "subjStem": "chied",
+    "part": "chiesto"
+  },
+  "chiudere": {
+    "pres": ["chiudo", "chiudi", "chiude", "chiudiamo", "chiudete", "chiudono"],
+    "impStem": "chiudev",
+    "pretStem": "chius",
+    "futStem": "chiuder",
+    "subjStem": "chiud",
+    "part": "chiuso"
+  },
+  "prendere": {
+    "pres": ["prendo", "prendi", "prende", "prendiamo", "prendete", "prendono"],
+    "impStem": "prendev",
+    "pretStem": "pres",
+    "futStem": "prender",
+    "subjStem": "prend",
+    "part": "preso"
+  },
+  "mettere": {
+    "pres": ["metto", "metti", "mette", "mettiamo", "mettete", "mettono"],
+    "impStem": "mettev",
+    "pretStem": "mis",
+    "futStem": "metter",
+    "subjStem": "mett",
+    "part": "messo"
+  },
+  "rispondere": {
+    "pres": ["rispondo", "rispondi", "risponde", "rispondiamo", "rispondete", "rispondono"],
+    "impStem": "rispondev",
+    "pretStem": "rispos",
+    "futStem": "risponder",
+    "subjStem": "rispond",
+    "part": "risposto"
+  },
+  "conoscere": {
+    "pres": ["conosco", "conosci", "conosce", "conosciamo", "conoscete", "conoscono"],
+    "impStem": "conoscev",
+    "pretStem": "conobb",
+    "futStem": "conoscer",
+    "subjStem": "conosc",
+    "part": "conosciuto"
+  },
+  "nascere": {
+    "pres": ["nasco", "nasci", "nasce", "nasciamo", "nascete", "nascono"],
+    "impStem": "nascev",
+    "pretStem": "nacqu",
+    "futStem": "nascer",
+    "subjStem": "nasc",
+    "part": "nato"
+  },
+  "morire": {
+    "pres": ["muoio", "muori", "muore", "moriamo", "morite", "muoiono"],
+    "impStem": "moriv",
+    "pretStem": "mor",
+    "futStem": "morir",
+    "subjStem": "muoi",
+    "part": "morto"
+  },
+  "uscire": {
+    "pres": ["esco", "esci", "esce", "usciamo", "uscite", "escono"],
+    "impStem": "usciv",
+    "pretStem": "usc",
+    "futStem": "uscir",
+    "subjStem": "esc",
+    "part": "uscito"
+  },
+  "salire": {
+    "pres": ["salgo", "sali", "sale", "saliamo", "salite", "salgono"],
+    "impStem": "saliv",
+    "pretStem": "sal",
+    "futStem": "salir",
+    "subjStem": "salg",
+    "part": "salito"
+  }
+}

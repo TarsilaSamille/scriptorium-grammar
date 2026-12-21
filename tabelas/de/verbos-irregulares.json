@@ -1,0 +1,156 @@
+{
+  "sein": {
+    "label": "ser, estar (auxiliar + verbo pleno)",
+    "tables": [
+      {
+        "caption": "Presente (Präsens) — sein",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["forma", "bin", "bist", "ist", "sind", "seid", "sind"]],
+        "section": "Indicativo"
+      },
+      {
+        "caption": "Pretérito (Präteritum) — sein",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["forma", "war", "warst", "war", "waren", "wart", "waren"]],
+        "section": "Indicativo"
+      },
+      {
+        "caption": "Perfeito / futuro — sein",
+        "head": ["tempo", "forma"],
+        "rows": [["perfeito", "bin / ist … gewesen"], ["futuro I", "werde / wird … sein"]],
+        "section": "Indicativo"
+      },
+      {
+        "caption": "Conjuntivo — sein",
+        "head": ["modo", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["konj. I", "sei", "seiest", "sei", "seien", "seiet", "seien"], ["konj. II", "wäre", "wärest", "wäre", "wären", "wäret", "wären"]],
+        "section": "Conjuntivo (Konjunktiv)"
+      },
+      {
+        "caption": "Imperativo · particípios — sein",
+        "head": ["categoria", "forma", "nota"],
+        "rows": [["imperativo", "sei / seid", ""], ["part. I", "seiend", ""], ["part. II", "gewesen", ""]],
+        "section": "Imperativo · infinitivo · particípio"
+      }
+    ],
+    "notes": ["Auxiliar do perfeito dos verbos de movimento/mudança (er ist gekommen)."]
+  },
+  "haben": {
+    "label": "ter (auxiliar + verbo pleno)",
+    "tables": [
+      {
+        "caption": "Presente (Präsens) — haben",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["forma", "habe", "hast", "hat", "haben", "habt", "haben"]],
+        "section": "Indicativo"
+      },
+      {
+        "caption": "Pretérito (Präteritum) — haben",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["forma", "hatte", "hattest", "hatte", "hatten", "hattet", "hatten"]],
+        "section": "Indicativo"
+      },
+      {
+        "caption": "Perfeito / futuro — haben",
+        "head": ["tempo", "forma"],
+        "rows": [["perfeito", "habe / hat … gehabt"], ["futuro I", "werde / wird … haben"]],
+        "section": "Indicativo"
+      },
+      {
+        "caption": "Conjuntivo — haben",
+        "head": ["modo", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [
+          ["konj. I", "habe", "habest", "habe", "haben", "habet", "haben"],
+          ["konj. II", "hätte", "hättest", "hätte", "hätten", "hättet", "hätten"]
+        ],
+        "section": "Conjuntivo (Konjunktiv)"
+      },
+      {
+        "caption": "Imperativo · particípios — haben",
+        "head": ["categoria", "forma", "nota"],
+        "rows": [["imperativo", "hab / habe · habt", ""], ["part. I", "habend", ""], ["part. II", "gehabt", ""]],
+        "section": "Imperativo · infinitivo · particípio"
+      }
+    ],
+    "notes": ["Auxiliar do perfeito da maioria dos verbos (er hat geglaubt)."]
+  },
+  "werden": {
+    "label": "tornar-se (auxiliar do futuro e da passiva)",
+    "tables": [
+      {
+        "caption": "Presente (Präsens) — werden",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["forma", "werde", "wirst", "wird", "werden", "werdet", "werden"]],
+        "section": "Indicativo"
+      },
+      {
+        "caption": "Pretérito (Präteritum) — werden",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["forma", "wurde", "wurdest", "wurde", "wurden", "wurdet", "wurden"]],
+        "section": "Indicativo"
+      },
+      {
+        "caption": "Perfeito / futuro — werden",
+        "head": ["tempo", "forma"],
+        "rows": [["perfeito", "bin / ist … geworden"], ["futuro I", "werde / wird … werden"]],
+        "section": "Indicativo"
+      },
+      {
+        "caption": "Conjuntivo — werden",
+        "head": ["modo", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [
+          ["konj. I", "werde", "werdest", "werde", "werden", "werdet", "werden"],
+          ["konj. II", "würde", "würdest", "würde", "würden", "würdet", "würden"]
+        ],
+        "section": "Conjuntivo (Konjunktiv)"
+      },
+      {
+        "caption": "Imperativo · particípios — werden",
+        "head": ["categoria", "forma", "nota"],
+        "rows": [
+          ["imperativo", "werde · werdet", ""],
+          ["part. I", "werdend", ""],
+          ["part. II", "geworden / worden (passiva)", "worden na passiva: er wird geliebt worden sein"]
+        ],
+        "section": "Imperativo · infinitivo · particípio"
+      }
+    ],
+    "notes": ["würd- + infinitivo forma o “Konjunktiv-Ersatz” (ich würde gehen). Passiva: werden + part. II."]
+  },
+  "tun": {
+    "label": "fazer (irregular)",
+    "tables": [
+      {
+        "caption": "Presente (Präsens) — tun",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["forma", "tue", "tust", "tut", "tun", "tut", "tun"]],
+        "section": "Indicativo"
+      },
+      {
+        "caption": "Pretérito (Präteritum) — tun",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["forma", "tat", "tatest", "tat", "taten", "tatet", "taten"]],
+        "section": "Indicativo"
+      },
+      {
+        "caption": "Perfeito / futuro — tun",
+        "head": ["tempo", "forma"],
+        "rows": [["perfeito", "habe / hat … getan"], ["futuro I", "werde / wird … tun"]],
+        "section": "Indicativo"
+      },
+      {
+        "caption": "Conjuntivo — tun",
+        "head": ["modo", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["konj. I", "tue", "tuest", "tue", "tuen", "tuet", "tuen"], ["konj. II", "täte", "tätest", "täte", "täten", "tätet", "täten"]],
+        "section": "Conjuntivo (Konjunktiv)"
+      },
+      {
+        "caption": "Imperativo · particípios — tun",
+        "head": ["categoria", "forma", "nota"],
+        "rows": [["imperativo", "tu / tue · tut", ""], ["part. I", "tuend", ""], ["part. II", "getan", ""]],
+        "section": "Imperativo · infinitivo · particípio"
+      }
+    ],
+    "notes": []
+  }
+}

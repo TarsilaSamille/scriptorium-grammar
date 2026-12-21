@@ -2,6 +2,14 @@
 // Regras: trava de nome próprio primeiro (1 opção, sem reverso); senão
 // direta + reversos verificados, com lema reverso (≠ digitado) na frente.
 
+import HOMOGRAPHS_JSON_en from '../../tabelas/en/homografos.json';
+import HOMOGRAPHS_JSON_es from '../../tabelas/es/homografos.json';
+import HOMOGRAPHS_JSON_pt from '../../tabelas/pt/homografos.json';
+import HOMOGRAPHS_JSON_fr from '../../tabelas/fr/homografos.json';
+import KNOWN_GRC_DEPONENTS_JSON from '../../tabelas/grc/verbos-depoentes.json';
+import GRC_PREVERBS_JSON from '../../tabelas/grc/preverbios-busca.json';
+import ID_VERB_ROOTS_JSON from '../../tabelas/id/formas-verbais.json';
+import PT_SER_IR_JSON from '../../tabelas/pt/formas-ser-ir.json';
 import type { NormAnalysis, FlatTable } from './analysis';
 import { reverseCandidates } from './reverse';
 import { detectProperNoun } from './properNouns';
@@ -24,43 +32,18 @@ export interface ReverseOption {
 // Homógrafos em que o painel deve oferecer as duas leituras. Não é lista de
 // irregulares: é só desambiguação de classe para a UI.
 const HOMOGRAPHS: Record<string, Array<{ lemma: string; kindLabel: string; wordClass: WordClassId }>> = {
-  en: [
-    { lemma: 'bear', kindLabel: 'Verbo irregular', wordClass: 'verb' },
-    { lemma: 'bear', kindLabel: 'Substantivo', wordClass: 'noun' },
-  ],
-  es: [
-    { lemma: 'falto', kindLabel: 'Adjetivo (faltar)', wordClass: 'adjective' },
-    { lemma: 'falta', kindLabel: 'Substantivo (carência)', wordClass: 'noun' },
-  ],
-  pt: [
-    { lemma: 'falto', kindLabel: 'Adjetivo (faltar)', wordClass: 'adjective' },
-    { lemma: 'falta', kindLabel: 'Substantivo (carência)', wordClass: 'noun' },
-  ],
-  fr: [
-    { lemma: 'est', kindLabel: 'Verbo (être)', wordClass: 'verb' },
-    { lemma: 'sont', kindLabel: 'Verbo (être)', wordClass: 'verb' },
-  ],
-};
+  en: HOMOGRAPHS_JSON_en,
+  es: HOMOGRAPHS_JSON_es,
+  pt: HOMOGRAPHS_JSON_pt,
+  fr: HOMOGRAPHS_JSON_fr,
+} as unknown as Record<string, Array<{ lemma: string; kindLabel: string; wordClass: WordClassId }>>;
 
 // Raízes depoentes gregas conhecidas (e compostos com preverbos): para essas,
 // o candidato reverso artificial *-ομαι → *-ω (ex.: παραγίνομαι → *παραγίνω)
 // nunca é leitura válida e inventaria uma voz ativa falsa na UI.
-const KNOWN_GRC_DEPONENTS = new Set([
-  'γινομαι', 'ερχομαι', 'πορευομαι', 'δυναμαι', 'δεχομαι', 'ευχομαι',
-  'εργαζομαι', 'αποκρινομαι', 'υποκρινομαι', 'ευαγγελιζομαι', 'λογιζομαι',
-  'χαριζομαι', 'αρνεομαι', 'θεαομαι', 'ιαομαι', 'φοβεομαι', 'καυχαομαι',
-  'βουλομαι', 'δεομαι', 'ηγεομαι', 'καθημαι', 'κειμαι', 'αισθανομαι',
-  'πυνθανομαι', 'σεβομαι', 'φειδομαι', 'κταομαι', 'μιμεομαι', 'παραιτεομαι',
-  'οργιζομαι', 'ασπαζομαι', 'εντελλομαι', 'σπλαγχνιζομαι', 'γευομαι',
-  'μαινομαι', 'ψευδομαι', 'χραομαι',
-]);
+const KNOWN_GRC_DEPONENTS = new Set<string>(KNOWN_GRC_DEPONENTS_JSON);
 
-const GRC_PREVERBS = [
-  'υπερ', 'αντι', 'αμφι', 'περι', 'προσ', 'παρα', 'κατα', 'μετα', 'δια',
-  'ανα', 'επι', 'υπο', 'προ', 'συν', 'συμ', 'εισ', 'εξ', 'εκ', 'απ',
-  'αφ', 'δι', 'κατ', 'καθ', 'μετ', 'μεθ', 'αν', 'επ', 'εφ', 'υπ', 'υφ',
-  'εν', 'εμ',
-];
+const GRC_PREVERBS = GRC_PREVERBS_JSON as unknown as string[];
 
 function bareGrcLower(s: string): string {
   return s.normalize('NFD').replace(/[\u0300-\u036F]/g, '').toLowerCase().trim();
@@ -89,10 +72,7 @@ export function homographOptions(lang: string, q: string): ReverseOption[] {
 // (`berkata` → `rkata`, `menjadi` → `menjad`/`njadi`/`mjad`/…). Nestas formas
 // curadas, a análise direta já devolve a raiz verbal real (`kata`, `jadi`) e
 // é a única opção que deve chegar à desambiguação da tela.
-const ID_VERB_ROOTS: Record<string, string> = {
-  berkata: 'kata',
-  menjadi: 'jadi',
-};
+const ID_VERB_ROOTS: Record<string, string> = ID_VERB_ROOTS_JSON as unknown as Record<string, string>;
 
 /** Acha a célula da forma nas tabelas (exata, depois sem acentos/niqqud). */
 export function findCell(tables: FlatTable[], form: string): string | null {
@@ -171,10 +151,7 @@ function isKnownCorpusVerb(lang: string, lemma: string): boolean {
 
 /** Opção única vinda do mapa forma → lema verbal do corpus, se verificável. */
 // Pretérito perfeito, mais-que-perfeito e subjuntivos idênticos em ser e ir.
-const PT_SER_IR = new Set([
-  'fui', 'foste', 'foi', 'fomos', 'fostes', 'foram', 'fora', 'foras', 'fôramos', 'fôreis',
-  'fosse', 'fosses', 'fôssemos', 'fôsseis', 'fossem', 'for', 'fores', 'formos', 'fordes', 'forem',
-]);
+const PT_SER_IR = new Set<string>(PT_SER_IR_JSON);
 
 function corpusVerbOption(
   analyze: AnalyzeFn,

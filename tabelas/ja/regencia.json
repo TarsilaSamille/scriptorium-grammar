@@ -1,0 +1,14 @@
+{
+  "信じる": { "pt": "を (crer em alguém/algo)", "en": "を (believe in)" },
+  "愛する": { "pt": "を (amar alguém/algo)", "en": "を (love)" },
+  "見る": { "pt": "を (ver algo)", "en": "を (see)" },
+  "聞く": { "pt": "を / に (ouvir algo / perguntar a)", "en": "を / に (hear / ask)" },
+  "言う": { "pt": "に + と (dizer a alguém que…)", "en": "に + と (say to … that)" },
+  "行く": { "pt": "へ / に (ir para)", "en": "へ / に (go to)" },
+  "来る": { "pt": "へ / に (vir a)", "en": "へ / に (come to)" },
+  "与える": { "pt": "に + を (dar algo a alguém)", "en": "に + を (give sth to sb)" },
+  "祈る": { "pt": "に (orar a)", "en": "に (pray to)" },
+  "従う": { "pt": "に (seguir / obedecer a)", "en": "に (follow / obey)" },
+  "恐れる": { "pt": "を (temer)", "en": "を (fear)" },
+  "知る": { "pt": "を (conhecer / saber)", "en": "を (know)" }
+}

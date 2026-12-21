@@ -4,6 +4,11 @@
 // As definições por forma vêm do dicionário offline (FormCell), como nas
 // outras línguas — aqui entra a leitura (pinyin) e a quebra por caractere.
 
+import ZH_CLASS_MAP_JSON from '../../../tabelas/zh/classe-por-palavra.json';
+import ZH_READING_JSON from '../../../tabelas/zh/leituras.json';
+import ZH_GLoss_JSON from '../../../tabelas/zh/glosas-motor.json';
+import CHINESE_KIND_LABEL_JSON from '../../../tabelas/zh/rotulos.json';
+import ZH_PROPER_JSON from '../../../tabelas/zh/nomes-proprios.json';
 import { pinyin } from 'pinyin-pro';
 import { table, type MorphTable } from '../morph-common';
 import type { WordClassId } from '../wordClasses';
@@ -12,67 +17,14 @@ export type { MorphTable } from '../morph-common';
 
 export type ChineseKind = 'word' | 'proper' | 'unknown';
 
-const ZH_CLASS_MAP: Record<string, WordClassId> = {
-  說: 'verb',
-  说: 'verb',
-  沒有: 'verb',
-  没有: 'verb',
-  算不得: 'verb',
-  凡事: 'pronoun',
-  如今: 'adverb',
-  雖然: 'conjunction',
-  虽然: 'conjunction',
-  若是: 'conjunction',
-  創造: 'verb',
-  创造: 'verb',
-  好: 'adjective',
-  這是: 'pronoun',
-  这是: 'pronoun',
-  的: 'particle',
-  // ERR-75: segmentos do Intl.Segmenter('zh') que não batem com chaves do
-  // dicionário e precisam de classe curada.
-  起初: 'adverb',
-  為甚麼: 'pronoun',
-  为什么: 'pronoun',
-  // ERR-124/142 (QA): classe no cabeçalho.
-  有福: 'adjective',
-  必得: 'verb',
-  祈禱: 'verb',
-  祈祷: 'verb',
-  了: 'particle',
-  著: 'particle',
-  着: 'particle',
-};
+const ZH_CLASS_MAP: Record<string, WordClassId> = ZH_CLASS_MAP_JSON as unknown as Record<string, WordClassId>;
 
 // Leituras curadas: o pinyin-pro escolhe hào (verbo "gostar") para 好 em
 // contextos onde o texto bíblico usa hǎo (adjetivo "bom").
-const ZH_READING: Record<string, string> = {
-  好: 'hǎo',
-  創造: 'chuàng zào',
-  创造: 'chuàng zào',
-  這是: 'zhè shì',
-  这是: 'zhè shì',
-  的: 'de',
-  // ERR-75: polifônicos da CUV — leitura contextual, não a padrão do pinyin-pro.
-  為甚麼: 'wèi shén me',
-  为什么: 'wèi shén me',
-  了: 'le',
-  著: 'zhe',
-};
+const ZH_READING: Record<string, string> = ZH_READING_JSON as unknown as Record<string, string>;
 
 /** Glosas curadas para segmentos que o fallback de dicionário não alcança. */
-const ZH_GLoss: Record<string, string> = {
-  起初: 'no princípio; primeiramente',
-  為甚麼: 'por quê?',
-  为什么: 'por quê?',
-  地: 'terra; chão (também partícula adverbial -地)',
-  有福: 'bem-aventurado; feliz',
-  必得: 'certamente obterá; receberá',
-  祈禱: 'orar; oração',
-  祈祷: 'orar; oração',
-  了: 'partícula de aspecto perfectivo (le)',
-  著: 'partícula de aspecto durativo (zhe)',
-};
+const ZH_GLoss: Record<string, string> = ZH_GLoss_JSON as unknown as Record<string, string>;
 
 export interface ChineseAnalysis {
   lemma: string;
@@ -86,57 +38,13 @@ export interface ChineseAnalysis {
 
 export const wiktionaryUrlZh = (lemma: string): string => wiktionaryUrl(lemma, 'Chinese');
 
-export const CHINESE_KIND_LABEL: Record<ChineseKind, string> = {
-  word: 'Palavra (por caractere)',
-  proper: 'Nome próprio',
-  unknown: '—',
-};
+export const CHINESE_KIND_LABEL: Record<ChineseKind, string> = CHINESE_KIND_LABEL_JSON as unknown as Record<ChineseKind, string>;
 
 const isHan = (ch: string) => /[一-鿿豈-﫿]/.test(ch);
 const isPunct = (ch: string) => /[\s、。！？「」『』（），．·…—–!?,.;:'"()[\]]/.test(ch);
 
 // Nomes próprios frequentes (CUV): forma → [pinyin, significado].
-const ZH_PROPER: Record<string, [string, string]> = {
-  耶稣: ['Yēsū', 'Jesus'],
-  耶穌: ['Yēsū', 'Jesus'],
-  基督: ['Jīdū', 'Cristo (o Ungido)'],
-  上帝: ['Shàngdì', 'Deus'],
-  耶和华: ['Yēhéhuá', 'o SENHOR (Javé)'],
-  耶和華: ['Yēhéhuá', 'o SENHOR (Javé)'],
-  以色列: ['Yǐsèliè', 'Israel'],
-  摩西: ['Móxī', 'Moisés'],
-  大卫: ['Dàwèi', 'Davi'],
-  大衛: ['Dàwèi', 'Davi'],
-  亚伯拉罕: ['Yàbólāhǎn', 'Abraão'],
-  亞伯拉罕: ['Yàbólāhǎn', 'Abraão'],
-  保罗: ['Bǎoluó', 'Paulo'],
-  保羅: ['Bǎoluó', 'Paulo'],
-  彼得: ['Bǐdé', 'Pedro'],
-  约翰: ['Yuēhàn', 'João'],
-  約翰: ['Yuēhàn', 'João'],
-  马利亚: ['Mǎlìyà', 'Maria'],
-  馬利亞: ['Mǎlìyà', 'Maria'],
-  耶路撒冷: ['Yēlùsǎlěng', 'Jerusalém'],
-  伯利恒: ['Bólìhéng', 'Belém (“casa do pão”)'],
-  伯利恆: ['Bólìhéng', 'Belém (“casa do pão”)'],
-  埃及: ['Āijí', 'Egito'],
-  巴比伦: ['Bābǐlún', 'Babilônia'],
-  巴比倫: ['Bābǐlún', 'Babilônia'],
-  约瑟: ['Yuēsè', 'José'],
-  約瑟: ['Yuēsè', 'José'],
-  雅各: ['Yǎgè', 'Jacó'],
-  以撒: ['Yǐsǎ', 'Isaque'],
-  撒拉: ['Sǎlā', 'Sara'],
-  挪亚: ['Nuóyà', 'Noé'],
-  挪亞: ['Nuóyà', 'Noé'],
-  亚当: ['Yàdāng', 'Adão'],
-  亞當: ['Yàdāng', 'Adão'],
-  夏娃: ['Xiàwá', 'Eva'],
-  该隐: ['Gāiyǐn', 'Caim'],
-  該隱: ['Gāiyǐn', 'Caim'],
-  亚伯: ['Yàbó', 'Abel'],
-  亞伯: ['Yàbó', 'Abel'],
-};
+const ZH_PROPER: Record<string, [string, string]> = ZH_PROPER_JSON as unknown as Record<string, [string, string]>;
 
 function py(ch: string): string {
   // Nunca devolver o próprio hanzi como translit: a leitura tem de vir do

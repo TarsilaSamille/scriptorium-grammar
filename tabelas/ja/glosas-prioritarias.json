@@ -1,0 +1,19 @@
+{
+  "耐える": { "pt": "suportar; aguentar", "en": "endure; bear" },
+  "乏しい": { "pt": "pobre; necessitado; sem recursos", "en": "poor; needy; destitute" },
+  "乏しく": { "pt": "pobre; necessitado (adverbial)", "en": "poorly; in need (adverbial)" },
+  "は": { "pt": "(partícula de tópico)", "en": "(topic particle)" },
+  "が": { "pt": "(partícula de sujeito)", "en": "(subject particle)" },
+  "を": { "pt": "(partícula de objeto direto)", "en": "(direct object particle)" },
+  "に": { "pt": "em; para; a (partícula)", "en": "in; to; at (particle)" },
+  "で": { "pt": "em; com; por meio de (partícula)", "en": "at; in; by means of (particle)" },
+  "へ": { "pt": "para; em direção a (partícula)", "en": "toward; to (particle)" },
+  "の": { "pt": "de (partícula possessiva/genitiva)", "en": "of (possessive/genitive particle)" },
+  "も": { "pt": "também (partícula)", "en": "also; too (particle)" },
+  "や": { "pt": "e (lista aberta — partícula)", "en": "and (non-exhaustive list — particle)" },
+  "から": { "pt": "de; desde; porque (partícula)", "en": "from; because (particle)" },
+  "まで": { "pt": "até (partícula)", "en": "until; up to (particle)" },
+  "か": { "pt": "(partícula interrogativa)", "en": "(question particle)" },
+  "ね": { "pt": "né?; não é? (partícula de confirmação)", "en": "right?; isn't it? (confirmation particle)" },
+  "よ": { "pt": "(partícula de ênfase / afirmação)", "en": "(emphasis / assertion particle)" }
+}

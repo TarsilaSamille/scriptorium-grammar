@@ -1,0 +1,15 @@
+{
+  "verb-regular": "Verbo regular em -ω",
+  "verb-contract": "Verbo contrato",
+  "verb-deponent": "Verbo depoente",
+  "verb-irregular": "Verbo irregular / em -μι",
+  "noun": "Substantivo (declinação)",
+  "adjective": "Adjetivo",
+  "pronoun": "Pronome (declinação)",
+  "adverb": "Advérbio",
+  "preposition": "Preposição",
+  "conjunction": "Conjunção",
+  "article": "Artigo",
+  "proper": "Nome próprio (indeclinável)",
+  "unknown": "—"
+}

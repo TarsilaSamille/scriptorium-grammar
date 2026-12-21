@@ -1,0 +1,62 @@
+{
+  "être": {
+    "label": "ser, estar (auxiliar)",
+    "pres": ["suis", "es", "est", "sommes", "êtes", "sont"],
+    "imp": ["étais", "étais", "était", "étions", "étiez", "étaient"],
+    "pret": ["fus", "fus", "fut", "fûmes", "fûtes", "furent"],
+    "fut": ["serai", "seras", "sera", "serons", "serez", "seront"],
+    "cond": ["serais", "serais", "serait", "serions", "seriez", "seraient"],
+    "subj": ["sois", "sois", "soit", "soyons", "soyez", "soient"],
+    "impSubj": ["fusse", "fusses", "fût", "fussions", "fussiez", "fussent"],
+    "imperative": ["sois", "soyons", "soyez"],
+    "inf": "être",
+    "ger": "en étant",
+    "part": "été",
+    "notes": ["Auxiliar dos tempos compostos com particípio concordado (elle est venue)."]
+  },
+  "avoir": {
+    "label": "ter (auxiliar)",
+    "pres": ["ai", "as", "a", "avons", "avez", "ont"],
+    "imp": ["avais", "avais", "avait", "avions", "aviez", "avaient"],
+    "pret": ["eus", "eus", "eut", "eûmes", "eûtes", "eurent"],
+    "fut": ["aurai", "auras", "aura", "aurons", "aurez", "auront"],
+    "cond": ["aurais", "aurais", "aurait", "aurions", "auriez", "auraient"],
+    "subj": ["aie", "aies", "ait", "ayons", "ayez", "aient"],
+    "impSubj": ["eusse", "eusses", "eût", "eussions", "eussiez", "eussent"],
+    "imperative": ["aie", "ayons", "ayez"],
+    "inf": "avoir",
+    "ger": "en ayant",
+    "part": "eu",
+    "notes": ["Auxiliar da maioria dos verbos (j’ai cru)."]
+  },
+  "aller": {
+    "label": "ir (movimento + futuro próximo)",
+    "pres": ["vais", "vas", "va", "allons", "allez", "vont"],
+    "imp": ["allais", "allais", "allait", "allions", "alliez", "allaient"],
+    "pret": ["allai", "allas", "alla", "allâmes", "allâtes", "allèrent"],
+    "fut": ["irai", "iras", "ira", "irons", "irez", "iront"],
+    "cond": ["irais", "irais", "irait", "irions", "iriez", "iraient"],
+    "subj": ["aille", "ailles", "aille", "allions", "alliez", "aillent"],
+    "impSubj": ["allasse", "allasses", "allât", "allassions", "allassiez", "allassent"],
+    "imperative": ["va", "allons", "allez"],
+    "inf": "aller",
+    "ger": "en allant",
+    "part": "allé",
+    "notes": ["Supletivo (vais/allons/irai). Futuro próximo: aller + infinitivo."]
+  },
+  "faire": {
+    "label": "fazer",
+    "pres": ["fais", "fais", "fait", "faisons", "faites", "font"],
+    "imp": ["faisais", "faisais", "faisait", "faisions", "faisiez", "faisaient"],
+    "pret": ["fis", "fis", "fit", "fîmes", "fîtes", "firent"],
+    "fut": ["ferai", "feras", "fera", "ferons", "ferez", "feront"],
+    "cond": ["ferais", "ferais", "ferait", "ferions", "feriez", "feraient"],
+    "subj": ["fasse", "fasses", "fasse", "fassions", "fassiez", "fassent"],
+    "impSubj": ["fisse", "fisses", "fît", "fissions", "fissiez", "fissent"],
+    "imperative": ["fais", "faisons", "faites"],
+    "inf": "faire",
+    "ger": "en faisant",
+    "part": "fait",
+    "notes": []
+  }
+}

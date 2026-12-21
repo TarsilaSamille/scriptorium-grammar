@@ -1,0 +1,16 @@
+{
+  "glauben": { "pt": "an + acusativo (crer em)", "en": "an + accusative" },
+  "hören": { "pt": "+ acusativo", "en": "+ accusative" },
+  "sehen": { "pt": "+ acusativo", "en": "+ accusative" },
+  "sagen": { "pt": "+ dativo (dizer a)", "en": "+ dative" },
+  "geben": { "pt": "+ dativo + acusativo", "en": "+ dative + accusative" },
+  "helfen": { "pt": "+ dativo (ajudar alguém)", "en": "+ dative" },
+  "danken": { "pt": "+ dativo (agradecer a)", "en": "+ dative" },
+  "denken": { "pt": "an + acusativo (pensar em)", "en": "an + accusative" },
+  "warten": { "pt": "auf + acusativo (esperar por)", "en": "auf + accusative" },
+  "sich freuen": { "pt": "über + acusativo / auf + acusativo", "en": "über / auf + accusative" },
+  "machen": { "pt": "+ acusativo", "en": "+ accusative" },
+  "können": { "pt": "+ infinitivo (sem zu)", "en": "+ bare infinitive" },
+  "wissen": { "pt": "+ acusativo / von + dativo", "en": "+ accusative / von + dative" },
+  "wollen": { "pt": "+ infinitivo (sem zu)", "en": "+ bare infinitive" }
+}

@@ -1,0 +1,315 @@
+{
+  "dire": {
+    "pres": ["dis", "dis", "dit", "disons", "dites", "disent"],
+    "impStem": "dis",
+    "pretStem": "d",
+    "futStem": "dir",
+    "subjStem": "dis",
+    "part": "dit",
+    "pretType": "i"
+  },
+  "pouvoir": {
+    "pres": ["peux", "peux", "peut", "pouvons", "pouvez", "peuvent"],
+    "impStem": "pouv",
+    "pretStem": "p",
+    "futStem": "pourr",
+    "subjStem": "puiss",
+    "part": "pu",
+    "pretType": "u",
+    "subjAll": true,
+    "imperative": []
+  },
+  "savoir": {
+    "pres": ["sais", "sais", "sait", "savons", "savez", "savent"],
+    "impStem": "sav",
+    "pretStem": "s",
+    "futStem": "saur",
+    "subjStem": "sach",
+    "part": "su",
+    "pretType": "u",
+    "subjAll": true,
+    "imperative": ["sache", "sachons", "sachez"],
+    "ger": "en sachant"
+  },
+  "vouloir": {
+    "pres": ["veux", "veux", "veut", "voulons", "voulez", "veulent"],
+    "impStem": "voul",
+    "pretStem": "voul",
+    "futStem": "voudr",
+    "subjStem": "veuill",
+    "part": "voulu",
+    "pretType": "u",
+    "imperative": ["veuille", "veuillons", "veuillez"]
+  },
+  "devoir": {
+    "pres": ["dois", "dois", "doit", "devons", "devez", "doivent"],
+    "impStem": "dev",
+    "pretStem": "d",
+    "futStem": "devr",
+    "subjStem": "doiv",
+    "part": "dû",
+    "pretType": "u"
+  },
+  "recevoir": {
+    "pres": ["reçois", "reçois", "reçoit", "recevons", "recevez", "reçoivent"],
+    "impStem": "recev",
+    "pretStem": "reç",
+    "futStem": "recevr",
+    "subjStem": "reçoiv",
+    "part": "reçu",
+    "pretType": "u"
+  },
+  "venir": {
+    "pres": ["viens", "viens", "vient", "venons", "venez", "viennent"],
+    "impStem": "ven",
+    "pretStem": "v",
+    "futStem": "viendr",
+    "subjStem": "vienn",
+    "part": "venu",
+    "pretType": "in"
+  },
+  "prendre": {
+    "pres": ["prends", "prends", "prend", "prenons", "prenez", "prennent"],
+    "impStem": "pren",
+    "pretStem": "pr",
+    "futStem": "prendr",
+    "subjStem": "prenn",
+    "part": "pris",
+    "pretType": "i"
+  },
+  "mettre": {
+    "pres": ["mets", "mets", "met", "mettons", "mettez", "mettent"],
+    "impStem": "mett",
+    "pretStem": "m",
+    "futStem": "mettr",
+    "subjStem": "mett",
+    "part": "mis",
+    "pretType": "i"
+  },
+  "voir": {
+    "pres": ["vois", "vois", "voit", "voyons", "voyez", "voient"],
+    "impStem": "voy",
+    "pretStem": "v",
+    "futStem": "verr",
+    "subjStem": "voi",
+    "part": "vu",
+    "pretType": "i"
+  },
+  "croire": {
+    "pres": ["crois", "crois", "croit", "croyons", "croyez", "croient"],
+    "impStem": "croy",
+    "pretStem": "cr",
+    "futStem": "croir",
+    "subjStem": "croi",
+    "part": "cru",
+    "pretType": "u"
+  },
+  "lire": {
+    "pres": ["lis", "lis", "lit", "lisons", "lisez", "lisent"],
+    "impStem": "lis",
+    "pretStem": "l",
+    "futStem": "lir",
+    "subjStem": "lis",
+    "part": "lu",
+    "pretType": "u"
+  },
+  "écrire": {
+    "pres": ["écris", "écris", "écrit", "écrivons", "écrivez", "écrivent"],
+    "impStem": "écriv",
+    "pretStem": "écriv",
+    "futStem": "écrir",
+    "subjStem": "écriv",
+    "part": "écrit",
+    "pretType": "i"
+  },
+  "boire": {
+    "pres": ["bois", "bois", "boit", "buvons", "buvez", "boivent"],
+    "impStem": "buv",
+    "pretStem": "b",
+    "futStem": "boir",
+    "subjStem": "boiv",
+    "part": "bu",
+    "pretType": "u"
+  },
+  "vivre": {
+    "pres": ["vis", "vis", "vit", "vivons", "vivez", "vivent"],
+    "impStem": "viv",
+    "pretStem": "véc",
+    "futStem": "vivr",
+    "subjStem": "viv",
+    "part": "vécu",
+    "pretType": "u"
+  },
+  "suivre": {
+    "pres": ["suis", "suis", "suit", "suivons", "suivez", "suivent"],
+    "impStem": "suiv",
+    "pretStem": "suiv",
+    "futStem": "suivr",
+    "subjStem": "suiv",
+    "part": "suivi",
+    "pretType": "i"
+  },
+  "mourir": {
+    "pres": ["meurs", "meurs", "meurt", "mourons", "mourez", "meurent"],
+    "impStem": "mour",
+    "pretStem": "mour",
+    "futStem": "mourr",
+    "subjStem": "meur",
+    "part": "mort",
+    "pretType": "u"
+  },
+  "naître": {
+    "pres": ["nais", "nais", "naît", "naissons", "naissez", "naissent"],
+    "impStem": "naiss",
+    "pretStem": "naqu",
+    "futStem": "naîtr",
+    "subjStem": "naiss",
+    "part": "né",
+    "pretType": "i"
+  },
+  "partir": {
+    "pres": ["pars", "pars", "part", "partons", "partez", "partent"],
+    "impStem": "part",
+    "pretStem": "part",
+    "futStem": "partir",
+    "subjStem": "part",
+    "part": "parti",
+    "pretType": "i"
+  },
+  "sortir": {
+    "pres": ["sors", "sors", "sort", "sortons", "sortez", "sortent"],
+    "impStem": "sort",
+    "pretStem": "sort",
+    "futStem": "sortir",
+    "subjStem": "sort",
+    "part": "sorti",
+    "pretType": "i"
+  },
+  "dormir": {
+    "pres": ["dors", "dors", "dort", "dormons", "dormez", "dorment"],
+    "impStem": "dorm",
+    "pretStem": "dorm",
+    "futStem": "dormir",
+    "subjStem": "dorm",
+    "part": "dormi",
+    "pretType": "i"
+  },
+  "servir": {
+    "pres": ["sers", "sers", "sert", "servons", "servez", "servent"],
+    "impStem": "serv",
+    "pretStem": "serv",
+    "futStem": "servir",
+    "subjStem": "serv",
+    "part": "servi",
+    "pretType": "i"
+  },
+  "pleuvoir": {
+    "pres": ["pleut", "pleut", "pleut", "pleuvent", "pleuvent", "pleuvent"],
+    "impStem": "pleuv",
+    "pretStem": "pl",
+    "futStem": "pleuvr",
+    "subjStem": "pleuv",
+    "part": "plu",
+    "pretType": "u",
+    "imperative": []
+  },
+  "produire": {
+    "pres": ["produis", "produis", "produit", "produisons", "produisez", "produisent"],
+    "impStem": "produis",
+    "pretStem": "produis",
+    "futStem": "produir",
+    "subjStem": "produis",
+    "part": "produit",
+    "pretType": "i"
+  },
+  "conduire": {
+    "pres": ["conduis", "conduis", "conduit", "conduisons", "conduisez", "conduisent"],
+    "impStem": "conduis",
+    "pretStem": "conduis",
+    "futStem": "conduir",
+    "subjStem": "conduis",
+    "part": "conduit",
+    "pretType": "i"
+  },
+  "construire": {
+    "pres": ["construis", "construis", "construit", "construisons", "construisez", "construisent"],
+    "impStem": "construis",
+    "pretStem": "construis",
+    "futStem": "construir",
+    "subjStem": "construis",
+    "part": "construit",
+    "pretType": "i"
+  },
+  "détruire": {
+    "pres": ["détruis", "détruis", "détruit", "détruisons", "détruisez", "détruisent"],
+    "impStem": "détruis",
+    "pretStem": "détruis",
+    "futStem": "détruir",
+    "subjStem": "détruis",
+    "part": "détruit",
+    "pretType": "i"
+  },
+  "instruire": {
+    "pres": ["instruis", "instruis", "instruit", "instruisons", "instruisez", "instruisent"],
+    "impStem": "instruis",
+    "pretStem": "instruis",
+    "futStem": "instruir",
+    "subjStem": "instruis",
+    "part": "instruit",
+    "pretType": "i"
+  },
+  "réduire": {
+    "pres": ["réduis", "réduis", "réduit", "réduisons", "réduisez", "réduisent"],
+    "impStem": "réduis",
+    "pretStem": "réduis",
+    "futStem": "réduir",
+    "subjStem": "réduis",
+    "part": "réduit",
+    "pretType": "i"
+  },
+  "traduire": {
+    "pres": ["traduis", "traduis", "traduit", "traduisons", "traduisez", "traduisent"],
+    "impStem": "traduis",
+    "pretStem": "traduis",
+    "futStem": "traduir",
+    "subjStem": "traduis",
+    "part": "traduit",
+    "pretType": "i"
+  },
+  "séduire": {
+    "pres": ["séduis", "séduis", "séduit", "séduisons", "séduisez", "séduisent"],
+    "impStem": "séduis",
+    "pretStem": "séduis",
+    "futStem": "séduir",
+    "subjStem": "séduis",
+    "part": "séduit",
+    "pretType": "i"
+  },
+  "introduire": {
+    "pres": ["introduis", "introduis", "introduit", "introduisons", "introduisez", "introduisent"],
+    "impStem": "introduis",
+    "pretStem": "introduis",
+    "futStem": "introduir",
+    "subjStem": "introduis",
+    "part": "introduit",
+    "pretType": "i"
+  },
+  "reproduire": {
+    "pres": ["reproduis", "reproduis", "reproduit", "reproduisons", "reproduisez", "reproduisent"],
+    "impStem": "reproduis",
+    "pretStem": "reproduis",
+    "futStem": "reproduir",
+    "subjStem": "reproduis",
+    "part": "reproduit",
+    "pretType": "i"
+  },
+  "cuire": {
+    "pres": ["cuis", "cuis", "cuit", "cuisons", "cuisez", "cuisent"],
+    "impStem": "cuis",
+    "pretStem": "cuis",
+    "futStem": "cuir",
+    "subjStem": "cuis",
+    "part": "cuit",
+    "pretType": "i"
+  }
+}

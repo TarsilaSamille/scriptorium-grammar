@@ -1,0 +1,20 @@
+[
+  { "forms": ["αμφι", "αμφ"], "canonical": "ἀμφι", "beforeVowel": "ἀμφ", "elidesFinalVowel": true },
+  { "forms": ["αντι", "αντ", "ανθ"], "canonical": "ἀντι", "beforeVowel": "ἀντ", "elidesFinalVowel": true },
+  { "forms": ["ανα", "αν"], "canonical": "ἀνα", "beforeVowel": "ἀν", "elidesFinalVowel": true },
+  { "forms": ["απο", "απ", "αφ"], "canonical": "ἀπο", "beforeVowel": "ἀπ", "elidesFinalVowel": true },
+  { "forms": ["δια", "δι"], "canonical": "δια", "beforeVowel": "δι", "elidesFinalVowel": true },
+  { "forms": ["εισ"], "canonical": "εἰσ", "beforeVowel": "εἰσ", "elidesFinalVowel": false },
+  { "forms": ["εκ", "εξ"], "canonical": "ἐκ", "beforeVowel": "ἐξ", "elidesFinalVowel": false },
+  { "forms": ["εν", "εμ", "εγ", "ελ"], "canonical": "ἐν", "beforeVowel": "ἐν", "elidesFinalVowel": false },
+  { "forms": ["επι", "επ", "εφ"], "canonical": "ἐπι", "beforeVowel": "ἐπ", "elidesFinalVowel": true },
+  { "forms": ["κατα", "κατ", "καθ"], "canonical": "κατα", "beforeVowel": "κατ", "elidesFinalVowel": true },
+  { "forms": ["μετα", "μετ", "μεθ"], "canonical": "μετα", "beforeVowel": "μετ", "elidesFinalVowel": true },
+  { "forms": ["παρα", "παρ"], "canonical": "παρα", "beforeVowel": "παρ", "elidesFinalVowel": true },
+  { "forms": ["περι"], "canonical": "περι", "beforeVowel": "περι", "elidesFinalVowel": false },
+  { "forms": ["προσ"], "canonical": "προσ", "beforeVowel": "προσ", "elidesFinalVowel": false },
+  { "forms": ["προ"], "canonical": "προ", "beforeVowel": "προ", "elidesFinalVowel": false },
+  { "forms": ["συν", "συμ", "συγ", "συλ", "συσ"], "canonical": "συν", "beforeVowel": "συν", "elidesFinalVowel": false },
+  { "forms": ["υπερ"], "canonical": "ὑπερ", "beforeVowel": "ὑπερ", "elidesFinalVowel": false },
+  { "forms": ["υπο", "υπ", "υφ"], "canonical": "ὑπο", "beforeVowel": "ὑπ", "elidesFinalVowel": true }
+]

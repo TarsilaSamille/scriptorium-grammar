@@ -1,0 +1,17 @@
+{
+  "credere": { "pt": "+ dativo (crer em)", "en": "+ dative" },
+  "audire": { "pt": "+ acusativo", "en": "+ accusative" },
+  "videre": { "pt": "+ acusativo", "en": "+ accusative" },
+  "dicere": { "pt": "+ dativo (dizer a)", "en": "+ dative" },
+  "dare": { "pt": "+ dativo + acusativo (dar algo a alguém)", "en": "+ dative + accusative" },
+  "venire": { "pt": "ad / in + acusativo", "en": "ad / in + accusative" },
+  "uti": { "pt": "+ ablativo", "en": "+ ablative" },
+  "frui": { "pt": "+ ablativo", "en": "+ ablative" },
+  "meminisse": { "pt": "+ genitivo", "en": "+ genitive" },
+  "parcere": { "pt": "+ dativo (poupar alguém)", "en": "+ dative" },
+  "facere": { "pt": "+ acusativo", "en": "+ accusative" },
+  "posse": { "pt": "+ infinitivo", "en": "+ infinitive" },
+  "scire": { "pt": "+ acusativo", "en": "+ accusative" },
+  "velle": { "pt": "+ infinitivo", "en": "+ infinitive" },
+  "loqui": { "pt": "cum + ablativo / de + ablativo", "en": "cum + ablative / de + ablative" }
+}

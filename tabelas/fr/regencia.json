@@ -1,0 +1,14 @@
+{
+  "croire": { "pt": "en / à (crer em)", "en": "en / à" },
+  "entendre": { "pt": "transitivo direto", "en": "direct transitive" },
+  "voir": { "pt": "transitivo direto", "en": "direct transitive" },
+  "dire": { "pt": "à (dire à quelqu’un)", "en": "à" },
+  "donner": { "pt": "à (donner qc à qn)", "en": "à" },
+  "aller": { "pt": "à / en", "en": "à / en" },
+  "se souvenir": { "pt": "de (lembrar-se de)", "en": "de" },
+  "faire": { "pt": "+ infinitif", "en": "+ infinitive" },
+  "pouvoir": { "pt": "+ infinitif", "en": "+ infinitive" },
+  "savoir": { "pt": "+ infinitif", "en": "+ infinitive" },
+  "parler": { "pt": "de / à", "en": "de / à" },
+  "vouloir": { "pt": "+ infinitif", "en": "+ infinitive" }
+}

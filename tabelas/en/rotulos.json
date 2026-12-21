@@ -1,0 +1,13 @@
+{
+  "verb": "Verbo (regular)",
+  "verb-irregular": "Verbo irregular",
+  "modal": "Verbo modal",
+  "adverb": "Advérbio",
+  "noun": "Substantivo",
+  "adjective": "Adjetivo",
+  "pronoun": "Pronome",
+  "proper": "Nome próprio",
+  "preposition": "Preposição",
+  "conjunction": "Conjunção",
+  "unknown": "—"
+}

@@ -8,6 +8,17 @@
 // Fonte de referência/enriquecimento ao vivo: Wiktionary (sem chave).
 // Mesma interface MorphTable[] do módulo grego (grc.ts).
 
+import HEB_KIND_LABEL_JSON from '../../../tabelas/heb/rotulos.json';
+import ROOT_GLOSS_JSON from '../../../tabelas/heb/raizes.json';
+import ARC_DEMONSTRATIVE_FORMS_JSON from '../../../tabelas/heb/aramaico-demonstrativos.json';
+import PREFIXES_JSON from '../../../tabelas/heb/prefixos.json';
+import SUFFIXES_JSON from '../../../tabelas/heb/sufixos.json';
+import QAL_A_THEME_JSON from '../../../tabelas/heb/qal-tema-a.json';
+import WAYY_IRREGULAR_JSON from '../../../tabelas/heb/wayyiqtol-irregular.json';
+import PE_WAW_JSON from '../../../tabelas/heb/verbos-pe-waw.json';
+import PE_WAW_WAYY_JSON from '../../../tabelas/heb/verbos-pe-waw-wayyiqtol.json';
+import PE_ALEPH_QUIESCENT_JSON from '../../../tabelas/heb/verbos-pe-alef.json';
+import SIN_ROOTS_JSON from '../../../tabelas/heb/raizes-com-sin.json';
 export type HebrewKind = 'verb' | 'noun' | 'adjective' | 'adverb' | 'pronoun' | 'preposition' | 'conjunction' | 'particle' | 'proper' | 'unknown';
 
 export interface HebrewAnalysis {
@@ -24,18 +35,7 @@ export interface HebrewAnalysis {
 
 export const wiktionaryUrlHeb = (lemma: string): string => wiktionaryUrl(lemma, 'Hebrew');
 
-export const HEB_KIND_LABEL: Record<HebrewKind, string> = {
-  verb: 'Verbo · 7 binyanim',
-  noun: 'Substantivo (declinação)',
-  adjective: 'Adjetivo (gênero e número)',
-  adverb: 'Advérbio',
-  pronoun: 'Pronome',
-  preposition: 'Preposição',
-  conjunction: 'Conjunção',
-  particle: 'Partícula',
-  proper: 'Nome próprio',
-  unknown: '—',
-};
+export const HEB_KIND_LABEL: Record<HebrewKind, string> = HEB_KIND_LABEL_JSON as unknown as Record<HebrewKind, string>;
 
 import {
   stripProclitics as stripHebClitics,
@@ -54,132 +54,7 @@ import { wiktionaryUrl } from '../wiktionaryUrl';
 export type { MorphTable } from '../morph-common';
 
 // Glossário PT de raízes VERBAIS frequentes no texto bíblico.
-const ROOT_GLOSS: Record<string, string> = {
-  היה: 'ser, estar, acontecer',
-  כתב: 'escrever',
-  ברא: 'criar',
-  שמע: 'ouvir, obedecer',
-  אהב: 'amar',
-  הלך: 'andar, ir',
-  אמר: 'dizer',
-  עשה: 'fazer',
-  ראה: 'ver',
-  ידע: 'conhecer, saber',
-  זכר: 'lembrar',
-  שמר: 'guardar, observar',
-  נתן: 'dar',
-  לקח: 'tomar',
-  בוא: 'vir, entrar',
-  יצא: 'sair',
-  ישב: 'sentar, habitar',
-  עמד: 'ficar de pé',
-  נפל: 'cair',
-  קום: 'levantar-se',
-  מות: 'morrer',
-  חיה: 'viver',
-  אכל: 'comer',
-  שתה: 'beber',
-  דבר: 'falar, palavra',
-  הלל: 'louvar',
-  ברך: 'abençoar',
-  קדש: 'santificar',
-  טהר: 'purificar',
-  צדק: 'ser justo',
-  חטא: 'pecar',
-  שוב: 'voltar, retornar',
-  שלח: 'enviar',
-  קרא: 'chamar, ler',
-  ענה: 'responder',
-  שאל: 'perguntar, pedir',
-  בקש: 'buscar',
-  מצא: 'encontrar',
-  אבד: 'perder, perecer',
-  בנה: 'construir',
-  נטע: 'plantar',
-  זרע: 'semear',
-  קצר: 'colher',
-  שבת: 'descansar, cessar',
-  עבד: 'servir, trabalhar',
-  מלך: 'reinar',
-  שפט: 'julgar',
-  לחם: 'lutar, pão',
-  נצח: 'vencer',
-  ישע: 'salvar',
-  גאל: 'resgatar',
-  כפר: 'expiar',
-  סלח: 'perdoar',
-  רחם: 'ter compaixão',
-  חנן: 'ter graça',
-  ירא: 'temer',
-  בטח: 'confiar',
-  אמן: 'crer, ser firme',
-  ידה: 'agradecer, confessar',
-  זבח: 'sacrificar',
-  קטל: '(modelo) matar',
-  פקד: 'visitar, designar',
-  ספר: 'contar, narrar',
-  גנב: 'roubar',
-  בכה: 'chorar',
-  צחק: 'rir',
-  ילד: 'gerar, dar à luz',
-  גדל: 'crescer, engrandecer',
-  חזק: 'ser forte, fortalecer',
-  מהר: 'apressar-se',
-  עזר: 'ajudar',
-  נצל: 'livrar, salvar',
-  שרת: 'servir (culto)',
-  נבא: 'profetizar',
-  חלם: 'sonhar',
-  קבר: 'enterrar',
-  סגר: 'fechar',
-  פתח: 'abrir',
-  שבר: 'quebrar',
-  הרג: 'matar',
-  נכה: 'golpear',
-  ירה: 'atirar, ensinar',
-  למד: 'aprender, ensinar',
-  שכח: 'esquecer',
-  עזב: 'deixar, abandonar',
-  אסף: 'recolher',
-  קבץ: 'ajuntar',
-  חרש: 'lavrar, tramar',
-  רעה: 'apascentar',
-  חסר: 'faltar, carecer',
-  נחה: 'guiar, conduzir',
-  אפה: 'assar',
-  בשל: 'cozinhar',
-  לבש: 'vestir',
-  פשט: 'despir, estender',
-  רחץ: 'lavar',
-  משח: 'ungir',
-  קטר: 'queimar incenso',
-  נסך: 'libar',
-  שפך: 'derramar',
-  יצק: 'fundir, derramar',
-  יסד: 'fundar',
-  שכן: 'habitar, morar',
-  נגע: 'tocar',
-  תפש: 'agarrar',
-  אחז: 'segurar',
-  // Raízes que dão sentido a nomes próprios (cartão do nome linka para elas).
-  // Chaves em forma MEDIAL (פ/מ/נ, sem finais ף/ם/ן), pois a busca normaliza.
-  יספ: 'acrescentar (→ יוסף)',
-  שלמ: 'ser íntegro/em paz; retribuir (→ שלמה, ירושלים)',
-  עקב: 'suplantar (→ יעקב)',
-  דין: 'julgar (→ דניאל)',
-  רום: 'ser alto, exaltar (→ ירמיהו)',
-  נוח: 'descansar (→ נח)',
-  קנה: 'adquirir (→ קין)',
-  שרה: 'lutar, prevalecer (→ ישראל)',
-  בלל: 'confundir, misturar (→ בבל)',
-  גלל: 'rolar, girar (→ גליל)',
-  ירד: 'descer (→ ירדן)',
-  כנע: 'humilhar-se, subjugar (→ כנען)',
-  לבנ: 'ser branco (→ לבן)',
-  חממ: 'ser quente (→ חם)',
-  פתה: 'alargar; seduzir (→ יפת)',
-  גלה: 'revelar, descobrir',
-};
+const ROOT_GLOSS: Record<string, string> = ROOT_GLOSS_JSON as unknown as Record<string, string>;
 
 const HEB_LETTERS = 'אבגדהוזחטיכךלמםנןסעפףצץקרשתךףןםץ';
 const NIQQUD = /[ְֱֲֳִֵֶַָֹֺֻּֽֿׁׂ]/g;
@@ -188,7 +63,7 @@ const CANTILLATION = /[֑-֮]/g;
 
 // ERR-151: demonstrativos do aramaico bíblico (Dn, Ed). A tabela geral de
 // pronomes do hebraico era a de pronomes pessoais.
-const ARC_DEMONSTRATIVE_FORMS = new Set(['דְּנָה', 'דָּא', 'אִלֵּין', 'דֵּךְ', 'דִּכֵּן']);
+const ARC_DEMONSTRATIVE_FORMS = new Set<string>(ARC_DEMONSTRATIVE_FORMS_JSON);
 function arcDemonstrativeTable(): MorphTable {
   return table(
     'Pronome demonstrativo aramaico',
@@ -219,28 +94,8 @@ function finalToMedial(ch: string): string {
 
 // Prefixos comuns (conjunção, artigo, preposições, futuro/participio) e
 // sufixos (pronominais, número, modo) removidos para achar a raiz.
-const PREFIXES = ['ש', 'ו', 'ה', 'מ', 'ל', 'ב', 'כ', 'י', 'ת', 'נ', 'א', 'הת', 'מת'];
-const SUFFIXES = [
-  'ים',
-  'ות',
-  'תי',
-  'ת',
-  'נו',
-  'תם',
-  'תן',
-  'ו',
-  'ה',
-  'י',
-  'ך',
-  'כם',
-  'כן',
-  'ם',
-  'ן',
-  'הם',
-  'הן',
-  'ני',
-  'תי',
-];
+const PREFIXES = PREFIXES_JSON as unknown as string[];
+const SUFFIXES = SUFFIXES_JSON as unknown as string[];
 
 /** Heurística de extração da raiz trilítera a partir de qualquer forma.
  *  Gera candidatos (0–2 prefixos × 0–1 sufixo) e prefere o que resulta numa
@@ -640,9 +495,7 @@ const isLamedHe = (c3: string) => c3 === 'ה';
 // Estativos de tema "a" no Pa'al (QA 20/12): o futuro e o imperativo levam
 // patah, não holem (אהב → יֶאֱהַב, אֱהַב; גדל → יִגְדַּל; למד → יִלְמַד;
 // חזק → יֶחֱזַק). Antes saía יֶאֱהֹב, יִגְדֹּל, יַחְזֹק.
-const QAL_A_THEME = new Set([
-  'אהב', 'גדל', 'למד', 'לבש', 'חזק', 'שכב', 'כבד', 'קרב', 'רכב', 'זקן', 'קדש', 'דבק', 'אשם',
-]);
+const QAL_A_THEME = new Set<string>(QAL_A_THEME_JSON);
 const isQalATheme = ([a, c2, c3]: R3) => QAL_A_THEME.has(`${a}${c2}${finalToMedial(c3)}`);
 
 // ---- futuro (yiqtol): tema por binyan (reusado pelo vav-consecutivo) ----
@@ -740,16 +593,7 @@ const WAYY_PREFIX: Record<string, [string, string, string, string]> = {
 // Wayyiqtol irregular dos dois verbos mais frequentes da narrativa (QA 19/12/2026):
 // וַיְהִי (היה, ~750× no AT) e וַיֵּלֶךְ (הלך). O gerador regular produzia
 // formas truncadas (וַיִּהְיֶ, וַתִּהְיִֶי) e a de verbo forte (וַיִּהְלֹךְ).
-const WAYY_IRREGULAR: Record<string, string[]> = {
-  היה: ['וַיְהִי', 'וַתְּהִי', 'וַתִּהְיִי', 'וָאֱהִי', 'וַיִּהְיוּ', 'וַנְּהִי'],
-  הלך: ['וַיֵּלֶךְ', 'וַתֵּלֶךְ', 'וַתֵּלְכִי', 'וָאֵלֵךְ', 'וַיֵּלְכוּ', 'וַנֵּלֶךְ'],
-  // QA1219-A8: ל״ה apocopado no wayyiqtol (וַיַּעַשׂ, não *וַיִּעְשֶׂה).
-  עשה: ['וַיַּעַשׂ', 'וַתַּעַשׂ', 'וַתַּעֲשִׂי', 'וָאַעַשׂ', 'וַיַּעֲשׂוּ', 'וַנַּעַשׂ'],
-  ראה: ['וַיַּרְא', 'וַתֵּרֶא', 'וַתֵּרְאִי', 'וָאֵרֶא', 'וַיִּרְאוּ', 'וַנַּרְא'],
-  בנה: ['וַיִּבֶן', 'וַתִּבֶן', 'וַתִּבְנִי', 'וָאֶבֶן', 'וַיִּבְנוּ', 'וַנִּבֶן'],
-  עלה: ['וַיַּעַל', 'וַתַּעַל', 'וַתַּעֲלִי', 'וָאַעַל', 'וַיַּעֲלוּ', 'וַנַּעַל'],
-  ענה: ['וַיַּעַן', 'וַתַּעַן', 'וַתַּעֲנִי', 'וָאַעַן', 'וַיַּעֲנוּ', 'וַנַּעַן'],
-};
+const WAYY_IRREGULAR: Record<string, string[]> = WAYY_IRREGULAR_JSON as unknown as Record<string, string[]>;
 
 function wayyiqtolRow(b: string, r3: R3): string[] {
   const key = r3.join('').replace(/ך/g, 'כ').replace(/כ$/, 'ך');
@@ -1195,41 +1039,9 @@ export function fixHebrewFinalLetters(text: string): string {
  * perdem o yod no futuro, no imperativo e no infinitivo construto
  * (יֵשֵׁב, שֵׁב, לָשֶׁבֶת). O gerador regular dava יִיְשֹׁב.
  */
-const PE_WAW: Record<string, { fut: string[]; imp: string[]; inf: [string, string] }> = {
-  ישב: {
-    fut: ['יֵשֵׁב', 'תֵּשֵׁב', 'תֵּשְׁבִי', 'אֵשֵׁב', 'יֵשְׁבוּ', 'תֵּשַׁבְנָה', 'תֵּשְׁבוּ', 'תֵּשַׁבְנָה', 'נֵשֵׁב'],
-    imp: ['שֵׁב', 'שְׁבִי', 'שְׁבוּ', 'שֵׁבְנָה'],
-    inf: ['לָשֶׁבֶת', 'יָשֹׁב'],
-  },
-  ירד: {
-    fut: ['יֵרֵד', 'תֵּרֵד', 'תֵּרְדִי', 'אֵרֵד', 'יֵרְדוּ', 'תֵּרַדְנָה', 'תֵּרְדוּ', 'תֵּרַדְנָה', 'נֵרֵד'],
-    imp: ['רֵד', 'רְדִי', 'רְדוּ', 'רֵדְנָה'],
-    inf: ['לָרֶדֶת', 'יָרֹד'],
-  },
-  ילד: {
-    fut: ['יֵלֵד', 'תֵּלֵד', 'תֵּלְדִי', 'אֵלֵד', 'יֵלְדוּ', 'תֵּלַדְנָה', 'תֵּלְדוּ', 'תֵּלַדְנָה', 'נֵלֵד'],
-    imp: ['לֵד', 'לְדִי', 'לְדוּ', 'לֵדְנָה'],
-    inf: ['לָלֶדֶת', 'יָלוֹד'],
-  },
-  יצא: {
-    fut: ['יֵצֵא', 'תֵּצֵא', 'תֵּצְאִי', 'אֵצֵא', 'יֵצְאוּ', 'תֵּצֶאנָה', 'תֵּצְאוּ', 'תֵּצֶאנָה', 'נֵצֵא'],
-    imp: ['צֵא', 'צְאִי', 'צְאוּ', 'צֶאנָה'],
-    inf: ['לָצֵאת', 'יָצֹא'],
-  },
-  ידע: {
-    fut: ['יֵדַע', 'תֵּדַע', 'תֵּדְעִי', 'אֵדַע', 'יֵדְעוּ', 'תֵּדַעְנָה', 'תֵּדְעוּ', 'תֵּדַעְנָה', 'נֵדַע'],
-    imp: ['דַּע', 'דְּעִי', 'דְּעוּ', 'דַּעְנָה'],
-    inf: ['לָדַעַת', 'יָדֹעַ'],
-  },
-};
+const PE_WAW: Record<string, { fut: string[]; imp: string[]; inf: [string, string] }> = PE_WAW_JSON as unknown as Record<string, { fut: string[]; imp: string[]; inf: [string, string] }>;
 
-const PE_WAW_WAYY: Record<string, string[]> = {
-  ישב: ['וַיֵּשֶׁב', 'וַתֵּשֶׁב', 'וַתֵּשְׁבִי', 'וָאֵשֵׁב', 'וַיֵּשְׁבוּ', 'וַנֵּשֶׁב'],
-  ירד: ['וַיֵּרֶד', 'וַתֵּרֶד', 'וַתֵּרְדִי', 'וָאֵרֵד', 'וַיֵּרְדוּ', 'וַנֵּרֶד'],
-  ילד: ['וַיֵּלֶד', 'וַתֵּלֶד', 'וַתֵּלְדִי', 'וָאֵלֵד', 'וַיֵּלְדוּ', 'וַנֵּלֶד'],
-  יצא: ['וַיֵּצֵא', 'וַתֵּצֵא', 'וַתֵּצְאִי', 'וָאֵצֵא', 'וַיֵּצְאוּ', 'וַנֵּצֵא'],
-  ידע: ['וַיֵּדַע', 'וַתֵּדַע', 'וַתֵּדְעִי', 'וָאֵדַע', 'וַיֵּדְעוּ', 'וַנֵּדַע'],
-};
+const PE_WAW_WAYY: Record<string, string[]> = PE_WAW_WAYY_JSON as unknown as Record<string, string[]>;
 
 /**
  * Tabelas de verbo פ״י: Pa'al dos pe-waw (acima), Nif'al com ו no lugar do
@@ -1298,7 +1110,7 @@ function peYodTables(t: MorphTable, root: string): MorphTable {
  * הֶעֱמִיד, יֵעָמֵד (sem dagesh, com alongamento compensatório).
  * אמר/אכל/אבד são pe-aleph quiescentes: יֹאמַר, וַיֹּאמֶר, לֵאמֹר.
  */
-const PE_ALEPH_QUIESCENT = new Set(['אמר', 'אכל', 'אבד']);
+const PE_ALEPH_QUIESCENT = new Set<string>(PE_ALEPH_QUIESCENT_JSON);
 const HATEPH_SEGOL = '\u05B1';
 const HATEPH_PATACH = '\u05B2';
 const HATEPH_QAMETS = '\u05B3';
@@ -1516,9 +1328,7 @@ function fixHifilForm(form: string, binyan: 'hifil' | 'hufal', peYod: boolean, w
 }
 
 /** Raízes comuns em que ש é sin (שׂ); nas demais, o ש do verbo é shin. */
-const SIN_ROOTS = new Set([
-  'שמח', 'שימ', 'שומ', 'עשה', 'שנא', 'נשא', 'שבע', 'שרפ', 'שכל', 'שכר', 'שיח', 'חשכ', 'שטנ', 'שער', 'שרר', 'בשר', 'שמאל', 'שרה', 'שגב', 'שחק',
-]);
+const SIN_ROOTS = new Set<string>(SIN_ROOTS_JSON);
 
 /**
  * QA 20/12 (Tarsila): o ponto do shin/sin some porque o verbo é montado das

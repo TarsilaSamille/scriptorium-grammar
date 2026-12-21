@@ -8,6 +8,10 @@
 // forma de entrada se regenera a partir do paradigma da raiz (autoverificação).
 // Fonte ao vivo: Wiktionary (sem chave).
 
+import INDONESIAN_KIND_LABEL_JSON from '../../../tabelas/id/rotulos.json';
+import NON_ADJECTIVE_ROOTS_JSON from '../../../tabelas/id/raizes-nao-adjetivas.json';
+import ID_VERB_ROOTS_JSON from '../../../tabelas/id/raizes-verbais.json';
+import NOUN_ROOTS_JSON from '../../../tabelas/id/raizes-nominais.json';
 import {
   table,
   nounNumberTable,
@@ -43,19 +47,7 @@ export interface IndonesianAnalysis {
 
 export const wiktionaryUrlId = (lemma: string): string => wiktionaryUrl(lemma, 'Indonesian');
 
-export const INDONESIAN_KIND_LABEL: Record<IndonesianKind, string> = {
-  verb: 'Verbo (voz ativa/passiva)',
-  noun: 'Substantivo',
-  adjective: 'Adjetivo',
-  pronoun: 'Pronome',
-  adverb: 'Advérbio',
-  particle: 'Partícula',
-  preposition: 'Preposição',
-  conjunction: 'Conjunção',
-  base: 'Kata dasar (raiz)',
-  proper: 'Nome próprio',
-  unknown: '—',
-};
+export const INDONESIAN_KIND_LABEL: Record<IndonesianKind, string> = INDONESIAN_KIND_LABEL_JSON as unknown as Record<IndonesianKind, string>;
 
 // ---- morfofonêmica meN- / peN- ----
 const VOWELS = 'aiueo';
@@ -175,14 +167,7 @@ function adjectiveTables(word: string): MorphTable[] {
 // verbais, não adjetivos — não recebem graus de comparação.
 // Substantivos e numerais da lista de raízes: sem dica de classe não são adjetivo
 // (*lebih laut, *paling tanah).
-const NON_ADJECTIVE_ROOTS = new Set([
-  'kasih', 'kata', 'laut', 'tanah', 'benda', 'bentuk', 'biji', 'buah', 'hasil', 'jenis', 'masa',
-  'pagi', 'petang', 'siang', 'tahun', 'tanda', 'tempat', 'tumbuhan', 'satu', 'pertama', 'kedua', 'ketiga',
-  // QA1219-A9: substantivos concretos da lista de raízes comuns (garam = «sal»).
-  'garam', 'roti', 'tepung', 'susu', 'ragi', 'bawang', 'jelai', 'sekam', 'bulir', 'duri', 'lalang',
-  'jaring', 'kail', 'jerat', 'lubang', 'sumur', 'kolam', 'sumber', 'ladang', 'pesta', 'guruh',
-  'kilat', 'badai', 'ombak', 'banjir', 'kemarau', 'sampar', 'wabah', 'kusta',
-]);
+const NON_ADJECTIVE_ROOTS = new Set<string>(NON_ADJECTIVE_ROOTS_JSON);
 function rootTables(w: string): MorphTable[] {
   return [
     ...verbTables(w),
@@ -227,53 +212,9 @@ function properTables(word: string): MorphTable[] {
 
 // ERR-117/128/141, GRAM-77: raízes verbais (cipta, datang, beri, terima…).
 // Sem esta lista toda raiz conhecida virava "Adjetivo" (lebih cipta, paling datang).
-export const ID_VERB_ROOTS = new Set([
-  'jadi', 'buat', 'cipta', 'kata', 'bicara', 'ucap', 'tanya', 'jawab', 'panggil', 'seru',
-  'dengar', 'lihat', 'pandang', 'datang', 'pergi', 'pulang', 'kembali', 'balik', 'masuk',
-  'keluar', 'naik', 'turun', 'jatuh', 'bangkit', 'bangun', 'duduk', 'tidur', 'jaga', 'lari',
-  'ikut', 'kejar', 'cari', 'temu', 'dapat', 'peroleh', 'terima', 'beri', 'ambil',
-  'bawa', 'angkat', 'pikul', 'tanggung', 'letak', 'taruh', 'simpan', 'buang', 'lempar',
-  'tolak', 'usir', 'kumpul', 'pisah', 'bagi', 'potong', 'belah', 'pecah', 'bunuh', 'lahir',
-  'tumbuh', 'tanam', 'tabur', 'tuai', 'makan', 'minum', 'pakai', 'tutup', 'buka', 'bakar',
-  'cuci', 'basuh', 'tulis', 'baca', 'hitung', 'tahu', 'kenal', 'ajar', 'ingat', 'lupa',
-  'pikir', 'tolong', 'bantu', 'kerja', 'coba', 'jual', 'beli', 'bayar', 'tunggu', 'percaya',
-  'langgar', 'hapus', 'tiba', 'jumpa', 'minta', 'ampun', 'doa', 'sembah', 'puji', 'utus',
-  'kirim', 'sebut', 'tinggal', 'mulai', 'isi', 'pukul', 'pelihara', 'curi', 'tangis', 'ratap',
-]);
+export const ID_VERB_ROOTS = new Set<string>(ID_VERB_ROOTS_JSON);
 
-const NOUN_ROOTS = new Set([
-  'firman',
-  'manusia',
-  'orang',
-  'anak',
-  'rumah',
-  'dunia',
-  'langit',
-  'bumi',
-  'kata',
-  'jalan',
-  'hati',
-  'tangan',
-  'mata',
-  'hari',
-  'malam',
-  'air',
-  'api',
-  'roti',
-  'darah',
-  'tubuh',
-  'jiwa',
-  'roh',
-  'raja',
-  'nabi',
-  'imam',
-  'murid',
-  'bapa',
-  'ibu',
-  'saudara',
-  'gembala',
-  'penggembala',
-]);
+const NOUN_ROOTS = new Set<string>(NOUN_ROOTS_JSON);
 
 import {
   PRONOUNS,

@@ -1,0 +1,14 @@
+{
+  "creer": { "pt": "en (crer em)", "en": "en" },
+  "oír": { "pt": "transitivo direto", "en": "direct transitive" },
+  "ver": { "pt": "transitivo direto (+ a pessoal)", "en": "direct transitive (+ personal a)" },
+  "decir": { "pt": "a (dizer a alguém)", "en": "a" },
+  "dar": { "pt": "a (dar algo a alguém)", "en": "a" },
+  "ir": { "pt": "a / en (ir a)", "en": "a / en" },
+  "acordarse": { "pt": "de (lembrar-se de)", "en": "de" },
+  "hacer": { "pt": "transitivo direto", "en": "direct transitive" },
+  "poder": { "pt": "+ infinitivo", "en": "+ infinitive" },
+  "saber": { "pt": "+ infinitivo", "en": "+ infinitive" },
+  "hablar": { "pt": "de / con (falar de/com)", "en": "de / con" },
+  "querer": { "pt": "+ infinitivo", "en": "+ infinitive" }
+}

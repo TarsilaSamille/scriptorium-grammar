@@ -1,0 +1,389 @@
+{
+  "poder": {
+    "pres": ["posso", "podes", "pode", "podemos", "podeis", "podem"],
+    "pret": ["pude", "pudeste", "pôde", "pudemos", "pudestes", "puderam"],
+    "pretStem": "pud",
+    "strongPret": true,
+    "futStem": "poder",
+    "subjStem": "poss",
+    "part": "podido"
+  },
+  "saber": {
+    "pres": ["sei", "sabes", "sabe", "sabemos", "sabeis", "sabem"],
+    "pretStem": "soub",
+    "strongPret": true,
+    "futStem": "saber",
+    "subjStem": "saib",
+    "part": "sabido"
+  },
+  "querer": {
+    "pres": ["quero", "queres", "quer", "queremos", "quereis", "querem"],
+    "pret": ["quis", "quiseste", "quis", "quisemos", "quisestes", "quiseram"],
+    "pretStem": "quis",
+    "strongPret": true,
+    "futStem": "querer",
+    "subjStem": "queir",
+    "part": "querido"
+  },
+  "pôr": {
+    "pres": ["ponho", "pões", "põe", "pomos", "pondes", "põem"],
+    "pret": ["pus", "puseste", "pôs", "pusemos", "pusestes", "puseram"],
+    "imp": ["punha", "punhas", "punha", "púnhamos", "púnheis", "punham"],
+    "pretStem": "pus",
+    "strongPret": true,
+    "futStem": "por",
+    "subjStem": "ponh",
+    "part": "posto",
+    "ger": "pondo"
+  },
+  "ver": {
+    "pres": ["vejo", "vês", "vê", "vemos", "vedes", "veem"],
+    "pret": ["vi", "viste", "viu", "vimos", "vistes", "viram"],
+    "pretStem": "v",
+    "futStem": "ver",
+    "subjStem": "vej",
+    "impSubj": ["visse", "visses", "visse", "víssemos", "vísseis", "vissem"],
+    "part": "visto"
+  },
+  "ler": { "pres": ["leio", "lês", "lê", "lemos", "ledes", "leem"], "pretStem": "l", "futStem": "ler", "subjStem": "lei", "part": "lido" },
+  "crer": {
+    "pres": ["creio", "crês", "crê", "cremos", "credes", "creem"],
+    "pretStem": "cr",
+    "futStem": "crer",
+    "subjStem": "crei",
+    "part": "crido"
+  },
+  "caber": {
+    "pres": ["caibo", "cabes", "cabe", "cabemos", "cabeis", "cabem"],
+    "pretStem": "coub",
+    "strongPret": true,
+    "futStem": "caber",
+    "subjStem": "caib",
+    "part": "cabido"
+  },
+  "rir": { "pres": ["rio", "ris", "ri", "rimos", "rides", "riem"], "pretStem": "r", "futStem": "rir", "subjStem": "ri", "part": "rido" },
+  "sorrir": {
+    "pres": ["sorrio", "sorris", "sorri", "sorrimos", "sorrides", "sorriem"],
+    "pretStem": "sorr",
+    "futStem": "sorrir",
+    "subjStem": "sorri",
+    "part": "sorrido"
+  },
+  "cair": {
+    "pres": ["caio", "cais", "cai", "caímos", "caís", "caem"],
+    "pret": ["caí", "caíste", "caiu", "caímos", "caístes", "caíram"],
+    "imp": ["caía", "caías", "caía", "caíamos", "caíeis", "caíam"],
+    "pretStem": "ca",
+    "futStem": "cair",
+    "subjStem": "cai",
+    "impSubjStem": "caís",
+    "part": "caído"
+  },
+  "sair": {
+    "pres": ["saio", "sais", "sai", "saímos", "saís", "saem"],
+    "pret": ["saí", "saíste", "saiu", "saímos", "saístes", "saíram"],
+    "imp": ["saía", "saías", "saía", "saíamos", "saíeis", "saíam"],
+    "pretStem": "sa",
+    "futStem": "sair",
+    "subjStem": "sai",
+    "impSubjStem": "saís",
+    "part": "saído"
+  },
+  "atrair": {
+    "pres": ["atraio", "atrais", "atrai", "atraímos", "atraís", "atraem"],
+    "pret": ["atraí", "atraíste", "atraiu", "atraímos", "atraístes", "atraíram"],
+    "imp": ["atraía", "atraías", "atraía", "atraíamos", "atraíeis", "atraíam"],
+    "pretStem": "atra",
+    "futStem": "atrair",
+    "subjStem": "atrai",
+    "impSubjStem": "atraís",
+    "part": "atraído"
+  },
+  "distrair": {
+    "pres": ["distraio", "distrais", "distrai", "distraímos", "distraís", "distraem"],
+    "pret": ["distraí", "distraíste", "distraiu", "distraímos", "distraístes", "distraíram"],
+    "imp": ["distraía", "distraías", "distraía", "distraíamos", "distraíeis", "distraíam"],
+    "pretStem": "distra",
+    "futStem": "distrair",
+    "subjStem": "distrai",
+    "impSubjStem": "distraís",
+    "part": "distraído"
+  },
+  "sentir": {
+    "pres": ["sinto", "sentes", "sente", "sentimos", "sentis", "sentem"],
+    "pretStem": "sent",
+    "futStem": "sentir",
+    "subjStem": "sint",
+    "part": "sentido"
+  },
+  "mentir": {
+    "pres": ["minto", "mentes", "mente", "mentimos", "mentis", "mentem"],
+    "pretStem": "ment",
+    "futStem": "mentir",
+    "subjStem": "mint",
+    "part": "mentido"
+  },
+  "servir": {
+    "pres": ["sirvo", "serves", "serve", "servimos", "servis", "servem"],
+    "pretStem": "serv",
+    "futStem": "servir",
+    "subjStem": "sirv",
+    "part": "servido"
+  },
+  "seguir": {
+    "pres": ["sigo", "segues", "segue", "seguimos", "seguis", "seguem"],
+    "pretStem": "seg",
+    "futStem": "seguir",
+    "subjStem": "sig",
+    "part": "seguido"
+  },
+  "vestir": {
+    "pres": ["visto", "vestes", "veste", "vestimos", "vestis", "vestem"],
+    "pretStem": "vest",
+    "futStem": "vestir",
+    "subjStem": "vist",
+    "part": "vestido"
+  },
+  "ferir": {
+    "pres": ["firo", "feres", "fere", "ferimos", "feris", "ferem"],
+    "pretStem": "fer",
+    "futStem": "ferir",
+    "subjStem": "fir",
+    "part": "ferido"
+  },
+  "preferir": {
+    "pres": ["prefiro", "preferes", "prefere", "preferimos", "preferis", "preferem"],
+    "pretStem": "prefer",
+    "futStem": "preferir",
+    "subjStem": "prefir",
+    "part": "preferido"
+  },
+  "conseguir": {
+    "pres": ["consigo", "consegues", "consegue", "conseguimos", "conseguis", "conseguem"],
+    "pretStem": "conseg",
+    "futStem": "conseguir",
+    "subjStem": "consig",
+    "part": "conseguido"
+  },
+  "repetir": {
+    "pres": ["repito", "repetes", "repete", "repetimos", "repetis", "repetem"],
+    "pretStem": "repet",
+    "futStem": "repetir",
+    "subjStem": "repit",
+    "part": "repetido"
+  },
+  "despir": {
+    "pres": ["dispo", "despes", "despe", "despimos", "despis", "despem"],
+    "pretStem": "desp",
+    "futStem": "despir",
+    "subjStem": "disp",
+    "part": "despido"
+  },
+  "competir": {
+    "pres": ["compito", "competes", "compete", "competimos", "competis", "competem"],
+    "pretStem": "compet",
+    "futStem": "competir",
+    "subjStem": "compit",
+    "part": "competido"
+  },
+  "fingir": {
+    "pres": ["finjo", "finges", "finge", "fingimos", "fingis", "fingem"],
+    "pretStem": "fing",
+    "futStem": "fingir",
+    "subjStem": "finj",
+    "part": "fingido"
+  },
+  "exigir": {
+    "pres": ["exijo", "exiges", "exige", "exigimos", "exigis", "exigem"],
+    "pretStem": "exig",
+    "futStem": "exigir",
+    "subjStem": "exij",
+    "part": "exigido"
+  },
+  "corrigir": {
+    "pres": ["corrijo", "corriges", "corrige", "corrigimos", "corrigis", "corrigem"],
+    "pretStem": "corrig",
+    "futStem": "corrigir",
+    "subjStem": "corrij",
+    "part": "corrigido"
+  },
+  "compor": {
+    "pres": ["componho", "compões", "compõe", "compomos", "compondes", "compõem"],
+    "pret": ["compus", "compuseste", "compôs", "compusemos", "compusestes", "compuseram"],
+    "imp": ["compunha", "compunhas", "compunha", "compúnhamos", "compúnheis", "compunham"],
+    "pretStem": "compus",
+    "strongPret": true,
+    "futStem": "compor",
+    "subjStem": "componh",
+    "part": "composto",
+    "ger": "compondo"
+  },
+  "dispor": {
+    "pres": ["disponho", "dispões", "dispõe", "dispomos", "dispondes", "dispõem"],
+    "pret": ["dispus", "dispuseste", "dispôs", "dispusemos", "dispusestes", "dispuseram"],
+    "imp": ["dispunha", "dispunhas", "dispunha", "dispúnhamos", "dispúnheis", "dispunham"],
+    "pretStem": "dispus",
+    "strongPret": true,
+    "futStem": "dispor",
+    "subjStem": "disponh",
+    "part": "disposto",
+    "ger": "dispondo"
+  },
+  "propor": {
+    "pres": ["proponho", "propões", "propõe", "propomos", "propondes", "propõem"],
+    "pret": ["propus", "propuseste", "propôs", "propusemos", "propusestes", "propuseram"],
+    "imp": ["propunha", "propunhas", "propunha", "propúnhamos", "propúnheis", "propunham"],
+    "pretStem": "propus",
+    "strongPret": true,
+    "futStem": "propor",
+    "subjStem": "proponh",
+    "part": "proposto",
+    "ger": "propondo"
+  },
+  "supor": {
+    "pres": ["suponho", "supões", "supõe", "supomos", "supondes", "supõem"],
+    "pret": ["supus", "supuseste", "supôs", "supusemos", "supusestes", "supuseram"],
+    "imp": ["supunha", "supunhas", "supunha", "supúnhamos", "supúnheis", "supunham"],
+    "pretStem": "supus",
+    "strongPret": true,
+    "futStem": "supor",
+    "subjStem": "suponh",
+    "part": "suposto",
+    "ger": "supondo"
+  },
+  "repor": {
+    "pres": ["reponho", "repões", "repõe", "repomos", "repondes", "repõem"],
+    "pret": ["repus", "repuseste", "repôs", "repusemos", "repusestes", "repuseram"],
+    "imp": ["repunha", "repunhas", "repunha", "repúnhamos", "repúnheis", "repunham"],
+    "pretStem": "repus",
+    "strongPret": true,
+    "futStem": "repor",
+    "subjStem": "reponh",
+    "part": "reposto",
+    "ger": "repondo"
+  },
+  "rever": {
+    "pres": ["revejo", "revês", "revê", "revemos", "revedes", "reveem"],
+    "pret": ["revi", "reviste", "reviu", "revimos", "revistes", "reviram"],
+    "pretStem": "rev",
+    "futStem": "rever",
+    "subjStem": "revej",
+    "impSubj": ["revisse", "revisses", "revisse", "revíssemos", "revísseis", "revissem"],
+    "part": "revisto"
+  },
+  "prever": {
+    "pres": ["prevejo", "prevês", "prevê", "prevemos", "prevedes", "preveem"],
+    "pret": ["previ", "previste", "previu", "previmos", "previstes", "previram"],
+    "pretStem": "prev",
+    "futStem": "prever",
+    "subjStem": "prevej",
+    "impSubj": ["previsse", "previsses", "previsse", "prevíssemos", "prevísseis", "previssem"],
+    "part": "previsto"
+  },
+  "reler": {
+    "pres": ["releio", "relês", "relê", "relemos", "reledes", "releem"],
+    "pretStem": "rel",
+    "futStem": "reler",
+    "subjStem": "relei",
+    "part": "relido"
+  },
+  "descrer": {
+    "pres": ["descreio", "descrês", "descrê", "descremos", "descredes", "descreem"],
+    "pretStem": "descr",
+    "futStem": "descrer",
+    "subjStem": "descrei",
+    "part": "descrido"
+  },
+  "requerer": {
+    "pres": ["requeiro", "requeres", "requer", "requeremos", "requereis", "requerem"],
+    "pretStem": "requer",
+    "futStem": "requerer",
+    "subjStem": "requeir",
+    "part": "requerido"
+  },
+  "impedir": {
+    "pres": ["impeço", "impedes", "impede", "impedimos", "impedis", "impedem"],
+    "pretStem": "imped",
+    "futStem": "impedir",
+    "subjStem": "impeç",
+    "part": "impedido"
+  },
+  "despedir": {
+    "pres": ["despeço", "despedes", "despede", "despedimos", "despedis", "despedem"],
+    "pretStem": "desped",
+    "futStem": "despedir",
+    "subjStem": "despeç",
+    "part": "despedido"
+  },
+  "expedir": {
+    "pres": ["expeço", "expedes", "expede", "expedimos", "expedis", "expedem"],
+    "pretStem": "exped",
+    "futStem": "expedir",
+    "subjStem": "expeç",
+    "part": "expedido"
+  },
+  "trazer": {
+    "pres": ["trago", "trazes", "traz", "trazemos", "trazeis", "trazem"],
+    "pretStem": "troux",
+    "strongPret": true,
+    "futStem": "trar",
+    "subjStem": "trag",
+    "part": "trazido"
+  },
+  "pedir": {
+    "pres": ["peço", "pedes", "pede", "pedimos", "pedis", "pedem"],
+    "pretStem": "ped",
+    "futStem": "pedir",
+    "subjStem": "peç",
+    "part": "pedido"
+  },
+  "ouvir": {
+    "pres": ["ouço", "ouves", "ouve", "ouvimos", "ouvis", "ouvem"],
+    "pretStem": "ouv",
+    "futStem": "ouvir",
+    "subjStem": "ouç",
+    "part": "ouvido"
+  },
+  "dormir": {
+    "pres": ["durmo", "dormes", "dorme", "dormimos", "dormis", "dormem"],
+    "pretStem": "dorm",
+    "futStem": "dormir",
+    "subjStem": "durm",
+    "part": "dormido"
+  },
+  "subir": {
+    "pres": ["subo", "sobes", "sobe", "subimos", "subis", "sobem"],
+    "pretStem": "sub",
+    "futStem": "subir",
+    "subjStem": "sub",
+    "part": "subido"
+  },
+  "fugir": {
+    "pres": ["fujo", "foges", "foge", "fugimos", "fugis", "fogem"],
+    "pretStem": "fug",
+    "futStem": "fugir",
+    "subjStem": "fuj",
+    "part": "fugido"
+  },
+  "medir": {
+    "pres": ["meço", "medes", "mede", "medimos", "medis", "medem"],
+    "pretStem": "med",
+    "futStem": "medir",
+    "subjStem": "meç",
+    "part": "medido"
+  },
+  "perder": {
+    "pres": ["perco", "perdes", "perde", "perdemos", "perdeis", "perdem"],
+    "pretStem": "perd",
+    "futStem": "perder",
+    "subjStem": "perc",
+    "part": "perdido"
+  },
+  "valer": {
+    "pres": ["valho", "vales", "vale", "valemos", "valeis", "valem"],
+    "pretStem": "val",
+    "futStem": "valer",
+    "subjStem": "valh",
+    "part": "valido"
+  }
+}

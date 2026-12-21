@@ -9,6 +9,12 @@
 // significado, e para o resto a decomposição em blocos (raiz + sufixos),
 // usando o mesmo romanizador que a tela bilíngue já usa.
 
+import KOREAN_KIND_LABEL_JSON from '../../../tabelas/ko/rotulos.json';
+import DESINENCIAS_JSON from '../../../tabelas/ko/desinencias.json';
+import IRREGULARES_JSON from '../../../tabelas/ko/formas-verbais.json';
+import PARTICULAS_JSON from '../../../tabelas/ko/particulas.json';
+import KO_PROPER_JSON from '../../../tabelas/ko/nomes-proprios.json';
+import KO_EXISTENTIAL_SURFACES_JSON from '../../../tabelas/ko/formas-existenciais.json';
 import { transliterateKorean } from '../../utils';
 import { table, type MorphTable } from '../morph-common';
 import { wiktionaryUrl } from '../wiktionaryUrl';
@@ -35,17 +41,7 @@ export interface KoreanAnalysis {
 
 export const wiktionaryUrlKo = (lemma: string): string => wiktionaryUrl(lemma, 'Korean');
 
-export const KOREAN_KIND_LABEL: Record<KoreanKind, string> = {
-  word: 'Palavra (por bloco)',
-  noun: 'Substantivo',
-  adjective: 'Adjetivo',
-  adverb: 'Advérbio',
-  pronoun: 'Pronome',
-  verb: 'Verbo (raiz + desinência)',
-  particle: 'Partícula',
-  proper: 'Nome próprio',
-  unknown: '—',
-};
+export const KOREAN_KIND_LABEL: Record<KoreanKind, string> = KOREAN_KIND_LABEL_JSON as unknown as Record<KoreanKind, string>;
 
 const isHangul = (ch: string) => /[가-힣ᄀ-ᇿ㄰-㆏]/.test(ch);
 const isPunct = (ch: string) => /[\s.,!?¿¡'"“”‘’()[\]:;·…—-]/.test(ch);
@@ -70,57 +66,7 @@ const romanizaPorBloco = (word: string): { bloco: string; leitura: string }[] =>
  * O que o quadro precisa mostrar é a polaridade da voz (받침) e o tempo — é o
  * que o aluno precisa prever para montar a frase.
  */
-const DESINENCIAS: { sufixo: string; papel: string }[] = [
-  // ERR-125/142: 보시기에 = 보 + 시 (honorífico) + 기에 (“ao/porque”); 있나니 = 있 + 나니.
-  { sufixo: '시기에', papel: 'honorífico + -기에 (“ao…, porque…”)' },
-  { sufixo: '나니', papel: 'conectivo/declarativo bíblico (-나니)' },
-  // KO-SYS-02 / KO-SYS-06: desinências bíblicas da KRV, da mais longa para a mais curta.
-  { sufixo: '하였느니라', papel: 'passado honorífico bíblico (-하였느니라)' },
-  { sufixo: '셨느니라', papel: 'passado honorífico bíblico (-셨느니라)' },
-  { sufixo: '하였도다', papel: 'passado bíblico (-하였도다)' },
-  { sufixo: '셨도다', papel: 'passado honorífico bíblico (-셨도다)' },
-  { sufixo: '었도다', papel: 'passado bíblico (-었도다)' },
-  { sufixo: '았도다', papel: 'passado bíblico (-았도다)' },
-  { sufixo: '도다', papel: 'declarativo bíblico (-도다)' },
-  { sufixo: '하시는도다', papel: 'honorífico + declarativo bíblico (인도하시는도다)' },
-  { sufixo: '느니라', papel: 'declarativo bíblico/arcaico (-느니라)' },
-  { sufixo: '시니라', papel: 'honorífico + declarativo bíblico (창조하시니라)' },
-  { sufixo: '시니', papel: 'honorífico + conclusivo (목자시니)' },
-  { sufixo: '었더라', papel: 'passado narrativo bíblico (있었더라)' },
-  { sufixo: '았더라', papel: 'passado narrativo bíblico (좋았더라)' },
-  { sufixo: '함이', papel: 'nominalizador -함 + sujeito (부족함이)' },
-  { sufixo: '았습니다', papel: 'passado + declarativo formal (voz alta)' },
-  { sufixo: '었습니다', papel: 'passado + declarativo formal (voz alta)' },
-  { sufixo: '했습니다', papel: 'passado + declarativo formal (voz alta)' },
-  { sufixo: '하셨다', papel: 'passado narrativo (honorífico)' },
-  { sufixo: '습니다', papel: 'declarativo formal (voz alta)' },
-  { sufixo: 'ㅂ니다', papel: 'declarativo informal (voz alta)' },
-  { sufixo: '했다', papel: 'passado narrativo' },
-  { sufixo: '였다', papel: 'passado narrativo' },
-  { sufixo: '었다', papel: 'passado narrativo' },
-  { sufixo: '겠다', papel: 'futuro / conjectura' },
-  { sufixo: '았으니라', papel: 'passado conclusivo bíblico (-았으니라)' },
-  { sufixo: '었으니라', papel: 'passado conclusivo bíblico (-었으니라)' },
-  { sufixo: '찌니라', papel: 'futuro bíblico (-찌니라)' },
-  // Genérico, depois dos compostos: 되니라 → 되다, 하니라 → 하다.
-  { sufixo: '니라', papel: 'declarativo bíblico/arcaico' },
-  { sufixo: '리로다', papel: 'futuro bíblico/arcaico (-리로다)' },
-  { sufixo: '나이다', papel: 'declarativo bíblico/arcaico (-나이다)' },
-  { sufixo: '로소이다', papel: 'declarativo bíblico/arcaico (-로소이다)' },
-  { sufixo: '었고', papel: 'passado + conjunção (-었고)' },
-  { sufixo: '았고', papel: 'passado + conjunção (-았고)' },
-  { sufixo: '였고', papel: 'passado + conjunção (-였고)' },
-  { sufixo: '셨고', papel: 'passado honorífico + conjunção (-셨고)' },
-  { sufixo: '시고', papel: 'honorífico + conjunção (-시고)' },
-  { sufixo: '는도다', papel: 'declarativo bíblico/arcaico' },
-  { sufixo: '아요', papel: 'declarativo informal (voz aberta)' },
-  { sufixo: '어요', papel: 'declarativo informal (voz contracta)' },
-  { sufixo: '으라', papel: 'imperativo bíblico/formal (-으라)' },
-  { sufixo: '지만', papel: 'concessiva "mas"' },
-  { sufixo: '고', papel: 'conjunção "e então"' },
-  { sufixo: '른', papel: 'adjetivo atributivo -ㄴ (푸르 → 푸른)' },
-  { sufixo: '다', papel: 'forma de dicionário (plain form)' },
-];
+const DESINENCIAS: { sufixo: string; papel: string }[] = DESINENCIAS_JSON as unknown as { sufixo: string; papel: string }[];
 
 /**
  * Formas que a regra não alcança. O passado narrativo de 하다 é irregular (했다,
@@ -128,33 +74,7 @@ const DESINENCIAS: { sufixo: string; papel: string }[] = [
  * sufixo, `했다` casaria com a desinência `다` e devolveria a raiz `했` — que
  * não é raiz de nada. Estas formas são mapeadas explicitamente: forma → lema.
  */
-const IRREGULARES: Record<string, string> = {
-  했다: '하다',
-  였다: '하다',
-  됐다: '되다',
-  되었다: '되다',
-  갔다: '가다',
-  왔다: '오다',
-  았다: '있다',
-  없었다: '없다',
-  보았다: '보다',
-  알았다: '알다',
-  들었다: '듣다',
-  들어요: '듣다',
-  도와요: '돕다',
-  도왔다: '돕다',
-  아름다워요: '아름답다',
-  사니: '살다',
-  삽니다: '살다',
-  지어요: '짓다',
-  지었다: '짓다',
-  불러요: '부르다',
-  불렀다: '부르다',
-  그래요: '그렇다',
-  그랬다: '그렇다',
-  말했다: '말하다',
-  잘했다: '잘하다',
-};
+const IRREGULARES: Record<string, string> = IRREGULARES_JSON as unknown as Record<string, string>;
 // Partículas que funcionam como palavra inteira (clássicos da KRV). Ordenadas
 // na consulta por comprimento decrescente, então partículas longas (예: 으로)
 // vencem sobre curtas (예: 로).
@@ -163,74 +83,10 @@ const IRREGULARES: Record<string, string> = {
 // 되da) foram REMOVIDOS deste mapa — eles são substantivos/verbos reais, não
 // partículas, e partículas coreanas nunca ocorrem isoladas.
 // KO-SYS-05: partículas essenciais da KRV adicionadas (의, 께서, 으로, …).
-const PARTICULAS: Record<string, string> = {
-  은: 'tópico após consoante',
-  는: 'tópico após vogal',
-  이: 'sujeito após consoante',
-  가: 'sujeito',
-  의: 'genitivo / posse',
-  께서: 'sujeito honorífico',
-  으로: 'meio / direção (após consoante)',
-  으로는: 'meio / direção (após consoante) + tópico',
-  으로도: 'meio / direção + também',
-  으로만: 'meio / direção + só',
-  부터는: 'desde + tópico',
-  이나: 'ou / ou seja',
-  에는: 'lugar/direção + tópico',
-  에에도: 'lugar/direção + também',
-  에서는: 'origem/lugar de + tópico',
-  에에서도: 'origem/lugar de + também',
-  을: 'objeto',
-  를: 'objeto',
-  에: 'lugar/direção',
-  에서: 'origem/lugar de',
-  로: 'meio/direção',
-  와: 'com (vogal)',
-  과: 'com (consoante)',
-  도: 'também',
-  만: 'só',
-  부터: 'desde',
-  까지: 'até',
-  에게: 'a (pessoa)',
-  한테: 'a (coloquial)',
-  에게서: 'de (pessoa)',
-  보다: 'do que (comparação)',
-  처럼: 'como',
-  께: 'honorífico (dativo)',
-  // '하다' e '되da' são verbos-auxiliar que aparecem como palavra solta no
-  // contrato Web×Mobile; mantê-los aqui preserva o contrato (kind=word, 1 tabela).
-  하다: 'fazer',
-  되다: 'ser / tornar-se',
-};
+const PARTICULAS: Record<string, string> = PARTICULAS_JSON as unknown as Record<string, string>;
 
 // Nomes próprios frequentes (KJV em coreano): forma → [romanização, significado].
-const KO_PROPER: Record<string, [string, string]> = {
-  예수: ['Yesu', 'Jesus'],
-  그리스도: ['Geurisodo', 'Cristo'],
-  하나님: ['Hananim', 'Deus'],
-  여호와: ['Yeohoa', 'o SENHOR (Javé)'],
-  이스라엘: ['Yiseurael', 'Israel'],
-  모세: ['Mose', 'Moisés'],
-  다윗: ['Dawit', 'Davi'],
-  아브라함: ['Abureham', 'Abraão'],
-  바울: ['Baul', 'Paulo'],
-  베드로: ['Bedeuro', 'Pedro'],
-  요한: ['Yohan', 'João'],
-  마리아: ['Maria', 'Maria'],
-  예루살렘: ['Yeurusareom', 'Jerusalém'],
-  베들레헴: ['Bedeureheom', 'Belém'],
-  애굽: ['Aegup', 'Egito'],
-  바벨론: ['Babeollon', 'Babilônia'],
-  요셉: ['Yoseop', 'José'],
-  야곱: ['Yagop', 'Jacó'],
-  이삭: ['Isaka', 'Isaque'],
-  사라: ['Sara', 'Sara'],
-  노아: ['Noa', 'Noé'],
-  아담: ['Adam', 'Adão'],
-  하와: ['Hawa', 'Eva'],
-  가인: ['Gain', 'Caim'],
-  아벨: ['Abel', 'Abel'],
-};
+const KO_PROPER: Record<string, [string, string]> = KO_PROPER_JSON as unknown as Record<string, [string, string]>;
 
 /** Partículas que aparecem como palavra solta. */
 const soParticula = (word: string): string | undefined => PARTICULAS[word];
@@ -307,22 +163,7 @@ function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
   );
 }
 
-const KO_EXISTENTIAL_SURFACES: Record<string, '있다' | '없다'> = {
-  있다: '있다',
-  없다: '없다',
-  있어요: '있다',
-  없어요: '없다',
-  있었다: '있다',
-  없었다: '없다',
-  있었어요: '있다',
-  없었어요: '없다',
-  있겠다: '있다',
-  없겠다: '없다',
-  있고: '있다',
-  없고: '없다',
-  '있지 않다': '있다',
-  있지않다: '있다',
-};
+const KO_EXISTENTIAL_SURFACES: Record<string, '있다' | '없다'> = KO_EXISTENTIAL_SURFACES_JSON as unknown as Record<string, '있다' | '없다'>;
 
 function existencialAnalysis(word: string, lemma: '있다' | '없다'): KoreanAnalysis {
   const isPositive = lemma === '있다';

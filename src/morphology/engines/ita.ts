@@ -5,6 +5,15 @@
 // dire, stare, dare...). Substantivo: gênero + plural. Adjetivo: flexão + grau.
 // Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
+import ITALIAN_KIND_LABEL_JSON from '../../../tabelas/it/rotulos.json';
+import ISC_VERBS_JSON from '../../../tabelas/it/verbos-isc.json';
+import FULL_JSON from '../../../tabelas/it/verbos-irregulares.json';
+import STEM_JSON from '../../../tabelas/it/verbos-radicais.json';
+import IT_IRREG_PL_JSON from '../../../tabelas/it/plurais-irregulares.json';
+import IT_PLURALE_TANTUM_JSON from '../../../tabelas/it/so-plural.json';
+import IT_SG_OF_PL_JSON from '../../../tabelas/it/plurais.json';
+import IT_ADJ_PL_JSON from '../../../tabelas/it/adjetivos-flexionados.json';
+import IT_CLIT_JSON from '../../../tabelas/it/cliticos.json';
 import { lazyLemmaIndex, lemmaOfForm } from '../fullIndex';
 import { buildFullVerbTables } from '../fullVerbTables';
 import { stripTrailingClitics } from '../decliticize';
@@ -38,17 +47,7 @@ export interface ItalianAnalysis {
 
 export const wiktionaryUrlIt = (lemma: string): string => wiktionaryUrl(lemma, 'Italian');
 
-export const ITALIAN_KIND_LABEL: Record<ItalianKind, string> = {
-  verb: 'Verbo (conjugação regular)',
-  'verb-irregular': 'Verbo irregular',
-  noun: 'Substantivo',
-  adjective: 'Adjetivo',
-  pronoun: 'Pronome',
-  adverb: 'Advérbio',
-  preposition: 'Preposição',
-  conjunction: 'Conjunção',
-  unknown: '—',
-};
+export const ITALIAN_KIND_LABEL: Record<ItalianKind, string> = ITALIAN_KIND_LABEL_JSON as unknown as Record<ItalianKind, string>;
 
 
 // O italiano nomeia o modo "Subjuntivo (congiuntivo)": é o mesmo modo, com o
@@ -56,24 +55,7 @@ export const ITALIAN_KIND_LABEL: Record<ItalianKind, string> = {
 const SEC_SUBJ = 'Subjuntivo (congiuntivo)';
 
 // Verbos em -ire com infixo -isc- (finire, capire, preferire...)
-const ISC_VERBS = [
-  'finire',
-  'capire',
-  'preferire',
-  'costruire',
-  'ubbidire',
-  'spedire',
-  'pulire',
-  'unire',
-  'restituire',
-  'sostituire',
-  'colpire',
-  'nutrire',
-  'agire',
-  'fallire',
-  'garantire',
-  'gwarire',
-];
+const ISC_VERBS = ISC_VERBS_JSON as unknown as string[];
 
 interface FullIrreg {
   label: string;
@@ -90,106 +72,7 @@ interface FullIrreg {
   notes: string[];
 }
 
-const FULL: Record<string, FullIrreg> = {
-  essere: {
-    label: 'ser, estar (auxiliar)',
-    pres: ['sono', 'sei', 'è', 'siamo', 'siete', 'sono'],
-    imp: ['ero', 'eri', 'era', 'eravamo', 'eravate', 'erano'],
-    pret: ['fui', 'fosti', 'fu', 'fummo', 'foste', 'furono'],
-    fut: ['sarò', 'sarai', 'sarà', 'saremo', 'sarete', 'saranno'],
-    cond: ['sarei', 'saresti', 'sarebbe', 'saremmo', 'sareste', 'sarebbero'],
-    subj: ['sia', 'sia', 'sia', 'siamo', 'siate', 'siano'],
-    impSubj: ['fossi', 'fossi', 'fosse', 'fossimo', 'foste', 'fossero'],
-    imperative: ['sii', 'siate'],
-    ger: 'essendo',
-    part: 'stato',
-    notes: ['Auxiliar com particípio concordado (è venuta).'],
-  },
-  avere: {
-    label: 'ter (auxiliar)',
-    pres: ['ho', 'hai', 'ha', 'abbiamo', 'avete', 'hanno'],
-    imp: ['avevo', 'avevi', 'aveva', 'avevamo', 'avevate', 'avevano'],
-    pret: ['ebbi', 'avesti', 'ebbe', 'avemmo', 'aveste', 'ebbero'],
-    fut: ['avrò', 'avrai', 'avrà', 'avremo', 'avrete', 'avranno'],
-    cond: ['avrei', 'avresti', 'avrebbe', 'avremmo', 'avreste', 'avrebbero'],
-    subj: ['abbia', 'abbia', 'abbia', 'abbiamo', 'abbiate', 'abbiano'],
-    impSubj: ['avessi', 'avessi', 'avesse', 'avessimo', 'aveste', 'avessero'],
-    imperative: ['abbi', 'abbiate'],
-    ger: 'avendo',
-    part: 'avuto',
-    notes: ['Auxiliar da maioria dos verbos (ho creduto).'],
-  },
-  andare: {
-    label: 'ir',
-    pres: ['vado', 'vai', 'va', 'andiamo', 'andate', 'vanno'],
-    imp: ['andavo', 'andavi', 'andava', 'andavamo', 'andavate', 'andavano'],
-    pret: ['andai', 'andasti', 'andò', 'andammo', 'andaste', 'andarono'],
-    fut: ['andrò', 'andrai', 'andrà', 'andremo', 'andrete', 'andranno'],
-    cond: ['andrei', 'andresti', 'andrebbe', 'andremmo', 'andreste', 'andrebbero'],
-    subj: ['vada', 'vada', 'vada', 'andiamo', 'andiate', 'vadano'],
-    impSubj: ['andassi', 'andassi', 'andasse', 'andassimo', 'andaste', 'andassero'],
-    imperative: ['va’', 'andate'],
-    ger: 'andando',
-    part: 'andato',
-    notes: ['Supletivo (vado/andiamo/andrò).'],
-  },
-  fare: {
-    label: 'fazer',
-    pres: ['faccio', 'fai', 'fa', 'facciamo', 'fate', 'fanno'],
-    imp: ['facevo', 'facevi', 'faceva', 'facevamo', 'facevate', 'facevano'],
-    pret: ['feci', 'facesti', 'fece', 'facemmo', 'faceste', 'fecero'],
-    fut: ['farò', 'farai', 'farà', 'faremo', 'farete', 'faranno'],
-    cond: ['farei', 'faresti', 'farebbe', 'faremmo', 'fareste', 'farebbero'],
-    subj: ['faccia', 'faccia', 'faccia', 'facciamo', 'facciate', 'facciano'],
-    impSubj: ['facessi', 'facessi', 'facesse', 'facessimo', 'faceste', 'facessero'],
-    imperative: ['fa’', 'fate'],
-    ger: 'facendo',
-    part: 'fatto',
-    notes: [],
-  },
-  dire: {
-    label: 'dizer',
-    pres: ['dico', 'dici', 'dice', 'diciamo', 'dite', 'dicono'],
-    imp: ['dicevo', 'dicevi', 'diceva', 'dicevamo', 'dicevate', 'dicevano'],
-    pret: ['dissi', 'dicesti', 'disse', 'dicemmo', 'diceste', 'dissero'],
-    fut: ['dirò', 'dirai', 'dirà', 'diremo', 'direte', 'diranno'],
-    cond: ['direi', 'diresti', 'direbbe', 'diremmo', 'direste', 'direbbero'],
-    subj: ['dica', 'dica', 'dica', 'diciamo', 'diciate', 'dicano'],
-    impSubj: ['dicessi', 'dicessi', 'dicesse', 'dicessimo', 'diceste', 'dicessero'],
-    imperative: ['di’', 'dite'],
-    ger: 'dicendo',
-    part: 'detto',
-    notes: [],
-  },
-  stare: {
-    label: 'estar, ficar',
-    pres: ['sto', 'stai', 'sta', 'stiamo', 'state', 'stanno'],
-    imp: ['stavo', 'stavi', 'stava', 'stavamo', 'stavate', 'stavano'],
-    pret: ['stetti', 'stesti', 'stette', 'stemmo', 'steste', 'stettero'],
-    fut: ['starò', 'starai', 'starà', 'staremo', 'starete', 'staranno'],
-    cond: ['starei', 'staresti', 'starebbe', 'staremmo', 'stareste', 'starebbero'],
-    subj: ['stia', 'stia', 'stia', 'stiamo', 'stiate', 'stiano'],
-    impSubj: ['stessi', 'stessi', 'stesse', 'stessimo', 'steste', 'stessero'],
-    imperative: ['sta’', 'state'],
-    ger: 'stando',
-    part: 'stato',
-    notes: ['Progressivo: stare + gerúndio (sto leggendo).'],
-  },
-  dare: {
-    label: 'dar',
-    pres: ['do', 'dai', 'dà', 'diamo', 'date', 'danno'],
-    imp: ['davo', 'davi', 'dava', 'davamo', 'davate', 'davano'],
-    pret: ['diedi', 'desti', 'diede', 'demmo', 'deste', 'diedero'],
-    fut: ['darò', 'darai', 'darà', 'daremo', 'darete', 'daranno'],
-    cond: ['darei', 'daresti', 'darebbe', 'daremmo', 'dareste', 'darebbero'],
-    subj: ['dia', 'dia', 'dia', 'diamo', 'diate', 'diano'],
-    impSubj: ['dessi', 'dessi', 'desse', 'dessimo', 'deste', 'dessero'],
-    imperative: ['da’', 'date'],
-    ger: 'dando',
-    part: 'dato',
-    notes: [],
-  },
-};
+const FULL: Record<string, FullIrreg> = FULL_JSON as unknown as Record<string, FullIrreg>;
 
 interface StemSpec {
   pres: string[];
@@ -202,178 +85,7 @@ interface StemSpec {
   ger?: string;
 }
 
-const STEM: Record<string, StemSpec> = {
-  potere: {
-    pres: ['posso', 'puoi', 'può', 'possiamo', 'potete', 'possono'],
-    impStem: 'potev',
-    pretStem: 'pot',
-    futStem: 'potr',
-    subjStem: 'poss',
-    part: 'potuto',
-  },
-  sapere: {
-    pres: ['so', 'sai', 'sa', 'sappiamo', 'sapete', 'sanno'],
-    impStem: 'sapev',
-    pretStem: 'sepp',
-    futStem: 'sapr',
-    subjStem: 'sappi',
-    imp2: 'sappi',
-    part: 'saputo',
-  },
-  volere: {
-    pres: ['voglio', 'vuoi', 'vuole', 'vogliamo', 'volete', 'vogliono'],
-    impStem: 'volev',
-    pretStem: 'voll',
-    futStem: 'vorr',
-    subjStem: 'vogli',
-    imp2: 'vogli',
-    part: 'voluto',
-  },
-  dovere: {
-    pres: ['devo', 'devi', 'deve', 'dobbiamo', 'dovete', 'devono'],
-    impStem: 'dovev',
-    pretStem: 'dov',
-    futStem: 'dovr',
-    subjStem: 'debb',
-    part: 'dovuto',
-  },
-  venire: {
-    pres: ['vengo', 'vieni', 'viene', 'veniamo', 'venite', 'vengono'],
-    impStem: 'veniv',
-    pretStem: 'venn',
-    futStem: 'verr',
-    subjStem: 'veng',
-    part: 'venuto',
-  },
-  rimanere: {
-    pres: ['rimango', 'rimani', 'rimane', 'rimaniamo', 'rimanete', 'rimangono'],
-    impStem: 'rimanev',
-    pretStem: 'rimas',
-    futStem: 'rimarr',
-    subjStem: 'rimang',
-    part: 'rimasto',
-  },
-  bere: {
-    pres: ['bevo', 'bevi', 'beve', 'beviamo', 'bevete', 'bevono'],
-    impStem: 'bevev',
-    pretStem: 'bevv',
-    futStem: 'berr',
-    subjStem: 'bev',
-    part: 'bevuto',
-  },
-  piacere: {
-    pres: ['piaccio', 'piaci', 'piace', 'piacciamo', 'piacete', 'piacciono'],
-    impStem: 'piacev',
-    pretStem: 'piacqu',
-    futStem: 'piacer',
-    subjStem: 'piacci',
-    part: 'piaciuto',
-  },
-  leggere: {
-    pres: ['leggo', 'leggi', 'legge', 'leggiamo', 'leggete', 'leggono'],
-    impStem: 'leggev',
-    pretStem: 'less',
-    futStem: 'legger',
-    subjStem: 'legg',
-    part: 'letto',
-  },
-  scrivere: {
-    pres: ['scrivo', 'scrivi', 'scrive', 'scriviamo', 'scrivete', 'scrivono'],
-    impStem: 'scrivev',
-    pretStem: 'scriss',
-    futStem: 'scriver',
-    subjStem: 'scriv',
-    part: 'scritto',
-  },
-  vedere: {
-    pres: ['vedo', 'vedi', 'vede', 'vediamo', 'vedete', 'vedono'],
-    impStem: 'vedev',
-    pretStem: 'vid',
-    futStem: 'vedr',
-    subjStem: 'ved',
-    part: 'visto',
-  },
-  chiedere: {
-    pres: ['chiedo', 'chiedi', 'chiede', 'chiediamo', 'chiedete', 'chiedono'],
-    impStem: 'chiedev',
-    pretStem: 'chies',
-    futStem: 'chieder',
-    subjStem: 'chied',
-    part: 'chiesto',
-  },
-  chiudere: {
-    pres: ['chiudo', 'chiudi', 'chiude', 'chiudiamo', 'chiudete', 'chiudono'],
-    impStem: 'chiudev',
-    pretStem: 'chius',
-    futStem: 'chiuder',
-    subjStem: 'chiud',
-    part: 'chiuso',
-  },
-  prendere: {
-    pres: ['prendo', 'prendi', 'prende', 'prendiamo', 'prendete', 'prendono'],
-    impStem: 'prendev',
-    pretStem: 'pres',
-    futStem: 'prender',
-    subjStem: 'prend',
-    part: 'preso',
-  },
-  mettere: {
-    pres: ['metto', 'metti', 'mette', 'mettiamo', 'mettete', 'mettono'],
-    impStem: 'mettev',
-    pretStem: 'mis',
-    futStem: 'metter',
-    subjStem: 'mett',
-    part: 'messo',
-  },
-  rispondere: {
-    pres: ['rispondo', 'rispondi', 'risponde', 'rispondiamo', 'rispondete', 'rispondono'],
-    impStem: 'rispondev',
-    pretStem: 'rispos',
-    futStem: 'risponder',
-    subjStem: 'rispond',
-    part: 'risposto',
-  },
-  conoscere: {
-    pres: ['conosco', 'conosci', 'conosce', 'conosciamo', 'conoscete', 'conoscono'],
-    impStem: 'conoscev',
-    pretStem: 'conobb',
-    futStem: 'conoscer',
-    subjStem: 'conosc',
-    part: 'conosciuto',
-  },
-  nascere: {
-    pres: ['nasco', 'nasci', 'nasce', 'nasciamo', 'nascete', 'nascono'],
-    impStem: 'nascev',
-    pretStem: 'nacqu',
-    futStem: 'nascer',
-    subjStem: 'nasc',
-    part: 'nato',
-  },
-  morire: {
-    pres: ['muoio', 'muori', 'muore', 'moriamo', 'morite', 'muoiono'],
-    impStem: 'moriv',
-    pretStem: 'mor',
-    futStem: 'morir',
-    subjStem: 'muoi',
-    part: 'morto',
-  },
-  uscire: {
-    pres: ['esco', 'esci', 'esce', 'usciamo', 'uscite', 'escono'],
-    impStem: 'usciv',
-    pretStem: 'usc',
-    futStem: 'uscir',
-    subjStem: 'esc',
-    part: 'uscito',
-  },
-  salire: {
-    pres: ['salgo', 'sali', 'sale', 'saliamo', 'salite', 'salgono'],
-    impStem: 'saliv',
-    pretStem: 'sal',
-    futStem: 'salir',
-    subjStem: 'salg',
-    part: 'salito',
-  },
-};
+const STEM: Record<string, StemSpec> = STEM_JSON as unknown as Record<string, StemSpec>;
 
 function fullTables(display: string, s: FullIrreg): MorphTable[] {
   return buildFullVerbTables({
@@ -573,28 +285,13 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
 
 // ERR-123/132/137: plurais irregulares e plurale tantum (uomini, occhi,
 // dita, mani, tenebre) — o gerador genérico inventava uomi/occhii/dite/manii.
-const IT_IRREG_PL: Record<string, string> = {
-  uomo: 'uomini', mano: 'mani', dito: 'dita', braccio: 'braccia', uovo: 'uova',
-  osso: 'ossa', labbro: 'labbra', ginocchio: 'ginocchia', lenzuolo: 'lenzuola',
-  paio: 'paia', centinaio: 'centinaia', migliaio: 'migliaia', bue: 'buoi',
-  dio: 'dèi', tempio: 'templi', amico: 'amici', nemico: 'nemici', greco: 'greci',
-  medico: 'medici', porco: 'porci',
-};
-const IT_PLURALE_TANTUM = new Set(['tenebre', 'nozze', 'forbici', 'occhiali', 'viscere', 'esequie']);
+const IT_IRREG_PL: Record<string, string> = IT_IRREG_PL_JSON as unknown as Record<string, string>;
+const IT_PLURALE_TANTUM = new Set<string>(IT_PLURALE_TANTUM_JSON);
 const IT_SG_OF_PL: Record<string, string> = {
   ...Object.fromEntries(Object.entries(IT_IRREG_PL).map(([sg, pl]) => [pl, sg])),
-  occhi: 'occhio', figli: 'figlio', cieli: 'cielo', acque: 'acqua', angeli: 'angelo',
-  discepoli: 'discepolo', popoli: 'popolo', peccati: 'peccato', figliuoli: 'figliuolo',
-  giorni: 'giorno', anni: 'anno', piedi: 'piede', pani: 'pane', pesci: 'pesce',
-  frutti: 'frutto', alberi: 'albero', fratelli: 'fratello', padri: 'padre',
-  madri: 'madre', re: 're', parole: 'parola', opere: 'opera', cose: 'cosa',
-  terre: 'terra', acqua: 'acqua', stelle: 'stella', luci: 'luce',
+  ...IT_SG_OF_PL_JSON,
 };
-const IT_ADJ_PL: Record<string, string> = {
-  beati: 'beato', beate: 'beato', santi: 'santo', sante: 'santo', buoni: 'buono',
-  buone: 'buono', grandi: 'grande', poveri: 'povero', povere: 'povero',
-  mansueti: 'mansueto', misericordiosi: 'misericordioso', puri: 'puro',
-};
+const IT_ADJ_PL: Record<string, string> = IT_ADJ_PL_JSON as unknown as Record<string, string>;
 
 function nounTables(word: string): { tables: MorphTable[]; notes: string[] } {
   const low = word.toLowerCase();
@@ -929,7 +626,7 @@ export function analyzeItalianWord(input: string): ItalianAnalysis | null {
 }
 
 // ---- clíticos + índice forma→lema (irregulares: disse→dire, dimmelo→dire) ----
-const IT_CLIT = ['mi', 'ti', 'si', 'ci', 'vi', 'ne', 'lo', 'la', 'li', 'le', 'gli'];
+const IT_CLIT = IT_CLIT_JSON as unknown as string[];
 
 /** Tira até 2 clíticos do fim + variante sem duplicação (dimmelo → dimmi). */
 export function decliticizeIt(form: string): string[] {

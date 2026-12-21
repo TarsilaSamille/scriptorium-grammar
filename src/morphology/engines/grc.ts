@@ -3,6 +3,15 @@
 // Fonte de referência/enriquecimento ao vivo: Wiktionary (sem chave).
 // Roadmap: heb/ (7 binyanim) e de/ seguem a mesma interface MorphTable[].
 
+import GRC_SURFACE_LEMMA_JSON from '../../../tabelas/grc/formas-lemas.json';
+import CONTRACT_TABLES_JSON from '../../../tabelas/grc/verbos-contratos.json';
+import IRREGULARS_JSON from '../../../tabelas/grc/verbos-irregulares.json';
+import GRC_NEUTER_S_STEMS_JSON from '../../../tabelas/grc/neutros-em-s.json';
+import INDECLINABLE_JSON from '../../../tabelas/grc/nomes-indeclinaveis.json';
+import NEUTER_PL_PROPER_JSON from '../../../tabelas/grc/nomes-neutros-plurais.json';
+import GRC_EXTRA_LEX_JSON from '../../../tabelas/grc/lexico-extra.json';
+import GRC_INDEXED_VERBS_JSON from '../../../tabelas/grc/verbos-indexados.json';
+import GREEK_KIND_LABEL_JSON from '../../../tabelas/grc/rotulos.json';
 import type { MorphTable } from '../morph-common';
 import type { MorphAnalyzeOptions } from '../adapters';
 import { closedClassOf } from '../closedClassDetect';
@@ -18,166 +27,7 @@ import { wiktionaryUrl as wikiUrl } from '../wiktionaryUrl';
 export type { MorphTable } from '../morph-common';
 
 /** Superfícies flexionadas frequentes fora de João 1 (ex.: Mateus 5). */
-const GRC_SURFACE_LEMMA: Record<string, string> = {
-  μακαριοι: 'μακάριος',
-  // QA1219-A1/A2/A4: particípios e casos oblíquos de Mateus 5 que caíam em
-  // lema inventado (δεδιωγω, ψευδοω, δικαιοσύνος, προφήτος, πραειδ-).
-  πενθουντες: 'πενθέω',
-  καθισαντος: 'καθίζω',
-  δεδιωγμενοι: 'διώκω',
-  ψευδομενοι: 'ψεύδομαι',
-  ελεημονες: 'ἐλεήμων',
-  γην: 'γῆ',
-  δικαιοσυνην: 'δικαιοσύνη',
-  δικαιοσυνης: 'δικαιοσύνη',
-  προφητας: 'προφήτης',
-  προφηται: 'προφήτης',
-  πραεις: 'πραΰς',
-  υιοι: 'υἱός',
-  μαθηται: 'μαθητής',
-  ειρηνοποιοι: 'εἰρηνοποιός',
-  καθαροι: 'καθαρός',
-  πονηρον: 'πονηρός',
-  εσταυρωθη: 'σταυρόω',
-  ηγερθη: 'ἐγείρω',
-  απεκριθη: 'ἀποκρίνομαι',
-  εβαπτισθη: 'βαπτίζω',
-  δυναμενος: 'δύναμαι',
-  γεγραμμενον: 'γράφω',
-  γεγραμμενος: 'γράφω',
-  προσευξαμενος: 'προσεύχομαι',
-  ων: 'εἰμί',
-  εστιν: 'εἰμί',
-  // ERR-76: genitivo de θεός/κόσμος (3ª declinação corrompida).
-  θεου: 'θεός',
-  κοσμου: 'κόσμος',
-  ειδως: 'οἶδα',
-  δοθησεται: 'δίδωμι',
-  λημφθησεται: 'λαμβάνω',
-  ειπον: 'λέγω',
-  ειπεν: 'λέγω',
-  ειπε: 'λέγω',
-  ηλθον: 'ἔρχομαι',
-  ηλθεν: 'ἔρχομαι',
-  ηλθε: 'ἔρχομαι',
-  ειδον: 'ὁράω',
-  ειδεν: 'ὁράω',
-  ελαβον: 'λαμβάνω',
-  ελαβεν: 'λαμβάνω',
-  ευρον: 'εὑρίσκω',
-  ευρεν: 'εὑρίσκω',
-  εβαλον: 'βάλλω',
-  εβαλεν: 'βάλλω',
-  επεσον: 'πίπτω',
-  επεσεν: 'πίπτω',
-  εφαγον: 'ἐσθίω',
-  εφαγεν: 'ἐσθίω',
-  επιον: 'πίνω',
-  εγνων: 'γινώσκω',
-  εγνω: 'γινώσκω',
-  εστην: 'ἵστημι',
-  εστη: 'ἵστημι',
-  εδωκα: 'δίδωμι',
-  εδωκεν: 'δίδωμι',
-  πτωχοι: 'πτωχός',
-  παρακληθησονται: 'παρακαλέω',
-  απεσταλμενος: 'ἀποστέλλω',
-  εγενετο: 'γίνομαι',
-  γενεσθαι: 'γίνομαι',
-  γενναω: 'γεννάω',
-  γεννω: 'γεννάω',
-  γεννας: 'γεννάω',
-  γεννα: 'γεννάω',
-  γεννουμεν: 'γεννάω',
-  γεννατε: 'γεννάω',
-  γεννωσι: 'γεννάω',
-  φωτος: 'φῶς',
-  αληθινον: 'ἀληθινός',
-  αυτου: 'αὐτός',
-  αρχη: 'ἀρχή',
-  αρχης: 'ἀρχή',
-  αρχην: 'ἀρχή',
-  αρχαι: 'ἀρχή',
-  αρχαις: 'ἀρχή',
-  αρχας: 'ἀρχή',
-  ιωαννης: 'Ἰωάννης',
-  ιδων: 'ὁράω',
-  ανεβη: 'ἀναβαίνω',
-  χαιρετε: 'χαίρω',
-  πνευματι: 'πνεῦμα',
-  πνευματος: 'πνεῦμα',
-  αγαπην: 'ἀγάπη',
-  πασαν: 'πᾶς',
-  πασα: 'πᾶς',
-  παν: 'πᾶς',
-  παντα: 'πᾶς',
-  παντες: 'πᾶς',
-  παντων: 'πᾶς',
-  πασι: 'πᾶς',
-  πασης: 'πᾶς',
-  πασας: 'πᾶς',
-  ουδεις: 'οὐδείς',
-  ουδεμια: 'οὐδείς',
-  ουδεν: 'οὐδείς',
-  ουθεν: 'οὐδείς',
-  ουδενος: 'οὐδείς',
-  ουδεμιας: 'οὐδείς',
-  ουδενι: 'οὐδείς',
-  ουδενα: 'οὐδείς',
-  ουδεμιαν: 'οὐδείς',
-  // ERR-120/131/140: acusativo masculino, neutros plurais e 3ª declinação.
-  ουρανον: 'οὐρανός',
-  ουρανου: 'οὐρανός',
-  ουρανω: 'οὐρανός',
-  ουρανοι: 'οὐρανός',
-  ουρανους: 'οὐρανός',
-  ουρανων: 'οὐρανός',
-  λογον: 'λόγος',
-  θεον: 'θεός',
-  κοσμον: 'κόσμος',
-  ανθρωπον: 'ἄνθρωπος',
-  ανθρωπου: 'ἄνθρωπος',
-  ανθρωποι: 'ἄνθρωπος',
-  ανθρωπων: 'ἄνθρωπος',
-  ανθρωποις: 'ἄνθρωπος',
-  ανθρωπους: 'ἄνθρωπος',
-  κυριον: 'κύριος',
-  υιον: 'υἱός',
-  αρτον: 'ἄρτος',
-  οικον: 'οἶκος',
-  λαον: 'λαός',
-  οχλον: 'ὄχλος',
-  ηλιον: 'ἥλιος',
-  νομον: 'νόμος',
-  θανατον: 'θάνατος',
-  αδελφον: 'ἀδελφός',
-  τεκνα: 'τέκνον',
-  τεκνων: 'τέκνον',
-  τεκνοις: 'τέκνον',
-  τεκνου: 'τέκνον',
-  τεκνω: 'τέκνον',
-  δωρα: 'δῶρον',
-  ονοματος: 'ὄνομα',
-  ονοματι: 'ὄνομα',
-  ονοματα: 'ὄνομα',
-  πολεως: 'πόλις',
-  πολει: 'πόλις',
-  πολιν: 'πόλις',
-  πολεις: 'πόλις',
-  πολεων: 'πόλις',
-  βασιλεως: 'βασιλεύς',
-  βασιλει: 'βασιλεύς',
-  βασιλεα: 'βασιλεύς',
-  βασιλεις: 'βασιλεύς',
-  βασιλεων: 'βασιλεύς',
-  βασιλειας: 'βασιλεία',
-  βασιλειαν: 'βασιλεία',
-  σκοτους: 'σκότος',
-  σκοτει: 'σκότος',
-  μακαριου: 'μακάριος',
-  μακαριον: 'μακάριος',
-  μακαριων: 'μακάριος',
-};
+const GRC_SURFACE_LEMMA: Record<string, string> = GRC_SURFACE_LEMMA_JSON as unknown as Record<string, string>;
 
 export type GreekKind =
   | 'verb-regular'
@@ -478,57 +328,7 @@ interface ContractTables {
   partMp: string;
 }
 
-const CONTRACT_TABLES: Record<Exclude<Contract, null>, ContractTables> = {
-  α: {
-    presIndAct: ['ῶ', 'ᾷς', 'ᾷ', 'ῶμεν', 'ᾶτε', 'ῶσι(ν)'],
-    presIndMp: ['ῶμαι', 'ᾷ', 'ᾶται', 'ώμεθα', 'ᾶσθε', 'ῶνται'],
-    // 3ª sg sem ν móvel: a terminação -α não admite o ν (ἠγάπα, não ἠγάπα(ν)).
-    impfIndAct: ['ων', 'ας', 'α', 'ῶμεν', 'ᾶτε', 'ων'],
-    impfIndMp: ['ώμην', 'ῶ', 'ᾶτο', 'ώμεθα', 'ᾶσθε', 'ῶντο'],
-    subjAct: ['ῶ', 'ᾷς', 'ᾷ', 'ῶμεν', 'ᾶτε', 'ῶσι(ν)'],
-    subjMp: ['ῶμαι', 'ᾷ', 'ᾶται', 'ώμεθα', 'ᾶσθε', 'ῶνται'],
-    optAct: ['ῴην', 'ῴης', 'ῴη', 'ῴημεν', 'ῴητε', 'ῴησαν'],
-    optMp: ['ῴμην', 'ῷο', 'ῷτο', 'ῴμεθα', 'ῷσθε', 'ῷντο'],
-    imperAct: ['α', 'άτω', 'ᾶτε', 'ώντων'],
-    imperMp: ['ῶ', 'άσθω', 'ᾶσθε', 'άσθων'],
-    infAct: 'ᾶν',
-    infMp: 'ᾶσθαι',
-    partAct: 'ῶν',
-    partMp: 'ώμενος',
-  },
-  ε: {
-    presIndAct: ['ῶ', 'εῖς', 'εῖ', 'οῦμεν', 'εῖτε', 'οῦσι(ν)'],
-    presIndMp: ['οῦμαι', 'ῇ', 'εῖται', 'ούμεθα', 'εῖσθε', 'οῦνται'],
-    impfIndAct: ['ουν', 'εις', 'ει(ν)', 'οῦμεν', 'εῖτε', 'ουν'],
-    impfIndMp: ['ούμην', 'οῦ', 'εῖτο', 'ούμεθα', 'εῖσθε', 'οῦντο'],
-    subjAct: ['ῶ', 'ῇς', 'ῇ', 'ῶμεν', 'ῆτε', 'ῶσι(ν)'],
-    subjMp: ['ῶμαι', 'ῇ', 'ῆται', 'ώμεθα', 'ῆσθε', 'ῶνται'],
-    optAct: ['οίην', 'οίης', 'οίη', 'οίημεν', 'οίητε', 'οίησαν'],
-    optMp: ['οίμην', 'οῖο', 'οῖτο', 'οίμεθα', 'οῖσθε', 'οῖντο'],
-    imperAct: ['ει', 'είτω', 'εῖτε', 'ούντων'],
-    imperMp: ['οῦ', 'είσθω', 'εῖσθε', 'είσθων'],
-    infAct: 'εῖν',
-    infMp: 'εῖσθαι',
-    partAct: 'ῶν',
-    partMp: 'ούμενος',
-  },
-  ο: {
-    presIndAct: ['ῶ', 'οῖς', 'οῖ', 'οῦμεν', 'οῦτε', 'οῦσι(ν)'],
-    presIndMp: ['οῦμαι', 'οῖ', 'οῦται', 'ούμεθα', 'οῦσθε', 'οῦνται'],
-    impfIndAct: ['ουν', 'ους', 'ου(ν)', 'οῦμεν', 'οῦτε', 'ουν'],
-    impfIndMp: ['ούμην', 'οῦ', 'οῦτο', 'ούμεθα', 'οῦσθε', 'οῦντο'],
-    subjAct: ['ῶ', 'οῖς', 'οῖ', 'ῶμεν', 'ῶτε', 'ῶσι(ν)'],
-    subjMp: ['ῶμαι', 'οῖ', 'ῶται', 'ώμεθα', 'ῶσθε', 'ῶνται'],
-    optAct: ['οίην', 'οίης', 'οίη', 'οίημεν', 'οίητε', 'οίησαν'],
-    optMp: ['οίμην', 'οῖο', 'οῖτο', 'οίμεθα', 'οῖσθε', 'οῖντο'],
-    imperAct: ['ου', 'ούτω', 'οῦτε', 'ούντων'],
-    imperMp: ['οῦ', 'ούσθω', 'οῦσθε', 'ούσθων'],
-    infAct: 'οῦν',
-    infMp: 'οῦσθαι',
-    partAct: 'ῶν',
-    partMp: 'ούμενος',
-  },
-};
+const CONTRACT_TABLES: Record<Exclude<Contract, null>, ContractTables> = CONTRACT_TABLES_JSON as unknown as Record<Exclude<Contract, null>, ContractTables>;
 
 /** Tema sigmatico dos contratos: α→η, ε→η, ο→ω (ἀγαπάω → ἀγαπήσω). */
 function sigmaticStem(plain: string, cv: Contract): string {
@@ -542,238 +342,7 @@ function sigmaticStem(plain: string, cv: Contract): string {
 }
 
 // ---- verbos irregulares: tabelas próprias ----
-const IRREGULARS: Record<string, { label: string; tables: MorphTable[]; notes: string[] }> = {
-  εἰμί: {
-    label: 'ser/estar',
-    tables: [
-      {
-        caption: 'Presente — ser',
-        head: ['', ...PERSONS],
-        rows: [['ativo', 'εἰμί', 'εἶ', 'ἐστί(ν)', 'ἐσμέν', 'ἐστέ', 'εἰσί(ν)']],
-      },
-      {
-        caption: 'Imperfeito — ser',
-        head: ['', ...PERSONS],
-        rows: [['ativo', 'ἤμην', 'ἦς', 'ἦν', 'ἦμεν', 'ἦτε', 'ἦσαν']],
-      },
-      {
-        caption: 'Futuro — ser',
-        head: ['', ...PERSONS],
-        rows: [['ativo', 'ἔσομαι', 'ἔσῃ', 'ἔσται', 'ἐσόμεθα', 'ἔσεσθε', 'ἔσονται']],
-      },
-      {
-        caption: 'Infinitivos',
-        head: ['tempo', 'forma'],
-        rows: [
-          ['presente', 'εἶναι'],
-          ['futuro', 'ἔσεσθαι'],
-        ],
-      },
-    ],
-    notes: ['Verbo atemático: sem vogal temática; memorizar as formas.'],
-  },
-  οἶδα: {
-    label: 'saber (perfeito com sentido de presente)',
-    tables: [
-      {
-        caption: 'Perfeito (sentido presente) — saber',
-        head: ['', ...PERSONS],
-        rows: [['ativo', 'οἶδα', 'οἶδας', 'οἶδε(ν)', 'οἴδαμεν', 'οἴδατε', 'οἴδασι(ν)']],
-      },
-      {
-        caption: 'Mais-que-perfeito — saber',
-        head: ['', ...PERSONS],
-        rows: [['ativo', 'ᾔδη', 'ᾔδης', 'ᾔδει', 'ᾔδεμεν', 'ᾔδετε', 'ᾔδεσαν']],
-      },
-      {
-        caption: 'Futuro — saber',
-        head: ['', ...PERSONS],
-        rows: [['ativo', 'εἰδήσω', 'εἰδήσεις', 'εἰδήσει', 'εἰδήσομεν', 'εἰδήσετε', 'εἰδήσουσι(ν)']],
-      },
-    ],
-    notes: ['Forma de perfeito, tradução no presente: «sei».'],
-  },
-  φημί: {
-    label: 'dizer',
-    tables: [
-      {
-        caption: 'Presente — dizer',
-        head: ['', ...PERSONS],
-        rows: [['ativo', 'φημί', 'φῄς', 'φησί(ν)', 'φαμέν', 'φατέ', 'φασί(ν)']],
-      },
-      {
-        caption: 'Imperfeito — dizer',
-        head: ['', ...PERSONS],
-        rows: [['ativo', 'ἔφην', 'ἔφησθα', 'ἔφη', 'ἔφαμεν', 'ἔφατε', 'ἔφασαν']],
-      },
-      {
-        caption: 'Futuro — dizer',
-        head: ['', ...PERSONS],
-        rows: [['ativo', 'φήσω', 'φήσεις', 'φήσει', 'φήσομεν', 'φήσετε', 'φήσουσι(ν)']],
-      },
-      {
-        caption: 'Aoristo — dizer',
-        head: ['', ...PERSONS],
-        rows: [['ativo', 'ἔφησα', 'ἔφησας', 'ἔφησε(ν)', 'ἐφήσαμεν', 'ἐφήσατε', 'ἔφησαν']],
-      },
-    ],
-    notes: ['Atemático no presente/imperfeito; regular (sigmatico) no futuro/aoristo.'],
-  },
-  δίδωμι: {
-    label: 'dar',
-    tables: [
-      {
-        caption: 'Presente — dar',
-        head: ['', ...PERSONS],
-        rows: [['ativo', 'δίδωμι', 'δίδως', 'δίδωσι(ν)', 'δίδομεν', 'δίδοτε', 'διδόασι(ν)']],
-      },
-      {
-        caption: 'Imperfeito — dar',
-        head: ['', ...PERSONS],
-        rows: [['ativo', 'ἐδίδουν', 'ἐδίδους', 'ἐδίδου', 'ἐδίδομεν', 'ἐδίδοτε', 'ἐδίδοσαν']],
-      },
-      {
-        caption: 'Aoristo — dar',
-        head: ['', ...PERSONS],
-        rows: [['ativo', 'ἔδωκα', 'ἔδωκας', 'ἔδωκε(ν)', 'ἐδώκαμεν', 'ἐδώκατε', 'ἔδωκαν']],
-      },
-      {
-        caption: 'Perfeito — dar',
-        head: ['', ...PERSONS],
-        rows: [['ativo', 'δέδωκα', 'δέδωκας', 'δέδωκε(ν)', 'δεδώκαμεν', 'δεδώκατε', 'δεδώκασι(ν)']],
-      },
-    ],
-    notes: ['Verbo em -μι com reduplicação no presente (δι-δω-).'],
-  },
-  τίθημι: {
-    label: 'pôr/colocar',
-    tables: [
-      {
-        caption: 'Presente — pôr',
-        head: ['', ...PERSONS],
-        rows: [['ativo', 'τίθημι', 'τίθης', 'τίθησι(ν)', 'τίθεμεν', 'τίθετε', 'τιθέασι(ν)']],
-      },
-      {
-        caption: 'Imperfeito — pôr',
-        head: ['', ...PERSONS],
-        rows: [['ativo', 'ἐτίθην', 'ἐτίθεις', 'ἐτίθει', 'ἐτίθεμεν', 'ἐτίθετε', 'ἐτίθεσαν']],
-      },
-      {
-        caption: 'Aoristo — pôr',
-        head: ['', ...PERSONS],
-        rows: [['ativo', 'ἔθηκα', 'ἔθηκας', 'ἔθηκε(ν)', 'ἐθήκαμεν', 'ἐθήκατε', 'ἔθηκαν']],
-      },
-    ],
-    notes: ['Verbo em -μι com reduplicação no presente (τι-θη-).'],
-  },
-  ἵστημι: {
-    label: 'pôr de pé / estar de pé',
-    tables: [
-      {
-        caption: 'Presente — pôr de pé',
-        head: ['', ...PERSONS],
-        rows: [['ativo', 'ἵστημι', 'ἵστης', 'ἵστησι(ν)', 'ἵσταμεν', 'ἵστατε', 'ἱστᾶσι(ν)']],
-      },
-      {
-        caption: 'Aoristo 1º (transitivo) — pôr de pé',
-        head: ['', ...PERSONS],
-        rows: [['ativo', 'ἔστησα', 'ἔστησας', 'ἔστησε(ν)', 'ἐστήσαμεν', 'ἐστήσατε', 'ἔστησαν']],
-      },
-      {
-        caption: 'Aoristo 2º / perfeito (intransitivo) — estar de pé',
-        head: ['', ...PERSONS],
-        rows: [
-          [
-            'ativo',
-            'ἔστην · ἕστηκα',
-            'ἔστης · ἕστηκας',
-            'ἔστη · ἕστηκε(ν)',
-            'ἔστημεν · ἑστήκαμεν',
-            'ἔστητε · ἑστήκατε',
-            'ἔστησαν · ἑστᾶσι(ν)',
-          ],
-        ],
-      },
-    ],
-    notes: [
-      'Aoristo 1º transitivo («pus de pé»); aoristo 2º/perfeito intransitivo («estou de pé»).',
-    ],
-  },
-  ἀπόλλυμι: {
-    label: 'destruir; (médio) perecer',
-    tables: [
-      {
-        caption: 'Presente — destruir',
-        head: ['', ...PERSONS],
-        rows: [
-          ['ativo', 'ἀπόλλυμι', 'ἀπόλλυς', 'ἀπόλλυσι(ν)', 'ἀπόλλυμεν', 'ἀπόλλυτε', 'ἀπολλύασι(ν)'],
-        ],
-      },
-      {
-        caption: 'Imperfeito — destruir',
-        head: ['', ...PERSONS],
-        rows: [['ativo', 'ἀπώλλυν', 'ἀπώλλυς', 'ἀπώλλυ', 'ἀπώλλυμεν', 'ἀπώλλυτε', 'ἀπώλλυσαν']],
-      },
-      {
-        caption: 'Aoristo — destruir',
-        head: ['', ...PERSONS],
-        rows: [
-          ['ativo', 'ἀπώλεσα', 'ἀπώλεσας', 'ἀπώλεσε(ν)', 'ἀπωλέσαμεν', 'ἀπωλέσατε', 'ἀπώλεσαν'],
-        ],
-      },
-      {
-        caption: 'Perfeito — destruir',
-        head: ['', ...PERSONS],
-        rows: [
-          [
-            'ativo',
-            'ἀπολώλεκα',
-            'ἀπολώλεκας',
-            'ἀπολώλεκε(ν)',
-            'ἀπολωλέκαμεν',
-            'ἀπολωλέκατε',
-            'ἀπολωλέκασι(ν)',
-          ],
-        ],
-      },
-    ],
-    notes: [
-      'Verbo em -μι (classe -νυ-); no médio significa «perecer, estar perdido» (Lc 15: o filho perdido).',
-    ],
-  },
-  δείκνυμι: {
-    label: 'mostrar',
-    tables: [
-      {
-        caption: 'Presente — mostrar',
-        head: ['', ...PERSONS],
-        rows: [
-          ['ativo', 'δείκνυμι', 'δείκνυς', 'δείκνυσι(ν)', 'δείκνυμεν', 'δείκνυτε', 'δεικνύασι(ν)'],
-        ],
-      },
-      {
-        caption: 'Imperfeito — mostrar',
-        head: ['', ...PERSONS],
-        rows: [
-          ['ativo', 'ἐδείκνυν', 'ἐδείκνυς', 'ἐδείκνυ', 'ἐδείκνυμεν', 'ἐδείκνυτε', 'ἐδείκνυσαν'],
-        ],
-      },
-      {
-        caption: 'Aoristo — mostrar',
-        head: ['', ...PERSONS],
-        rows: [['ativo', 'ἔδειξα', 'ἔδειξας', 'ἔδειξε(ν)', 'ἐδείξαμεν', 'ἐδείξατε', 'ἔδειξαν']],
-      },
-      {
-        caption: 'Perfeito — mostrar',
-        head: ['', ...PERSONS],
-        rows: [
-          ['ativo', 'δέδειχα', 'δέδειχας', 'δέδειχε(ν)', 'δεδείχαμεν', 'δεδείχατε', 'δεδείχασι(ν)'],
-        ],
-      },
-    ],
-    notes: ['Verbo em -μι (classe -νυ-); aoristo e perfeito seguem o tema δεικ-.'],
-  },
-};
+const IRREGULARS: Record<string, { label: string; tables: MorphTable[]; notes: string[] }> = IRREGULARS_JSON as unknown as Record<string, { label: string; tables: MorphTable[]; notes: string[] }>;
 
 /**
  * QA1219-A5: penúltima longa + última breve leva circunflexo (κληρονομῆσαι,
@@ -1442,13 +1011,7 @@ function regularVerbTablesRaw(
 }
 
 // Neutros da 3ª declinação em -ος (sem acento): gen. -ους, pl. -η.
-const GRC_NEUTER_S_STEMS = new Set([
-  'σκοτος', 'γενος', 'εθνος', 'ορος', 'ετος', 'μερος', 'πληθος', 'τελος', 'ελεος',
-  'κρατος', 'σκευος', 'μελος', 'βαρος', 'ψευδος', 'θαμβος',
-  'μεγεθος', 'βαθος', 'υψος', 'μηκος', 'πλατος', 'ελκος', 'σκηνος', 'στηθος',
-  'ξιφος', 'κλεος', 'ανθος', 'ειδος', 'ηθος', 'εδαφος', 'τειχος',
-  'λαχος', 'σθενος', 'αισχος', 'ακος', 'ζευγος',
-]);
+const GRC_NEUTER_S_STEMS = new Set<string>(GRC_NEUTER_S_STEMS_JSON);
 
 function nounTables(
   lemma: string,
@@ -1808,28 +1371,10 @@ function adjectiveTables(lemma: string): { tables: MorphTable[]; stem: string } 
 
 // Nomes hebraicos transliterados que o NT não declina (forma única no texto).
 // heb = origem hebraica (é ela que dá o sentido — ex. Βηθλεέμ ← בֵּית לֶחֶם).
-const INDECLINABLE: Record<string, { gloss: string; heb?: string }> = {
-  Βηθλεέμ: { gloss: 'Belém (“casa do pão”)', heb: 'בֵּית לֶחֶם (bêt “casa de” + lékhem “pão”)' },
-  Ἰσραήλ: { gloss: 'Israel (“Deus prevalece”)', heb: 'יִשְׂרָאֵל' },
-  Ἰσραηλ: { gloss: 'Israel (“Deus prevalece”)', heb: 'יִשְׂרָאֵל' },
-  Ναζαρέτ: { gloss: 'Nazaré (“rebento”)', heb: 'נָצְרַת' },
-  Ναζαρέθ: { gloss: 'Nazaré (“rebento”)', heb: 'נָצְרַת' },
-  Καπερναούμ: { gloss: 'Cafarnaum (“vila de Naum”)', heb: 'כְּפַר נַחוּם' },
-  Ἐμμανουήλ: { gloss: 'Emanuel (“Deus conosco”)', heb: 'עִמָּנוּ אֵל' },
-  Μελχισέδεκ: { gloss: 'Melquisedeque (“rei de justiça”)', heb: 'מַלְכִּי־צֶדֶק' },
-  Ἀβραάμ: { gloss: 'Abraão (“pai de multidão”)', heb: 'אַבְרָהָם' },
-  Ἰσαάκ: { gloss: 'Isaque (“riso”)', heb: 'יִצְחָק' },
-  Ἰακώβ: { gloss: 'Jacó (“suplantador”)', heb: 'יַעֲקֹב' },
-  Ἰωσήφ: { gloss: 'José (“que Javé acrescente”)', heb: 'יוֹסֵף' },
-  Δαυίδ: { gloss: 'Davi (“amado”)', heb: 'דָּוִד' },
-};
+const INDECLINABLE: Record<string, { gloss: string; heb?: string }> = INDECLINABLE_JSON as unknown as Record<string, { gloss: string; heb?: string }>;
 
 // Nomes próprios gregos neutros plurais da 2ª declinação (Ἱεροσόλυμα, Σόδομα, Γόμορρα).
-const NEUTER_PL_PROPER: Record<string, { gloss: string; gen: string; dat: string }> = {
-  ἱεροσόλυμα: { gloss: 'Jerusalém', gen: 'Ἱεροσολύμων', dat: 'Ἱεροσολύμοις' },
-  σόδομα: { gloss: 'Sodoma', gen: 'Σοδόμων', dat: 'Σοδόμοις' },
-  γόμορρα: { gloss: 'Gomorra', gen: 'Γομόρρων', dat: 'Γομόρροις' },
-};
+const NEUTER_PL_PROPER: Record<string, { gloss: string; gen: string; dat: string }> = NEUTER_PL_PROPER_JSON as unknown as Record<string, { gloss: string; gen: string; dat: string }>;
 
 /** Declinação completa de αὐτός, -ή, -ό (pronome pessoal/intensivo). */
 function autosPronounTable(): MorphTable {
@@ -1848,11 +1393,7 @@ function autosPronounTable(): MorphTable {
   };
 }
 
-const GRC_EXTRA_LEX: Record<string, { kind: GreekKind; lemma: string; note: string; gloss: string }> = {
-  αγγαι: { kind: 'proper', lemma: 'Ἀγγαί', note: 'Nome próprio bíblico (Ageu).', gloss: 'Ageu' },
-  αγχις: { kind: 'adverb', lemma: 'ἄγχι', note: 'Advérbio (“perto, próximo”).', gloss: 'perto' },
-  αιε: { kind: 'adverb', lemma: 'ἀεί', note: 'Advérbio (“sempre”).', gloss: 'sempre' },
-};
+const GRC_EXTRA_LEX: Record<string, { kind: GreekKind; lemma: string; note: string; gloss: string }> = GRC_EXTRA_LEX_JSON as unknown as Record<string, { kind: GreekKind; lemma: string; note: string; gloss: string }>;
 
 export function analyzeGreekWord(
   rawLemma: string,
@@ -2593,22 +2134,7 @@ function analyzeGreekWordImpl(
 const GRC_INDEXED_VERBS = [
   ...Object.keys(IRREGULARS),
   ...Object.keys(GRC_PRINCIPAL_PARTS),
-  'γεννάω',
-  'ἀναβαίνω',
-  'καταβαίνω',
-  'εἰσέρχομαι',
-  'ἐξέρχομαι',
-  'προσέρχομαι',
-  'ἀπέρχομαι',
-  'παρέρχομαι',
-  'παραγίνομαι',
-  'παραλαμβάνω',
-  'ἐκβάλλω',
-  'ἀποστέλλω',
-  'παρακαλέω',
-  'ἀποθνῄσκω',
-  'προσφέρω',
-  'συνάγω',
+  ...GRC_INDEXED_VERBS_JSON,
 ];
 
 const greekIdx = lazyLemmaIndex(GRC_INDEXED_VERBS, (l) => {
@@ -2647,18 +2173,4 @@ export function greekLemmaOfForm(form: string): string[] {
   return out;
 }
 
-export const GREEK_KIND_LABEL: Record<GreekKind, string> = {
-  'verb-regular': 'Verbo regular em -ω',
-  'verb-contract': 'Verbo contrato',
-  'verb-deponent': 'Verbo depoente',
-  'verb-irregular': 'Verbo irregular / em -μι',
-  noun: 'Substantivo (declinação)',
-  adjective: 'Adjetivo',
-  pronoun: 'Pronome (declinação)',
-  adverb: 'Advérbio',
-  preposition: 'Preposição',
-  conjunction: 'Conjunção',
-  article: 'Artigo',
-  proper: 'Nome próprio (indeclinável)',
-  unknown: '—',
-};
+export const GREEK_KIND_LABEL: Record<GreekKind, string> = GREEK_KIND_LABEL_JSON as unknown as Record<GreekKind, string>;

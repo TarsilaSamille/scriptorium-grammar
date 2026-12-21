@@ -1,0 +1,10 @@
+{
+  "maligno": { "pt": "mau; perverso; o Maligno", "en": "evil; wicked; the Evil One" },
+  "pelo": { "pt": "por + o (contração)", "en": "by the (por + o)" },
+  "falta": { "pt": "faltar (3ª sg do presente); falta (substantivo)", "en": "lacks; lack (noun)" },
+  "falto": { "pt": "faltoso; com falta", "en": "lacking; wanting" },
+  "comigo": { "pt": "com mim", "en": "with me" },
+  "amo": { "pt": "amar (1ª sg do presente)", "en": "I love (present of amar)", "es": "amar (1.ª sg del presente)", "id": "aku mencintai" },
+  "amas": { "pt": "amar (2ª sg do presente)", "en": "you love (present of amar)", "es": "amar (2.ª sg del presente)", "id": "engkau mencintai" },
+  "terra": { "pt": "solo, chão, planeta Terra, região", "en": "earth / land" }
+}

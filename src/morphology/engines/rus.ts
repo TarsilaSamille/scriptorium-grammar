@@ -4,6 +4,16 @@
 // есть, дать...). Substantivo: 3 declinações × 6 casos. Adjetivo: duro/mole.
 // Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
+import RUSSIAN_KIND_LABEL_JSON from '../../../tabelas/ru/rotulos.json';
+import FULL_JSON from '../../../tabelas/ru/verbos-irregulares.json';
+import RU_YTI_JSON from '../../../tabelas/ru/verbos-yti.json';
+import ASPECT_PAIRS_JSON from '../../../tabelas/ru/pares-aspecto.json';
+import RU_GLOSS_JSON from '../../../tabelas/ru/glosas-motor.json';
+import MOTION_NOTES_JSON from '../../../tabelas/ru/verbos-movimento.json';
+import SECOND_EXC_JSON from '../../../tabelas/ru/segunda-conjugacao-excecoes.json';
+import FIRST_EXC_JSON from '../../../tabelas/ru/primeira-conjugacao-excecoes.json';
+import RU_IRREG_NOUNS_JSON from '../../../tabelas/ru/substantivos-irregulares.json';
+import RU_SHORT_ADJ_JSON from '../../../tabelas/ru/adjetivos-forma-curta.json';
 import { verbLemma } from '../verbLemmas';
 import { detectProperNoun } from '../properNouns';
 import { lazyLemmaIndex, lemmaOfForm } from '../fullIndex';
@@ -47,20 +57,7 @@ export interface RussianAnalysis {
 
 export const wiktionaryUrlRu = (lemma: string): string => wiktionaryUrl(lemma, 'Russian');
 
-export const RUSSIAN_KIND_LABEL: Record<RussianKind, string> = {
-  verb: 'Verbo (conjugação)',
-  'verb-irregular': 'Verbo irregular',
-  noun: 'Substantivo (declinação)',
-  adjective: 'Adjetivo',
-  adverb: 'Advérbio',
-  pronoun: 'Pronome',
-  preposition: 'Preposição',
-  conjunction: 'Conjunção',
-  particle: 'Partícula',
-  numeral: 'Numeral',
-  proper: 'Nome próprio',
-  unknown: '—',
-};
+export const RUSSIAN_KIND_LABEL: Record<RussianKind, string> = RUSSIAN_KIND_LABEL_JSON as unknown as Record<RussianKind, string>;
 
 const CASES = ['nominativo', 'genitivo', 'dativo', 'acusativo', 'instrumental', 'preposicional'];
 
@@ -79,96 +76,7 @@ interface FullIrreg {
   notes: string[];
 }
 
-const FULL: Record<string, FullIrreg> = {
-  быть: {
-    label: 'ser, estar, existir',
-    pres: ['—', '—', 'есть', '—', '—', 'суть'],
-    fut: ['буду', 'будешь', 'будет', 'будем', 'будете', 'будут'],
-    past: ['был', 'была', 'было', 'были', 'были', 'были'],
-    imperative: ['будь', 'будьте'],
-    inf: 'быть',
-    notes: [
-      'Presente quase não se usa (frase nominal: он дома). Futuro sintético: буду, будешь, будет, будем, будете, будут.',
-    ],
-  },
-  начать: {
-    label: 'começar, principiar (perfectivo)',
-    // Presente morfológico de perfectivo = futuro: начну, начнёшь…
-    // A conjugação regular geraria *начаю (tema нача-), que não existe.
-    pres: ['начну', 'начнёшь', 'начнёт', 'начнём', 'начнёте', 'начнут'],
-    past: ['начал', 'начала', 'начало', 'начали', 'начали', 'начали'],
-    imperative: ['начни', 'начните'],
-    inf: 'начать',
-    notes: [
-      'Perfectivo: só passado + futuro sintético (начну, начнёшь…). Imperfeito correspondente: начинать.',
-      'O particípio/passado "начало" (começo) é homógrafo do verbo — aqui é a forma verbal "começou".',
-    ],
-  },
-  мочь: {
-    label: 'poder',
-    pres: ['могу', 'можешь', 'может', 'можем', 'можете', 'могут'],
-    past: ['мог', 'могла', 'могло', 'могли', 'могли', 'могли'],
-    imperative: ['—', '—'],
-    inf: 'мочь',
-    notes: ['Alternância г→ж (могу/можешь). Sem imperativo.'],
-  },
-  идти: {
-    label: 'ir (a pé, unidirecional)',
-    pres: ['иду', 'идёшь', 'идёт', 'идём', 'идёте', 'идут'],
-    past: ['шёл', 'шла', 'шло', 'шли', 'шли', 'шли'],
-    imperative: ['иди', 'идите'],
-    inf: 'идти',
-    notes: ['идти (numa direção) × ходить (vai-e-vem). Passado supletivo шёл.'],
-  },
-  есть: {
-    label: 'comer',
-    pres: ['ем', 'ешь', 'ест', 'едим', 'едите', 'едят'],
-    past: ['ел', 'ела', 'ело', 'ели', 'ели', 'ели'],
-    imperative: ['ешь', 'ешьте'],
-    inf: 'есть',
-    notes: [],
-  },
-  дать: {
-    label: 'dar (perfectivo)',
-    pres: ['дам', 'дашь', 'даст', 'дадим', 'дадите', 'дадут'],
-    past: ['дал', 'дала', 'дало', 'дали', 'дали', 'дали'],
-    imperative: ['дай', 'дайте'],
-    inf: 'дать',
-    notes: ['Perfectivo; imperfeito correspondente: давать.'],
-  },
-  хотеть: {
-    label: 'querer (conjugação mista)',
-    pres: ['хочу', 'хочешь', 'хочет', 'хотим', 'хотите', 'хотят'],
-    past: ['хотел', 'хотела', 'хотело', 'хотели', 'хотели', 'хотели'],
-    imperative: ['хоти', 'хотите'],
-    inf: 'хотеть',
-    notes: ['Mista: singular 1ª conjugação, plural 2ª.'],
-  },
-  взять: {
-    label: 'tomar (perfectivo)',
-    pres: ['возьму', 'возьмёшь', 'возьмёт', 'возьмём', 'возьмёте', 'возьмут'],
-    past: ['взял', 'взяла', 'взяло', 'взяли', 'взяли', 'взяли'],
-    imperative: ['возьми', 'возьмите'],
-    inf: 'взять',
-    notes: ['Perfectivo; imperfeito: брать.'],
-  },
-  ходить: {
-    label: 'andar (multidirecional)',
-    pres: ['хожу', 'ходишь', 'ходит', 'ходим', 'ходите', 'ходят'],
-    past: ['ходил', 'ходила', 'ходило', 'ходили', 'ходили', 'ходили'],
-    imperative: ['ходи', 'ходите'],
-    inf: 'ходить',
-    notes: ['Multidirecional (vai-e-vem) × идти (numa direção). Alternância д→жд (хожу).'],
-  },
-  ехать: {
-    label: 'ir (de veículo, unidirecional)',
-    pres: ['еду', 'едешь', 'едет', 'едем', 'едете', 'едут'],
-    past: ['ехал', 'ехала', 'ехало', 'ехали', 'ехали', 'ехали'],
-    imperative: ['езжай', 'езжайте'],
-    inf: 'ехать',
-    notes: ['Unidirecional × ездить (multidirecional). Imperativo supletivo езжай.'],
-  },
-};
+const FULL: Record<string, FullIrreg> = FULL_JSON as unknown as Record<string, FullIrreg>;
 
 // ERR-121/139: verbos de tema alternante que a regra -ать gerava errado
 // (*сказаю, *назваю, *стаю, *пошёать). Gerados por família.
@@ -176,13 +84,7 @@ function addFull(inf: string, label: string, pres: string[], past: string[], imp
   if (!FULL[inf]) FULL[inf] = { label, pres, past, imperative: imp, inf, notes: [note] };
 }
 // -йти (идти com prefixo): пойти → пойду / пошёл / пойди.
-const RU_YTI: Array<[string, string, string]> = [
-  ['пойти', 'пой', 'по'], ['прийти', 'при', 'при'], ['уйти', 'уй', 'у'], ['войти', 'вой', 'во'],
-  ['выйти', 'вый', 'вы'], ['найти', 'най', 'на'], ['сойти', 'сой', 'со'], ['пройти', 'прой', 'про'],
-  ['перейти', 'перей', 'пере'], ['подойти', 'подой', 'подо'], ['отойти', 'отой', 'ото'],
-  ['взойти', 'взой', 'взо'], ['зайти', 'зай', 'за'], ['дойти', 'дой', 'до'], ['обойти', 'обой', 'обо'],
-  ['произойти', 'произой', 'произо'], ['снизойти', 'снизой', 'снизо'],
-];
+const RU_YTI: Array<[string, string, string]> = RU_YTI_JSON as unknown as Array<[string, string, string]>;
 for (const [inf, ps, pp] of RU_YTI) {
   const p = inf === 'прийти' ? 'при' : ps; // приду (sem й)
   const sh = inf === 'выйти' ? 'вышел' : `${pp}шёл`;
@@ -246,56 +148,11 @@ for (const pre of ['', 'на', 'за', 'пере', 'под', 'вы', 'о']) {
 }
 
 // Pares aspectuais (imperfeito ↔ perfectivo): o russo quase sempre anda em par.
-const ASPECT_PAIRS: Record<string, string> = {
-  читать: 'прочитать',
-  писать: 'написать',
-  делать: 'сделать',
-  говорить: 'сказать',
-  думать: 'подумать',
-  строить: 'построить',
-  готовить: 'приготовить',
-  учить: 'выучить',
-  работать: 'поработать',
-  жить: 'прожить',
-  просить: 'попросить',
-  отвечать: 'ответить',
-  спрашивать: 'спросить',
-  давать: 'дать',
-  брать: 'взять',
-  дарить: 'подарить',
-  помогать: 'помочь',
-  искать: 'найти',
-  слушать: 'послушать',
-  смотреть: 'посмотреть',
-  звать: 'позвать',
-  мыть: 'помыть',
-  варить: 'сварить',
-  печь: 'испечь',
-};
+const ASPECT_PAIRS: Record<string, string> = ASPECT_PAIRS_JSON as unknown as Record<string, string>;
 // Glosas PT de verbos regulares comuns que não estão em FULL (irregulares).
-const RU_GLOSS: Record<string, string> = {
-  верить: 'crer, acreditar, confiar',
-  мерить: 'medir',
-  говорить: 'falar, dizer',
-  читать: 'ler',
-  писать: 'escrever',
-  делать: 'fazer',
-  думать: 'pensar',
-  видеть: 'ver',
-  знать: 'saber',
-  понимать: 'entender',
-};
+const RU_GLOSS: Record<string, string> = RU_GLOSS_JSON as unknown as Record<string, string>;
 // Verbos de movimento: unidirecional × multidirecional.
-const MOTION_NOTES: Record<string, string> = {
-  идти: 'Unidirecional (a pé, agora) × ходить (hábito, vai-e-vem).',
-  ходить: 'Multidirecional × идти (numa direção, agora).',
-  ехать: 'Unidirecional (de veículo) × ездить (hábito).',
-  лететь: 'Voar (numa direção) × летать (hábito).',
-  плыть: 'Nadar/navegar (numa direção) × плавать (hábito).',
-  нести: 'Levar (a pé, numa direção) × носить (hábito).',
-  вести: 'Conduzir (numa direção) × водить (hábito).',
-  везти: 'Transportar (numa direção) × возить (hábito).',
-};
+const MOTION_NOTES: Record<string, string> = MOTION_NOTES_JSON as unknown as Record<string, string>;
 
 /** Nota de par aspectual/movimento para o cartão do verbo. */
 export function russianPairNote(lemma: string): string | null {
@@ -337,20 +194,8 @@ function fullTables(display: string, s: FullIrreg): MorphTable[] {
 }
 
 // 1ª conjugação: -ать/-ять/-еть; 2ª: -ить (+ exceções).
-const SECOND_EXC = [
-  'смотреть',
-  'видеть',
-  'ненавидеть',
-  'обидеть',
-  'терпеть',
-  'вертеть',
-  'зависеть',
-  'дышать',
-  'слышать',
-  'держать',
-  'гнать',
-];
-const FIRST_EXC = ['брить', 'стелить'];
+const SECOND_EXC = SECOND_EXC_JSON as unknown as string[];
+const FIRST_EXC = FIRST_EXC_JSON as unknown as string[];
 
 function conjOf(inf: string): 1 | 2 {
   if (FIRST_EXC.includes(inf)) return 1;
@@ -593,56 +438,7 @@ function adjectiveTables(word: string): MorphTable[] {
 }
 
 // ERR-121/131/139: substantivos de declinação irregular.
-const RU_IRREG_NOUNS: Record<string, { sg: string[]; pl: string[]; note: string; gloss?: string }> = {
-  небо: {
-    sg: ['небо', 'неба', 'небу', 'небо', 'небом', 'небе'],
-    pl: ['небеса', 'небес', 'небесам', 'небеса', 'небесами', 'небесах'],
-    note: 'Plural com tema небес- (небеса, небес).',
-    gloss: 'céu',
-  },
-  имя: {
-    sg: ['имя', 'имени', 'имени', 'имя', 'именем', 'имени'],
-    pl: ['имена', 'имён', 'именам', 'имена', 'именами', 'именах'],
-    note: 'Neutro em -мя (tema имен-): имени, именем, имена.',
-    gloss: 'nome',
-  },
-  ребёнок: {
-    sg: ['ребёнок', 'ребёнка', 'ребёнку', 'ребёнка', 'ребёнком', 'ребёнке'],
-    pl: ['дети', 'детей', 'детям', 'детей', 'детьми', 'детях'],
-    note: 'Plural supletivo: ребёнок → дети (детей, детьми).',
-    gloss: 'criança; filhos (pl.)',
-  },
-  брат: {
-    sg: ['брат', 'брата', 'брату', 'брата', 'братом', 'брате'],
-    pl: ['братья', 'братьев', 'братьям', 'братьев', 'братьями', 'братьях'],
-    note: 'Masculino animado; plural coletivo em -ья (братья, братьев).',
-    gloss: 'irmão',
-  },
-  мать: {
-    sg: ['мать', 'матери', 'матери', 'мать', 'матерью', 'матери'],
-    pl: ['матери', 'матерей', 'матерям', 'матерей', 'матерями', 'матерях'],
-    note: 'Feminino em -ь com tema матер- (матери, матерью).',
-    gloss: 'mãe',
-  },
-  дочь: {
-    sg: ['дочь', 'дочери', 'дочери', 'дочь', 'дочерью', 'дочери'],
-    pl: ['дочери', 'дочерей', 'дочерям', 'дочерей', 'дочерьми', 'дочерях'],
-    note: 'Feminino em -ь com tema дочер-.',
-    gloss: 'filha',
-  },
-  тьма: {
-    sg: ['тьма', 'тьмы', 'тьме', 'тьму', 'тьмой (тьмою)', 'тьме'],
-    pl: ['тьмы', 'тем', 'тьмам', 'тьмы', 'тьмами', 'тьмах'],
-    note: 'Feminino -а: acusativo тьму.',
-    gloss: 'trevas',
-  },
-  сын: {
-    sg: ['сын', 'сына', 'сыну', 'сына', 'сыном', 'сыне'],
-    pl: ['сыновья', 'сыновей', 'сыновьям', 'сыновей', 'сыновьями', 'сыновьях'],
-    note: 'Plural сыновья (сыновей).',
-    gloss: 'filho',
-  },
-};
+const RU_IRREG_NOUNS: Record<string, { sg: string[]; pl: string[]; note: string; gloss?: string }> = RU_IRREG_NOUNS_JSON as unknown as Record<string, { sg: string[]; pl: string[]; note: string; gloss?: string }>;
 const RU_IRREG_NOUN_OF: Record<string, string> = Object.fromEntries(
   Object.entries(RU_IRREG_NOUNS).flatMap(([lemma, s]) =>
     [...s.sg, ...s.pl].flatMap((f) => f.split(/\s*\(|\)/)[0].trim()).filter(Boolean).map((f) => [f, lemma]),
@@ -660,7 +456,7 @@ function ruFullFormIndex(): Record<string, string> {
   ruFullIdx = idx;
   return idx;
 }
-const RU_SHORT_ADJ = new Set(['блаженный', 'праведный', 'благословенный', 'нищий', 'достойный', 'верный', 'должный', 'смиренный', 'чистый']);
+const RU_SHORT_ADJ = new Set<string>(RU_SHORT_ADJ_JSON);
 
 export function analyzeRussianWord(input: string, opts?: { posHint?: string | null }): RussianAnalysis | null {
   const word = input.trim().toLowerCase();

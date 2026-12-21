@@ -1,0 +1,15 @@
+{
+  "believe": { "pt": "in (believe in)", "en": "in" },
+  "hear": { "pt": "transitivo direto", "en": "direct transitive" },
+  "see": { "pt": "transitivo direto", "en": "direct transitive" },
+  "say": { "pt": "to (say to someone)", "en": "to" },
+  "give": { "pt": "to (give sth to so)", "en": "to" },
+  "go": { "pt": "to", "en": "to" },
+  "listen": { "pt": "to (listen to)", "en": "to" },
+  "wait": { "pt": "for (wait for)", "en": "for" },
+  "depend": { "pt": "on / upon", "en": "on / upon" },
+  "make": { "pt": "+ objeto", "en": "+ object" },
+  "know": { "pt": "+ objeto", "en": "+ object" },
+  "want": { "pt": "+ to-infinitivo", "en": "+ to-infinitive" },
+  "speak": { "pt": "to / with", "en": "to / with" }
+}

@@ -1,0 +1,285 @@
+{
+  "facio": {
+    "label": "fazer",
+    "tables": [
+      {
+        "caption": "Presente — facio",
+        "head": ["pessoa", "forma"],
+        "rows": [["eu", "facio"], ["tu", "facis"], ["ele", "facit"], ["nós", "facimus"], ["vós", "facitis"], ["eles", "faciunt"]],
+        "section": "Indicativo · infectum (presente)"
+      },
+      {
+        "caption": "Perfeito — facio",
+        "head": ["pessoa", "forma"],
+        "rows": [["eu", "feci"], ["tu", "fecisti"], ["ele", "fecit"], ["nós", "fecimus"], ["vós", "fecistis"], ["eles", "fecerunt"]],
+        "section": "Indicativo · infectum (presente)"
+      }
+    ],
+    "notes": ["facio, facere, feci, factum — verbo irregular da 3ª conjugação."]
+  },
+  "esse": {
+    "label": "ser, estar",
+    "tables": [
+      {
+        "caption": "Presente — esse",
+        "head": ["pessoa", "forma"],
+        "rows": [["eu", "sum"], ["tu", "es"], ["ele", "est"], ["nós", "sumus"], ["vós", "estis"], ["eles", "sunt"]],
+        "section": "Indicativo · infectum (presente)"
+      },
+      {
+        "caption": "Imperfeito · futuro — esse",
+        "head": ["tempo", "eu", "tu", "ele", "nós", "vós", "eles"],
+        "rows": [
+          ["imperfeito", "eram", "eras", "erat", "eramus", "eratis", "erant"],
+          ["futuro", "ero", "eris", "erit", "erimus", "eritis", "erunt"]
+        ],
+        "section": "Indicativo · infectum (presente)"
+      },
+      {
+        "caption": "Perfeito (fui) — esse",
+        "head": ["pessoa", "forma"],
+        "rows": [["eu", "fui"], ["tu", "fuisti"], ["ele", "fuit"], ["nós", "fuimus"], ["vós", "fuistis"], ["eles", "fuerunt"]],
+        "section": "Indicativo · perfectum (passado)"
+      },
+      {
+        "caption": "Subjuntivo — esse",
+        "head": ["modo", "eu", "tu", "ele", "nós", "vós", "eles"],
+        "rows": [
+          ["presente", "sim", "sis", "sit", "simus", "sitis", "sint"],
+          ["imperfeito", "essem", "esses", "esset", "essemus", "essetis", "essent"]
+        ],
+        "section": "Subjuntivo"
+      },
+      {
+        "caption": "Imperativo · infinitivos · particípio — esse",
+        "head": ["categoria", "forma", "nota"],
+        "rows": [
+          ["imperativo", "es / este", "“sê!”"],
+          ["inf. presente", "esse", ""],
+          ["inf. perfeito", "fuisse", ""],
+          ["inf. futuro", "futurus esse / fore", ""],
+          ["part. futuro", "futurus", "“que há de ser”"]
+        ],
+        "section": "Imperativo · formas nominais"
+      }
+    ],
+    "notes": []
+  },
+  "posse": {
+    "label": "poder",
+    "tables": [
+      {
+        "caption": "Presente — posse",
+        "head": ["pessoa", "forma"],
+        "rows": [["eu", "possum"], ["tu", "potes"], ["ele", "potest"], ["nós", "possumus"], ["vós", "potestis"], ["eles", "possunt"]],
+        "note": "pot- + esse (o -t- assimila antes de s: possum).",
+        "section": "Indicativo · infectum (presente)"
+      },
+      {
+        "caption": "Imperfeito · futuro — posse",
+        "head": ["tempo", "eu", "ele", "eles"],
+        "rows": [["imperfeito", "poteram", "poterat", "poterant"], ["futuro", "potero", "poterit", "poterunt"]],
+        "section": "Indicativo · infectum (presente)"
+      },
+      {
+        "caption": "Perfeito · subjuntivo — posse",
+        "head": ["categoria", "forma", "nota"],
+        "rows": [["perfeito", "potui", ""], ["subj. presente", "possim", ""], ["subj. imperfeito", "possem", ""]],
+        "section": "Indicativo · perfectum (passado)"
+      }
+    ],
+    "notes": ["Rege infinitivo (possum facere “posso fazer”)."]
+  },
+  "velle": {
+    "label": "querer",
+    "tables": [
+      {
+        "caption": "Presente — velle",
+        "head": ["pessoa", "forma"],
+        "rows": [["eu", "volo"], ["tu", "vis"], ["ele", "vult"], ["nós", "volumus"], ["vós", "vultis"], ["eles", "volunt"]],
+        "section": "Indicativo · infectum (presente)"
+      },
+      {
+        "caption": "Imperfeito · futuro · perfeito — velle",
+        "head": ["tempo", "eu", "ele", "eles"],
+        "rows": [
+          ["imperfeito", "volebam", "volebat", "volebant"],
+          ["futuro", "volam", "volet", "volent"],
+          ["perfeito", "volui", "voluit", "voluerunt"]
+        ],
+        "section": "Indicativo · perfectum (passado)"
+      },
+      {
+        "caption": "Subjuntivo — velle",
+        "head": ["modo", "eu", "ele", "eles"],
+        "rows": [["presente", "velim", "velit", "velint"], ["imperfeito", "vellem", "vellet", "vellent"]],
+        "section": "Subjuntivo"
+      }
+    ],
+    "notes": []
+  },
+  "ferre": {
+    "label": "levar, trazer, suportar",
+    "tables": [
+      {
+        "caption": "Presente — ferre",
+        "head": ["pessoa", "ativo", "passivo"],
+        "rows": [
+          ["eu", "fero", "feror"],
+          ["tu", "fers", "ferris"],
+          ["ele", "fert", "fertur"],
+          ["nós", "ferimus", "ferimur"],
+          ["vós", "fertis", "ferimini"],
+          ["eles", "ferunt", "feruntur"]
+        ],
+        "section": "Indicativo · infectum (presente)"
+      },
+      {
+        "caption": "Imperfeito · futuro — ferre",
+        "head": ["tempo", "eu", "ele", "eles"],
+        "rows": [["imperfeito", "ferebam", "ferebat", "ferebant"], ["futuro", "feram", "feret", "ferent"]],
+        "section": "Indicativo · infectum (presente)"
+      },
+      {
+        "caption": "Perfeito (tuli, latus) — ferre",
+        "head": ["pessoa", "ativo", "passivo"],
+        "rows": [
+          ["eu", "tuli", "latus sum"],
+          ["tu", "tulisti", "latus es"],
+          ["ele", "tulit", "latus est"],
+          ["nós", "tulimus", "lati sumus"],
+          ["vós", "tulistis", "lati estis"],
+          ["eles", "tulerunt", "lati sunt"]
+        ],
+        "section": "Indicativo · perfectum (passado)"
+      },
+      {
+        "caption": "Subjuntivo · imperativo — ferre",
+        "head": ["categoria", "forma", "nota"],
+        "rows": [
+          ["subj. presente", "feram", ""],
+          ["subj. imperfeito", "ferrem", ""],
+          ["imperativo", "fer / ferte", "sem -e-!"],
+          ["infinitivo", "ferre", ""]
+        ],
+        "section": "Subjuntivo"
+      }
+    ],
+    "notes": []
+  },
+  "ire": {
+    "label": "ir",
+    "tables": [
+      {
+        "caption": "Presente — ire",
+        "head": ["pessoa", "forma"],
+        "rows": [["eu", "eo"], ["tu", "is"], ["ele", "it"], ["nós", "imus"], ["vós", "itis"], ["eles", "eunt"]],
+        "section": "Indicativo · infectum (presente)"
+      },
+      {
+        "caption": "Imperfeito · futuro · perfeito — ire",
+        "head": ["tempo", "eu", "ele", "eles"],
+        "rows": [["imperfeito", "ibam", "ibat", "ibant"], ["futuro", "ibo", "ibit", "ibunt"], ["perfeito", "ii/ivi", "iit", "ierunt"]],
+        "section": "Indicativo · perfectum (passado)"
+      },
+      {
+        "caption": "Subjuntivo · imperativo — ire",
+        "head": ["categoria", "forma", "nota"],
+        "rows": [["subj. presente", "eam", ""], ["subj. imperfeito", "irem", ""], ["imperativo", "i / ite", ""], ["part. futuro", "iturus", ""]],
+        "section": "Subjuntivo"
+      }
+    ],
+    "notes": []
+  },
+  "dare": {
+    "label": "dar",
+    "tables": [
+      {
+        "caption": "Presente · imperfeito · futuro — dare",
+        "head": ["tempo", "eu", "tu", "ele", "nós", "vós", "eles"],
+        "rows": [
+          ["presente", "do", "das", "dat", "damus", "datis", "dant"],
+          ["imperfeito", "dabam", "dabas", "dabat", "dabamus", "dabatis", "dabant"],
+          ["futuro", "dabo", "dabis", "dabit", "dabimus", "dabitis", "dabunt"]
+        ],
+        "note": "1ª conjugação de tema curto (dă-): presente sem -a- (das, dat).",
+        "section": "Indicativo · infectum (presente)"
+      },
+      {
+        "caption": "Perfeito (dedi) · subjuntivo — dare",
+        "head": ["categoria", "forma", "nota"],
+        "rows": [
+          ["perfeito", "dedi, dedisti…", "reduplicação"],
+          ["subj. presente", "dem, des…", ""],
+          ["subj. imperfeito", "darem…", ""],
+          ["imperativo", "da / date", ""],
+          ["particípio", "datus", ""]
+        ],
+        "section": "Indicativo · perfectum (passado)"
+      }
+    ],
+    "notes": []
+  },
+  "nolle": {
+    "label": "não querer",
+    "tables": [
+      {
+        "caption": "Presente · perfeito — nolle",
+        "head": ["tempo", "eu", "tu", "ele", "nós", "vós", "eles"],
+        "rows": [
+          ["presente", "nolo", "non vis", "non vult", "nolumus", "non vultis", "nolunt"],
+          ["perfeito", "nolui", "noluisti", "noluit", "noluimus", "noluistis", "noluerunt"]
+        ],
+        "note": "ne- + velle.",
+        "section": "Indicativo · infectum (presente)"
+      }
+    ],
+    "notes": []
+  },
+  "malle": {
+    "label": "preferir",
+    "tables": [
+      {
+        "caption": "Presente · perfeito — malle",
+        "head": ["tempo", "eu", "tu", "ele", "nós", "vós", "eles"],
+        "rows": [
+          ["presente", "malo", "mavis", "mavult", "malumus", "mavultis", "malunt"],
+          ["perfeito", "malui", "maluisti", "maluit", "maluimus", "maluistis", "maluerunt"]
+        ],
+        "note": "magis + velle.",
+        "section": "Indicativo · infectum (presente)"
+      }
+    ],
+    "notes": []
+  },
+  "fieri": {
+    "label": "tornar-se, ser feito (passiva de facere)",
+    "tables": [
+      {
+        "caption": "Presente · imperfeito · futuro — fieri",
+        "head": ["tempo", "eu", "tu", "ele", "nós", "vós", "eles"],
+        "rows": [
+          ["presente", "fio", "fis", "fit", "fimus", "fitis", "fiunt"],
+          ["imperfeito", "fiebam", "fiebas", "fiebat", "fiebamus", "fiebatis", "fiebant"],
+          ["futuro", "fiam", "fies", "fiet", "fiemus", "fietis", "fient"]
+        ],
+        "note": "Supre a passiva de facio no infectum.",
+        "section": "Indicativo · infectum (presente)"
+      },
+      {
+        "caption": "Perfeito (factus sum) — fieri",
+        "head": ["pessoa", "forma"],
+        "rows": [
+          ["eu", "factus sum"],
+          ["tu", "factus es"],
+          ["ele", "factus est"],
+          ["nós", "facti sumus"],
+          ["vós", "facti estis"],
+          ["eles", "facti sunt"]
+        ],
+        "section": "Indicativo · perfectum (passado)"
+      }
+    ],
+    "notes": []
+  }
+}

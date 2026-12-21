@@ -1,0 +1,92 @@
+{
+  "tener": { "presStem": "tien", "pretStem": "tuv", "futStem": "tendr", "part": "tenido", "gerund": "teniendo" },
+  "venir": { "presStem": "vien", "pretStem": "vin", "futStem": "vendr", "part": "venido", "gerund": "viniendo" },
+  "poner": {
+    "presStem": "pon",
+    "pretStem": "pus",
+    "futStem": "pondr",
+    "part": "puesto",
+    "gerund": "poniendo",
+    "subjPres": ["ponga", "pongas", "ponga", "pongamos", "pongáis", "pongan"]
+  },
+  "salir": {
+    "presStem": "sal",
+    "pretStem": "sal",
+    "futStem": "saldr",
+    "part": "salido",
+    "gerund": "saliendo",
+    "subjPres": ["salga", "salgas", "salga", "salgamos", "salgáis", "salgan"]
+  },
+  "hacer": {
+    "presStem": "hac",
+    "pretStem": "hic",
+    "futStem": "har",
+    "part": "hecho",
+    "gerund": "haciendo",
+    "subjPres": ["haga", "hagas", "haga", "hagamos", "hagáis", "hagan"]
+  },
+  "decir": {
+    "presStem": "dic",
+    "pretStem": "dij",
+    "futStem": "dir",
+    "part": "dicho",
+    "gerund": "diciendo",
+    "subjPres": ["diga", "digas", "diga", "digamos", "digáis", "digan"]
+  },
+  "saber": {
+    "presStem": "sab",
+    "pretStem": "sup",
+    "futStem": "sabr",
+    "part": "sabido",
+    "gerund": "sabiendo",
+    "subjPres": ["sepa", "sepas", "sepa", "sepamos", "sepáis", "sepan"]
+  },
+  "poder": { "presStem": "pued", "pretStem": "pud", "futStem": "podr", "part": "podido", "gerund": "pudiendo" },
+  "querer": { "presStem": "quier", "pretStem": "quis", "futStem": "querr", "part": "querido", "gerund": "queriendo" },
+  "andar": { "presStem": "and", "pretStem": "anduv", "futStem": "andar", "part": "andado", "gerund": "andando" },
+  "estar": { "presStem": "est", "pretStem": "estuv", "futStem": "estar", "part": "estado", "gerund": "estando" },
+  "dar": { "presStem": "d", "pretStem": "di", "futStem": "dar", "part": "dado", "gerund": "dando" },
+  "oír": { "presStem": "oy", "pretStem": "oy", "futStem": "oír", "part": "oído", "gerund": "oyendo" },
+  "traer": {
+    "presStem": "tra",
+    "pretStem": "traj",
+    "futStem": "traer",
+    "part": "traído",
+    "gerund": "trayendo",
+    "subjPres": ["traiga", "traigas", "traiga", "traigamos", "traigáis", "traigan"]
+  },
+  "caer": {
+    "presStem": "ca",
+    "pretStem": "cay",
+    "futStem": "caer",
+    "part": "caído",
+    "gerund": "cayendo",
+    "subjPres": ["caiga", "caigas", "caiga", "caigamos", "caigáis", "caigan"]
+  },
+  "huir": {
+    "presStem": "huy",
+    "pretStem": "huy",
+    "futStem": "huir",
+    "part": "huido",
+    "gerund": "huyendo",
+    "subjPres": ["huya", "huyas", "huya", "huyamos", "huyáis", "huyan"]
+  },
+  "prevalecer": { "presStem": "prevalec", "pretStem": "prevalec", "futStem": "prevalecer", "part": "prevalecido", "gerund": "prevaleciendo" },
+  "resplandecer": { "presStem": "resplandec", "pretStem": "resplandec", "futStem": "resplandecer", "part": "resplandecido", "gerund": "resplandeciendo" },
+  "convertir": {
+    "presStem": "conviert",
+    "pretStem": "convirt",
+    "futStem": "convertir",
+    "part": "convertido",
+    "gerund": "convirtiendo",
+    "subjPres": ["convierta", "conviertas", "convierta", "convirtamos", "convirtáis", "conviertan"]
+  },
+  "vencer": { "presStem": "venc", "pretStem": "venc", "futStem": "vencer", "part": "vencido", "gerund": "venciendo" },
+  "nacer": { "presStem": "nac", "pretStem": "nac", "futStem": "nacer", "part": "nacido", "gerund": "naciendo" },
+  "conocer": { "presStem": "conoc", "pretStem": "conoc", "futStem": "conocer", "part": "conocido", "gerund": "conociendo" },
+  "agradecer": { "presStem": "agradec", "pretStem": "agradec", "futStem": "agradecer", "part": "agradecido", "gerund": "agradeciendo" },
+  "merecer": { "presStem": "merec", "pretStem": "merec", "futStem": "merecer", "part": "merecido", "gerund": "mereciendo" },
+  "ofrecer": { "presStem": "ofrec", "pretStem": "ofrec", "futStem": "ofrecer", "part": "ofrecido", "gerund": "ofreciendo" },
+  "parecer": { "presStem": "parec", "pretStem": "parec", "futStem": "parecer", "part": "parecido", "gerund": "pareciendo" },
+  "obedecer": { "presStem": "obedec", "pretStem": "obedec", "futStem": "obedecer", "part": "obedecido", "gerund": "obedeciendo" }
+}
