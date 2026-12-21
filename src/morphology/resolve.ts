@@ -1098,9 +1098,9 @@ export const POS_CORRECTIONS: Record<string, string> = {
   'ru/слышанному': 'VERB',
   'ru/угодно': 'ADJ',
   'ru/умален': 'VERB',
-  'fr/d’adoption': 'ADP',
-  'fr/l’attendons': 'PRON',
-  'fr/l’espérer': 'PRON',
+  'fr/d\'adoption': 'ADP',
+  'fr/l\'attendons': 'PRON',
+  'fr/l\'espérer': 'PRON',
 };
 
 /** Chave exata em NFC, com apóstrofos tipográficos unificados — sem remover

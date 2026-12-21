@@ -86,7 +86,8 @@ for (const file of files.sort()) {
     if (f.op === 'pos') {
       const tag = String(f.pos ?? '').toUpperCase();
       if (!UD.has(tag)) { erros.push(`${lote.lang}/${word}: POS inválido "${f.pos}"`); continue; }
-      posAplicar.set(`${lote.lang}/${word.toLowerCase()}`, tag);
+      // Mesma chave que correctedPos() procura: NFC + apóstrofo reto.
+      posAplicar.set(`${lote.lang}/${word.toLowerCase().replace(/[\u2018\u2019\u02BC]/g, "'")}`, tag);
     } else if (f.op === 'lemma') {
       const lemma = String(f.lemma ?? '').normalize('NFC').trim();
       if (!lemma) { erros.push(`${lote.lang}/${word}: lemma vazio`); continue; }
