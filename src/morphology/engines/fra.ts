@@ -5,6 +5,8 @@
 // dire, pouvoir...). Substantivo: gênero + plural. Adjetivo: flexão + grau.
 // Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
+import FR_COMPOUND_JSON from '../../../tabelas/fr/verbos-compostos.json';
+import { tabelasDoComposto } from './compostos';
 import FRENCH_KIND_LABEL_JSON from '../../../tabelas/fr/rotulos.json';
 import FULL_JSON from '../../../tabelas/fr/verbos-irregulares.json';
 import STEM_JSON from '../../../tabelas/fr/verbos-radicais.json';
@@ -85,6 +87,9 @@ interface StemSpec {
 }
 // Tema do imperfeito/subjuntivo deriva do 1pl do presente; aqui vai direto.
 const STEM: Record<string, StemSpec> = STEM_JSON as unknown as Record<string, StemSpec>;
+
+// Verbo composto -> verbo-base (devenir -> venir).
+const COMPOUND: Record<string, string> = FR_COMPOUND_JSON as unknown as Record<string, string>;
 
 // GRAM-74: verbos em -uire (produire, conduire, construire…) conjugavam como
 // -re regular (produi, produions). Tema em -uis- no plural, imperfeito,
@@ -229,6 +234,11 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
       strong = `${m2[1]}è${m2[2]}`;
     }
   }
+  // -oyer/-uyer: y -> i antes de e mudo (nettoie, appuiera).
+  if (conj === 'er' && /[ou]y$/.test(stem)) {
+    strong = `${stem.slice(0, -1)}i`;
+    futOverride = `${strong}er`;
+  }
   if (conj === 'er') {
     pres = [strong + 'e', strong + 'es', strong + 'e', stem + 'ons', stem + 'ez', strong + 'ent'];
     part = stem + 'é';
@@ -259,6 +269,12 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
   const futStem = futOverride ?? (conj === 're' ? display.slice(0, -1) : display);
   const fut = ['ai', 'as', 'a', 'ons', 'ez', 'ont'].map((en) => futStem + en);
   const cond = IMP_END.map((en) => futStem + en);
+  // -cer/-ger: ç/ge antes de a, o (plaçons, mangeait).
+  if (conj === 'er' && /[cg]$/.test(stem)) {
+    const soft = stem.endsWith('c') ? `${stem.slice(0, -1)}ç` : `${stem}e`;
+    for (const arr of [pres, imp, pret])
+      arr.splice(0, arr.length, ...arr.map((f) => (f.startsWith(stem) && /^[aâo]/.test(f.slice(stem.length)) ? soft + f.slice(stem.length) : f)));
+  }
   const subjStem = pres[5].slice(0, -3);
   const subj = ['e', 'es', 'e', 'ions', 'iez', 'ent'].map(
     (en, i) => (i === 3 || i === 4 ? impStem : subjStem) + en,
@@ -276,7 +292,7 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
       [
         ['imperativo', `${conj === 'er' ? pres[0].replace(/s$/, '') : pres[0]} / ${pres[3]} / ${pres[4]}`],
         ['infinitivo', display],
-        ['gerúndio', `en ${impStem}ant`],
+        ['gerúndio', `en ${imp[0].slice(0, -3)}ant`],
         ['particípio', part],
       ],
       'Perfeitos com avoir/être + particípio.',
@@ -556,9 +572,24 @@ export function analyzeFrenchWord(input: string): FrenchAnalysis | null {
       notes: ['Substantivo comum — exceção nominal para evitar classificação verbal incorreta.', ...n.notes],
     };
   }
-  const m = word.match(/^(.*?)(er|ir|re)$/);
+  const comp = COMPOUND[word];
+  if (comp) {
+    const b = analyzeFrenchWord(comp);
+    const auxC = frenchAuxNote(word);
+    if (b) {
+      return {
+        ...b,
+        lemma: word,
+        stem: word.slice(0, -2),
+        tables: tabelasDoComposto(b.tables, comp, word),
+        notes: [`Conjuga como ${comp}.`, ...(auxC ? [auxC] : [])],
+      };
+    }
+  }
+  const m = word.match(/^(.*?)(er|ir|ïr|re)$/);
   if (m && m[1].length >= 1) {
-    const [, stem, conj] = m;
+    const [, stem] = m;
+    const conj = m[2] === 'ïr' ? 'ir' : m[2];
     const spec = STEM[word];
     const aux = frenchAuxNote(word);
     if (spec) {
@@ -638,7 +669,7 @@ export function decliticizeFr(form: string): string[] {
   return [...new Set(out)];
 }
 
-const frenchIdx = lazyLemmaIndex([...Object.keys(FULL), ...Object.keys(STEM)], (l) =>
+const frenchIdx = lazyLemmaIndex([...Object.keys(FULL), ...Object.keys(STEM), ...Object.keys(COMPOUND)], (l) =>
   analyzeFrenchWord(l),
 );
 export const frenchLemmaIndex = frenchIdx;
@@ -649,7 +680,7 @@ export function frenchLemmaOfForm(form: string): string[] {
   const surfaces = decliticizeFr(form);
   return lemmaOfForm(frenchIdx(), analyzeFrenchWord, isFrVerb, surfaces, (s) => {
     // Infinitivos irregulares conhecidos (être, faire, dire...) nunca viram *êtrer.
-    if (FULL[s] || STEM[s]) return [];
+    if (FULL[s] || STEM[s] || COMPOUND[s]) return [];
     // donne → donner (imperativo sem o -r final). Sem pronomes no restore:
     // 'moi'+r inventaria 'moir' e o particípio 'moi' validaria a invenção.
     // Sem a forma hifenizada: o imperativo 'donne-moi' validaria 'donne-moir'.

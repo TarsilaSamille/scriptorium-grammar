@@ -38,6 +38,8 @@ export function computeStemChangePair(infinitive: string, kind: EsStemChangeKind
     return [replaceLastChar(stem, 'e', 'ie'), replaceLastChar(stem, 'e', 'i')];
   }
   if (kind === 'o>ue') {
+    // degollar, avergonzar: g antes de ue leva trema (degüello).
+    if (/go[^aeiou]+$/.test(stem)) return [stem.replace(/go([^aeiou]+)$/, 'güe$1'), stem];
     return [replaceLastChar(stem, 'o', 'ue'), stem];
   }
   if (kind === 'o>ue/u') {

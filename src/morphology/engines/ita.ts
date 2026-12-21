@@ -125,8 +125,9 @@ function stemTables(display: string, spec: StemSpec): MorphTable[] {
   // ERR-137: passato remoto forte só em 1sg/3sg/3pl (misi, mise, misero);
   // 2sg/1pl/2pl e o congiuntivo imperfetto usam o tema do infinitivo
   // (mettesti, mettemmo, mettessi — nunca misesti/misessi).
-  const conjV = /ire$/.test(display) ? 'i' : /are$/.test(display) ? 'a' : 'e';
-  const weak = display.slice(0, -3);
+  // O tema fraco vem do imperfeito: bevev- -> bevesti, ponev- -> ponesti, benedicev- -> benedicesti.
+  const conjV = spec.impStem.slice(-2, -1);
+  const weak = spec.impStem.slice(0, -2);
   const pret =
     spec.pretStem === weak
       ? conjV === 'i'
@@ -274,7 +275,7 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
       [
         ['imperativo', `${conj === 'are' ? pres[2] : pres[1]} / ${pres[4]}`], // 2ª sg do -are = 3ª sg do presente (prega, não *pregha)
         ['infinito', display],
-        ['gerundio', stem + 'ando'],
+        ['gerundio', stem + (conj === 'are' ? 'ando' : 'endo')],
         ['participio', part],
       ],
       'Perfeitos com avere/essere + particípio.',
@@ -545,13 +546,15 @@ export function analyzeItalianWord(input: string): ItalianAnalysis | null {
       notes: ['Substantivo comum — exceção nominal para evitar classificação verbal incorreta.', ...n.notes],
     };
   }
-  const m = word.match(/^(.*?)(are|ere|ire)$/);
-  if (m && m[1].length >= 1) {
+  const m = word.match(/^(.*?)(are|ere|ire|rre)$/);
+  if (m && m[1].length >= 1 && (m[2] !== 'rre' || Object.keys(STEM).some((k) => word.endsWith(k)))) {
     const [, stem, conj] = m;
     // Compostos com prefixo herdam o paradigma do verbo-base (intraprendere → prendere)
     const directSpec = STEM[word];
-    const compoundBase = !directSpec
-      ? Object.keys(STEM).find((k) => word.endsWith(k) && word.length > k.length + 1)
+    const compoundBase = !directSpec && !ISC_VERBS.includes(word)
+      ? Object.keys(STEM)
+          .filter((k) => word.endsWith(k) && word.length > k.length)
+          .sort((a, b) => b.length - a.length)[0]
       : undefined;
     const spec = directSpec ?? (compoundBase ? STEM[compoundBase] : undefined);
     if (spec) {

@@ -5,6 +5,13 @@
 // Substantivo: 5 declinações (com genitivo opcional p/ a 3ª) + adjetivo.
 // Mesma interface MorphTable[] dos módulos grego/hebraico/alemão.
 // Fonte de referência/enriquecimento ao vivo: Wiktionary (sem chave).
+import LA_1SG_JSON from '../../../tabelas/la/verbos-primeira-pessoa.json';
+import LA_COMPOUND_JSON from '../../../tabelas/la/verbos-compostos.json';
+import DEP_PART_JSON from '../../../tabelas/la/depoentes-participio.json';
+import PERF_SUFIXO_JSON from '../../../tabelas/la/verbos-perfeito-compostos.json';
+import { tabelasDoComposto } from './compostos';
+import LA_CONJ2_JSON from '../../../tabelas/la/segunda-conjugacao.json';
+import LA_IO_JSON from '../../../tabelas/la/verbos-io.json';
 import LATIN_KIND_LABEL_JSON from '../../../tabelas/la/rotulos.json';
 import LA_GLOSS_JSON from '../../../tabelas/la/glosas-motor.json';
 import PERFECT_STEM_JSON from '../../../tabelas/la/verbos-perfeito.json';
@@ -74,18 +81,41 @@ const SEC_PERF = 'Indicativo · perfectum (passado)';
 
 type Conj = 'c1' | 'c2' | 'c3' | 'c4' | 'c3io';
 
+const CONJ2 = new Set<string>(LA_CONJ2_JSON);
+/** 3ª mista (capio, capere). */
+const IO3 = new Set<string>(LA_IO_JSON);
+
+/** 1ª pessoa, como o dicionário cita o verbo (mitto, loquor) → infinitivo. */
+const LA_1SG: Record<string, string> = LA_1SG_JSON;
+const LA_INFINITIVOS = new Set(Object.values(LA_1SG));
+const LA_DEPOENTES = new Set(Object.keys(LA_1SG).filter((k) => k.endsWith('or')).map((k) => LA_1SG[k]));
+const DEP_PART: Record<string, string> = DEP_PART_JSON;
+const LA_COMPOUND: Record<string, { base: string; perfeito?: string; participio?: string }> = LA_COMPOUND_JSON;
+const PERF_SUFIXO: Record<string, string[]> = PERF_SUFIXO_JSON;
+/** 1ª pessoa que também é dativo/ablativo de nome: só é verbo quando a frase diz. */
+const LA_1SG_OU_NOME = /^(servo|muro|medio|dono|regno|somnio|sacro|loco|numero|solido|foedo|acervo)$/;
+const LA_PREFIXO =
+  /^(|a|ab|abs|ac|ad|af|ag|al|am|an|ap|ar|as|at|bene|circum|co|col|com|con|cor|contra|de|di|dif|dir|dis|e|ef|ex|exs|il|im|in|inter|intro|ir|male|ob|oc|of|op|per|prae|praeter|pro|re|red|retro|satis|sub|subinter|suc|suf|sug|sum|sup|super|sur|sus|trans)$/;
+
+/** Perfeito e particípio do verbo-base, para compostos: re + mittere → remis-, remissus. */
+function principaisDoComposto(inf: string): { perf: string; part?: string } | null {
+  for (let i = 0; i < inf.length - 4; i++) {
+    const p = PERF_SUFIXO[inf.slice(i)];
+    if (!p) continue;
+    const pre = inf.slice(0, i);
+    if (!LA_PREFIXO.test(pre) && inf.length - i < 7) return null;
+    return { perf: pre + p[0], part: p[1] && pre + p[1] };
+  }
+  return null;
+}
+
 function detectConj(inf: string): Conj | null {
   if (inf.endsWith('are')) return 'c1';
   if (inf.endsWith('ire')) return 'c4';
   if (inf.endsWith('ere')) {
-    // -ēre (2ª) vs -ere (3ª): lista de temas típicos da 2ª
-    const stem = inf.slice(0, -3);
-    if (
-      /^(hab|mon|vid|tim|deb|man|ten|sed|iub|doc|tac|val|luc|aug|cens|mer|del|terr|respond|plac|noc|pav|car|eg|dol|flor|frond|iac|lat|ols|ol|putr|sord|stup|torp|trem|tumes|val)/.test(
-        stem,
-      )
-    )
-      return 'c2';
+    // -ēre (2ª) e -ere (3ª) têm a mesma grafia: a lista decide.
+    if (CONJ2.has(inf)) return 'c2';
+    if (IO3.has(inf)) return 'c3io';
     return 'c3';
   }
   return null;
@@ -209,6 +239,11 @@ function infectumTables(display: string, conj: Conj, stem: string): MorphTable[]
         `${stem}untur`,
       ];
   }
+  // facere e compostos em -facere: a passiva é fio (fit, fiunt).
+  if (display.endsWith('facere')) {
+    const pre = display.slice(0, -6);
+    presP = ['fio', 'fis', 'fit', 'fimus', 'fitis', 'fiunt'].map((f) => pre + f);
+  }
   const P = ['eu', 'tu', 'ele', 'nós', 'vós', 'eles'];
   return [
     table(
@@ -239,7 +274,11 @@ function infectumTables(display: string, conj: Conj, stem: string): MorphTable[]
 
 function perfectStemOf(inf: string, conj: Conj): { stem: string; certain: boolean } {
   if (PERFECT_STEM[inf]) return { stem: PERFECT_STEM[inf], certain: true };
+  const comp = principaisDoComposto(inf);
+  if (comp) return { stem: comp.perf, certain: true };
   const s = presStem(inf);
+  // Incoativos: evanescere → evanui.
+  if (s.endsWith('esc')) return { stem: `${s.slice(0, -3)}u`, certain: false };
   if (conj === 'c1') return { stem: `${s}av`, certain: false };
   if (conj === 'c2') return { stem: `${s}u`, certain: false };
   if (conj === 'c4') return { stem: `${s}iv`, certain: false };
@@ -259,13 +298,17 @@ const SPECIAL_PART2: Record<string, string> = SPECIAL_PART2_JSON as unknown as R
 
 function part2Of(inf: string, conj: Conj): { p: string; certain: boolean } {
   if (SPECIAL_PART2[inf]) return { p: SPECIAL_PART2[inf], certain: true };
+  const comp = principaisDoComposto(inf);
+  if (comp) return { p: comp.part ?? '—', certain: true };
   const s = presStem(inf);
+  if (s.endsWith('esc')) return { p: '—', certain: true };
   if (conj === 'c1') return { p: `${s}atus`, certain: true };
   if (conj === 'c4') return { p: `${s}itus`, certain: true };
   if (conj === 'c2') return { p: `${s}itus`, certain: false };
   if (/[ghc]$/.test(s)) return { p: `${s.slice(0, -1)}ctus`, certain: false };
-  if (/[pb]$/.test(s)) return { p: `${s}ptus`, certain: false };
-  if (s.endsWith('d')) return { p: `${s.slice(0, -1)}sus`, certain: false };
+  if (/[pb]$/.test(s)) return { p: `${s.slice(0, -1)}ptus`, certain: false };
+  if (/[dt]$/.test(s)) return { p: `${s.replace(/[dt]+$/, '')}sus`, certain: false };
+  if (s.endsWith('u')) return { p: `${s}tus`, certain: false };
   return { p: `${s}tus`, certain: false };
 }
 
@@ -283,7 +326,7 @@ function perfectumTables(
       P.map((p, i) => [
         p,
         [`${perf}i`, `${perf}isti`, `${perf}it`, `${perf}imus`, `${perf}istis`, `${perf}erunt`][i],
-        `${part2} ${['sum', 'es', 'est', 'sumus', 'estis', 'sunt'][i]}`,
+        part2 === '—' ? '—' : `${i > 2 ? part2.replace(/us$/, 'i') : part2} ${['sum', 'es', 'est', 'sumus', 'estis', 'sunt'][i]}`,
       ]),
       certain
         ? 'Passiva perfeita = particípio + esse (“foi amado”).'
@@ -317,6 +360,9 @@ function subjTables(display: string, conj: Conj, stem: string, inf: string): Mor
       `${stem}eatis`,
       `${stem}eant`,
     ];
+  else if (conj === 'c4' || conj === 'c3io')
+    // audiam, capiam: o -i- do tema fica.
+    pres = [`${stem}iam`, `${stem}ias`, `${stem}iat`, `${stem}iamus`, `${stem}iatis`, `${stem}iant`];
   else pres = [`${stem}am`, `${stem}as`, `${stem}at`, `${stem}amus`, `${stem}atis`, `${stem}ant`];
   const impf = [`${inf}m`, `${inf}s`, `${inf}t`, `${inf}mus`, `${inf}tis`, `${inf}nt`].map((f) =>
     f.replace(/re(m|s|t|mus|tis|nt)$/, 're$1'),
@@ -361,24 +407,26 @@ function nominalTables(
       ? `${stem}ate`
       : conj === 'c4'
         ? `${stem}ite`
-        : conj === 'c3io'
-          ? `${stem}ite`
+        : conj === 'c2'
+          ? `${stem}ete`
           : `${stem}ite`;
-  const presPart = conj === 'c1' ? `${stem}ans` : conj === 'c2' ? `${stem}ens` : `${stem}ens`;
+  const presPart = conj === 'c1' ? `${stem}ans` : conj === 'c4' || conj === 'c3io' ? `${stem}iens` : `${stem}ens`;
   const gerund =
     conj === 'c1'
       ? `${stem}andum`
       : conj === 'c2'
         ? `${stem}endum`
-        : conj === 'c3io'
+        : conj === 'c3io' || conj === 'c4'
           ? `${stem}iendum`
           : `${stem}endum`;
+  // Imperativos curtos: dic, duc, fac.
+  const impCurto = /(dic|duc)ere$/.test(inf) || /facere$/.test(inf) ? impSg.slice(0, -1) : impSg;
   return [
     table(
       `Imperativo — ${display}`,
       ['forma', 'sg', 'pl'],
       [
-        ['presente', impSg, impPl],
+        ['presente', impCurto, impPl],
         // ERR-139: futuro = -to (2ª/3ª sg), -tote / -nto (2ª/3ª pl): amato, amatote, amanto;
         // regito, regitote, regunto (nunca *statnto/*regitnto).
         [
@@ -397,12 +445,12 @@ function nominalTables(
       ['categoria', 'ativo', 'passivo'],
       [
         // Passivo da 3ª: tema + -ī (regi, capi), nunca *regeri.
-        ['inf. presente', inf, conj === 'c3' || conj === 'c3io' ? `${stem}i` : `${inf.replace(/re$/, 'ri')}`],
-        ['inf. perfeito', perf ? `${perf}isse` : `${presStem(inf)}isse`, `${part2} esse`],
+        ['inf. presente', inf, inf.endsWith('facere') ? inf.replace(/facere$/, 'fieri') : conj === 'c3' || conj === 'c3io' ? `${stem}i` : `${inf.replace(/re$/, 'ri')}`],
+        ['inf. perfeito', perf ? `${perf}isse` : `${presStem(inf)}isse`, part2 === '—' ? '—' : `${part2} esse`],
         [
           'inf. futuro',
-          `${part2.replace(/us$/, 'urus')} esse`,
-          `${part2.replace(/us$/, 'um')} iri`,
+          part2 === '—' ? '—' : `${part2.replace(/us$/, 'urus')} esse`,
+          part2 === '—' ? '—' : `${part2.replace(/us$/, 'um')} iri`,
         ],
         ['part. presente', presPart, '—'],
         ['part. perfeito', deponent ? part2 : '—', part2],
@@ -415,32 +463,38 @@ function nominalTables(
   ];
 }
 
-function deponentTables(display: string, stem: string, conj: Conj): MorphTable[] {
-  // stem sem -r do infinitivo: cona- (conari), vere- (vereri), parti- (partiri), pati- (pati)
+type ConjDep = Conj;
+
+/** Conjugação do depoente: -ari, -eri (2ª), -iri (4ª), -i (3ª; mista em mori, pati, -gredi). */
+function conjDepoente(inf: string): ConjDep {
+  if (inf.endsWith('ari')) return 'c1';
+  if (inf.endsWith('iri')) return 'c4';
+  if (inf.endsWith('eri') && !/(quer|gere)i$/.test(inf)) return 'c2';
+  return /(mori|pati|peti|gredi|gradi)$/.test(inf) ? 'c3io' : 'c3';
+}
+
+function deponentTables(display: string, conj: ConjDep): MorphTable[] {
+  const s = display.slice(0, conj === 'c3' || conj === 'c3io' ? -1 : -3); // loqu-, con-, ver-
   const P = ['eu', 'tu', 'ele', 'nós', 'vós', 'eles'];
-  const e = conj === 'c1' ? 'a' : conj === 'c4' ? 'i' : 'e';
-  void e;
-  const pres =
-    conj === 'c1'
-      ? [`${stem}or`, `${stem}aris`, `${stem}atur`, `${stem}amur`, `${stem}amini`, `${stem}antur`]
-      : conj === 'c4'
-        ? [
-            `${stem}or`,
-            `${stem}iris`,
-            `${stem}itur`,
-            `${stem}imur`,
-            `${stem}imini`,
-            `${stem}iuntur`,
-          ]
-        : [
-            `${stem}or`,
-            `${stem}eris`,
-            `${stem}etur`,
-            `${stem}emur`,
-            `${stem}emini`,
-            `${stem}entur`,
-          ];
-  const perf = conj === 'c1' ? `${stem}tus` : `${stem}s(s)us`;
+  const T = {
+    c1: { v: 'a', i: '', eu: 'or', eles: 'antur' },
+    c2: { v: 'e', i: 'e', eu: 'eor', eles: 'entur' },
+    c3: { v: 'i', i: '', eu: 'or', eles: 'untur' },
+    c3io: { v: 'i', i: 'i', eu: 'ior', eles: 'iuntur' },
+    c4: { v: 'i', i: 'i', eu: 'ior', eles: 'iuntur' },
+  }[conj];
+  const tu = conj === 'c3' || conj === 'c3io' ? 'eris' : `${T.v}ris`;
+  const pres = [T.eu, tu, `${T.v}tur`, `${T.v}mur`, `${T.v}mini`, T.eles].map((e) => s + e);
+  const imp = s + (conj === 'c1' ? 'a' : conj === 'c2' ? 'e' : `${T.i}e`);
+  const fut =
+    conj === 'c1' || conj === 'c2'
+      ? [`${s}${T.v}bor`, `${s}${T.v}bitur`, `${s}${T.v}buntur`]
+      : [`${s}${T.i}ar`, `${s}${T.i}etur`, `${s}${T.i}entur`];
+  const vs = conj === 'c1' ? 'e' : `${T.i}a`;
+  const part =
+    DEP_PART[display] ??
+    (conj === 'c1' ? `${s}atus` : conj === 'c4' ? `${s}itus` : null);
+  const nt = s + (conj === 'c1' ? 'an' : conj === 'c2' ? 'en' : `${T.i}en`);
   return [
     table(
       `Presente (sentido ativo) — ${display}`,
@@ -450,12 +504,25 @@ function deponentTables(display: string, stem: string, conj: Conj): MorphTable[]
       'Depoente',
     ),
     table(
+      `Imperfeito · futuro · subjuntivo — ${display}`,
+      ['tempo', 'eu', 'ele', 'eles'],
+      [
+        ['imperfeito', `${imp}bar`, `${imp}batur`, `${imp}bantur`],
+        ['futuro', ...fut],
+        ['subj. presente', `${s}${vs}r`, `${s}${vs}tur`, `${s}${vs}ntur`],
+      ],
+      undefined,
+      'Depoente',
+    ),
+    table(
       `Perfeito · particípios — ${display}`,
       ['categoria', 'forma', 'nota'],
       [
-        ['perfeito', `${perf} sum`, 'particípio + esse'],
-        ['part. presente', `${stem}ns`, 'ativo em sentido'],
-        ['part. futuro', `${stem}turus`, ''],
+        ['perfeito', part ? `${part} sum` : '—', 'particípio + esse'],
+        ['part. presente', `${nt}s`, 'ativo em sentido'],
+        ['part. futuro', part ? (part === 'mortuus' ? 'moriturus' : part.replace(/us$/, 'urus')) : '—', ''],
+        ['gerundivo', `${nt}dus`, ''],
+        ['imperativo', `${s}${conj === 'c1' ? 'are' : conj === 'c4' ? 'ire' : 'ere'} / ${pres[4]}`, 'sg / pl'],
       ],
       'Depoentes comuns: conor (esforçar-se), vereor (temer), sequor (seguir), morior (morrer), patior (sofrer), utor (usar).',
       'Depoente',
@@ -1109,7 +1176,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
   if (!low) return { lemma: '', kind: 'unknown', stem: '', tables: [], notes: [] };
 
   // Enclítica -que: o lema é a palavra anterior, não "dixitque".
-  if (low.length > 4 && low.endsWith('que') && !/^( quisque| quidque| utrumque| quandoque)$/.test(` ${low}`)) {
+  if (low.length > 4 && low.endsWith('que') && !/^(quisque|quidque|utrumque|quandoque|utique|denique|itaque|undique|quoque|neque|atque|absque|usque|namque|plerumque|ubique|uterque)$/.test(low)) {
     const base = low.slice(0, -3);
     const got = analyzeLatinWord(base, genOverride);
     if (got && got.tables.length && /verb/.test(got.kind)) {
@@ -1140,6 +1207,19 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
           `Significado base: ${infinitiveGloss}.`,
           ...got.notes.filter((n) => !/^Significado base:/.test(n)),
         ],
+      };
+    }
+  }
+  // O dicionário cita o verbo na 1ª pessoa (mitto): conjuga pelo infinitivo e guarda o lema.
+  const inf = LA_1SG[low];
+  if (inf && low !== 'sum' && (!posHint || posHint === 'verb') && (posHint === 'verb' || !LA_1SG_OU_NOME.test(low))) {
+    const v = analyzeLatinWord(inf, undefined, 'verb');
+    if (v.tables.length && /verb/.test(v.kind)) {
+      return {
+        ...v,
+        lemma: clean,
+        gloss: LA_GLOSS[low] ?? v.gloss,
+        notes: [`Infinitivo: ${inf}.`, ...v.notes],
       };
     }
   }
@@ -1216,27 +1296,50 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
     };
   }
 
-  // Infinitivos depoentes: -ari (1ª), -eri (2ª/3ª), -iri (4ª)
-  if (/ari$|eri$|iri$/.test(low)) {
-    const base = low.replace(/(ari|eri|iri)$/, '');
-    const conj: Conj = low.endsWith('ari') ? 'c1' : low.endsWith('iri') ? 'c4' : 'c3';
+  const compIrr = LA_COMPOUND[low];
+  if (compIrr && IRREG_VERBS[compIrr.base]) {
+    const { base, perfeito, participio } = compIrr;
+    const pre = low.slice(0, low.length - base.length);
+    // offerre: ob- diante de tul-/lat- (obtuli, oblatus); o resto leva of-.
+    const tables = tabelasDoComposto(IRREG_VERBS[base].tables, base, low).map((t) => ({
+      ...t,
+      rows: t.rows.map((r) =>
+        r.map((c, i) =>
+          i === 0 || t.head[i] === 'nota'
+            ? c
+            : c
+                .replace(`${pre}tul`, `${perfeito ?? pre}tul`)
+                .replace(`${pre}lat`, `${participio ?? pre}lat`)
+                .replace(/^(.*)ii\/ivi$/, '$1ii / $1ivi'),
+        ),
+      ),
+    }));
     return {
       lemma: low,
-      kind: 'verb-deponent',
-      stem: base,
-      tables: deponentTables(low, base + (conj === 'c1' ? 'a' : conj === 'c4' ? 'i' : 'e'), conj),
-      notes: gloss ? [`Significado base: ${gloss}.`] : [],
+      kind: 'verb-irregular',
+      stem: low,
+      tables,
+      notes: [`Composto de ${base}.`, ...(gloss ? [`Significado base: ${gloss}.`] : [])],
       gloss,
     };
   }
-  if (low.endsWith('i') && /^(pati|frui|fungi|loqui|sequi|nasci|mori|oriri)/.test(low)) {
-    const base = low.slice(0, -1);
+
+  // Infinitivo passivo de verbo ativo conhecido (dari, vocari, regi → dare, vocare, regere).
+  if (low.endsWith('ri') && !LA_DEPOENTES.has(low) && (!posHint || posHint === 'verb')) {
+    const ativo = `${low.slice(0, -1)}e`;
+    if (LA_INFINITIVOS.has(ativo)) {
+      const b = analyzeLatinWord(ativo, undefined, 'verb');
+      return { ...b, notes: [`Infinitivo passivo de ${ativo}.`, ...b.notes] };
+    }
+  }
+  // Infinitivos depoentes: -ari (1ª), -eri (2ª), -iri (4ª), -i (3ª)
+  if (LA_DEPOENTES.has(low) || /ari$|eri$|iri$/.test(low)) {
     return {
       lemma: low,
       kind: 'verb-deponent',
-      stem: base,
-      tables: deponentTables(low, base, 'c3'),
-      notes: ['Depoente da 3ª conjugação.'],
+      stem: low.replace(/(ari|eri|iri|i)$/, ''),
+      tables: deponentTables(low, conjDepoente(low)),
+      notes: gloss ? [`Significado base: ${gloss}.`] : [],
       gloss,
     };
   }
@@ -1247,9 +1350,9 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
     const { p: part2, certain: partCertain } = part2Of(low, conj);
     const k: LatinKind =
       conj === 'c1' ? 'verb-1' : conj === 'c2' ? 'verb-2' : conj === 'c4' ? 'verb-4' : 'verb-3';
-    const isIo = conj === 'c3' && /^(cap|fug|fac|iac|fod|par|rap|sap)/.test(stem);
+    const isIo = conj === 'c3io';
     const tables = [
-      ...infectumTables(low, isIo ? 'c3io' : conj, isIo ? stem + 'i' : stem),
+      ...infectumTables(low, conj, isIo ? stem + 'i' : stem),
       ...perfectumTables(low, perf, certain, part2),
       ...subjTables(low, conj, stem, low),
       ...nominalTables(low, conj, stem, low, part2, false, perf),
@@ -1441,7 +1544,7 @@ const isLaVerb = (k: string) =>
  *  irregulares + os de perfeito imprevisível (PERFECT_STEM): todo o resto o
  *  reverso por terminações alcança. */
 const latinIdx = lazyLemmaIndex(
-  [...new Set([...Object.keys(IRREG_VERBS), ...Object.keys(PERFECT_STEM)])],
+  [...new Set([...Object.keys(IRREG_VERBS), ...Object.keys(PERFECT_STEM), ...LA_DEPOENTES])],
   (l) => analyzeLatinWord(l),
 );
 export const latinLemmaIndex = latinIdx;

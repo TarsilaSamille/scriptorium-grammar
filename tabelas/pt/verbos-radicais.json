@@ -76,7 +76,6 @@
     "pretStem": "ca",
     "futStem": "cair",
     "subjStem": "cai",
-    "impSubjStem": "caís",
     "part": "caído"
   },
   "sair": {
@@ -86,7 +85,6 @@
     "pretStem": "sa",
     "futStem": "sair",
     "subjStem": "sai",
-    "impSubjStem": "saís",
     "part": "saído"
   },
   "atrair": {
@@ -96,7 +94,6 @@
     "pretStem": "atra",
     "futStem": "atrair",
     "subjStem": "atrai",
-    "impSubjStem": "atraís",
     "part": "atraído"
   },
   "distrair": {
@@ -106,7 +103,6 @@
     "pretStem": "distra",
     "futStem": "distrair",
     "subjStem": "distrai",
-    "impSubjStem": "distraís",
     "part": "distraído"
   },
   "sentir": {
@@ -132,7 +128,7 @@
   },
   "seguir": {
     "pres": ["sigo", "segues", "segue", "seguimos", "seguis", "seguem"],
-    "pretStem": "seg",
+    "pretStem": "segu",
     "futStem": "seguir",
     "subjStem": "sig",
     "part": "seguido"
@@ -160,7 +156,7 @@
   },
   "conseguir": {
     "pres": ["consigo", "consegues", "consegue", "conseguimos", "conseguis", "conseguem"],
-    "pretStem": "conseg",
+    "pretStem": "consegu",
     "futStem": "conseguir",
     "subjStem": "consig",
     "part": "conseguido"
@@ -385,5 +381,12 @@
     "futStem": "valer",
     "subjStem": "valh",
     "part": "valido"
+  },
+  "prover": {
+    "pres": ["provejo", "provês", "provê", "provemos", "provedes", "proveem"],
+    "pretStem": "prov",
+    "futStem": "prover",
+    "subjStem": "provej",
+    "part": "provido"
   }
 }

@@ -6,6 +6,10 @@
 // dizer, poder...). Substantivo: gênero + plural. Adjetivo: flexão + grau.
 // Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
+import PT_COMPOUND_JSON from '../../../tabelas/pt/verbos-compostos.json';
+import PT_PART_JSON from '../../../tabelas/pt/participios-irregulares.json';
+import PT_STEM_CHANGE_JSON from '../../../tabelas/pt/verbos-alternancia.json';
+import { tabelasDoComposto } from './compostos';
 import PORTUGUESE_KIND_LABEL_JSON from '../../../tabelas/pt/rotulos.json';
 import FULL_JSON from '../../../tabelas/pt/verbos-irregulares.json';
 import STEM_JSON from '../../../tabelas/pt/verbos-radicais.json';
@@ -130,7 +134,7 @@ function prefixFull(base: FullIrreg, pre: string, imp0?: string): FullIrreg {
   const P = (s: string) => pre + s;
   return {
     label: P(base.label),
-    pres: base.pres.map(P),
+    pres: base.pres.map((f) => P({ tem: 'tém', tens: 'téns', vem: 'vém', vens: 'véns' }[f] ?? f)),
     pret: base.pret.map(P),
     imp: base.imp.map(P),
     fut: base.fut.map(P),
@@ -220,7 +224,7 @@ function stemTables(display: string, stem: string, conj: string, spec: StemSpec)
   const isBase = spec.impSubjStem ?? (strong ? spec.pretStem : stem);
   const impSubj =
     spec.impSubj ??
-    isEnd.map((en) => (isBase === stem ? adjStem(isBase, display, conj, en[0]) : isBase) + en);
+    isEnd.map((en) => hiato((isBase === stem ? adjStem(isBase, display, conj, en[0]) : isBase) + en, isBase));
   const fsEnd =
     conj === 'ar'
       ? null
@@ -245,8 +249,8 @@ function stemTables(display: string, stem: string, conj: string, spec: StemSpec)
                       ? 'arem'
                       : en),
         )
-      : fsEnd!.map((en) => (fsBase === stem ? adjStem(fsBase, display, conj, en[0]) : fsBase) + en);
-  const gerund = spec.ger ?? adjStem(stem, display, conj, 'a') + (conj === 'ar' ? 'ando' : conj === 'ir' ? 'indo' : 'endo');
+      : fsEnd!.map((en) => hiato((fsBase === stem ? adjStem(fsBase, display, conj, en[0]) : fsBase) + en, fsBase));
+  const gerund = spec.ger ?? adjStem(stem, display, conj, conj === 'ar' ? 'a' : 'i') + (conj === 'ar' ? 'ando' : conj === 'ir' ? 'indo' : 'endo');
   const part = participleDisplay(display, spec.part);
   return [
     table(`Presente — ${display}`, HEAD6, [['ativo', ...spec.pres]], undefined, SEC_IND),
@@ -290,6 +294,42 @@ function stemTables(display: string, stem: string, conj: string, spec: StemSpec)
 
 // Ortografia: c→ç/qu, g→gu/j conforme a vogal seguinte e a classe do verbo.
 // Classe tirada do infinitivo (-car ≠ -çar: fico/fique × começo/comece).
+// Verbo composto -> verbo-base (convir -> vir), particípio irregular (abrir -> aberto)
+// e mudança de vogal no presente (conferir: confiro; cobrir: cubro; subir: sobe).
+const COMPOUND: Record<string, string> = PT_COMPOUND_JSON as unknown as Record<string, string>;
+const PART_IRREG: Record<string, string> = PT_PART_JSON as unknown as Record<string, string>;
+const STEM_CHANGE: Record<string, string> = PT_STEM_CHANGE_JSON as unknown as Record<string, string>;
+const COMPOUND_ACCENT: Record<string, string> = { tem: 'tém', tens: 'téns', vem: 'vém', vens: 'véns' };
+
+const trocaVogal = (stem: string, de: string, para: string): string => {
+  const n = stem.lastIndexOf(de);
+  return n < 0 ? stem : stem.slice(0, n) + para + stem.slice(n + de.length);
+};
+
+/** Temas do presente: [1ª sg + subjuntivo, 2ª/3ª sg e 3ª pl]. */
+function temasDoPresente(stem: string, display: string): [string, string] {
+  switch (STEM_CHANGE[display]) {
+    case 'e>i': return [trocaVogal(stem, 'e', 'i'), stem];
+    case 'o>u': return [trocaVogal(stem, 'o', 'u'), stem];
+    case 'u>o': return [stem, trocaVogal(stem, 'u', 'o')];
+    case 'e>i/todas': return [trocaVogal(stem, 'e', 'i'), trocaVogal(stem, 'e', 'i')];
+    case 'o>u/todas': return [trocaVogal(stem, 'o', 'u'), trocaVogal(stem, 'o', 'u')];
+    case 'i>ei': return [stem.replace(/i$/, 'ei'), stem.replace(/i$/, 'ei')];
+    case 'acento': {
+      const t = stem.replace(/([iu])([^aeiou]*)$/, (_, v, c) => (v === 'i' ? 'í' : 'ú') + c);
+      return [t, t];
+    }
+    default: return [stem, stem];
+  }
+}
+
+/** Hiato: i tônico depois de vogal leva acento (construí, caísse, moído). */
+const hiato = (f: string, stem: string): string => {
+  if (!/[aou]$/.test(stem) || /[gq]u$/.test(stem) || !f.startsWith(stem)) return f;
+  const en = f.slice(stem.length);
+  return /^i(?=$|s$|[^nu][aeo]|st|ss|a)/.test(en) ? `${stem}í${en.slice(1)}` : f;
+};
+
 function adjStem(stem: string, display: string, conj: string, vowel: string): string {
   const last = stem[stem.length - 1];
   const low = display.toLowerCase();
@@ -304,8 +344,12 @@ function adjStem(stem: string, display: string, conj: string, vowel: string): st
   if (conj === 'er') {
     if ((vowel === 'o' || vowel === 'a') && last === 'c' && low.endsWith('cer'))
       return stem.slice(0, -1) + 'ç'; // venço, vença
-    if (vowel === 'a' && last === 'g' && low.endsWith('ger')) return stem.slice(0, -1) + 'j'; // eleja
+    if ((vowel === 'a' || vowel === 'o') && last === 'g' && low.endsWith('ger')) return stem.slice(0, -1) + 'j'; // elejo, eleja
     return stem;
+  }
+  if (conj === 'ir' && (vowel === 'a' || vowel === 'o')) {
+    if (low.endsWith('gir') && last === 'g') return stem.slice(0, -1) + 'j'; // dirijo, dirija
+    if (low.endsWith('guir') && stem.endsWith('gu')) return stem.slice(0, -1); // persigo, distinga
   }
   return stem;
 }
@@ -318,7 +362,27 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
       : conj === 'er'
         ? ['o', 'es', 'e', 'emos', 'eis', 'em']
         : ['o', 'es', 'e', 'imos', 'is', 'em'];
-  const pres = presEnd.map((en) => A(stem, en));
+  const [t1, t3] = temasDoPresente(stem, display);
+  const pres = presEnd.map((en, i) => A(i === 0 ? t1 : i === 3 || i === 4 ? stem : t3, en));
+  const ear = conj === 'ar' && stem.endsWith('e'); // passeio, passeia, passeie
+  if (ear) for (const i of [0, 1, 2, 5]) pres[i] = `${stem}i${presEnd[i]}`;
+  if (conj === 'er' && stem.endsWith('o')) pres.splice(1, 2, `${stem.slice(0, -1)}óis`, `${stem.slice(0, -1)}ói`); // móis, mói
+  if (conj === 'ir' && stem.endsWith('a')) {
+    pres[0] = `${stem}io`; // caio, cais, cai
+    pres[1] = `${stem}is`;
+    pres[2] = `${stem}i`;
+  }
+  if (conj === 'ir' && /[^gq]u$/.test(stem)) {
+    pres[1] = `${stem}is`; // possuis, possui
+    pres[2] = `${stem}i`;
+    if (/str$/.test(stem.slice(0, -1)) && !/instru$/.test(stem)) {
+      const o = `${stem.slice(0, -1)}o`; // constrói, constroem
+      pres[1] = `${o.slice(0, -1)}óis`;
+      pres[2] = `${o.slice(0, -1)}ói`;
+      pres[5] = `${o}em`;
+    }
+  }
+  if (conj !== 'ar' && /[au]z$/.test(stem)) pres[2] = stem; // conduz, jaz
   const pretEnd =
     conj === 'ar'
       ? ['ei', 'aste', 'ou', 'amos', 'astes', 'aram']
@@ -334,9 +398,14 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
   const fut = ['ei', 'ás', 'á', 'emos', 'eis', 'ão'].map((en) => display + en);
   const cond = ['ia', 'ias', 'ia', 'íamos', 'íeis', 'iam'].map((en) => display + en);
   const sv = conj === 'ar' ? 'e' : 'a';
-  const subj = ['a', 'as', 'a', 'amos', 'ais', 'am'].map((en) =>
-    A(stem, en === 'a' ? sv : sv + en.slice(1)),
-  );
+  // -er/-ir: o subjuntivo sai da 1ª sg (confiro -> confira, conheço -> conheça).
+  const subj = ['a', 'as', 'a', 'amos', 'ais', 'am'].map((en, i) => {
+    const forte = !(i === 3 || i === 4);
+    if (ear && forte) return `${stem}ie${en.slice(1)}`;
+    if (conj === 'ir' && stem.endsWith('a')) return `${stem}ia${en.slice(1)}`;
+    const t = conj !== 'ar' && STEM_CHANGE[display] !== 'acento' ? t1 : forte ? t1 : stem;
+    return A(t, sv + en.slice(1));
+  });
   const isEnd =
     conj === 'ar'
       ? ['asse', 'asses', 'asse', 'ássemos', 'ásseis', 'assem']
@@ -351,6 +420,13 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
           ? ['er', 'eres', 'er', 'ermos', 'erdes', 'erem']
           : ['ir', 'ires', 'ir', 'irmos', 'irdes', 'irem']
         ).map((en) => A(stem, en));
+  const part = PART_IRREG[display] ?? hiato(A(stem, conj === 'ar' ? 'ado' : 'ido'), stem);
+  if (conj !== 'ar')
+    for (const arr of [pres, pret, imp, impSubj, futSubj]) arr.splice(0, arr.length, ...arr.map((f) => hiato(f, stem)));
+  if (conj === 'ir' && /[^gq]u$|a$/.test(stem)) {
+    pres[1] = pres[1].replace(/ís$/, 'is'); // só vós é tônico: possuís
+    pres[2] = pres[2].replace(/í$/, 'i');
+  }
   return [
     table(`Presente — ${display}`, HEAD6, [['ativo', ...pres]], undefined, SEC_IND),
     table(`Pretérito perfeito — ${display}`, HEAD6, [['ativo', ...pret]], undefined, SEC_IND),
@@ -383,7 +459,7 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
         ['imperativo', `${pres[1].replace(/s$/, '')} / ${pres[4].replace(/s$/, '')}`],
         ['infinitivo', display],
         ['gerúndio', A(stem, conj === 'ar' ? 'ando' : conj === 'ir' ? 'indo' : 'endo')],
-        ['particípio', participleDisplay(display, A(stem, conj === 'ar' ? 'ado' : 'ido'))],
+        ['particípio', participleDisplay(display, part)],
       ],
       'Perfeitos com ter/haver + particípio.',
       SEC_IMP,
@@ -659,6 +735,19 @@ export function analyzePortugueseWord(
       notes: ['Substantivo comum — exceção nominal para evitar classificação verbal incorreta.', ...n.notes],
     };
   }
+  const comp = COMPOUND[word];
+  if (comp) {
+    const b = analyzePortugueseWord(comp);
+    if (b) {
+      return {
+        ...b,
+        lemma: word,
+        stem: word.slice(0, -2),
+        tables: tabelasDoComposto(b.tables, comp, word, COMPOUND_ACCENT),
+        notes: [`Conjuga como ${comp}.`],
+      };
+    }
+  }
   const m = word.match(/^(.*?)(ar|er|ir|or|ôr)$/);
   if (m && m[1].length >= 1 && (m[2] !== 'or' || STEM[word])) {
     const stem = m[1];
@@ -777,7 +866,7 @@ export function decliticizePt(form: string): string[] {
 }
 
 /** Índice forma→lema a partir das tabelas de FULL+STEM (lazy, ~4k). */
-const portugueseIdx = lazyLemmaIndex([...Object.keys(FULL), ...Object.keys(STEM)], (l) =>
+const portugueseIdx = lazyLemmaIndex([...Object.keys(FULL), ...Object.keys(STEM), ...Object.keys(COMPOUND), ...Object.keys(STEM_CHANGE), ...Object.keys(PART_IRREG)], (l) =>
   analyzePortugueseWord(l),
 );
 export const portugueseLemmaIndex = portugueseIdx;

@@ -203,16 +203,6 @@
     "part": "servi",
     "pretType": "i"
   },
-  "pleuvoir": {
-    "pres": ["pleut", "pleut", "pleut", "pleuvent", "pleuvent", "pleuvent"],
-    "impStem": "pleuv",
-    "pretStem": "pl",
-    "futStem": "pleuvr",
-    "subjStem": "pleuv",
-    "part": "plu",
-    "pretType": "u",
-    "imperative": []
-  },
   "produire": {
     "pres": ["produis", "produis", "produit", "produisons", "produisez", "produisent"],
     "impStem": "produis",
@@ -311,5 +301,717 @@
     "subjStem": "cuis",
     "part": "cuit",
     "pretType": "i"
+  },
+  "tenir": {
+    "pres": ["tiens", "tiens", "tient", "tenons", "tenez", "tiennent"],
+    "impStem": "ten",
+    "pretStem": "t",
+    "futStem": "tiendr",
+    "part": "tenu",
+    "pretType": "in",
+    "subjStem": "tienn"
+  },
+  "connaître": {
+    "pres": ["connais", "connais", "connaît", "connaissons", "connaissez", "connaissent"],
+    "impStem": "connaiss",
+    "pretStem": "conn",
+    "futStem": "connaîtr",
+    "part": "connu",
+    "pretType": "u"
+  },
+  "paraître": {
+    "pres": ["parais", "parais", "paraît", "paraissons", "paraissez", "paraissent"],
+    "impStem": "paraiss",
+    "pretStem": "par",
+    "futStem": "paraîtr",
+    "part": "paru",
+    "pretType": "u"
+  },
+  "repaître": {
+    "pres": ["repais", "repais", "repaît", "repaissons", "repaissez", "repaissent"],
+    "impStem": "repaiss",
+    "pretStem": "rep",
+    "futStem": "repaîtr",
+    "part": "repu",
+    "pretType": "u"
+  },
+  "accroître": {
+    "pres": ["accrois", "accrois", "accroît", "accroissons", "accroissez", "accroissent"],
+    "impStem": "accroiss",
+    "pretStem": "accr",
+    "futStem": "accroîtr",
+    "part": "accru",
+    "pretType": "u"
+  },
+  "craindre": {
+    "pres": ["crains", "crains", "craint", "craignons", "craignez", "craignent"],
+    "impStem": "craign",
+    "pretStem": "craign",
+    "futStem": "craindr",
+    "part": "craint",
+    "pretType": "i"
+  },
+  "contraindre": {
+    "pres": ["contrains", "contrains", "contraint", "contraignons", "contraignez", "contraignent"],
+    "impStem": "contraign",
+    "pretStem": "contraign",
+    "futStem": "contraindr",
+    "part": "contraint",
+    "pretType": "i"
+  },
+  "plaindre": {
+    "pres": ["plains", "plains", "plaint", "plaignons", "plaignez", "plaignent"],
+    "impStem": "plaign",
+    "pretStem": "plaign",
+    "futStem": "plaindr",
+    "part": "plaint",
+    "pretType": "i"
+  },
+  "atteindre": {
+    "pres": ["atteins", "atteins", "atteint", "atteignons", "atteignez", "atteignent"],
+    "impStem": "atteign",
+    "pretStem": "atteign",
+    "futStem": "atteindr",
+    "part": "atteint",
+    "pretType": "i"
+  },
+  "ceindre": {
+    "pres": ["ceins", "ceins", "ceint", "ceignons", "ceignez", "ceignent"],
+    "impStem": "ceign",
+    "pretStem": "ceign",
+    "futStem": "ceindr",
+    "part": "ceint",
+    "pretType": "i"
+  },
+  "éteindre": {
+    "pres": ["éteins", "éteins", "éteint", "éteignons", "éteignez", "éteignent"],
+    "impStem": "éteign",
+    "pretStem": "éteign",
+    "futStem": "éteindr",
+    "part": "éteint",
+    "pretType": "i"
+  },
+  "feindre": {
+    "pres": ["feins", "feins", "feint", "feignons", "feignez", "feignent"],
+    "impStem": "feign",
+    "pretStem": "feign",
+    "futStem": "feindr",
+    "part": "feint",
+    "pretType": "i"
+  },
+  "peindre": {
+    "pres": ["peins", "peins", "peint", "peignons", "peignez", "peignent"],
+    "impStem": "peign",
+    "pretStem": "peign",
+    "futStem": "peindr",
+    "part": "peint",
+    "pretType": "i"
+  },
+  "teindre": {
+    "pres": ["teins", "teins", "teint", "teignons", "teignez", "teignent"],
+    "impStem": "teign",
+    "pretStem": "teign",
+    "futStem": "teindr",
+    "part": "teint",
+    "pretType": "i"
+  },
+  "étreindre": {
+    "pres": ["étreins", "étreins", "étreint", "étreignons", "étreignez", "étreignent"],
+    "impStem": "étreign",
+    "pretStem": "étreign",
+    "futStem": "étreindr",
+    "part": "étreint",
+    "pretType": "i"
+  },
+  "enfreindre": {
+    "pres": ["enfreins", "enfreins", "enfreint", "enfreignons", "enfreignez", "enfreignent"],
+    "impStem": "enfreign",
+    "pretStem": "enfreign",
+    "futStem": "enfreindr",
+    "part": "enfreint",
+    "pretType": "i"
+  },
+  "restreindre": {
+    "pres": ["restreins", "restreins", "restreint", "restreignons", "restreignez", "restreignent"],
+    "impStem": "restreign",
+    "pretStem": "restreign",
+    "futStem": "restreindr",
+    "part": "restreint",
+    "pretType": "i"
+  },
+  "astreindre": {
+    "pres": ["astreins", "astreins", "astreint", "astreignons", "astreignez", "astreignent"],
+    "impStem": "astreign",
+    "pretStem": "astreign",
+    "futStem": "astreindr",
+    "part": "astreint",
+    "pretType": "i"
+  },
+  "dépeindre": {
+    "pres": ["dépeins", "dépeins", "dépeint", "dépeignons", "dépeignez", "dépeignent"],
+    "impStem": "dépeign",
+    "pretStem": "dépeign",
+    "futStem": "dépeindr",
+    "part": "dépeint",
+    "pretType": "i"
+  },
+  "joindre": {
+    "pres": ["joins", "joins", "joint", "joignons", "joignez", "joignent"],
+    "impStem": "joign",
+    "pretStem": "joign",
+    "futStem": "joindr",
+    "part": "joint",
+    "pretType": "i"
+  },
+  "oindre": {
+    "pres": ["oins", "oins", "oint", "oignons", "oignez", "oignent"],
+    "impStem": "oign",
+    "pretStem": "oign",
+    "futStem": "oindr",
+    "part": "oint",
+    "pretType": "i"
+  },
+  "ouvrir": {
+    "pres": ["ouvre", "ouvres", "ouvre", "ouvrons", "ouvrez", "ouvrent"],
+    "impStem": "ouvr",
+    "pretStem": "ouvr",
+    "futStem": "ouvrir",
+    "part": "ouvert",
+    "pretType": "i",
+    "imperative": ["ouvre", "ouvrons", "ouvrez"]
+  },
+  "couvrir": {
+    "pres": ["couvre", "couvres", "couvre", "couvrons", "couvrez", "couvrent"],
+    "impStem": "couvr",
+    "pretStem": "couvr",
+    "futStem": "couvrir",
+    "part": "couvert",
+    "pretType": "i",
+    "imperative": ["couvre", "couvrons", "couvrez"]
+  },
+  "offrir": {
+    "pres": ["offre", "offres", "offre", "offrons", "offrez", "offrent"],
+    "impStem": "offr",
+    "pretStem": "offr",
+    "futStem": "offrir",
+    "part": "offert",
+    "pretType": "i",
+    "imperative": ["offre", "offrons", "offrez"]
+  },
+  "souffrir": {
+    "pres": ["souffre", "souffres", "souffre", "souffrons", "souffrez", "souffrent"],
+    "impStem": "souffr",
+    "pretStem": "souffr",
+    "futStem": "souffrir",
+    "part": "souffert",
+    "pretType": "i",
+    "imperative": ["souffre", "souffrons", "souffrez"]
+  },
+  "cueillir": {
+    "pres": ["cueille", "cueilles", "cueille", "cueillons", "cueillez", "cueillent"],
+    "impStem": "cueill",
+    "pretStem": "cueill",
+    "futStem": "cueiller",
+    "part": "cueilli",
+    "pretType": "i",
+    "imperative": ["cueille", "cueillons", "cueillez"]
+  },
+  "assaillir": {
+    "pres": ["assaille", "assailles", "assaille", "assaillons", "assaillez", "assaillent"],
+    "impStem": "assaill",
+    "pretStem": "assaill",
+    "futStem": "assaillir",
+    "part": "assailli",
+    "pretType": "i",
+    "imperative": ["assaille", "assaillons", "assaillez"]
+  },
+  "tressaillir": {
+    "pres": ["tressaille", "tressailles", "tressaille", "tressaillons", "tressaillez", "tressaillent"],
+    "impStem": "tressaill",
+    "pretStem": "tressaill",
+    "futStem": "tressaillir",
+    "part": "tressailli",
+    "pretType": "i",
+    "imperative": ["tressaille", "tressaillons", "tressaillez"]
+  },
+  "défaillir": {
+    "pres": ["défaille", "défailles", "défaille", "défaillons", "défaillez", "défaillent"],
+    "impStem": "défaill",
+    "pretStem": "défaill",
+    "futStem": "défaillir",
+    "part": "défailli",
+    "pretType": "i",
+    "imperative": ["défaille", "défaillons", "défaillez"]
+  },
+  "courir": {
+    "pres": ["cours", "cours", "court", "courons", "courez", "courent"],
+    "impStem": "cour",
+    "pretStem": "cour",
+    "futStem": "courr",
+    "part": "couru",
+    "pretType": "u"
+  },
+  "acquérir": {
+    "pres": ["acquiers", "acquiers", "acquiert", "acquérons", "acquérez", "acquièrent"],
+    "impStem": "acquér",
+    "pretStem": "acqu",
+    "futStem": "acquerr",
+    "part": "acquis",
+    "pretType": "i",
+    "subjStem": "acquièr"
+  },
+  "requérir": {
+    "pres": ["requiers", "requiers", "requiert", "requérons", "requérez", "requièrent"],
+    "impStem": "requér",
+    "pretStem": "requ",
+    "futStem": "requerr",
+    "part": "requis",
+    "pretType": "i",
+    "subjStem": "requièr"
+  },
+  "conquérir": {
+    "pres": ["conquiers", "conquiers", "conquiert", "conquérons", "conquérez", "conquièrent"],
+    "impStem": "conquér",
+    "pretStem": "conqu",
+    "futStem": "conquerr",
+    "part": "conquis",
+    "pretType": "i",
+    "subjStem": "conquièr"
+  },
+  "enquérir": {
+    "pres": ["enquiers", "enquiers", "enquiert", "enquérons", "enquérez", "enquièrent"],
+    "impStem": "enquér",
+    "pretStem": "enqu",
+    "futStem": "enquerr",
+    "part": "enquis",
+    "pretType": "i",
+    "subjStem": "enquièr"
+  },
+  "sentir": {
+    "pres": ["sens", "sens", "sent", "sentons", "sentez", "sentent"],
+    "impStem": "sent",
+    "pretStem": "sent",
+    "futStem": "sentir",
+    "part": "senti",
+    "pretType": "i"
+  },
+  "mentir": {
+    "pres": ["mens", "mens", "ment", "mentons", "mentez", "mentent"],
+    "impStem": "ment",
+    "pretStem": "ment",
+    "futStem": "mentir",
+    "part": "menti",
+    "pretType": "i"
+  },
+  "repentir": {
+    "pres": ["repens", "repens", "repent", "repentons", "repentez", "repentent"],
+    "impStem": "repent",
+    "pretStem": "repent",
+    "futStem": "repentir",
+    "part": "repenti",
+    "pretType": "i"
+  },
+  "vêtir": {
+    "pres": ["vêts", "vêts", "vêt", "vêtons", "vêtez", "vêtent"],
+    "impStem": "vêt",
+    "pretStem": "vêt",
+    "futStem": "vêtir",
+    "part": "vêtu",
+    "pretType": "i"
+  },
+  "fuir": {
+    "pres": ["fuis", "fuis", "fuit", "fuyons", "fuyez", "fuient"],
+    "impStem": "fuy",
+    "pretStem": "fu",
+    "futStem": "fuir",
+    "part": "fui",
+    "pretType": "i",
+    "subjStem": "fui"
+  },
+  "bouillir": {
+    "pres": ["bous", "bous", "bout", "bouillons", "bouillez", "bouillent"],
+    "impStem": "bouill",
+    "pretStem": "bouill",
+    "futStem": "bouillir",
+    "part": "bouilli",
+    "pretType": "i"
+  },
+  "décrire": {
+    "pres": ["décris", "décris", "décrit", "décrivons", "décrivez", "décrivent"],
+    "impStem": "décriv",
+    "pretStem": "décriv",
+    "futStem": "décrir",
+    "part": "décrit",
+    "pretType": "i"
+  },
+  "inscrire": {
+    "pres": ["inscris", "inscris", "inscrit", "inscrivons", "inscrivez", "inscrivent"],
+    "impStem": "inscriv",
+    "pretStem": "inscriv",
+    "futStem": "inscrir",
+    "part": "inscrit",
+    "pretType": "i"
+  },
+  "prescrire": {
+    "pres": ["prescris", "prescris", "prescrit", "prescrivons", "prescrivez", "prescrivent"],
+    "impStem": "prescriv",
+    "pretStem": "prescriv",
+    "futStem": "prescrir",
+    "part": "prescrit",
+    "pretType": "i"
+  },
+  "transcrire": {
+    "pres": ["transcris", "transcris", "transcrit", "transcrivons", "transcrivez", "transcrivent"],
+    "impStem": "transcriv",
+    "pretStem": "transcriv",
+    "futStem": "transcrir",
+    "part": "transcrit",
+    "pretType": "i"
+  },
+  "circonscrire": {
+    "pres": ["circonscris", "circonscris", "circonscrit", "circonscrivons", "circonscrivez", "circonscrivent"],
+    "impStem": "circonscriv",
+    "pretStem": "circonscriv",
+    "futStem": "circonscrir",
+    "part": "circonscrit",
+    "pretType": "i"
+  },
+  "proscrire": {
+    "pres": ["proscris", "proscris", "proscrit", "proscrivons", "proscrivez", "proscrivent"],
+    "impStem": "proscriv",
+    "pretStem": "proscriv",
+    "futStem": "proscrir",
+    "part": "proscrit",
+    "pretType": "i"
+  },
+  "souscrire": {
+    "pres": ["souscris", "souscris", "souscrit", "souscrivons", "souscrivez", "souscrivent"],
+    "impStem": "souscriv",
+    "pretStem": "souscriv",
+    "futStem": "souscrir",
+    "part": "souscrit",
+    "pretType": "i"
+  },
+  "rire": {
+    "pres": ["ris", "ris", "rit", "rions", "riez", "rient"],
+    "impStem": "ri",
+    "pretStem": "r",
+    "futStem": "rir",
+    "part": "ri",
+    "pretType": "i"
+  },
+  "interdire": {
+    "pres": ["interdis", "interdis", "interdit", "interdisons", "interdisez", "interdisent"],
+    "impStem": "interdis",
+    "pretStem": "interd",
+    "futStem": "interdir",
+    "part": "interdit",
+    "pretType": "i"
+  },
+  "prédire": {
+    "pres": ["prédis", "prédis", "prédit", "prédisons", "prédisez", "prédisent"],
+    "impStem": "prédis",
+    "pretStem": "préd",
+    "futStem": "prédir",
+    "part": "prédit",
+    "pretType": "i"
+  },
+  "contredire": {
+    "pres": ["contredis", "contredis", "contredit", "contredisons", "contredisez", "contredisent"],
+    "impStem": "contredis",
+    "pretStem": "contred",
+    "futStem": "contredir",
+    "part": "contredit",
+    "pretType": "i"
+  },
+  "médire": {
+    "pres": ["médis", "médis", "médit", "médisons", "médisez", "médisent"],
+    "impStem": "médis",
+    "pretStem": "méd",
+    "futStem": "médir",
+    "part": "médit",
+    "pretType": "i"
+  },
+  "maudire": {
+    "pres": ["maudis", "maudis", "maudit", "maudissons", "maudissez", "maudissent"],
+    "impStem": "maudiss",
+    "pretStem": "maud",
+    "futStem": "maudir",
+    "part": "maudit",
+    "pretType": "i"
+  },
+  "suffire": {
+    "pres": ["suffis", "suffis", "suffit", "suffisons", "suffisez", "suffisent"],
+    "impStem": "suffis",
+    "pretStem": "suff",
+    "futStem": "suffir",
+    "part": "suffi",
+    "pretType": "i"
+  },
+  "circoncire": {
+    "pres": ["circoncis", "circoncis", "circoncit", "circoncisons", "circoncisez", "circoncisent"],
+    "impStem": "circoncis",
+    "pretStem": "circonc",
+    "futStem": "circoncir",
+    "part": "circoncis",
+    "pretType": "i"
+  },
+  "nuire": {
+    "pres": ["nuis", "nuis", "nuit", "nuisons", "nuisez", "nuisent"],
+    "impStem": "nuis",
+    "pretStem": "nuis",
+    "futStem": "nuir",
+    "part": "nui",
+    "pretType": "i"
+  },
+  "luire": {
+    "pres": ["luis", "luis", "luit", "luisons", "luisez", "luisent"],
+    "impStem": "luis",
+    "pretStem": "luis",
+    "futStem": "luir",
+    "part": "lui",
+    "pretType": "i"
+  },
+  "reluire": {
+    "pres": ["reluis", "reluis", "reluit", "reluisons", "reluisez", "reluisent"],
+    "impStem": "reluis",
+    "pretStem": "reluis",
+    "futStem": "reluir",
+    "part": "relui",
+    "pretType": "i"
+  },
+  "déduire": {
+    "pres": ["déduis", "déduis", "déduit", "déduisons", "déduisez", "déduisent"],
+    "impStem": "déduis",
+    "pretStem": "déduis",
+    "futStem": "déduir",
+    "part": "déduit",
+    "pretType": "i"
+  },
+  "enduire": {
+    "pres": ["enduis", "enduis", "enduit", "enduisons", "enduisez", "enduisent"],
+    "impStem": "enduis",
+    "pretStem": "enduis",
+    "futStem": "enduir",
+    "part": "enduit",
+    "pretType": "i"
+  },
+  "induire": {
+    "pres": ["induis", "induis", "induit", "induisons", "induisez", "induisent"],
+    "impStem": "induis",
+    "pretStem": "induis",
+    "futStem": "induir",
+    "part": "induit",
+    "pretType": "i"
+  },
+  "reconstruire": {
+    "pres": ["reconstruis", "reconstruis", "reconstruit", "reconstruisons", "reconstruisez", "reconstruisent"],
+    "impStem": "reconstruis",
+    "pretStem": "reconstruis",
+    "futStem": "reconstruir",
+    "part": "reconstruit",
+    "pretType": "i"
+  },
+  "conclure": {
+    "pres": ["conclus", "conclus", "conclut", "concluons", "concluez", "concluent"],
+    "impStem": "conclu",
+    "pretStem": "concl",
+    "futStem": "conclur",
+    "part": "conclu",
+    "pretType": "u"
+  },
+  "plaire": {
+    "pres": ["plais", "plais", "plaît", "plaisons", "plaisez", "plaisent"],
+    "impStem": "plais",
+    "pretStem": "pl",
+    "futStem": "plair",
+    "part": "plu",
+    "pretType": "u"
+  },
+  "complaire": {
+    "pres": ["complais", "complais", "complaît", "complaisons", "complaisez", "complaisent"],
+    "impStem": "complais",
+    "pretStem": "compl",
+    "futStem": "complair",
+    "part": "complu",
+    "pretType": "u"
+  },
+  "taire": {
+    "pres": ["tais", "tais", "tait", "taisons", "taisez", "taisent"],
+    "impStem": "tais",
+    "pretStem": "t",
+    "futStem": "tair",
+    "part": "tu",
+    "pretType": "u"
+  },
+  "prévoir": {
+    "pres": ["prévois", "prévois", "prévoit", "prévoyons", "prévoyez", "prévoient"],
+    "impStem": "prévoy",
+    "pretStem": "prév",
+    "futStem": "prévoir",
+    "part": "prévu",
+    "pretType": "i",
+    "subjStem": "prévoi"
+  },
+  "pourvoir": {
+    "pres": ["pourvois", "pourvois", "pourvoit", "pourvoyons", "pourvoyez", "pourvoient"],
+    "impStem": "pourvoy",
+    "pretStem": "pourv",
+    "futStem": "pourvoir",
+    "part": "pourvu",
+    "pretType": "u",
+    "subjStem": "pourvoi"
+  },
+  "asseoir": {
+    "pres": ["assieds", "assieds", "assied", "asseyons", "asseyez", "asseyent"],
+    "impStem": "assey",
+    "pretStem": "ass",
+    "futStem": "assiér",
+    "part": "assis",
+    "pretType": "i"
+  },
+  "mouvoir": {
+    "pres": ["meus", "meus", "meut", "mouvons", "mouvez", "meuvent"],
+    "impStem": "mouv",
+    "pretStem": "m",
+    "futStem": "mouvr",
+    "part": "mû",
+    "pretType": "u",
+    "subjStem": "meuv"
+  },
+  "émouvoir": {
+    "pres": ["émeus", "émeus", "émeut", "émouvons", "émouvez", "émeuvent"],
+    "impStem": "émouv",
+    "pretStem": "ém",
+    "futStem": "émouvr",
+    "part": "ému",
+    "pretType": "u",
+    "subjStem": "émeuv"
+  },
+  "promouvoir": {
+    "pres": ["promeus", "promeus", "promeut", "promouvons", "promouvez", "promeuvent"],
+    "impStem": "promouv",
+    "pretStem": "prom",
+    "futStem": "promouvr",
+    "part": "promu",
+    "pretType": "u",
+    "subjStem": "promeuv"
+  },
+  "valoir": {
+    "pres": ["vaux", "vaux", "vaut", "valons", "valez", "valent"],
+    "impStem": "val",
+    "pretStem": "val",
+    "futStem": "vaudr",
+    "part": "valu",
+    "pretType": "u",
+    "subjStem": "vaill"
+  },
+  "prévaloir": {
+    "pres": ["prévaux", "prévaux", "prévaut", "prévalons", "prévalez", "prévalent"],
+    "impStem": "préval",
+    "pretStem": "préval",
+    "futStem": "prévaudr",
+    "part": "prévalu",
+    "pretType": "u"
+  },
+  "rompre": {
+    "pres": ["romps", "romps", "rompt", "rompons", "rompez", "rompent"],
+    "impStem": "romp",
+    "pretStem": "romp",
+    "futStem": "rompr",
+    "part": "rompu",
+    "pretType": "i"
+  },
+  "battre": {
+    "pres": ["bats", "bats", "bat", "battons", "battez", "battent"],
+    "impStem": "batt",
+    "pretStem": "batt",
+    "futStem": "battr",
+    "part": "battu",
+    "pretType": "i"
+  },
+  "vaincre": {
+    "pres": ["vaincs", "vaincs", "vainc", "vainquons", "vainquez", "vainquent"],
+    "impStem": "vainqu",
+    "pretStem": "vainqu",
+    "futStem": "vaincr",
+    "part": "vaincu",
+    "pretType": "i"
+  },
+  "coudre": {
+    "pres": ["couds", "couds", "coud", "cousons", "cousez", "cousent"],
+    "impStem": "cous",
+    "pretStem": "cous",
+    "futStem": "coudr",
+    "part": "cousu",
+    "pretType": "i"
+  },
+  "moudre": {
+    "pres": ["mouds", "mouds", "moud", "moulons", "moulez", "moulent"],
+    "impStem": "moul",
+    "pretStem": "moul",
+    "futStem": "moudr",
+    "part": "moulu",
+    "pretType": "u"
+  },
+  "résoudre": {
+    "pres": ["résous", "résous", "résout", "résolvons", "résolvez", "résolvent"],
+    "impStem": "résolv",
+    "pretStem": "résol",
+    "futStem": "résoudr",
+    "part": "résolu",
+    "pretType": "u"
+  },
+  "envoyer": {
+    "pres": ["envoie", "envoies", "envoie", "envoyons", "envoyez", "envoient"],
+    "impStem": "envoy",
+    "pretStem": "envoy",
+    "futStem": "enverr",
+    "part": "envoyé",
+    "subjStem": "envoi"
+  },
+  "concevoir": {
+    "pres": ["conçois", "conçois", "conçoit", "concevons", "concevez", "conçoivent"],
+    "impStem": "concev",
+    "pretStem": "conç",
+    "futStem": "concevr",
+    "subjStem": "conçoiv",
+    "part": "conçu",
+    "pretType": "u"
+  },
+  "décevoir": {
+    "pres": ["déçois", "déçois", "déçoit", "décevons", "décevez", "déçoivent"],
+    "impStem": "décev",
+    "pretStem": "déç",
+    "futStem": "décevr",
+    "subjStem": "déçoiv",
+    "part": "déçu",
+    "pretType": "u"
+  },
+  "percevoir": {
+    "pres": ["perçois", "perçois", "perçoit", "percevons", "percevez", "perçoivent"],
+    "impStem": "percev",
+    "pretStem": "perç",
+    "futStem": "percevr",
+    "subjStem": "perçoiv",
+    "part": "perçu",
+    "pretType": "u"
+  },
+  "apercevoir": {
+    "pres": ["aperçois", "aperçois", "aperçoit", "apercevons", "apercevez", "aperçoivent"],
+    "impStem": "apercev",
+    "pretStem": "aperç",
+    "futStem": "apercevr",
+    "subjStem": "aperçoiv",
+    "part": "aperçu",
+    "pretType": "u"
+  },
+  "exclure": {
+    "pres": ["exclus", "exclus", "exclut", "excluons", "excluez", "excluent"],
+    "impStem": "exclu",
+    "pretStem": "excl",
+    "futStem": "exclur",
+    "part": "exclu",
+    "pretType": "u"
   }
 }

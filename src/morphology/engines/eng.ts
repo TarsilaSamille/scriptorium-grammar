@@ -7,6 +7,7 @@
 import ENGLISH_KIND_LABEL_JSON from '../../../tabelas/en/rotulos.json';
 import PHRASAL_JSON from '../../../tabelas/en/phrasal-verbs.json';
 import IRREG_JSON from '../../../tabelas/en/verbos-irregulares.json';
+import NOME_E_VERBO_JSON from '../../../tabelas/en/nome-e-verbo.json';
 import BASE_VERBS_JSON from '../../../tabelas/en/verbos.json';
 import IRREG_SURFACE_BASE_JSON from '../../../tabelas/en/formas-verbais.json';
 import KNOWN_NOUNS_JSON from '../../../tabelas/en/substantivos.json';
@@ -76,6 +77,7 @@ const IRREG: Record<string, [string, string]> = IRREG_JSON as unknown as Record<
 // Verbos regulares frequentes na Bíblia (forma base sem marca: o reverso só
 // acha flexionadas; sem esta lista "believe" caía em substantivo).
 const BASE_VERBS = new Set<string>(BASE_VERBS_JSON);
+const NOME_E_VERBO = new Set<string>(NOME_E_VERBO_JSON);
 
 // Mapa gerado dos verbetes POS-tagged: born→bear, was→be, etc. Substitui a
 // manutenção manual de listas de irregulares — basta o dicionário saber que a
@@ -338,7 +340,8 @@ function analyzeKjv(word: string): EnglishAnalysis | null {
   const kjvM = word.match(/^(.*?)(eth|est)$/);
   if (kjvM && word.length > 4 && kjvM[1].length >= 3) {
     const st = kjvM[1];
-    for (const c of [st, st + 'e']) {
+    // rideth: ride antes de rid (que daria riddeth).
+    for (const c of IRREG[st + 'e'] ? [st + 'e', st] : [st, st + 'e']) {
       if (IRREG[c] || BASE_VERBS.has(c) || ADJECTIVES.has(c)) {
         const [past, part] = IRREG[c] ?? [pastOf(c), pastOf(c)];
         return {
@@ -922,6 +925,7 @@ export function analyzeEnglishWord(input: string, opts?: MorphAnalyzeOptions): E
     if (u === s || u.length < 3 || /[eolsz]$/.test(s)) return s;
     return u;
   };
+const ED_DO_TEMA = new Set(['indeed', 'seed', 'deed', 'weed', 'reed', 'steed', 'speed', 'heed', 'creed', 'greed', 'naked', 'wicked', 'sacred', 'wretched', 'hundred', 'kindred', 'hatred', 'shed', 'sled']);
 const LEXICALIZED_ING_NOUNS = new Set([
   'beginning',
   'understanding',
@@ -958,11 +962,15 @@ const LEXICALIZED_ING_NOUNS = new Set([
       notes: ['Substantivo lexicalizado em -ing.', ...nt.notes],
     };
   }
-  const baseM = word.match(/^(.*?)(ed|ing|es|s)$/);
+  // plead, proceed, sing: verbo da lista não é forma de *plea/*procee.
+  // indeed, seed, naked: o -ed é da própria palavra.
+  const ehVerboBase = (BASE_VERBS.has(word) && posHint !== 'noun') || ED_DO_TEMA.has(word) || ((posHint === 'adjective' || posHint === 'noun' || posHint === 'adverb') && /ed$/.test(word));
+  const baseM = ehVerboBase ? null : word.match(/^(.*?)(ed|ing|es|s)$/);
   if (baseM) {
     const cand = baseM[1];
     const cand2 = word.endsWith('es') ? word.slice(0, -2) : cand;
-    for (const c of [cand, deDouble(cand), cand2]) {
+    for (const c of [cand + 'e', cand, deDouble(cand), cand2]) {
+      if (c === cand + 'e' && baseM[2] !== 'ing') continue;
       if (IRREG[c]) {
         const [past, part] = IRREG[c];
         return {
@@ -1031,7 +1039,7 @@ const LEXICALIZED_ING_NOUNS = new Set([
   }
   // forma flexionada regular (-ed/-ing/-es/-s) → verbo base (autoverificado:
   // escolhe o candidato cuja conjugação regenera a forma digitada)
-  const flexM = word.match(/^(.*?)(ed|ing)$/);
+  const flexM = ehVerboBase ? null : word.match(/^(.*?)(ed|ing)$/);
   if (flexM && word.length > 3 && flexM[1].length >= 2) {
     // -ied: cluster (marri-/dr-) → -y (marry/dry); CV simples (di-) → -ie (die)
     if (/[^aeiou]ied$/.test(word) && word.length > 4) {
@@ -1205,7 +1213,8 @@ const LEXICALIZED_ING_NOUNS = new Set([
       notes: ['Adjetivo: admite grau comparativo e superlativo.'],
     };
   }
-  if (posHint === 'verb' || BASE_VERBS.has(word)) {
+  // water, crown, rule: sem indicação da frase, a palavra solta é o substantivo.
+  if (posHint === 'verb' || (!posHint && BASE_VERBS.has(word) && !NOME_E_VERBO.has(word))) {
     const dual = DUAL_NOUN_VERB.has(word)
       ? ['Também substantivo comum (ex. “God is love”) — o contexto decide.']
       : [];

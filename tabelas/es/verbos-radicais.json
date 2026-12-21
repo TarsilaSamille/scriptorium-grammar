@@ -46,7 +46,7 @@
   "andar": { "presStem": "and", "pretStem": "anduv", "futStem": "andar", "part": "andado", "gerund": "andando" },
   "estar": { "presStem": "est", "pretStem": "estuv", "futStem": "estar", "part": "estado", "gerund": "estando" },
   "dar": { "presStem": "d", "pretStem": "di", "futStem": "dar", "part": "dado", "gerund": "dando" },
-  "oír": { "presStem": "oy", "pretStem": "oy", "futStem": "oír", "part": "oído", "gerund": "oyendo" },
+  "oír": { "presStem": "oy", "pretStem": "o", "futStem": "oir", "part": "oído", "gerund": "oyendo" },
   "traer": {
     "presStem": "tra",
     "pretStem": "traj",
@@ -57,15 +57,15 @@
   },
   "caer": {
     "presStem": "ca",
-    "pretStem": "cay",
+    "pretStem": "ca",
     "futStem": "caer",
     "part": "caído",
     "gerund": "cayendo",
     "subjPres": ["caiga", "caigas", "caiga", "caigamos", "caigáis", "caigan"]
   },
   "huir": {
-    "presStem": "huy",
-    "pretStem": "huy",
+    "presStem": "hu",
+    "pretStem": "hu",
     "futStem": "huir",
     "part": "huido",
     "gerund": "huyendo",
@@ -88,5 +88,68 @@
   "merecer": { "presStem": "merec", "pretStem": "merec", "futStem": "merecer", "part": "merecido", "gerund": "mereciendo" },
   "ofrecer": { "presStem": "ofrec", "pretStem": "ofrec", "futStem": "ofrecer", "part": "ofrecido", "gerund": "ofreciendo" },
   "parecer": { "presStem": "parec", "pretStem": "parec", "futStem": "parecer", "part": "parecido", "gerund": "pareciendo" },
-  "obedecer": { "presStem": "obedec", "pretStem": "obedec", "futStem": "obedecer", "part": "obedecido", "gerund": "obedeciendo" }
+  "obedecer": { "presStem": "obedec", "pretStem": "obedec", "futStem": "obedecer", "part": "obedecido", "gerund": "obedeciendo" },
+  "conducir": { "presStem": "conduc", "pretStem": "conduj", "futStem": "conducir", "part": "conducido", "gerund": "conduciendo" },
+  "introducir": { "presStem": "introduc", "pretStem": "introduj", "futStem": "introducir", "part": "introducido", "gerund": "introduciendo" },
+  "producir": { "presStem": "produc", "pretStem": "produj", "futStem": "producir", "part": "producido", "gerund": "produciendo" },
+  "reducir": { "presStem": "reduc", "pretStem": "reduj", "futStem": "reducir", "part": "reducido", "gerund": "reduciendo" },
+  "traducir": { "presStem": "traduc", "pretStem": "traduj", "futStem": "traducir", "part": "traducido", "gerund": "traduciendo" },
+  "seducir": { "presStem": "seduc", "pretStem": "seduj", "futStem": "seducir", "part": "seducido", "gerund": "seduciendo" },
+  "inducir": { "presStem": "induc", "pretStem": "induj", "futStem": "inducir", "part": "inducido", "gerund": "induciendo" },
+  "caber": {
+    "presStem": "cab",
+    "pretStem": "cup",
+    "futStem": "cabr",
+    "part": "cabido",
+    "gerund": "cabiendo",
+    "subjPres": ["quepa", "quepas", "quepa", "quepamos", "quepáis", "quepan"]
+  },
+  "valer": {
+    "presStem": "val",
+    "pretStem": "val",
+    "futStem": "valdr",
+    "part": "valido",
+    "gerund": "valiendo",
+    "subjPres": ["valga", "valgas", "valga", "valgamos", "valgáis", "valgan"]
+  },
+  "asir": {
+    "presStem": "as",
+    "pretStem": "as",
+    "futStem": "asir",
+    "part": "asido",
+    "gerund": "asiendo",
+    "subjPres": ["asga", "asgas", "asga", "asgamos", "asgáis", "asgan"]
+  },
+  "satisfacer": {
+    "presStem": "satisfac",
+    "pretStem": "satisfic",
+    "futStem": "satisfar",
+    "part": "satisfecho",
+    "gerund": "satisfaciendo",
+    "subjPres": ["satisfaga", "satisfagas", "satisfaga", "satisfagamos", "satisfagáis", "satisfagan"]
+  },
+  "raer": {
+    "presStem": "ra",
+    "pretStem": "ra",
+    "futStem": "raer",
+    "part": "raído",
+    "gerund": "rayendo",
+    "subjPres": ["raiga", "raigas", "raiga", "raigamos", "raigáis", "raigan"]
+  },
+  "bendecir": {
+    "presStem": "bendic",
+    "pretStem": "bendij",
+    "futStem": "bendecir",
+    "part": "bendecido",
+    "gerund": "bendiciendo",
+    "subjPres": ["bendiga", "bendigas", "bendiga", "bendigamos", "bendigáis", "bendigan"]
+  },
+  "maldecir": {
+    "presStem": "maldic",
+    "pretStem": "maldij",
+    "futStem": "maldecir",
+    "part": "maldecido",
+    "gerund": "maldiciendo",
+    "subjPres": ["maldiga", "maldigas", "maldiga", "maldigamos", "maldigáis", "maldigan"]
+  }
 }

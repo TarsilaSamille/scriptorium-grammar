@@ -51748,7 +51748,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde abend",
+            "werde / wird … abend",
           ],
           [
             "futuro II",
@@ -52055,7 +52055,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde ander",
+            "werde / wird … ander",
           ],
           [
             "futuro II",
@@ -52230,7 +52230,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde andere",
+            "werde / wird … andere",
           ],
           [
             "futuro II",
@@ -52405,7 +52405,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde anfang",
+            "werde / wird … anfang",
           ],
           [
             "futuro II",
@@ -52580,7 +52580,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde art",
+            "werde / wird … art",
           ],
           [
             "futuro II",
@@ -52710,13 +52710,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo forte",
     "lemma": "aufgehen",
     "notes": [
-      "Verbo de prefixo SEPARÁVEL (auf-): na oração principal o prefixo vai para o fim (… auf). No particípio, ge- entra no meio: aufgegeht.",
+      "Verbo de prefixo SEPARÁVEL (auf-): na oração principal o prefixo vai para o fim (… auf). No particípio, ge- entra no meio: aufgegangen.",
       "Verbo forte: gehen → ging → gegangen (muda a vogal do tema).",
       "Significado base: ir.",
     ],
     "tables": [
       {
-        "caption": "Presente (Präsens) — gehen",
+        "caption": "Presente (Präsens) — aufgehen",
         "head": [
           "",
           "1ª sg",
@@ -52741,7 +52741,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "section": "Indicativo",
       },
       {
-        "caption": "Pretérito (Präteritum) — gehen",
+        "caption": "Pretérito (Präteritum) — aufgehen",
         "head": [
           "",
           "1ª sg",
@@ -52766,7 +52766,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "section": "Indicativo",
       },
       {
-        "caption": "Perfeito / mais-que-perfeito — gehen",
+        "caption": "Perfeito / mais-que-perfeito — aufgehen",
         "head": [
           "tempo",
           "forma",
@@ -52775,21 +52775,21 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "perfeito",
-            "bin / ist … gegangen",
+            "bin / ist … aufgegangen",
           ],
           [
             "ex.: 1ª sg",
-            "ich bin gegangen auf",
+            "ich bin aufgegangen",
           ],
           [
             "m-q-perfeito",
-            "war … gegangen",
+            "war … aufgegangen",
           ],
         ],
         "section": "Indicativo",
       },
       {
-        "caption": "Futuro I / II — gehen",
+        "caption": "Futuro I / II — aufgehen",
         "head": [
           "tempo",
           "forma",
@@ -52798,17 +52798,17 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "werde / wird … gehen auf",
+            "werde / wird … aufgehen",
           ],
           [
             "futuro II",
-            "werde … gegangen sein",
+            "werde … aufgegangen sein",
           ],
         ],
         "section": "Indicativo",
       },
       {
-        "caption": "Conjuntivo I / II — gehen",
+        "caption": "Conjuntivo I / II — aufgehen",
         "head": [
           "modo",
           "1ª sg",
@@ -52842,7 +52842,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "section": "Conjuntivo (Konjunktiv)",
       },
       {
-        "caption": "Imperativo · infinitivos · particípios — gehen",
+        "caption": "Imperativo · infinitivos · particípios — aufgehen",
         "head": [
           "categoria",
           "forma",
@@ -52862,18 +52862,18 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "infinitivo",
-            "gehen auf",
+            "aufgehen",
             "aufzugehen",
           ],
           [
             "particípio I",
-            "gehend auf",
-            "der Gehende (substantivado) auf",
+            "aufgehend",
+            "der Aufgehende (substantivado)",
           ],
           [
             "particípio II",
             "aufgegangen",
-            "als Adjektiv: die gegangene … auf",
+            "als Adjektiv: die aufgegangene …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -52973,7 +52973,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde aus",
+            "werde / wird … aus",
           ],
           [
             "futuro II",
@@ -53451,15 +53451,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "perfeito",
-            "habe / hat … gebesonderet",
+            "habe / hat … besonderet",
           ],
           [
             "ex.: 1ª sg",
-            "ich habe gebesonderet",
+            "ich habe besonderet",
           ],
           [
             "m-q-perfeito",
-            "hatte … gebesonderet",
+            "hatte … besonderet",
           ],
         ],
         "section": "Indicativo",
@@ -53474,11 +53474,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde besondere",
+            "werde / wird … besondere",
           ],
           [
             "futuro II",
-            "werde … gebesonderet haben",
+            "werde … besonderet haben",
           ],
         ],
         "section": "Indicativo",
@@ -53548,8 +53548,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "particípio II",
-            "gebesonderet",
-            "als Adjektiv: die gebesonderete …",
+            "besonderet",
+            "als Adjektiv: die besonderete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -53626,15 +53626,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "perfeito",
-            "habe / hat … gebesonderst",
+            "habe / hat … besonderst",
           ],
           [
             "ex.: 1ª sg",
-            "ich habe gebesonderst",
+            "ich habe besonderst",
           ],
           [
             "m-q-perfeito",
-            "hatte … gebesonderst",
+            "hatte … besonderst",
           ],
         ],
         "section": "Indicativo",
@@ -53649,11 +53649,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde besonders",
+            "werde / wird … besonders",
           ],
           [
             "futuro II",
-            "werde … gebesonderst haben",
+            "werde … besonderst haben",
           ],
         ],
         "section": "Indicativo",
@@ -53723,8 +53723,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "particípio II",
-            "gebesonderst",
-            "als Adjektiv: die gebesonderste …",
+            "besonderst",
+            "als Adjektiv: die besonderste …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -53824,7 +53824,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde bäume",
+            "werde / wird … bäume",
           ],
           [
             "futuro II",
@@ -54338,7 +54338,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde daß",
+            "werde / wird … daß",
           ],
           [
             "futuro II",
@@ -54954,7 +54954,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde der/das",
+            "werde / wird … der/das",
           ],
           [
             "futuro II",
@@ -55397,7 +55397,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde er",
+            "werde / wird … er",
           ],
           [
             "futuro II",
@@ -55618,7 +55618,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde erst",
+            "werde / wird … erst",
           ],
           [
             "futuro II",
@@ -55770,15 +55770,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "perfeito",
-            "habe / hat … geerstet",
+            "habe / hat … erstet",
           ],
           [
             "ex.: 1ª sg",
-            "ich habe geerstet",
+            "ich habe erstet",
           ],
           [
             "m-q-perfeito",
-            "hatte … geerstet",
+            "hatte … erstet",
           ],
         ],
         "section": "Indicativo",
@@ -55793,11 +55793,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde erste",
+            "werde / wird … erste",
           ],
           [
             "futuro II",
-            "werde … geerstet haben",
+            "werde … erstet haben",
           ],
         ],
         "section": "Indicativo",
@@ -55867,8 +55867,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "particípio II",
-            "geerstet",
-            "als Adjektiv: die geerstete …",
+            "erstet",
+            "als Adjektiv: die erstete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -55968,7 +55968,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde es",
+            "werde / wird … es",
           ],
           [
             "futuro II",
@@ -56143,7 +56143,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde feste",
+            "werde / wird … feste",
           ],
           [
             "futuro II",
@@ -56318,7 +56318,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde finster",
+            "werde / wird … finster",
           ],
           [
             "futuro II",
@@ -56539,7 +56539,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde frucht",
+            "werde / wird … frucht",
           ],
           [
             "futuro II",
@@ -57063,15 +57063,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "perfeito",
-            "habe / hat … gegeschaht",
+            "habe / hat … geschaht",
           ],
           [
             "ex.: 1ª sg",
-            "ich habe gegeschaht",
+            "ich habe geschaht",
           ],
           [
             "m-q-perfeito",
-            "hatte … gegeschaht",
+            "hatte … geschaht",
           ],
         ],
         "section": "Indicativo",
@@ -57086,11 +57086,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde geschah",
+            "werde / wird … geschah",
           ],
           [
             "futuro II",
-            "werde … gegeschaht haben",
+            "werde … geschaht haben",
           ],
         ],
         "section": "Indicativo",
@@ -57160,8 +57160,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "particípio II",
-            "gegeschaht",
-            "als Adjektiv: die gegeschahte …",
+            "geschaht",
+            "als Adjektiv: die geschahte …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -57173,10 +57173,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "tema: gescheh-",
     "gloss": null,
-    "kindId": "verb-weak",
-    "kindLabel": "Verbo fraco (regular)",
+    "kindId": "verb-strong",
+    "kindLabel": "Verbo forte",
     "lemma": "geschehen",
-    "notes": [],
+    "notes": [
+      "Verbo forte: geschehen → geschah → geschehen (muda a vogal do tema).",
+    ],
     "tables": [
       {
         "caption": "Presente (Präsens) — geschehen",
@@ -57194,8 +57196,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "forma",
             "geschehe",
-            "geschehst",
-            "gescheht",
+            "geschiehst",
+            "geschieht",
             "geschehen",
             "gescheht",
             "geschehen",
@@ -57218,12 +57220,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "forma",
-            "geschehte",
-            "geschehtest",
-            "geschehte",
-            "geschehten",
-            "geschehtet",
-            "geschehten",
+            "geschah",
+            "geschahst",
+            "geschah",
+            "geschahen",
+            "geschaht",
+            "geschahen",
           ],
         ],
         "section": "Indicativo",
@@ -57234,19 +57236,19 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "tempo",
           "forma",
         ],
-        "note": "Perfeito = haben + particípio II; mais-que-perfeito = hatte + particípio II.",
+        "note": "Perfeito = sein + particípio II; mais-que-perfeito = war + particípio II.",
         "rows": [
           [
             "perfeito",
-            "habe / hat … gegescheht",
+            "bin / ist … geschehen",
           ],
           [
             "ex.: 1ª sg",
-            "ich habe gegescheht",
+            "ich bin geschehen",
           ],
           [
             "m-q-perfeito",
-            "hatte … gegescheht",
+            "war … geschehen",
           ],
         ],
         "section": "Indicativo",
@@ -57261,11 +57263,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde geschehen",
+            "werde / wird … geschehen",
           ],
           [
             "futuro II",
-            "werde … gegescheht haben",
+            "werde … geschehen sein",
           ],
         ],
         "section": "Indicativo",
@@ -57294,12 +57296,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "konj. II",
-            "geschehte",
-            "geschehtest",
-            "geschehte",
-            "geschehten",
-            "geschehtet",
-            "geschehten",
+            "geschähe",
+            "geschähest",
+            "geschähe",
+            "geschähen",
+            "geschähet",
+            "geschähen",
           ],
         ],
         "section": "Conjuntivo (Konjunktiv)",
@@ -57315,7 +57317,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo sg",
-            "geschehe",
+            "geschieh",
             "—",
           ],
           [
@@ -57335,8 +57337,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "particípio II",
-            "gegescheht",
-            "als Adjektiv: die gegeschehte …",
+            "geschehen",
+            "als Adjektiv: die geschehene …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -57482,7 +57484,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde gottes",
+            "werde / wird … gottes",
           ],
           [
             "futuro II",
@@ -57657,7 +57659,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde gras",
+            "werde / wird … gras",
           ],
           [
             "futuro II",
@@ -58204,7 +58206,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde kraut",
+            "werde / wird … kraut",
           ],
           [
             "futuro II",
@@ -58379,7 +58381,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde lasse",
+            "werde / wird … lasse",
           ],
           [
             "futuro II",
@@ -58466,10 +58468,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "tema: lass-",
     "gloss": null,
-    "kindId": "verb-weak",
-    "kindLabel": "Verbo fraco (regular)",
+    "kindId": "verb-strong",
+    "kindLabel": "Verbo forte",
     "lemma": "lassen",
-    "notes": [],
+    "notes": [
+      "Verbo forte: lassen → ließ → gelassen (muda a vogal do tema).",
+    ],
     "tables": [
       {
         "caption": "Presente (Präsens) — lassen",
@@ -58487,8 +58491,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "forma",
             "lasse",
-            "lasst",
-            "lasst",
+            "lässt",
+            "lässt",
             "lassen",
             "lasst",
             "lassen",
@@ -58511,12 +58515,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "forma",
-            "lasste",
-            "lasstest",
-            "lasste",
-            "lassten",
-            "lasstet",
-            "lassten",
+            "ließ",
+            "ließt",
+            "ließ",
+            "ließen",
+            "ließt",
+            "ließen",
           ],
         ],
         "section": "Indicativo",
@@ -58531,15 +58535,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "perfeito",
-            "habe / hat … gelasst",
+            "habe / hat … gelassen",
           ],
           [
             "ex.: 1ª sg",
-            "ich habe gelasst",
+            "ich habe gelassen",
           ],
           [
             "m-q-perfeito",
-            "hatte … gelasst",
+            "hatte … gelassen",
           ],
         ],
         "section": "Indicativo",
@@ -58554,11 +58558,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde lassen",
+            "werde / wird … lassen",
           ],
           [
             "futuro II",
-            "werde … gelasst haben",
+            "werde … gelassen haben",
           ],
         ],
         "section": "Indicativo",
@@ -58587,12 +58591,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "konj. II",
-            "lasste",
-            "lasstest",
-            "lasste",
-            "lassten",
-            "lasstet",
-            "lassten",
+            "ließe",
+            "ließest",
+            "ließe",
+            "ließen",
+            "ließet",
+            "ließen",
           ],
         ],
         "section": "Conjuntivo (Konjunktiv)",
@@ -58628,8 +58632,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "particípio II",
-            "gelasst",
-            "als Adjektiv: die gelasste …",
+            "gelassen",
+            "als Adjektiv: die gelassene …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -58940,7 +58944,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde machen",
+            "werde / wird … machen",
           ],
           [
             "futuro II",
@@ -59115,7 +59119,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde machte",
+            "werde / wird … machte",
           ],
           [
             "futuro II",
@@ -59290,7 +59294,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde man",
+            "werde / wird … man",
           ],
           [
             "futuro II",
@@ -59465,7 +59469,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde meer",
+            "werde / wird … meer",
           ],
           [
             "futuro II",
@@ -59772,7 +59776,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde nannte",
+            "werde / wird … nannte",
           ],
           [
             "futuro II",
@@ -60303,7 +60307,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde sammeln",
+            "werde / wird … sammeln",
           ],
           [
             "futuro II",
@@ -60478,7 +60482,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde sammle",
+            "werde / wird … sammle",
           ],
           [
             "futuro II",
@@ -60653,7 +60657,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde sammlung",
+            "werde / wird … sammlung",
           ],
           [
             "futuro II",
@@ -60918,10 +60922,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "tema: scheid-",
     "gloss": null,
-    "kindId": "verb-weak",
-    "kindLabel": "Verbo fraco (regular)",
+    "kindId": "verb-strong",
+    "kindLabel": "Verbo forte",
     "lemma": "scheiden",
-    "notes": [],
+    "notes": [
+      "Verbo forte: scheiden → schied → geschieden (muda a vogal do tema).",
+    ],
     "tables": [
       {
         "caption": "Presente (Präsens) — scheiden",
@@ -60963,12 +60969,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "forma",
-            "scheidete",
-            "scheidetest",
-            "scheidete",
-            "scheideten",
-            "scheidetet",
-            "scheideten",
+            "schied",
+            "schiedest",
+            "schied",
+            "schieden",
+            "schiedet",
+            "schieden",
           ],
         ],
         "section": "Indicativo",
@@ -60983,15 +60989,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "perfeito",
-            "habe / hat … gescheidet",
+            "habe / hat … geschieden",
           ],
           [
             "ex.: 1ª sg",
-            "ich habe gescheidet",
+            "ich habe geschieden",
           ],
           [
             "m-q-perfeito",
-            "hatte … gescheidet",
+            "hatte … geschieden",
           ],
         ],
         "section": "Indicativo",
@@ -61006,11 +61012,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde scheiden",
+            "werde / wird … scheiden",
           ],
           [
             "futuro II",
-            "werde … gescheidet haben",
+            "werde … geschieden haben",
           ],
         ],
         "section": "Indicativo",
@@ -61039,12 +61045,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "konj. II",
-            "scheidete",
-            "scheidetest",
-            "scheidete",
-            "scheideten",
-            "scheidetet",
-            "scheideten",
+            "schiede",
+            "schiedest",
+            "schiede",
+            "schieden",
+            "schiedet",
+            "schieden",
           ],
         ],
         "section": "Conjuntivo (Konjunktiv)",
@@ -61080,8 +61086,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "particípio II",
-            "gescheidet",
-            "als Adjektiv: die gescheidete …",
+            "geschieden",
+            "als Adjektiv: die geschiedene …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -61181,7 +61187,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde schied",
+            "werde / wird … schied",
           ],
           [
             "futuro II",
@@ -61535,7 +61541,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde schweben",
+            "werde / wird … schweben",
           ],
           [
             "futuro II",
@@ -61712,7 +61718,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde schweben",
+            "werde / wird … schweben",
           ],
           [
             "futuro II",
@@ -61887,7 +61893,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde sehe",
+            "werde / wird … sehe",
           ],
           [
             "futuro II",
@@ -62240,7 +62246,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde sei",
+            "werde / wird … sei",
           ],
           [
             "futuro II",
@@ -62555,7 +62561,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde seiner",
+            "werde / wird … seiner",
           ],
           [
             "futuro II",
@@ -62730,7 +62736,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde sich",
+            "werde / wird … sich",
           ],
           [
             "futuro II",
@@ -63471,7 +63477,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde trocken",
+            "werde / wird … trocken",
           ],
           [
             "futuro II",
@@ -63646,7 +63652,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde trockene",
+            "werde / wird … trockene",
           ],
           [
             "futuro II",
@@ -63914,7 +63920,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde unterscheiden",
+            "werde / wird … unterscheiden",
           ],
           [
             "futuro II",
@@ -64089,7 +64095,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde unterschied",
+            "werde / wird … unterschied",
           ],
           [
             "futuro II",
@@ -64444,7 +64450,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde ward",
+            "werde / wird … ward",
           ],
           [
             "futuro II",
@@ -64712,7 +64718,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde weiden",
+            "werde / wird … weiden",
           ],
           [
             "futuro II",
@@ -64889,7 +64895,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde weiden",
+            "werde / wird … weiden",
           ],
           [
             "futuro II",
@@ -65064,7 +65070,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde werde",
+            "werde / wird … werde",
           ],
           [
             "futuro II",
@@ -65379,7 +65385,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde wüst",
+            "werde / wird … wüst",
           ],
           [
             "futuro II",
@@ -65593,7 +65599,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "futuro I",
-            "ich werde örter",
+            "werde / wird … örter",
           ],
           [
             "futuro II",
@@ -66289,17 +66295,17 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "nós",
             "creavimus",
-            "creatus sumus",
+            "creati sumus",
           ],
           [
             "vós",
             "creavistis",
-            "creatus estis",
+            "creati estis",
           ],
           [
             "eles",
             "creaverunt",
-            "creatus sunt",
+            "creati sunt",
           ],
         ],
         "section": "Indicativo · perfectum (passado)",
@@ -66623,17 +66629,17 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "nós",
             "creavimus",
-            "creatus sumus",
+            "creati sumus",
           ],
           [
             "vós",
             "creavistis",
-            "creatus estis",
+            "creati estis",
           ],
           [
             "eles",
             "creaverunt",
-            "creatus sunt",
+            "creati sunt",
           ],
         ],
         "section": "Indicativo · perfectum (passado)",
@@ -67210,7 +67216,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "dicere",
     "notes": [
       "Forma flexionada de dicere.",
-      "Particípio inferido pela regra fonética (g→ct, p→pt, d→s) — confira.",
       "Significado base: dizer.",
     ],
     "tables": [
@@ -67353,17 +67358,17 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "nós",
             "diximus",
-            "dictus sumus",
+            "dicti sumus",
           ],
           [
             "vós",
             "dixistis",
-            "dictus estis",
+            "dicti estis",
           ],
           [
             "eles",
             "dixerunt",
-            "dictus sunt",
+            "dicti sunt",
           ],
         ],
         "section": "Indicativo · perfectum (passado)",
@@ -67474,7 +67479,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "presente",
-            "dice",
+            "dic",
             "dicite",
           ],
           [
@@ -67545,7 +67550,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "notes": [
       "Enclítica -que (“e”) separada de dixit.",
       "Forma flexionada de dicere.",
-      "Particípio inferido pela regra fonética (g→ct, p→pt, d→s) — confira.",
       "Significado base: dizer.",
     ],
     "tables": [
@@ -67688,17 +67692,17 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "nós",
             "diximus",
-            "dictus sumus",
+            "dicti sumus",
           ],
           [
             "vós",
             "dixistis",
-            "dictus estis",
+            "dicti estis",
           ],
           [
             "eles",
             "dixerunt",
-            "dictus sunt",
+            "dicti sunt",
           ],
         ],
         "section": "Indicativo · perfectum (passado)",
@@ -67809,7 +67813,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "presente",
-            "dice",
+            "dic",
             "dicite",
           ],
           [
@@ -69503,83 +69507,334 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "fecit": {
     "action": null,
-    "extra": "tema: facio-",
-    "gloss": null,
-    "kindId": "verb-irregular",
-    "kindLabel": "Verbo irregular",
+    "extra": "tema: fac-",
+    "gloss": "fazer",
+    "kindId": "verb-3io",
+    "kindLabel": "Verbo · 3ª conjugação em -io (capio)",
     "lemma": "facio",
     "notes": [
       "Forma flexionada de facio.",
-      "facio, facere, feci, factum — verbo irregular da 3ª conjugação.",
+      "Infinitivo: facere.",
+      "Significado base: fazer.",
     ],
     "tables": [
       {
-        "caption": "Presente — facio",
+        "caption": "Presente — facere",
         "head": [
           "pessoa",
-          "forma",
+          "ativo",
+          "passivo",
         ],
+        "note": undefined,
         "rows": [
           [
             "eu",
             "facio",
+            "fio",
           ],
           [
             "tu",
             "facis",
+            "fis",
           ],
           [
             "ele",
             "facit",
+            "fit",
           ],
           [
             "nós",
             "facimus",
+            "fimus",
           ],
           [
             "vós",
             "facitis",
+            "fitis",
           ],
           [
             "eles",
             "faciunt",
+            "fiunt",
           ],
         ],
         "section": "Indicativo · infectum (presente)",
       },
       {
-        "caption": "Perfeito — facio",
+        "caption": "Imperfeito (-ba-) — facere",
         "head": [
           "pessoa",
           "forma",
         ],
+        "note": "Ação duradoura no passado (“-ava”).",
+        "rows": [
+          [
+            "eu",
+            "faciebam",
+          ],
+          [
+            "tu",
+            "faciebas",
+          ],
+          [
+            "ele",
+            "faciebat",
+          ],
+          [
+            "nós",
+            "faciebamus",
+          ],
+          [
+            "vós",
+            "faciebatis",
+          ],
+          [
+            "eles",
+            "faciebant",
+          ],
+        ],
+        "section": "Indicativo · infectum (presente)",
+      },
+      {
+        "caption": "Futuro — facere",
+        "head": [
+          "pessoa",
+          "forma",
+        ],
+        "note": undefined,
+        "rows": [
+          [
+            "eu",
+            "faciam",
+          ],
+          [
+            "tu",
+            "facies",
+          ],
+          [
+            "ele",
+            "faciet",
+          ],
+          [
+            "nós",
+            "faciemus",
+          ],
+          [
+            "vós",
+            "facietis",
+          ],
+          [
+            "eles",
+            "facient",
+          ],
+        ],
+        "section": "Indicativo · infectum (presente)",
+      },
+      {
+        "caption": "Perfeito (passado pontual) — facere",
+        "head": [
+          "pessoa",
+          "ativo",
+          "passivo",
+        ],
+        "note": "Passiva perfeita = particípio + esse (“foi amado”).",
         "rows": [
           [
             "eu",
             "feci",
+            "factus sum",
           ],
           [
             "tu",
             "fecisti",
+            "factus es",
           ],
           [
             "ele",
             "fecit",
+            "factus est",
           ],
           [
             "nós",
             "fecimus",
+            "facti sumus",
           ],
           [
             "vós",
             "fecistis",
+            "facti estis",
           ],
           [
             "eles",
             "fecerunt",
+            "facti sunt",
           ],
         ],
-        "section": "Indicativo · infectum (presente)",
+        "section": "Indicativo · perfectum (passado)",
+      },
+      {
+        "caption": "Mais-que-perfeito · futuro exato — facere",
+        "head": [
+          "tempo",
+          "eu",
+          "ele",
+          "eles",
+        ],
+        "note": "“Tinha amado” e “terei amado”.",
+        "rows": [
+          [
+            "m-q-perfeito",
+            "feceram",
+            "fecerat",
+            "fecerant",
+          ],
+          [
+            "futuro exato",
+            "fecero",
+            "fecerit",
+            "fecerint",
+          ],
+        ],
+        "section": "Indicativo · perfectum (passado)",
+      },
+      {
+        "caption": "Subjuntivo presente — facere",
+        "head": [
+          "pessoa",
+          "forma",
+        ],
+        "note": "Desejo, finalidade, dúvida (“que eu ame”). 1ª troca a→e; demais trocam e/i→a.",
+        "rows": [
+          [
+            "eu",
+            "faciam",
+          ],
+          [
+            "tu",
+            "facias",
+          ],
+          [
+            "ele",
+            "faciat",
+          ],
+          [
+            "nós",
+            "faciamus",
+          ],
+          [
+            "vós",
+            "faciatis",
+          ],
+          [
+            "eles",
+            "faciant",
+          ],
+        ],
+        "section": "Subjuntivo",
+      },
+      {
+        "caption": "Subjuntivo imperfeito — facere",
+        "head": [
+          "pessoa",
+          "forma",
+        ],
+        "note": "Infinitivo + desinência (“se eu amasse”: amarem…).",
+        "rows": [
+          [
+            "eu",
+            "facerem",
+          ],
+          [
+            "tu",
+            "faceres",
+          ],
+          [
+            "ele",
+            "faceret",
+          ],
+          [
+            "nós",
+            "faceremus",
+          ],
+          [
+            "vós",
+            "faceretis",
+          ],
+          [
+            "eles",
+            "facerent",
+          ],
+        ],
+        "section": "Subjuntivo",
+      },
+      {
+        "caption": "Imperativo — facere",
+        "head": [
+          "forma",
+          "sg",
+          "pl",
+        ],
+        "note": undefined,
+        "rows": [
+          [
+            "presente",
+            "fac",
+            "facite",
+          ],
+          [
+            "futuro",
+            "facito",
+            "facitote / faciunto",
+          ],
+        ],
+        "section": "Imperativo · formas nominais",
+      },
+      {
+        "caption": "Infinitivos · particípios — facere",
+        "head": [
+          "categoria",
+          "ativo",
+          "passivo",
+        ],
+        "note": "Gerúndio (amandi, amando…) e supino (amatum “para amar”, amatu “de amar”) seguem o tema do particípio.",
+        "rows": [
+          [
+            "inf. presente",
+            "facere",
+            "fieri",
+          ],
+          [
+            "inf. perfeito",
+            "fecisse",
+            "factus esse",
+          ],
+          [
+            "inf. futuro",
+            "facturus esse",
+            "factum iri",
+          ],
+          [
+            "part. presente",
+            "faciens",
+            "—",
+          ],
+          [
+            "part. perfeito",
+            "—",
+            "factus",
+          ],
+          [
+            "part. futuro",
+            "facturus",
+            "—",
+          ],
+          [
+            "gerundivo",
+            "—",
+            "faciendus (-ndus: “a ser …-ado”)",
+          ],
+        ],
+        "section": "Imperativo · formas nominais",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/facio#Latin",
@@ -70106,57 +70361,333 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "genuit": {
     "action": null,
-    "extra": "",
+    "extra": "tema: gign-",
     "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo (declinação)",
+    "kindId": "verb-3",
+    "kindLabel": "Verbo · 3ª conjugação (-ere)",
     "lemma": "gigno",
     "notes": [
       "Forma flexionada de gigno.",
-      "Tema inferido do nominativo — informe o GENITIVO no campo “Genitivo (3ª decl.)” para as formas exatas (ex.: para rex → regis, tema reg-).",
+      "Infinitivo: gignere.",
     ],
     "tables": [
       {
-        "caption": "Declinação — gigno (3ª declinação · tema gign-)",
+        "caption": "Presente — gignere",
         "head": [
-          "caso",
-          "singular",
-          "plural",
+          "pessoa",
+          "ativo",
+          "passivo",
         ],
-        "note": "Tipo em -i (civis, mare): gen. pl. -ium, nom./ac. pl. neutro -ia. Neutros: nom./ac./voc. iguais.",
+        "note": undefined,
         "rows": [
           [
-            "nominativo",
+            "eu",
             "gigno",
-            "gignes",
+            "gignor",
           ],
           [
-            "genitivo",
+            "tu",
             "gignis",
-            "gignum",
+            "gigneris",
           ],
           [
-            "dativo",
-            "gigni",
-            "gignibus",
+            "ele",
+            "gignit",
+            "gignitur",
           ],
           [
-            "acusativo",
-            "gignem",
-            "gignes",
+            "nós",
+            "gignimus",
+            "gignimur",
           ],
           [
-            "ablativo",
-            "gigne",
-            "gignibus",
+            "vós",
+            "gignitis",
+            "gignimini",
           ],
           [
-            "vocativo",
-            "gigno",
-            "gignes",
+            "eles",
+            "gignunt",
+            "gignuntur",
           ],
         ],
-        "section": "Substantivo",
+        "section": "Indicativo · infectum (presente)",
+      },
+      {
+        "caption": "Imperfeito (-ba-) — gignere",
+        "head": [
+          "pessoa",
+          "forma",
+        ],
+        "note": "Ação duradoura no passado (“-ava”).",
+        "rows": [
+          [
+            "eu",
+            "gignebam",
+          ],
+          [
+            "tu",
+            "gignebas",
+          ],
+          [
+            "ele",
+            "gignebat",
+          ],
+          [
+            "nós",
+            "gignebamus",
+          ],
+          [
+            "vós",
+            "gignebatis",
+          ],
+          [
+            "eles",
+            "gignebant",
+          ],
+        ],
+        "section": "Indicativo · infectum (presente)",
+      },
+      {
+        "caption": "Futuro — gignere",
+        "head": [
+          "pessoa",
+          "forma",
+        ],
+        "note": undefined,
+        "rows": [
+          [
+            "eu",
+            "gignam",
+          ],
+          [
+            "tu",
+            "gignes",
+          ],
+          [
+            "ele",
+            "gignet",
+          ],
+          [
+            "nós",
+            "gignemus",
+          ],
+          [
+            "vós",
+            "gignetis",
+          ],
+          [
+            "eles",
+            "gignent",
+          ],
+        ],
+        "section": "Indicativo · infectum (presente)",
+      },
+      {
+        "caption": "Perfeito (passado pontual) — gignere",
+        "head": [
+          "pessoa",
+          "ativo",
+          "passivo",
+        ],
+        "note": "Passiva perfeita = particípio + esse (“foi amado”).",
+        "rows": [
+          [
+            "eu",
+            "genui",
+            "genitus sum",
+          ],
+          [
+            "tu",
+            "genuisti",
+            "genitus es",
+          ],
+          [
+            "ele",
+            "genuit",
+            "genitus est",
+          ],
+          [
+            "nós",
+            "genuimus",
+            "geniti sumus",
+          ],
+          [
+            "vós",
+            "genuistis",
+            "geniti estis",
+          ],
+          [
+            "eles",
+            "genuerunt",
+            "geniti sunt",
+          ],
+        ],
+        "section": "Indicativo · perfectum (passado)",
+      },
+      {
+        "caption": "Mais-que-perfeito · futuro exato — gignere",
+        "head": [
+          "tempo",
+          "eu",
+          "ele",
+          "eles",
+        ],
+        "note": "“Tinha amado” e “terei amado”.",
+        "rows": [
+          [
+            "m-q-perfeito",
+            "genueram",
+            "genuerat",
+            "genuerant",
+          ],
+          [
+            "futuro exato",
+            "genuero",
+            "genuerit",
+            "genuerint",
+          ],
+        ],
+        "section": "Indicativo · perfectum (passado)",
+      },
+      {
+        "caption": "Subjuntivo presente — gignere",
+        "head": [
+          "pessoa",
+          "forma",
+        ],
+        "note": "Desejo, finalidade, dúvida (“que eu ame”). 1ª troca a→e; demais trocam e/i→a.",
+        "rows": [
+          [
+            "eu",
+            "gignam",
+          ],
+          [
+            "tu",
+            "gignas",
+          ],
+          [
+            "ele",
+            "gignat",
+          ],
+          [
+            "nós",
+            "gignamus",
+          ],
+          [
+            "vós",
+            "gignatis",
+          ],
+          [
+            "eles",
+            "gignant",
+          ],
+        ],
+        "section": "Subjuntivo",
+      },
+      {
+        "caption": "Subjuntivo imperfeito — gignere",
+        "head": [
+          "pessoa",
+          "forma",
+        ],
+        "note": "Infinitivo + desinência (“se eu amasse”: amarem…).",
+        "rows": [
+          [
+            "eu",
+            "gignerem",
+          ],
+          [
+            "tu",
+            "gigneres",
+          ],
+          [
+            "ele",
+            "gigneret",
+          ],
+          [
+            "nós",
+            "gigneremus",
+          ],
+          [
+            "vós",
+            "gigneretis",
+          ],
+          [
+            "eles",
+            "gignerent",
+          ],
+        ],
+        "section": "Subjuntivo",
+      },
+      {
+        "caption": "Imperativo — gignere",
+        "head": [
+          "forma",
+          "sg",
+          "pl",
+        ],
+        "note": undefined,
+        "rows": [
+          [
+            "presente",
+            "gigne",
+            "gignite",
+          ],
+          [
+            "futuro",
+            "gignito",
+            "gignitote / gignunto",
+          ],
+        ],
+        "section": "Imperativo · formas nominais",
+      },
+      {
+        "caption": "Infinitivos · particípios — gignere",
+        "head": [
+          "categoria",
+          "ativo",
+          "passivo",
+        ],
+        "note": "Gerúndio (amandi, amando…) e supino (amatum “para amar”, amatu “de amar”) seguem o tema do particípio.",
+        "rows": [
+          [
+            "inf. presente",
+            "gignere",
+            "gigni",
+          ],
+          [
+            "inf. perfeito",
+            "genuisse",
+            "genitus esse",
+          ],
+          [
+            "inf. futuro",
+            "geniturus esse",
+            "genitum iri",
+          ],
+          [
+            "part. presente",
+            "gignens",
+            "—",
+          ],
+          [
+            "part. perfeito",
+            "—",
+            "genitus",
+          ],
+          [
+            "part. futuro",
+            "geniturus",
+            "—",
+          ],
+          [
+            "gerundivo",
+            "—",
+            "gignendus (-ndus: “a ser …-ado”)",
+          ],
+        ],
+        "section": "Imperativo · formas nominais",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/gigno#Latin",
@@ -73722,17 +74253,17 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "nós",
             "respondimus",
-            "responsus sumus",
+            "responsi sumus",
           ],
           [
             "vós",
             "respondistis",
-            "responsus estis",
+            "responsi estis",
           ],
           [
             "eles",
             "responderunt",
-            "responsus sunt",
+            "responsi sunt",
           ],
         ],
         "section": "Indicativo · perfectum (passado)",
@@ -73844,12 +74375,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "presente",
             "responde",
-            "respondite",
+            "respondete",
           ],
           [
             "futuro",
-            "respondito",
-            "responditote / respondento",
+            "respondeto",
+            "respondetote / respondento",
           ],
         ],
         "section": "Imperativo · formas nominais",
@@ -76209,6 +76740,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Substantivo",
     "lemma": "así",
     "notes": [
+      "Substantivo comum — exceção nominal para evitar classificação verbal incorreta.",
       "Plural regular: -s após vogal átona, -es após consoante (árbol→árboles), -z→-ces (luz→luces).",
     ],
     "tables": [
@@ -78133,7 +78665,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "particípio",
-            "cubrido",
+            "cubierto",
           ],
         ],
         "section": "Imperativo · formas nominais",
@@ -78344,7 +78876,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "particípio",
-            "cubrido",
+            "cubierto",
           ],
         ],
         "section": "Imperativo · formas nominais",
@@ -80570,21 +81102,21 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "imperfecto (-ra)",
-            "estuvara",
-            "estuvaras",
-            "estuvara",
-            "estuváramos",
-            "estuvarais",
-            "estuvaran",
+            "estuviera",
+            "estuvieras",
+            "estuviera",
+            "estuviéramos",
+            "estuvierais",
+            "estuvieran",
           ],
           [
             "imperfecto (-se)",
-            "estuvase",
-            "estuvases",
-            "estuvase",
-            "estuvásemos",
-            "estuvaseis",
-            "estuvasen",
+            "estuviese",
+            "estuvieses",
+            "estuviese",
+            "estuviésemos",
+            "estuvieseis",
+            "estuviesen",
           ],
         ],
         "section": "Subjuntivo",
@@ -85096,59 +85628,212 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo",
-    "lemma": "produzca",
+    "kindId": "verb-irregular",
+    "kindLabel": "Verbo irregular",
+    "lemma": "producir",
     "notes": [
-      "Plural regular: -s após vogal átona, -es após consoante (árbol→árboles), -z→-ces (luz→luces).",
-      "Forma pode ser substantivo ou adjetivo — ambas as leituras acima.",
+      "Forma flexionada de producir.",
     ],
     "tables": [
       {
-        "caption": "Substantivo — produzca",
-        "head": [
-          "número",
-          "forma",
-        ],
-        "note": "Gênero: feminino (provável).",
-        "rows": [
-          [
-            "singular",
-            "produzca",
-          ],
-          [
-            "plural",
-            "produzcas",
-          ],
-        ],
-        "section": "Substantivo",
-        "wordClass": "noun",
-      },
-      {
-        "caption": "Adjetivo — produzca",
+        "caption": "Presente do indicativo — producir",
         "head": [
           "",
-          "masculino",
-          "feminino",
+          "1ª sg",
+          "2ª sg",
+          "3ª sg",
+          "1ª pl",
+          "2ª pl",
+          "3ª pl",
         ],
-        "note": "Grau: más/menos + adjetivo; superlativo el/la más…; -ísimo (buenísimo).",
+        "note": undefined,
         "rows": [
           [
-            "singular",
+            "ativo",
             "produzco",
+            "produces",
+            "produce",
+            "producimos",
+            "producís",
+            "producen",
+          ],
+        ],
+        "section": "Indicativo",
+        "wordClass": "verb",
+      },
+      {
+        "caption": "Pretérito perfecto simple — producir",
+        "head": [
+          "",
+          "1ª sg",
+          "2ª sg",
+          "3ª sg",
+          "1ª pl",
+          "2ª pl",
+          "3ª pl",
+        ],
+        "note": undefined,
+        "rows": [
+          [
+            "ativo",
+            "produje",
+            "produjiste",
+            "produjo",
+            "produjimos",
+            "produjisteis",
+            "produjeron",
+          ],
+        ],
+        "section": "Indicativo",
+        "wordClass": "verb",
+      },
+      {
+        "caption": "Pretérito imperfecto — producir",
+        "head": [
+          "",
+          "1ª sg",
+          "2ª sg",
+          "3ª sg",
+          "1ª pl",
+          "2ª pl",
+          "3ª pl",
+        ],
+        "note": undefined,
+        "rows": [
+          [
+            "ativo",
+            "producía",
+            "producías",
+            "producía",
+            "producíamos",
+            "producíais",
+            "producían",
+          ],
+        ],
+        "section": "Indicativo",
+        "wordClass": "verb",
+      },
+      {
+        "caption": "Futuro / condicional — producir",
+        "head": [
+          "tempo",
+          "1ª sg",
+          "2ª sg",
+          "3ª sg",
+          "1ª pl",
+          "2ª pl",
+          "3ª pl",
+        ],
+        "note": "Futuro e condicional usam o tema do infinitivo (producir-).",
+        "rows": [
+          [
+            "futuro",
+            "produciré",
+            "producirás",
+            "producirá",
+            "produciremos",
+            "produciréis",
+            "producirán",
+          ],
+          [
+            "condicional",
+            "produciría",
+            "producirías",
+            "produciría",
+            "produciríamos",
+            "produciríais",
+            "producirían",
+          ],
+        ],
+        "section": "Indicativo",
+        "wordClass": "verb",
+      },
+      {
+        "caption": "Subjuntivo — producir",
+        "head": [
+          "modo",
+          "1ª sg",
+          "2ª sg",
+          "3ª sg",
+          "1ª pl",
+          "2ª pl",
+          "3ª pl",
+        ],
+        "note": undefined,
+        "rows": [
+          [
+            "presente",
+            "produzca",
+            "produzcas",
+            "produzca",
+            "produzcamos",
+            "produzcáis",
+            "produzcan",
+          ],
+          [
+            "imperfecto (-ra)",
+            "produjera",
+            "produjeras",
+            "produjera",
+            "produjéramos",
+            "produjerais",
+            "produjeran",
+          ],
+          [
+            "imperfecto (-se)",
+            "produjese",
+            "produjeses",
+            "produjese",
+            "produjésemos",
+            "produjeseis",
+            "produjesen",
+          ],
+        ],
+        "section": "Subjuntivo",
+        "wordClass": "verb",
+      },
+      {
+        "caption": "Imperativo · formas nominais — producir",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "Perfeitos com haber + particípio (he amado); progressivo com estar + gerúndio.",
+        "rows": [
+          [
+            "imperativo tú",
+            "produce",
+          ],
+          [
+            "imperativo Ud.",
             "produzca",
           ],
           [
-            "plural",
-            "produzcos",
-            "produzcas",
+            "imperativo vosotros",
+            "producid",
+          ],
+          [
+            "imperativo Uds.",
+            "produzcan",
+          ],
+          [
+            "infinitivo",
+            "producir",
+          ],
+          [
+            "gerúndio",
+            "produciendo",
+          ],
+          [
+            "particípio",
+            "producido",
           ],
         ],
-        "section": "Adjetivo",
-        "wordClass": "adjective",
+        "section": "Imperativo · formas nominais",
+        "wordClass": "verb",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/produzca#Spanish",
+    "wikiUrl": "https://en.wiktionary.org/wiki/producir#Spanish",
   },
   "que": {
     "action": null,
@@ -86488,20 +87173,20 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "imperfecto (-ra)",
-            "serviera",
-            "servieras",
             "sirviera",
-            "serviéramos",
-            "servierais",
+            "sirvieras",
+            "sirviera",
+            "sirviéramos",
+            "sirvierais",
             "sirvieran",
           ],
           [
             "imperfecto (-se)",
-            "serviese",
-            "servieses",
             "sirviese",
-            "serviésemos",
-            "servieseis",
+            "sirvieses",
+            "sirviese",
+            "sirviésemos",
+            "sirvieseis",
             "sirviesen",
           ],
         ],
@@ -86538,7 +87223,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "gerúndio",
-            "serviendo",
+            "sirviendo",
           ],
           [
             "particípio",
@@ -88104,12 +88789,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "verb",
-    "kindLabel": "Verbo (conjugação regular)",
+    "kindId": "verb-irregular",
+    "kindLabel": "Verbo irregular",
     "lemma": "apparaître",
     "notes": [
-      "Verbo regular.",
-      "Passé composto com avoir (j’ai parlé); com être só na passiva e nos reflexivos (ils se sont aimés).",
+      "Conjuga como paraître.",
+      "Passé composé com être + particípio que concorda (elle est venue, ils sont allés).",
     ],
     "tables": [
       {
@@ -88127,12 +88812,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "ativo",
-            "apparaîts",
-            "apparaîts",
+            "apparais",
+            "apparais",
             "apparaît",
-            "apparaîtons",
-            "apparaîtez",
-            "apparaîtent",
+            "apparaissons",
+            "apparaissez",
+            "apparaissent",
           ],
         ],
         "section": "Indicativo",
@@ -88152,12 +88837,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "ativo",
-            "apparaîtais",
-            "apparaîtais",
-            "apparaîtait",
-            "apparaîtions",
-            "apparaîtiez",
-            "apparaîtaient",
+            "apparaissais",
+            "apparaissais",
+            "apparaissait",
+            "apparaissions",
+            "apparaissiez",
+            "apparaissaient",
           ],
         ],
         "section": "Indicativo",
@@ -88177,12 +88862,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "ativo",
-            "apparaîtis",
-            "apparaîtis",
-            "apparaîtit",
-            "apparaîtîmes",
-            "apparaîtîtes",
-            "apparaîtirent",
+            "apparus",
+            "apparus",
+            "apparut",
+            "apparûmes",
+            "apparûtes",
+            "apparurent",
           ],
         ],
         "section": "Indicativo",
@@ -88238,26 +88923,35 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "section": "Condicional",
       },
       {
-        "caption": "Subjuntivo presente — apparaître",
+        "caption": "Subjuntivo — apparaître",
         "head": [
-          "",
-          "1ª sg",
-          "2ª sg",
-          "3ª sg",
-          "1ª pl",
-          "2ª pl",
-          "3ª pl",
+          "modo",
+          "je",
+          "tu",
+          "il/elle",
+          "nous",
+          "vous",
+          "ils/elles",
         ],
         "note": undefined,
         "rows": [
           [
-            "ativo",
-            "apparaîte",
-            "apparaîtes",
-            "apparaîte",
-            "apparaîtions",
-            "apparaîtiez",
-            "apparaîtent",
+            "presente",
+            "apparaisse",
+            "apparaisses",
+            "apparaisse",
+            "apparaissions",
+            "apparaissiez",
+            "apparaissent",
+          ],
+          [
+            "imperfeito",
+            "apparusse",
+            "apparusses",
+            "apparût",
+            "apparussions",
+            "apparussiez",
+            "apparussent",
           ],
         ],
         "section": "Subjuntivo",
@@ -88268,11 +88962,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Perfeitos com avoir/être + particípio.",
+        "note": "Perfeitos com avoir/être + particípio (j’ai cru, elle est venue).",
         "rows": [
           [
             "imperativo",
-            "apparaîts / apparaîtons / apparaîtez",
+            "apparais / apparaissons / apparaissez",
           ],
           [
             "infinitivo",
@@ -88280,11 +88974,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "gerúndio",
-            "en apparaîtant",
+            "en apparaissant",
           ],
           [
             "particípio",
-            "apparaîtu",
+            "apparu",
           ],
         ],
         "section": "Imperativo · formas nominais",
@@ -96201,12 +96895,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "ativo",
-            "tournoye",
-            "tournoyes",
-            "tournoye",
+            "tournoie",
+            "tournoies",
+            "tournoie",
             "tournoyons",
             "tournoyez",
-            "tournoyent",
+            "tournoient",
           ],
         ],
         "section": "Indicativo",
@@ -96276,12 +96970,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "ativo",
-            "tournoyerai",
-            "tournoyeras",
-            "tournoyera",
-            "tournoyerons",
-            "tournoyerez",
-            "tournoyeront",
+            "tournoierai",
+            "tournoieras",
+            "tournoiera",
+            "tournoierons",
+            "tournoierez",
+            "tournoieront",
           ],
         ],
         "section": "Indicativo",
@@ -96301,12 +96995,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "ativo",
-            "tournoyerais",
-            "tournoyerais",
-            "tournoyerait",
-            "tournoyerions",
-            "tournoyeriez",
-            "tournoyeraient",
+            "tournoierais",
+            "tournoierais",
+            "tournoierait",
+            "tournoierions",
+            "tournoieriez",
+            "tournoieraient",
           ],
         ],
         "section": "Condicional",
@@ -96326,12 +97020,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "ativo",
-            "tournoye",
-            "tournoyes",
-            "tournoye",
+            "tournoie",
+            "tournoies",
+            "tournoie",
             "tournoyions",
             "tournoyiez",
-            "tournoyent",
+            "tournoient",
           ],
         ],
         "section": "Subjuntivo",
@@ -96346,7 +97040,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "tournoye / tournoyons / tournoyez",
+            "tournoie / tournoyons / tournoyez",
           ],
           [
             "infinitivo",
@@ -97970,7 +98664,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "gerundio",
-            "agando",
+            "agendo",
           ],
           [
             "participio",
@@ -100854,7 +101548,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "gerundio",
-            "capando",
+            "capendo",
           ],
           [
             "participio",
@@ -101038,7 +101732,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "gerundio",
-            "colpando",
+            "colpendo",
           ],
           [
             "participio",
@@ -101222,7 +101916,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "gerundio",
-            "costruando",
+            "costruendo",
           ],
           [
             "participio",
@@ -101874,7 +102568,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "gerundio",
-            "fallando",
+            "fallendo",
           ],
           [
             "participio",
@@ -102058,7 +102752,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "gerundio",
-            "finando",
+            "finendo",
           ],
           [
             "participio",
@@ -102677,7 +103371,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "gerundio",
-            "garantando",
+            "garantendo",
           ],
           [
             "participio",
@@ -103067,7 +103761,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "gerundio",
-            "nutrando",
+            "nutrendo",
           ],
           [
             "participio",
@@ -103307,7 +104001,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "gerundio",
-            "preferando",
+            "preferendo",
           ],
           [
             "participio",
@@ -103491,7 +104185,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "gerundio",
-            "pulando",
+            "pulendo",
           ],
           [
             "participio",
@@ -103675,7 +104369,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "gerundio",
-            "restituando",
+            "restituendo",
           ],
           [
             "participio",
@@ -104791,7 +105485,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "gerundio",
-            "sostituando",
+            "sostituendo",
           ],
           [
             "participio",
@@ -104975,7 +105669,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "gerundio",
-            "spedando",
+            "spedendo",
           ],
           [
             "participio",
@@ -105216,7 +105910,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "gerundio",
-            "temando",
+            "temendo",
           ],
           [
             "participio",
@@ -105400,7 +106094,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "gerundio",
-            "ubbidando",
+            "ubbidendo",
           ],
           [
             "participio",
@@ -105584,7 +106278,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "gerundio",
-            "unando",
+            "unendo",
           ],
           [
             "participio",
@@ -111933,7 +112627,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "ativo",
             "produzo",
             "produzes",
-            "produze",
+            "produz",
             "produzimos",
             "produzis",
             "produzem",
@@ -112127,7 +112821,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "ativo",
             "produzo",
             "produzes",
-            "produze",
+            "produz",
             "produzimos",
             "produzis",
             "produzem",
@@ -118291,7 +118985,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "forma",
-            "носюсь",
+            "ношусь",
             "носишься",
             "носится",
             "носимся",
@@ -118375,7 +119069,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "forma",
-            "носюсь",
+            "ношусь",
             "носишься",
             "носится",
             "носимся",
@@ -119729,17 +120423,16 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "verb",
-    "kindLabel": "Verbo (conjugação)",
+    "kindId": "verb-irregular",
+    "kindLabel": "Verbo irregular",
     "lemma": "произвести",
     "notes": [
       "Forma flexionada de произвести.",
-      "1ª conjugação (-ать/-ять/-еть).",
-      "Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.",
+      "Conjuga como вести, com prefixo perfectivo: presente morfológico = futuro.",
     ],
     "tables": [
       {
-        "caption": "Presente (= futuro) — произвести",
+        "caption": "Presente/futuro — произвести",
         "head": [
           "",
           "1ª sg",
@@ -119753,12 +120446,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "forma",
-            "произвестию",
-            "произвестиешь",
-            "произвестиет",
-            "произвестием",
-            "произвестиете",
-            "произвестиют",
+            "произведу",
+            "произведёшь",
+            "произведёт",
+            "произведём",
+            "произведёте",
+            "произведут",
           ],
         ],
         "section": "Verbo",
@@ -119773,14 +120466,14 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "neutro",
           "plural",
         ],
-        "note": "Passado = tema + -л/-ла/-ло/-ли.",
+        "note": "Passado concorda em gênero/número, não em pessoa.",
         "rows": [
           [
             "forma",
-            "произвестил",
-            "произвестила",
-            "произвестило",
-            "произвестили",
+            "произвёл",
+            "произвела",
+            "произвело",
+            "произвели",
           ],
         ],
         "section": "Verbo",
@@ -119796,7 +120489,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "произвестий / произвестийте",
+            "произведи / произведите",
           ],
           [
             "infinitivo",
@@ -119813,16 +120506,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "verb",
-    "kindLabel": "Verbo (conjugação)",
+    "kindId": "verb-irregular",
+    "kindLabel": "Verbo irregular",
     "lemma": "произвести",
     "notes": [
-      "1ª conjugação (-ать/-ять/-еть).",
-      "Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.",
+      "Conjuga como вести, com prefixo perfectivo: presente morfológico = futuro.",
     ],
     "tables": [
       {
-        "caption": "Presente (= futuro) — произвести",
+        "caption": "Presente/futuro — произвести",
         "head": [
           "",
           "1ª sg",
@@ -119836,12 +120528,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "forma",
-            "произвестию",
-            "произвестиешь",
-            "произвестиет",
-            "произвестием",
-            "произвестиете",
-            "произвестиют",
+            "произведу",
+            "произведёшь",
+            "произведёт",
+            "произведём",
+            "произведёте",
+            "произведут",
           ],
         ],
         "section": "Verbo",
@@ -119856,14 +120548,14 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "neutro",
           "plural",
         ],
-        "note": "Passado = tema + -л/-ла/-ло/-ли.",
+        "note": "Passado concorda em gênero/número, não em pessoa.",
         "rows": [
           [
             "forma",
-            "произвестил",
-            "произвестила",
-            "произвестило",
-            "произвестили",
+            "произвёл",
+            "произвела",
+            "произвело",
+            "произвели",
           ],
         ],
         "section": "Verbo",
@@ -119879,7 +120571,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "произвестий / произвестийте",
+            "произведи / произведите",
           ],
           [
             "infinitivo",
@@ -119920,7 +120612,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "forma",
-            "произрасчу",
+            "произращу",
             "произрастишь",
             "произрастит",
             "произрастим",
@@ -120003,7 +120695,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "forma",
-            "произрасчу",
+            "произращу",
             "произрастишь",
             "произрастит",
             "произрастим",
@@ -121179,18 +121871,17 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "verb",
-    "kindLabel": "Verbo (conjugação)",
+    "kindId": "verb-irregular",
+    "kindLabel": "Verbo irregular",
     "lemma": "собраться",
     "notes": [
       "Forma flexionada de собраться.",
       "Forma reflexiva (-ся/-сь) de собраться (base собрать).",
-      "1ª conjugação (-ать/-ять/-еть).",
-      "Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.",
+      "Tema do presente diferente do infinitivo.",
     ],
     "tables": [
       {
-        "caption": "Presente (= futuro) — собраться",
+        "caption": "Presente/futuro — собраться",
         "head": [
           "",
           "1ª sg",
@@ -121204,12 +121895,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "forma",
-            "собраюсь",
-            "собраешься",
-            "собрается",
-            "собраемся",
-            "собраетесь",
-            "собраются",
+            "соберусь",
+            "соберёшься",
+            "соберётся",
+            "соберёмся",
+            "соберётесь",
+            "соберутся",
           ],
         ],
         "section": "Verbo",
@@ -121224,7 +121915,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "neutro",
           "plural",
         ],
-        "note": "Passado = tema + -л/-ла/-ло/-ли.",
+        "note": "Passado concorda em gênero/número, não em pessoa.",
         "rows": [
           [
             "forma",
@@ -121247,7 +121938,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "собрайся / собрайтесь",
+            "соберись / соберитесь",
           ],
           [
             "infinitivo",
@@ -121335,17 +122026,16 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "verb",
-    "kindLabel": "Verbo (conjugação)",
+    "kindId": "verb-irregular",
+    "kindLabel": "Verbo irregular",
     "lemma": "собраться",
     "notes": [
       "Forma reflexiva (-ся/-сь) de собраться (base собрать).",
-      "1ª conjugação (-ать/-ять/-еть).",
-      "Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.",
+      "Tema do presente diferente do infinitivo.",
     ],
     "tables": [
       {
-        "caption": "Presente (= futuro) — собраться",
+        "caption": "Presente/futuro — собраться",
         "head": [
           "",
           "1ª sg",
@@ -121359,12 +122049,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "forma",
-            "собраюсь",
-            "собраешься",
-            "собрается",
-            "собраемся",
-            "собраетесь",
-            "собраются",
+            "соберусь",
+            "соберёшься",
+            "соберётся",
+            "соберёмся",
+            "соберётесь",
+            "соберутся",
           ],
         ],
         "section": "Verbo",
@@ -121379,7 +122069,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "neutro",
           "plural",
         ],
-        "note": "Passado = tema + -л/-ла/-ло/-ли.",
+        "note": "Passado concorda em gênero/número, não em pessoa.",
         "rows": [
           [
             "forma",
@@ -121402,7 +122092,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "собрайся / собрайтесь",
+            "соберись / соберитесь",
           ],
           [
             "infinitivo",
@@ -121419,17 +122109,16 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "verb",
-    "kindLabel": "Verbo (conjugação)",
+    "kindId": "verb-irregular",
+    "kindLabel": "Verbo irregular",
     "lemma": "создать",
     "notes": [
       "Forma flexionada de создать.",
-      "1ª conjugação (-ать/-ять/-еть).",
-      "Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.",
+      "Tema do presente diferente do infinitivo.",
     ],
     "tables": [
       {
-        "caption": "Presente (= futuro) — создать",
+        "caption": "Presente/futuro — создать",
         "head": [
           "",
           "1ª sg",
@@ -121443,12 +122132,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "forma",
-            "создаю",
-            "создаешь",
-            "создает",
-            "создаем",
-            "создаете",
-            "создают",
+            "создам",
+            "создашь",
+            "создаст",
+            "создадим",
+            "создадите",
+            "создадут",
           ],
         ],
         "section": "Verbo",
@@ -121463,7 +122152,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "neutro",
           "plural",
         ],
-        "note": "Passado = tema + -л/-ла/-ло/-ли.",
+        "note": "Passado concorda em gênero/número, não em pessoa.",
         "rows": [
           [
             "forma",
@@ -123375,7 +124064,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "forma",
-            "явюсь",
+            "явлюсь",
             "явишься",
             "явится",
             "явимся",
@@ -139632,45 +140321,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo",
+    "kindId": "verb-irregular",
+    "kindLabel": "Verbo irregular",
     "lemma": "light",
     "notes": [
-      "Plural: +s; -s/-x/-ch/-sh + -es; consoante+y → -ies; f→-ves (knife→knives).",
-    ],
-    "tables": [
-      {
-        "caption": "Substantivo — light",
-        "head": [
-          "número",
-          "forma",
-        ],
-        "note": undefined,
-        "rows": [
-          [
-            "singular",
-            "light",
-          ],
-          [
-            "plural",
-            "lights",
-          ],
-        ],
-        "section": "Substantivo",
-        "wordClass": "noun",
-      },
-    ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/light#English",
-  },
-  "lights": {
-    "action": null,
-    "extra": "",
-    "gloss": null,
-    "kindId": "verb",
-    "kindLabel": "Verbo (regular)",
-    "lemma": "light",
-    "notes": [
-      "Forma flexionada de light.",
+      "Homógrafo: verbo irregular e substantivo comum — o contexto decide.",
     ],
     "tables": [
       {
@@ -139697,12 +140352,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "passado",
-            "lighted",
-            "lighted",
-            "lighted",
-            "lighted",
-            "lighted",
-            "lighted",
+            "lit",
+            "lit",
+            "lit",
+            "lit",
+            "lit",
+            "lit",
           ],
         ],
         "section": "Verbo",
@@ -139758,30 +140413,30 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "pres. perf.",
-            "have lighted",
-            "have lighted",
-            "has lighted",
-            "have lighted",
-            "have lighted",
-            "have lighted",
+            "have lit",
+            "have lit",
+            "has lit",
+            "have lit",
+            "have lit",
+            "have lit",
           ],
           [
             "pass. perf.",
-            "had lighted",
-            "had lighted",
-            "had lighted",
-            "had lighted",
-            "had lighted",
-            "had lighted",
+            "had lit",
+            "had lit",
+            "had lit",
+            "had lit",
+            "had lit",
+            "had lit",
           ],
           [
             "fut. perf.",
-            "will have lighted",
-            "will have lighted",
-            "will have lighted",
-            "will have lighted",
-            "will have lighted",
-            "will have lighted",
+            "will have lit",
+            "will have lit",
+            "will have lit",
+            "will have lit",
+            "will have lit",
+            "will have lit",
           ],
         ],
         "section": "Verbo",
@@ -139793,7 +140448,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Verbo regular (-ed, -ing).",
+        "note": "Verbo irregular (passado/particípio próprios).",
         "rows": [
           [
             "futuro",
@@ -139813,7 +140468,195 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "particípio passado",
-            "lighted",
+            "lit",
+          ],
+          [
+            "3ª sg",
+            "lights",
+          ],
+          [
+            "3ª sg (KJV)",
+            "lighteth",
+          ],
+        ],
+        "section": "Verbo",
+        "wordClass": "verb",
+      },
+      {
+        "caption": "Substantivo — light",
+        "head": [
+          "número",
+          "forma",
+        ],
+        "note": undefined,
+        "rows": [
+          [
+            "singular",
+            "light",
+          ],
+          [
+            "plural",
+            "lights",
+          ],
+        ],
+        "section": "Substantivo",
+        "wordClass": "noun",
+      },
+    ],
+    "wikiUrl": "https://en.wiktionary.org/wiki/light#English",
+  },
+  "lights": {
+    "action": null,
+    "extra": "",
+    "gloss": null,
+    "kindId": "verb-irregular",
+    "kindLabel": "Verbo irregular",
+    "lemma": "light",
+    "notes": [
+      "Forma flexionada de light.",
+    ],
+    "tables": [
+      {
+        "caption": "Simple present / past — light",
+        "head": [
+          "tempo",
+          "1ª sg",
+          "2ª sg",
+          "3ª sg",
+          "1ª pl",
+          "2ª pl",
+          "3ª pl",
+        ],
+        "note": undefined,
+        "rows": [
+          [
+            "presente",
+            "light",
+            "light",
+            "lights",
+            "light",
+            "light",
+            "light",
+          ],
+          [
+            "passado",
+            "lit",
+            "lit",
+            "lit",
+            "lit",
+            "lit",
+            "lit",
+          ],
+        ],
+        "section": "Verbo",
+        "wordClass": "verb",
+      },
+      {
+        "caption": "Continuous — light",
+        "head": [
+          "tempo",
+          "1ª sg",
+          "2ª sg",
+          "3ª sg",
+          "1ª pl",
+          "2ª pl",
+          "3ª pl",
+        ],
+        "note": undefined,
+        "rows": [
+          [
+            "pres. cont.",
+            "am lighting",
+            "are lighting",
+            "is lighting",
+            "are lighting",
+            "are lighting",
+            "are lighting",
+          ],
+          [
+            "pass. cont.",
+            "was lighting",
+            "were lighting",
+            "was lighting",
+            "were lighting",
+            "were lighting",
+            "were lighting",
+          ],
+        ],
+        "section": "Verbo",
+        "wordClass": "verb",
+      },
+      {
+        "caption": "Perfect — light",
+        "head": [
+          "tempo",
+          "1ª sg",
+          "2ª sg",
+          "3ª sg",
+          "1ª pl",
+          "2ª pl",
+          "3ª pl",
+        ],
+        "note": undefined,
+        "rows": [
+          [
+            "pres. perf.",
+            "have lit",
+            "have lit",
+            "has lit",
+            "have lit",
+            "have lit",
+            "have lit",
+          ],
+          [
+            "pass. perf.",
+            "had lit",
+            "had lit",
+            "had lit",
+            "had lit",
+            "had lit",
+            "had lit",
+          ],
+          [
+            "fut. perf.",
+            "will have lit",
+            "will have lit",
+            "will have lit",
+            "will have lit",
+            "will have lit",
+            "will have lit",
+          ],
+        ],
+        "section": "Verbo",
+        "wordClass": "verb",
+      },
+      {
+        "caption": "Futuro · imperativo · nominais — light",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "Verbo irregular (passado/particípio próprios).",
+        "rows": [
+          [
+            "futuro",
+            "will light / going to light",
+          ],
+          [
+            "imperativo",
+            "light",
+          ],
+          [
+            "infinitivo",
+            "to light",
+          ],
+          [
+            "gerúndio",
+            "lighting",
+          ],
+          [
+            "particípio passado",
+            "lit",
           ],
           [
             "3ª sg",
@@ -142282,169 +143125,35 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "verb",
-    "kindLabel": "Verbo (regular)",
-    "lemma": "see",
+    "kindId": "noun",
+    "kindLabel": "Substantivo",
+    "lemma": "seed",
     "notes": [
-      "Forma flexionada de see.",
+      "Plural: +s; -s/-x/-ch/-sh + -es; consoante+y → -ies; f→-ves (knife→knives).",
     ],
     "tables": [
       {
-        "caption": "Simple present / past — see",
+        "caption": "Substantivo — seed",
         "head": [
-          "tempo",
-          "1ª sg",
-          "2ª sg",
-          "3ª sg",
-          "1ª pl",
-          "2ª pl",
-          "3ª pl",
-        ],
-        "note": undefined,
-        "rows": [
-          [
-            "presente",
-            "see",
-            "see",
-            "sees",
-            "see",
-            "see",
-            "see",
-          ],
-          [
-            "passado",
-            "seed",
-            "seed",
-            "seed",
-            "seed",
-            "seed",
-            "seed",
-          ],
-        ],
-        "section": "Verbo",
-        "wordClass": "verb",
-      },
-      {
-        "caption": "Continuous — see",
-        "head": [
-          "tempo",
-          "1ª sg",
-          "2ª sg",
-          "3ª sg",
-          "1ª pl",
-          "2ª pl",
-          "3ª pl",
-        ],
-        "note": undefined,
-        "rows": [
-          [
-            "pres. cont.",
-            "am seing",
-            "are seing",
-            "is seing",
-            "are seing",
-            "are seing",
-            "are seing",
-          ],
-          [
-            "pass. cont.",
-            "was seing",
-            "were seing",
-            "was seing",
-            "were seing",
-            "were seing",
-            "were seing",
-          ],
-        ],
-        "section": "Verbo",
-        "wordClass": "verb",
-      },
-      {
-        "caption": "Perfect — see",
-        "head": [
-          "tempo",
-          "1ª sg",
-          "2ª sg",
-          "3ª sg",
-          "1ª pl",
-          "2ª pl",
-          "3ª pl",
-        ],
-        "note": undefined,
-        "rows": [
-          [
-            "pres. perf.",
-            "have seed",
-            "have seed",
-            "has seed",
-            "have seed",
-            "have seed",
-            "have seed",
-          ],
-          [
-            "pass. perf.",
-            "had seed",
-            "had seed",
-            "had seed",
-            "had seed",
-            "had seed",
-            "had seed",
-          ],
-          [
-            "fut. perf.",
-            "will have seed",
-            "will have seed",
-            "will have seed",
-            "will have seed",
-            "will have seed",
-            "will have seed",
-          ],
-        ],
-        "section": "Verbo",
-        "wordClass": "verb",
-      },
-      {
-        "caption": "Futuro · imperativo · nominais — see",
-        "head": [
-          "categoria",
+          "número",
           "forma",
         ],
-        "note": "Verbo regular (-ed, -ing).",
+        "note": undefined,
         "rows": [
           [
-            "futuro",
-            "will see / going to see",
-          ],
-          [
-            "imperativo",
-            "see",
-          ],
-          [
-            "infinitivo",
-            "to see",
-          ],
-          [
-            "gerúndio",
-            "seing",
-          ],
-          [
-            "particípio passado",
+            "singular",
             "seed",
           ],
           [
-            "3ª sg",
-            "sees",
-          ],
-          [
-            "3ª sg (KJV)",
-            "seeth",
+            "plural",
+            "seeds",
           ],
         ],
-        "section": "Verbo",
-        "wordClass": "verb",
+        "section": "Substantivo",
+        "wordClass": "noun",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/see#English",
+    "wikiUrl": "https://en.wiktionary.org/wiki/seed#English",
   },
   "set": {
     "action": null,

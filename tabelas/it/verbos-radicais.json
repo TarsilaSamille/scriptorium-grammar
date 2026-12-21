@@ -168,5 +168,1032 @@
     "futStem": "salir",
     "subjStem": "salg",
     "part": "salito"
+  },
+  "tenere": {
+    "pres": ["tengo", "tieni", "tiene", "teniamo", "tenete", "tengono"],
+    "impStem": "tenev",
+    "pretStem": "tenn",
+    "futStem": "terr",
+    "part": "tenuto",
+    "subjStem": "teng"
+  },
+  "porre": {
+    "pres": ["pongo", "poni", "pone", "poniamo", "ponete", "pongono"],
+    "impStem": "ponev",
+    "pretStem": "pos",
+    "futStem": "porr",
+    "part": "posto",
+    "subjStem": "pong"
+  },
+  "trarre": {
+    "pres": ["traggo", "trai", "trae", "traiamo", "traete", "traggono"],
+    "impStem": "traev",
+    "pretStem": "trass",
+    "futStem": "trarr",
+    "part": "tratto",
+    "subjStem": "tragg"
+  },
+  "condurre": {
+    "pres": ["conduco", "conduci", "conduce", "conduciamo", "conducete", "conducono"],
+    "impStem": "conducev",
+    "pretStem": "conduss",
+    "futStem": "condurr",
+    "part": "condotto",
+    "subjStem": "conduc"
+  },
+  "produrre": {
+    "pres": ["produco", "produci", "produce", "produciamo", "producete", "producono"],
+    "impStem": "producev",
+    "pretStem": "produss",
+    "futStem": "produrr",
+    "part": "prodotto",
+    "subjStem": "produc"
+  },
+  "sedurre": {
+    "pres": ["seduco", "seduci", "seduce", "seduciamo", "seducete", "seducono"],
+    "impStem": "seducev",
+    "pretStem": "seduss",
+    "futStem": "sedurr",
+    "part": "sedotto",
+    "subjStem": "seduc"
+  },
+  "ridurre": {
+    "pres": ["riduco", "riduci", "riduce", "riduciamo", "riducete", "riducono"],
+    "impStem": "riducev",
+    "pretStem": "riduss",
+    "futStem": "ridurr",
+    "part": "ridotto",
+    "subjStem": "riduc"
+  },
+  "introdurre": {
+    "pres": ["introduco", "introduci", "introduce", "introduciamo", "introducete", "introducono"],
+    "impStem": "introducev",
+    "pretStem": "introduss",
+    "futStem": "introdurr",
+    "part": "introdotto",
+    "subjStem": "introduc"
+  },
+  "tradurre": {
+    "pres": ["traduco", "traduci", "traduce", "traduciamo", "traducete", "traducono"],
+    "impStem": "traducev",
+    "pretStem": "traduss",
+    "futStem": "tradurr",
+    "part": "tradotto",
+    "subjStem": "traduc"
+  },
+  "indurre": {
+    "pres": ["induco", "induci", "induce", "induciamo", "inducete", "inducono"],
+    "impStem": "inducev",
+    "pretStem": "induss",
+    "futStem": "indurr",
+    "part": "indotto",
+    "subjStem": "induc"
+  },
+  "correre": {
+    "pres": ["corro", "corri", "corre", "corriamo", "correte", "corrono"],
+    "impStem": "correv",
+    "pretStem": "cors",
+    "futStem": "correr",
+    "part": "corso",
+    "subjStem": "corr"
+  },
+  "scendere": {
+    "pres": ["scendo", "scendi", "scende", "scendiamo", "scendete", "scendono"],
+    "impStem": "scendev",
+    "pretStem": "sces",
+    "futStem": "scender",
+    "part": "sceso",
+    "subjStem": "scend"
+  },
+  "difendere": {
+    "pres": ["difendo", "difendi", "difende", "difendiamo", "difendete", "difendono"],
+    "impStem": "difendev",
+    "pretStem": "difes",
+    "futStem": "difender",
+    "part": "difeso",
+    "subjStem": "difend"
+  },
+  "offendere": {
+    "pres": ["offendo", "offendi", "offende", "offendiamo", "offendete", "offendono"],
+    "impStem": "offendev",
+    "pretStem": "offes",
+    "futStem": "offender",
+    "part": "offeso",
+    "subjStem": "offend"
+  },
+  "accendere": {
+    "pres": ["accendo", "accendi", "accende", "accendiamo", "accendete", "accendono"],
+    "impStem": "accendev",
+    "pretStem": "acces",
+    "futStem": "accender",
+    "part": "acceso",
+    "subjStem": "accend"
+  },
+  "spendere": {
+    "pres": ["spendo", "spendi", "spende", "spendiamo", "spendete", "spendono"],
+    "impStem": "spendev",
+    "pretStem": "spes",
+    "futStem": "spender",
+    "part": "speso",
+    "subjStem": "spend"
+  },
+  "tendere": {
+    "pres": ["tendo", "tendi", "tende", "tendiamo", "tendete", "tendono"],
+    "impStem": "tendev",
+    "pretStem": "tes",
+    "futStem": "tender",
+    "part": "teso",
+    "subjStem": "tend"
+  },
+  "rendere": {
+    "pres": ["rendo", "rendi", "rende", "rendiamo", "rendete", "rendono"],
+    "impStem": "rendev",
+    "pretStem": "res",
+    "futStem": "render",
+    "part": "reso",
+    "subjStem": "rend"
+  },
+  "appendere": {
+    "pres": ["appendo", "appendi", "appende", "appendiamo", "appendete", "appendono"],
+    "impStem": "appendev",
+    "pretStem": "appes",
+    "futStem": "appender",
+    "part": "appeso",
+    "subjStem": "append"
+  },
+  "vincere": {
+    "pres": ["vinco", "vinci", "vince", "vinciamo", "vincete", "vincono"],
+    "impStem": "vincev",
+    "pretStem": "vins",
+    "futStem": "vincer",
+    "part": "vinto",
+    "subjStem": "vinc"
+  },
+  "volgere": {
+    "pres": ["volgo", "volgi", "volge", "volgiamo", "volgete", "volgono"],
+    "impStem": "volgev",
+    "pretStem": "vols",
+    "futStem": "volger",
+    "part": "volto",
+    "subjStem": "volg"
+  },
+  "piangere": {
+    "pres": ["piango", "piangi", "piange", "piangiamo", "piangete", "piangono"],
+    "impStem": "piangev",
+    "pretStem": "pians",
+    "futStem": "pianger",
+    "part": "pianto",
+    "subjStem": "piang"
+  },
+  "giungere": {
+    "pres": ["giungo", "giungi", "giunge", "giungiamo", "giungete", "giungono"],
+    "impStem": "giungev",
+    "pretStem": "giuns",
+    "futStem": "giunger",
+    "part": "giunto",
+    "subjStem": "giung"
+  },
+  "ungere": {
+    "pres": ["ungo", "ungi", "unge", "ungiamo", "ungete", "ungono"],
+    "impStem": "ungev",
+    "pretStem": "uns",
+    "futStem": "unger",
+    "part": "unto",
+    "subjStem": "ung"
+  },
+  "pungere": {
+    "pres": ["pungo", "pungi", "punge", "pungiamo", "pungete", "pungono"],
+    "impStem": "pungev",
+    "pretStem": "puns",
+    "futStem": "punger",
+    "part": "punto",
+    "subjStem": "pung"
+  },
+  "cingere": {
+    "pres": ["cingo", "cingi", "cinge", "cingiamo", "cingete", "cingono"],
+    "impStem": "cingev",
+    "pretStem": "cins",
+    "futStem": "cinger",
+    "part": "cinto",
+    "subjStem": "cing"
+  },
+  "stringere": {
+    "pres": ["stringo", "stringi", "stringe", "stringiamo", "stringete", "stringono"],
+    "impStem": "stringev",
+    "pretStem": "strins",
+    "futStem": "stringer",
+    "part": "stretto",
+    "subjStem": "string"
+  },
+  "spingere": {
+    "pres": ["spingo", "spingi", "spinge", "spingiamo", "spingete", "spingono"],
+    "impStem": "spingev",
+    "pretStem": "spins",
+    "futStem": "spinger",
+    "part": "spinto",
+    "subjStem": "sping"
+  },
+  "dipingere": {
+    "pres": ["dipingo", "dipingi", "dipinge", "dipingiamo", "dipingete", "dipingono"],
+    "impStem": "dipingev",
+    "pretStem": "dipins",
+    "futStem": "dipinger",
+    "part": "dipinto",
+    "subjStem": "diping"
+  },
+  "fingere": {
+    "pres": ["fingo", "fingi", "finge", "fingiamo", "fingete", "fingono"],
+    "impStem": "fingev",
+    "pretStem": "fins",
+    "futStem": "finger",
+    "part": "finto",
+    "subjStem": "fing"
+  },
+  "tingere": {
+    "pres": ["tingo", "tingi", "tinge", "tingiamo", "tingete", "tingono"],
+    "impStem": "tingev",
+    "pretStem": "tins",
+    "futStem": "tinger",
+    "part": "tinto",
+    "subjStem": "ting"
+  },
+  "porgere": {
+    "pres": ["porgo", "porgi", "porge", "porgiamo", "porgete", "porgono"],
+    "impStem": "porgev",
+    "pretStem": "pors",
+    "futStem": "porger",
+    "part": "porto",
+    "subjStem": "porg"
+  },
+  "sorgere": {
+    "pres": ["sorgo", "sorgi", "sorge", "sorgiamo", "sorgete", "sorgono"],
+    "impStem": "sorgev",
+    "pretStem": "sors",
+    "futStem": "sorger",
+    "part": "sorto",
+    "subjStem": "sorg"
+  },
+  "scorgere": {
+    "pres": ["scorgo", "scorgi", "scorge", "scorgiamo", "scorgete", "scorgono"],
+    "impStem": "scorgev",
+    "pretStem": "scors",
+    "futStem": "scorger",
+    "part": "scorto",
+    "subjStem": "scorg"
+  },
+  "accorgere": {
+    "pres": ["accorgo", "accorgi", "accorge", "accorgiamo", "accorgete", "accorgono"],
+    "impStem": "accorgev",
+    "pretStem": "accors",
+    "futStem": "accorger",
+    "part": "accorto",
+    "subjStem": "accorg"
+  },
+  "spargere": {
+    "pres": ["spargo", "spargi", "sparge", "spargiamo", "spargete", "spargono"],
+    "impStem": "spargev",
+    "pretStem": "spars",
+    "futStem": "sparger",
+    "part": "sparso",
+    "subjStem": "sparg"
+  },
+  "aspergere": {
+    "pres": ["aspergo", "aspergi", "asperge", "aspergiamo", "aspergete", "aspergono"],
+    "impStem": "aspergev",
+    "pretStem": "aspers",
+    "futStem": "asperger",
+    "part": "asperso",
+    "subjStem": "asperg"
+  },
+  "immergere": {
+    "pres": ["immergo", "immergi", "immerge", "immergiamo", "immergete", "immergono"],
+    "impStem": "immergev",
+    "pretStem": "immers",
+    "futStem": "immerger",
+    "part": "immerso",
+    "subjStem": "immerg"
+  },
+  "emergere": {
+    "pres": ["emergo", "emergi", "emerge", "emergiamo", "emergete", "emergono"],
+    "impStem": "emergev",
+    "pretStem": "emers",
+    "futStem": "emerger",
+    "part": "emerso",
+    "subjStem": "emerg"
+  },
+  "sommergere": {
+    "pres": ["sommergo", "sommergi", "sommerge", "sommergiamo", "sommergete", "sommergono"],
+    "impStem": "sommergev",
+    "pretStem": "sommers",
+    "futStem": "sommerger",
+    "part": "sommerso",
+    "subjStem": "sommerg"
+  },
+  "ergere": {
+    "pres": ["ergo", "ergi", "erge", "ergiamo", "ergete", "ergono"],
+    "impStem": "ergev",
+    "pretStem": "ers",
+    "futStem": "erger",
+    "part": "erto",
+    "subjStem": "erg"
+  },
+  "dirigere": {
+    "pres": ["dirigo", "dirigi", "dirige", "dirigiamo", "dirigete", "dirigono"],
+    "impStem": "dirigev",
+    "pretStem": "diress",
+    "futStem": "diriger",
+    "part": "diretto",
+    "subjStem": "dirig"
+  },
+  "erigere": {
+    "pres": ["erigo", "erigi", "erige", "erigiamo", "erigete", "erigono"],
+    "impStem": "erigev",
+    "pretStem": "eress",
+    "futStem": "eriger",
+    "part": "eretto",
+    "subjStem": "erig"
+  },
+  "reggere": {
+    "pres": ["reggo", "reggi", "regge", "reggiamo", "reggete", "reggono"],
+    "impStem": "reggev",
+    "pretStem": "ress",
+    "futStem": "regger",
+    "part": "retto",
+    "subjStem": "regg"
+  },
+  "proteggere": {
+    "pres": ["proteggo", "proteggi", "protegge", "proteggiamo", "proteggete", "proteggono"],
+    "impStem": "proteggev",
+    "pretStem": "protess",
+    "futStem": "protegger",
+    "part": "protetto",
+    "subjStem": "protegg"
+  },
+  "affliggere": {
+    "pres": ["affliggo", "affliggi", "affligge", "affliggiamo", "affliggete", "affliggono"],
+    "impStem": "affliggev",
+    "pretStem": "affliss",
+    "futStem": "affligger",
+    "part": "afflitto",
+    "subjStem": "affligg"
+  },
+  "infliggere": {
+    "pres": ["infliggo", "infliggi", "infligge", "infliggiamo", "infliggete", "infliggono"],
+    "impStem": "infliggev",
+    "pretStem": "infliss",
+    "futStem": "infligger",
+    "part": "inflitto",
+    "subjStem": "infligg"
+  },
+  "sconfiggere": {
+    "pres": ["sconfiggo", "sconfiggi", "sconfigge", "sconfiggiamo", "sconfiggete", "sconfiggono"],
+    "impStem": "sconfiggev",
+    "pretStem": "sconfiss",
+    "futStem": "sconfigger",
+    "part": "sconfitto",
+    "subjStem": "sconfigg"
+  },
+  "trafiggere": {
+    "pres": ["trafiggo", "trafiggi", "trafigge", "trafiggiamo", "trafiggete", "trafiggono"],
+    "impStem": "trafiggev",
+    "pretStem": "trafiss",
+    "futStem": "trafigger",
+    "part": "trafitto",
+    "subjStem": "trafigg"
+  },
+  "distruggere": {
+    "pres": ["distruggo", "distruggi", "distrugge", "distruggiamo", "distruggete", "distruggono"],
+    "impStem": "distruggev",
+    "pretStem": "distruss",
+    "futStem": "distrugger",
+    "part": "distrutto",
+    "subjStem": "distrugg"
+  },
+  "uccidere": {
+    "pres": ["uccido", "uccidi", "uccide", "uccidiamo", "uccidete", "uccidono"],
+    "impStem": "uccidev",
+    "pretStem": "uccis",
+    "futStem": "uccider",
+    "part": "ucciso",
+    "subjStem": "uccid"
+  },
+  "decidere": {
+    "pres": ["decido", "decidi", "decide", "decidiamo", "decidete", "decidono"],
+    "impStem": "decidev",
+    "pretStem": "decis",
+    "futStem": "decider",
+    "part": "deciso",
+    "subjStem": "decid"
+  },
+  "recidere": {
+    "pres": ["recido", "recidi", "recide", "recidiamo", "recidete", "recidono"],
+    "impStem": "recidev",
+    "pretStem": "recis",
+    "futStem": "recider",
+    "part": "reciso",
+    "subjStem": "recid"
+  },
+  "incidere": {
+    "pres": ["incido", "incidi", "incide", "incidiamo", "incidete", "incidono"],
+    "impStem": "incidev",
+    "pretStem": "incis",
+    "futStem": "incider",
+    "part": "inciso",
+    "subjStem": "incid"
+  },
+  "circoncidere": {
+    "pres": ["circoncido", "circoncidi", "circoncide", "circoncidiamo", "circoncidete", "circoncidono"],
+    "impStem": "circoncidev",
+    "pretStem": "circoncis",
+    "futStem": "circoncider",
+    "part": "circonciso",
+    "subjStem": "circoncid"
+  },
+  "dividere": {
+    "pres": ["divido", "dividi", "divide", "dividiamo", "dividete", "dividono"],
+    "impStem": "dividev",
+    "pretStem": "divis",
+    "futStem": "divider",
+    "part": "diviso",
+    "subjStem": "divid"
+  },
+  "ridere": {
+    "pres": ["rido", "ridi", "ride", "ridiamo", "ridete", "ridono"],
+    "impStem": "ridev",
+    "pretStem": "ris",
+    "futStem": "rider",
+    "part": "riso",
+    "subjStem": "rid"
+  },
+  "ardere": {
+    "pres": ["ardo", "ardi", "arde", "ardiamo", "ardete", "ardono"],
+    "impStem": "ardev",
+    "pretStem": "ars",
+    "futStem": "arder",
+    "part": "arso",
+    "subjStem": "ard"
+  },
+  "mordere": {
+    "pres": ["mordo", "mordi", "morde", "mordiamo", "mordete", "mordono"],
+    "impStem": "mordev",
+    "pretStem": "mors",
+    "futStem": "morder",
+    "part": "morso",
+    "subjStem": "mord"
+  },
+  "perdere": {
+    "pres": ["perdo", "perdi", "perde", "perdiamo", "perdete", "perdono"],
+    "impStem": "perdev",
+    "pretStem": "pers",
+    "futStem": "perder",
+    "part": "perso",
+    "subjStem": "perd"
+  },
+  "concludere": {
+    "pres": ["concludo", "concludi", "conclude", "concludiamo", "concludete", "concludono"],
+    "impStem": "concludev",
+    "pretStem": "conclus",
+    "futStem": "concluder",
+    "part": "concluso",
+    "subjStem": "conclud"
+  },
+  "escludere": {
+    "pres": ["escludo", "escludi", "esclude", "escludiamo", "escludete", "escludono"],
+    "impStem": "escludev",
+    "pretStem": "esclus",
+    "futStem": "escluder",
+    "part": "escluso",
+    "subjStem": "esclud"
+  },
+  "illudere": {
+    "pres": ["illudo", "illudi", "illude", "illudiamo", "illudete", "illudono"],
+    "impStem": "illudev",
+    "pretStem": "illus",
+    "futStem": "illuder",
+    "part": "illuso",
+    "subjStem": "illud"
+  },
+  "radere": {
+    "pres": ["rado", "radi", "rade", "radiamo", "radete", "radono"],
+    "impStem": "radev",
+    "pretStem": "ras",
+    "futStem": "rader",
+    "part": "raso",
+    "subjStem": "rad"
+  },
+  "persuadere": {
+    "pres": ["persuado", "persuadi", "persuade", "persuadiamo", "persuadete", "persuadono"],
+    "impStem": "persuadev",
+    "pretStem": "persuas",
+    "futStem": "persuader",
+    "part": "persuaso",
+    "subjStem": "persuad"
+  },
+  "invadere": {
+    "pres": ["invado", "invadi", "invade", "invadiamo", "invadete", "invadono"],
+    "impStem": "invadev",
+    "pretStem": "invas",
+    "futStem": "invader",
+    "part": "invaso",
+    "subjStem": "invad"
+  },
+  "rodere": {
+    "pres": ["rodo", "rodi", "rode", "rodiamo", "rodete", "rodono"],
+    "impStem": "rodev",
+    "pretStem": "ros",
+    "futStem": "roder",
+    "part": "roso",
+    "subjStem": "rod"
+  },
+  "fondere": {
+    "pres": ["fondo", "fondi", "fonde", "fondiamo", "fondete", "fondono"],
+    "impStem": "fondev",
+    "pretStem": "fus",
+    "futStem": "fonder",
+    "part": "fuso",
+    "subjStem": "fond"
+  },
+  "nascondere": {
+    "pres": ["nascondo", "nascondi", "nasconde", "nascondiamo", "nascondete", "nascondono"],
+    "impStem": "nascondev",
+    "pretStem": "nascos",
+    "futStem": "nasconder",
+    "part": "nascosto",
+    "subjStem": "nascond"
+  },
+  "rompere": {
+    "pres": ["rompo", "rompi", "rompe", "rompiamo", "rompete", "rompono"],
+    "impStem": "rompev",
+    "pretStem": "rupp",
+    "futStem": "romper",
+    "part": "rotto",
+    "subjStem": "romp"
+  },
+  "muovere": {
+    "pres": ["muovo", "muovi", "muove", "muoviamo", "muovete", "muovono"],
+    "impStem": "muovev",
+    "pretStem": "moss",
+    "futStem": "muover",
+    "part": "mosso",
+    "subjStem": "muov"
+  },
+  "scuotere": {
+    "pres": ["scuoto", "scuoti", "scuote", "scuotiamo", "scuotete", "scuotono"],
+    "impStem": "scuotev",
+    "pretStem": "scoss",
+    "futStem": "scuoter",
+    "part": "scosso",
+    "subjStem": "scuot"
+  },
+  "percuotere": {
+    "pres": ["percuoto", "percuoti", "percuote", "percuotiamo", "percuotete", "percuotono"],
+    "impStem": "percuotev",
+    "pretStem": "percoss",
+    "futStem": "percuoter",
+    "part": "percosso",
+    "subjStem": "percuot"
+  },
+  "discutere": {
+    "pres": ["discuto", "discuti", "discute", "discutiamo", "discutete", "discutono"],
+    "impStem": "discutev",
+    "pretStem": "discuss",
+    "futStem": "discuter",
+    "part": "discusso",
+    "subjStem": "discut"
+  },
+  "incutere": {
+    "pres": ["incuto", "incuti", "incute", "incutiamo", "incutete", "incutono"],
+    "impStem": "incutev",
+    "pretStem": "incuss",
+    "futStem": "incuter",
+    "part": "incusso",
+    "subjStem": "incut"
+  },
+  "esprimere": {
+    "pres": ["esprimo", "esprimi", "esprime", "esprimiamo", "esprimete", "esprimono"],
+    "impStem": "esprimev",
+    "pretStem": "espress",
+    "futStem": "esprimer",
+    "part": "espresso",
+    "subjStem": "esprim"
+  },
+  "opprimere": {
+    "pres": ["opprimo", "opprimi", "opprime", "opprimiamo", "opprimete", "opprimono"],
+    "impStem": "opprimev",
+    "pretStem": "oppress",
+    "futStem": "opprimer",
+    "part": "oppresso",
+    "subjStem": "opprim"
+  },
+  "sopprimere": {
+    "pres": ["sopprimo", "sopprimi", "sopprime", "sopprimiamo", "sopprimete", "sopprimono"],
+    "impStem": "sopprimev",
+    "pretStem": "soppress",
+    "futStem": "sopprimer",
+    "part": "soppresso",
+    "subjStem": "sopprim"
+  },
+  "succedere": {
+    "pres": ["succedo", "succedi", "succede", "succediamo", "succedete", "succedono"],
+    "impStem": "succedev",
+    "pretStem": "success",
+    "futStem": "succeder",
+    "part": "successo",
+    "subjStem": "succed"
+  },
+  "concedere": {
+    "pres": ["concedo", "concedi", "concede", "concediamo", "concedete", "concedono"],
+    "impStem": "concedev",
+    "pretStem": "concess",
+    "futStem": "conceder",
+    "part": "concesso",
+    "subjStem": "conced"
+  },
+  "assolvere": {
+    "pres": ["assolvo", "assolvi", "assolve", "assolviamo", "assolvete", "assolvono"],
+    "impStem": "assolvev",
+    "pretStem": "assols",
+    "futStem": "assolver",
+    "part": "assolto",
+    "subjStem": "assolv"
+  },
+  "risolvere": {
+    "pres": ["risolvo", "risolvi", "risolve", "risolviamo", "risolvete", "risolvono"],
+    "impStem": "risolvev",
+    "pretStem": "risols",
+    "futStem": "risolver",
+    "part": "risolto",
+    "subjStem": "risolv"
+  },
+  "dissolvere": {
+    "pres": ["dissolvo", "dissolvi", "dissolve", "dissolviamo", "dissolvete", "dissolvono"],
+    "impStem": "dissolvev",
+    "pretStem": "dissols",
+    "futStem": "dissolver",
+    "part": "dissolto",
+    "subjStem": "dissolv"
+  },
+  "redimere": {
+    "pres": ["redimo", "redimi", "redime", "redimiamo", "redimete", "redimono"],
+    "impStem": "redimev",
+    "pretStem": "redens",
+    "futStem": "redimer",
+    "part": "redento",
+    "subjStem": "redim"
+  },
+  "assumere": {
+    "pres": ["assumo", "assumi", "assume", "assumiamo", "assumete", "assumono"],
+    "impStem": "assumev",
+    "pretStem": "assuns",
+    "futStem": "assumer",
+    "part": "assunto",
+    "subjStem": "assum"
+  },
+  "distinguere": {
+    "pres": ["distinguo", "distingui", "distingue", "distinguiamo", "distinguete", "distinguono"],
+    "impStem": "distinguev",
+    "pretStem": "distins",
+    "futStem": "distinguer",
+    "part": "distinto",
+    "subjStem": "distingu"
+  },
+  "estinguere": {
+    "pres": ["estinguo", "estingui", "estingue", "estinguiamo", "estinguete", "estinguono"],
+    "impStem": "estinguev",
+    "pretStem": "estins",
+    "futStem": "estinguer",
+    "part": "estinto",
+    "subjStem": "estingu"
+  },
+  "crescere": {
+    "pres": ["cresco", "cresci", "cresce", "cresciamo", "crescete", "crescono"],
+    "impStem": "crescev",
+    "pretStem": "crebb",
+    "futStem": "crescer",
+    "part": "cresciuto",
+    "subjStem": "cresc"
+  },
+  "esistere": {
+    "pres": ["esisto", "esisti", "esiste", "esistiamo", "esistete", "esistono"],
+    "impStem": "esistev",
+    "pretStem": "esist",
+    "futStem": "esister",
+    "part": "esistito",
+    "subjStem": "esist"
+  },
+  "assistere": {
+    "pres": ["assisto", "assisti", "assiste", "assistiamo", "assistete", "assistono"],
+    "impStem": "assistev",
+    "pretStem": "assist",
+    "futStem": "assister",
+    "part": "assistito",
+    "subjStem": "assist"
+  },
+  "resistere": {
+    "pres": ["resisto", "resisti", "resiste", "resistiamo", "resistete", "resistono"],
+    "impStem": "resistev",
+    "pretStem": "resist",
+    "futStem": "resister",
+    "part": "resistito",
+    "subjStem": "resist"
+  },
+  "persistere": {
+    "pres": ["persisto", "persisti", "persiste", "persistiamo", "persistete", "persistono"],
+    "impStem": "persistev",
+    "pretStem": "persist",
+    "futStem": "persister",
+    "part": "persistito",
+    "subjStem": "persist"
+  },
+  "insistere": {
+    "pres": ["insisto", "insisti", "insiste", "insistiamo", "insistete", "insistono"],
+    "impStem": "insistev",
+    "pretStem": "insist",
+    "futStem": "insister",
+    "part": "insistito",
+    "subjStem": "insist"
+  },
+  "consistere": {
+    "pres": ["consisto", "consisti", "consiste", "consistiamo", "consistete", "consistono"],
+    "impStem": "consistev",
+    "pretStem": "consist",
+    "futStem": "consister",
+    "part": "consistito",
+    "subjStem": "consist"
+  },
+  "sussistere": {
+    "pres": ["sussisto", "sussisti", "sussiste", "sussistiamo", "sussistete", "sussistono"],
+    "impStem": "sussistev",
+    "pretStem": "sussist",
+    "futStem": "sussister",
+    "part": "sussistito",
+    "subjStem": "sussist"
+  },
+  "pascere": {
+    "pres": ["pasco", "pasci", "pasce", "pasciamo", "pascete", "pascono"],
+    "impStem": "pascev",
+    "pretStem": "pasc",
+    "futStem": "pascer",
+    "part": "pasciuto",
+    "subjStem": "pasc"
+  },
+  "cadere": {
+    "pres": ["cado", "cadi", "cade", "cadiamo", "cadete", "cadono"],
+    "impStem": "cadev",
+    "pretStem": "cadd",
+    "futStem": "cadr",
+    "part": "caduto",
+    "subjStem": "cad"
+  },
+  "sedere": {
+    "pres": ["siedo", "siedi", "siede", "sediamo", "sedete", "siedono"],
+    "impStem": "sedev",
+    "pretStem": "sed",
+    "futStem": "seder",
+    "part": "seduto",
+    "subjStem": "sied"
+  },
+  "vivere": {
+    "pres": ["vivo", "vivi", "vive", "viviamo", "vivete", "vivono"],
+    "impStem": "vivev",
+    "pretStem": "viss",
+    "futStem": "vivr",
+    "part": "vissuto",
+    "subjStem": "viv"
+  },
+  "cogliere": {
+    "pres": ["colgo", "cogli", "coglie", "cogliamo", "cogliete", "colgono"],
+    "impStem": "cogliev",
+    "pretStem": "cols",
+    "futStem": "coglier",
+    "part": "colto",
+    "subjStem": "colg"
+  },
+  "togliere": {
+    "pres": ["tolgo", "togli", "toglie", "togliamo", "togliete", "tolgono"],
+    "impStem": "togliev",
+    "pretStem": "tols",
+    "futStem": "toglier",
+    "part": "tolto",
+    "subjStem": "tolg"
+  },
+  "sciogliere": {
+    "pres": ["sciolgo", "sciogli", "scioglie", "sciogliamo", "sciogliete", "sciolgono"],
+    "impStem": "sciogliev",
+    "pretStem": "sciols",
+    "futStem": "scioglier",
+    "part": "sciolto",
+    "subjStem": "sciolg"
+  },
+  "scegliere": {
+    "pres": ["scelgo", "scegli", "sceglie", "scegliamo", "scegliete", "scelgono"],
+    "impStem": "scegliev",
+    "pretStem": "scels",
+    "futStem": "sceglier",
+    "part": "scelto",
+    "subjStem": "scelg"
+  },
+  "spegnere": {
+    "pres": ["spengo", "spegni", "spegne", "spegniamo", "spegnete", "spengono"],
+    "impStem": "spegnev",
+    "pretStem": "spens",
+    "futStem": "spegner",
+    "part": "spento",
+    "subjStem": "speng"
+  },
+  "cuocere": {
+    "pres": ["cuocio", "cuoci", "cuoce", "cuociamo", "cuocete", "cuociono"],
+    "impStem": "cuocev",
+    "pretStem": "coss",
+    "futStem": "cuocer",
+    "part": "cotto",
+    "subjStem": "cuoci"
+  },
+  "tacere": {
+    "pres": ["taccio", "taci", "tace", "taciamo", "tacete", "tacciono"],
+    "impStem": "tacev",
+    "pretStem": "tacqu",
+    "futStem": "tacer",
+    "part": "taciuto",
+    "subjStem": "tacci"
+  },
+  "giacere": {
+    "pres": ["giaccio", "giaci", "giace", "giacciamo", "giacete", "giacciono"],
+    "impStem": "giacev",
+    "pretStem": "giacqu",
+    "futStem": "giacer",
+    "part": "giaciuto",
+    "subjStem": "giacci"
+  },
+  "valere": {
+    "pres": ["valgo", "vali", "vale", "valiamo", "valete", "valgono"],
+    "impStem": "valev",
+    "pretStem": "vals",
+    "futStem": "varr",
+    "part": "valso",
+    "subjStem": "valg"
+  },
+  "parere": {
+    "pres": ["paio", "pari", "pare", "paiamo", "parete", "paiono"],
+    "impStem": "parev",
+    "pretStem": "parv",
+    "futStem": "parr",
+    "part": "parso",
+    "subjStem": "pai"
+  },
+  "apparire": {
+    "pres": ["appaio", "appari", "appare", "appariamo", "apparite", "appaiono"],
+    "impStem": "appariv",
+    "pretStem": "apparv",
+    "futStem": "apparir",
+    "part": "apparso",
+    "subjStem": "appai"
+  },
+  "comparire": {
+    "pres": ["compaio", "compari", "compare", "compariamo", "comparite", "compaiono"],
+    "impStem": "compariv",
+    "pretStem": "comparv",
+    "futStem": "comparir",
+    "part": "comparso",
+    "subjStem": "compai"
+  },
+  "scomparire": {
+    "pres": ["scompaio", "scompari", "scompare", "scompariamo", "scomparite", "scompaiono"],
+    "impStem": "scompariv",
+    "pretStem": "scomparv",
+    "futStem": "scomparir",
+    "part": "scomparso",
+    "subjStem": "scompai"
+  },
+  "aprire": {
+    "pres": ["apro", "apri", "apre", "apriamo", "aprite", "aprono"],
+    "impStem": "apriv",
+    "pretStem": "apr",
+    "futStem": "aprir",
+    "part": "aperto",
+    "subjStem": "apr"
+  },
+  "coprire": {
+    "pres": ["copro", "copri", "copre", "copriamo", "coprite", "coprono"],
+    "impStem": "copriv",
+    "pretStem": "copr",
+    "futStem": "coprir",
+    "part": "coperto",
+    "subjStem": "copr"
+  },
+  "offrire": {
+    "pres": ["offro", "offri", "offre", "offriamo", "offrite", "offrono"],
+    "impStem": "offriv",
+    "pretStem": "offr",
+    "futStem": "offrir",
+    "part": "offerto",
+    "subjStem": "offr"
+  },
+  "soffrire": {
+    "pres": ["soffro", "soffri", "soffre", "soffriamo", "soffrite", "soffrono"],
+    "impStem": "soffriv",
+    "pretStem": "soffr",
+    "futStem": "soffrir",
+    "part": "sofferto",
+    "subjStem": "soffr"
+  },
+  "udire": {
+    "pres": ["odo", "odi", "ode", "udiamo", "udite", "odono"],
+    "impStem": "udiv",
+    "pretStem": "ud",
+    "futStem": "udir",
+    "part": "udito",
+    "subjStem": "od"
+  },
+  "riempire": {
+    "pres": ["riempio", "riempi", "riempie", "riempiamo", "riempite", "riempiono"],
+    "impStem": "riempiv",
+    "pretStem": "riemp",
+    "futStem": "riempir",
+    "part": "riempito",
+    "subjStem": "riempi",
+    "ger": "riempiendo"
+  },
+  "compiere": {
+    "pres": ["compio", "compi", "compie", "compiamo", "compiete", "compiono"],
+    "impStem": "compiev",
+    "pretStem": "compi",
+    "futStem": "compier",
+    "part": "compiuto",
+    "subjStem": "compi",
+    "ger": "compiendo"
+  },
+  "adempiere": {
+    "pres": ["adempio", "adempi", "adempie", "adempiamo", "adempiete", "adempiono"],
+    "impStem": "adempiev",
+    "pretStem": "adempi",
+    "futStem": "adempier",
+    "part": "adempiuto",
+    "subjStem": "adempi",
+    "ger": "adempiendo"
+  },
+  "cucire": {
+    "pres": ["cucio", "cuci", "cuce", "cuciamo", "cucite", "cuciono"],
+    "impStem": "cuciv",
+    "pretStem": "cuc",
+    "futStem": "cucir",
+    "part": "cucito",
+    "subjStem": "cuci"
+  },
+  "benedire": {
+    "pres": ["benedico", "benedici", "benedice", "benediciamo", "benedite", "benedicono"],
+    "impStem": "benedicev",
+    "pretStem": "benediss",
+    "futStem": "benedir",
+    "part": "benedetto",
+    "subjStem": "benedic"
+  },
+  "maledire": {
+    "pres": ["maledico", "maledici", "maledice", "malediciamo", "maledite", "maledicono"],
+    "impStem": "maledicev",
+    "pretStem": "malediss",
+    "futStem": "maledir",
+    "part": "maledetto",
+    "subjStem": "maledic"
+  },
+  "predire": {
+    "pres": ["predico", "predici", "predice", "prediciamo", "predite", "predicono"],
+    "impStem": "predicev",
+    "pretStem": "prediss",
+    "futStem": "predir",
+    "part": "predetto",
+    "subjStem": "predic"
+  },
+  "contraddire": {
+    "pres": ["contraddico", "contraddici", "contraddice", "contraddiciamo", "contraddite", "contraddicono"],
+    "impStem": "contraddicev",
+    "pretStem": "contraddiss",
+    "futStem": "contraddir",
+    "part": "contraddetto",
+    "subjStem": "contraddic"
+  },
+  "soddisfare": {
+    "pres": ["soddisfaccio", "soddisfai", "soddisfà", "soddisfacciamo", "soddisfate", "soddisfanno"],
+    "impStem": "soddisfacev",
+    "pretStem": "soddisfec",
+    "futStem": "soddisfar",
+    "part": "soddisfatto",
+    "subjStem": "soddisfacci"
+  },
+  "disfare": {
+    "pres": ["disfaccio", "disfai", "disfà", "disfacciamo", "disfate", "disfanno"],
+    "impStem": "disfacev",
+    "pretStem": "disfec",
+    "futStem": "disfar",
+    "part": "disfatto",
+    "subjStem": "disfacci"
+  },
+  "rifare": {
+    "pres": ["rifaccio", "rifai", "rifà", "rifacciamo", "rifate", "rifanno"],
+    "impStem": "rifacev",
+    "pretStem": "rifec",
+    "futStem": "rifar",
+    "part": "rifatto",
+    "subjStem": "rifacci"
   }
 }

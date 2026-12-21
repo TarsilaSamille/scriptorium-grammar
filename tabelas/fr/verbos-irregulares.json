@@ -58,5 +58,50 @@
     "ger": "en faisant",
     "part": "fait",
     "notes": []
+  },
+  "falloir": {
+    "label": "ser preciso (impessoal)",
+    "pres": ["—", "—", "faut", "—", "—", "—"],
+    "imp": ["—", "—", "fallait", "—", "—", "—"],
+    "pret": ["—", "—", "fallut", "—", "—", "—"],
+    "fut": ["—", "—", "faudra", "—", "—", "—"],
+    "cond": ["—", "—", "faudrait", "—", "—", "—"],
+    "subj": ["—", "—", "faille", "—", "—", "—"],
+    "impSubj": ["—", "—", "fallût", "—", "—", "—"],
+    "imperative": ["—"],
+    "inf": "falloir",
+    "ger": "—",
+    "part": "fallu",
+    "notes": ["Verbo impessoal: só na 3ª pessoa do singular (il)."]
+  },
+  "pleuvoir": {
+    "label": "chover (impessoal)",
+    "pres": ["—", "—", "pleut", "—", "—", "pleuvent"],
+    "imp": ["—", "—", "pleuvait", "—", "—", "pleuvaient"],
+    "pret": ["—", "—", "plut", "—", "—", "plurent"],
+    "fut": ["—", "—", "pleuvra", "—", "—", "pleuvront"],
+    "cond": ["—", "—", "pleuvrait", "—", "—", "pleuvraient"],
+    "subj": ["—", "—", "pleuve", "—", "—", "pleuvent"],
+    "impSubj": ["—", "—", "plût", "—", "—", "plussent"],
+    "imperative": ["—"],
+    "inf": "pleuvoir",
+    "ger": "en pleuvant",
+    "part": "plu",
+    "notes": ["Verbo impessoal: 3ª pessoa do singular; o plural só em sentido figurado."]
+  },
+  "haïr": {
+    "label": "odiar",
+    "pres": ["hais", "hais", "hait", "haïssons", "haïssez", "haïssent"],
+    "imp": ["haïssais", "haïssais", "haïssait", "haïssions", "haïssiez", "haïssaient"],
+    "pret": ["haïs", "haïs", "haït", "haïmes", "haïtes", "haïrent"],
+    "fut": ["haïrai", "haïras", "haïra", "haïrons", "haïrez", "haïront"],
+    "cond": ["haïrais", "haïrais", "haïrait", "haïrions", "haïriez", "haïraient"],
+    "subj": ["haïsse", "haïsses", "haïsse", "haïssions", "haïssiez", "haïssent"],
+    "impSubj": ["haïsse", "haïsses", "haït", "haïssions", "haïssiez", "haïssent"],
+    "imperative": ["hais", "haïssons", "haïssez"],
+    "inf": "haïr",
+    "ger": "en haïssant",
+    "part": "haï",
+    "notes": ["Perde o trema só no singular do presente e do imperativo (je hais)."]
   }
 }

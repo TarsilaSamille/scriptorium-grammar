@@ -4,6 +4,8 @@
 // есть, дать...). Substantivo: 3 declinações × 6 casos. Adjetivo: duro/mole.
 // Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
+import RU_COMPOUND_JSON from '../../../tabelas/ru/verbos-compostos.json';
+import { tabelasDoComposto } from './compostos';
 import RUSSIAN_KIND_LABEL_JSON from '../../../tabelas/ru/rotulos.json';
 import FULL_JSON from '../../../tabelas/ru/verbos-irregulares.json';
 import RU_YTI_JSON from '../../../tabelas/ru/verbos-yti.json';
@@ -204,6 +206,9 @@ function conjOf(inf: string): 1 | 2 {
   return 1;
 }
 
+// Verbo prefixado -> verbo-base (пожить -> жить).
+const COMPOUND: Record<string, string> = RU_COMPOUND_JSON as unknown as Record<string, string>;
+
 function verbTables(display: string, inf: string): { tables: MorphTable[]; notes: string[] } {
   const conj = conjOf(inf);
   // Tema do passado mantém a vogal (говори-л); tema do presente a perde nos
@@ -224,7 +229,13 @@ function verbTables(display: string, inf: string): { tables: MorphTable[]; notes
     const hush = /[жчшщ]$/.test(stem);
     const e = hush ? ['у', 'ишь', 'ит', 'им', 'ите', 'ат'] : ['ю', 'ишь', 'ит', 'им', 'ите', 'ят'];
     pres = e.map((en, i) => {
-      // Mutação т→ч na 1ª sg: светить → свечу (nunca *светю).
+      // Mutação na 1ª sg: ст→щ, с→ш, з→ж, labial + л, т→ч, д→ж (прощу, прошу, люблю, свечу).
+      if (i === 0 && !hush) {
+        if (/ст$/.test(stem)) return `${stem.slice(0, -2)}щу`;
+        if (/с$/.test(stem)) return `${stem.slice(0, -1)}шу`;
+        if (/з$/.test(stem)) return `${stem.slice(0, -1)}жу`;
+        if (/[бпвмф]$/.test(stem)) return `${stem}лю`;
+      }
       if (i === 0 && !hush && /[тд]$/.test(stem)) {
         return `${stem.slice(0, -1)}${stem.endsWith('т') ? 'ч' : 'ж'}у`;
       }
@@ -611,7 +622,9 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
       notes: [NOTE_PROPER],
     };
   }
-  if (FULL[word]) {
+  // речь, пасть, печь também são substantivos: a frase decide.
+  const nomeEmT = hint === 'noun' && /^(речь|пасть|пропасть|напасть|печь|течь)$/.test(word);
+  if (FULL[word] && !nomeEmT) {
     const pair = russianPairNote(word);
     return {
       lemma: word,
@@ -709,6 +722,20 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
       notes: ['Substantivo comum — exceção nominal para evitar classificação verbal incorreta.', ...n.notes],
     };
   }
+  if (COMPOUND[word]) {
+    const b = analyzeRussianWord(COMPOUND[word]);
+    if (b?.tables.length) {
+      const pair = russianPairNote(word);
+      return {
+        ...b,
+        lemma: word,
+        stem: word.replace(/ть$/, ''),
+        tables: tabelasDoComposto(b.tables, COMPOUND[word], word),
+        notes: [`Conjuga como ${COMPOUND[word]}, com prefixo perfectivo: presente morfológico = futuro.`, ...(pair ? [pair] : [])],
+        gloss: RU_GLOSS[word] ?? undefined,
+      };
+    }
+  }
   if (/^(.*?)(ать|ять|еть|ить|ти|чь|сти)$/.test(word)) {
     const v = verbTables(word, word);
     const pair = russianPairNote(word);
@@ -787,7 +814,8 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
     // скажу → сказать) ou do mapa do corpus vence a regra mecânica do -л.
     const fullOf = ruFullFormIndex()[word];
     const corpusInf = verbLemma('ru')?.[word];
-    const viaLemma = fullOf ?? (corpusInf && corpusInf !== word ? corpusInf : undefined);
+    const naoVerbo = (!!hint && hint !== 'verb') || (!hint && /^(мою|моем|сей|сею|реки|рой)$/.test(word));
+    const viaLemma = naoVerbo ? undefined : fullOf ?? (corpusInf && corpusInf !== word ? corpusInf : undefined);
     if (viaLemma) {
       const base = analyzeRussianWord(viaLemma);
       if (base && (base.kind === 'verb' || base.kind === 'verb-irregular')) {
@@ -919,7 +947,7 @@ function reflexivizeRuTables(tables: MorphTable[], baseInf: string, reflInf: str
 const isRuVerb = (k: string) => k === 'verb' || k === 'verb-irregular';
 
 /** Índice forma→lema (шёл→идти, дал→дать, хочет→хотеть). */
-const russianIdx = lazyLemmaIndex(Object.keys(FULL), (l) => analyzeRussianWord(l));
+const russianIdx = lazyLemmaIndex([...Object.keys(FULL), ...Object.keys(COMPOUND)], (l) => analyzeRussianWord(l));
 export const russianLemmaIndex = russianIdx;
 
 export function russianLemmaOfForm(form: string): string[] {

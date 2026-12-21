@@ -73,5 +73,50 @@
     "ger": "viendo",
     "part": "visto",
     "notes": ["Mantém o -e- do radical em veo e no subjuntivo (vea); pretérito sem acento (vi, vio) e particípio irregular (visto)."]
+  },
+  "reír": {
+    "label": "rir",
+    "pres": ["río", "ríes", "ríe", "reímos", "reís", "ríen"],
+    "pret": ["reí", "reíste", "rió", "reímos", "reísteis", "rieron"],
+    "imp": ["reía", "reías", "reía", "reíamos", "reíais", "reían"],
+    "fut": ["reiré", "reirás", "reirá", "reiremos", "reiréis", "reirán"],
+    "cond": ["reiría", "reirías", "reiría", "reiríamos", "reiríais", "reirían"],
+    "subj": ["ría", "rías", "ría", "riamos", "riais", "rían"],
+    "impSubj": ["riera", "rieras", "riera", "riéramos", "rierais", "rieran"],
+    "impTu": "ríe",
+    "impVos": "reíd",
+    "ger": "riendo",
+    "part": "reído",
+    "notes": ["Alternância e>i, com acento no hiato (río, ríe) e sem i duplo (rio, riendo)."]
+  },
+  "sonreír": {
+    "label": "sorrir",
+    "pres": ["sonrío", "sonríes", "sonríe", "sonreímos", "sonreís", "sonríen"],
+    "pret": ["sonreí", "sonreíste", "sonrió", "sonreímos", "sonreísteis", "sonrieron"],
+    "imp": ["sonreía", "sonreías", "sonreía", "sonreíamos", "sonreíais", "sonreían"],
+    "fut": ["sonreiré", "sonreirás", "sonreirá", "sonreiremos", "sonreiréis", "sonreirán"],
+    "cond": ["sonreiría", "sonreirías", "sonreiría", "sonreiríamos", "sonreiríais", "sonreirían"],
+    "subj": ["sonría", "sonrías", "sonría", "sonriamos", "sonriais", "sonrían"],
+    "impSubj": ["sonriera", "sonrieras", "sonriera", "sonriéramos", "sonrierais", "sonrieran"],
+    "impTu": "sonríe",
+    "impVos": "sonreíd",
+    "ger": "sonriendo",
+    "part": "sonreído",
+    "notes": ["Alternância e>i, com acento no hiato (río, ríe) e sem i duplo (rio, riendo)."]
+  },
+  "freír": {
+    "label": "fritar",
+    "pres": ["frío", "fríes", "fríe", "freímos", "freís", "fríen"],
+    "pret": ["freí", "freíste", "frió", "freímos", "freísteis", "frieron"],
+    "imp": ["freía", "freías", "freía", "freíamos", "freíais", "freían"],
+    "fut": ["freiré", "freirás", "freirá", "freiremos", "freiréis", "freirán"],
+    "cond": ["freiría", "freirías", "freiría", "freiríamos", "freiríais", "freirían"],
+    "subj": ["fría", "frías", "fría", "friamos", "friais", "frían"],
+    "impSubj": ["friera", "frieras", "friera", "friéramos", "frierais", "frieran"],
+    "impTu": "fríe",
+    "impVos": "freíd",
+    "ger": "friendo",
+    "part": "frito",
+    "notes": ["Alternância e>i, como reír; particípio irregular frito (também freído)."]
   }
 }

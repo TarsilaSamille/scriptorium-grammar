@@ -779,6 +779,11 @@
   "en/kjv-formas-eth": { "descricao": "Forma KJV em -eth -> verbo base", "origem": "engines/eng.ts:KJV_ETH", "tipo": { "mapa": "texto" } },
   "en/kjv-formas-irregulares": { "descricao": "Forma KJV irregular -> verbo base", "origem": "engines/eng.ts:KJV_IRREGULAR", "tipo": { "mapa": "texto" } },
   "en/kjv-pronomes": { "descricao": "Pronomes da KJV", "origem": "engines/eng.ts:KJV_PRONOUNS", "tipo": { "conjunto": "texto" } },
+  "en/nome-e-verbo": {
+    "descricao": "Palavras que são nome e verbo: sem indicação da frase, vale o nome",
+    "origem": "engines/eng.ts:NOME_E_VERBO",
+    "tipo": { "conjunto": "texto" }
+  },
   "en/phrasal-verbs": { "descricao": "Phrasal verb -> glosa", "origem": "engines/eng.ts:PHRASAL", "tipo": { "mapa": "texto" } },
   "en/plurais": { "descricao": "Plural irregular -> singular", "origem": "engines/eng.ts:IRREG_PLURAL_TO_SINGULAR", "tipo": { "mapa": "texto" } },
   "en/plurais-ves": { "descricao": "Plural em -ves -> singular", "origem": "engines/eng.ts:EN_VES_PLURALS", "tipo": { "mapa": "texto" } },
@@ -1036,6 +1041,7 @@
     }
   },
   "es/infinitivos": { "descricao": "Infinitivos conhecidos", "origem": "engines/spa.ts:ES_KNOWN_INF", "tipo": { "conjunto": "texto" } },
+  "es/participios-irregulares": { "descricao": "Infinitivo -> particípio irregular", "origem": "engines/spa.ts:PART_IRREG", "tipo": { "mapa": "texto" } },
   "es/plurais": { "descricao": "Plural -> singular", "origem": "engines/spa.ts:ES_NOUN_PL", "tipo": { "mapa": "texto" } },
   "es/regencia": {
     "descricao": "Verbo ou preposição -> regência",
@@ -1058,6 +1064,7 @@
     "origem": "engines/spaMorphRules.ts:ES_STEM_CHANGE",
     "tipo": { "mapa": { "um": ["e>ie", "o>ue", "e>i", "e>ie/i", "o>ue/u", "u>ue"] } }
   },
+  "es/verbos-compostos": { "descricao": "Verbo composto -> verbo-base", "origem": "engines/spa.ts:COMPOUND", "tipo": { "mapa": "texto" } },
   "es/verbos-irregulares": {
     "descricao": "Paradigma completo de verbos irregulares",
     "origem": "engines/spa.ts:FULL_IRREG",
@@ -1336,6 +1343,7 @@
   },
   "fr/singulares-em-s": { "descricao": "Singulares em -s/-x/-z (não são plurais)", "origem": "engines/fra.ts:FR_SG_S", "tipo": { "conjunto": "texto" } },
   "fr/verbos-com-etre": { "descricao": "Verbos que usam être no passé composé", "origem": "engines/fra.ts:ETRE_VERBS", "tipo": { "conjunto": "texto" } },
+  "fr/verbos-compostos": { "descricao": "Verbo composto -> verbo-base", "origem": "engines/fra.ts:COMPOUND", "tipo": { "mapa": "texto" } },
   "fr/verbos-dobram-consoante": { "descricao": "Verbos em -er que dobram a consoante", "origem": "engines/fra.ts:FR_DOUBLE_ER", "tipo": { "conjunto": "texto" } },
   "fr/verbos-irregulares": {
     "descricao": "Paradigma completo de verbos irregulares",
@@ -3204,6 +3212,7 @@
       }
     }
   },
+  "la/depoentes-participio": { "descricao": "Depoentes com particípio irregular", "origem": "engines/lat.ts:DEP_PART", "tipo": { "mapa": "texto" } },
   "la/exemplos": {
     "descricao": "Lema de exemplo de cada classe aberta",
     "origem": "classTables/index.ts:OPEN_EXAMPLES",
@@ -3291,6 +3300,7 @@
       }
     }
   },
+  "la/segunda-conjugacao": { "descricao": "Infinitivos em -ere da 2ª conjugação", "origem": "engines/lat.ts:CONJ2", "tipo": { "conjunto": "texto" } },
   "la/so-plural": { "descricao": "1ª declinação só no plural", "origem": "engines/lat.ts:LA_PL_TANTUM_1", "tipo": { "conjunto": "texto" } },
   "la/substantivos-us": { "descricao": "Substantivos em -us (não são adjetivos)", "origem": "engines/lat.ts:LA_PURE_US_NOUNS", "tipo": { "conjunto": "texto" } },
   "la/temas-em-i": { "descricao": "Substantivos de tema em -i", "origem": "engines/lat.ts:LA_I_STEM", "tipo": { "conjunto": "texto" } },
@@ -3299,6 +3309,12 @@
     "origem": "engines/lat.ts:LA_3RD_DECL",
     "tipo": { "mapa": { "campos": { "stem": "texto", "neuter?": "booleano", "gloss": "texto" } } }
   },
+  "la/verbos-compostos": {
+    "descricao": "Compostos de verbo irregular (offerre, transire, adesse)",
+    "origem": "engines/lat.ts:LA_COMPOUND",
+    "tipo": { "mapa": { "campos": { "base": "texto", "perfeito?": "texto", "participio?": "texto" } } }
+  },
+  "la/verbos-io": { "descricao": "Infinitivos da 3ª conjugação mista (capio, capere)", "origem": "engines/lat.ts:IO3", "tipo": { "conjunto": "texto" } },
   "la/verbos-irregulares": {
     "descricao": "Paradigma completo de verbos irregulares",
     "origem": "engines/lat.ts:IRREG_VERBS",
@@ -3338,6 +3354,12 @@
     }
   },
   "la/verbos-perfeito": { "descricao": "Infinitivo -> radical do perfeito", "origem": "engines/lat.ts:PERFECT_STEM", "tipo": { "mapa": "texto" } },
+  "la/verbos-perfeito-compostos": {
+    "descricao": "Final do infinitivo → tema do perfeito e particípio, para compostos",
+    "origem": "engines/lat.ts:PERF_SUFIXO",
+    "tipo": { "mapa": { "lista": "texto" } }
+  },
+  "la/verbos-primeira-pessoa": { "descricao": "Verbo na 1ª pessoa (como no dicionário) → infinitivo", "origem": "engines/lat.ts:LA_1SG", "tipo": { "mapa": "texto" } },
   "la/verbos-supino": { "descricao": "Infinitivo -> particípio perfeito", "origem": "engines/lat.ts:SPECIAL_PART2", "tipo": { "mapa": "texto" } },
   "pt/adjetivos-flexionados": { "descricao": "Forma flexionada -> adjetivo", "origem": "engines/por.ts:PT_ADJ_SURFACE", "tipo": { "mapa": "texto" } },
   "pt/antes-de-adjetivo": { "descricao": "Palavras que anunciam um adjetivo", "origem": "contextDisambiguate.ts:ADJ_TRIGGERS", "tipo": { "conjunto": "texto" } },
@@ -3558,6 +3580,7 @@
   },
   "pt/mesoclise-terminacoes": { "descricao": "Terminações depois do pronome na mesóclise", "origem": "engines/por.ts:PT_MESO_END", "tipo": { "conjunto": "texto" } },
   "pt/participios-duplos": { "descricao": "Infinitivo -> particípio irregular", "origem": "engines/por.ts:PART2", "tipo": { "mapa": "texto" } },
+  "pt/participios-irregulares": { "descricao": "Infinitivo -> particípio irregular", "origem": "engines/por.ts:PART_IRREG", "tipo": { "mapa": "texto" } },
   "pt/plurais": { "descricao": "Plural -> singular", "origem": "engines/por.ts:PT_NOUN_PL", "tipo": { "mapa": "texto" } },
   "pt/regencia": {
     "descricao": "Verbo ou preposição -> regência",
@@ -3583,6 +3606,12 @@
   },
   "pt/singulares-em-s": { "descricao": "Singulares em -s (não são plurais)", "origem": "engines/por.ts:PT_SG_S", "tipo": { "conjunto": "texto" } },
   "pt/so-plural": { "descricao": "Palavras que só existem no plural", "origem": "engines/por.ts:PT_PL_TANTUM", "tipo": { "conjunto": "texto" } },
+  "pt/verbos-alternancia": {
+    "descricao": "Infinitivo -> mudança de vogal no presente",
+    "origem": "engines/por.ts:STEM_CHANGE",
+    "tipo": { "mapa": { "um": ["e>i", "o>u", "u>o", "e>i/todas", "o>u/todas", "i>ei", "acento"] } }
+  },
+  "pt/verbos-compostos": { "descricao": "Verbo composto -> verbo-base", "origem": "engines/por.ts:COMPOUND", "tipo": { "mapa": "texto" } },
   "pt/verbos-irregulares": {
     "descricao": "Paradigma completo de verbos irregulares",
     "origem": "engines/por.ts:FULL",
@@ -3861,6 +3890,7 @@
     "origem": "engines/rus.ts:RU_IRREG_NOUNS",
     "tipo": { "mapa": { "campos": { "sg": { "lista": "texto" }, "pl": { "lista": "texto" }, "note": "texto", "gloss?": "texto" } } }
   },
+  "ru/verbos-compostos": { "descricao": "Verbo prefixado -> verbo-base", "origem": "engines/rus.ts:COMPOUND", "tipo": { "mapa": "texto" } },
   "ru/verbos-irregulares": {
     "descricao": "Paradigma completo de verbos irregulares",
     "origem": "engines/rus.ts:FULL",

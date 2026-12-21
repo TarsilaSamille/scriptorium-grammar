@@ -5,6 +5,9 @@
 // tener, hacer, decir...). Substantivo: gênero + plural. Adjetivo: grau.
 // Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
+import ES_COMPOUND_JSON from '../../../tabelas/es/verbos-compostos.json';
+import ES_PART_JSON from '../../../tabelas/es/participios-irregulares.json';
+import { tabelasDoComposto } from './compostos';
 import SPANISH_KIND_LABEL_JSON from '../../../tabelas/es/rotulos.json';
 import ES_KNOWN_INF_JSON from '../../../tabelas/es/infinitivos.json';
 import IRREG_STEM_JSON from '../../../tabelas/es/verbos-radicais.json';
@@ -110,14 +113,27 @@ function endings(conj: string) {
   };
 }
 
+// Verbo composto -> verbo-base (mantener -> tener) e particípios irregulares (abrir -> abierto).
+const COMPOUND: Record<string, string> = ES_COMPOUND_JSON as unknown as Record<string, string>;
+const PART_IRREG: Record<string, string> = ES_PART_JSON as unknown as Record<string, string>;
+const COMPOUND_ACCENT: Record<string, string> = {
+  ten: 'tén', pon: 'pón', ven: 'vén', di: 'dice', ve: 'vé', ves: 'vés', vi: 'ví', vio: 'vió',
+};
+
 function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec): MorphTable[] {
+  const comp = spec ? undefined : COMPOUND[display];
+  if (comp) {
+    const b = analyzeSpanishWordImpl(comp, undefined, false);
+    if (b?.tables.length) return tabelasDoComposto(b.tables, comp, display, COMPOUND_ACCENT);
+  }
   const e = endings(conj);
   const sc = STEM_CHANGE[display];
   const presStem = spec?.presStem ?? sc?.[0] ?? stem;
   const pretStem = spec?.pretStem ?? sc?.[1] ?? stem;
   const futStem = spec?.futStem ?? display;
-  const part = spec?.part ?? stem + e.part;
-  const gerund = spec?.gerund ?? applyEsOrtho(display, stem, conj, e.ger);
+  // leído, caído: hiato leva acento; pidiendo, durmiendo: o gerúndio usa o tema do pretérito.
+  const part = spec?.part ?? PART_IRREG[display] ?? stem + (/[aeo]$/.test(stem) && conj !== 'ar' ? 'ído' : e.part);
+  const gerund = spec?.gerund ?? applyEsOrtho(display, conj === 'ir' ? pretStem : stem, conj, conj === 'ir' && /ñ$/.test(pretStem) ? 'endo' : e.ger);
   // presente: ditongo em tudo menos nosotros/vosotros + alternância ortográfica produtiva
   const pres = e.pres.map((en, i) => {
     const base = i === 3 || i === 4 ? stem : presStem;
@@ -138,6 +154,10 @@ function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec)
   if (goVerbs[display]) {
     pres[0] = goVerbs[display];
   }
+  // caber, valer, bendecir…: a 1ª pessoa sai do subjuntivo (quepa → quepo, bendiga → bendigo).
+  if (conj !== 'ar' && !goVerbs[display] && spec?.subjPres?.[0].endsWith('a')) {
+    pres[0] = spec.subjPres[0].replace(/a$/, 'o');
+  }
   if (display === 'saber') pres[0] = 'sé';
   if (display === 'dar') pres[0] = 'doy';
   const pretEnd =
@@ -145,10 +165,13 @@ function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec)
       ? ['é', 'aste', 'ó', 'amos', 'asteis', 'aron']
       : ['í', 'iste', 'ió', 'imos', 'isteis', 'ieron'];
   // pretérito forte: -e, -iste, -o, -imos, -isteis, -eron (tuv-, pus-, dij- sem acento no -o)
-  const strongPrets = ['tuv', 'pus', 'hic', 'quis', 'pud', 'sup', 'vin', 'anduv', 'estuv', 'traj', 'dij'];
+  // Com tema próprio na tabela, vale também o composto: conduj-, bendij-, satisfic-.
+  const strongPret =
+    /^(cup|tuv|pus|hic|quis|pud|sup|vin|anduv|estuv|traj|dij)$/.test(pretStem) ||
+    (!!spec && /(cup|tuv|pus|hic|fic|quis|pud|sup|vin|duv|traj|dij|duj)$/.test(pretStem));
   let pret: string[];
-  if (strongPrets.some((s) => pretStem === s || (spec && spec.pretStem === s))) {
-    const jStem = pretStem === 'dij' || pretStem === 'traj';
+  if (strongPret) {
+    const jStem = pretStem.endsWith('j');
     pret = [
       `${pretStem}e`,
       `${pretStem}iste`,
@@ -161,6 +184,9 @@ function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec)
   } else {
     pret = pretEnd.map((en, i) => {
       const base = sc && !spec && (i === 2 || i === 5) ? pretStem : stem;
+      if (/ñ$/.test(base) && i === 2) return `${base}ó`; // ciñó, riñó
+      if (/ñ$/.test(base) && i === 5) return `${base}eron`;
+      if (/[aeo]$/.test(base) && conj !== 'ar' && /^i[sm]/.test(en)) return `${base}í${en.slice(1)}`; // leíste, leímos
       return applyEsOrtho(display, base, conj, en);
     });
   }
@@ -192,14 +218,12 @@ function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec)
   });
   // Tema forte em -j- perde o -i- da desinência (trajera/trajese, dijera).
   const jDrop = (pst: string, en: string) =>
-    conj !== 'ar' && /j$/.test(pst) && /^i[eé]/.test(en) ? en.slice(1) : en;
-  const impSubj = e.impSubj.map((en, i) => {
-    const pst = spec
-      ? pretStem
-      : sc && !spec && (i === 2 || i === 5)
-        ? pretStem
-        : pretStemBase(stem, pretStem, sc, spec, i);
-    return applyEsOrtho(display, pst, conj, jDrop(pst, en));
+    conj !== 'ar' && /[jñ]$/.test(pst) && /^i[eé]/.test(en) ? en.slice(1) : en;
+  const impSubj = e.impSubj.map((en) => {
+    // pidiera, pidieras…: o tema fechado vale para todas as pessoas.
+    // andar: anduviera, com desinência de -er/-ir.
+    const fim = conj === 'ar' && strongPret ? en.replace(/^a/, 'ie').replace(/^á/, 'ié') : en;
+    return applyEsOrtho(display, pretStem, conj, jDrop(pretStem, fim));
   });
   // Variante -se do imperfeito do subjuntivo (cumpliese, hablases…): o
   // motor só gerava -ra, e a forma virava substantivo na Gramática.
@@ -208,13 +232,10 @@ function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec)
       ? ['se', 'ses', 'se', 'semos', 'seis', 'sen']
       : ['iese', 'ieses', 'iese', 'iésemos', 'ieseis', 'iesen'];
   const impSubjSe = seEnd.map((en, i) => {
-    const pst = spec
-      ? pretStem
-      : sc && !spec && (i === 2 || i === 5)
-        ? pretStem
-        : stem;
+    const pst = pretStem;
+    const forte = conj === 'ar' && strongPret;
     const ending =
-      conj !== 'ar' ? jDrop(pst, en) : i === 3 ? 'ásemos' : `a${en}`;
+      forte ? `ie${en}`.replace('iesemos', 'iésemos') : conj !== 'ar' ? jDrop(pst, en) : i === 3 ? 'ásemos' : `a${en}`;
     return applyEsOrtho(display, pst, conj, ending);
   });
   const impTuFixed =
@@ -293,18 +314,6 @@ function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec)
       SEC_IMP,
     ),
   ];
-}
-
-function pretStemBase(
-  stem: string,
-  pretStem: string,
-  sc: [string, string] | undefined,
-  spec: IrregSpec | undefined,
-  i: number,
-): string {
-  if (spec) return pretStem;
-  if (sc && (i === 2 || i === 5)) return pretStem;
-  return stem;
 }
 
 const FULL_IRREG: Record<
@@ -494,6 +503,8 @@ function analyzeSpanishWordImpl(
   const word = firstPart.trim().toLowerCase();
   if (!word) return null;
   const posHint = opts?.posHint ?? null;
+  // A frase já disse que não é verbo (así, trono, pueblo): não procura verbo pela forma.
+  const naoVerbo = !!posHint && posHint !== 'verb';
   // Demonstrativos e outras palavras invariáveis: interceptar ANTES de qualquer análise verbal
   // para evitar que 'este' seja confundido com forma de 'estar', etc.
   const INVARIANT_DEMONSTRATIVES = new Set([
@@ -539,7 +550,7 @@ function analyzeSpanishWordImpl(
   }
   // Nomes próprios e substantivos comuns que a heurística verbal poderia
   // classificar incorretamente como verbo (ERR-51: falsos positivos verbais).
-  const NOMINAL_EXCEPTIONS = new Set(['dios', 'caos', 'allah', 'alma', 'vida', 'mar', 'paz', 'guerra', 'tiempo', 'año', 'día', 'noche', 'mano', 'cosa', 'parte', 'grupo', 'gobierno', 'país', 'ciudad', 'casa', 'familia', 'mt', 'mujer', 'lugar', 'altar', 'amanecer', 'atardecer']);
+  const NOMINAL_EXCEPTIONS = new Set(['dios', 'caos', 'allah', 'alma', 'vida', 'mar', 'paz', 'guerra', 'tiempo', 'año', 'día', 'noche', 'mano', 'cosa', 'parte', 'grupo', 'gobierno', 'país', 'ciudad', 'casa', 'familia', 'mt', 'mujer', 'lugar', 'altar', 'amanecer', 'atardecer', 'pueblo', 'trono', 'así', 'cabra', 'cabo', 'trueno']);
   if (NOMINAL_EXCEPTIONS.has(word)) {
     const n = nounTables(word);
     return {
@@ -583,7 +594,7 @@ function analyzeSpanishWordImpl(
     const sc = STEM_CHANGE[word];
     return {
       lemma: word,
-      kind: spec || sc ? 'verb-irregular' : 'verb',
+      kind: spec || sc || COMPOUND[word] ? 'verb-irregular' : 'verb',
       stem,
       conj,
       tables: conjVerb(word, stem, conj, spec),
@@ -627,7 +638,7 @@ function analyzeSpanishWordImpl(
   const conjVerbMatch = word.match(
     /^(.*?)(iésemos|ieseis|iesen|iese|ieses|ábamos|abais|aban|abas|aba|íamos|íais|ían|ías|ía|amos|emos|imos|áis|éis|is|an|en|on|as|es|a|e|o)$/,
   );
-  if (conjVerbMatch && conjVerbMatch[1].length >= 3) {
+  if (!naoVerbo && conjVerbMatch && conjVerbMatch[1].length >= 3) {
     const stem = conjVerbMatch[1];
     // Verificar se stem+ar/er/ir é um verbo conhecido (irregular/ditongante)
     // ou um verbo regular ATTESTADO no índice de verbos (evita falsos positivos
@@ -643,12 +654,15 @@ function analyzeSpanishWordImpl(
       // (verbLemma) para evitar classificar substantivos como "palabra" como verbos.
       const isAttestedVerb = isKnownIrregular || (verbLemma('es')?.[infinitive] ?? false);
       if (isAttestedVerb) {
+        const tables = conjVerb(infinitive, stem, ending, IRREG_STEM[infinitive]);
+        // trono não é forma de tronar (trueno), nem solo de soler (suelo).
+        if (STEM_CHANGE[infinitive] && !tables.some((t) => t.rows.some((r) => r.some((c) => c.split(' / ').includes(word))))) continue;
         return {
           lemma: infinitive,
           kind: isKnownIrregular ? 'verb-irregular' : 'verb',
           stem,
           conj: ending,
-          tables: conjVerb(infinitive, stem, ending, IRREG_STEM[infinitive]),
+          tables,
           notes: [`Forma flexionada de ${infinitive}.`],
         };
       }
@@ -720,7 +734,7 @@ function analyzeSpanishWordImpl(
     }
   }
   // Formas irregulares e enclíticos (serán → ser, viendo → ver, sentándose → sentar, gozaos → gozar)
-  if (allowReverse && posHint !== 'noun' && posHint !== 'adjective') {
+  if (allowReverse && !naoVerbo) {
     const decliticized = decliticizeEs(word);
     for (const d of decliticized) {
       if (FULL_IRREG[d]) {
@@ -903,6 +917,8 @@ const spanishIdx = lazyLemmaIndex(
     ...Object.keys(FULL_IRREG),
     ...Object.keys(IRREG_STEM),
     ...Object.keys(STEM_CHANGE),
+    ...Object.keys(COMPOUND),
+    ...Object.keys(PART_IRREG),
     ...ES_KNOWN_INF,
   ],
   (l) => analyzeSpanishWordImpl(l, undefined, false),
