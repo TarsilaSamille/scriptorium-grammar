@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Só regenera bundle/dados quando src/ ou package.json foram alterados no commit.
+if git diff --cached --name-only | grep -qE '^(src/|package\.json$)'; then
+  echo "[pre-commit] Regenerando dist/grammar-engine.bundle.js e data/*.json (bun run sync)..."
+  bun run sync
+  git add dist/grammar-engine.bundle.js data/
+fi
