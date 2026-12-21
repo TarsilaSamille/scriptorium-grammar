@@ -10,6 +10,7 @@
     "build:bundle": "bun build src/runtime/bundleEntry.ts --target=browser --format=iife --minify --outfile=dist/grammar-engine.bundle.js",
     "check:bundle": "bun run scripts/check-bundle.ts",
     "export:data": "bun run scripts/export-data.ts",
+    "sync": "bun run build:bundle && bun run export:data && bun run check:bundle",
     "typecheck": "tsc --noEmit",
     "quick-fix": "bun run scripts/quick-fix.ts"
   },
