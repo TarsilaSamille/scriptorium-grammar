@@ -24,8 +24,11 @@ const EXPECTED_KIND: Record<string, string> = {
   and: 'unknown', two: 'unknown',
 };
 
+// beginning: a auditoria da Gramática de 20/12/2026 pediu Substantivo
+// ("In the beginning", Gn 1:1 / Jo 1:1) e o verbete tem NOUN como classe
+// principal; a POS_CORRECTION en/beginning=NOUN fixa isso (antes: null).
 const EXPECTED_CLASS: Record<string, string | null> = {
-  beginning: null, john: null, was: 'verb', made: 'verb', shineth: 'verb',
+  beginning: 'noun', john: null, was: 'verb', made: 'verb', shineth: 'verb',
   might: 'verb', true: 'adjective', not: 'adverb', him: 'pronoun',
   the: 'article', a: 'article', with: 'preposition', and: 'conjunction',
   two: 'numeral',

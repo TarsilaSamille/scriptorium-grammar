@@ -13,7 +13,9 @@
     "sync": "bun run build:bundle && bun run export:data && bun run check:bundle",
     "hooks:install": "git config core.hooksPath .githooks",
     "typecheck": "tsc --noEmit",
-    "quick-fix": "bun run scripts/quick-fix.ts"
+    "quick-fix": "bun run scripts/quick-fix.ts",
+    "normalizar:gramatica": "bun run scripts/normalizar-auditoria-gramatica.ts",
+    "apply-correcoes-gramatica": "bun run scripts/apply-correcoes-gramatica.ts"
   },
   "dependencies": {
     "pinyin-pro": "^3.29.2"
