@@ -28,7 +28,7 @@
   "וַיַּעַשׂ": { "lemma": "עָשָׂה", "kind": "verb", "gloss": "e fez (וַ + yiqtol apocopado de עשה)", "root": "עשה" },
   "יַּעַשׂ": { "lemma": "עָשָׂה", "kind": "verb", "gloss": "fez (yiqtol apocopado de עשה)", "root": "עשה" },
   "וַיְהִי": { "lemma": "הָיָה", "kind": "verb", "gloss": "e foi; e aconteceu (וַ + yiqtol apocopado de היה)", "root": "היה" },
-  "דִּי": { "lemma": "דִּי", "kind": "conjunction", "gloss": "que; o qual; de", "root": "די" },
+  "דִּי": { "lemma": "דִּי", "kind": "conjunction", "gloss": "que; o qual; de", "root": "דִּי" },
   "דְּנָה": { "lemma": "דְּנָה", "kind": "pronoun", "gloss": "este; isto (aramaico)", "root": "דנה" },
   "דָּא": { "lemma": "דָּא", "kind": "pronoun", "gloss": "esta (aramaico)", "root": "דא" },
   "אִלֵּין": { "lemma": "אִלֵּין", "kind": "pronoun", "gloss": "estes; estas (aramaico)", "root": "אלין" },
