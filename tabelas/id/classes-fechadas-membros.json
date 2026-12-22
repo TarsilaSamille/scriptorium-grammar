@@ -1,5 +1,22 @@
 {
-  "pronoun": ["saya", "aku", "kami", "kita", "kamu", "anda", "kalian", "kita", "dia", "ia", "mereka", "semua", "segala", "setiap", "sesuatu"],
+  "determiner": [
+    "segala",
+    "setiap",
+    "tiap",
+    "tiap-tiap",
+    "para",
+    "seluruh",
+    "segenap",
+    "suatu",
+    "sebuah",
+    "seorang",
+    "seekor",
+    "beberapa",
+    "masing-masing",
+    "sang",
+    "si"
+  ],
+  "pronoun": ["saya", "aku", "kami", "kita", "kamu", "anda", "kalian", "kita", "dia", "ia", "mereka", "semua", "sesuatu", "ini", "itu"],
   "preposition": ["di", "ke", "daripada", "untuk", "bagi", "dengan", "oleh", "tanpa", "antara", "sampai", "sejak", "atas", "bawah", "dalam", "seperti"],
   "conjunction": [
     "dan",

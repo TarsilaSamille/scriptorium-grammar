@@ -149681,20 +149681,34 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Partícula — itu",
+        "caption": "Kata ganti (pronomes)",
         "head": [
-          "forma",
-          "função",
+          "Tipo",
+          "Singular",
+          "Plural",
         ],
-        "note": "Palavra invariável (preposição, conjunção, pronome relativo, advérbio ou auxiliar).",
         "rows": [
           [
-            "itu",
-            "Palavra invariável (preposição, conjunção, pronome relativo, advérbio ou auxiliar).",
+            "Personais",
+            "saya/aku, kamu/Anda/engkau, dia/ia",
+            "kami/kita, kalian/mereka",
+          ],
+          [
+            "Possessivos",
+            "-ku, -mu, -nya",
+            "-kami, -mereka",
+          ],
+          [
+            "Demonstrativos",
+            "ini, itu",
+            "ini, itu",
+          ],
+          [
+            "Indefinidos / Quantificadores",
+            "semua, segala, setiap, sesuatu",
+            "semua, segala, masing-masing",
           ],
         ],
-        "section": "Partícula",
-        "wordClass": "particle",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/itu#Indonesian",
@@ -155235,32 +155249,38 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Kata ganti (pronomes)",
+        "caption": "Kata penentu (determinantes: vêm antes do nome)",
         "head": [
           "Tipo",
-          "Singular",
-          "Plural",
+          "Forma",
+          "Uso",
         ],
+        "note": "O determinante vem antes do nome e não muda de forma: setiap orang (cada pessoa). Semua também pode ficar sozinho e aparece como pronome; ini e itu vêm depois do nome.",
         "rows": [
           [
-            "Personais",
-            "saya/aku, kamu/Anda/engkau, dia/ia",
-            "kami/kita, kalian/mereka",
+            "Totalidade",
+            "segala, seluruh, segenap",
+            "todo, todos; o inteiro",
           ],
           [
-            "Possessivos",
-            "-ku, -mu, -nya",
-            "-kami, -mereka",
+            "Um a um",
+            "setiap, tiap, tiap-tiap, masing-masing",
+            "cada",
           ],
           [
-            "Demonstrativos",
-            "ini, itu",
-            "ini, itu",
+            "Um, algum",
+            "suatu, sebuah, seorang, seekor, beberapa",
+            "um, uma (coisa, objeto, pessoa, animal); alguns",
           ],
           [
-            "Indefinidos / Quantificadores",
-            "semua, segala, setiap, sesuatu",
-            "semua, segala, masing-masing",
+            "Grupo de pessoas",
+            "para",
+            "os, as (plural de pessoas): para murid, os discípulos",
+          ],
+          [
+            "Antes de nome ou título",
+            "sang, si",
+            "o, a (respeitoso); o, a (familiar)",
           ],
         ],
       },
@@ -161915,11 +161935,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "pronoun",
-    "kindLabel": "Pronome",
+    "kindId": "determiner",
+    "kindLabel": "Determinante",
     "lemma": "その",
     "notes": [
-      "Pronome/determinante demonstrativo: その (sono) = esse, essa.",
+      "Determinante demonstrativo: その (sono) = esse, essa.",
     ],
     "tables": [
       {
@@ -161928,11 +161948,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "forma",
           "função",
         ],
-        "note": "Pronome/determinante demonstrativo: その (sono) = esse, essa.",
+        "note": "Determinante demonstrativo: その (sono) = esse, essa.",
         "rows": [
           [
             "その",
-            "Pronome/determinante demonstrativo: その (sono) = esse, essa.",
+            "Determinante demonstrativo: その (sono) = esse, essa.",
           ],
         ],
         "section": "Partícula",

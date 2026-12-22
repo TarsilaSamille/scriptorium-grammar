@@ -453,7 +453,7 @@ describe('japonês', () => {
       expect(closedClassOf('ja', w), w).toBe('pronoun');
     }
     // demonstrativos
-    for (const w of ['これ', 'それ', 'あれ', 'どれ', 'この', '誰']) {
+    for (const w of ['これ', 'それ', 'あれ', 'どれ', '誰']) {
       expect(closedClassOf('ja', w), w).toBe('pronoun');
     }
   });

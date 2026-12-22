@@ -7,6 +7,20 @@
       "note": "Como o russo e o coreano, o indonésio é uma língua sem artigo: a definitude vem do contexto ou de \"itu\"."
     }
   ],
+  "determiner": [
+    {
+      "caption": "Kata penentu (determinantes: vêm antes do nome)",
+      "head": ["Tipo", "Forma", "Uso"],
+      "rows": [
+        ["Totalidade", "segala, seluruh, segenap", "todo, todos; o inteiro"],
+        ["Um a um", "setiap, tiap, tiap-tiap, masing-masing", "cada"],
+        ["Um, algum", "suatu, sebuah, seorang, seekor, beberapa", "um, uma (coisa, objeto, pessoa, animal); alguns"],
+        ["Grupo de pessoas", "para", "os, as (plural de pessoas): para murid, os discípulos"],
+        ["Antes de nome ou título", "sang, si", "o, a (respeitoso); o, a (familiar)"]
+      ],
+      "note": "O determinante vem antes do nome e não muda de forma: setiap orang (cada pessoa). Semua também pode ficar sozinho e aparece como pronome; ini e itu vêm depois do nome."
+    }
+  ],
   "pronoun": [
     {
       "caption": "Kata ganti (pronomes)",

@@ -12,6 +12,19 @@
       "note": "O japonês não tem artigo; は marca o tópico da frase (\"quanto a X\"), não determinidade. O que o português traduz por \"o\" entra como pronome demonstrativo (これは, あの) ou como substantivo sem nada à frente (言葉 = palavra)."
     }
   ],
+  "determiner": [
+    {
+      "caption": "連体詞 (determinantes: vêm antes do nome e não mudam)",
+      "head": ["Tipo", "Forma", "Uso"],
+      "rows": [
+        ["Demonstrativo", "この kono, その sono, あの ano, かの kano", "este, esse, aquele, aquele (literário)"],
+        ["Pergunta", "どの dono, いかなる ikanaru", "qual; que tipo de, qualquer que seja"],
+        ["Quantidade", "あらゆる arayuru, 各 kaku", "todo, toda espécie de; cada"],
+        ["Outros", "いわゆる iwayuru, とある toaru, 大した taishita", "o chamado; um certo; grande, notável"]
+      ],
+      "note": "O 連体詞 só existe antes de um nome e não muda de forma: この人 (esta pessoa). Sozinho, o japonês usa o pronome: これ, それ, あれ, どれ."
+    }
+  ],
   "pronoun": [
     {
       "caption": "人称代名詞 (pronomes pessoais)",

@@ -18,6 +18,7 @@ export type WordClassId =
   | 'adjective'
   | 'adverb'
   | 'article'
+  | 'determiner'
   | 'pronoun'
   | 'preposition'
   | 'conjunction'
@@ -92,6 +93,17 @@ export const WORD_CLASSES: WordClassDef[] = [
       pt: 'Poucos membros, fixos: marca a determinidade do substantivo.',
       en: 'A few fixed members: it marks whether the noun is determinate.',
       es: 'Pocos miembros fijos: marca la determinación del sustantivo.',
+    },
+  },
+  {
+    id: 'determiner',
+    group: 'fechada',
+    groupLabel: { pt: 'Classes Fechadas', en: 'Closed Classes', es: 'Clases Cerradas' },
+    label: { pt: 'Determinante', en: 'Determiner', es: 'Determinante' },
+    criterion: {
+      pt: 'Poucos membros, fixos: vem antes do substantivo, não muda de forma e diz qual ou quanto (este, cada, todo).',
+      en: 'A few fixed members: it stands before the noun, never changes form and says which or how much (this, each, all).',
+      es: 'Pocos miembros fijos: va antes del sustantivo, no cambia de forma y dice cuál o cuánto (este, cada, todo).',
     },
   },
   {
@@ -243,6 +255,7 @@ const TAG_CLASSES: [RegExp, WordClassId][] = [
   // CCONJ/SCONJ, e DET não contém "article".
   [/^(CCONJ|SCONJ)$/i, 'conjunction'],
   [/^DET$/i, 'article'],
+  [/^(determin|penentu)/i, 'determiner'],
   [/adjective|adjetiv|\badj\b|\badj\./i, 'adjective'],
   [/article|\bart\b|\bart\./i, 'article'],
   [/pronoun|pronom|\bpron\b|\bpron\./i, 'pronoun'],
@@ -260,7 +273,7 @@ const TAG_CLASSES: [RegExp, WordClassId][] = [
 /** Ordem das classes na escolha do núcleo de uma tag composta (ERR-73). */
 const CLASS_RANK: (WordClassId | 'proper')[] = [
   'verb', 'noun', 'proper', 'adjective', 'adverb', 'pronoun',
-  'numeral', 'preposition', 'conjunction', 'article', 'particle', 'interjection',
+  'numeral', 'preposition', 'conjunction', 'article', 'determiner', 'particle', 'interjection',
 ];
 
 /** Classe de um único morfema da tag (já sem `+` nem `/`). */
@@ -337,6 +350,12 @@ export const CLOSED_CLASS_IDS: WordClassId[] = CLOSED_CLASSES.map((c) => c.id);
 /** A classe é fechada (tem tabela) ou aberta (só exemplo)? */
 export const isClosedClass = (id: WordClassId | null | undefined): boolean =>
   !!id && CLOSED_CLASS_IDS.includes(id);
+
+/**
+ * Línguas sem artigo em que o determinante é classe própria da gramática local
+ * (관형사, 連体詞, kata penentu). Nas demais, DET fora dos artigos é pronome.
+ */
+export const DETERMINER_LANGS: ReadonlySet<string> = new Set(['ko', 'ja', 'id']);
 
 /** Rótulo da classe no idioma da interface (pt/en; es cai para pt). */
 export const classLabel = (id: WordClassId, appLang: string): string =>

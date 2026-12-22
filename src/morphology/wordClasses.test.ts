@@ -28,6 +28,7 @@ describe('taxonomia das classes de palavras', () => {
     // das cinco nuclear a comporta; as demais línguas podem adotá-la depois.
     expect(CLOSED_CLASSES.map((c) => c.id)).toEqual([
       'article',
+      'determiner',
       'pronoun',
       'preposition',
       'conjunction',

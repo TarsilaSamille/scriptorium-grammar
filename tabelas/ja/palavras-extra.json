@@ -1,6 +1,6 @@
 {
   "やみ": { "kind": "noun", "lemma": "闇（やみ）", "note": "Substantivo invariável: やみ (yami) = trevas, escuridão." },
-  "その": { "kind": "pronoun", "lemma": "その", "note": "Pronome/determinante demonstrativo: その (sono) = esse, essa." },
+  "その": { "kind": "determiner", "lemma": "その", "note": "Determinante demonstrativo: その (sono) = esse, essa." },
   "ように": { "kind": "particle", "lemma": "ように", "note": "Locução adverbial/conjuntiva: ように (yō ni) = como, de modo que." },
   "た": { "kind": "particle", "lemma": "た", "note": "Auxiliar verbal de passado/aspecto perfeito (-ta)." },
   "て": { "kind": "particle", "lemma": "て", "note": "Partícula conectiva (forma -te) que encadeia ações." },

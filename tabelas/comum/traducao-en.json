@@ -532,5 +532,21 @@
   "O japonês tem dois sistemas: sino-japonês (counters) e nativo wago (itens soltos).": "Japanese has two systems: Sino-Japanese (with counters) and native wago (loose items).",
   "Sistema sino-coreano, com classifiers obrigatórios: 1 é sempre 일 개 (um item), nunca il sozinho.": "Sino-Korean system with mandatory counters: 1 is always 일 개 (one item), never il alone.",
   "Pronomes demonstrativos e indefinidos (ille · quidam · quis)": "Demonstrative and indefinite pronouns (ille · quidam · quis)",
-  "Artigo (latim: não tem)": "Article (Latin has none)"
+  "Artigo (latim: não tem)": "Article (Latin has none)",
+  "Determinante": "Determiner",
+  "관형사 (determinantes: vêm antes do nome e não mudam)": "관형사 (determiners: before the noun, never change form)",
+  "連体詞 (determinantes: vêm antes do nome e não mudam)": "連体詞 (determiners: before the noun, never change form)",
+  "Kata penentu (determinantes: vêm antes do nome)": "Kata penentu (determiners: before the noun)",
+  "Quantidade": "Quantity",
+  "Quantidade, um a um": "Quantity, one by one",
+  "Pergunta ou escolha": "Question or choice",
+  "Qualidade e ordem": "Quality and order",
+  "Totalidade": "Totality",
+  "Um a um": "One by one",
+  "Um, algum": "A, some",
+  "Grupo de pessoas": "Group of people",
+  "Antes de nome ou título": "Before a name or title",
+  "O 관형사 fica sempre antes do nome, não recebe partícula e não muda de forma: 모든 사람 (todas as pessoas), 각 나라 (cada nação).": "A 관형사 always stands before the noun, takes no particle and never changes form: 모든 사람 (all people), 각 나라 (each nation).",
+  "O 連体詞 só existe antes de um nome e não muda de forma: この人 (esta pessoa). Sozinho, o japonês usa o pronome: これ, それ, あれ, どれ.": "A 連体詞 only exists before a noun and never changes form: この人 (this person). On its own, Japanese uses the pronoun: これ, それ, あれ, どれ.",
+  "O determinante vem antes do nome e não muda de forma: setiap orang (cada pessoa). Semua também pode ficar sozinho e aparece como pronome; ini e itu vêm depois do nome.": "The determiner stands before the noun and never changes form: setiap orang (each person). Semua can also stand alone and is shown as a pronoun; ini and itu follow the noun."
 }

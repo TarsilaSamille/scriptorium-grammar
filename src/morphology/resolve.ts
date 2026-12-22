@@ -35,7 +35,7 @@ import POS_la from '../../tabelas/la/classes-corrigidas.json';
 import POS_ru from '../../tabelas/ru/classes-corrigidas.json';
 import { closedClassOf } from './closedClassDetect';
 import { detectProperNoun } from './properNouns';
-import { classFromTag, isClosedClass, isProperTag, type WordClassId } from './wordClasses';
+import { classFromTag, DETERMINER_LANGS, isClosedClass, isProperTag, type WordClassId } from './wordClasses';
 import { normalizePos } from '../dictionary/pos';
 import type { LangTab } from './adapters';
 
@@ -84,6 +84,10 @@ export function correctedPos(lang: string, word: string): string | undefined {
  * Só é artigo o que está na lista de artigos da língua; o resto é pronome.
  */
 function classeDoDet(lang: string, word?: string): WordClassId {
+  if (DETERMINER_LANGS.has(lang)) {
+    // 그/이/저 e semua também são pronomes: fica a classe da lista.
+    return closedClassOf(lang as LangTab, String(word ?? '').trim()) === 'pronoun' ? 'pronoun' : 'determiner';
+  }
   const w = String(word ?? '').trim();
   if (!w) return 'article';
   const daLista = closedClassOf(lang as LangTab, w);
@@ -107,11 +111,9 @@ export function tagToClass(lang: string, tag?: string, word?: string): WordClass
   const t = String(tag ?? '').trim();
   if (!t || /^(X|UNKNOWN|---)$/i.test(t)) return null;
   if (isProper(lang, word ?? '', t)) return null;
-  // Indonésio não tem artigo: o DET do Stanza marca demonstrativos e
-  // quantificadores (itu, suatu, segala) — entram na classe dos pronomes.
-  // ERR-149: o mesmo vale para latim, russo, chinês, coreano e japonês,
-  // que não têm artigo (la=86, ru=77, zh=26 falsos "Artigo" na auditoria).
-  if (['id', 'la', 'ru', 'zh', 'ko', 'ja'].includes(lang) && /^DET$/i.test(t)) return 'pronoun';
+  // ERR-149: latim, russo e chinês não têm artigo, e a gramática deles põe
+  // meus/todo/cada entre os pronomes (la=86, ru=77, zh=26 falsos "Artigo" na auditoria).
+  if (['la', 'ru', 'zh'].includes(lang) && /^DET$/i.test(t)) return 'pronoun';
   if (/^DET$/i.test(t)) return classeDoDet(lang, word);
   if (lang === 'en' && /^(PART|PARTICLE)$/i.test(t)) {
     return /^(not|never|always|often|again|thus|thence|whence)$/i.test(word ?? '') ? 'adverb' : null;
@@ -147,7 +149,7 @@ export function explicitTagToClass(lang: string, tag?: string): WordClassId | 'p
   const norm = normalizePos(tag) ?? String(tag ?? '').trim();
   if (!norm || /^(X|UNKNOWN|---)$/i.test(norm)) return null;
   if (/^(PROPN|prop\b|pr[oó]prio)/i.test(norm) || isProperTag(norm)) return 'proper';
-  if (lang === 'id' && /^DET$/i.test(norm)) return 'pronoun';
+  if (DETERMINER_LANGS.has(lang) && /^DET$/i.test(norm)) return 'determiner';
   if (lang === 'en' && /^AUX$/i.test(norm)) return 'verb';
   return classFromTag(norm);
 }
@@ -279,6 +281,7 @@ export function kindToClass(kind?: string | null): WordClassId | null {
     case 'adjective': return 'adjective';
     case 'adverb': return 'adverb';
     case 'pronoun': return 'pronoun';
+    case 'determiner': return 'determiner';
     case 'article': return 'article';
     case 'preposition': return 'preposition';
     case 'conjunction': return 'conjunction';

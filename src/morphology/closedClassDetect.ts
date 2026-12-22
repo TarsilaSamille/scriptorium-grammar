@@ -31,7 +31,7 @@ import MEMBROS_JSON_ja from '../../tabelas/ja/classes-fechadas-membros.json';
 import MEMBROS_JSON_ko from '../../tabelas/ko/classes-fechadas-membros.json';
 import type { LangTab } from './adapters';
 import type { WordClassId } from './wordClasses';
-import { isClosedClass } from './wordClasses';
+import { DETERMINER_LANGS, isClosedClass } from './wordClasses';
 import { canonicalSurfaceKey, hasDistinctiveMarks } from '../utils/diacriticPolicy';
 
 type Membros = Partial<Record<WordClassId, string>>;
@@ -127,6 +127,7 @@ export const membrosDaClasse = (lang: LangTab, klass: WordClassId): string[] =>
 
 const ORDEM_CLASSES: WordClassId[] = [
   'article',
+  'determiner',
   'pronoun',
   'preposition',
   'particle',
@@ -244,6 +245,7 @@ export const closedClassFor = (
   }
   // A etiqueta entra quando a palavra não está na lista. A lista de artigos é
   // completa: DET fora dela (all, todo, chaque) é pronome.
+  if (fromTag === 'article' && DETERMINER_LANGS.has(lang)) return 'determiner';
   if (fromTag === 'article' && lang !== 'ar' && lang !== 'heb') return lang === 'grc' ? null : 'pronoun';
   if (fromTag && isClosedClass(fromTag)) return fromTag;
   return null;

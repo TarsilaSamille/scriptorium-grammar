@@ -31,6 +31,7 @@ export type JapaneseKind =
   | 'adverb'
   | 'copula'
   | 'particle'
+  | 'determiner'
   | 'pronoun'
   | 'noun'
   | 'conjunction'

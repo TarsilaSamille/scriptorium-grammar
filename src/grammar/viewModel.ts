@@ -157,6 +157,7 @@ const INVARIANT_CLASSES = new Set<WordClassId>([
   'particle',
   'interjection',
   'article',
+  'determiner',
   'pronoun',
   'numeral',
 ]);

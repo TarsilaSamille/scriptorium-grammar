@@ -142,6 +142,7 @@ function inferTableWordClass(tbl: FlatTable, kindId: string): WordClassId | 'pro
   }
   if (sec.startsWith('Adjetivo') || cap.startsWith('Adjetivo')) return 'adjective';
   if (sec.startsWith('Advérbio') || cap.startsWith('Advérbio')) return 'adverb';
+  if (sec.startsWith('Determinante') || cap.startsWith('Determinante')) return 'determiner';
   if (sec.startsWith('Pronome') || cap.startsWith('Pronome')) return 'pronoun';
   if (sec.startsWith('Substantivo') || cap.startsWith('Declinação')) return 'noun';
   if (
@@ -228,6 +229,7 @@ export function wrapWithLruCache(adapter: MorphAdapter, lang?: LangTab, maxEntri
       if (lang && res && res.tables.length === 0) {
         const closedKind =
           res.kindId === 'article' ||
+          res.kindId === 'determiner' ||
           res.kindId === 'pronoun' ||
           res.kindId === 'preposition' ||
           res.kindId === 'conjunction' ||

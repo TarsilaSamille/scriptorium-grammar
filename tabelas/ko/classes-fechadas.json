@@ -16,6 +16,20 @@
       "note": "O coreano não tem artigo; a classe é um slot vazio — a mesma informação que a tabela do chinês e a do japonês dão. 은/는 marca tópico, não determinidade, e a definitude vem do contexto ou de 이/저 (\"aquele conhecido\")."
     }
   ],
+  "determiner": [
+    {
+      "caption": "관형사 (determinantes: vêm antes do nome e não mudam)",
+      "head": ["Tipo", "Forma", "Uso"],
+      "rows": [
+        ["Quantidade", "모든 modeun, 온갖 ongat, 제반 jeban", "todo, todos; toda espécie de; todos os (assuntos)"],
+        ["Quantidade, um a um", "각 gak, 여러 yeoreo", "cada; vários, muitos"],
+        ["Pergunta ou escolha", "어떤 eotteon, 어느 eoneu, 무슨 museun", "que, que tipo de; qual (de um conjunto); que (coisa)"],
+        ["Qualidade e ordem", "새 sae, 옛 yet, 첫 cheot", "novo; antigo; primeiro"],
+        ["Demonstrativo", "이 i, 그 geu, 저 jeo", "este, esse, aquele antes do nome; sozinhos são pronomes e ficam na tabela de Pronome"]
+      ],
+      "note": "O 관형사 fica sempre antes do nome, não recebe partícula e não muda de forma: 모든 사람 (todas as pessoas), 각 나라 (cada nação)."
+    }
+  ],
   "pronoun": [
     {
       "caption": "대명사 (pronomes pessoais e honoríficos)",

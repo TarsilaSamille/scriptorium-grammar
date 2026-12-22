@@ -21,7 +21,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -35,7 +35,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -49,7 +49,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -63,7 +63,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -77,7 +77,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -91,7 +91,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -105,7 +105,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -119,7 +119,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -133,7 +133,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -147,7 +147,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -320,7 +320,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -334,7 +334,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -348,7 +348,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -362,7 +362,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -376,7 +376,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -390,7 +390,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -404,7 +404,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -418,7 +418,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -432,7 +432,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -446,7 +446,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -626,7 +626,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -640,7 +640,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -654,7 +654,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -668,7 +668,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -682,7 +682,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -696,7 +696,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -710,7 +710,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -724,7 +724,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -738,7 +738,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -752,7 +752,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -828,7 +828,7 @@
         "campos": {
           "lemma": "texto",
           "kindLabel": "texto",
-          "wordClass": { "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "numeral", "conjunction", "article"] }
+          "wordClass": { "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "numeral", "conjunction", "article", "determiner"] }
         }
       }
     }
@@ -929,7 +929,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -943,7 +943,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -957,7 +957,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -971,7 +971,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -985,7 +985,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -999,7 +999,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1013,7 +1013,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1027,7 +1027,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1041,7 +1041,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1055,7 +1055,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1121,7 +1121,7 @@
         "campos": {
           "lemma": "texto",
           "kindLabel": "texto",
-          "wordClass": { "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "numeral", "conjunction", "article"] }
+          "wordClass": { "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "numeral", "conjunction", "article", "determiner"] }
         }
       }
     }
@@ -1216,7 +1216,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1230,7 +1230,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1244,7 +1244,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1258,7 +1258,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1272,7 +1272,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1286,7 +1286,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1300,7 +1300,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1314,7 +1314,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1328,7 +1328,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1342,7 +1342,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1409,7 +1409,7 @@
         "campos": {
           "lemma": "texto",
           "kindLabel": "texto",
-          "wordClass": { "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "numeral", "conjunction", "article"] }
+          "wordClass": { "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "numeral", "conjunction", "article", "determiner"] }
         }
       }
     }
@@ -1519,7 +1519,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1533,7 +1533,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1547,7 +1547,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1561,7 +1561,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1575,7 +1575,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1589,7 +1589,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1603,7 +1603,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1617,7 +1617,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1631,7 +1631,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1645,7 +1645,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1972,7 +1972,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -1986,7 +1986,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2000,7 +2000,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2014,7 +2014,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2028,7 +2028,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2042,7 +2042,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2056,7 +2056,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2070,7 +2070,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2084,7 +2084,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2098,7 +2098,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2271,7 +2271,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2285,7 +2285,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2299,7 +2299,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2313,7 +2313,21 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
+              }
+            }
+          }
+        },
+        "determiner?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2327,7 +2341,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2341,7 +2355,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2355,7 +2369,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2369,7 +2383,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2383,7 +2397,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2397,7 +2411,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2411,6 +2425,7 @@
     "tipo": {
       "campos": {
         "article?": { "conjunto": "texto" },
+        "determiner?": { "conjunto": "texto" },
         "pronoun?": { "conjunto": "texto" },
         "preposition?": { "conjunto": "texto" },
         "conjunction?": { "conjunto": "texto" },
@@ -2520,7 +2535,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2534,7 +2549,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2548,7 +2563,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2562,7 +2577,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2576,7 +2591,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2590,7 +2605,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2604,7 +2619,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2618,7 +2633,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2632,7 +2647,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2646,7 +2661,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2799,7 +2814,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2813,7 +2828,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2827,7 +2842,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2841,7 +2856,21 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
+              }
+            }
+          }
+        },
+        "determiner?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2855,7 +2884,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2869,7 +2898,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2883,7 +2912,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2897,7 +2926,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2911,7 +2940,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2925,7 +2954,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -2939,6 +2968,7 @@
     "tipo": {
       "campos": {
         "article?": { "conjunto": "texto" },
+        "determiner?": { "conjunto": "texto" },
         "pronoun?": { "conjunto": "texto" },
         "preposition?": { "conjunto": "texto" },
         "conjunction?": { "conjunto": "texto" },
@@ -3016,6 +3046,7 @@
               "adverb",
               "copula",
               "particle",
+              "determiner",
               "pronoun",
               "noun",
               "conjunction",
@@ -3068,6 +3099,7 @@
       "campos": {
         "noun": "texto",
         "adverb": "texto",
+        "determiner": "texto",
         "pronoun": "texto",
         "particle": "texto",
         "unknown": "texto",
@@ -3094,7 +3126,7 @@
           "note?": "texto",
           "section?": "texto",
           "wordClass?": {
-            "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+            "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
           }
         }
       }
@@ -3121,7 +3153,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3135,7 +3167,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3149,7 +3181,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3163,7 +3195,21 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
+              }
+            }
+          }
+        },
+        "determiner?": {
+          "lista": {
+            "campos": {
+              "caption": "texto",
+              "head": { "lista": "texto" },
+              "rows": { "lista": { "lista": "texto" } },
+              "note?": "texto",
+              "section?": "texto",
+              "wordClass?": {
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3177,7 +3223,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3191,7 +3237,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3205,7 +3251,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3219,7 +3265,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3233,7 +3279,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3247,7 +3293,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3261,6 +3307,7 @@
     "tipo": {
       "campos": {
         "article?": { "conjunto": "texto" },
+        "determiner?": { "conjunto": "texto" },
         "pronoun?": { "conjunto": "texto" },
         "preposition?": { "conjunto": "texto" },
         "conjunction?": { "conjunto": "texto" },
@@ -3389,7 +3436,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3403,7 +3450,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3417,7 +3464,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3431,7 +3478,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3445,7 +3492,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3459,7 +3506,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3473,7 +3520,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3487,7 +3534,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3501,7 +3548,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3515,7 +3562,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3748,7 +3795,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3762,7 +3809,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3776,7 +3823,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3790,7 +3837,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3804,7 +3851,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3818,7 +3865,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3832,7 +3879,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3846,7 +3893,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3860,7 +3907,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3874,7 +3921,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -3942,7 +3989,7 @@
         "campos": {
           "lemma": "texto",
           "kindLabel": "texto",
-          "wordClass": { "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "numeral", "conjunction", "article"] }
+          "wordClass": { "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "numeral", "conjunction", "article", "determiner"] }
         }
       }
     }
@@ -4062,7 +4109,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -4076,7 +4123,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -4090,7 +4137,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -4104,7 +4151,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -4118,7 +4165,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -4132,7 +4179,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -4146,7 +4193,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -4160,7 +4207,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -4174,7 +4221,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -4188,7 +4235,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -4319,7 +4366,7 @@
   "zh/classe-por-palavra": {
     "descricao": "Palavra -> classe",
     "origem": "engines/zho.ts:ZH_CLASS_MAP",
-    "tipo": { "mapa": { "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "numeral", "conjunction", "article"] } }
+    "tipo": { "mapa": { "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "numeral", "conjunction", "article", "determiner"] } }
   },
   "zh/classes-corrigidas": {
     "descricao": "Classe (UD) que vence a do dicionário. POS novo vai para o dicionário",
@@ -4340,7 +4387,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -4354,7 +4401,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -4368,7 +4415,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -4382,7 +4429,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -4396,7 +4443,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -4410,7 +4457,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -4424,7 +4471,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -4438,7 +4485,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -4452,7 +4499,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }
@@ -4466,7 +4513,7 @@
               "note?": "texto",
               "section?": "texto",
               "wordClass?": {
-                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article"]
+                "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "numeral", "conjunction", "article", "determiner"]
               }
             }
           }

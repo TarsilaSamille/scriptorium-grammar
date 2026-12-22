@@ -62,6 +62,9 @@ describe('correções de gramática do Drive', () => {
   it('DET só é artigo quando está na lista de artigos', () => {
     for (const [l, w] of [['en', 'the'], ['pt', 'uma'], ['fr', 'la'], ['de', 'das'], ['grc', 'τὰ']]) expect(tagToClass(l, 'DET', w)).toBe('article');
     for (const [l, w] of [['en', 'every'], ['pt', 'todo'], ['fr', 'chaque'], ['de', 'jeder'], ['it', 'ogni']]) expect(tagToClass(l, 'DET', w)).toBe('pronoun');
+    // Coreano, japonês e indonésio têm classe própria para o determinante.
+    for (const [l, w] of [['ko', '모든'], ['ko', '각'], ['ja', 'あらゆる'], ['ja', 'この'], ['id', 'setiap']]) expect(tagToClass(l, 'DET', w)).toBe('determiner');
+    for (const [l, w] of [['ko', '그'], ['id', 'semua'], ['ru', 'всякого'], ['zh', '各']]) expect(tagToClass(l, 'DET', w)).toBe('pronoun');
     expect(tagToClass('es', 'DET', 'todos')).toBe('adjective');
   });
 });

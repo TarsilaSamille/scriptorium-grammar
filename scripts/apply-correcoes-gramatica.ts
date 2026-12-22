@@ -5,17 +5,23 @@
  *
  *   bun run apply-correcoes-gramatica <arquivo.json|pasta> [...]
  *     --dry-run            só mostra o antes e o depois
+ *     --no-publish         grava e testa, mas não publica nem esvazia os JSONs
+ *     --so-publicar        sem JSONs: publica o que já está na main (ou termina
+ *                          uma publicação que parou no meio)
  *     --dicionario <pasta> onde gravar as correções de POS/lema, que são do
  *                          dicionário (padrão: correcoes-dicionario ao lado do 1º alvo)
  *     --dict <pasta>       bible-data/dict, para achar os livros de cada palavra
- *     --sem-testes         não roda `bun test` no fim
+ *     --sem-testes         não roda `bun test` no fim (só com --no-publish)
  *
- * Não publica nada: grava em tabelas/, regenera data/ e o bundle e testa.
+ * Grava em tabelas/, regenera data/ e o bundle, testa e publica: main, tag e
+ * release da gramática e os submódulos do web e do mobile (lib/publicar.ts).
+ * Com correção recusada, em conflito ou teste falhando, nada é publicado.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { runInNewContext } from 'node:vm';
+import { impedimento, prepararVersao, publicar } from './lib/publicar';
 import { anotar, Conflito, corrigir, erroDeTipo, gravarTabela, lerIndice, lerTabela, RAIZ, type Correcao } from './lib/tabelas';
 
 const UD = new Set(['NOUN', 'VERB', 'ADJ', 'ADV', 'PRON', 'DET', 'ADP', 'CCONJ', 'SCONJ', 'PART', 'NUM', 'INTJ', 'AUX', 'PROPN']);
@@ -25,8 +31,10 @@ const args = process.argv.slice(2);
 const comValor = ['--dicionario', '--dict'];
 const opcao = (f: string) => (args.includes(f) ? args[args.indexOf(f) + 1] : undefined);
 const dryRun = args.includes('--dry-run');
+const soPublicar = args.includes('--so-publicar');
+const semPublicar = dryRun || args.includes('--no-publish');
 const alvos = args.filter((a, i) => !a.startsWith('--') && !comValor.includes(args[i - 1]));
-const conhecidas = new Set(['--dry-run', '--sem-testes', ...comValor]);
+const conhecidas = new Set(['--dry-run', '--no-publish', '--so-publicar', '--sem-testes', ...comValor]);
 const estranha = args.find((a) => a.startsWith('--') && !conhecidas.has(a));
 if (estranha) sair(`Opção desconhecida: ${estranha}`);
 
@@ -42,7 +50,19 @@ for (const a of alvos) {
     for (const f of fs.readdirSync(a).sort()) if (/\.json$/i.test(f) && !/^EXEMPLO/i.test(f)) arquivos.push(path.join(a, f));
   } else arquivos.push(a);
 }
-if (!arquivos.length) sair('Informe um ou mais JSONs de correção, ou a pasta deles.');
+if (soPublicar ? arquivos.length : !arquivos.length) {
+  sair(soPublicar ? '--so-publicar não recebe JSONs.' : 'Informe um ou mais JSONs de correção, ou a pasta deles.');
+}
+if (args.includes('--sem-testes') && !semPublicar) sair('--sem-testes só vale com --no-publish: não publico sem testar.');
+if (!semPublicar) {
+  const motivo = impedimento();
+  if (motivo === 'ATUALIZADO') {
+    // As tabelas e este programa mudaram em disco: recomeça com a versão nova.
+    const r = spawnSync(process.execPath, process.argv.slice(1), { stdio: 'inherit' });
+    process.exit(r.status ?? 1);
+  }
+  if (motivo) sair(`Não dá para publicar: ${motivo}\nNada foi gravado. Use --no-publish para só aplicar aqui.`);
+}
 
 const indice = lerIndice();
 const tabelas = new Map<string, any>();
@@ -153,7 +173,7 @@ console.log(`\n${feitas} aplicadas, ${iguais} já estavam assim, ${conflitos.len
 for (const c of conflitos) console.log(`  conflito  ${c}`);
 for (const e of erros) console.error(`  recusada  ${e}`);
 const nDic = [...dicionario.values()].reduce((n, d) => n + Object.keys(d).length, 0);
-const saidaDic = opcao('--dicionario') ?? path.join(path.dirname(path.resolve(alvos[0])), 'correcoes-dicionario');
+const saidaDic = opcao('--dicionario') ?? path.join(path.dirname(path.resolve(alvos[0] ?? '.')), 'correcoes-dicionario');
 if (nDic) console.log(`${nDic} de classe/lema são do dicionário -> ${saidaDic}${dryRun ? ' (não gravado)' : ''}`);
 
 if (dryRun) {
@@ -170,20 +190,44 @@ for (const [lang, novas] of dicionario) {
 }
 
 let falhou = erros.length + conflitos.length > 0;
-if (mudadas.size) {
-  const antes = consultar();
-  for (const op of mudadas) gravarTabela(op, tabelas.get(op));
-  for (const [op, onde, nota] of notas) anotar(op, onde, nota);
-  console.log(`\nGravado em ${mudadas.size} tabela(s). Regenerando data/ e bundle...`);
+const antes = mudadas.size ? consultar() : {};
+for (const op of mudadas) gravarTabela(op, tabelas.get(op));
+for (const [op, onde, nota] of notas) anotar(op, onde, nota);
+if (mudadas.size) console.log(`\nGravado em ${mudadas.size} tabela(s). Regenerando data/ e bundle...`);
+const vaiPublicar = !semPublicar && !falhou;
+const tag = vaiPublicar ? prepararVersao() : '';
+if (mudadas.size || vaiPublicar) {
   if (!rodar(['run', 'sync'])) falhou = true;
-  const depois = consultar();
-  for (const [k, v] of Object.entries(depois)) console.log(`\n${k}\n  antes:  ${antes[k]}\n  depois: ${v}`);
-  if (!args.includes('--sem-testes') && !rodar(['test'])) {
+  for (const [k, v] of Object.entries(consultar())) if (mudadas.size) console.log(`\n${k}\n  antes:  ${antes[k]}\n  depois: ${v}`);
+  if (!args.includes('--sem-testes') && !(rodar(['run', 'typecheck']) && rodar(['test']))) {
     falhou = true;
-    console.error('\nOs testes falharam. Para desfazer: git checkout -- tabelas data dist');
+    console.error('\nOs testes falharam. Para desfazer: git checkout -- tabelas data dist package.json');
   }
 }
-process.exit(falhou ? 1 : 0);
+if (falhou) {
+  if (!semPublicar) console.error('\nNADA FOI PUBLICADO: resolva o que foi recusado ou falhou acima e rode de novo.');
+  process.exit(1);
+}
+if (!vaiPublicar) {
+  console.log('\n--no-publish: aplicado só nesta pasta. Nada foi publicado e os JSONs não foram esvaziados.');
+  process.exit(0);
+}
+
+console.log(`\n=== PUBLICANDO ${tag} ===`);
+const falhas = publicar(tag, [...new Set([...mudadas].map((op) => op.split('/')[0]))].join(', '));
+if (falhas.length) {
+  console.error(`\n=== FALHAS NA PUBLICAÇÃO ===\n${falhas.map((f) => `- ${f}`).join('\n')}`);
+  console.error('Os JSONs NÃO foram esvaziados. Para continuar de onde parou, rode o mesmo comando de novo.');
+  process.exit(1);
+}
+for (const arq of arquivos) {
+  const lote = JSON.parse(fs.readFileSync(arq, 'utf8'));
+  fs.writeFileSync(arq, `${JSON.stringify({ ...lote, aplicar: [] }, null, 2)}\n`);
+  console.log(`${path.basename(arq)} -> esvaziado`);
+}
+if (nDic) console.log(`\nFalta publicar ${nDic} correção(ões) do dicionário: estão em ${saidaDic}; use mise run apply-correcoes.`);
+console.log(`\n=== CONCLUÍDO COM SUCESSO: gramática ${tag} ===`);
+process.exit(0);
 
 function rodar(a: string[]): boolean {
   const r = spawnSync(process.execPath, a, { cwd: RAIZ, encoding: 'utf8' });
