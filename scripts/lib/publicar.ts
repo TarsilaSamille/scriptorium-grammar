@@ -138,8 +138,9 @@ function publicarPonteiro(pasta: string, submodulo: string, sha: string, tag: st
   for (let vez = 1; ; vez++) {
     git(cwd, 'fetch', '-q', '--no-recurse-submodules', 'origin', 'main');
     const base = git(cwd, 'rev-parse', 'origin/main');
-    if (git(cwd, 'ls-tree', base, submodulo).split(/\s+/)[2] === sha) {
-      console.log(`  ${submodulo} já aponta para ${sha.slice(0, 10)}`);
+    const atual = git(cwd, 'ls-tree', base, submodulo).split(/\s+/)[2];
+    if (atual === sha || tenta(() => git(RAIZ, 'merge-base', '--is-ancestor', sha, atual)) !== null) {
+      console.log(`  ${submodulo} já tem ${sha.slice(0, 10)}`);
       break;
     }
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'indice-'));
@@ -181,12 +182,18 @@ function atualizarPasta(cwd: string, submodulo: string): void {
   console.log(`  aviso: publicado no GitHub, mas a pasta ${path.basename(cwd)} tem trabalho aberto e ficou como estava`);
 }
 
-export function publicar(tag: string, resumo: string): string[] {
+export function publicar(tag: string, resumo: string, semApps = false): string[] {
   const erros: string[] = [];
   const sha = etapa('ETAPA 1/4: gramática', erros, () => publicarGramatica(tag, resumo));
   if (!sha) return erros;
   etapa('ETAPA 2/4: tag e release', erros, () => publicarRelease(tag, sha));
-  etapa('ETAPA 3/4: Web (scriptorium/grammar-core)', erros, () => publicarPonteiro('scriptorium', 'grammar-core', sha, tag));
-  etapa('ETAPA 4/4: Mobile (scriptorium-mobile/grammar-src)', erros, () => publicarPonteiro('scriptorium-mobile', 'grammar-src', sha, tag));
+  if (semApps) {
+    console.log('\n--- ETAPAS 3 e 4: web e mobile recebem o ponteiro depois, junto com o dicionário ---');
+    return erros;
+  }
+  // O commit da versão, não o topo da main: mudança só em script não refaz os testes do web.
+  const daTag = tenta(() => git(RAIZ, 'rev-parse', '-q', '--verify', `refs/tags/${tag}^{commit}`)) ?? sha;
+  etapa('ETAPA 3/4: Web (scriptorium/grammar-core)', erros, () => publicarPonteiro('scriptorium', 'grammar-core', daTag, tag));
+  etapa('ETAPA 4/4: Mobile (scriptorium-mobile/grammar-src)', erros, () => publicarPonteiro('scriptorium-mobile', 'grammar-src', daTag, tag));
   return erros;
 }

@@ -8,6 +8,8 @@
  *     --no-publish         grava e testa, mas não publica nem esvazia os JSONs
  *     --so-publicar        sem JSONs: publica o que já está na main (ou termina
  *                          uma publicação que parou no meio)
+ *     --sem-apps           publica a gramática, mas deixa web e mobile para o
+ *                          apply-correcoes do dicionário levar num envio só
  *     --dicionario <pasta> onde gravar as correções de POS/lema, que são do
  *                          dicionário (padrão: correcoes-dicionario ao lado do 1º alvo)
  *     --dict <pasta>       bible-data/dict, para achar os livros de cada palavra
@@ -34,7 +36,7 @@ const dryRun = args.includes('--dry-run');
 const soPublicar = args.includes('--so-publicar');
 const semPublicar = dryRun || args.includes('--no-publish');
 const alvos = args.filter((a, i) => !a.startsWith('--') && !comValor.includes(args[i - 1]));
-const conhecidas = new Set(['--dry-run', '--no-publish', '--so-publicar', '--sem-testes', ...comValor]);
+const conhecidas = new Set(['--dry-run', '--no-publish', '--so-publicar', '--sem-apps', '--sem-testes', ...comValor]);
 const estranha = args.find((a) => a.startsWith('--') && !conhecidas.has(a));
 if (estranha) sair(`Opção desconhecida: ${estranha}`);
 
@@ -214,7 +216,7 @@ if (!vaiPublicar) {
 }
 
 console.log(`\n=== PUBLICANDO ${tag} ===`);
-const falhas = publicar(tag, [...new Set([...mudadas].map((op) => op.split('/')[0]))].join(', '));
+const falhas = publicar(tag, [...new Set([...mudadas].map((op) => op.split('/')[0]))].join(', '), args.includes('--sem-apps'));
 if (falhas.length) {
   console.error(`\n=== FALHAS NA PUBLICAÇÃO ===\n${falhas.map((f) => `- ${f}`).join('\n')}`);
   console.error('Os JSONs NÃO foram esvaziados. Para continuar de onde parou, rode o mesmo comando de novo.');
