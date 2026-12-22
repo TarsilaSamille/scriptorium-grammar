@@ -1,5 +1,6 @@
 import { nucleoDaTag } from '../morphology/wordClasses';
 import type { Lang } from '../i18n';
+import { dominantPos } from '../morphology/resolve';
 
 /**
  * Normaliza tags de classe gramatical (especialmente as etiquetas UniDic/IPADIC
@@ -30,7 +31,7 @@ const JA_POS_TO_UD: Record<string, string> = {
   補助記号: 'PUNCT',
 };
 
-const POS_LABELS: Record<Lang, Record<string, string>> = {
+export const POS_LABELS: Record<Lang, Record<string, string>> = {
   pt: {
     NOUN: 'substantivo',
     VERB: 'verbo',
@@ -161,6 +162,7 @@ export function primaryPosTag(pos?: string): string | undefined {
   const trimmed = pos.trim();
   if (!trimmed) return undefined;
   const firstAlt = trimmed.split(/\s*\/\s*/)[0]?.trim() || trimmed;
+  // לוֹ, لَهُ (ADP+PRON) é preposição; 빛이라 (NOUN+AUX) é nome.
   const nucleo = nucleoDaTag(firstAlt);
   if (nucleo) return nucleo;
   const parts = firstAlt.split(/\s*\+\s*/).map((p) => p.trim()).filter(Boolean);
@@ -175,7 +177,7 @@ export function primaryPosTag(pos?: string): string | undefined {
       bestRank = rank;
     }
   }
-  return best ?? tags[0] ?? normalizePosPart(trimmed);
+  return best ?? tags[0] ?? normalizePosPart(firstAlt);
 }
 
 export function normalizePos(pos?: string): string | undefined {
@@ -203,12 +205,59 @@ export function splitPosTags(pos?: string): string[] {
     });
 }
 
-export function localizePos(pos: string | undefined, appLang: Lang): string | undefined {
+/** ERR-149: idiomas sem artigo — o DET do tagger é demonstrativo/quantificador. */
+export const NO_ARTICLE_LANGS: ReadonlySet<string> = new Set(['la', 'ru', 'zh', 'ko', 'ja', 'id']);
+const DETERMINER_LABEL: Record<string, string> = {
+  pt: 'determinante',
+  en: 'determiner',
+  es: 'determinante',
+  id: 'penentu',
+};
+
+export function localizePos(
+  pos: string | undefined,
+  appLang: Lang,
+  studyLang?: string,
+): string | undefined {
   const tags = splitPosTags(pos);
   if (!tags.length) return undefined;
   const table = POS_LABELS[appLang] ?? POS_LABELS.pt;
-  const labels = tags.map((tag) => table[tag] ?? table[tag.toUpperCase()] ?? tag);
+  const noArticle = !!studyLang && NO_ARTICLE_LANGS.has(studyLang);
+  const labels = tags.map((tag) =>
+    noArticle && /^DET$/i.test(tag)
+      ? (DETERMINER_LABEL[appLang] ?? DETERMINER_LABEL.pt)
+      : (table[tag] ?? table[tag.toUpperCase()] ?? tag),
+  );
   // Duas tags distintas podem ter o mesmo rótulo na interface (ex.: DET e
   // ART em pt). Um único rótulo visível evita "artigo / artigo".
   return [...new Set(labels)].join(' / ');
+}
+
+/**
+ * Classe primária do verbete.
+ *
+ * `pos_counts` agrega ocorrências da mesma palavra em contextos diferentes e
+ * pode ter ruído do tagger (ποιέω = NOUN 89 / VERB 27; heavens = PROPN 2 /
+ * NOUN 1). Quando o verbete traz um `pos` explícito, ELE manda: as contagens
+ * só entram quando não há classe declarada. `dominantPos` continua sendo a
+ * fonte authority para os casos sem `pos` (e para as correções curadas).
+ */
+export function entryPos(
+  pos?: string | null,
+  counts?: Record<string, number> | null,
+): string | undefined {
+  const primary = normalizePos(pos ?? undefined);
+  return primary ?? dominantPos(counts, pos ?? undefined);
+}
+
+/**
+ * `proper: true` do tagger não pode transformar um substantivo curado em nome
+ * próprio (en/heavens tem pos=NOUN, contagens PROPN 2 / NOUN 1 e proper=true).
+ * Só aceitamos a flag quando o verbete não declara outra classe ou quando a
+ * classe declarada é PROPN.
+ */
+export function entryProper(pos?: string | null, proper?: boolean): boolean {
+  if (!proper) return false;
+  const primary = normalizePos(pos ?? undefined);
+  return !primary || /^PROPN$/i.test(primary);
 }
