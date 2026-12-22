@@ -9,7 +9,7 @@ import {
   type MorphAnalyzeOptions,
 } from '../morphology/adaptersSync';
 import type { LangTab } from '../morphology/adapters';
-import type { WordClassId } from '../morphology/wordClasses';
+import { WORD_CLASSES, type WordClassId } from '../morphology/wordClasses';
 import type { FlatTable, NormAnalysis } from '../morphology/analysis';
 import { reverseCandidates } from '../morphology/reverse';
 import { parseMorphOccurrence } from '../morphology/parseOccurrence';
@@ -64,6 +64,10 @@ interface GrammarResolveInput {
 function resolveGrammar(inputJson: string): string {
   const input = JSON.parse(inputJson) as GrammarResolveInput;
   const tab: LangTab = toTab(input.lang);
+  // O app manda a etiqueta crua do dicionário (DET, NOUN+AUX) ou a classe já pronta.
+  if (input.initialWordClass && !WORD_CLASSES.some((c) => c.id === input.initialWordClass)) {
+    input.initialWordClass = tagToClass(tab, input.initialWordClass, input.initialForm || input.query);
+  }
   const appLang = appLangCode(input.appLanguage);
   const adapter = loadMorphSync(tab);
   const opts: MorphAnalyzeOptions = {

@@ -80,6 +80,19 @@ export function correctedPos(lang: string, word: string): string | undefined {
 }
 
 /**
+ * O tagger marca como DET tudo que acompanha o nome (all, todo, chaque, jeder).
+ * Só é artigo o que está na lista de artigos da língua; o resto é pronome.
+ */
+function classeDoDet(lang: string, word?: string): WordClassId {
+  const w = String(word ?? '').trim();
+  if (!w) return 'article';
+  const daLista = closedClassOf(lang as LangTab, w);
+  if (daLista === 'article') return 'article';
+  if (lang === 'grc') return 'adjective';
+  return daLista === 'numeral' ? 'numeral' : 'pronoun';
+}
+
+/**
  * Classe a partir da etiqueta do verbete, com as correções que o inglês
  * exige. O pacote KJV marca `not` como PART — em inglês bíblico é advérbio
  * de negação; a nota de partícula era herdada das línguas CJK.
@@ -90,7 +103,7 @@ export function tagToClass(lang: string, tag?: string, word?: string): WordClass
   // PROPN pelo tagger pode ser na verdade um verbo (ex.: 'ven' em espanhol) e formas chinesas
   // ausentes do pacote ainda possuem classe lexical definida aqui.
   const fixed = correctedPos(lang, word ?? '');
-  if (fixed) return classFromTag(fixed);
+  if (fixed) return /^DET$/i.test(fixed) && lang !== 'grc' ? classeDoDet(lang, word) : classFromTag(fixed);
   const t = String(tag ?? '').trim();
   if (!t || /^(X|UNKNOWN|---)$/i.test(t)) return null;
   if (isProper(lang, word ?? '', t)) return null;
@@ -99,10 +112,7 @@ export function tagToClass(lang: string, tag?: string, word?: string): WordClass
   // ERR-149: o mesmo vale para latim, russo, chinês, coreano e japonês,
   // que não têm artigo (la=86, ru=77, zh=26 falsos "Artigo" na auditoria).
   if (['id', 'la', 'ru', 'zh', 'ko', 'ja'].includes(lang) && /^DET$/i.test(t)) return 'pronoun';
-  // Grego: o tagger marca quantificadores como DET (ex.: πᾶσαν); só é artigo se for ὁ/ἡ/τό.
-  if (lang === 'grc' && /^DET$/i.test(t)) {
-    return closedClassOf('grc', word ?? '') === 'article' ? 'article' : 'adjective';
-  }
+  if (/^DET$/i.test(t)) return classeDoDet(lang, word);
   if (lang === 'en' && /^(PART|PARTICLE)$/i.test(t)) {
     return /^(not|never|always|often|again|thus|thence|whence)$/i.test(word ?? '') ? 'adverb' : null;
   }

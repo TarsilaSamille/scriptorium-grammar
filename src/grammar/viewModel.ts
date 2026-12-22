@@ -176,7 +176,6 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
     lemma,
     initialLemma,
     analysis,
-    initialWordClass,
     initialProper,
     initialPosCounts,
     selectedPos,
@@ -185,6 +184,11 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
     properLabel,
     trText,
   } = input;
+  // A classe corrigida da forma vale mais que a etiqueta do leitor (es `todos`: DET → ADJ).
+  const formaLida = input.initialForm || lemma;
+  const corrigida = correctedPos(tab, formaLida);
+  const initialWordClass =
+    (corrigida ? tagToClass(tab, corrigida, formaLida) : null) ?? input.initialWordClass;
 
   const engineClass = kindToClass(analysis?.kindId);
   const targetSurface = analysis?.lemma ?? lemma;

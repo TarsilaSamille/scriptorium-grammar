@@ -78,8 +78,8 @@
   "sexto": "ADJ",
   "tanto": "ADV",
   "tercero": "ADJ",
-  "toda": "DET",
-  "todo": "DET",
+  "toda": "ADJ",
+  "todo": "ADJ",
   "último": "ADJ",
   "unigénito": "ADJ",
   "vacía": "ADJ",
@@ -92,5 +92,6 @@
   "mirándole": "VERB",
   "reconcíliate": "VERB",
   "sujetándole": "VERB",
-  "vecon": "VERB"
+  "vecon": "VERB",
+  "todas": "ADJ"
 }

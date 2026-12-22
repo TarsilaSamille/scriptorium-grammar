@@ -4,6 +4,7 @@ import { analyzeWithProperGate } from './adapterFactories';
 import { closedClassFor } from './closedClassDetect';
 import { lemaDaFormaFechada } from './formasFechadas';
 import { classeDoHomografo } from './homografos';
+import { tagToClass } from './resolve';
 import { nucleoDaTag } from './wordClasses';
 
 /** Erros das auditorias de gramática do Drive (dez/2026): [língua, lema, classe do dicionário, forma, lema esperado, classe]. */
@@ -55,5 +56,11 @@ describe('correções de gramática do Drive', () => {
 
   it('preposição + pronome conta como preposição', () => {
     expect(nucleoDaTag('ADP+PRON')).toBe('ADP');
+  });
+
+  it('DET só é artigo quando está na lista de artigos', () => {
+    for (const [l, w] of [['en', 'the'], ['pt', 'uma'], ['fr', 'la'], ['de', 'das'], ['grc', 'τὰ']]) expect(tagToClass(l, 'DET', w)).toBe('article');
+    for (const [l, w] of [['en', 'every'], ['pt', 'todo'], ['fr', 'chaque'], ['de', 'jeder'], ['it', 'ogni']]) expect(tagToClass(l, 'DET', w)).toBe('pronoun');
+    expect(tagToClass('es', 'DET', 'todos')).toBe('adjective');
   });
 });

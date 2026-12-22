@@ -242,7 +242,9 @@ export const closedClassFor = (
     }
     return daLista;
   }
-  // A etiqueta entra quando a palavra não está na lista.
+  // A etiqueta entra quando a palavra não está na lista. A lista de artigos é
+  // completa: DET fora dela (all, todo, chaque) é pronome.
+  if (fromTag === 'article' && lang !== 'ar' && lang !== 'heb') return lang === 'grc' ? null : 'pronoun';
   if (fromTag && isClosedClass(fromTag)) return fromTag;
   return null;
 };
