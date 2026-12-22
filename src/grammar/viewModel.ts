@@ -115,12 +115,18 @@ function lemaFechado(tab: LangTab, lemma: string, forma?: string, doMotor?: stri
  * Se a raiz do verbete vier sem vogais (אור), serve a base que o motor achou (אוֹר),
  * desde que as consoantes sejam as mesmas. Raiz com mais de uma palavra não serve.
  */
-function lemaHebraicoDoVerbete(
+function lemaVocalizadoDoVerbete(
   tab: LangTab,
   dictLemma: string | undefined,
   analysis: NormAnalysis | null,
 ): string | undefined {
   const lema = dictLemma?.trim();
+  // Árabe: o motor tira as vogais para analisar (قَالَ → قال); se é a mesma
+  // palavra, o título mostra o lema vocalizado do verbete.
+  if (tab === 'ar' && lema && /^[\u0621-\u0652\u0670\u0671]+$/.test(lema) && /[\u064B-\u0652]/.test(lema)) {
+    const semVogais = (s: string) => s.replace(/[\u064B-\u0652\u0670]/g, '').replace(/[أإآٱ]/g, 'ا');
+    return analysis?.lemma && semVogais(analysis.lemma) === semVogais(lema) ? lema : undefined;
+  }
   if (tab !== 'heb' || !lema || !/^[\u0591-\u05F4]+$/.test(lema)) return undefined;
   if (/[\u05B0-\u05BC\u05C7]/.test(lema)) return lema;
   const consoantes = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '');
@@ -318,7 +324,7 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
   const displayLemma =
     analysis?.kindId === 'proper' || activeClass === 'proper'
       ? initialLemma || analysis?.lemma || lemma
-      : lemaHebraicoDoVerbete(tab, input.dictLemma, analysis) ??
+      : lemaVocalizadoDoVerbete(tab, input.dictLemma, analysis) ??
         (isClosed
         ? lemaFechado(tab, lemma, input.initialForm, analysis?.lemma)
         : analysis?.lemma);

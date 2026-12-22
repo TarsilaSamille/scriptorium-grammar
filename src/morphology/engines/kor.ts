@@ -306,7 +306,7 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
   // partícula errada é o erro mais comum de quem está a começar.
   const part = soParticula(word);
   // 보다 = “ver” (verbo) ou “do que” (partícula): com POS verbal, é o verbo.
-  if (part && !(opts?.posHint === 'verb' && word.endsWith('다') && word !== '하다' && word !== '되다')) {
+  if (part && !(opts?.posHint === 'verb' && word.endsWith('다') && word !== '하다')) {
     // PARTICULAS também serve de glossário para palavras cheias (하다, 있다,
     // 되다, 없다). Só as partículas de verdade recebem a classe "particle";
     // as outras continuam "Palavra (por bloco)", como no contrato Web×Mobile.
@@ -467,7 +467,9 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
       gloss: 'mau; maligno',
     };
   }
-  if (word.endsWith('하다') && word.length >= 3) {
+  // X되다 é o verbo passivo de X하다 (기록되다 “ser escrito”), não nome + partícula.
+  const ehPassivo = opts?.posHint === 'verb' && word.endsWith('되다');
+  if ((word.endsWith('하다') && word.length >= 3) || ehPassivo) {
     const raiz = word.slice(0, -1);
     return {
       lemma: word,
@@ -485,7 +487,13 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
         ),
         conjugacaoCoreana(raiz, false),
       ],
-      notes: [`${word} (${transliterateKorean(word)}): verbo derivado de ${word.slice(0, -2)} + 하다.`],
+      notes: [
+        ehPassivo
+          ? word === '되다'
+            ? '되다 (doeda): verbo “tornar-se, ser”; forma também o passivo dos verbos em -하다.'
+            : `${word} (${transliterateKorean(word)}): verbo passivo de ${word.slice(0, -2)} + 되다 (ativo: ${word.slice(0, -2)}하다).`
+          : `${word} (${transliterateKorean(word)}): verbo derivado de ${word.slice(0, -2)} + 하다.`,
+      ],
     };
   }
 

@@ -147,25 +147,31 @@ function verbTablesSound(
   r2: string,
   r3: string,
   weak: boolean,
+  /** Vogais do verbete: [média do passado, média do presente]. Sem elas, o esquema a/u. */
+  vogais: [string, string] = ['\u064E', '\u064F'],
 ): MorphTable[] {
+  const [VP, VI] = vogais;
   const F = 'َ',
     D = 'ُ',
     I = 'ِ',
     S = 'ْ';
-  const pastStem = `${r1}${F}${r2}${F}${r3}${F}`;
+  const pastStem = `${r1}${F}${r2}${VP}${r3}${F}`;
   const past = [
-    `${r1}${F}${r2}${F}${r3}${S}ت${D}`,
-    `${r1}${F}${r2}${F}${r3}${S}ت${F}`,
-    `${r1}${F}${r2}${F}${r3}${S}ت${I}`,
+    `${r1}${F}${r2}${VP}${r3}${S}ت${D}`,
+    `${r1}${F}${r2}${VP}${r3}${S}ت${F}`,
+    `${r1}${F}${r2}${VP}${r3}${S}ت${I}`,
     pastStem,
-    `${r1}${F}${r2}${F}${r3}${F}ت${S}`,
-    `${r1}${F}${r2}${F}${r3}${S}ن${F}ا`,
-    `${r1}${F}${r2}${F}${r3}${S}ت${D}م${S}`,
-    `${r1}${F}${r2}${F}${r3}${S}ت${D}نّ${F}`,
-    `${r1}${F}${r2}${F}${r3}${D}وا`,
-    `${r1}${F}${r2}${F}${r3}${S}ن${F}`,
+    `${r1}${F}${r2}${VP}${r3}${F}ت${S}`,
+    `${r1}${F}${r2}${VP}${r3}${S}ن${F}ا`,
+    `${r1}${F}${r2}${VP}${r3}${S}ت${D}م${S}`,
+    `${r1}${F}${r2}${VP}${r3}${S}ت${D}نّ${F}`,
+    `${r1}${F}${r2}${VP}${r3}${D}وا`,
+    `${r1}${F}${r2}${VP}${r3}${S}ن${F}`,
   ];
-  const presInner = `${r1}${S}${r2}${D}${r3}`;
+  // Verbo de و inicial (مثال): o و cai no presente e no imperativo (وَضَعَ → يَضَعُ).
+  const caiWaw = r1 === 'و' && (VI !== D || VP !== F);
+  const presInner = `${caiWaw ? '' : `${r1}${S}`}${r2}${VI}${r3}`;
+  const impBase = caiWaw ? presInner : `ا${VI === D ? D : I}${presInner}`;
   const pres = [
     `أ${F}${presInner}${D}`,
     `ت${F}${presInner}${D}`,
@@ -179,10 +185,10 @@ function verbTablesSound(
     `ي${F}${presInner}${S}ن${F}`,
   ];
   const imperative = [
-    `ا${D}${r1}${S}${r2}${D}${r3}${S}`,
-    `ا${D}${r1}${S}${r2}${D}${r3}${I}ي`,
-    `ا${D}${r1}${S}${r2}${D}${r3}${D}وا`,
-    `ا${D}${r1}${S}${r2}${D}${r3}${S}ن${F}`,
+    `${impBase}${S}`,
+    `${impBase}${I}ي`,
+    `${impBase}${D}وا`,
+    `${impBase}${S}ن${F}`,
   ];
   const masdar = `${r1}${F}${r2}${S}${r3}`;
   return [
@@ -190,14 +196,14 @@ function verbTablesSound(
       `Passado (الماضي) — ${display}`,
       HEAD10,
       [['ativo', ...past]],
-      'Sufixos após o tema فَعَلَ: -تُ، -تَ، -تِ، ـَ، -َتْ، -نَا، -تُمْ، -تُنَّ، -وا، -نَ.',
+      `Sufixos após o tema ${VP === I ? 'فَعِلَ' : VP === D ? 'فَعُلَ' : 'فَعَلَ'}: -تُ، -تَ، -تِ، ـَ، -َتْ، -نَا، -تُمْ، -تُنَّ، -وا، -نَ.`,
       SEC_VERB,
     ),
     table(
       `Presente (المضارع) — ${display}`,
       HEAD10,
       [['ativo', ...pres]],
-      'Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).',
+      `Prefixos أ/ت/ي/ن + tema ${VI === D ? 'يَفْعُلُ' : VI === I ? 'يَفْعِلُ' : 'يَفْعَلُ'}; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).`,
       SEC_VERB,
     ),
     table(
@@ -624,75 +630,75 @@ function verbTablesNaqis(display: string, r1: string, r2: string): MorphTable[] 
   ];
 }
 
+/** Presente dos geminados: a vogal não sai da raiz; sem estar aqui, é u (يَمُدُّ). */
+const MUDAAF_I = new Set(['رف', 'ضل', 'قل', 'تم', 'فر', 'خف', 'صح', 'حن', 'ذل', 'جف', 'عف', 'كل', 'دب']);
+const MUDAAF_A = new Set(['مس', 'ظل', 'ود', 'مل', 'عض']);
+
 function verbTablesMudaaf(display: string, r1: string, r2: string): MorphTable[] {
-  // Verbo مضاعف (geminado): مدّ، ردّ
-  const F = 'َ',
-    D = 'ُ',
-    I = 'ِ',
-    S = 'ْ';
-  const rr = r2; // radical duplicado
+  // Verbo مضاعف (geminado): مَدَّ، رَدَّ. A shadda só se desfaz antes de
+  // desinência que começa por consoante (مَدَدْتُ, يَمْدُدْنَ).
+  const chave = `${r1}${r2}`;
+  const v = MUDAAF_I.has(chave) ? 'ِ' : MUDAAF_A.has(chave) ? 'َ' : 'ُ';
+  const junto = `${r1}َ${r2}ّ`;
+  const solto = `${r1}َ${r2}${v === 'َ' ? 'ِ' : 'َ'}${r2}ْ`;
   const past = [
-    `${r1}${F}${rr}${S}${rr}${S}ت${D}`,
-    `${r1}${F}${rr}${S}${rr}${S}ت${F}`,
-    `${r1}${F}${rr}${S}${rr}${S}ت${I}`,
-    `${r1}${F}${rr}${F}${rr}${F}`,
-    `${r1}${F}${rr}${F}${rr}${F}ت${S}`,
-    `${r1}${F}${rr}${S}${rr}${S}ن${F}ا`,
-    `${r1}${F}${rr}${S}${rr}${S}ت${D}م${S}`,
-    `${r1}${F}${rr}${S}${rr}${S}ت${D}نّ${F}`,
-    `${r1}${F}${rr}${F}${rr}${D}وا`,
-    `${r1}${F}${rr}${S}${rr}${S}ن${F}`,
+    `${solto}تُ`,
+    `${solto}تَ`,
+    `${solto}تِ`,
+    `${junto}َ`,
+    `${junto}َتْ`,
+    `${solto}نَا`,
+    `${solto}تُمْ`,
+    `${solto}تُنَّ`,
+    `${junto}ُوا`,
+    `${solto}نَ`,
   ];
-  const presInner = `${r1}${S}${rr}${D}${rr}${D}`;
+  const tema = `${r1}${v}${r2}ّ`;
+  const temaSolto = `${r1}ْ${r2}${v}${r2}ْنَ`;
   const pres = [
-    `أ${presInner}`,
-    `ت${presInner}`,
-    `ت${presInner}ين${S}`,
-    `ي${presInner}`,
-    `ت${presInner}`,
-    `ن${presInner}`,
-    `ت${presInner}ون${S}`,
-    `ت${presInner}ن${F}`,
-    `ي${presInner}ون${S}`,
-    `ي${presInner}ن${F}`,
+    `أَ${tema}ُ`,
+    `تَ${tema}ُ`,
+    `تَ${tema}ِينَ`,
+    `يَ${tema}ُ`,
+    `تَ${tema}ُ`,
+    `نَ${tema}ُ`,
+    `تَ${tema}ُونَ`,
+    `تَ${temaSolto}`,
+    `يَ${tema}ُونَ`,
+    `يَ${temaSolto}`,
   ];
-  const imperative = [
-    `اِ${r1}${S}${rr}${F}${rr}`,
-    `اِ${r1}${S}${rr}${F}${rr}ي`,
-    `اِ${r1}${S}${rr}${F}${rr}وا`,
-  ];
-  const masdar = `${r1}${F}${rr}${S}${rr}`;
   return [
     table(
       `Passado (الماضي) — ${display}`,
       HEAD10,
       [['ativo', ...past]],
-      'Verbo مُضَاعَف (geminado): radical médio e final idênticos (مُدّ، رَدّ).',
+      'Verbo مُضَاعَف (geminado): radical médio e final idênticos (مَدَّ، رَدَّ).',
       SEC_VERB,
     ),
     table(
       `Presente (المضارع) — ${display}`,
       HEAD10,
       [['ativo', ...pres]],
-      'Presente: يَفْعُلُ com shadda no radical médio (يَمُدُّ).',
+      'Presente com shadda no radical duplicado (يَمُدُّ); ela se desfaz no feminino plural (يَمْدُدْنَ).',
       SEC_VERB,
     ),
     table(
       `Imperativo · masdar — ${display}`,
       ['categoria', 'forma'],
       [
-        ['imperativo 2ª m', imperative[0]],
-        ['imperativo 2ª f', imperative[1]],
-        ['imperativo 2ª pl m', imperative[2]],
-        ['masdar (nome verbal)', masdar],
-        ['particípio ativo', `${r1}${F}${F}${rr}${I}${rr}`],
-        ['particípio passivo', `م${F}${r1}${S}${rr}${D}${rr}`],
+        ['imperativo 2ª m', `${tema}َ`],
+        ['imperativo 2ª f', `${tema}ِي`],
+        ['imperativo 2ª pl m', `${tema}ُوا`],
+        ['masdar (nome verbal)', `${junto}`],
+        ['particípio ativo', `${r1}َا${r2}ّ`],
+        ['particípio passivo', `مَ${r1}ْ${r2}ُو${r2}`],
       ],
       'Verbo مُضَاعَف — radical médio = final.',
       SEC_VERB,
     ),
   ];
 }
+
 
 function nounTables(display: string, letters: string): { tables: MorphTable[]; notes: string[] } {
   // ERR-76: o tanwin alif (ـًا) é uma só marca de caso — remover só o
@@ -1141,6 +1147,108 @@ function detectDerived(
   return null;
 }
 
+/**
+ * Verbete vocalizado (passado 3ª sg m): a vocalização completa diz a forma sem
+ * ambiguidade. Cobre o que o esqueleto de letras confunde: a V lida como II
+ * (تَوَقَّعَ), as geminadas (أَحَبَّ, اِهْتَمَّ, اِسْتَحَقَّ) e a VIII com ت assimilado
+ * (اِصْطَلَحَ, اِتَّكَلَ).
+ */
+function derivadaDoVerbete(
+  word: string,
+): { info: DerivedInfo; root: [string, string, string]; formas: [string, string, string, string, string] } | null {
+  // shadda antes da vogal, seja qual for a ordem em que foi digitada
+  const w = word.normalize('NFC').replace(/([\u064B-\u0650])\u0651/g, '\u0651$1');
+  const C = '[ءأإؤئبتثج-غف-ي]';
+  const R = (s: string) => new RegExp(`^${s.replace(/C/g, `(${C})`)}$`);
+  const por = (n: string) => DERIVED.find((d) => d.n === n)!;
+  let m = w.match(R('تَCَCَّCَ')) ?? w.match(R('تَCَCَّ(ى)'));
+  if (m) {
+    const root: [string, string, string] = [m[1], m[2], m[3]];
+    return { info: por('V'), root, formas: por('V').build(...root) };
+  }
+  m = w.match(R('تَCَاCَCَ')) ?? w.match(R('تَCَاCَ(ى)'));
+  if (m) {
+    const root: [string, string, string] = [m[1], m[2], m[3]];
+    return { info: por('VI'), root, formas: por('VI').build(...root) };
+  }
+  m = w.match(R('أَCَCَّ'));
+  if (m) {
+    const [, a, b] = m;
+    return { info: por('IV'), root: [a, b, b], formas: [w, `يُ${a}ِ${b}ُّ`, `أَ${a}ِ${b}َّ`, `إِ${a}ْ${b}َا${b}`, `مُ${a}ِ${b}ّ`] };
+  }
+  m = w.match(R('[اٱ]ِسْتَCَCَّ'));
+  if (m) {
+    const [, a, b] = m;
+    return {
+      info: por('X'),
+      root: [a, b, b],
+      formas: [w, `يَسْتَ${a}ِ${b}ُّ`, `اِسْتَ${a}ِ${b}َّ`, `اِسْتِ${a}ْ${b}َا${b}`, `مُسْتَ${a}ِ${b}ّ`],
+    };
+  }
+  m = w.match(R('[اٱ]ِنْCَCَّ'));
+  if (m) {
+    const [, a, b] = m;
+    return { info: por('VII'), root: [a, b, b], formas: [w, `يَنْ${a}َ${b}ُّ`, w, `اِنْ${a}ِ${b}َا${b}`, `مُنْ${a}َ${b}ّ`] };
+  }
+  m = w.match(/^[اٱ]ِ([ءأبتثج-غف-ي])ْ([تطد])َ([ءأبتثج-غف-ي])َّ$/);
+  if (m) {
+    const [, a, t, b] = m;
+    return { info: por('VIII'), root: [a, b, b], formas: [w, `يَ${a}ْ${t}َ${b}ُّ`, w, `اِ${a}ْ${t}ِ${b}َا${b}`, `مُ${a}ْ${t}َ${b}ّ`] };
+  }
+  m = w.match(/^[اٱ]ِ([صضزذ])ْ([طد])َ([ءأبتثج-غف-ي])َ([ءأبتثج-غف-ي])َ$/);
+  if (m) {
+    const [, a, t, b, c] = m;
+    return {
+      info: por('VIII'),
+      root: [a, b, c],
+      formas: [w, `يَ${a}ْ${t}َ${b}ِ${c}ُ`, `اِ${a}ْ${t}َ${b}ِ${c}ْ`, `اِ${a}ْ${t}ِ${b}َا${c}`, `مُ${a}ْ${t}َ${b}ِ${c}`],
+    };
+  }
+  m = w.match(R('[اٱ]ِتَّCَCَ'));
+  if (m) {
+    const root: [string, string, string] = [m[1] === 'خ' && m[2] === 'ذ' ? 'أ' : 'و', m[1], m[2]];
+    return { info: por('VIII'), root, formas: por('VIII').build('و', m[1], m[2]) };
+  }
+  return null;
+}
+
+/** فَعَلَ com presente em i (يَنْزِلُ); os demais sem gutural seguem u (يَكْتُبُ). */
+const PRESENTE_I = new Set([
+  'نزل', 'حمل', 'ضرب', 'جلس', 'كسر', 'عرف', 'غفر', 'ظلم', 'ملك', 'غلب', 'كذب', 'رجع', 'صبر', 'حلف', 'قسم',
+  'فصل', 'سرق', 'عقد', 'هلك', 'حفر', 'كشف', 'صرف', 'عزم', 'حبس', 'خطف', 'قلب', 'ربط',
+]);
+/** Têm gutural mas não vão para a (يَدْخُلُ, يَبْلُغُ). */
+const PRESENTE_U = new Set(['دخل', 'بلغ', 'قعد', 'صرخ', 'طلع', 'زعم', 'نفخ']);
+/** De و inicial com presente em a (يَضَعُ); os demais vão para i (يَجِدُ). */
+const MITHAL_A = new Set(['وضع', 'وهب', 'وقع', 'ودع', 'وسع']);
+
+/** I forma sã vocalizada (عَمِلَ): radicais e vogais médias do passado e do presente. */
+function saoDoVerbete(word: string): { r: [string, string, string]; vogais: [string, string] } | null {
+  const m = word.normalize('NFC').match(/^([بتثج-غف-و])\u064E([بتثج-غف-ه])([\u064E-\u0650])([بتثج-غف-ه])\u064E$/);
+  if (!m || m[2] === m[4]) return null;
+  const [, r1, r2, vp, r3] = m;
+  const raiz = r1 + r2 + r3;
+  if (raiz === 'ذهب') return null; // tem paradigma próprio (masdar ذَهَاب)
+  const [A, U, K] = ['\u064E', '\u064F', '\u0650'];
+  const vi =
+    r1 === 'و'
+      ? vp === U ? U : MITHAL_A.has(raiz) ? A : K
+      : vp === K
+        ? A
+        : vp === U || PRESENTE_U.has(raiz)
+          ? U
+          : PRESENTE_I.has(raiz)
+            ? K
+            : /[حخعغه]/.test(r2 + r3) ? A : U;
+  return { r: [r1, r2, r3], vogais: [vp, vi] };
+}
+
+/** Geminado da I forma vocalizado (مَدَّ, رَفَّ) → os dois radicais. */
+function geminadoDoVerbete(word: string): [string, string] | null {
+  const m = word.normalize('NFC').replace(/([\u064B-\u0650])\u0651/g, '\u0651$1').match(/^([ءأبتثج-غف-ي])َ([ءأبتثج-غف-ي])َّ$/);
+  return m ? [m[1], m[2]] : null;
+}
+
 function isDhahabInflectedSurface(word: string): boolean {
   const bare = word.replace(DIACR, '').replace(/[^ء-غف-ي]/g, '');
   if (bare === 'ذهب') return true;
@@ -1152,6 +1260,45 @@ function isDhahabInflectedSurface(word: string): boolean {
 /** Palavras frequentes cuja letra inicial ف/ب/و/ل (ou ال) pertence à raiz. */
 const AR_RADICAL_INICIAL =
   /^(?:فعل|فتح|فهم.|فرح|فقد|فكر|وجد|وجه|وضع|وقف|وقع|وقت|وصل|وصي|وعد|ولد|ورث|وثق|بارك|بار[ةّ]?$|بارين|بيت|بحر|بعث|بلغ|بشر|بنت|لبس|لمس|لعن|لحم|لسان|الي(?:ه|ها|هم|هما|هن|ك|كم|نا)$)/;
+
+function analiseDerivada(
+  lemma: string,
+  word: string,
+  info: DerivedInfo,
+  [r1, r2, r3]: [string, string, string],
+  formas: [string, string, string, string, string],
+): ArabicAnalysis {
+  // Raiz com و inicial: o و vira vogal longa (يُوفِي, إِيفَاء), nunca وْ depois de u/i.
+  const [past3, pres3, imp, masdar, actPart] =
+    r1 === 'و' && info.n === 'IV'
+      ? formas.map((f) => f.replace('ُوْ', 'ُو').replace('إِوْ', 'إِي'))
+      : formas;
+  return {
+    lemma,
+    kind: 'verb-derived',
+    stem: word,
+    root: `${r1}${r2}${r3}`,
+    tables: [
+      table(
+        `Verbo ${info.n} forma (${info.name}) — raiz ${r1}${r2}${r3}`,
+        ['categoria', 'forma'],
+        [
+          ['passado 3sg m', past3],
+          ['presente 3sg m', pres3],
+          ['imperativo 2sg m', imp],
+          ['masdar', masdar],
+          ['particípio ativo', actPart],
+        ],
+        info.sense,
+        SEC_VERB,
+      ),
+    ],
+    notes: [
+      `Forma ${info.n}: ${info.sense}.`,
+      'Acima o esquema da forma; a I forma da raiz dá o sentido base.',
+    ],
+  };
+}
 
 export function analyzeArabicWord(
   input: string,
@@ -1236,6 +1383,37 @@ export function analyzeArabicWord(
       notes: [`${word} → radical ${bil.lemma} (${bil.gloss}); shadda desdobrada.`, 'Árabe não flexiona radical biliteral como triliteral.'],
       gloss: bil.gloss,
     };
+  }
+
+  // Verbete verbal todo vocalizado: a forma sai da própria vocalização, antes de
+  // proclíticos e do esqueleto de letras (que perdem a shadda).
+  if (opts?.posHint === 'verb') {
+    const gem = geminadoDoVerbete(word);
+    if (gem) {
+      const [r1, r2] = gem;
+      return {
+        lemma: word,
+        kind: 'verb-weak',
+        stem: `${r1}${r2}`,
+        root: `${r1}${r2}${r2}`,
+        tables: verbTablesMudaaf(word, r1, r2),
+        notes: [`Verbo geminado (مضاعف) da Forma I — raiz ${r1}-${r2}-${r2}.`],
+      };
+    }
+    const sao = saoDoVerbete(word);
+    if (sao) {
+      const [r1, r2, r3] = sao.r;
+      return {
+        lemma: word,
+        kind: 'verb',
+        stem: `${r1}${r2}${r3}`,
+        root: `${r1}${r2}${r3}`,
+        tables: verbTablesSound(word, r1, r2, r3, false, sao.vogais),
+        notes: ['Verbo I forma: a vogal média do passado vem do verbete; a do presente se aprende com o verbo.'],
+      };
+    }
+    const dv = derivadaDoVerbete(word);
+    if (dv) return analiseDerivada(word, word, dv.info, dv.root, dv.formas);
   }
 
   const PROCLITICOS_AR = ['ال', 'و', 'ف', 'ب', 'ل'] as const;
@@ -1684,33 +1862,13 @@ export function analyzeArabicWord(
   // Ta marbuta (ة) é estritamente nominal/adjetival (ex.: قِصَّةٍ): nunca derivação verbal.
   const derived = word.includes('ة') ? null : detectDerived(letters, verbWord);
   if (derived) {
-    const [r1, r2, r3] = derived.root;
-    const [past3, pres3, imp, masdar, actPart] = derived.info.build(r1, r2, r3);
-    return {
-      lemma: word.replace(DIACR, ''),
-      kind: 'verb-derived',
-      stem: word,
-      root: `${r1}${r2}${r3}`,
-      tables: [
-        table(
-          `Verbo ${derived.info.n} forma (${derived.info.name}) — raiz ${r1}${r2}${r3}`,
-          ['categoria', 'forma'],
-          [
-            ['passado 3sg m', past3],
-            ['presente 3sg m', pres3],
-            ['imperativo 2sg m', imp],
-            ['masdar', masdar],
-            ['particípio ativo', actPart],
-          ],
-          derived.info.sense,
-          SEC_VERB,
-        ),
-      ],
-      notes: [
-        `Forma ${derived.info.n}: ${derived.info.sense}.`,
-        'Acima o esquema da forma; a I forma da raiz dá o sentido base.',
-      ],
-    };
+    return analiseDerivada(
+      word.replace(DIACR, ''),
+      word,
+      derived.info,
+      derived.root,
+      derived.info.build(...derived.root),
+    );
   }
   // Extrai raiz baseada no tipo (wt detectado com hamza preservada)
   let r = [
