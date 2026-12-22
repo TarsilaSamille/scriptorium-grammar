@@ -12,6 +12,7 @@ import HOLLOW_IMP_MAP_JSON from '../../../tabelas/ar/imperativos-concavos.json';
 import ADJECTIVE_LEX_JSON from '../../../tabelas/ar/adjetivos.json';
 import ARABIC_KIND_LABEL_JSON from '../../../tabelas/ar/rotulos.json';
 import AJWAF_YA_JSON from '../../../tabelas/ar/verbos-concavos-ya.json';
+import NAQIS_JSON from '../../../tabelas/ar/verbos-final-fraco.json';
 import BROKEN_SINGULAR_JSON from '../../../tabelas/ar/plurais.json';
 import PARTICLES_JSON from '../../../tabelas/ar/particulas.json';
 import PROCLITICS_JSON from '../../../tabelas/ar/procliticos.json';
@@ -88,6 +89,8 @@ function detectWeakType(letters: string): WeakType {
   const hasHamzaLast = /[أإآٱ]$/.test(letters);
   const hasHamza = hasHamzaFirst || hasHamzaMiddle || hasHamzaLast;
 
+  // Meio e fim fracos (روى, نوى, قوي): conjuga como final fraco.
+  if (/^.[وي][ىي]$/.test(noHamza)) return 'naqis';
   // Ajwaf: middle radical é و/ي (ex.: قول→قال، بيع→باع)
   if (noHamza.length >= 3 && /[وي]/.test(noHamza[1])) return 'ajwaf';
   // Naqis: last radical é و/ي/ى (ex.: دعو→دعا، رمي→رمى)
@@ -134,7 +137,15 @@ function verbTables(
     case 'mudaaf': // ex.: مدّ، ردّ - geminada
       return verbTablesMudaaf(display, r1, r2);
     case 'hamza-middle': // ex.: سأل - hamza no meio
-    case 'hamza-last': // ex.: قرأ - hamza no fim
+    case 'hamza-last': {
+      // ex.: قرأ - hamza no fim. A hamza puxa fatha no presente (يَقْرَأُ, يَسْأَلُ).
+      const h = /^([ء-ي])([ء-ي])([ء-ي])$/.exec(display);
+      if (!h) return verbTablesSound(display, r1, r2, r3, weak);
+      return verbTablesSound(display, h[1], h[2], h[3], false, ['\u064E', '\u064E']).map((t) => ({
+        ...t,
+        rows: t.rows.map((l) => l.map((c, i) => (i === 0 ? c : cadeiraDaHamza(c)))),
+      }));
+    }
     case 'lafeef': // dois fracos
     default:
       // Verbo regular (são)
@@ -406,6 +417,12 @@ function verbTablesHamzaFirst(display: string): MorphTable[] {
 // Ocos de ي medial (ي no presente: يَجِيءُ, يَسِيرُ, يَبِيعُ). Chave = 1ª+3ª radical.
 const AJWAF_YA = new Set<string>(AJWAF_YA_JSON);
 
+// Final fraco (1ª+2ª radical): iya = نَسِيَ/يَنْسَى; a = سَعَى/يَسْعَى. Os demais: دَعَا/يَدْعُو e رَمَى/يَرْمِي.
+const NAQIS_IYA = new Set<string>(NAQIS_JSON.iya);
+const NAQIS_A = new Set<string>(NAQIS_JSON.a);
+/** نسي, بقي, رضي: o lema termina em ي, não em ى. */
+export const ehNaqisIya = (raiz: string): boolean => raiz.length === 3 && raiz[2] === 'ي' && NAQIS_IYA.has(raiz.slice(0, 2));
+
 /** Cadeira da hamza nas formas geradas: ِءْ → ِئْ (جِئْتُ), يءِ/يءُ + sufixo → يئ (جِيئِي, يَجِيئُونَ). */
 function arabicHamzaSeat(form: string): string {
   return form
@@ -439,6 +456,16 @@ const AR_SURFACE_LEMMA: Record<
   add(['طوبى'], 'طوبى', 'طُوبَى', 'طيب', '{f}: substantivo “bem-aventurança” (طُوبَى لِـ “bem-aventurado”).', 'noun');
   return out;
 })();
+
+/** Cadeira da hamza no meio e no fim: بَدْء, بَادِئ, تَبْدَئِينَ, بَدَؤُوا, مَسْؤُول. */
+function cadeiraDaHamza(form: string): string {
+  return form
+    .replace(/ِأ/g, 'ِئ')
+    .replace(/أِ/g, 'ئِ')
+    .replace(/وأ$/, 'وء')
+    .replace(/ْأ$/, 'ْء')
+    .replace(/أُو/g, 'ؤُو');
+}
 
 function verbTablesAjwaf(display: string, r1: string, r2: string, r3: string): MorphTable[] {
   // Verbo أجوف (médio fraco و/ي): قال/كون → كَانَ/يَكُونُ/كُنْتُ; باع/بيع → بَاعَ/يَبِيعُ/بِعْتُ
@@ -565,65 +592,74 @@ function verbTablesRaA(display: string): MorphTable[] {
   ];
 }
 
+/** Final fraco: دعا (و), رمى (ي), سعى (ي com presente em -ā) e نسي (فَعِلَ). */
 function verbTablesNaqis(display: string, r1: string, r2: string): MorphTable[] {
   if (r1 === 'ر' && (r2 === 'أ' || r2 === 'ا')) return verbTablesRaA(display);
-  // Verbo ناقص (final fraco و/ي): دعا، رمى
-  const F = 'َ',
-    D = 'ُ',
-    I = 'ِ',
-    S = 'ْ';
+  const [F, D, I, S] = ['َ', 'ُ', 'ِ', 'ْ'];
+  const k1 = display.startsWith('أ') ? 'أ' : r1;
+  const chave = `${k1}${r2}`;
+  const iya = NAQIS_IYA.has(chave);
+  const waw = !iya && /[او]$/.test(display);
+  const emA = iya || NAQIS_A.has(chave);
+  const a = `${k1}${F}${r2}`;
+  const L = waw ? 'و' : 'ي';
+  const longo = iya ? `${a}${I}ي` : `${a}${F}${L}${S}`;
   const past = [
-    `${r1}${F}${r2}${F}ي${S}ت${D}`,
-    `${r1}${F}${r2}${F}ي${S}ت${F}`,
-    `${r1}${F}${r2}${F}ي${S}ت${I}`,
-    `${r1}${F}${r2}${F}ى`,
-    `${r1}${F}${r2}${F}ت${S}`,
-    `${r1}${F}${r2}${F}ي${S}ن${F}ا`,
-    `${r1}${F}${r2}${F}ي${S}ت${D}م${S}`,
-    `${r1}${F}${r2}${F}ي${S}ت${D}نّ${F}`,
-    `${r1}${F}${r2}${F}و${S}ا`,
-    `${r1}${F}${r2}${F}ي${S}ن${F}`,
+    `${longo}ت${D}`,
+    `${longo}ت${F}`,
+    `${longo}ت${I}`,
+    iya ? `${a}${I}ي${F}` : `${a}${F}${waw ? 'ا' : 'ى'}`,
+    iya ? `${a}${I}ي${F}ت${S}` : `${a}${F}ت${S}`,
+    `${longo}ن${F}ا`,
+    `${longo}ت${D}م${S}`,
+    `${longo}ت${D}ن${Sh}${F}`,
+    iya ? `${a}${D}وا` : `${a}${F}و${S}ا`,
+    `${longo}ن${F}`,
   ];
-  const presInner = `${r1}${S}${r2}${D}`;
+  // Com و inicial (وَفَى) o و cai no presente: يَفِي.
+  const tema = `${k1 === 'و' && !emA ? '' : `${k1}${S}`}${r2}`;
+  const sg = emA ? `${F}ى` : waw ? `${D}و` : `${I}ي`;
+  const fem = emA ? `${F}ي${S}ن${F}` : `${I}ين${F}`;
+  const masc = emA ? `${F}و${S}ن${F}` : `${D}ون${F}`;
+  const plFem = emA ? fem : waw ? `${D}ون${F}` : `${I}ين${F}`;
   const pres = [
-    `أ${presInner}`,
-    `ت${presInner}`,
-    `ت${presInner}ين${S}`,
-    `ي${presInner}`,
-    `ت${presInner}`,
-    `ن${presInner}`,
-    `ت${presInner}ون${S}`,
-    `ت${presInner}ن${F}`,
-    `ي${presInner}ون${S}`,
-    `ي${presInner}ن${F}`,
-  ];
-  const imperative = [`${r1}${F}${r2}${S}`, `${r1}${F}${r2}${S}ي`, `${r1}${F}${r2}${S}وا`];
-  const masdar = `${r1}${F}${r2}${F}`;
+    `أ${F}${tema}${sg}`,
+    `ت${F}${tema}${sg}`,
+    `ت${F}${tema}${fem}`,
+    `ي${F}${tema}${sg}`,
+    `ت${F}${tema}${sg}`,
+    `ن${F}${tema}${sg}`,
+    `ت${F}${tema}${masc}`,
+    `ت${F}${tema}${plFem}`,
+    `ي${F}${tema}${masc}`,
+    `ي${F}${tema}${plFem}`,
+  ].map((f) => f.replace(`أ${F}أ${S}`, 'آ'));
+  const semAlif = k1 === 'و' && !emA;
+  const imp = `${semAlif ? '' : `ا${waw ? D : I}`}${tema.replace('أ', 'ئ')}`;
   return [
     table(
       `Passado (الماضي) — ${display}`,
       HEAD10,
       [['ativo', ...past]],
-      'Verbo ناقص (final و/ي): radical final curto no passado (دَعَا، رَمَى).',
+      'Verbo ناقص (final و/ي): o radical fraco some ou vira vogal longa (دَعَا، رَمَى، نَسِيَ).',
       SEC_VERB,
     ),
     table(
       `Presente (المضارع) — ${display}`,
       HEAD10,
       [['ativo', ...pres]],
-      'Presente mantém radical final (يَدْعُو، يَرْمِي).',
+      'O radical final aparece como vogal longa (يَدْعُو، يَرْمِي، يَنْسَى).',
       SEC_VERB,
     ),
     table(
       `Imperativo · masdar — ${display}`,
       ['categoria', 'forma'],
       [
-        ['imperativo 2ª m', imperative[0]],
-        ['imperativo 2ª f', imperative[1]],
-        ['imperativo 2ª pl m', imperative[2]],
-        ['masdar (nome verbal)', masdar],
-        ['particípio ativo', `${r1}${F}${F}${r2}${I}`],
-        ['particípio passivo', `م${F}${r1}${S}${r2}${D}`],
+        ['imperativo 2ª m', `${imp}${emA ? F : waw ? D : I}`],
+        ['imperativo 2ª f', emA ? `${imp}${F}ي${S}` : `${imp}${I}ي`],
+        ['imperativo 2ª pl m', emA ? `${imp}${F}و${S}ا` : `${imp}${D}وا`],
+        ['particípio ativo', `${k1}${F}ا${r2}ٍ`.replace(`أ${F}ا`, 'آ')],
+        ['particípio passivo', `م${F}${k1}${S}${r2}${waw ? `${D}و` : `${I}ي`}${Sh}`],
       ],
       'Verbo ناقص — radical final fraco (و/ي).',
       SEC_VERB,

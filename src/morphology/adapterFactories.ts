@@ -41,13 +41,18 @@ export interface MorphAnalyzeOptions {
 
 /**
  * Muitos verbetes árabes trazem a raiz separada por espaços ("ب د أ") no lugar
- * do lema. Verbo: junta as letras (خلق). Nome: a raiz não é a palavra; o lema é
+ * do lema. Verbo: junta as letras (خلق, قال). Nome: a raiz não é a palavra; o lema é
  * a forma do texto sem artigo, sem o que vem colado antes dele e sem o caso.
  */
-function lemaDeRaizArabe(lemma: string, opts: MorphAnalyzeOptions): string {
+function lemaDeRaizArabe(lemma: string, opts: MorphAnalyzeOptions, ehIya: (raiz: string) => boolean): string {
   if (!/^[ء-ي](?:[ -][ء-ي]){2,3}$/.test(lemma.trim())) return lemma;
   const junta = lemma.replace(/[ -]/g, '');
-  if (!opts.surface || (opts.posHint !== 'noun' && opts.posHint !== 'adjective')) return junta;
+  if (opts.posHint !== 'noun' && opts.posHint !== 'adjective') {
+    if (ehIya(junta)) return junta;
+    // Radical fraca vira alif no lema: ق و ل → قال, د ع و → دعا, ر م ي → رمى.
+    return junta.replace(/^([ء-ي])[وي](?=[^وي]$)/, '$1ا').replace(/^(..)و$/, '$1ا').replace(/^(..)ي$/, '$1ى');
+  }
+  if (!opts.surface) return junta;
   const V = '[\u064B-\u0652\u0670]*';
   return opts.surface
     .normalize('NFC')
@@ -539,7 +544,7 @@ export const ADAPTER_FACTORIES = {
     return {
       analyze: (doVerbete, stemOrOpts) => {
         const opts = toAnalyzeOpts(stemOrOpts);
-        const lemma = lemaDeRaizArabe(doVerbete, opts);
+        const lemma = lemaDeRaizArabe(doVerbete, opts, m.ehNaqisIya);
         const a = m.analyzeArabicWord(lemma, {
           posHint: opts.posHint,
           verbete: Boolean(opts.surface && opts.surface !== lemma),

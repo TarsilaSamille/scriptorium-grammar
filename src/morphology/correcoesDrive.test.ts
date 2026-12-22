@@ -95,6 +95,23 @@ describe('correções de gramática do Drive', () => {
     const ar = loadMorphSync('ar');
     expect(ar.analyze('ب د أ', { posHint: 'noun', surface: 'الْبَدْءِ' })?.lemma).toBe('بَدْء');
     expect(ar.analyze('خ ل ق', { posHint: 'verb', surface: 'فَخَلَقَ' })?.lemma).toBe('خلق');
+    const formas = (raiz: string, surface: string) => {
+      const r = ar.analyze(raiz, { posHint: 'verb', surface });
+      return [r?.lemma, JSON.stringify(r?.groups ?? r)] as const;
+    };
+    for (const [raiz, sup, lema, ...tem] of [
+      ['ق و ل', 'يَقُولُ', 'قال', 'قُلْتُ', 'يَقُولُ'],
+      ['د ع و', 'دَعَا', 'دعا', 'دَعَوْتُ', 'يَدْعُو', 'دَعَوْا'],
+      ['ر م ي', 'رَمَى', 'رمى', 'رَمَيْتُ', 'يَرْمِي'],
+      ['ر و ي', 'يَرْوِي', 'روى', 'رَوَيْتُ', 'يَرْوِي'],
+      ['ن س ي', 'نَسِيَ', 'نسي', 'نَسِيتُ', 'يَنْسَى', 'نَسُوا'],
+      ['ب د أ', 'بَدَأَ', 'بدأ', 'بَدَأْتُ', 'يَبْدَأُ', 'بَادِئ'],
+      ['س أ ل', 'سَأَلَ', 'سأل', 'سَأَلْتُ', 'يَسْأَلُ', 'سَائِل', 'مَسْؤُول'],
+    ]) {
+      const [l, t] = formas(raiz, sup);
+      expect(l).toBe(lema);
+      for (const f of tem) expect(t).toContain(f);
+    }
     expect(JSON.stringify(ar.analyze('أَرْض', { posHint: 'noun' })?.tables)).not.toContain('أرضون');
   });
 

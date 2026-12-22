@@ -265,6 +265,7 @@
     "origem": "dictCandidates.ts:AR_NOMINAL_FA3IL",
     "tipo": { "conjunto": "texto" }
   },
+  "ar/verbos-final-fraco": { "descricao": "Verbos de final fraco (1ª+2ª radical): iya = نَسِيَ/يَنْسَى; a = سَعَى/يَسْعَى", "origem": "engines/ara.ts:NAQIS_IYA", "tipo": { "mapa": { "conjunto": "texto" } } },
   "ar/verbos-concavos-ya": { "descricao": "Radicais de verbos côncavos com ي no presente", "origem": "engines/ara.ts:AJWAF_YA", "tipo": { "conjunto": "texto" } },
   "comum/nomes-proprios": {
     "descricao": "[formas, glosa pt, glosa en, nome exibido]",
