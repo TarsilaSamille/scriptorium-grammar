@@ -2064,6 +2064,8 @@ export function arabicLemmaOfForm(form: string): string[] {
   const base = form.replace(DIACR, '');
   // Ta marbuta (ة) é estritamente nominal/adjetival — nunca gera lema verbal.
   if (base.includes('ة')) return [];
+  // Preposição + pronome (فيها, إليها, بها) não vem de verbo.
+  if (/^[وف]?(?:في|[إا]لي|علي|لدي|ب|ل|من|عن|مع)(?:ه|ها|هم|هن|هما|ك|كم|نا)$/.test(base)) return [];
   const surfaces = new Set<string>();
   surfaces.add(base);
   const letters = cleanLetters(base);
