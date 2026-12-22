@@ -5,6 +5,7 @@
 // Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
 import { semProto } from '../semProto';
+import NOMES_COM_PLURAL_JSON from '../../../tabelas/ar/nomes-com-plural.json';
 import AR_BILITERAL_JSON from '../../../tabelas/ar/palavras-fixas.json';
 import AR_ADVERB_JSON from '../../../tabelas/ar/adverbios.json';
 import HOLLOW_IMP_MAP_JSON from '../../../tabelas/ar/imperativos-concavos.json';
@@ -700,6 +701,8 @@ function verbTablesMudaaf(display: string, r1: string, r2: string): MorphTable[]
 }
 
 
+const NOMES_COM_PLURAL: Record<string, [string, string]> = semProto(NOMES_COM_PLURAL_JSON) as unknown as Record<string, [string, string]>;
+
 function nounTables(display: string, letters: string): { tables: MorphTable[]; notes: string[] } {
   // ERR-76: o tanwin alif (ـًا) é uma só marca de caso — remover só o
   // fathatan deixava um alif órfão e gerava dual *نهاراان / *نهاراين.
@@ -709,7 +712,11 @@ function nounTables(display: string, letters: string): { tables: MorphTable[]; n
   const isFem = endsTaMarbuta || (/[هت]$/.test(letters) && letters.length > 2);
   const dual = (s: string) => [`${s}ان`, `${s}ين`];
   const sing = BROKEN_SINGULAR[letters];
-  const rows: string[][] = endsTaMarbuta
+  // أرض, نفس, نار: femininos sem ة e com plural próprio (*أرضون não existe).
+  const real = NOMES_COM_PLURAL[base];
+  const rows: string[][] = real
+    ? [[real[0] === 'f' ? 'feminino' : 'masculino', base, dual(base.replace(/ة$/, 'ت')).join(' / '), real[1]]]
+    : endsTaMarbuta
     ? (() => {
         if (base === 'كلمة' || letters === 'كلم') {
           return [['feminino', 'كَلِمَةٌ', 'كَلِمَتَانِ / كَلِمَتَيْنِ', 'كَلِمَاتٌ']];
@@ -732,7 +739,9 @@ function nounTables(display: string, letters: string): { tables: MorphTable[]; n
       `Substantivo — ${display}`,
       ['gênero', 'singular', 'dual (nom./obl.)', 'plural'],
       rows,
-      `Palavra ${isFem ? 'feminina (provável)' : 'masculina (provável)'} pelo final. Dual sempre -ان/-ين; plural são masculino -ون/-ين, feminino -ات.`,
+      real
+        ? `Palavra ${real[0] === 'f' ? 'feminina' : 'masculina'}; o plural é próprio dela: ${real[1]}.`
+        : `Palavra ${isFem ? 'feminina (provável)' : 'masculina (provável)'} pelo final. Dual sempre -ان/-ين; plural são masculino -ون/-ين, feminino -ات.`,
       SEC_NOUN,
     ),
     table(

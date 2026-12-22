@@ -19,6 +19,7 @@ import STRONG_JSON from '../../../tabelas/de/verbos-fortes.json';
 import MIXED_JSON from '../../../tabelas/de/verbos-mistos.json';
 import INSEPARABLE_JSON from '../../../tabelas/de/prefixos-inseparaveis.json';
 import KONJ2_STEM_FIX_JSON from '../../../tabelas/de/konjunktiv2-radicais.json';
+import NAO_SEPARAVEIS_JSON from '../../../tabelas/de/verbos-nao-separaveis.json';
 import SEPARABLE_JSON from '../../../tabelas/de/prefixos-separaveis.json';
 import IRREGULARS_JSON from '../../../tabelas/de/verbos-irregulares.json';
 import MODALS_JSON from '../../../tabelas/de/verbos-modais.json';
@@ -114,9 +115,12 @@ const KONJ2_STEM_FIX: Record<string, string> = semProto(KONJ2_STEM_FIX_JSON) as 
 
 // Prefixos separáveis comuns.
 const SEPARABLE = SEPARABLE_JSON as unknown as string[];
+const NAO_SEPARAVEIS: ReadonlySet<string> = new Set(NAO_SEPARAVEIS_JSON as unknown as string[]);
 
 function splitPrefix(inf: string): { prefix: string; base: string } {
   const low = inf.toLowerCase();
+  // antworten, herrschen, beißen: começam como prefixo, mas são a raiz inteira.
+  if (NAO_SEPARAVEIS.has(low)) return { prefix: '', base: inf };
   for (const p of [...SEPARABLE].sort((a, b) => b.length - a.length)) {
     if (low.startsWith(p) && low.length > p.length + 3) {
       const base = inf.slice(p.length);

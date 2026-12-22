@@ -6,7 +6,6 @@
   "viendo": "VERB",
   "sentándose": "VERB",
   "llegó": "VERB",
-  "todos": "ADJ",
   "faltará": "VERB",
   "pastor": "NOUN",
   "falto": "ADJ",
@@ -78,8 +77,6 @@
   "sexto": "ADJ",
   "tanto": "ADV",
   "tercero": "ADJ",
-  "toda": "ADJ",
-  "todo": "ADJ",
   "último": "ADJ",
   "unigénito": "ADJ",
   "vacía": "ADJ",
@@ -93,6 +90,5 @@
   "reconcíliate": "VERB",
   "sujetándole": "VERB",
   "vecon": "VERB",
-  "todas": "ADJ",
   "resplandece": "VERB"
 }

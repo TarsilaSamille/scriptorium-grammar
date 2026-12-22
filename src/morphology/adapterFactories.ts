@@ -39,6 +39,25 @@ export interface MorphAnalyzeOptions {
   surface?: string;
 }
 
+/**
+ * Muitos verbetes árabes trazem a raiz separada por espaços ("ب د أ") no lugar
+ * do lema. Verbo: junta as letras (خلق). Nome: a raiz não é a palavra; o lema é
+ * a forma do texto sem artigo, sem o que vem colado antes dele e sem o caso.
+ */
+function lemaDeRaizArabe(lemma: string, opts: MorphAnalyzeOptions): string {
+  if (!/^[ء-ي](?:[ -][ء-ي]){2,3}$/.test(lemma.trim())) return lemma;
+  const junta = lemma.replace(/[ -]/g, '');
+  if (!opts.surface || (opts.posHint !== 'noun' && opts.posHint !== 'adjective')) return junta;
+  const V = '[\u064B-\u0652\u0670]*';
+  return opts.surface
+    .normalize('NFC')
+    .replace(new RegExp(`^(?:[وف]${V})?(?:[بك]${V})?ا${V}ل${V}(?=[ء-ي])`), '')
+    .replace(new RegExp(`^(?:[وف]${V})?ل${V}ل${V}(?=[ء-ي]${V}[ء-ي])`), '')
+    .replace(/^([ء-ي])\u0651/, '$1')
+    .replace(/\u064B?ا\u064B?$/, (fim) => (fim.includes('\u064B') ? '' : fim))
+    .replace(/[\u064B-\u0650]$/, '');
+}
+
 export interface MorphAdapter {
   analyze: (lemma: string, stemOrOpts?: string | MorphAnalyzeOptions) => NormAnalysis | null;
   /** Lemas irregulares para uma forma (índice do motor + clíticos). */
@@ -518,8 +537,9 @@ export const ADAPTER_FACTORIES = {
   },
   ar: (m: typeof import('./engines/ara')): MorphAdapter => {
     return {
-      analyze: (lemma, stemOrOpts) => {
+      analyze: (doVerbete, stemOrOpts) => {
         const opts = toAnalyzeOpts(stemOrOpts);
+        const lemma = lemaDeRaizArabe(doVerbete, opts);
         const a = m.analyzeArabicWord(lemma, {
           posHint: opts.posHint,
           verbete: Boolean(opts.surface && opts.surface !== lemma),

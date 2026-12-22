@@ -134,6 +134,13 @@ function lemaVocalizadoDoVerbete(
   return base && consoantes(base) === consoantes(lema) ? base : undefined;
 }
 
+/** O verbo latino é citado pelo infinitivo, que o motor já põe no título das tabelas. */
+function infinitivoLatino(tab: LangTab, activeClass: string | null, tables: FlatTable[]): string | undefined {
+  if (tab !== 'la' || activeClass !== 'verb') return undefined;
+  const inf = tables[0]?.caption?.match(/ — (\S+)$/)?.[1];
+  return inf && /(re|ri|i|se)$/.test(inf) ? inf : undefined;
+}
+
 function tableMatchesClass(t: FlatTable, klass: WordClassId): boolean {
   if (t.wordClass) return t.wordClass === klass;
   const sec = t.section ?? '';
@@ -267,7 +274,10 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
   } else if (isClosed && activeClass) {
     const dedicatedClosedTables =
       analysis?.tables?.length && analysis.kindId !== 'unknown'
-        ? analysis.tables.filter((t) => t.wordClass === activeClass)
+        ? analysis.tables.filter(
+            (t) =>
+              t.wordClass === activeClass || (activeClass === 'determiner' && t.wordClass === 'pronoun'),
+          )
         : [];
     // ERR-133: a tabela da contração (nele = em + ele, au = à + le) é a
     // explicação da própria palavra; vem antes da tabela geral da classe.
@@ -277,7 +287,12 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
     if (dedicatedClosedTables.length > 0) {
       rawTables = [...contractionTables, ...dedicatedClosedTables];
     } else {
-      const closed = closedTables(tab, activeClass);
+      const daClasse = closedTables(tab, activeClass);
+      // A tabela dos possessivos e demonstrativos fica junto da dos pronomes.
+      const closed =
+        activeClass === 'determiner' && !daClasse.length && closedClassOf(tab, formaLida) === 'pronoun'
+          ? closedTables(tab, 'pronoun')
+          : daClasse;
       // ERR-148: sem tabela própria da classe, a palavra invariável caía nas
       // tabelas de flexão do motor (plural, conjugação) — ~2.150 casos nos 15
       // idiomas. Agora mostra a ficha de palavra invariável.
@@ -323,8 +338,9 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
   // 4. Lema de exibição (nomes próprios preservam a forma do texto bíblico)
   const displayLemma =
     analysis?.kindId === 'proper' || activeClass === 'proper'
-      ? initialLemma || analysis?.lemma || lemma
-      : lemaVocalizadoDoVerbete(tab, input.dictLemma, analysis) ??
+      ? lemaVocalizadoDoVerbete(tab, tab === 'heb' ? input.dictLemma : undefined, null) || initialLemma || analysis?.lemma || lemma
+      : infinitivoLatino(tab, activeClass, rawTables) ??
+        lemaVocalizadoDoVerbete(tab, input.dictLemma, analysis) ??
         (isClosed
         ? lemaFechado(tab, lemma, input.initialForm, analysis?.lemma)
         : analysis?.lemma);

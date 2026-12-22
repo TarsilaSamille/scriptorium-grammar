@@ -64360,15 +64360,19 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "ward": {
     "action": null,
-    "extra": "tema: ward-",
-    "gloss": null,
-    "kindId": "verb-weak",
-    "kindLabel": "Verbo fraco (regular)",
-    "lemma": "ward",
-    "notes": [],
+    "extra": "tema: werden-",
+    "gloss": "tornar-se, ficar",
+    "kindId": "verb-irregular",
+    "kindLabel": "Verbo irregular",
+    "lemma": "werden",
+    "notes": [
+      "Forma flexionada de werden.",
+      "würd- + infinitivo forma o “Konjunktiv-Ersatz” (ich würde gehen). Passiva: werden + part. II.",
+      "Significado base: tornar-se, ficar.",
+    ],
     "tables": [
       {
-        "caption": "Presente (Präsens) — ward",
+        "caption": "Presente (Präsens) — werden",
         "head": [
           "",
           "1ª sg",
@@ -64378,22 +64382,21 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "2ª pl",
           "3ª pl",
         ],
-        "note": undefined,
         "rows": [
           [
             "forma",
-            "warde",
-            "wardest",
-            "wardet",
-            "ward",
-            "wardet",
-            "ward",
+            "werde",
+            "wirst",
+            "wird",
+            "werden",
+            "werdet",
+            "werden",
           ],
         ],
         "section": "Indicativo",
       },
       {
-        "caption": "Pretérito (Präteritum) — ward",
+        "caption": "Pretérito (Präteritum) — werden",
         "head": [
           "",
           "1ª sg",
@@ -64403,64 +64406,39 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "2ª pl",
           "3ª pl",
         ],
-        "note": undefined,
         "rows": [
           [
             "forma",
-            "wardete",
-            "wardetest",
-            "wardete",
-            "wardeten",
-            "wardetet",
-            "wardeten",
+            "wurde",
+            "wurdest",
+            "wurde",
+            "wurden",
+            "wurdet",
+            "wurden",
           ],
         ],
         "section": "Indicativo",
       },
       {
-        "caption": "Perfeito / mais-que-perfeito — ward",
+        "caption": "Perfeito / futuro — werden",
         "head": [
           "tempo",
           "forma",
         ],
-        "note": "Perfeito = haben + particípio II; mais-que-perfeito = hatte + particípio II.",
         "rows": [
           [
             "perfeito",
-            "habe / hat … gewardet",
+            "bin / ist … geworden",
           ],
-          [
-            "ex.: 1ª sg",
-            "ich habe gewardet",
-          ],
-          [
-            "m-q-perfeito",
-            "hatte … gewardet",
-          ],
-        ],
-        "section": "Indicativo",
-      },
-      {
-        "caption": "Futuro I / II — ward",
-        "head": [
-          "tempo",
-          "forma",
-        ],
-        "note": "Futuro I = werden + infinitivo; futuro II = werden + particípio II + sein/haben.",
-        "rows": [
           [
             "futuro I",
-            "werde / wird … ward",
-          ],
-          [
-            "futuro II",
-            "werde … gewardet haben",
+            "werde / wird … werden",
           ],
         ],
         "section": "Indicativo",
       },
       {
-        "caption": "Conjuntivo I / II — ward",
+        "caption": "Conjuntivo — werden",
         "head": [
           "modo",
           "1ª sg",
@@ -64470,68 +64448,56 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "2ª pl",
           "3ª pl",
         ],
-        "note": "Konjunktiv I (discurso indireto) deriva do presente; II (irreal, “se…”) deriva do pretérito com umlaut nos fortes (käme, gäbe).",
         "rows": [
           [
             "konj. I",
-            "warde",
-            "wardest",
-            "warde",
-            "ward",
-            "wardet",
-            "ward",
+            "werde",
+            "werdest",
+            "werde",
+            "werden",
+            "werdet",
+            "werden",
           ],
           [
             "konj. II",
-            "wardete",
-            "wardetest",
-            "wardete",
-            "wardeten",
-            "wardetet",
-            "wardeten",
+            "würde",
+            "würdest",
+            "würde",
+            "würden",
+            "würdet",
+            "würden",
           ],
         ],
         "section": "Conjuntivo (Konjunktiv)",
       },
       {
-        "caption": "Imperativo · infinitivos · particípios — ward",
+        "caption": "Imperativo · particípios — werden",
         "head": [
           "categoria",
           "forma",
-          "exemplo",
+          "nota",
         ],
-        "note": undefined,
         "rows": [
           [
-            "imperativo sg",
-            "warde",
-            "—",
+            "imperativo",
+            "werde · werdet",
+            "",
           ],
           [
-            "imperativo pl",
-            "wardet",
-            "—",
+            "part. I",
+            "werdend",
+            "",
           ],
           [
-            "infinitivo",
-            "ward",
-            "zu ward",
-          ],
-          [
-            "particípio I",
-            "wardend",
-            "der Wardende (substantivado)",
-          ],
-          [
-            "particípio II",
-            "gewardet",
-            "als Adjektiv: die gewardete …",
+            "part. II",
+            "geworden / worden (passiva)",
+            "worden na passiva: er wird geliebt worden sein",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/ward#German",
+    "wikiUrl": "https://en.wiktionary.org/wiki/werden#German",
   },
   "wasser": {
     "action": null,
@@ -124544,13 +124510,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "gloss": null,
     "kindId": "verb-weak",
     "kindLabel": "Verbo (fraco/geminado — aproximado)",
-    "lemma": "أ ر ض",
+    "lemma": "أرض",
     "notes": [
       "Raiz fraca/geminada: formas reais alternam (قال/يقول، مدّ/يمدّ) — acima o esquema são.",
     ],
     "tables": [
       {
-        "caption": "Passado (الماضي) — أ ر ض",
+        "caption": "Passado (الماضي) — أرض",
         "head": [
           "",
           "1ª sg",
@@ -124568,23 +124534,23 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "ativo",
-            "أ َرْتُ",
-            "أ َرْتَ",
-            "أ َرْتِ",
-            "أ َرَ",
-            "أ َرَتْ",
-            "أ َرْنَا",
-            "أ َرْتُمْ",
-            "أ َرْتُنَّ",
-            "أ َرُوا",
-            "أ َرْنَ",
+            "أرَضْتُ",
+            "أرَضْتَ",
+            "أرَضْتِ",
+            "أرَضَ",
+            "أرَضَتْ",
+            "أرَضْنَا",
+            "أرَضْتُمْ",
+            "أرَضْتُنَّ",
+            "أرَضُوا",
+            "أرَضْنَ",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
         "wordClass": "verb",
       },
       {
-        "caption": "Presente (المضارع) — أ ر ض",
+        "caption": "Presente (المضارع) — أرض",
         "head": [
           "",
           "1ª sg",
@@ -124602,23 +124568,23 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "ativo",
-            "أَ ْرُ",
-            "تَأ ْرُ",
-            "تَأ ْرُينْ",
-            "يَأ ْرُ",
-            "تَأ ْرُ",
-            "نَأ ْرُ",
-            "تَأ ْرُونْ",
-            "تَأ ْرُنَ",
-            "يَأ ْرُونْ",
-            "يَأ ْرُنَ",
+            "أَرْضُ",
+            "تَأرْضُ",
+            "تَأرْضُينْ",
+            "يَأرْضُ",
+            "تَأرْضُ",
+            "نَأرْضُ",
+            "تَأرْضُونْ",
+            "تَأرْضُنَ",
+            "يَأرْضُونْ",
+            "يَأرْضُنَ",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
         "wordClass": "verb",
       },
       {
-        "caption": "Imperativo · masdar — أ ر ض",
+        "caption": "Imperativo · masdar — أرض",
         "head": [
           "categoria",
           "forma",
@@ -124627,34 +124593,34 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo 2ª m",
-            " ُرْ",
+            "رُضْ",
           ],
           [
             "imperativo 2ª f",
-            " ُرْي",
+            "رُضْي",
           ],
           [
             "imperativo 2ª pl m",
-            " ُرْوا",
+            "رُضْوا",
           ],
           [
             "masdar (nome verbal)",
-            " َرْ",
+            "رَضْ",
           ],
           [
             "particípio ativo",
-            "آ ِر",
+            "آرِض",
           ],
           [
             "particípio passivo",
-            "مُأ ُر",
+            "مُأرُض",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
         "wordClass": "verb",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%D8%A3%20%D8%B1%20%D8%B6#Arabic",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%D8%A3%D8%B1%D8%B6#Arabic",
   },
   "أ ن ت": {
     "action": null,
@@ -124662,13 +124628,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "gloss": null,
     "kindId": "verb-weak",
     "kindLabel": "Verbo (fraco/geminado — aproximado)",
-    "lemma": "أ ن ت",
+    "lemma": "أنت",
     "notes": [
       "Raiz fraca/geminada: formas reais alternam (قال/يقول، مدّ/يمدّ) — acima o esquema são.",
     ],
     "tables": [
       {
-        "caption": "Passado (الماضي) — أ ن ت",
+        "caption": "Passado (الماضي) — أنت",
         "head": [
           "",
           "1ª sg",
@@ -124686,23 +124652,23 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "ativo",
-            "أ َنْتُ",
-            "أ َنْتَ",
-            "أ َنْتِ",
-            "أ َنَ",
-            "أ َنَتْ",
-            "أ َنْنَا",
-            "أ َنْتُمْ",
-            "أ َنْتُنَّ",
-            "أ َنُوا",
-            "أ َنْنَ",
+            "أنَتْتُ",
+            "أنَتْتَ",
+            "أنَتْتِ",
+            "أنَتَ",
+            "أنَتَتْ",
+            "أنَتْنَا",
+            "أنَتْتُمْ",
+            "أنَتْتُنَّ",
+            "أنَتُوا",
+            "أنَتْنَ",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
         "wordClass": "verb",
       },
       {
-        "caption": "Presente (المضارع) — أ ن ت",
+        "caption": "Presente (المضارع) — أنت",
         "head": [
           "",
           "1ª sg",
@@ -124720,23 +124686,23 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "ativo",
-            "أَ ْنُ",
-            "تَأ ْنُ",
-            "تَأ ْنُينْ",
-            "يَأ ْنُ",
-            "تَأ ْنُ",
-            "نَأ ْنُ",
-            "تَأ ْنُونْ",
-            "تَأ ْنُنَ",
-            "يَأ ْنُونْ",
-            "يَأ ْنُنَ",
+            "أَنْتُ",
+            "تَأنْتُ",
+            "تَأنْتُينْ",
+            "يَأنْتُ",
+            "تَأنْتُ",
+            "نَأنْتُ",
+            "تَأنْتُونْ",
+            "تَأنْتُنَ",
+            "يَأنْتُونْ",
+            "يَأنْتُنَ",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
         "wordClass": "verb",
       },
       {
-        "caption": "Imperativo · masdar — أ ن ت",
+        "caption": "Imperativo · masdar — أنت",
         "head": [
           "categoria",
           "forma",
@@ -124745,34 +124711,34 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo 2ª m",
-            " ُنْ",
+            "نُتْ",
           ],
           [
             "imperativo 2ª f",
-            " ُنْي",
+            "نُتْي",
           ],
           [
             "imperativo 2ª pl m",
-            " ُنْوا",
+            "نُتْوا",
           ],
           [
             "masdar (nome verbal)",
-            " َنْ",
+            "نَتْ",
           ],
           [
             "particípio ativo",
-            "آ ِن",
+            "آنِت",
           ],
           [
             "particípio passivo",
-            "مُأ ُن",
+            "مُأنُت",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
         "wordClass": "verb",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%D8%A3%20%D9%86%20%D8%AA#Arabic",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%D8%A3%D9%86%D8%AA#Arabic",
   },
   "أبيمالك": {
     "action": null,
@@ -125562,13 +125528,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "dual (nom./obl.)",
           "plural",
         ],
-        "note": "Palavra feminina (provável) pelo final. Dual sempre -ان/-ين; plural são masculino -ون/-ين, feminino -ات.",
+        "note": "Palavra feminina; o plural é próprio dela: أمم.",
         "rows": [
           [
             "feminino",
             "أمة",
             "أمتان / أمتين",
-            "أمات",
+            "أمم",
           ],
         ],
         "section": "Substantivo (الأسماء)",
@@ -125631,13 +125597,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "gloss": null,
     "kindId": "verb-weak",
     "kindLabel": "Verbo (fraco/geminado — aproximado)",
-    "lemma": "إ ل ي",
+    "lemma": "إلي",
     "notes": [
       "Raiz fraca/geminada: formas reais alternam (قال/يقول، مدّ/يمدّ) — acima o esquema são.",
     ],
     "tables": [
       {
-        "caption": "Passado (الماضي) — إ ل ي",
+        "caption": "Passado (الماضي) — إلي",
         "head": [
           "",
           "1ª sg",
@@ -125671,7 +125637,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "verb",
       },
       {
-        "caption": "Presente (المضارع) — إ ل ي",
+        "caption": "Presente (المضارع) — إلي",
         "head": [
           "",
           "1ª sg",
@@ -125705,7 +125671,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "verb",
       },
       {
-        "caption": "Imperativo · masdar — إ ل ي",
+        "caption": "Imperativo · masdar — إلي",
         "head": [
           "categoria",
           "forma",
@@ -125741,7 +125707,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "verb",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%D8%A5%20%D9%84%20%D9%8A#Arabic",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%D8%A5%D9%84%D9%8A#Arabic",
   },
   "إبراهيم": {
     "action": null,
@@ -127398,25 +127364,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "dual (nom./obl.)",
           "plural",
         ],
-        "note": "Palavra masculina (provável) pelo final. Dual sempre -ان/-ين; plural são masculino -ون/-ين, feminino -ات.",
+        "note": "Palavra masculina; o plural é próprio dela: ليالٍ.",
         "rows": [
           [
-            "masculino (nom.)",
+            "masculino",
             "ليل",
             "ليلان / ليلين",
-            "ليلون",
-          ],
-          [
-            "masculino (obl.)",
-            "ليل",
-            "ليلان / ليلين",
-            "ليلين",
-          ],
-          [
-            "feminino",
-            "ليلة",
-            "ليلتان / ليلتين",
-            "ليلات",
+            "ليالٍ",
           ],
         ],
         "section": "Substantivo (الأسماء)",
@@ -131662,13 +131616,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "gloss": null,
     "kindId": "verb-weak",
     "kindLabel": "Verbo (fraco/geminado — aproximado)",
-    "lemma": "ق و ل",
+    "lemma": "قول",
     "notes": [
       "Raiz fraca/geminada: formas reais alternam (قال/يقول، مدّ/يمدّ) — acima o esquema são.",
     ],
     "tables": [
       {
-        "caption": "Passado (الماضي) — ق و ل",
+        "caption": "Passado (الماضي) — قول",
         "head": [
           "",
           "1ª sg",
@@ -131702,7 +131656,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "verb",
       },
       {
-        "caption": "Presente (المضارع) — ق و ل",
+        "caption": "Presente (المضارع) — قول",
         "head": [
           "",
           "1ª sg",
@@ -131736,7 +131690,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "verb",
       },
       {
-        "caption": "Imperativo · masdar — ق و ل",
+        "caption": "Imperativo · masdar — قول",
         "head": [
           "categoria",
           "forma",
@@ -131772,7 +131726,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "verb",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%D9%82%20%D9%88%20%D9%84#Arabic",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%D9%82%D9%88%D9%84#Arabic",
   },
   "قادش": {
     "action": null,
@@ -142451,21 +142405,21 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "pres. cont.",
-            "am seing",
-            "are seing",
-            "is seing",
-            "are seing",
-            "are seing",
-            "are seing",
+            "am seeing",
+            "are seeing",
+            "is seeing",
+            "are seeing",
+            "are seeing",
+            "are seeing",
           ],
           [
             "pass. cont.",
-            "was seing",
-            "were seing",
-            "was seing",
-            "were seing",
-            "were seing",
-            "were seing",
+            "was seeing",
+            "were seeing",
+            "was seeing",
+            "were seeing",
+            "were seeing",
+            "were seeing",
           ],
         ],
         "section": "Verbo",
@@ -142537,7 +142491,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "gerúndio",
-            "seing",
+            "seeing",
           ],
           [
             "particípio passado",
@@ -143261,21 +143215,21 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "pres. cont.",
-            "am seing",
-            "are seing",
-            "is seing",
-            "are seing",
-            "are seing",
-            "are seing",
+            "am seeing",
+            "are seeing",
+            "is seeing",
+            "are seeing",
+            "are seeing",
+            "are seeing",
           ],
           [
             "pass. cont.",
-            "was seing",
-            "were seing",
-            "was seing",
-            "were seing",
-            "were seing",
-            "were seing",
+            "was seeing",
+            "were seeing",
+            "was seeing",
+            "were seeing",
+            "were seeing",
+            "were seeing",
           ],
         ],
         "section": "Verbo",
@@ -143347,7 +143301,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "gerúndio",
-            "seing",
+            "seeing",
           ],
           [
             "particípio passado",
@@ -143427,21 +143381,21 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "pres. cont.",
-            "am seing",
-            "are seing",
-            "is seing",
-            "are seing",
-            "are seing",
-            "are seing",
+            "am seeing",
+            "are seeing",
+            "is seeing",
+            "are seeing",
+            "are seeing",
+            "are seeing",
           ],
           [
             "pass. cont.",
-            "was seing",
-            "were seing",
-            "was seing",
-            "were seing",
-            "were seing",
-            "were seing",
+            "was seeing",
+            "were seeing",
+            "was seeing",
+            "were seeing",
+            "were seeing",
+            "were seeing",
           ],
         ],
         "section": "Verbo",
@@ -143513,7 +143467,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "gerúndio",
-            "seing",
+            "seeing",
           ],
           [
             "particípio passado",
@@ -147261,84 +147215,28 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Vozes e afixos — firman",
+        "caption": "Vozes e afixos — berfirman",
         "head": [
           "voz",
           "forma",
         ],
-        "note": "meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.",
+        "note": "Verbo formado só com ber-: não tem voz ativa meN- nem passiva di-. -lah dá ênfase ou marca o imperativo.",
         "rows": [
-          [
-            "ativa",
-            "memfirman",
-          ],
-          [
-            "ativa + -kan",
-            "memfirmankan",
-          ],
-          [
-            "ativa + -i",
-            "memfirmani",
-          ],
-          [
-            "passiva",
-            "difirman",
-          ],
-          [
-            "passiva + -kan",
-            "difirmankan",
-          ],
-          [
-            "passiva + -i",
-            "difirmani",
-          ],
-          [
-            "acidental (ter-)",
-            "terfirman",
-          ],
           [
             "intransitiva (ber-)",
             "berfirman",
           ],
           [
-            "forma com per-",
-            "perfirman",
+            "com ênfase (-lah)",
+            "berfirmanlah",
           ],
           [
-            "causativa (memper-)",
-            "memperfirman",
+            "raiz (substantivo)",
+            "firman",
           ],
           [
-            "imperativo",
-            "firmanlah",
-          ],
-          [
-            "proclítico ku- (eu)",
-            "kufirman",
-          ],
-          [
-            "proclítico kau- (tu)",
-            "kaufirman",
-          ],
-          [
-            "ku- + -kan (eu)",
-            "kufirmankan",
-          ],
-          [
-            "kau- + -kan (tu)",
-            "kaufirmankan",
-          ],
-          [
-            "nominalização (peN-)",
-            "pemfirman",
-          ],
-          [
-            "nominalização + -an",
-            "pemfirmanan",
-          ],
-          [
-            "abstrato (ke-…-an)",
-            "kefirmanan",
+            "posse (-nya)",
+            "firmannya",
           ],
         ],
         "section": "Verbo",

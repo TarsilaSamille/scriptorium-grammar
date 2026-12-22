@@ -35,8 +35,8 @@ import POS_la from '../../tabelas/la/classes-corrigidas.json';
 import POS_ru from '../../tabelas/ru/classes-corrigidas.json';
 import { closedClassOf } from './closedClassDetect';
 import { detectProperNoun } from './properNouns';
-import { classFromTag, DETERMINER_LANGS, isClosedClass, isProperTag, type WordClassId } from './wordClasses';
-import { normalizePos } from '../dictionary/pos';
+import { classFromTag, DETERMINER_LANGS, isClosedClass, isProperTag, ORDINAL_ADJETIVO, type WordClassId } from './wordClasses';
+import { NO_ARTICLE_LANGS, normalizePos } from '../dictionary/pos';
 import type { LangTab } from './adapters';
 
 // Formas da KJV e classes fechadas que o motor resolve sem precisar de rede.
@@ -84,14 +84,12 @@ export function correctedPos(lang: string, word: string): string | undefined {
  * Só é artigo o que está na lista de artigos da língua; o resto é pronome.
  */
 function classeDoDet(lang: string, word?: string): WordClassId {
-  if (DETERMINER_LANGS.has(lang)) {
-    // 그/이/저 e semua também são pronomes: fica a classe da lista.
-    return closedClassOf(lang as LangTab, String(word ?? '').trim()) === 'pronoun' ? 'pronoun' : 'determiner';
-  }
   const w = String(word ?? '').trim();
-  if (!w) return 'article';
+  if (!w) return DETERMINER_LANGS.has(lang) && NO_ARTICLE_LANGS.has(lang) ? 'determiner' : 'article';
   const daLista = closedClassOf(lang as LangTab, w);
   if (daLista === 'article') return 'article';
+  // `mi`, `son`, `all`, 그 também são pronomes; quem decide é o verbete.
+  if (DETERMINER_LANGS.has(lang)) return daLista === 'numeral' ? 'numeral' : 'determiner';
   if (lang === 'grc') return 'adjective';
   return daLista === 'numeral' ? 'numeral' : 'pronoun';
 }
@@ -240,6 +238,7 @@ export function resolvedClass(
   const fromTag = tagToClass(lang, tag, outraForma ? forma : surface);
   if (fromTag && isClosedClass(fromTag)) return fromTag;
   const fechada = closedClassOf(tab, surface);
+  if (fechada === 'numeral' && fromTag === 'adjective' && ORDINAL_ADJETIVO.has(lang)) return fromTag;
   if (fechada && !(fromTag && (outraForma || (fechada === 'conjunction' && fromTag === 'adverb')))) return fechada;
   if (fromTag) return fromTag;
   if (lang === 'en') {

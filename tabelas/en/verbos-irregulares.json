@@ -179,5 +179,8 @@
   "overlay": ["overlaid", "overlaid"],
   "waylay": ["waylaid", "waylaid"],
   "outrun": ["outran", "outrun"],
-  "overrun": ["overran", "overrun"]
+  "overrun": ["overran", "overrun"],
+  "forswear": ["forswore", "forsworn"],
+  "foreknow": ["foreknew", "foreknown"],
+  "undergo": ["underwent", "undergone"]
 }

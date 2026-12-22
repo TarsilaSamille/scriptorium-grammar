@@ -114,8 +114,10 @@ function lemmaIn(text: string): string | undefined {
 
 function versesOf(o: Record<string, unknown>): string[] {
   const v = o.verses ?? o.verse ?? o.reference;
-  if (Array.isArray(v)) return v.map(String);
-  return v == null ? [] : [String(v)];
+  const lista = Array.isArray(v) ? v.map(String) : v ? [String(v)] : [];
+  // es/en trazem só o número do versículo; o capítulo vem em outro campo.
+  const cap = typeof o.chapter === 'string' ? o.chapter : '';
+  return lista.map((x) => (cap && /^\d+$/.test(x) ? `${cap}:${x}` : x));
 }
 
 /** Acha, em qualquer formato, os objetos que descrevem uma palavra com saída atual x esperada. */

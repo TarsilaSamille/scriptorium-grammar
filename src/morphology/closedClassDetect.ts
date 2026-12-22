@@ -31,7 +31,7 @@ import MEMBROS_JSON_ja from '../../tabelas/ja/classes-fechadas-membros.json';
 import MEMBROS_JSON_ko from '../../tabelas/ko/classes-fechadas-membros.json';
 import type { LangTab } from './adapters';
 import type { WordClassId } from './wordClasses';
-import { DETERMINER_LANGS, isClosedClass } from './wordClasses';
+import { DETERMINER_LANGS, isClosedClass, ORDINAL_ADJETIVO } from './wordClasses';
 import { canonicalSurfaceKey, hasDistinctiveMarks } from '../utils/diacriticPolicy';
 
 type Membros = Partial<Record<WordClassId, string>>;
@@ -231,6 +231,8 @@ export const closedClassFor = (
   const daLista = closedClassOf(lang, word);
   // alors, luego, οὕτως, 또한: a tabela de conjunções também ensina advérbios de ligação.
   if (daLista === 'conjunction' && fromTag === 'adverb') return null;
+  if (daLista === 'numeral' && fromTag === 'adjective' && ORDINAL_ADJETIVO.has(lang)) return null;
+  if (daLista === 'pronoun' && fromTag === 'determiner') return fromTag;
   if (daLista) {
     // Se o verbete ou o usuário escolheu explicitamente uma classe fechada e a
     // palavra também pertence a essa classe (ex.: "for" = conjunção/preposição,

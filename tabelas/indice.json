@@ -212,6 +212,7 @@
     }
   },
   "ar/imperativos-concavos": { "descricao": "Imperativo de verbo côncavo → verbo", "origem": "engines/ara.ts:HOLLOW_IMP_MAP", "tipo": { "mapa": "texto" } },
+  "ar/nomes-com-plural": { "descricao": "Gênero e plural próprio de nomes frequentes", "origem": "engines/ara.ts:NOMES_COM_PLURAL", "tipo": { "mapa": { "tupla": ["texto", "texto"] } } },
   "ar/palavras-fixas": {
     "descricao": "Palavras com análise escrita à mão (lema, classe, glosa)",
     "origem": "engines/ara.ts:AR_BILITERAL",
@@ -2485,6 +2486,8 @@
   "id/pronomes": { "descricao": "Pronomes pessoais", "origem": "engines/ind.tables.ts:PRONOUNS", "tipo": { "conjunto": "texto" } },
   "id/raizes": { "descricao": "Raízes conhecidas", "origem": "engines/ind.tables.ts:COMMON_ROOTS", "tipo": { "conjunto": "texto" } },
   "id/raizes-nao-adjetivas": { "descricao": "Raízes que não são adjetivo", "origem": "engines/ind.ts:NON_ADJECTIVE_ROOTS", "tipo": { "conjunto": "texto" } },
+  "de/verbos-nao-separaveis": { "descricao": "Verbos que começam como prefixo separável, mas não são (antworten, herrschen)", "origem": "engines/deu.ts:NAO_SEPARAVEIS", "tipo": { "conjunto": "texto" } },
+  "id/raizes-so-ber": { "descricao": "Raízes que só formam verbo com ber- (berfirman)", "origem": "engines/ind.ts:SO_BER", "tipo": { "conjunto": "texto" } },
   "id/raizes-nominais": { "descricao": "Raízes nominais", "origem": "engines/ind.ts:NOUN_ROOTS", "tipo": { "conjunto": "texto" } },
   "id/raizes-verbais": { "descricao": "Raízes verbais", "origem": "engines/ind.ts:ID_VERB_ROOTS", "tipo": { "conjunto": "texto" } },
   "id/regencia": {

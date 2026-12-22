@@ -292,6 +292,9 @@ function classFromMorpheme(t: string): WordClassId | 'proper' | null {
 export function nucleoDaTag(tag: string): string | null {
   const alt = tag.split('/')[0].trim();
   if (/^(CCONJ\+)?ADP\+PRON$/i.test(alt)) return 'ADP';
+  // O "e" prefixado (וְאֶת, وَأَيُّ) não é a classe da palavra.
+  const semE = alt.match(/^CCONJ\+(PART|DET|ADP|PRON|NUM)$/i);
+  if (semE) return semE[1].toUpperCase();
   const m = alt.match(/^(NOUN|PROPN)\+AUX$/i);
   return m ? m[1].toUpperCase() : null;
 }
@@ -352,10 +355,16 @@ export const isClosedClass = (id: WordClassId | null | undefined): boolean =>
   !!id && CLOSED_CLASS_IDS.includes(id);
 
 /**
- * Línguas sem artigo em que o determinante é classe própria da gramática local
- * (관형사, 連体詞, kata penentu). Nas demais, DET fora dos artigos é pronome.
+ * Línguas em que o DET do verbete que não é artigo sai como Determinante
+ * (관형사, kata penentu; possessivos e quantificadores em en/es/fr).
+ * Nas demais (de, it, pt…), DET fora dos artigos é pronome.
  */
-export const DETERMINER_LANGS: ReadonlySet<string> = new Set(['ko', 'ja', 'id']);
+export const DETERMINER_LANGS: ReadonlySet<string> = new Set([
+  'ko', 'ja', 'id', 'en', 'es', 'fr',
+]);
+
+/** Línguas em que o ordinal é adjetivo quando o verbete diz (es `primero`, de `dritte`). */
+export const ORDINAL_ADJETIVO: ReadonlySet<string> = new Set(['en', 'es', 'de']);
 
 /** Rótulo da classe no idioma da interface (pt/en; es cai para pt). */
 export const classLabel = (id: WordClassId, appLang: string): string =>

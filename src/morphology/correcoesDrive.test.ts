@@ -4,7 +4,8 @@ import { analyzeWithProperGate } from './adapterFactories';
 import { closedClassFor } from './closedClassDetect';
 import { lemaDaFormaFechada } from './formasFechadas';
 import { classeDoHomografo } from './homografos';
-import { tagToClass } from './resolve';
+import { resolvedClass, tagToClass } from './resolve';
+import { buildGrammarViewModel } from '../grammar/viewModel';
 import { nucleoDaTag } from './wordClasses';
 
 /** Erros das auditorias de gramática do Drive (dez/2026): [língua, lema, classe do dicionário, forma, lema esperado, classe]. */
@@ -61,10 +62,49 @@ describe('correções de gramática do Drive', () => {
 
   it('DET só é artigo quando está na lista de artigos', () => {
     for (const [l, w] of [['en', 'the'], ['pt', 'uma'], ['fr', 'la'], ['de', 'das'], ['grc', 'τὰ']]) expect(tagToClass(l, 'DET', w)).toBe('article');
-    for (const [l, w] of [['en', 'every'], ['pt', 'todo'], ['fr', 'chaque'], ['de', 'jeder'], ['it', 'ogni']]) expect(tagToClass(l, 'DET', w)).toBe('pronoun');
-    // Coreano, japonês e indonésio têm classe própria para o determinante.
-    for (const [l, w] of [['ko', '모든'], ['ko', '각'], ['ja', 'あらゆる'], ['ja', 'この'], ['id', 'setiap']]) expect(tagToClass(l, 'DET', w)).toBe('determiner');
-    for (const [l, w] of [['ko', '그'], ['id', 'semua'], ['ru', 'всякого'], ['zh', '各']]) expect(tagToClass(l, 'DET', w)).toBe('pronoun');
-    expect(tagToClass('es', 'DET', 'todos')).toBe('adjective');
+    for (const [l, w] of [['pt', 'todo'], ['de', 'jeder'], ['it', 'ogni']]) expect(tagToClass(l, 'DET', w)).toBe('pronoun');
+    for (const [l, w] of [['en', 'every'], ['fr', 'chaque'], ['fr', 'mon'], ['es', 'su'], ['es', 'todos'], ['ko', '그'], ['id', 'semua'], ['ko', '모든'], ['ko', '각'], ['ja', 'あらゆる'], ['ja', 'この'], ['id', 'setiap']]) expect(tagToClass(l, 'DET', w)).toBe('determiner');
+    for (const [l, w] of [['ru', 'всякого'], ['zh', '各']]) expect(tagToClass(l, 'DET', w)).toBe('pronoun');
+  });
+
+  it('ordinal com verbete ADJ é adjetivo em en/es/de e numeral nas outras', () => {
+    expect(resolvedClass('es', 'primero', 'ADJ')).toBe('adjective');
+    expect(resolvedClass('de', 'dritte', 'ADJ')).toBe('adjective');
+    expect(resolvedClass('la', 'tertius', 'ADJ')).toBe('numeral');
+  });
+
+  it('o "e" prefixado não é a classe da palavra (וְאֶת, وَأَيُّ)', () => {
+    expect(tagToClass('heb', 'CCONJ+PART', 'וְאַל')).toBe('particle');
+    expect(tagToClass('ar', 'CCONJ+PRON', 'وَأَيُّ')).toBe('pronoun');
+  });
+
+  it('verbos do relatório de 21/12: sem formas inventadas', () => {
+    const txt = (l: string, w: string, o = {}) => JSON.stringify(loadMorphSync(l).analyze(w, { posHint: 'verb', ...o }));
+    expect(txt('de', 'antworten')).toContain('antwortet');
+    expect(txt('de', 'antworten')).not.toContain('tworte an');
+    expect(txt('de', 'herrschen')).not.toContain('rsche her');
+    expect(txt('de', 'aufstehen')).toContain('auf');
+    expect(txt('en', 'see')).toContain('seeing');
+    expect(txt('en', 'foreknow')).toContain('foreknew');
+    expect(txt('id', 'firman')).toContain('berfirman');
+    expect(txt('id', 'firman')).not.toContain('memfirman');
+    expect(txt('heb', 'יֶהְגֶּה').length).toBeGreaterThan(900);
+  });
+
+  it('árabe: raiz separada por espaços não é o lema do nome; أرض é feminina', () => {
+    const ar = loadMorphSync('ar');
+    expect(ar.analyze('ب د أ', { posHint: 'noun', surface: 'الْبَدْءِ' })?.lemma).toBe('بَدْء');
+    expect(ar.analyze('خ ل ق', { posHint: 'verb', surface: 'فَخَلَقَ' })?.lemma).toBe('خلق');
+    expect(JSON.stringify(ar.analyze('أَرْض', { posHint: 'noun' })?.tables)).not.toContain('أرضون');
+  });
+
+  it('italiano: preposição com apóstrofo e sullo', () => {
+    for (const w of ['sullo', "nell'", 'nell’', 'dell’']) expect(resolvedClass('it', w, null as never) ?? tagToClass('it', 'ADP', w)).toBe('preposition');
+  });
+
+  it('verbo latino é citado pelo infinitivo', () => {
+    const analysis = loadMorphSync('la').analyze('ascendo', { posHint: 'verb' });
+    const vm = buildGrammarViewModel({ tab: 'la', lemma: 'ascendo', analysis, initialWordClass: 'verb', selectedPos: null, manualKlass: null, appLang: 'pt', properLabel: 'Nome próprio', trText: (x) => x });
+    expect(vm.displayLemma).toBe('ascendere');
   });
 });

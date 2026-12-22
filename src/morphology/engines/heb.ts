@@ -1460,6 +1460,13 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
       preposition: 'Preposição',
     };
     const puntLabel = PUNT_LABEL[punt.kind] ?? 'Substantivo';
+    // A forma flexionada (וַיְהִי, יֶהְגֶּה, מְרַחֶפֶת) mostra também a conjugação
+    // do verbo, e o vav que vem colado nela.
+    const doLema =
+      punt.kind === 'verb' && punt.lemma !== input
+        ? (punt.root?.length === 3 ? verbResult(punt.lemma, punt.root) : analyzeHebrewWordImpl(punt.lemma)).tables.filter((t) => /qatal|yiqtol|Pa'al|Imperativo/i.test(t.caption))
+        : [];
+    const comVav = punt.kind === 'verb' && /^ו[\u05B0-\u05BC]/.test(input);
     return {
       lemma: punt.lemma,
       kind: punt.kind,
@@ -1468,12 +1475,16 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
         table(
           `${puntLabel} — ${input}`,
           ['forma', 'lema', 'raiz'],
-          [[input, punt.lemma, punt.root ?? '—']],
+          [
+            [input, punt.lemma, punt.root ?? '—'],
+            ...(comVav ? [['clítico', 'וַ “e” (sequência da narrativa)', '—']] : []),
+          ],
           'Análise direta do verbete curado (auditoria de gramática).',
           // ERR-151: a seção aparecia em inglês ("conjunction").
           puntLabel,
         ),
         ...(ARC_DEMONSTRATIVE_FORMS.has(punt.lemma) ? [arcDemonstrativeTable()] : []),
+        ...doLema,
       ],
       notes: [
         `${input} → lema ${punt.lemma} (${punt.kind}); ${punt.gloss ?? ''}`,

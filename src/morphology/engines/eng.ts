@@ -176,6 +176,8 @@ function pastOf(base: string): string {
 
 function ingOf(base: string): string {
   if (base.endsWith('ie')) return base.slice(0, -2) + 'ying';
+  // see → seeing, hoe → hoeing, dye → dyeing, singe → singeing: o -e não cai.
+  if (/(ee|oe|ye)$/.test(base) || base === 'singe') return base + 'ing';
   if (base.endsWith('e') && base !== 'be') return base.slice(0, -1) + 'ing';
   if (shouldDoubleFinalConsonant(base)) return base + base.slice(-1) + 'ing';
   return base + 'ing';

@@ -26,5 +26,19 @@
   "sulla": ["su + la", "sobre a"],
   "sui": ["su + i", "sobre os"],
   "sugli": ["su + gli", "sobre os"],
-  "sulle": ["su + le", "sobre as"]
+  "sulle": ["su + le", "sobre as"],
+  "dell'": ["di + l'", "do; da"],
+  "dell’": ["di + l’", "do; da"],
+  "nell'": ["in + l'", "no; na"],
+  "nell’": ["in + l’", "no; na"],
+  "all'": ["a + l'", "ao; à"],
+  "all’": ["a + l’", "ao; à"],
+  "dall'": ["da + l'", "do; da; desde"],
+  "dall’": ["da + l’", "do; da; desde"],
+  "sull'": ["su + l'", "sobre o; sobre a"],
+  "sull’": ["su + l’", "sobre o; sobre a"],
+  "sullo": ["su + lo", "sobre o"],
+  "dallo": ["da + lo", "do; desde o"],
+  "col": ["con + il", "com o"],
+  "coi": ["con + i", "com os"]
 }

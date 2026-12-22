@@ -9,6 +9,7 @@
 // Fonte ao vivo: Wiktionary (sem chave).
 
 import { semProto } from '../semProto';
+import SO_BER_JSON from '../../../tabelas/id/raizes-so-ber.json';
 import ID_PUNCTUAL_JSON from '../../../tabelas/id/palavras-fixas.json';
 import INDONESIAN_KIND_LABEL_JSON from '../../../tabelas/id/rotulos.json';
 import NON_ADJECTIVE_ROOTS_JSON from '../../../tabelas/id/raizes-nao-adjetivas.json';
@@ -88,8 +89,27 @@ export function penForm(root: string): string {
 }
 
 // ---- tabelas ----
+const SO_BER: ReadonlySet<string> = new Set(SO_BER_JSON as unknown as string[]);
+
 function verbTables(root: string): MorphTable[] {
   const R = root.toLowerCase();
+  // berfirman, berdosa: a raiz só vira verbo com ber-; *memfirman não existe.
+  if (SO_BER.has(R)) {
+    return [
+      table(
+        `Vozes e afixos — ber${R}`,
+        ['voz', 'forma'],
+        [
+          ['intransitiva (ber-)', `ber${R}`],
+          ['com ênfase (-lah)', `ber${R}lah`],
+          ['raiz (substantivo)', R],
+          ['posse (-nya)', `${R}nya`],
+        ],
+        'Verbo formado só com ber-: não tem voz ativa meN- nem passiva di-. -lah dá ênfase ou marca o imperativo.',
+        SEC_VERB,
+      ),
+    ];
+  }
   const A = menForm(R);
   const P = penForm(R);
   const endsI = R.endsWith('i');

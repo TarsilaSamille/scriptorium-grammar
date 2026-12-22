@@ -1,5 +1,24 @@
 {
-  "article": ["der", "die", "das", "den", "dem", "des"],
+  "article": [
+    "der",
+    "die",
+    "das",
+    "den",
+    "dem",
+    "des",
+    "ein",
+    "eine",
+    "einen",
+    "einem",
+    "einer",
+    "eines",
+    "kein",
+    "keine",
+    "keinen",
+    "keinem",
+    "keiner",
+    "keines"
+  ],
   "pronoun": [
     "ich",
     "du",
@@ -22,7 +41,8 @@
     "demselben",
     "desselben",
     "derselben",
-    "dieselben"
+    "dieselben",
+    "denen"
   ],
   "preposition": ["in", "an", "auf", "unter", "mit", "ohne", "für", "gegen", "um", "von", "zu", "nach", "bei", "seit", "bis", "durch", "über", "zwischen"],
   "conjunction": ["und", "oder", "aber", "denn", "weil", "da", "deshalb", "also", "wenn", "während", "bis", "bevor", "obwohl", "falls", "damit", "sondern"],

@@ -1,5 +1,5 @@
 {
-  "article": ["il", "lo", "la", "i", "gli", "le", "un", "uno", "una"],
+  "article": ["il", "lo", "la", "i", "gli", "le", "un", "uno", "una", "un'", "un’", "l'", "l’"],
   "pronoun": [
     "io",
     "tu",
@@ -21,7 +21,8 @@
     "quello",
     "chi",
     "che",
-    "cui"
+    "cui",
+    "lo"
   ],
   "preposition": ["a", "di", "da", "in", "per", "con", "senza", "su", "tra", "fra", "fino", "a", "presso", "verso", "durante"],
   "conjunction": ["e", "o", "ma", "perché", "poiché", "quando", "mentre", "se", "benché", "affinché", "quindi", "allora"],
