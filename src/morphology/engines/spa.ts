@@ -126,6 +126,8 @@ const COMPOUND_ACCENT: Record<string, string> = {
 };
 
 function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec): MorphTable[] {
+  // Irregular completo (estar, ser, ir…): a tabela pronta vale para qualquer forma que caia aqui (estaba).
+  if (Object.hasOwn(FULL_IRREG, display)) return fullIrregTables(display, FULL_IRREG[display]);
   const comp = spec ? undefined : COMPOUND[display];
   if (comp) {
     const b = analyzeSpanishWordImpl(comp, undefined, false);

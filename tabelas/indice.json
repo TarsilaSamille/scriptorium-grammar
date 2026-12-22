@@ -4343,6 +4343,11 @@
     "origem": "engines/rus.ts:RU_IRREG_NOUNS",
     "tipo": { "mapa": { "campos": { "sg": { "lista": "texto" }, "pl": { "lista": "texto" }, "note": "texto", "gloss?": "texto" } } }
   },
+  "ru/substantivos-masculinos": {
+    "descricao": "Masculinos em consoante: animados, terminação tônica, tema com vogal móvel e plurais próprios",
+    "origem": "engines/rus.ts:RU_ANIMADOS",
+    "tipo": { "campos": { "animados": { "conjunto": "texto" }, "terminacaoTonica": { "conjunto": "texto" }, "temas": { "mapa": "texto" }, "plurais": { "mapa": { "lista": "texto" } } } }
+  },
   "ru/verbos-compostos": { "descricao": "Verbo prefixado -> verbo-base", "origem": "engines/rus.ts:COMPOUND", "tipo": { "mapa": "texto" } },
   "ru/verbos-irregulares": {
     "descricao": "Paradigma completo de verbos irregulares",

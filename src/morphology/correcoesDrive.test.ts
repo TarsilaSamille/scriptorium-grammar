@@ -125,4 +125,16 @@ describe('correções de gramática do Drive', () => {
     const vm = buildGrammarViewModel({ tab: 'la', lemma: 'ascendo', analysis, initialWordClass: 'verb', selectedPos: null, manualKlass: null, appLang: 'pt', properLabel: 'Nome próprio', trText: (x) => x });
     expect(vm.displayLemma).toBe('ascendere');
   });
+
+  it('QA 22/12: estaba usa a tabela de estar; Бог é animado; 名づける tem leitura', () => {
+    const txt = (l: string, lema: string, posHint: 'verb' | 'noun') => JSON.stringify(loadMorphSync(l).analyze(lema, { posHint })?.tables);
+    const es = txt('es', 'estaba', 'verb');
+    for (const f of ['estoy', 'está', 'esté']) expect(es).toContain(`"${f}"`);
+    expect(es).not.toContain('"esto"');
+    for (const [lema, ac, pl] of [['бог', 'бога', 'богов'], ['отец', 'отца', 'отцов'], ['закон', '', '']]) {
+      const linha = loadMorphSync('ru').analyze(lema, { posHint: 'noun' })?.tables[0].rows[3].slice(1);
+      expect(linha).toEqual(ac ? [ac, pl] : ['закон (inan.) / закона (anim.)', 'законы (inan.) / законов (anim.)']);
+    }
+    expect(txt('ja', '名づける', 'verb')).toContain('nazuke');
+  });
 });

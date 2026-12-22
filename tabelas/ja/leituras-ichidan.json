@@ -6,5 +6,7 @@
   "受ける": { "romaji": "ukeru", "gloss": "receber" },
   "耐える": { "romaji": "taeru", "gloss": "suportar; aguentar" },
   "慰める": { "romaji": "nagusameru", "gloss": "consolar" },
-  "受け入れる": { "romaji": "ukeireru", "gloss": "aceitar; receber; acolher" }
+  "受け入れる": { "romaji": "ukeireru", "gloss": "aceitar; receber; acolher" },
+  "名づける": { "romaji": "nazukeru", "gloss": "dar nome; chamar" },
+  "名付ける": { "romaji": "nazukeru", "gloss": "dar nome; chamar" }
 }

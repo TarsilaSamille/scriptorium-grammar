@@ -23,6 +23,7 @@ import MOTION_NOTES_JSON from '../../../tabelas/ru/verbos-movimento.json';
 import SECOND_EXC_JSON from '../../../tabelas/ru/segunda-conjugacao-excecoes.json';
 import FIRST_EXC_JSON from '../../../tabelas/ru/primeira-conjugacao-excecoes.json';
 import RU_IRREG_NOUNS_JSON from '../../../tabelas/ru/substantivos-irregulares.json';
+import RU_MASC_JSON from '../../../tabelas/ru/substantivos-masculinos.json';
 import RU_SHORT_ADJ_JSON from '../../../tabelas/ru/adjetivos-forma-curta.json';
 import { verbLemma } from '../verbLemmas';
 import { detectProperNoun } from '../properNouns';
@@ -309,6 +310,13 @@ function verbTables(display: string, inf: string): { tables: MorphTable[]; notes
   };
 }
 
+/** Masculinos em consoante: animados (acusativo = genitivo), vogal móvel (отец → отца) e plurais próprios. */
+const RU_ANIMADOS = new Set<string>(RU_MASC_JSON.animados);
+/** Tema em ц ou sibilante com terminação tônica: отцом, отцов; os demais têm -ем/-ев (старцем, старцев). */
+const RU_TONICOS = new Set<string>(RU_MASC_JSON.terminacaoTonica);
+const RU_TEMAS: Record<string, string> = semProto(RU_MASC_JSON.temas) as unknown as Record<string, string>;
+const RU_PLURAIS: Record<string, string[]> = semProto(RU_MASC_JSON.plurais) as unknown as Record<string, string[]>;
+
 function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gender: string } {
   const low = word.toLowerCase();
   const tables: MorphTable[] = [];
@@ -404,20 +412,30 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gend
     notes.push('-ь pode ser masculino (день) ou feminino (ночь) — ver dicionário.');
   } else {
     gender = 'masculino, 2ª declinação';
-    const st = word;
+    const st = RU_TEMAS[low] ?? word;
+    const animado = RU_ANIMADOS.has(low) || low === 'друг';
+    const conhecido = animado || Object.hasOwn(RU_TEMAS, low) || Object.hasOwn(RU_PLURAIS, low);
+    // Após ц o plural é -ы (отцы); genitivo plural -ей após sibilante (мужей).
+    const nomPl = st + (/ц$/.test(st) ? 'ы' : yi(st));
+    const atono = /[цжчшщ]$/.test(st) && !RU_TONICOS.has(low);
+    const genPl = st + (/[жчшщ]$/.test(st) ? 'ей' : atono ? 'ев' : 'ов');
+    const pl = RU_PLURAIS[low] ?? [nomPl, genPl, `${st}ам`, animado ? genPl : nomPl, `${st}ами`, `${st}ах`];
+    const acSg = animado ? `${st}а` : conhecido ? word : `${word} (inan.) / ${st}а (anim.)`;
     tables.push(
       table(
         `Substantivo masc. — ${word}`,
         ['caso', 'singular', 'plural'],
         [
-          [CASES[0], word, st + yi(st)],
-          [CASES[1], st + 'а', st + 'ов'],
-          [CASES[2], st + 'у', st + 'ам'],
-          [CASES[3], `${word} (inan.)`, st + yi(st)],
-          [CASES[4], st + 'ом', st + 'ами'],
-          [CASES[5], st + 'е', st + 'ах'],
+          [CASES[0], word, pl[0]],
+          [CASES[1], `${st}а`, pl[1]],
+          [CASES[2], `${st}у`, pl[2]],
+          [CASES[3], acSg, conhecido ? pl[3] : `${pl[0]} (inan.) / ${pl[1]} (anim.)`],
+          [CASES[4], st + (atono ? 'ем' : 'ом'), pl[4]],
+          [CASES[5], `${st}е`, pl[5]],
         ],
-        'Acusativo = nominativo (inanimado) ou genitivo (animado).',
+        animado
+          ? 'Substantivo animado: o acusativo é igual ao genitivo.'
+          : 'Acusativo = nominativo (inanimado) ou genitivo (animado).',
         SEC_NOUN,
       ),
     );

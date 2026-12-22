@@ -106,7 +106,8 @@ function irregularSurface(): Record<string, string> {
   if (!irregSurfaceCache || irregSurfaceCache.version !== version) {
     const map: Record<string, string> = semProto({ ...IRREG_SURFACE_BASE });
     for (const [surface, root] of Object.entries(verbLemma('en') ?? {})) {
-      if (IRREG[root] && !map[surface]) map[surface] = root;
+      // be tem tabela própria (am/art/is…), montada mais adiante: não é um irregular comum.
+      if (root !== 'be' && IRREG[root] && !map[surface]) map[surface] = root;
     }
     irregSurfaceCache = { version, map };
   }
