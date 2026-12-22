@@ -55,6 +55,7 @@ interface GrammarResolveInput {
   selectedPosTag?: string | null;
   initialLemma?: string;
   initialForm?: string;
+  dictLemma?: string;
   initialWordClass?: string | null;
   initialProper?: boolean;
   manualWordClass?: string | null;
@@ -99,6 +100,7 @@ function resolveGrammar(inputJson: string): string {
     lemma: input.query,
     initialLemma: input.initialLemma,
     initialForm: input.initialForm,
+    dictLemma: input.dictLemma,
     analysis,
     initialWordClass: (input.initialWordClass ?? null) as WordClassId | null,
     initialProper,

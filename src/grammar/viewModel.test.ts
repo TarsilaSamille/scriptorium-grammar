@@ -205,3 +205,37 @@ describe('buildGrammarViewModel', () => {
     expect(vmGrc.rawTables[0]?.rows.flat()).toContain('οὐδέν');
   });
 });
+
+describe('lema do verbete hebraico e classe corrigida', () => {
+  const abrir = async (tab: 'heb' | 'ru', forma: string, dictLemma?: string) => {
+    const adapter = await loadMorph(tab);
+    return buildGrammarViewModel({
+      tab,
+      lemma: forma,
+      initialLemma: forma,
+      initialForm: forma,
+      dictLemma,
+      analysis: adapter.analyze(forma, { surface: forma }),
+      selectedPos: null,
+      manualKlass: null,
+      appLang: 'pt',
+      properLabel: 'Nome próprio',
+      trText: identityTr,
+    });
+  };
+
+  it('mostra o lema com vogais do verbete, não a palavra do texto', async () => {
+    expect((await abrir('heb', 'וְעַל', 'עַל')).displayLemma).toBe('עַל');
+    expect((await abrir('heb', 'פָּנָיַ', 'פָּנִים')).displayLemma).toBe('פָּנִים');
+  });
+
+  it('ignora raiz sem vogais ou composta', async () => {
+    const semVerbete = (await abrir('heb', 'וְעַל')).displayLemma;
+    expect((await abrir('heb', 'וְעַל', 'על')).displayLemma).toBe(semVerbete);
+    expect((await abrir('heb', 'וְעַל', 'עַל; אֶל')).displayLemma).toBe(semVerbete);
+  });
+
+  it('a correção de classe vale mais que a lista fechada (ru да)', async () => {
+    expect((await abrir('ru', 'да')).activeClass).toBe('particle');
+  });
+});

@@ -31,6 +31,8 @@ export interface GrammarViewModelInput {
   lemma: string;
   initialLemma?: string;
   initialForm?: string;
+  /** Lema do verbete do dicionário; no hebraico é ele que vai no título. */
+  dictLemma?: string;
   analysis: NormAnalysis | null;
   initialWordClass?: WordClassId | null;
   initialProper?: boolean;
@@ -105,6 +107,17 @@ function lemaFechado(tab: LangTab, lemma: string, forma?: string, doMotor?: stri
   if (daLista) return daLista;
   const semMarcas = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   return doMotor && semMarcas(doMotor) === semMarcas(lemma) ? doMotor : lemma;
+}
+
+/**
+ * O leitor hebraico manda a palavra como está no texto (וְעַל, פָּנָיַ), e o motor
+ * não separa todo prefixo e sufixo. O verbete já traz o lema com vogais (עַל, פָּנִים).
+ * Raiz sem vogais ou com mais de uma palavra não serve de título.
+ */
+function lemaHebraicoDoVerbete(tab: LangTab, dictLemma?: string): string | undefined {
+  const lema = dictLemma?.trim();
+  if (tab !== 'heb' || !lema || !/[\u05B0-\u05BC\u05C7]/.test(lema)) return undefined;
+  return /^[\u0591-\u05F4]+$/.test(lema) ? lema : undefined;
 }
 
 function tableMatchesClass(t: FlatTable, klass: WordClassId): boolean {
@@ -210,7 +223,9 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
     activeClass = 'verb';
   } else {
     const homografo = classeDoHomografo(tab, input.initialForm || lemma);
-    const closed = homografo ?? closedClassFor(tab, lemma, initialWordClass ?? undefined, input.initialForm);
+    // Correção de classe explícita (ru `да`: partícula) vale mais que a lista fechada.
+    const daCorrecao = corrigida && isClosedClass(initialWordClass) ? initialWordClass : null;
+    const closed = homografo ?? daCorrecao ?? closedClassFor(tab, lemma, initialWordClass ?? undefined, input.initialForm);
     if (closed) {
       activeClass = closed;
     } else {
@@ -294,9 +309,10 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
   const displayLemma =
     analysis?.kindId === 'proper' || activeClass === 'proper'
       ? initialLemma || analysis?.lemma || lemma
-      : isClosed
+      : lemaHebraicoDoVerbete(tab, input.dictLemma) ??
+        (isClosed
         ? lemaFechado(tab, lemma, input.initialForm, analysis?.lemma)
-        : analysis?.lemma;
+        : analysis?.lemma);
 
   // 5. Notas coerentes (nunca contraditórias com a classe resolvida nem citando
   // leituras removidas pelo filtro)

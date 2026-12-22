@@ -26,5 +26,7 @@
   "を": { "lemma": "を", "kind": "particle", "gloss": "objeto direto; a; o" },
   "に": { "lemma": "に", "kind": "particle", "gloss": "em; no; na; para; a" },
   "正い": { "lemma": "正しい", "kind": "adjective-i", "gloss": "certo; correto" },
-  "良し": { "lemma": "良い", "kind": "adjective-i", "gloss": "bom" }
+  "良し": { "lemma": "良い", "kind": "adjective-i", "gloss": "bom" },
+  "しかり": { "lemma": "しかり", "kind": "particle", "gloss": "sim; assim é" },
+  "おいて": { "lemma": "おいて", "kind": "particle", "gloss": "em; no (lugar, tempo ou assunto)" }
 }
