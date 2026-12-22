@@ -48,7 +48,7 @@ export function impedimento(): string | null {
   for (const p of ['scriptorium', 'scriptorium-mobile']) {
     if (!fs.existsSync(path.join(pastaPai(), p, '.git'))) return `não achei a pasta ${path.join(pastaPai(), p)}`;
   }
-  if (!tenta(() => exec('gh', ['auth', 'status'], RAIZ))) return 'o comando gh não está conectado ao GitHub (rode: gh auth login)';
+  if (tenta(() => exec('gh', ['auth', 'status'], RAIZ)) === null) return 'o comando gh não está conectado ao GitHub (rode: gh auth login)';
   const fora = git(RAIZ, 'status', '--porcelain', '--', 'src', 'scripts', 'bun.lock');
   if (fora) return `há código da gramática sem commit, e ele entraria no motor sem revisão:\n${fora}`;
   git(RAIZ, 'fetch', '-q', '--tags', 'origin', 'main');
