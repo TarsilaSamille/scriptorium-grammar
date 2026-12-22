@@ -361,7 +361,9 @@ export const ADAPTER_FACTORIES = {
     return {
       analyze: (lemma, stemOrOpts) => {
         const opts = toAnalyzeOpts(stemOrOpts);
-        const a = m.analyzeGermanWord(lemma, { posHint: opts.posHint });
+        // Verbo com maiúscula é só início de frase (Ziehet, Ef 6:11).
+        const palavra = opts.posHint === 'verb' ? lemma.toLowerCase() : lemma;
+        const a = m.analyzeGermanWord(palavra, { posHint: opts.posHint });
         if (!a) return null;
         const g = (a as { gloss?: string }).gloss ?? null;
         return norm(

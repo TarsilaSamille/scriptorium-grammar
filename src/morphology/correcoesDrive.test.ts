@@ -17,6 +17,7 @@ const CASOS: Array<[string, string, string, string, string, string]> = [
   ['fr', 'étendue', 'noun', 'étendue', 'étendue', 'noun'],
   ['es', 'constructor', 'noun', 'constructor', 'constructor', 'noun'],
   ['de', 'offenbaren', 'verb', 'offenbart', 'offenbaren', 'verb'],
+  ['de', 'Ziehet', 'verb', 'Ziehet', 'ziehen', 'verb'],
   ['de', 'finster', 'adjective', 'finster', 'finster', 'adjective'],
   ['ru', 'речь', 'noun', 'речь', 'речь', 'noun'],
   ['ru', 'спастись', 'verb', 'спастись', 'спастись', 'verb'],
