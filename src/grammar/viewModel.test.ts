@@ -229,6 +229,10 @@ describe('lema do verbete hebraico e classe corrigida', () => {
     expect((await abrir('heb', 'פָּנָיַ', 'פָּנִים')).displayLemma).toBe('פָּנִים');
   });
 
+  it('raiz sem vogais: usa a base com vogais achada pelo motor', async () => {
+    expect((await abrir('heb', 'הָאֹור', 'אור')).displayLemma).toBe('אוֹר');
+  });
+
   it('ignora raiz sem vogais ou composta', async () => {
     const semVerbete = (await abrir('heb', 'וְעַל')).displayLemma;
     expect((await abrir('heb', 'וְעַל', 'על')).displayLemma).toBe(semVerbete);

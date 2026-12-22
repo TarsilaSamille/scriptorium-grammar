@@ -112,12 +112,20 @@ function lemaFechado(tab: LangTab, lemma: string, forma?: string, doMotor?: stri
 /**
  * O leitor hebraico manda a palavra como está no texto (וְעַל, פָּנָיַ), e o motor
  * não separa todo prefixo e sufixo. O verbete já traz o lema com vogais (עַל, פָּנִים).
- * Raiz sem vogais ou com mais de uma palavra não serve de título.
+ * Se a raiz do verbete vier sem vogais (אור), serve a base que o motor achou (אוֹר),
+ * desde que as consoantes sejam as mesmas. Raiz com mais de uma palavra não serve.
  */
-function lemaHebraicoDoVerbete(tab: LangTab, dictLemma?: string): string | undefined {
+function lemaHebraicoDoVerbete(
+  tab: LangTab,
+  dictLemma: string | undefined,
+  analysis: NormAnalysis | null,
+): string | undefined {
   const lema = dictLemma?.trim();
-  if (tab !== 'heb' || !lema || !/[\u05B0-\u05BC\u05C7]/.test(lema)) return undefined;
-  return /^[\u0591-\u05F4]+$/.test(lema) ? lema : undefined;
+  if (tab !== 'heb' || !lema || !/^[\u0591-\u05F4]+$/.test(lema)) return undefined;
+  if (/[\u05B0-\u05BC\u05C7]/.test(lema)) return lema;
+  const consoantes = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '');
+  const base = analysis?.tables.flatMap((t) => t.rows).find((r) => r[0] === 'base')?.[1];
+  return base && consoantes(base) === consoantes(lema) ? base : undefined;
 }
 
 function tableMatchesClass(t: FlatTable, klass: WordClassId): boolean {
@@ -309,7 +317,7 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
   const displayLemma =
     analysis?.kindId === 'proper' || activeClass === 'proper'
       ? initialLemma || analysis?.lemma || lemma
-      : lemaHebraicoDoVerbete(tab, input.dictLemma) ??
+      : lemaHebraicoDoVerbete(tab, input.dictLemma, analysis) ??
         (isClosed
         ? lemaFechado(tab, lemma, input.initialForm, analysis?.lemma)
         : analysis?.lemma);
