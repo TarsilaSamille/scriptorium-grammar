@@ -19,3 +19,16 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 ## glosas-prioritarias
 
 - `aimiez`: "vous aimiez" é o imperfeito de aimer (2ª pl), não o substantivo homógrafo nem a forma isolada do dicionário.
+
+## palavras-fixas
+
+- Substantivos comuns que caíam como verbo.
+- Determinantes possessivos / adjetivos.
+- Verbos (subjuntivo, futuro, particípio).
+- Contrações e elisões.
+- Advérbio de negação.
+
+## formas-verbais-extra
+
+- "je suis" em Romanos 8 é o auxiliar être, não a 1ª sg de suivre. O
+- verbete do dicionário tem root "être; suivre" e a glosa "am; follow".

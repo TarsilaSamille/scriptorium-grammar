@@ -8,6 +8,11 @@
 // Fonte de referência/enriquecimento ao vivo: Wiktionary (sem chave).
 // Mesma interface MorphTable[] do módulo grego (grc.ts).
 
+import { semProto } from '../semProto';
+import HEB_PUNCTUAL_JSON from '../../../tabelas/heb/palavras-fixas.json';
+import HEB_SURFACE_TO_LEMMA_JSON from '../../../tabelas/heb/formas-nominais.json';
+import HEB_SURFACE_CLITICS_JSON from '../../../tabelas/heb/formas-com-prefixo.json';
+import CORE_HEB_VERBS_JSON from '../../../tabelas/heb/verbos-basicos.json';
 import HEB_KIND_LABEL_JSON from '../../../tabelas/heb/rotulos.json';
 import ROOT_GLOSS_JSON from '../../../tabelas/heb/raizes.json';
 import ARC_DEMONSTRATIVE_FORMS_JSON from '../../../tabelas/heb/aramaico-demonstrativos.json';
@@ -35,7 +40,7 @@ export interface HebrewAnalysis {
 
 export const wiktionaryUrlHeb = (lemma: string): string => wiktionaryUrl(lemma, 'Hebrew');
 
-export const HEB_KIND_LABEL: Record<HebrewKind, string> = HEB_KIND_LABEL_JSON as unknown as Record<HebrewKind, string>;
+export const HEB_KIND_LABEL: Record<HebrewKind, string> = semProto(HEB_KIND_LABEL_JSON) as unknown as Record<HebrewKind, string>;
 
 import {
   stripProclitics as stripHebClitics,
@@ -54,7 +59,7 @@ import { wiktionaryUrl } from '../wiktionaryUrl';
 export type { MorphTable } from '../morph-common';
 
 // Glossário PT de raízes VERBAIS frequentes no texto bíblico.
-const ROOT_GLOSS: Record<string, string> = ROOT_GLOSS_JSON as unknown as Record<string, string>;
+const ROOT_GLOSS: Record<string, string> = semProto(ROOT_GLOSS_JSON) as unknown as Record<string, string>;
 
 const HEB_LETTERS = 'אבגדהוזחטיכךלמםנןסעפףצץקרשתךףןםץ';
 const NIQQUD = /[ְֱֲֳִֵֶַָֹֺֻּֽֿׁׂ]/g;
@@ -593,7 +598,7 @@ const WAYY_PREFIX: Record<string, [string, string, string, string]> = {
 // Wayyiqtol irregular dos dois verbos mais frequentes da narrativa (QA 19/12/2026):
 // וַיְהִי (היה, ~750× no AT) e וַיֵּלֶךְ (הלך). O gerador regular produzia
 // formas truncadas (וַיִּהְיֶ, וַתִּהְיִֶי) e a de verbo forte (וַיִּהְלֹךְ).
-const WAYY_IRREGULAR: Record<string, string[]> = WAYY_IRREGULAR_JSON as unknown as Record<string, string[]>;
+const WAYY_IRREGULAR: Record<string, string[]> = semProto(WAYY_IRREGULAR_JSON) as unknown as Record<string, string[]>;
 
 function wayyiqtolRow(b: string, r3: R3): string[] {
   const key = r3.join('').replace(/ך/g, 'כ').replace(/כ$/, 'ך');
@@ -1039,9 +1044,9 @@ export function fixHebrewFinalLetters(text: string): string {
  * perdem o yod no futuro, no imperativo e no infinitivo construto
  * (יֵשֵׁב, שֵׁב, לָשֶׁבֶת). O gerador regular dava יִיְשֹׁב.
  */
-const PE_WAW: Record<string, { fut: string[]; imp: string[]; inf: [string, string] }> = PE_WAW_JSON as unknown as Record<string, { fut: string[]; imp: string[]; inf: [string, string] }>;
+const PE_WAW: Record<string, { fut: string[]; imp: string[]; inf: [string, string] }> = semProto(PE_WAW_JSON) as unknown as Record<string, { fut: string[]; imp: string[]; inf: [string, string] }>;
 
-const PE_WAW_WAYY: Record<string, string[]> = PE_WAW_WAYY_JSON as unknown as Record<string, string[]>;
+const PE_WAW_WAYY: Record<string, string[]> = semProto(PE_WAW_WAYY_JSON) as unknown as Record<string, string[]>;
 
 /**
  * Tabelas de verbo פ״י: Pa'al dos pe-waw (acima), Nif'al com ו no lugar do
@@ -1412,71 +1417,11 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
 
   // HEB-SYS-01/02/03/04/05/06/07 — casos pontuais de regressão (auditoria).
   // Resolvidos diretamente antes das heurísticas gerais.
-  const HEB_PUNCTUAL: Record<string, { lemma: string; kind: HebrewKind; gloss?: string; root?: string }> = {
-    // Verbos (wayyiqtol, qatal, particípios, infinitivos).
-    יְנַקֶּה: { lemma: 'נָקָה', kind: 'verb', gloss: 'limpar; purificar', root: 'נקה' },
-    לְהַבְדִּיל: { lemma: 'הִבְדִּיל', kind: 'verb', gloss: 'separar; distinguir', root: 'בדל' },
-    // QA1219-A7: Sl 1:2 e 1:5.
-    יֶהְגֶּה: { lemma: 'הָגָה', kind: 'verb', gloss: 'medita; murmura (yiqtol 3ª ms de הגה)', root: 'הגה' },
-    חַטָּאִים: { lemma: 'חַטָּא', kind: 'noun', gloss: 'pecadores (plural de חַטָּא)', root: 'חטא' },
-    מְרַחֶפֶת: { lemma: 'רָחַף', kind: 'verb', gloss: 'pairar; pairar sobre', root: 'רחף' },
-    יוּבָל: { lemma: 'יוּבָל', kind: 'verb', gloss: 'ser levado; ser conduzido', root: 'בלל' },
-    // Substantivos / nomes próprios.
-    אֵל: { lemma: 'אֵל', kind: 'noun', gloss: 'Deus; deus; poderoso', root: 'אל' },
-    אַל: { lemma: 'אַל', kind: 'adverb', gloss: 'não; não faça', root: 'אל' },
-    שָׁם: { lemma: 'שָׁם', kind: 'adverb', gloss: 'ali; lá', root: 'שם' },
-    שֵׁם: { lemma: 'שֵׁם', kind: 'noun', gloss: 'nome; fama; Sem', root: 'שם' },
-    מִישָׁאֵל: { lemma: 'מִישָׁאֵל', kind: 'proper', gloss: 'Misael', root: 'שאל' },
-    // Partículas / cards específicos.
-    אֵת: { lemma: 'אֵת', kind: 'noun', gloss: 'marcador de objeto direto; com', root: 'את' },
-    כָּל: { lemma: 'כָּל', kind: 'noun', gloss: 'todo; toda; todos', root: 'כל' },
-    הִנֵּה: { lemma: 'הִנֵּה', kind: 'adverb', gloss: 'eis; eis que', root: 'הן' },
-    מֵי: { lemma: 'מַיִם', kind: 'noun', gloss: 'águas', root: 'מים' },
-    // Adjetivos.
-    הַגְּדֹלִים: { lemma: 'גָּדוֹל', kind: 'adjective', gloss: 'grande; grande', root: 'גדל' },
-    שֵׁנִי: { lemma: 'שֵׁנִי', kind: 'adjective', gloss: 'segundo', root: 'שני' },
-    // Substantivos.
-    צַלְמָוֶת: { lemma: 'צַלְמָוֶת', kind: 'noun', gloss: 'sombra da morte; escuridão', root: 'צלמות' },
-    תְּבוּאָתָהּ: { lemma: 'תְּבוּאָה', kind: 'noun', gloss: 'produção; colheita; fruto', root: 'בוא' },
-    // ERR-126/GRAM-76/ERR-134 (QA): nome divino, pronome e formas com sufixo/wayyiqtol.
-    יְהוָה: { lemma: 'יְהוָה', kind: 'proper', gloss: 'YHWH; o SENHOR (nome divino)', root: 'הוה' },
-    יְהוִה: { lemma: 'יְהוָה', kind: 'proper', gloss: 'YHWH; o SENHOR (nome divino)', root: 'הוה' },
-    אָנֹכִי: { lemma: 'אָנֹכִי', kind: 'pronoun', gloss: 'eu', root: 'אנכי' },
-    אֲנִי: { lemma: 'אֲנִי', kind: 'pronoun', gloss: 'eu', root: 'אני' },
-    שְׁמוֹ: { lemma: 'שֵׁם', kind: 'noun', gloss: 'o nome dele (שֵׁם + sufixo 3ª ms -וֹ)', root: 'שם' },
-    שְׁמִי: { lemma: 'שֵׁם', kind: 'noun', gloss: 'o meu nome (שֵׁם + sufixo 1ª sg -ִי)', root: 'שם' },
-    שְׁמֶךָ: { lemma: 'שֵׁם', kind: 'noun', gloss: 'o teu nome (שֵׁם + sufixo 2ª ms)', root: 'שם' },
-    וַיַּעַשׂ: { lemma: 'עָשָׂה', kind: 'verb', gloss: 'e fez (וַ + yiqtol apocopado de עשה)', root: 'עשה' },
-    יַּעַשׂ: { lemma: 'עָשָׂה', kind: 'verb', gloss: 'fez (yiqtol apocopado de עשה)', root: 'עשה' },
-    וַיְהִי: { lemma: 'הָיָה', kind: 'verb', gloss: 'e foi; e aconteceu (וַ + yiqtol apocopado de היה)', root: 'היה' },
-    // Conjunção aramaica.
-    דִּי: { lemma: 'דִּי', kind: 'conjunction', gloss: 'que; o qual; de', root: 'די' },
-    // ERR-151: demonstrativos aramaicos (Daniel, Esdras), não pronome pessoal.
-    דְּנָה: { lemma: 'דְּנָה', kind: 'pronoun', gloss: 'este; isto (aramaico)', root: 'דנה' },
-    דָּא: { lemma: 'דָּא', kind: 'pronoun', gloss: 'esta (aramaico)', root: 'דא' },
-    אִלֵּין: { lemma: 'אִלֵּין', kind: 'pronoun', gloss: 'estes; estas (aramaico)', root: 'אלין' },
-    דֵּךְ: { lemma: 'דֵּךְ', kind: 'pronoun', gloss: 'aquele; aquela (aramaico)', root: 'דך' },
-    דִּכֵּן: { lemma: 'דִּכֵּן', kind: 'pronoun', gloss: 'aquele (aramaico)', root: 'דכן' },
-  };
+  const HEB_PUNCTUAL: Record<string, { lemma: string; kind: HebrewKind; gloss?: string; root?: string }> = semProto(HEB_PUNCTUAL_JSON) as unknown as Record<string, { lemma: string; kind: HebrewKind; gloss?: string; root?: string }>;
   // QA1219-A7 (Sl 1, Gn 1:2): formas flexionadas que ficavam como lema de si
   // mesmas. Redireciona ao lema e mantém o paradigma dele.
-  const HEB_SURFACE_TO_LEMMA: Record<string, [string, string]> = {
-    'רְשָׁעִים': ['רָשָׁע', 'plural (-ִים)'],
-    'תּוֹרַת': ['תּוֹרָה', 'estado construto (“a lei de”)'],
-    'בְּתוֹרַת': ['תּוֹרָה', 'בְּ “em” + estado construto (“na lei de”)'],
-    'וּבְתוֹרָתוֹ': ['תּוֹרָה', 'וּ “e” + בְּ “em” + sufixo 3ª ms -וֹ (“e na lei dele”)'],
-    'בַּעֲצַת': ['עֵצָה', 'בְּ “em” + estado construto (“no conselho de”)'],
-    'פְּנֵי': ['פָּנִים', 'estado construto (“a face de”)'],
-    'חֶפְצוֹ': ['חֵפֶץ', 'sufixo 3ª ms -וֹ (“o prazer dele”)'],
-    'תֹהוּ': ['תֹּהוּ', 'sem dagesh após palavra terminada em vogal'],
-    'וָבֹהוּ': ['בֹּהוּ', 'וָ “e” + בֹהוּ (“e vazia”)'],
-  };
-  const HEB_SURFACE_CLITICS: Record<string, string> = {
-    'בְּתוֹרַת': 'בְּ “em”',
-    'וּבְתוֹרָתוֹ': 'וּ “e” + בְּ “em”',
-    'בַּעֲצַת': 'בַּ “em” (בְּ antes de ֲ)',
-    'וָבֹהוּ': 'וָ “e”',
-  };
+  const HEB_SURFACE_TO_LEMMA: Record<string, [string, string]> = semProto(HEB_SURFACE_TO_LEMMA_JSON) as unknown as Record<string, [string, string]>;
+  const HEB_SURFACE_CLITICS: Record<string, string> = semProto(HEB_SURFACE_CLITICS_JSON) as unknown as Record<string, string>;
   const pointedIn = input.normalize('NFC').replace(/[\u0591-\u05AF\u05BD\u05C0\u05C3\u05C6]/g, '');
   const redir = HEB_SURFACE_TO_LEMMA[pointedIn];
   if (redir && redir[0] !== pointedIn) {
@@ -1801,7 +1746,7 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
   const verbRootHit =
     VERB_SET.has(bare) || VERB_SET.has(bare.slice(-3)) || VERB_SET.has(bare.slice(0, 3));
   // Raízes verbais bíblicas nucleares (הלך, נתן, בוא) não devem ser sequestradas por substantivo homógrafo raro.
-  const CORE_HEB_VERBS = new Set(['הלך', 'נתן', 'בוא', 'קום', 'נפל']);
+  const CORE_HEB_VERBS = new Set<string>(CORE_HEB_VERBS_JSON);
   if (lookupNoun(bare) && !verbal && !CORE_HEB_VERBS.has(bare)) return withChain(nounWithDual(input, effInput, bare));
   if (!verbal && (DUAL_NOUN_FIRST.has(bare) || DUAL_NOUN_FIRST.has(bare.slice(-3))))
     return withChain(nounWithDual(input, effInput, bare));

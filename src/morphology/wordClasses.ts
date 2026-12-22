@@ -22,7 +22,8 @@ export type WordClassId =
   | 'preposition'
   | 'conjunction'
   | 'numeral'
-  | 'particle';
+  | 'particle'
+  | 'interjection';
 
 /** Grupo da lista em que a classe aparece: classes abertas e fechadas. */
 export type ClassGroup = 'aberta' | 'fechada';
@@ -148,6 +149,17 @@ export const WORD_CLASSES: WordClassDef[] = [
       es: 'Pocos miembros fijos: se une al verbo o al sustantivo y marca aspecto, caso o la actitud del hablante (的, 了, 著, 過, 嗎).',
     },
   },
+  {
+    id: 'interjection',
+    group: 'fechada',
+    groupLabel: { pt: 'Classes Fechadas', en: 'Closed Classes', es: 'Clases Cerradas' },
+    label: { pt: 'Interjeição', en: 'Interjection', es: 'Interjección' },
+    criterion: {
+      pt: 'Palavra solta, que não muda de forma: exprime um chamado, uma resposta ou uma emoção (amém, eis, sim).',
+      en: 'A standalone word that never changes form: it voices a call, an answer or an emotion (amen, behold, yes).',
+      es: 'Palabra suelta que no cambia de forma: expresa una llamada, una respuesta o una emoción (amén, he aquí, sí).',
+    },
+  },
 ];
 
 export const classById = (id: WordClassId, lang?: string): WordClassDef => {
@@ -236,6 +248,7 @@ const TAG_CLASSES: [RegExp, WordClassId][] = [
   [/pronoun|pronom|\bpron\b|\bpron\./i, 'pronoun'],
   [/preposition|preposi|\bprep\b|\bprep\.|\badp\b/i, 'preposition'],
   [/particle|part[ií]cul|\bpart\.|\bpart\b/i, 'particle'],
+  [/interje|\bintj\b|\binterj\b|kata seru|^感動詞$/i, 'interjection'],
   [/conjunction|conjun[cç][aã]o|\bconj\b|\bconj\./i, 'conjunction'],
   [/numeral|\bnum\b|\bnum\./i, 'numeral'],
   [/adverb|adv[eé]?rbi|\badv\b|\badv\./i, 'adverb'],
@@ -247,7 +260,7 @@ const TAG_CLASSES: [RegExp, WordClassId][] = [
 /** Ordem das classes na escolha do núcleo de uma tag composta (ERR-73). */
 const CLASS_RANK: (WordClassId | 'proper')[] = [
   'verb', 'noun', 'proper', 'adjective', 'adverb', 'pronoun',
-  'numeral', 'preposition', 'conjunction', 'article', 'particle',
+  'numeral', 'preposition', 'conjunction', 'article', 'particle', 'interjection',
 ];
 
 /** Classe de um único morfema da tag (já sem `+` nem `/`). */
@@ -262,6 +275,14 @@ function classFromMorpheme(t: string): WordClassId | 'proper' | null {
   return null;
 }
 
+/** Tags compostas em que a parte de maior prioridade não é o núcleo da palavra. */
+export function nucleoDaTag(tag: string): string | null {
+  const alt = tag.split('/')[0].trim();
+  if (/^(CCONJ\+)?ADP\+PRON$/i.test(alt)) return 'ADP';
+  const m = alt.match(/^(NOUN|PROPN)\+AUX$/i);
+  return m ? m[1].toUpperCase() : null;
+}
+
 /**
  * Dica lexical para o analisador a partir de uma tag UD composta.
  *
@@ -273,6 +294,9 @@ function classFromMorpheme(t: string): WordClassId | 'proper' | null {
 export function posHintFromTag(tag: string | null | undefined): WordClassId | 'proper' | null {
   const t = String(tag ?? '').trim();
   if (!t) return null;
+  // Preposição com sufixo (לוֹ, لَهُ) é preposição; nome + cópula coreana (빛이라) é nome.
+  const nucleo = nucleoDaTag(t);
+  if (nucleo) return classFromMorpheme(nucleo);
   const morphemes = t
     .split(/[+/]/)
     .map((m) => m.trim())

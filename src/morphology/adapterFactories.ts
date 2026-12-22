@@ -43,6 +43,89 @@ export interface MorphAdapter {
   analyze: (lemma: string, stemOrOpts?: string | MorphAnalyzeOptions) => NormAnalysis | null;
   /** Lemas irregulares para uma forma (índice do motor + clíticos). */
   lemmaOfForm?: (form: string) => string[];
+  /** Tabelas de nome/adjetivo, para a palavra que o motor leria como verbo. */
+  nominalTables?: { noun: (w: string) => FlatTable[]; adjective: (w: string) => FlatTable[] };
+}
+
+const verbosConhecidos = new Map<string, { versao: number; lemas: Set<string> }>();
+
+/** O dicionário usa esta palavra como lema de algum verbo? null = mapa não instalado. */
+function ehVerboDoDicionario(lang: string, lemma: string): boolean | null {
+  const mapa = verbLemma(lang);
+  if (!mapa) return null;
+  let c = verbosConhecidos.get(lang);
+  if (!c || c.versao !== verbLemmaVersion()) {
+    c = { versao: verbLemmaVersion(), lemas: new Set(Object.values(mapa).map((l) => l.toLowerCase())) };
+    verbosConhecidos.set(lang, c);
+  }
+  return c.lemas.has(lemma.toLowerCase());
+}
+
+/**
+ * A forma do texto é a própria palavra do verbete (œuvres/œuvre), e não um
+ * derivado de um verbo (parleur/parler)?
+ */
+function mesmaPalavra(lang: string, surface: string | undefined, lemma: string): boolean {
+  if (!surface) return false;
+  const s = surface.toLowerCase().replace(/^.*['’]/, '');
+  const l = lemma.toLowerCase();
+  if (s === l) return true;
+  if (lang === 'ja' || lang === 'zh' || lang === 'ko') return false;
+  const raiz = l.slice(0, Math.max(3, l.length - 1));
+  return s.startsWith(raiz) && s.length >= l.length && s.length - l.length <= 2;
+}
+
+/**
+ * O dicionário diz que é nome, adjetivo ou advérbio e o motor chutou verbo pela
+ * terminação (frère, ganze, dazu): vale o dicionário. Raiz verbal de verdade
+ * (parler em "parleur") continua mostrando a conjugação.
+ */
+function respeitaClasse(
+  adapter: MorphAdapter,
+  lang: LangTab,
+  lemma: string,
+  hint: MorphAnalyzeOptions['posHint'],
+  surface: string | undefined,
+  res: NormAnalysis,
+): NormAnalysis {
+  if (hint !== 'noun' && hint !== 'adjective' && hint !== 'adverb') return res;
+  const classe = kindToClass(res.kindId);
+  const palavraIgual = mesmaPalavra(lang, surface, lemma);
+  if (hint === 'adverb') {
+    // Advérbio não se parte nem se conjuga (함께 não é 함 + partícula).
+    const mudou = res.lemma.normalize('NFD').toLowerCase() !== lemma.trim().normalize('NFD').toLowerCase();
+    if (classe !== 'verb' && !(mudou && lang === 'ko')) return res;
+  } else if (res.kindId === 'unknown' && lang === 'ja' && palavraIgual) {
+    // しるし, あわれみ: nome em hiragana que o motor não conhece.
+  } else if (classe === 'noun' && hint === 'adjective' && adapter.nominalTables && palavraIgual) {
+    // présent: o motor só tinha a tabela de substantivo.
+  } else if (classe !== 'verb') return res;
+  // Coreano: o adjetivo conjuga como verbo; só a classe muda.
+  if (lang === 'ko' && hint === 'adjective') {
+    return {
+      ...res,
+      kindId: 'adjective',
+      kindLabel: classLabel('adjective', 'pt'),
+      tables: res.tables.map((t) => ({ ...t, wordClass: 'adjective' as const })),
+    };
+  }
+  const conhecido = ehVerboDoDicionario(lang, lemma);
+  if (hint !== 'adverb' && !palavraIgual && (conhecido ?? !/^verb(-weak)?$/.test(res.kindId))) return res;
+  const palavra = lemma.trim();
+  const tables = hint === 'adverb' ? [] : (adapter.nominalTables?.[hint](palavra) ?? []);
+  const label = classLabel(hint, 'pt');
+  return norm(
+    palavra,
+    hint,
+    label,
+    tables.length
+      ? tables.map((t) => ({ ...t, wordClass: hint }))
+      : [{ caption: `Palavra — ${palavra}`, head: ['palavra', 'forma'], rows: [['palavra', palavra]], note: hint === 'adverb' ? 'Advérbio: não muda de forma.' : undefined, section: label, wordClass: hint }],
+    [],
+    '',
+    res.wikiUrl,
+    { gloss: null },
+  );
 }
 
 function toAnalyzeOpts(stemOrOpts?: string | MorphAnalyzeOptions): MorphAnalyzeOptions {
@@ -121,6 +204,9 @@ export function wrapWithLruCache(adapter: MorphAdapter, lang?: LangTab, maxEntri
         return hit;
       }
       let res = adapter.analyze(lemma, stemOrOpts);
+      if (lang && res && stemOrOpts && typeof stemOrOpts !== 'string') {
+        res = respeitaClasse(adapter, lang, lemma, stemOrOpts.posHint, stemOrOpts.surface, res);
+      }
       const isStubOnly = (tabs: NormAnalysis['tables']) =>
         tabs.length === 0 || tabs.every((t) => t.caption === 'Forma não analisada');
       if (lang && res && res.kindId === 'unknown') {
@@ -291,6 +377,7 @@ export const ADAPTER_FACTORIES = {
         );
       },
       lemmaOfForm: (form) => m.germanLemmaOfForm(form),
+      nominalTables: m.nominalTables,
     };
   },
   la: (m: typeof import('./engines/lat')): MorphAdapter => {
@@ -335,12 +422,13 @@ export const ADAPTER_FACTORIES = {
         );
       },
       lemmaOfForm: (form) => m.spanishLemmaOfForm(form),
+      nominalTables: m.nominalTables,
     };
   },
   fr: (m: typeof import('./engines/fra')): MorphAdapter => {
     return {
-      analyze: (lemma) => {
-        const a = m.analyzeFrenchWord(lemma);
+      analyze: (lemma, stemOrOpts) => {
+        const a = m.analyzeFrenchWord(lemma, toAnalyzeOpts(stemOrOpts)?.posHint);
         if (!a) return null;
         const g = (a as { gloss?: string }).gloss ?? null;
         return norm(
@@ -355,6 +443,7 @@ export const ADAPTER_FACTORIES = {
         );
       },
       lemmaOfForm: (form) => m.frenchLemmaOfForm(form),
+      nominalTables: m.nominalTables,
     };
   },
   it: (m: typeof import('./engines/ita')): MorphAdapter => {
@@ -375,6 +464,7 @@ export const ADAPTER_FACTORIES = {
         );
       },
       lemmaOfForm: (form) => m.italianLemmaOfForm(form),
+      nominalTables: m.nominalTables,
     };
   },
   pt: (m: typeof import('./engines/por')): MorphAdapter => {
@@ -395,6 +485,7 @@ export const ADAPTER_FACTORIES = {
         );
       },
       lemmaOfForm: (form) => m.portugueseLemmaOfForm(form),
+      nominalTables: m.nominalTables,
     };
   },
   ru: (m: typeof import('./engines/rus')): MorphAdapter => {
@@ -418,13 +509,17 @@ export const ADAPTER_FACTORIES = {
         );
       },
       lemmaOfForm: (form) => m.russianLemmaOfForm(form),
+      nominalTables: m.nominalTables,
     };
   },
   ar: (m: typeof import('./engines/ara')): MorphAdapter => {
     return {
       analyze: (lemma, stemOrOpts) => {
         const opts = toAnalyzeOpts(stemOrOpts);
-        const a = m.analyzeArabicWord(lemma, { posHint: opts.posHint });
+        const a = m.analyzeArabicWord(lemma, {
+          posHint: opts.posHint,
+          verbete: Boolean(opts.surface && opts.surface !== lemma),
+        });
         if (!a) return null;
         // GRAM-73: aberta pelo lema (خلق) a partir da forma do texto (وَخَلَقَ),
         // a nota do proclítico sumia; ela vem da análise da própria forma.
@@ -477,7 +572,7 @@ export const ADAPTER_FACTORIES = {
     return {
       analyze: (lemma, stemOrOpts) => {
         const opts = toAnalyzeOpts(stemOrOpts);
-        const a = m.analyzeIndonesianWord(lemma, { posHint: opts.posHint });
+        const a = m.analyzeIndonesianWord(lemma, { posHint: opts.posHint, surface: opts.surface });
         if (!a) return null;
         return norm(
           a.lemma,
@@ -661,6 +756,8 @@ export function analyzeWithProperGate(
     ) {
       const revLemmas = adapter.lemmaOfForm(cand).filter((l) => l && l !== cand);
       for (const rl of revLemmas) {
+        // O verbete já é a palavra (œuvre, しるし): não trocar por um verbo parecido.
+        if (hit && hit.kindId !== 'unknown' && hitClass === opts.posHint) break;
         const revHit = runAnalysis(rl);
         if (revHit && revHit.tables.length > 0 && revHit.kindId !== 'unknown') {
           if (!wantsOpenClass || kindToClass(revHit.kindId) === opts.posHint || !hit || hit.kindId === 'unknown') {

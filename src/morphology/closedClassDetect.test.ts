@@ -193,7 +193,8 @@ const MEMBROS_JA = [
 describe('detecção de classe fechada', () => {
   it('reconhece o artigo de cada língua representative', () => {
     expect(closedClassOf('grc', 'ὁ')).toBe('article');
-    expect(closedClassOf('la', 'illud')).toBe('article');
+    // O latim não tem artigo: ille, illa, illud são pronomes (ERR-149).
+    expect(closedClassOf('la', 'illud')).toBe('pronoun');
     expect(closedClassOf('pt', 'os')).toBe('article');
     expect(closedClassOf('en', 'the')).toBe('article');
     expect(closedClassOf('es', 'las')).toBe('article');

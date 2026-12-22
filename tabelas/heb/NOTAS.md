@@ -32,3 +32,15 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 ## wayyiqtol-irregular
 
 - `עשה`: QA1219-A8: ל״ה apocopado no wayyiqtol (וַיַּעַשׂ, não *וַיִּעְשֶׂה).
+
+## palavras-fixas
+
+- Verbos (wayyiqtol, qatal, particípios, infinitivos).
+- QA1219-A7: Sl 1:2 e 1:5.
+- Substantivos / nomes próprios.
+- Partículas / cards específicos.
+- Adjetivos.
+- Substantivos.
+- ERR-126/GRAM-76/ERR-134 (QA): nome divino, pronome e formas com sufixo/wayyiqtol.
+- Conjunção aramaica.
+- ERR-151: demonstrativos aramaicos (Daniel, Esdras), não pronome pessoal.

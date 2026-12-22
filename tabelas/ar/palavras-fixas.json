@@ -1,0 +1,10 @@
+{
+  "كُنْ": { "lemma": "كان", "kind": "verb", "gloss": "seja; torna-te" },
+  "قُلْ": { "lemma": "قال", "kind": "verb", "gloss": "diga" },
+  "ظِلِّ": { "lemma": "ظل", "kind": "noun", "gloss": "sombra de" },
+  "غِشٌّ": { "lemma": "غش", "kind": "noun", "gloss": "fraude; falsidade" },
+  "دَمٍ": { "lemma": "دم", "kind": "noun", "gloss": "sangue de" },
+  "بْنُ": { "lemma": "ابن", "kind": "noun", "gloss": "filho de" },
+  "ذا": { "lemma": "هذا", "kind": "noun", "gloss": "isto" },
+  "قَطُّ": { "lemma": "قط", "kind": "noun", "gloss": "único; somente" }
+}

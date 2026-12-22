@@ -8,6 +8,7 @@
 // com evidência morfológica (prefixos de yiqtol, sufixos de qatal, ל/m- etc.)
 // ou raiz atestada como verbo.
 
+import { semProto } from '../semProto';
 import NOUN_LEXICON_JSON from '../../../tabelas/heb/substantivos.json';
 import HEBREW_PROPER_JSON from '../../../tabelas/heb/nomes-proprios.json';
 import PARTICLES_JSON from '../../../tabelas/heb/particulas.json';
@@ -33,11 +34,11 @@ export interface NounEntry {
 }
 
 // Chave = consoantes mediais sem niqqud (ארץ, שמים, דבר…).
-export const NOUN_LEXICON: Record<string, NounEntry> = NOUN_LEXICON_JSON as unknown as Record<string, NounEntry>;
+export const NOUN_LEXICON: Record<string, NounEntry> = semProto(NOUN_LEXICON_JSON) as unknown as Record<string, NounEntry>;
 
 // Raízes que são substantivo comum E verbo: sem marca verbal, o substantivo vence.
 // Léxico com chaves normalizadas (finais→mediais: ארץ→ארצ), pois a busca usa medial().
-const LEX: Record<string, NounEntry> = {};
+const LEX: Record<string, NounEntry> = semProto({});
 for (const [k, v] of Object.entries(NOUN_LEXICON)) LEX[medial(k)] = v;
 export function lookupNoun(consMedial: string): NounEntry | null {
   return LEX[consMedial] ?? null;
@@ -56,15 +57,15 @@ export interface HebrewProper {
    *  invariável, mas a raiz é importante (é ela que dá o sentido). */
   root?: string;
 }
-export const HEBREW_PROPER: Record<string, HebrewProper> = HEBREW_PROPER_JSON as unknown as Record<string, HebrewProper>;
+export const HEBREW_PROPER: Record<string, HebrewProper> = semProto(HEBREW_PROPER_JSON) as unknown as Record<string, HebrewProper>;
 // Chaves normalizadas (finais→mediais: אברהם→אברהמ), pois a busca usa medial().
-const PROPER_NORM: Record<string, HebrewProper> = {};
+const PROPER_NORM: Record<string, HebrewProper> = semProto({});
 for (const [k, v] of Object.entries(HEBREW_PROPER)) PROPER_NORM[medial(k)] = v;
 export function lookupHebrewProper(consMedial: string): HebrewProper | null {
   return PROPER_NORM[consMedial] ?? null;
 }
 // Partículas invariáveis: não flexionam — recebem só nota, sem tabelas.
-const PARTICLES: Record<string, string> = PARTICLES_JSON as unknown as Record<string, string>;
+const PARTICLES: Record<string, string> = semProto(PARTICLES_JSON) as unknown as Record<string, string>;
 // As chaves mantêm as finais ם/ן do texto; a consulta chega com מ/נ (medial).
 // Normalizar as chaves uma vez recupera גם, אם, עם, מן e פן.
 let particleNorm: Record<string, string> | null = null;

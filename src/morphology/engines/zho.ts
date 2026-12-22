@@ -4,6 +4,7 @@
 // As definições por forma vêm do dicionário offline (FormCell), como nas
 // outras línguas — aqui entra a leitura (pinyin) e a quebra por caractere.
 
+import { semProto } from '../semProto';
 import ZH_CLASS_MAP_JSON from '../../../tabelas/zh/classe-por-palavra.json';
 import ZH_READING_JSON from '../../../tabelas/zh/leituras.json';
 import ZH_GLoss_JSON from '../../../tabelas/zh/glosas-motor.json';
@@ -17,14 +18,14 @@ export type { MorphTable } from '../morph-common';
 
 export type ChineseKind = 'word' | 'proper' | 'unknown';
 
-const ZH_CLASS_MAP: Record<string, WordClassId> = ZH_CLASS_MAP_JSON as unknown as Record<string, WordClassId>;
+const ZH_CLASS_MAP: Record<string, WordClassId> = semProto(ZH_CLASS_MAP_JSON) as unknown as Record<string, WordClassId>;
 
 // Leituras curadas: o pinyin-pro escolhe hào (verbo "gostar") para 好 em
 // contextos onde o texto bíblico usa hǎo (adjetivo "bom").
-const ZH_READING: Record<string, string> = ZH_READING_JSON as unknown as Record<string, string>;
+const ZH_READING: Record<string, string> = semProto(ZH_READING_JSON) as unknown as Record<string, string>;
 
 /** Glosas curadas para segmentos que o fallback de dicionário não alcança. */
-const ZH_GLoss: Record<string, string> = ZH_GLoss_JSON as unknown as Record<string, string>;
+const ZH_GLoss: Record<string, string> = semProto(ZH_GLoss_JSON) as unknown as Record<string, string>;
 
 export interface ChineseAnalysis {
   lemma: string;
@@ -38,13 +39,13 @@ export interface ChineseAnalysis {
 
 export const wiktionaryUrlZh = (lemma: string): string => wiktionaryUrl(lemma, 'Chinese');
 
-export const CHINESE_KIND_LABEL: Record<ChineseKind, string> = CHINESE_KIND_LABEL_JSON as unknown as Record<ChineseKind, string>;
+export const CHINESE_KIND_LABEL: Record<ChineseKind, string> = semProto(CHINESE_KIND_LABEL_JSON) as unknown as Record<ChineseKind, string>;
 
 const isHan = (ch: string) => /[一-鿿豈-﫿]/.test(ch);
 const isPunct = (ch: string) => /[\s、。！？「」『』（），．·…—–!?,.;:'"()[\]]/.test(ch);
 
 // Nomes próprios frequentes (CUV): forma → [pinyin, significado].
-const ZH_PROPER: Record<string, [string, string]> = ZH_PROPER_JSON as unknown as Record<string, [string, string]>;
+const ZH_PROPER: Record<string, [string, string]> = semProto(ZH_PROPER_JSON) as unknown as Record<string, [string, string]>;
 
 function py(ch: string): string {
   // Nunca devolver o próprio hanzi como translit: a leitura tem de vir do

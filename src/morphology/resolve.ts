@@ -192,8 +192,10 @@ export function isLikelyFalseProperVerb(
 
 /** O verbete diz que é nome próprio (direto ou pela etiqueta PROPN). */
 export const isProper = (lang: string, word: string, tag?: string, proper?: boolean): boolean =>
-  !correctedPos(lang, word) &&
-  (Boolean(proper) || /^(PROPN|prop\b|pr[oó]prio)/i.test(String(tag ?? '')) || (lang === 'en' && !!detectProperNoun(word)));
+  // Correção "PROPN" (God, Gott, Dio) afirma o nome próprio; as outras o desmentem.
+  correctedPos(lang, word) === 'PROPN' ||
+  (!correctedPos(lang, word) &&
+  (Boolean(proper) || /^(PROPN|prop\b|pr[oó]prio)/i.test(String(tag ?? '')) || (lang === 'en' && !!detectProperNoun(word))));
 
 /**
  * Classe resolvida de forma idêntica para popup e painel.
@@ -207,6 +209,8 @@ export function resolvedClass(
   tag?: string,
   proper?: boolean,
   motorKind?: WordClassId | null,
+  /** Forma do texto, quando `word` é o lema. */
+  forma?: string,
 ): WordClassId | null {
   const surface = String(word ?? '').trim().toLowerCase();
   const tab = lang as LangTab;
@@ -217,10 +221,14 @@ export function resolvedClass(
   // "secondo" (ADP no verbete, mas na lista de numerais por ser "second").
   // Uma tag ABERTA (noun/verb) não pode apagar um membro forte da lista, como
   // "conforme", que o verbete erra como NOUN mas a lista sabe que é conjunção.
-  const fromTag = tagToClass(lang, tag, surface);
+  // `membagikan` não é a preposição `bagi`, nem `penerang` o adjetivo `terang`:
+  // a lista e as correções de classe só valem para a forma do texto.
+  const outraForma =
+    !!tag && !!forma && forma.toLowerCase() !== surface && !closedClassOf(tab, forma);
+  const fromTag = tagToClass(lang, tag, outraForma ? forma : surface);
   if (fromTag && isClosedClass(fromTag)) return fromTag;
   const fechada = closedClassOf(tab, surface);
-  if (fechada) return fechada;
+  if (fechada && !(fromTag && (outraForma || (fechada === 'conjunction' && fromTag === 'adverb')))) return fechada;
   if (fromTag) return fromTag;
   if (lang === 'en') {
     if (KJV_PRONOUNS.has(surface)) return 'pronoun';
@@ -266,6 +274,7 @@ export function kindToClass(kind?: string | null): WordClassId | null {
     case 'conjunction': return 'conjunction';
     case 'numeral': return 'numeral';
     case 'particle': return 'particle';
+    case 'interjection': return 'interjection';
     // de: verb-weak/verb-strong/verb-modal; grc/heb/ar: verb-*.
     default: return kind && /^verb-/.test(kind) ? 'verb' : null;
   }

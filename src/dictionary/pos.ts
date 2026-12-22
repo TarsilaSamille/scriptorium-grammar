@@ -1,3 +1,4 @@
+import { nucleoDaTag } from '../morphology/wordClasses';
 import type { Lang } from '../i18n';
 
 /**
@@ -160,6 +161,8 @@ export function primaryPosTag(pos?: string): string | undefined {
   const trimmed = pos.trim();
   if (!trimmed) return undefined;
   const firstAlt = trimmed.split(/\s*\/\s*/)[0]?.trim() || trimmed;
+  const nucleo = nucleoDaTag(firstAlt);
+  if (nucleo) return nucleo;
   const parts = firstAlt.split(/\s*\+\s*/).map((p) => p.trim()).filter(Boolean);
   if (parts.length < 2) return normalizePosPart(firstAlt);
   const tags = parts.map(normalizePosPart).filter((t): t is string => Boolean(t));

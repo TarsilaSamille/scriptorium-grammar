@@ -9,6 +9,12 @@
 // significado, e para o resto a decomposição em blocos (raiz + sufixos),
 // usando o mesmo romanizador que a tela bilíngue já usa.
 
+import { semProto } from '../semProto';
+import KO_PUNCTUAL_JSON from '../../../tabelas/ko/palavras-fixas.json';
+import KO_LEXICON_JSON from '../../../tabelas/ko/palavras-indivisiveis.json';
+import KO_SURFACE_FORMS_JSON from '../../../tabelas/ko/formas-da-palavra.json';
+import KO_ADJ_JSON from '../../../tabelas/ko/adjetivos.json';
+import KO_VERBS_WITH_PARADIGM_JSON from '../../../tabelas/ko/verbos-com-paradigma.json';
 import KOREAN_KIND_LABEL_JSON from '../../../tabelas/ko/rotulos.json';
 import DESINENCIAS_JSON from '../../../tabelas/ko/desinencias.json';
 import IRREGULARES_JSON from '../../../tabelas/ko/formas-verbais.json';
@@ -41,7 +47,7 @@ export interface KoreanAnalysis {
 
 export const wiktionaryUrlKo = (lemma: string): string => wiktionaryUrl(lemma, 'Korean');
 
-export const KOREAN_KIND_LABEL: Record<KoreanKind, string> = KOREAN_KIND_LABEL_JSON as unknown as Record<KoreanKind, string>;
+export const KOREAN_KIND_LABEL: Record<KoreanKind, string> = semProto(KOREAN_KIND_LABEL_JSON) as unknown as Record<KoreanKind, string>;
 
 const isHangul = (ch: string) => /[가-힣ᄀ-ᇿ㄰-㆏]/.test(ch);
 const isPunct = (ch: string) => /[\s.,!?¿¡'"“”‘’()[\]:;·…—-]/.test(ch);
@@ -74,7 +80,7 @@ const DESINENCIAS: { sufixo: string; papel: string }[] = DESINENCIAS_JSON as unk
  * sufixo, `했다` casaria com a desinência `다` e devolveria a raiz `했` — que
  * não é raiz de nada. Estas formas são mapeadas explicitamente: forma → lema.
  */
-const IRREGULARES: Record<string, string> = IRREGULARES_JSON as unknown as Record<string, string>;
+const IRREGULARES: Record<string, string> = semProto(IRREGULARES_JSON) as unknown as Record<string, string>;
 // Partículas que funcionam como palavra inteira (clássicos da KRV). Ordenadas
 // na consulta por comprimento decrescente, então partículas longas (예: 으로)
 // vencem sobre curtas (예: 로).
@@ -83,10 +89,10 @@ const IRREGULARES: Record<string, string> = IRREGULARES_JSON as unknown as Recor
 // 되da) foram REMOVIDOS deste mapa — eles são substantivos/verbos reais, não
 // partículas, e partículas coreanas nunca ocorrem isoladas.
 // KO-SYS-05: partículas essenciais da KRV adicionadas (의, 께서, 으로, …).
-const PARTICULAS: Record<string, string> = PARTICULAS_JSON as unknown as Record<string, string>;
+const PARTICULAS: Record<string, string> = semProto(PARTICULAS_JSON) as unknown as Record<string, string>;
 
 // Nomes próprios frequentes (KJV em coreano): forma → [romanização, significado].
-const KO_PROPER: Record<string, [string, string]> = KO_PROPER_JSON as unknown as Record<string, [string, string]>;
+const KO_PROPER: Record<string, [string, string]> = semProto(KO_PROPER_JSON) as unknown as Record<string, [string, string]>;
 
 /** Partículas que aparecem como palavra solta. */
 const soParticula = (word: string): string | undefined => PARTICULAS[word];
@@ -163,7 +169,7 @@ function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
   );
 }
 
-const KO_EXISTENTIAL_SURFACES: Record<string, '있다' | '없다'> = KO_EXISTENTIAL_SURFACES_JSON as unknown as Record<string, '있다' | '없다'>;
+const KO_EXISTENTIAL_SURFACES: Record<string, '있다' | '없다'> = semProto(KO_EXISTENTIAL_SURFACES_JSON) as unknown as Record<string, '있다' | '없다'>;
 
 function existencialAnalysis(word: string, lemma: '있다' | '없다'): KoreanAnalysis {
   const isPositive = lemma === '있다';
@@ -270,57 +276,10 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
   const KO_PUNCTUAL: Record<
     string,
     { lemma: string; kind: KoreanKind; gloss?: string; papel?: string }
-  > = {
-    // Verbos (lema no dicionário -다).
-    있는: { lemma: '있다', kind: 'verb', gloss: 'existir; estar; ter' },
-    올라가: { lemma: '올라가다', kind: 'verb' },
-    맺는: { lemma: '맺다', kind: 'verb', gloss: 'dar (fruto); atar' },
-    모이: { lemma: '모이다', kind: 'verb', gloss: 'reunir-se; juntar-se' },
-    만드시니: { lemma: '만들다', kind: 'verb', gloss: 'fazer; criar; fabricar' },
-    기도하였느니라: { lemma: '기도하다', kind: 'verb', gloss: 'oração' },
-    가라사대: { lemma: '가라사대', kind: 'verb', gloss: 'dizendo; disse' },
-    하시매: { lemma: '하시다', kind: 'verb', gloss: 'fazendo ele; dizendo ele' },
-    // Adjetivos atributivos / descritivos.
-    좋은: { lemma: '좋다', kind: 'adjective', gloss: 'bom; bondoso' },
-    작은: { lemma: '작은', kind: 'adjective', gloss: 'pequeno' },
-    많은: { lemma: '많다', kind: 'adjective', gloss: 'muitos; muito; numeroso' },
-    마른: { lemma: '마르다', kind: 'adjective', gloss: 'seco; murcho' },
-    푸른: { lemma: '푸르다', kind: 'adjective', gloss: 'verde; azul' },
-    다른: { lemma: '다르다', kind: 'adjective', gloss: 'outro; diferente' },
-    목마른: { lemma: '목마른', kind: 'noun', gloss: 'sedento' },
-    혼돈하고: { lemma: '혼돈하다', kind: 'adjective', gloss: 'caótico; confuso' },
-    // Advérbios.
-    이러므로: { lemma: '이러므로', kind: 'adverb', gloss: 'portanto; por isso' },
-    그대로: { lemma: '그대로', kind: 'adverb', gloss: 'assim mesmo; conforme; tal qual' },
-    어찌하여: { lemma: '어찌하여', kind: 'adverb', gloss: 'por quê; por qual razão' },
-    // Substantivos compostos (sem falsa partícula).
-    땅위: { lemma: '땅위', kind: 'noun', gloss: 'terra' },
-    집안: { lemma: '집안', kind: 'noun', gloss: 'família' },
-    // Nomes próprios / substantivos puros (não caem em falso verbo).
-    바다: { lemma: '바다', kind: 'noun', gloss: 'mar' },
-    벳새다: { lemma: '벳새다', kind: 'noun', gloss: 'ave' },
-    연고: { lemma: '연고', kind: 'noun', gloss: 'causa; motivo' },
-    자마다: { lemma: '자', kind: 'noun', gloss: 'pessoa' },
-    // Partículas isoladas NÃO ocorrem (classe real da palavra).
-    아래: { lemma: '아래', kind: 'noun', gloss: 'embaixo; abaixo' },
-    곳: { lemma: '곳', kind: 'noun', gloss: 'lugar' },
-    이: { lemma: '이', kind: 'pronoun', gloss: 'este; esta; este aqui' },
-    와: { lemma: '와', kind: 'verb', gloss: 'vindo; veio; e; com' },
-    // Nome próprio.
-    그리스도: { lemma: '그리스도', kind: 'proper', gloss: 'Cristo' },
-    // Nome + partícula (lema da raiz, partícula separada).
-    예수께서: { lemma: '예수', kind: 'proper', gloss: 'Jesus' },
-    종류대로: { lemma: '종류', kind: 'noun', gloss: 'espécie; tipo', papel: '종류 (espécie) + 대로 (“segundo, conforme”)' },
-    천지를: { lemma: '천지', kind: 'noun', gloss: 'céus e terra' },
-    태초에: { lemma: '태초', kind: 'noun', gloss: 'no princípio' },
-    손으로: { lemma: '손', kind: 'noun', gloss: 'mão' },
-    기름으로: { lemma: '기름', kind: 'noun', gloss: 'óleo' },
-    없으리로다: { lemma: '없다', kind: 'adjective', gloss: 'não haverá; não existirá; não faltará' },
-    안에: { lemma: '안', kind: 'noun', gloss: 'dentro; interior' },
-    // ERR-142: 것 + 임 (이다 nominalizado) + 이요 (cópula conectiva).
-    것임이요: { lemma: '것', kind: 'noun', gloss: 'é que…; pois é (것 + 이다)', papel: '것 (coisa/fato) + 임 (이다 nominalizado) + 이요 (cópula, “e”)' },
-    것임이라: { lemma: '것', kind: 'noun', gloss: 'é que…; pois é (것 + 이다)', papel: '것 (coisa/fato) + 임 (이다 nominalizado) + 이라 (cópula)' },
-  };
+  > = semProto(KO_PUNCTUAL_JSON) as unknown as Record<
+    string,
+    { lemma: string; kind: KoreanKind; gloss?: string; papel?: string }
+  >;
   const exc = KO_PUNCTUAL[word];
   if (exc) {
     return {
@@ -393,20 +352,8 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
 
   // Nome + partícula no fim (학교에, 책을): é sintaxe, não flexão — mostrar a
   // divisão é mais útil que classificar como verbo.
-  const KO_LEXICON = new Set(['목자', '부족', '푸르', '인도', '안에', '하나님', '예수', '성령', '말', '기도']);
-  const KO_SURFACE_FORMS: Record<string, string[]> = {
-    목자: ['목자', '목자시니'],
-    부족: ['부족', '부족함이'],
-    // O verbete guarda a raiz sem -다; a forma de dicionário tem de aparecer
-    // na tabela, senão o painel mostra só "푸르" e o aluno não vê 푸르다.
-    푸르: ['푸르다', '푸르', '푸른'],
-    인도: ['인도하다', '인도', '인도하시는도다'],
-    안에: ['안에'],
-    하나님이: ['하나님', '하나님이'],
-    말: ['말', '말이', '말은', '말을', '말로', '말에'],
-    // ERR-142: 기도 (“oração”) é uma palavra só, não 기 + partícula 도.
-    기도: ['기도', '기도하다', '기도하라', '기도하였느니라'],
-  };
+  const KO_LEXICON = new Set<string>(KO_LEXICON_JSON);
+  const KO_SURFACE_FORMS: Record<string, string[]> = semProto(KO_SURFACE_FORMS_JSON) as unknown as Record<string, string[]>;
   // Raízes do verbete que são só o tema: o lema exibido é a forma -다.
   const KO_DICT_LEMMA: Record<string, string> = { 푸르: '푸르다', 인도: '인도하다' };
   if (KO_LEXICON.has(word)) {
@@ -629,10 +576,10 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
     }
     // Adjetivos em -다 são "verbos descritivos" em coreano, mas o verbete
     // marca ADJ e o painel deve abrir a leitura adjetiva.
-    const KO_ADJ = new Set(['푸르다', '아름답다', '착하다', '좋다']);
+    const KO_ADJ = new Set<string>(KO_ADJ_JSON);
     // M2-BUG-07: 믿다 tem paradigma como 사랑하다. Não usar /다$/ genérico:
     // substantivos como 바다 virariam verbos com conjugação inexistente.
-    const KO_VERBS_WITH_PARADIGM = new Set(['입다', '믿다', '보다']);
+    const KO_VERBS_WITH_PARADIGM = new Set<string>(KO_VERBS_WITH_PARADIGM_JSON);
     const finalKind = opts?.posHint === 'adjective' ? 'adjective' : opts?.posHint === 'verb' ? 'verb' : (KO_ADJ.has(lemmaFinal) ? 'adjective' : 'verb');
     return {
       lemma: lemmaFinal,

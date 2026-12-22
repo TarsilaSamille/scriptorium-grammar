@@ -18,3 +18,19 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 ## leituras-godan
 
 - `呼ぶ`: ERR-124/142 (QA): verbos do texto que abriam a tabela sem leitura.
+
+## palavras-fixas
+
+- Verbos (incluindo clássicos/JPKJV).
+- Substantivos (não são verbos/adjetivos-i).
+- Advérbios.
+- Partículas (não são verbos/adjetivos).
+- Conjunção.
+- Partículas gramaticais (já tratadas, mas listadas para clareza).
+- Adjetivo corrigido.
+
+## formas-verbais
+
+- Okurigana perdido na tokenização: 乏い é grafia incompleta de 乏しい.
+- Formas flexionadas/fragmentos de JPKJV Gênesis 1
+- ERR-74: formas clássicas/JPKJV que caíam em unknown ou em lemma errado.

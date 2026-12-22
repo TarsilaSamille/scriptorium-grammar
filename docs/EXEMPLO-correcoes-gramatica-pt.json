@@ -1,0 +1,16 @@
+{
+  "schema": "scriptorium-grammar-fixes/2",
+  "lang": "pt",
+  "aplicar": [
+    { "op": "plurais", "chave": "males", "valor": "mal", "nota": "plural irregular em -es", "testar": ["males"] },
+    { "op": "verbos-radicais", "chave": "saber", "campo": ["pres", 0], "antes": "sei", "valor": "sei", "testar": ["saber"] },
+    { "op": "verbos-radicais", "chave": "saber", "campo": "part", "valor": "sabido" },
+    { "op": "so-plural", "adicionar": ["víveres"] },
+    { "op": "classes-fechadas", "classe": "article", "tabela": "Artigos — definição por gênero e número", "linha": "Feminino plural", "coluna": "Indefinido", "valor": "umas" },
+    { "op": "pos", "word": "luz", "pos": "NOUN", "livros": [1, 43] },
+    { "op": "lemma", "word": "disse", "lemma": "dizer", "livros": [1] }
+  ],
+  "revisar": [
+    { "palavra": "eleger", "problema": "todo verbo em -ger troca g por j antes de a/o (elejo): é regra do motor, não dado" }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "è": { "lemma": "essere", "kind": "verb-irregular", "gloss": "ser" },
+  "sei": { "lemma": "essere", "kind": "verb-irregular", "gloss": "ser" },
+  "moltiplicatevi": { "lemma": "moltiplicarsi", "kind": "verb-irregular", "gloss": "multiplicar-se" },
+  "rendetevela": { "lemma": "rendere", "kind": "verb-irregular", "gloss": "dar" },
+  "piacerci": { "lemma": "piacere", "kind": "verb-irregular", "gloss": "agradar" },
+  "produsse": { "lemma": "produrre", "kind": "verb-irregular", "gloss": "produzir" },
+  "appaia": { "lemma": "apparire", "kind": "verb-irregular", "gloss": "aparecer" },
+  "stati": { "lemma": "essere", "kind": "verb-irregular", "gloss": "ser" },
+  "familiare": { "lemma": "familiare", "kind": "adjective", "gloss": "familiar" },
+  "candeliere": { "lemma": "candeliere", "kind": "noun", "gloss": "candelabro" },
+  "opere": { "lemma": "opera", "kind": "noun", "gloss": "obra" },
+  "altare": { "lemma": "altare", "kind": "noun", "gloss": "altar" },
+  "nel": { "lemma": "in", "kind": "preposition", "gloss": "em; no" },
+  "dell'": { "lemma": "di", "kind": "preposition", "gloss": "de; do" },
+  "non": { "lemma": "non", "kind": "adverb", "gloss": "não" },
+  "più": { "lemma": "più", "kind": "adverb", "gloss": "mais; mais ainda" },
+  "gwarire": { "lemma": "guarire", "kind": "noun", "gloss": "curar" }
+}

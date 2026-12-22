@@ -1,0 +1,13 @@
+{
+  "vinde": { "lemma": "vir", "kind": "verb-irregular", "gloss": "vir" },
+  "dada": { "lemma": "dar", "kind": "verb-irregular", "gloss": "dar" },
+  "entregue": { "lemma": "entregar", "kind": "verb-irregular", "gloss": "entregar" },
+  "apareça": { "lemma": "aparecer", "kind": "verb-irregular", "gloss": "aparecer" },
+  "resplandeça": { "lemma": "resplandecer", "kind": "verb-irregular", "gloss": "resplandecer" },
+  "unges": { "lemma": "ungir", "kind": "verb-irregular", "gloss": "ungir" },
+  "perseguiram": { "lemma": "perseguir", "kind": "verb-irregular", "gloss": "perseguir" },
+  "qualquer": { "lemma": "qualquer", "kind": "pronoun", "gloss": "qualquer; quaisquer" },
+  "lugar": { "lemma": "lugar", "kind": "noun", "gloss": "lugar; lugar" },
+  "luminar": { "lemma": "luminar", "kind": "noun", "gloss": "luminar; luminária" },
+  "altar": { "lemma": "altar", "kind": "noun", "gloss": "altar" }
+}

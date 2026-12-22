@@ -21,3 +21,15 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 ## raizes-nao-adjetivas
 
 - `garam`: QA1219-A9: substantivos concretos da lista de raízes comuns (garam = «sal»).
+
+## palavras-fixas
+
+- Verbos com prefixo meN- (não devem ser tratados como substantivo).
+- Verbos com clíticos pronominais (ku- / ke-).
+- Substantivos (não devem ser verbos).
+- Verbos que caíam como substantivo (prefixo meN-).
+- Substantivos derivados com sufixo -an.
+- Substantivos compostos com reduplicação.
+- Partículas enclíticas e classes fechadas.
+- Palavras com inicial maiúscula que NÃO são nomes próprios.
+- Advérbio de negação.

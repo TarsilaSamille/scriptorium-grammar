@@ -1,3 +1,4 @@
+import ZH_TRAD_TO_SIMP_JSON from '../../tabelas/zh/tradicional-simplificado.json';
 /**
  * Política única de preservação e normalização de diacríticos por idioma.
  *
@@ -79,34 +80,7 @@ export function shouldEmitBareProperVariant(lang: string): boolean {
 /** Idiomas CJK cujas células de tabela trazem romanização/pinyin após a forma nativa. */
 const CJK_ROMANIZED_CELL_RE = /^([\u3040-\u30FF\u3400-\u9FFF\uF900-\uFAFF々〆ヶー]+)(?:\s+.*)?$/;
 
-const ZH_TRAD_TO_SIMP: Record<string, string> = {
-  雖: '虽',
-  們: '们',
-  這: '这',
-  裏: '里',
-  誰: '谁',
-  什: '什',
-  麼: '么',
-  幾: '几',
-  與: '与',
-  因: '因',
-  為: '为',
-  所: '所',
-  對: '对',
-  從: '从',
-  據: '据',
-  於: '于',
-  並: '并',
-  無: '无',
-  論: '论',
-  僅: '仅',
-  然: '然',
-  盡: '尽',
-  管: '管',
-  說: '说',
-  沒: '没',
-  愛: '爱',
-};
+const ZH_TRAD_TO_SIMP: Record<string, string> = ZH_TRAD_TO_SIMP_JSON as unknown as Record<string, string>;
 
 export function foldCjkCellToken(lang: string, token: string): string {
   const cleaned = token.trim();

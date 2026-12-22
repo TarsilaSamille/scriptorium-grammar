@@ -19,3 +19,9 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 ## verbos-radicais
 
 - `futStem`: ERR-138: futuro/condicional contraídos (trarei/traria, nunca *trazerei).
+
+## palavras-fixas
+
+- Verbos irregulares/forma imperativa/particípio (ERR-74/PT-SYS-03).
+- Pronomes/determinantes que caíam como verbos.
+- Substantivos terminados em -ar/-er/-ir que não são verbos (PT-SYS-08).

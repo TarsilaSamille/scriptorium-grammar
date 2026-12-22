@@ -5,6 +5,11 @@
 // Substantivo: 5 declinações (com genitivo opcional p/ a 3ª) + adjetivo.
 // Mesma interface MorphTable[] dos módulos grego/hebraico/alemão.
 // Fonte de referência/enriquecimento ao vivo: Wiktionary (sem chave).
+import { semProto } from '../semProto';
+import LA_PUNCTUAL_JSON from '../../../tabelas/la/palavras-fixas.json';
+import SURFACE_VERB_JSON from '../../../tabelas/la/formas-verbais.json';
+import ADJ_IS_JSON from '../../../tabelas/la/adjetivos-em-is.json';
+import FINITE_JSON from '../../../tabelas/la/formas-finitas.json';
 import LA_1SG_JSON from '../../../tabelas/la/verbos-primeira-pessoa.json';
 import LA_COMPOUND_JSON from '../../../tabelas/la/verbos-compostos.json';
 import DEP_PART_JSON from '../../../tabelas/la/depoentes-participio.json';
@@ -69,12 +74,12 @@ export interface LatinAnalysis {
 
 export const wiktionaryUrlLa = (lemma: string): string => wiktionaryUrl(lemma, 'Latin');
 
-export const LATIN_KIND_LABEL: Record<LatinKind, string> = LATIN_KIND_LABEL_JSON as unknown as Record<LatinKind, string>;
+export const LATIN_KIND_LABEL: Record<LatinKind, string> = semProto(LATIN_KIND_LABEL_JSON) as unknown as Record<LatinKind, string>;
 
-const LA_GLOSS: Record<string, string> = LA_GLOSS_JSON as unknown as Record<string, string>;
+const LA_GLOSS: Record<string, string> = semProto(LA_GLOSS_JSON) as unknown as Record<string, string>;
 
 // Tema do perfeito dos frequentes (infinitivo → tema). Fallback: regra + aviso.
-const PERFECT_STEM: Record<string, string> = PERFECT_STEM_JSON as unknown as Record<string, string>;
+const PERFECT_STEM: Record<string, string> = semProto(PERFECT_STEM_JSON) as unknown as Record<string, string>;
 
 const SEC_INF = 'Indicativo · infectum (presente)';
 const SEC_PERF = 'Indicativo · perfectum (passado)';
@@ -294,7 +299,7 @@ function perfectStemOf(inf: string, conj: Conj): { stem: string; certain: boolea
 }
 
 // Particípio perfeito: exceções frequentes + regras fonéticas (g→ct, p/b→pt, d→s).
-const SPECIAL_PART2: Record<string, string> = SPECIAL_PART2_JSON as unknown as Record<string, string>;
+const SPECIAL_PART2: Record<string, string> = semProto(SPECIAL_PART2_JSON) as unknown as Record<string, string>;
 
 function part2Of(inf: string, conj: Conj): { p: string; certain: boolean } {
   if (SPECIAL_PART2[inf]) return { p: SPECIAL_PART2[inf], certain: true };
@@ -531,7 +536,7 @@ function deponentTables(display: string, conj: ConjDep): MorphTable[] {
 }
 
 // Genitivos conhecidos da 3ª declinação (tema = gen. sem -is).
-const LA_KNOWN_GEN: Record<string, string> = LA_KNOWN_GEN_JSON as unknown as Record<string, string>;
+const LA_KNOWN_GEN: Record<string, string> = semProto(LA_KNOWN_GEN_JSON) as unknown as Record<string, string>;
 const LA_I_STEM = new Set<string>(LA_I_STEM_JSON);
 const LA_PL_TANTUM_1 = new Set<string>(LA_PL_TANTUM_1_JSON);
 
@@ -781,15 +786,15 @@ function adjectiveTables(word: string): MorphTable[] {
   ];
 }
 
-const IRREG_VERBS: Record<string, { label: string; tables: MorphTable[]; notes: string[] }> = IRREG_VERBS_JSON as unknown as Record<string, { label: string; tables: MorphTable[]; notes: string[] }>;
+const IRREG_VERBS: Record<string, { label: string; tables: MorphTable[]; notes: string[] }> = semProto(IRREG_VERBS_JSON) as unknown as Record<string, { label: string; tables: MorphTable[]; notes: string[] }>;
 
-const LA_3RD_DECL: Record<string, { stem: string; neuter?: boolean; gloss: string }> = LA_3RD_DECL_JSON as unknown as Record<string, { stem: string; neuter?: boolean; gloss: string }>;
+const LA_3RD_DECL: Record<string, { stem: string; neuter?: boolean; gloss: string }> = semProto(LA_3RD_DECL_JSON) as unknown as Record<string, { stem: string; neuter?: boolean; gloss: string }>;
 
-const LA_VULG_SURFACE: Record<string, string> = LA_VULG_SURFACE_JSON as unknown as Record<string, string>;
+const LA_VULG_SURFACE: Record<string, string> = semProto(LA_VULG_SURFACE_JSON) as unknown as Record<string, string>;
 
-const LA_VULG_PROPER: Record<string, string> = LA_VULG_PROPER_JSON as unknown as Record<string, string>;
+const LA_VULG_PROPER: Record<string, string> = semProto(LA_VULG_PROPER_JSON) as unknown as Record<string, string>;
 
-const LA_VULG_INVARIANT: Record<string, { kind: LatinKind; gloss: string }> = LA_VULG_INVARIANT_JSON as unknown as Record<string, { kind: LatinKind; gloss: string }>;
+const LA_VULG_INVARIANT: Record<string, { kind: LatinKind; gloss: string }> = semProto(LA_VULG_INVARIANT_JSON) as unknown as Record<string, { kind: LatinKind; gloss: string }>;
 
 const LA_PURE_US_NOUNS = new Set<string>(LA_PURE_US_NOUNS_JSON);
 
@@ -799,35 +804,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
   // LA-SYS-01/02/03/05/07/08 — casos pontuais de regressão (auditoria de gramática).
   // Resolvidos diretamente antes das heurísticas gerais, para não depender da
   // ordem dos blocos de substantivo/adjetivo/verbo.
-  const LA_PUNCTUAL: Record<string, { lemma: string; kind: LatinKind; gloss?: string; tables?: 'pronoun' | 'verb' | 'noun' }> = {
-    // Verbos (incl. particípios e formas finitas).
-    fiat: { lemma: 'fio', kind: 'verb-irregular', gloss: 'tornar-se; acontecer' },
-    faciamus: { lemma: 'facere', kind: 'verb-1', gloss: 'fazer; criar' },
-    vidimus: { lemma: 'videre', kind: 'verb-2', gloss: 'ver' },
-    faciens: { lemma: 'facere', kind: 'verb-1', gloss: 'fazendo' },
-    ferebatur: { lemma: 'fero', kind: 'verb-irregular', gloss: 'levar; trazer' },
-    // Enclítico -que (verbo + conjunção).
-    factumque: { lemma: 'facio', kind: 'verb-1', gloss: 'fazer' },
-    benedixitque: { lemma: 'benedicere', kind: 'verb-2', gloss: 'abençoar' },
-    // Substantivos oblíquos e exceções nominais em -are/-ere/-i.
-    piscibus: { lemma: 'piscis', kind: 'noun', gloss: 'peixe' },
-    signa: { lemma: 'signum', kind: 'noun', gloss: 'sinal' },
-    luminaria: { lemma: 'luminare', kind: 'noun', gloss: 'luminary' },
-    lucem: { lemma: 'lux', kind: 'noun', gloss: 'luz' },
-    tenebris: { lemma: 'tenebrae', kind: 'noun', gloss: 'trevas' },
-    luminare: { lemma: 'luminare', kind: 'noun', gloss: 'luminary' },
-    altare: { lemma: 'altare', kind: 'noun', gloss: 'altar' },
-    vespere: { lemma: 'vespera', kind: 'noun', gloss: 'tarde; vespera' },
-    genere: { lemma: 'genus', kind: 'noun', gloss: 'gênero; tipo' },
-    viri: { lemma: 'vir', kind: 'noun', gloss: 'homem' },
-    // Classes fechadas.
-    a: { lemma: 'ab', kind: 'preposition', gloss: 'de; de perto de' },
-    quis: { lemma: 'quis', kind: 'pronoun', gloss: 'quem? qual?' },
-    // Advérbio.
-    vere: { lemma: 'vere', kind: 'adverb', gloss: 'verdadeiramente' },
-    // Composto com cum (pronome + preposição).
-    mecum: { lemma: 'ego', kind: 'pronoun', gloss: 'eu' },
-  };
+  const LA_PUNCTUAL: Record<string, { lemma: string; kind: LatinKind; gloss?: string; tables?: 'pronoun' | 'verb' | 'noun' }> = semProto(LA_PUNCTUAL_JSON) as unknown as Record<string, { lemma: string; kind: LatinKind; gloss?: string; tables?: 'pronoun' | 'verb' | 'noun' }>;
   const punt = LA_PUNCTUAL[_laLow];
   if (punt) {
     if (_laLow === 'factumque' || _laLow === 'benedixitque') {
@@ -1189,11 +1166,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
   // Formas verbais frequentes cuja superfície é idêntica a um nominativo
   // (creo = "eu crio", não o substantivo *creo). A glosa do infinitivo vem
   // abaixo, para não herdar "criou" do particípio.
-  const SURFACE_VERB: Record<string, string> = {
-    creo: 'creare',
-    creavit: 'creare',
-    dixit: 'dicere',
-  };
+  const SURFACE_VERB: Record<string, string> = semProto(SURFACE_VERB_JSON) as unknown as Record<string, string>;
   if (SURFACE_VERB[low]) {
     const target = SURFACE_VERB[low];
     const got = analyzeLatinWord(target, genOverride);
@@ -1250,7 +1223,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
   }
   // Adjetivos da 2ª classe em -is (inanis, fortis, fidelis…): antes caíam em
   // "classe não identificada" por não terminarem nas vogais do substantivo.
-  const ADJ_IS = new Set(['inanis', 'fortis', 'fidelis', 'dulcis', 'suavis', 'tenuis', 'grandis']);
+  const ADJ_IS = new Set<string>(ADJ_IS_JSON);
   if (ADJ_IS.has(low)) {
     return {
       lemma: low,
@@ -1439,21 +1412,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
     };
   }
   // Formas finitas e nominais flexionadas frequentes: sem isto caíam em invariável/declinação errada.
-  const FINITE: Record<string, string> = {
-    deduxit: 'deducere',
-    ambulavero: 'ambulare',
-    pascuae: 'pascua',
-    vidi: 'videre',
-    vidit: 'videre',
-    viderunt: 'videre',
-    civitatem: 'civitas',
-    civitatis: 'civitas',
-    civitati: 'civitas',
-    civitate: 'civitas',
-    dixit: 'dicere',
-    dixitque: 'dicere',
-    creavit: 'creare',
-  };
+  const FINITE: Record<string, string> = semProto(FINITE_JSON) as unknown as Record<string, string>;
   if (FINITE[low]) {
     const targetLemma = FINITE[low];
     const effectiveGen = targetLemma === 'civitas' ? (genOverride || 'civitatis') : genOverride;

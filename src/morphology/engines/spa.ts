@@ -5,6 +5,11 @@
 // tener, hacer, decir...). Substantivo: gênero + plural. Adjetivo: grau.
 // Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
+import { semProto } from '../semProto';
+import ES_PRIMEIRA_PESSOA_GO_JSON from '../../../tabelas/es/primeira-pessoa-go.json';
+import INVARIANT_DEMONSTRATIVES_JSON from '../../../tabelas/es/demonstrativos.json';
+import NOMINAL_EXCEPTIONS_JSON from '../../../tabelas/es/substantivos-excecao.json';
+import FIXED_NOUNS_JSON from '../../../tabelas/es/substantivos-fixos.json';
 import ES_COMPOUND_JSON from '../../../tabelas/es/verbos-compostos.json';
 import ES_PART_JSON from '../../../tabelas/es/participios-irregulares.json';
 import { tabelasDoComposto } from './compostos';
@@ -56,7 +61,7 @@ export interface SpanishAnalysis {
 
 export const wiktionaryUrlEs = (lemma: string): string => wiktionaryUrl(lemma, 'Spanish');
 
-export const SPANISH_KIND_LABEL: Record<SpanishKind, string> = SPANISH_KIND_LABEL_JSON as unknown as Record<SpanishKind, string>;
+export const SPANISH_KIND_LABEL: Record<SpanishKind, string> = semProto(SPANISH_KIND_LABEL_JSON) as unknown as Record<SpanishKind, string>;
 
 
 
@@ -82,7 +87,7 @@ interface IrregSpec {
   subjPres?: string[];
 }
 // -go no presente, -j- no pretérito, futuro com síncope
-const IRREG_STEM: Record<string, IrregSpec> = IRREG_STEM_JSON as unknown as Record<string, IrregSpec>;
+const IRREG_STEM: Record<string, IrregSpec> = semProto(IRREG_STEM_JSON) as unknown as Record<string, IrregSpec>;
 
 function endings(conj: string) {
   if (conj === 'ar') {
@@ -114,8 +119,8 @@ function endings(conj: string) {
 }
 
 // Verbo composto -> verbo-base (mantener -> tener) e particípios irregulares (abrir -> abierto).
-const COMPOUND: Record<string, string> = ES_COMPOUND_JSON as unknown as Record<string, string>;
-const PART_IRREG: Record<string, string> = ES_PART_JSON as unknown as Record<string, string>;
+const COMPOUND: Record<string, string> = semProto(ES_COMPOUND_JSON) as unknown as Record<string, string>;
+const PART_IRREG: Record<string, string> = semProto(ES_PART_JSON) as unknown as Record<string, string>;
 const COMPOUND_ACCENT: Record<string, string> = {
   ten: 'tén', pon: 'pón', ven: 'vén', di: 'dice', ve: 'vé', ves: 'vés', vi: 'ví', vio: 'vió',
 };
@@ -140,17 +145,7 @@ function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec)
     return applyEsOrtho(display, base, conj, en);
   });
   // 1ª sg com -go (tengo, pongo, hago, digo, salgo, traigo, caigo, oigo, vengo)
-  const goVerbs: Record<string, string> = {
-    tener: 'tengo',
-    poner: 'pongo',
-    salir: 'salgo',
-    hacer: 'hago',
-    decir: 'digo',
-    traer: 'traigo',
-    caer: 'caigo',
-    oír: 'oigo',
-    venir: 'vengo',
-  };
+  const goVerbs: Record<string, string> = semProto(ES_PRIMEIRA_PESSOA_GO_JSON) as unknown as Record<string, string>;
   if (goVerbs[display]) {
     pres[0] = goVerbs[display];
   }
@@ -333,7 +328,7 @@ const FULL_IRREG: Record<
     part: string;
     notes: string[];
   }
-> = FULL_IRREG_JSON as unknown as Record<
+> = semProto(FULL_IRREG_JSON) as unknown as Record<
   string,
   {
     label: string;
@@ -456,7 +451,7 @@ function adjectiveTables(word: string): MorphTable[] {
 }
 
 const ES_SG_S = new Set<string>(ES_SG_S_JSON);
-const ES_NOUN_PL: Record<string, string> = ES_NOUN_PL_JSON as unknown as Record<string, string>;
+const ES_NOUN_PL: Record<string, string> = semProto(ES_NOUN_PL_JSON) as unknown as Record<string, string>;
 const ACUTE: Record<string, string> = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú' };
 
 /** Singular de um plural nominal espanhol, ou null. */
@@ -483,7 +478,7 @@ function esAdjectiveBase(word: string): string {
   return low;
 }
 
-const ES_IRREG_SURFACE: Record<string, string> = ES_IRREG_SURFACE_JSON as unknown as Record<string, string>;
+const ES_IRREG_SURFACE: Record<string, string> = semProto(ES_IRREG_SURFACE_JSON) as unknown as Record<string, string>;
 
 export function analyzeSpanishWord(input: string, opts?: MorphAnalyzeOptions): SpanishAnalysis | null {
   const _esClean = (input || '').trim().toLowerCase();
@@ -507,11 +502,7 @@ function analyzeSpanishWordImpl(
   const naoVerbo = !!posHint && posHint !== 'verb';
   // Demonstrativos e outras palavras invariáveis: interceptar ANTES de qualquer análise verbal
   // para evitar que 'este' seja confundido com forma de 'estar', etc.
-  const INVARIANT_DEMONSTRATIVES = new Set([
-    'este', 'esta', 'estos', 'estas',
-    'ese', 'esa', 'esos', 'esas',
-    'aquel', 'aquella', 'aquellos', 'aquellas',
-  ]);
+  const INVARIANT_DEMONSTRATIVES = new Set<string>(INVARIANT_DEMONSTRATIVES_JSON);
   if (INVARIANT_DEMONSTRATIVES.has(word)) {
     return invariantResult({
       word,
@@ -550,7 +541,7 @@ function analyzeSpanishWordImpl(
   }
   // Nomes próprios e substantivos comuns que a heurística verbal poderia
   // classificar incorretamente como verbo (ERR-51: falsos positivos verbais).
-  const NOMINAL_EXCEPTIONS = new Set(['dios', 'caos', 'allah', 'alma', 'vida', 'mar', 'paz', 'guerra', 'tiempo', 'año', 'día', 'noche', 'mano', 'cosa', 'parte', 'grupo', 'gobierno', 'país', 'ciudad', 'casa', 'familia', 'mt', 'mujer', 'lugar', 'altar', 'amanecer', 'atardecer', 'pueblo', 'trono', 'así', 'cabra', 'cabo', 'trueno']);
+  const NOMINAL_EXCEPTIONS = new Set<string>(NOMINAL_EXCEPTIONS_JSON);
   if (NOMINAL_EXCEPTIONS.has(word)) {
     const n = nounTables(word);
     return {
@@ -573,7 +564,7 @@ function analyzeSpanishWordImpl(
       gloss: 'tudo; todos',
     };
   }
-  if (FULL_IRREG[word]) {
+  if (Object.hasOwn(FULL_IRREG, word)) {
     const s = FULL_IRREG[word];
     return {
       lemma: word,
@@ -863,7 +854,7 @@ function analyzeSpanishWordImpl(
   }
   // -ción/-sión/-xón são substantivos: não abrem tabela de adjetivo
   // (*condenacióna). Adjetivos em -ón são raros e listados à parte.
-  const FIXED_NOUNS = new Set(['principio', 'principios', 'condenación', 'condenaciones']);
+  const FIXED_NOUNS = new Set<string>(FIXED_NOUNS_JSON);
   if (
     !FIXED_NOUNS.has(word) &&
     !/(ción|sión|xón)$/.test(word) &&
@@ -946,3 +937,9 @@ export function spanishLemmaOfForm(form: string): string[] {
     ]),
   ];
 }
+
+/** Tabelas de nome e adjetivo para a palavra que o dicionário diz não ser verbo. */
+export const nominalTables = {
+  noun: (w: string) => nounTables(w).tables,
+  adjective: (w: string) => adjectiveTables(w),
+};

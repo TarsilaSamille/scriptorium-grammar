@@ -33,6 +33,7 @@ describe('taxonomia das classes de palavras', () => {
       'conjunction',
       'numeral',
       'particle',
+      'interjection',
     ]);
     expect(CLOSED_CLASSES.map((c) => c.id)).toEqual(expect.arrayContaining(CORE_CLOSED));
     expect(new Set(WORD_CLASSES.map((c) => c.id)).size).toBe(WORD_CLASSES.length);

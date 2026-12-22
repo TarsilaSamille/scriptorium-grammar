@@ -1,6 +1,7 @@
 // ViewModel único da tela de Gramática: garante que cabeçalho, chips, tabelas,
 // notas e lista de ocorrências leiam a MESMA `activeClass` e as MESMAS `rawTables`.
 
+import { classeDoHomografo } from '../morphology/homografos';
 import type { FlatTable, NormAnalysis } from '../morphology/analysis';
 import type { LangTab } from '../morphology/adapters';
 import { closedTables } from '../morphology/classTables';
@@ -14,6 +15,7 @@ import {
 } from '../morphology/resolve';
 import { localizePos } from '../dictionary/pos';
 import { classById, classLabel, isClosedClass, type WordClassId } from '../morphology/wordClasses';
+import { lemaDaFormaFechada } from '../morphology/formasFechadas';
 import type { Lang } from '../i18n';
 
 export interface PosChipOption {
@@ -97,6 +99,14 @@ export function filterPosCounts(
   return kept.slice(0, 2);
 }
 
+/** Lema de palavra fechada: a lista da língua, ou a própria palavra (nunca um verbo parecido). */
+function lemaFechado(tab: LangTab, lemma: string, forma?: string, doMotor?: string): string {
+  const daLista = lemaDaFormaFechada(tab, forma ?? lemma) ?? lemaDaFormaFechada(tab, lemma);
+  if (daLista) return daLista;
+  const semMarcas = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  return doMotor && semMarcas(doMotor) === semMarcas(lemma) ? doMotor : lemma;
+}
+
 function tableMatchesClass(t: FlatTable, klass: WordClassId): boolean {
   if (t.wordClass) return t.wordClass === klass;
   const sec = t.section ?? '';
@@ -124,6 +134,7 @@ const INVARIANT_CLASSES = new Set<WordClassId>([
   'preposition',
   'conjunction',
   'particle',
+  'interjection',
   'article',
   'pronoun',
   'numeral',
@@ -185,12 +196,17 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
       explicitTagToClass(tab, selectedPos) ?? tagToClass(tab, selectedPos, lemma);
   } else if (manualKlass) {
     activeClass = manualKlass;
-  } else if (analysis?.kindId === 'proper' || initialProper) {
+  } else if (
+    analysis?.kindId === 'proper' ||
+    initialProper ||
+    correctedPos(tab, input.initialForm || lemma) === 'PROPN'
+  ) {
     activeClass = 'proper';
   } else if (engineClass === 'verb' && (!initialWordClass || !isClosedClass(initialWordClass))) {
     activeClass = 'verb';
   } else {
-    const closed = closedClassFor(tab, lemma, initialWordClass ?? undefined);
+    const homografo = classeDoHomografo(tab, input.initialForm || lemma);
+    const closed = homografo ?? closedClassFor(tab, lemma, initialWordClass ?? undefined, input.initialForm);
     if (closed) {
       activeClass = closed;
     } else {
@@ -200,6 +216,7 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
         initialWordClass ?? undefined,
         initialProper,
         engineClass,
+        input.initialForm,
       );
     }
   }
@@ -273,7 +290,9 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
   const displayLemma =
     analysis?.kindId === 'proper' || activeClass === 'proper'
       ? initialLemma || analysis?.lemma || lemma
-      : analysis?.lemma;
+      : isClosed
+        ? lemaFechado(tab, lemma, input.initialForm, analysis?.lemma)
+        : analysis?.lemma;
 
   // 5. Notas coerentes (nunca contraditórias com a classe resolvida nem citando
   // leituras removidas pelo filtro)

@@ -1,13 +1,9 @@
 {
   "article": [
     {
-      "caption": "Artigos",
-      "head": ["Tipo", "Masc.", "Fem.", "Neutro"],
-      "rows": [
-        ["Definido", "ille", "illa", "illud"],
-        ["Indefinido (adjetivo)", "quidam", "quaedam", "quiddam"],
-        ["Indefinido (substantivo)", "quis", "qua", "quid"]
-      ],
+      "caption": "Artigo (latim: não tem)",
+      "head": ["", "forma", "nota"],
+      "rows": [["Definido", "—", "ille, illa, illud é pronome demonstrativo"], ["Indefinido", "—", "quidam (um certo) é pronome indefinido"]],
       "note": "O latim clássico não tinha artigo definido; o demonstrativo (ille, illa, illud) originou os artigos das línguas românicas."
     }
   ],
@@ -70,6 +66,16 @@
         ["2ª", "tuus, tua, tuum", "vestri, vestra, vestrum"],
         ["3ª", "suus, sua, suum", "sui, sua, suum"]
       ]
+    },
+    {
+      "caption": "Pronomes demonstrativos e indefinidos (ille · quidam · quis)",
+      "head": ["Tipo", "Masc.", "Fem.", "Neutro"],
+      "rows": [
+        ["Demonstrativo (aquele)", "ille", "illa", "illud"],
+        ["Indefinido (um certo)", "quidam", "quaedam", "quiddam"],
+        ["Interrogativo / indefinido (quem? alguém)", "quis", "qua", "quid"]
+      ],
+      "note": "O latim clássico não tinha artigo definido; o demonstrativo (ille, illa, illud) originou os artigos das línguas românicas."
     }
   ],
   "preposition": [

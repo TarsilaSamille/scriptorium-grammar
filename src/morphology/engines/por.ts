@@ -6,6 +6,8 @@
 // dizer, poder...). Substantivo: gênero + plural. Adjetivo: flexão + grau.
 // Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
+import { semProto } from '../semProto';
+import PT_PUNCTUAL_JSON from '../../../tabelas/pt/palavras-fixas.json';
 import PT_COMPOUND_JSON from '../../../tabelas/pt/verbos-compostos.json';
 import PT_PART_JSON from '../../../tabelas/pt/participios-irregulares.json';
 import PT_STEM_CHANGE_JSON from '../../../tabelas/pt/verbos-alternancia.json';
@@ -72,7 +74,7 @@ export interface PortugueseAnalysis {
 
 export const wiktionaryUrlPt = (lemma: string): string => wiktionaryUrl(lemma, 'Portuguese');
 
-export const PORTUGUESE_KIND_LABEL: Record<PortugueseKind, string> = PORTUGUESE_KIND_LABEL_JSON as unknown as Record<PortugueseKind, string>;
+export const PORTUGUESE_KIND_LABEL: Record<PortugueseKind, string> = semProto(PORTUGUESE_KIND_LABEL_JSON) as unknown as Record<PortugueseKind, string>;
 
 
 
@@ -92,7 +94,7 @@ interface FullIrreg {
   notes: string[];
 }
 
-const FULL: Record<string, FullIrreg> = FULL_JSON as unknown as Record<string, FullIrreg>;
+const FULL: Record<string, FullIrreg> = semProto(FULL_JSON) as unknown as Record<string, FullIrreg>;
 
 // Derivados por prefixo (imp0 = imperativo tu com acento próprio).
 FULL.provir = prefixFull(FULL.vir, 'pro', 'provém');
@@ -149,7 +151,7 @@ function prefixFull(base: FullIrreg, pre: string, imp0?: string): FullIrreg {
   };
 }
 
-const STEM: Record<string, StemSpec> = STEM_JSON as unknown as Record<string, StemSpec>;
+const STEM: Record<string, StemSpec> = semProto(STEM_JSON) as unknown as Record<string, StemSpec>;
 
 function fullTables(display: string, s: FullIrreg): MorphTable[] {
   return buildFullVerbTables({
@@ -296,9 +298,9 @@ function stemTables(display: string, stem: string, conj: string, spec: StemSpec)
 // Classe tirada do infinitivo (-car ≠ -çar: fico/fique × começo/comece).
 // Verbo composto -> verbo-base (convir -> vir), particípio irregular (abrir -> aberto)
 // e mudança de vogal no presente (conferir: confiro; cobrir: cubro; subir: sobe).
-const COMPOUND: Record<string, string> = PT_COMPOUND_JSON as unknown as Record<string, string>;
-const PART_IRREG: Record<string, string> = PT_PART_JSON as unknown as Record<string, string>;
-const STEM_CHANGE: Record<string, string> = PT_STEM_CHANGE_JSON as unknown as Record<string, string>;
+const COMPOUND: Record<string, string> = semProto(PT_COMPOUND_JSON) as unknown as Record<string, string>;
+const PART_IRREG: Record<string, string> = semProto(PT_PART_JSON) as unknown as Record<string, string>;
+const STEM_CHANGE: Record<string, string> = semProto(PT_STEM_CHANGE_JSON) as unknown as Record<string, string>;
 const COMPOUND_ACCENT: Record<string, string> = { tem: 'tém', tens: 'téns', vem: 'vém', vens: 'véns' };
 
 const trocaVogal = (stem: string, de: string, para: string): string => {
@@ -543,14 +545,14 @@ function adjectiveTables(word: string): MorphTable[] {
 
 // Formas flexionadas frequentes que o verbete guarda como raiz ("andamos"
 // com POS VERB) — sem isto abriam "Palavra — andamos" sem conjugar andar.
-const PT_SURFACE_LEMMA: Record<string, string> = PT_SURFACE_LEMMA_JSON as unknown as Record<string, string>;
+const PT_SURFACE_LEMMA: Record<string, string> = semProto(PT_SURFACE_LEMMA_JSON) as unknown as Record<string, string>;
 
 // Plurais de adjetivo em -e terminados em -es (verdejantes → verdejante).
 // Sem isto o motor inventava o substantivo *verdejantes → *verdejantess.
-const PT_ADJ_SURFACE: Record<string, string> = PT_ADJ_SURFACE_JSON as unknown as Record<string, string>;
+const PT_ADJ_SURFACE: Record<string, string> = semProto(PT_ADJ_SURFACE_JSON) as unknown as Record<string, string>;
 
 // ERR-130/138/GRAM-76: plurais nominais irregulares ou com acento.
-const PT_NOUN_PL: Record<string, string> = PT_NOUN_PL_JSON as unknown as Record<string, string>;
+const PT_NOUN_PL: Record<string, string> = semProto(PT_NOUN_PL_JSON) as unknown as Record<string, string>;
 // Plurale tantum: só existem no plural (as trevas).
 const PT_PL_TANTUM = new Set<string>(PT_PL_TANTUM_JSON);
 // Singulares terminados em -s (não são plurais).
@@ -577,7 +579,7 @@ export function portugueseNounSingular(word: string): string | null {
 }
 
 // ERR-133: contrações preposição + artigo/pronome, com a decomposição.
-const PT_CONTRACTIONS: Record<string, string> = PT_CONTRACTIONS_JSON as unknown as Record<string, string>;
+const PT_CONTRACTIONS: Record<string, string> = semProto(PT_CONTRACTIONS_JSON) as unknown as Record<string, string>;
 
 /** Tabela de contração (nele = em + ele), ou null. */
 export function portugueseContraction(word: string): PortugueseAnalysis | null {
@@ -601,7 +603,7 @@ export function portugueseContraction(word: string): PortugueseAnalysis | null {
   };
 }
 
-const PT_IRREG_SURFACE: Record<string, string> = PT_IRREG_SURFACE_JSON as unknown as Record<string, string>;
+const PT_IRREG_SURFACE: Record<string, string> = semProto(PT_IRREG_SURFACE_JSON) as unknown as Record<string, string>;
 
 export function analyzePortugueseWord(
   input: string,
@@ -611,22 +613,7 @@ export function analyzePortugueseWord(
   if (!word) return null;
 
   // PT-SYS-01/03/07/10 — casos pontuais de regressão (auditoria).
-  const PT_PUNCTUAL: Record<string, { lemma: string; kind: PortugueseKind; gloss?: string }> = {
-    // Verbos irregulares/forma imperativa/particípio (ERR-74/PT-SYS-03).
-    vinde: { lemma: 'vir', kind: 'verb-irregular', gloss: 'vir' },
-    dada: { lemma: 'dar', kind: 'verb-irregular', gloss: 'dar' },
-    entregue: { lemma: 'entregar', kind: 'verb-irregular', gloss: 'entregar' },
-    apareça: { lemma: 'aparecer', kind: 'verb-irregular', gloss: 'aparecer' },
-    resplandeça: { lemma: 'resplandecer', kind: 'verb-irregular', gloss: 'resplandecer' },
-    unges: { lemma: 'ungir', kind: 'verb-irregular', gloss: 'ungir' },
-    perseguiram: { lemma: 'perseguir', kind: 'verb-irregular', gloss: 'perseguir' },
-    // Pronomes/determinantes que caíam como verbos.
-    qualquer: { lemma: 'qualquer', kind: 'pronoun', gloss: 'qualquer; quaisquer' },
-    // Substantivos terminados em -ar/-er/-ir que não são verbos (PT-SYS-08).
-    lugar: { lemma: 'lugar', kind: 'noun', gloss: 'lugar; lugar' },
-    luminar: { lemma: 'luminar', kind: 'noun', gloss: 'luminar; luminária' },
-    altar: { lemma: 'altar', kind: 'noun', gloss: 'altar' },
-  };
+  const PT_PUNCTUAL: Record<string, { lemma: string; kind: PortugueseKind; gloss?: string }> = semProto(PT_PUNCTUAL_JSON) as unknown as Record<string, { lemma: string; kind: PortugueseKind; gloss?: string }>;
   const punt = PT_PUNCTUAL[word];
   if (punt) {
     return {
@@ -830,7 +817,7 @@ export function analyzePortugueseWord(
 }
 
 // ---- particípios duplos (forma regular + curta): pago/pagado, ganho/ganhado…
-const PART2: Record<string, string> = PART2_JSON as unknown as Record<string, string>;
+const PART2: Record<string, string> = semProto(PART2_JSON) as unknown as Record<string, string>;
 
 /** Exibição do particípio com a forma curta quando existir. */
 export function participleDisplay(display: string, regular: string): string {
@@ -923,3 +910,9 @@ function analyzePtClitic(word: string): PortugueseAnalysis | null {
   }
   return null;
 }
+
+/** Tabelas de nome e adjetivo para a palavra que o dicionário diz não ser verbo. */
+export const nominalTables = {
+  noun: (w: string) => nounTables(w).tables,
+  adjective: (w: string) => adjectiveTables(w),
+};

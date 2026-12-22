@@ -9,6 +9,7 @@
  * raiz simples.
  */
 
+import { semProto } from '../semProto';
 import PREVERB_RULES_JSON from '../../../tabelas/grc/preverbios.json';
 import NON_COMPOUND_STEMS_JSON from '../../../tabelas/grc/radicais-nao-compostos.json';
 import GRC_PRINCIPAL_PARTS_JSON from '../../../tabelas/grc/partes-principais.json';
@@ -163,7 +164,7 @@ export interface PrincipalPartSpec {
   note: string;
 }
 
-export const GRC_PRINCIPAL_PARTS: Record<string, PrincipalPartSpec> = GRC_PRINCIPAL_PARTS_JSON as unknown as Record<string, PrincipalPartSpec>;
+export const GRC_PRINCIPAL_PARTS: Record<string, PrincipalPartSpec> = semProto(GRC_PRINCIPAL_PARTS_JSON) as unknown as Record<string, PrincipalPartSpec>;
 
 function prefixForm(
   form: string,

@@ -1,0 +1,11 @@
+{
+  "רְשָׁעִים": ["רָשָׁע", "plural (-ִים)"],
+  "תּוֹרַת": ["תּוֹרָה", "estado construto (“a lei de”)"],
+  "בְּתוֹרַת": ["תּוֹרָה", "בְּ “em” + estado construto (“na lei de”)"],
+  "וּבְתוֹרָתוֹ": ["תּוֹרָה", "וּ “e” + בְּ “em” + sufixo 3ª ms -וֹ (“e na lei dele”)"],
+  "בַּעֲצַת": ["עֵצָה", "בְּ “em” + estado construto (“no conselho de”)"],
+  "פְּנֵי": ["פָּנִים", "estado construto (“a face de”)"],
+  "חֶפְצוֹ": ["חֵפֶץ", "sufixo 3ª ms -וֹ (“o prazer dele”)"],
+  "תֹהוּ": ["תֹּהוּ", "sem dagesh após palavra terminada em vogal"],
+  "וָבֹהוּ": ["בֹּהוּ", "וָ “e” + בֹהוּ (“e vazia”)"]
+}

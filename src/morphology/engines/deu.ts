@@ -7,6 +7,12 @@
 // paradigma fraco/forte + prefixo separável. Mesma interface MorphTable[]
 // dos módulos grego (grc.ts), hebraico (heb.ts) e latino (lat.ts).
 // Fonte de referência/enriquecimento ao vivo: Wiktionary (sem chave).
+import { semProto } from '../semProto';
+import DE_MODAIS_JSON from '../../../tabelas/de/modais.json';
+import PLURAL_IRREG_JSON from '../../../tabelas/de/plurais-irregulares.json';
+import DE_PRETERITE_JSON from '../../../tabelas/de/preteritos.json';
+import DE_UMLAUT_PL_JSON from '../../../tabelas/de/plurais-com-umlaut.json';
+import DEMONSTRATIVES_JSON from '../../../tabelas/de/demonstrativos.json';
 import GERMAN_KIND_LABEL_JSON from '../../../tabelas/de/rotulos.json';
 import DE_GLOSS_JSON from '../../../tabelas/de/glosas-motor.json';
 import STRONG_JSON from '../../../tabelas/de/verbos-fortes.json';
@@ -57,18 +63,18 @@ export interface GermanAnalysis {
 
 export const wiktionaryUrlDe = (lemma: string): string => wiktionaryUrl(lemma, 'German');
 
-export const GERMAN_KIND_LABEL: Record<GermanKind, string> = GERMAN_KIND_LABEL_JSON as unknown as Record<GermanKind, string>;
+export const GERMAN_KIND_LABEL: Record<GermanKind, string> = semProto(GERMAN_KIND_LABEL_JSON) as unknown as Record<GermanKind, string>;
 
 
 
 // Glossário PT dos verbos/substantivos mais frequentes na LUT.
-const DE_GLOSS: Record<string, string> = DE_GLOSS_JSON as unknown as Record<string, string>;
+const DE_GLOSS: Record<string, string> = semProto(DE_GLOSS_JSON) as unknown as Record<string, string>;
 
 // Verbos fortes: infinitivo → [3sg presente, pretérito 3sg, particípio II, usa-sein?]
-const STRONG: Record<string, [string, string, string, boolean]> = STRONG_JSON as unknown as Record<string, [string, string, string, boolean]>;
+const STRONG: Record<string, [string, string, string, boolean]> = semProto(STRONG_JSON) as unknown as Record<string, [string, string, string, boolean]>;
 
 // Verbos mistos (tema muda, desinências fracas): nennen → nannte → genannt.
-const MIXED: Record<string, [string, string, string]> = MIXED_JSON as unknown as Record<string, [string, string, string]>;
+const MIXED: Record<string, [string, string, string]> = semProto(MIXED_JSON) as unknown as Record<string, [string, string, string]>;
 
 const INSEPARABLE = INSEPARABLE_JSON as unknown as string[];
 
@@ -104,7 +110,7 @@ function semGe(inf: string): boolean {
 }
 
 // Exceções do conjuntivo II forte (pretérito → tema com umlaut).
-const KONJ2_STEM_FIX: Record<string, string> = KONJ2_STEM_FIX_JSON as unknown as Record<string, string>;
+const KONJ2_STEM_FIX: Record<string, string> = semProto(KONJ2_STEM_FIX_JSON) as unknown as Record<string, string>;
 
 // Prefixos separáveis comuns.
 const SEPARABLE = SEPARABLE_JSON as unknown as string[];
@@ -259,55 +265,12 @@ function fullTables(
   return { tables, notes };
 }
 
-const IRREGULARS: Record<string, IrregularEntry> = IRREGULARS_JSON as unknown as Record<string, IrregularEntry>;
+const IRREGULARS: Record<string, IrregularEntry> = semProto(IRREGULARS_JSON) as unknown as Record<string, IrregularEntry>;
 
-const MODALS: Record<string, [string, string, string]> = MODALS_JSON as unknown as Record<string, [string, string, string]>;
+const MODALS: Record<string, [string, string, string]> = semProto(MODALS_JSON) as unknown as Record<string, [string, string, string]>;
 
 function modalFull(inf: string): { tables: MorphTable[]; notes: string[] } {
-  const forms: Record<string, string[][]> = {
-    können: [
-      ['kann', 'kannst', 'kann', 'können', 'könnt', 'können'],
-      ['konnte', 'konntest', 'konnte', 'konnten', 'konntet', 'konnten'],
-      ['könne', 'könnest', 'könne', 'können', 'könnet', 'können'],
-      ['könnte', 'könntest', 'könnte', 'könnten', 'könntet', 'könnten'],
-    ],
-    müssen: [
-      ['muss', 'musst', 'muss', 'müssen', 'müsst', 'müssen'],
-      ['musste', 'musstest', 'musste', 'mussten', 'musstet', 'mussten'],
-      ['müsse', 'müssest', 'müsse', 'müssen', 'müsset', 'müssen'],
-      ['müsste', 'müsstest', 'müsste', 'müssten', 'müsstet', 'müssten'],
-    ],
-    dürfen: [
-      ['darf', 'darfst', 'darf', 'dürfen', 'dürft', 'dürfen'],
-      ['durfte', 'durftest', 'durfte', 'durften', 'durftet', 'durften'],
-      ['dürfe', 'dürfest', 'dürfe', 'dürfen', 'dürfet', 'dürfen'],
-      ['dürfte', 'dürftest', 'dürfte', 'dürften', 'dürftet', 'dürften'],
-    ],
-    sollen: [
-      ['soll', 'sollst', 'soll', 'sollen', 'sollt', 'sollen'],
-      ['sollte', 'solltest', 'sollte', 'sollten', 'solltet', 'sollten'],
-      ['solle', 'sollest', 'solle', 'sollen', 'sollet', 'sollen'],
-      ['sollte', 'solltest', 'sollte', 'sollten', 'solltet', 'sollten'],
-    ],
-    wollen: [
-      ['will', 'willst', 'will', 'wollen', 'wollt', 'wollen'],
-      ['wollte', 'wolltest', 'wollte', 'wollten', 'wolltet', 'wollten'],
-      ['wolle', 'wollest', 'wolle', 'wollen', 'wollet', 'wollen'],
-      ['wollte', 'wolltest', 'wollte', 'wollten', 'wolltet', 'wollten'],
-    ],
-    mögen: [
-      ['mag', 'magst', 'mag', 'mögen', 'mögt', 'mögen'],
-      ['mochte', 'mochtest', 'mochte', 'mochten', 'mochtet', 'mochten'],
-      ['möge', 'mögest', 'möge', 'mögen', 'möget', 'mögen'],
-      ['möchte', 'möchtest', 'möchte', 'möchten', 'möchtet', 'möchten'],
-    ],
-    wissen: [
-      ['weiß', 'weißt', 'weiß', 'wissen', 'wisst', 'wissen'],
-      ['wusste', 'wusstest', 'wusste', 'wussten', 'wusstet', 'wussten'],
-      ['wisse', 'wissest', 'wisse', 'wissen', 'wisset', 'wissen'],
-      ['wüsste', 'wüsstest', 'wüsste', 'wüssten', 'wüsstet', 'wüssten'],
-    ],
-  };
+  const forms: Record<string, string[][]> = semProto(DE_MODAIS_JSON) as unknown as Record<string, string[][]>;
   const [pres, pret, konj1, konj2] = forms[inf];
   const [, , part2] = MODALS[inf];
   return {
@@ -368,7 +331,7 @@ const DE_NIS_FEM = new Set<string>(DE_NIS_FEM_JSON);
 // Masculinos fracos (n-Deklination): den/dem/des Menschen.
 const DE_WEAK_MASC = new Set<string>(DE_WEAK_MASC_JSON);
 // ERR-131/GRAM-76: plural (ou dativo plural) → singular do lema.
-const DE_SG_OF_PL: Record<string, string> = DE_SG_OF_PL_JSON as unknown as Record<string, string>;
+const DE_SG_OF_PL: Record<string, string> = semProto(DE_SG_OF_PL_JSON) as unknown as Record<string, string>;
 
 function nounTables(word: string): {
   tables: MorphTable[];
@@ -447,27 +410,7 @@ function nounTables(word: string): {
       return (map[v] ?? v) + tail;
     });
   // Plurais irregulares lexicais: a regra mecânica *Anfange não existe.
-  const PLURAL_IRREG: Record<string, string> = {
-    anfang: 'Anfänge',
-    anfänge: 'Anfänge',
-    mann: 'Männer',
-    männer: 'Männer',
-    frau: 'Frauen',
-    kind: 'Kinder',
-    haus: 'Häuser',
-    buch: 'Bücher',
-    gott: 'Götter',
-    wort: 'Wörter',
-    vater: 'Väter',
-    mutter: 'Mütter',
-    bruder: 'Brüder',
-    sohn: 'Söhne',
-    hand: 'Hände',
-    nacht: 'Nächte',
-    kraft: 'Kräfte',
-    burg: 'Burgen',
-    zeit: 'Zeiten',
-  };
+  const PLURAL_IRREG: Record<string, string> = semProto(PLURAL_IRREG_JSON) as unknown as Record<string, string>;
   let plural = PLURAL_IRREG[low] ?? `${word}e`;
   const weakMasc = DE_WEAK_MASC.has(low);
   if (low.endsWith('nis')) plural = `${word}se`;
@@ -590,14 +533,14 @@ function isGermanAdjectiveForm(lemma: string): boolean {
 
 // Formas flexionadas que o dicionário guarda como raiz: sem isto "weidet"
 // era tratado como infinitivo (*weidete → *weidettete).
-const DE_SURFACE_LEMMA: Record<string, string> = DE_SURFACE_LEMMA_JSON as unknown as Record<string, string>;
+const DE_SURFACE_LEMMA: Record<string, string> = semProto(DE_SURFACE_LEMMA_JSON) as unknown as Record<string, string>;
 
 // Classes fechadas que o sufixo verbal sequestrava (und → *unde/undest/undet).
 // O adaptador converte `unknown` pela tabela de classes fechadas do motor.
 // DE-SYS-02: classes fechadas alemãs com kind específico, para não caírem no
 // fallback verb-weak. Inclui artigos, pronomes, preposições, conjunções,
 // advérbios, numerais e contrações.
-const DE_CLOSED: Record<string, GermanKind> = DE_CLOSED_JSON as unknown as Record<string, GermanKind>;
+const DE_CLOSED: Record<string, GermanKind> = semProto(DE_CLOSED_JSON) as unknown as Record<string, GermanKind>;
 
 /**
  * Prefixo separável: vai para o fim nas formas pessoais (geht … aus) e fica
@@ -670,32 +613,12 @@ export function analyzeGermanWord(
       });
     }
   }
-  const DE_PRETERITE: Record<string, string> = {
-    ging: 'gehen', gingen: 'gehen', kam: 'kommen', kamen: 'kommen',
-    sprach: 'sprechen', gesprochen: 'sprechen', sah: 'sehen', gesehen: 'sehen',
-    gab: 'geben', gegeben: 'geben', nahm: 'nehmen', genommen: 'nehmen',
-    fand: 'finden', gefunden: 'finden', trank: 'trinken', getrunken: 'trinken',
-    sang: 'singen', gesungen: 'singen', schrieb: 'schreiben', geschrieben: 'schreiben',
-    blieb: 'bleiben', geblieben: 'bleiben', fiel: 'fallen', gefallen: 'fallen',
-    hielt: 'halten', gehalten: 'halten', ließ: 'lassen', gelassen: 'lassen',
-    lief: 'laufen', gelaufen: 'laufen', rief: 'rufen', gerufen: 'rufen',
-    trug: 'tragen', getragen: 'tragen', wuchs: 'wachsen', gewachsen: 'wachsen',
-    wusste: 'wissen', gewusst: 'wissen',
-    sahen: 'sehen', sprachen: 'sprechen',
-    gaben: 'geben', nahmen: 'nehmen',
-    war: 'sein', waren: 'sein', hatte: 'haben', hatten: 'haben',
-    wurde: 'werden', wurden: 'werden', stand: 'stehen', standen: 'stehen',
-    tat: 'tun', taten: 'tun', blieben: 'bleiben',
-  };
+  const DE_PRETERITE: Record<string, string> = semProto(DE_PRETERITE_JSON) as unknown as Record<string, string>;
   if (!opts?.posHint && DE_PRETERITE[lemma]) {
     const _base = analyzeGermanWord(DE_PRETERITE[lemma]);
     return { ..._base, notes: [`Pretérito forte de ${DE_PRETERITE[lemma]}.`, ..._base.notes] };
   }
-  const DE_UMLAUT_PL: Record<string, string> = {
-    männer: 'Mann', häuser: 'Haus', väter: 'Vater', brüder: 'Bruder',
-    söhne: 'Sohn', götter: 'Gott', bücher: 'Buch', wörter: 'Wort',
-    länder: 'Land', hände: 'Hand', städte: 'Stadt', nächte: 'Nacht',
-  };
+  const DE_UMLAUT_PL: Record<string, string> = semProto(DE_UMLAUT_PL_JSON) as unknown as Record<string, string>;
   if (!opts?.posHint && DE_UMLAUT_PL[lemma]) {
     const _base = analyzeGermanWord(DE_UMLAUT_PL[lemma]);
     return { ..._base, notes: [`“${clean}” é o plural de ${DE_UMLAUT_PL[lemma]}.`, ..._base.notes] };
@@ -732,10 +655,7 @@ export function analyzeGermanWord(
   // "derselbe" é pronome demonstrativo de identidade, não verbo fraco. Sem
   // esta tabela dedicada, forms.ts caía na lista genérica de pronomes e a
   // busca somava as ocorrências de TODOS os pronomes alemães.
-  const DEMONSTRATIVES = new Set([
-    'derselbe', 'dieselbe', 'dasselbe', 'denselben', 'demselben', 'derselben',
-    'desselben', 'dieselben',
-  ]);
+  const DEMONSTRATIVES = new Set<string>(DEMONSTRATIVES_JSON);
   if (DEMONSTRATIVES.has(lemma)) {
     return {
       lemma: 'derselbe',
@@ -795,7 +715,8 @@ export function analyzeGermanWord(
   // "Verdammliches" é o neutro de "verdammlich", não um substantivo.
   // Se posHint === 'noun' ou for substantivo em -isch (Harnisch), não trata como adjetivo.
   const ehVerboForte = opts?.posHint !== 'adjective' && (opts?.posHint === 'verb' || lemma !== 'gleichen') && /^[a-zäöüß]/.test(lemma) && !!(STRONG[lemma] ?? inseparableStrong(lemma));
-  if (opts?.posHint !== 'noun' && !ehVerboForte && isGermanAdjectiveForm(lemma)) {
+  const ehInfinitivo = opts?.posHint === 'verb' && lemma.endsWith('en');
+  if (opts?.posHint !== 'noun' && !ehVerboForte && !ehInfinitivo && isGermanAdjectiveForm(lemma)) {
     // A forma flexionada não é o lema: "Verdammliches" é o neutro de "verdammlich"
     // e "bösen" é flexão de "böse". Sem normalizar, gerava *bösee / *böseen.
     const stripped = lemma.replace(/(er|es|en|em|e)$/, '');
@@ -850,7 +771,7 @@ export function analyzeGermanWord(
     };
   }
   // Adjetivo minúsculo (gut, heilig…): antes caía em verbo fraco.
-  if (isGermanAdjective(lemma)) {
+  if (isGermanAdjective(lemma) && !(opts?.posHint === 'verb' && lemma.endsWith('en'))) {
     const w = lemma;
     return {
       lemma: w,
@@ -998,3 +919,12 @@ export function germanLemmaOfForm(form: string): string[] {
   }
   return lemmaOfForm(germanIdx(), analyzeGermanWord, isDeVerb, surfaces);
 }
+
+/** Tabelas de nome e adjetivo para a palavra que o dicionário diz não ser verbo (ganz, dritte). */
+export const nominalTables = {
+  noun: (w: string) => nounTables(w).tables,
+  adjective: (w: string) => {
+    const semGrau = /^(erst|zweit|dritt|letzt|ander|besonder|halb|einzig|eingeboren|tot)(e|er|es|en|em)?$|(t|st)e$/.test(w);
+    return adjectiveTables(w).filter((t) => !semGrau || !/grau|compara/i.test(t.caption));
+  },
+};

@@ -1,0 +1,23 @@
+{
+  "fiat": { "lemma": "fio", "kind": "verb-irregular", "gloss": "tornar-se; acontecer" },
+  "faciamus": { "lemma": "facere", "kind": "verb-1", "gloss": "fazer; criar" },
+  "vidimus": { "lemma": "videre", "kind": "verb-2", "gloss": "ver" },
+  "faciens": { "lemma": "facere", "kind": "verb-1", "gloss": "fazendo" },
+  "ferebatur": { "lemma": "fero", "kind": "verb-irregular", "gloss": "levar; trazer" },
+  "factumque": { "lemma": "facio", "kind": "verb-1", "gloss": "fazer" },
+  "benedixitque": { "lemma": "benedicere", "kind": "verb-2", "gloss": "abençoar" },
+  "piscibus": { "lemma": "piscis", "kind": "noun", "gloss": "peixe" },
+  "signa": { "lemma": "signum", "kind": "noun", "gloss": "sinal" },
+  "luminaria": { "lemma": "luminare", "kind": "noun", "gloss": "luminary" },
+  "lucem": { "lemma": "lux", "kind": "noun", "gloss": "luz" },
+  "tenebris": { "lemma": "tenebrae", "kind": "noun", "gloss": "trevas" },
+  "luminare": { "lemma": "luminare", "kind": "noun", "gloss": "luminary" },
+  "altare": { "lemma": "altare", "kind": "noun", "gloss": "altar" },
+  "vespere": { "lemma": "vespera", "kind": "noun", "gloss": "tarde; vespera" },
+  "genere": { "lemma": "genus", "kind": "noun", "gloss": "gênero; tipo" },
+  "viri": { "lemma": "vir", "kind": "noun", "gloss": "homem" },
+  "a": { "lemma": "ab", "kind": "preposition", "gloss": "de; de perto de" },
+  "quis": { "lemma": "quis", "kind": "pronoun", "gloss": "quem? qual?" },
+  "vere": { "lemma": "vere", "kind": "adverb", "gloss": "verdadeiramente" },
+  "mecum": { "lemma": "ego", "kind": "pronoun", "gloss": "eu" }
+}

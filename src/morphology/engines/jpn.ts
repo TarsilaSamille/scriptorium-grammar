@@ -4,6 +4,11 @@
 // desinflexionador existente (utils.deinflectJapaneseVerb) para achar a base.
 // Leitura/romaji vêm do wanakana (já no bundle) via FormCell/translit.
 
+import { semProto } from '../semProto';
+import JA_PUNCTUAL_JSON from '../../../tabelas/ja/palavras-fixas.json';
+import JA_RENYOU_JSON from '../../../tabelas/ja/formas-de-ligacao.json';
+import JP_SURFACE_JSON from '../../../tabelas/ja/formas-verbais.json';
+import JP_EXTRA_LEX_JSON from '../../../tabelas/ja/palavras-extra.json';
 import JAPANESE_KIND_LABEL_JSON from '../../../tabelas/ja/rotulos.json';
 import PARTICLES_JSON from '../../../tabelas/ja/particulas.json';
 import RU_AMBIG_JSON from '../../../tabelas/ja/verbos-godan-em-ru.json';
@@ -41,7 +46,7 @@ export interface JapaneseAnalysis {
 
 export const wiktionaryUrlJa = (lemma: string): string => wiktionaryUrl(lemma, 'Japanese');
 
-export const JAPANESE_KIND_LABEL: Record<JapaneseKind, string> = JAPANESE_KIND_LABEL_JSON as unknown as Record<JapaneseKind, string>;
+export const JAPANESE_KIND_LABEL: Record<JapaneseKind, string> = semProto(JAPANESE_KIND_LABEL_JSON) as unknown as Record<JapaneseKind, string>;
 
 const PARTICLES = new Set<string>(PARTICLES_JSON);
 
@@ -144,11 +149,11 @@ function godanTables(display: string, stem: string, last: string): MorphTable[] 
   ];
 }
 
-const JA_GODAN_READING: Record<string, { readings: string[]; glosses: string[] }> = JA_GODAN_READING_JSON as unknown as Record<string, { readings: string[]; glosses: string[] }>;
+const JA_GODAN_READING: Record<string, { readings: string[]; glosses: string[] }> = semProto(JA_GODAN_READING_JSON) as unknown as Record<string, { readings: string[]; glosses: string[] }>;
 
 // Leitura e glosa dos verbos ichidan do texto bíblico. Sem isto a tabela
 // ficava com 2 colunas enquanto 愛する e os adjetivos-i tinham 4 (M2-BUG-07).
-const JA_ICHIDAN_READING: Record<string, { romaji: string; gloss: string }> = JA_ICHIDAN_READING_JSON as unknown as Record<string, { romaji: string; gloss: string }>;
+const JA_ICHIDAN_READING: Record<string, { romaji: string; gloss: string }> = semProto(JA_ICHIDAN_READING_JSON) as unknown as Record<string, { romaji: string; gloss: string }>;
 
 // M2-BUG-11: negar TODOS os termos — "crer; acreditar" →
 // "não crer; não acreditar" (antes só o primeiro era negado).
@@ -194,8 +199,8 @@ function ichidanTables(display: string, stem: string): MorphTable[] {
 // Romaji e glosa dos compostos de する que aparecem no texto bíblico. O
 // paradigma NÃO pode usar as formas nuas (する/した/できる): num composto como
 // 愛する a leitura é aisuru e as glosas são de “amar”, não de “fazer/poder”.
-const SURU_PREFIX_ROMAJI: Record<string, string> = SURU_PREFIX_ROMAJI_JSON as unknown as Record<string, string>;
-const SURU_COMPOUND_GLOSS: Record<string, string> = SURU_COMPOUND_GLOSS_JSON as unknown as Record<string, string>;
+const SURU_PREFIX_ROMAJI: Record<string, string> = semProto(SURU_PREFIX_ROMAJI_JSON) as unknown as Record<string, string>;
+const SURU_COMPOUND_GLOSS: Record<string, string> = semProto(SURU_COMPOUND_GLOSS_JSON) as unknown as Record<string, string>;
 
 const SURU_TABLES = (display: string): MorphTable[] => {
   const prefix = display === 'する' ? '' : display.slice(0, -2);
@@ -250,7 +255,7 @@ const KURU_TABLES: MorphTable[] = KURU_TABLES_JSON as unknown as MorphTable[];
 const JA_ADJECTIVE_READING: Record<
   string,
   { romaji: string; gloss: string; neg: string; adv: string }
-> = JA_ADJECTIVE_READING_JSON as unknown as Record<
+> = semProto(JA_ADJECTIVE_READING_JSON) as unknown as Record<
   string,
   { romaji: string; gloss: string; neg: string; adv: string }
 >;
@@ -333,43 +338,7 @@ export function analyzeJapaneseWord(input: string, opts?: { posHint?: string | n
   const hint = opts?.posHint;
 
   // JA-SYS-01/02/03/04/05/06/07 — casos pontuais de regressão (auditoria).
-  const JA_PUNCTUAL: Record<string, { lemma: string; kind: JapaneseKind; gloss?: string }> = {
-    // Verbos (incluindo clássicos/JPKJV).
-    なり: { lemma: 'なる', kind: 'verb-godan', gloss: 'tornar-se; ser' },
-    せよ: { lemma: 'する', kind: 'verb-irregular', gloss: 'fazer' },
-    なれ: { lemma: 'なる', kind: 'verb-godan', gloss: 'torna-te; sê' },
-    なった: { lemma: 'なる', kind: 'verb-godan', gloss: 'tornou-se' },
-    あって: { lemma: 'ある', kind: 'verb-godan', gloss: 'existindo; tendo' },
-    いた: { lemma: 'いる', kind: 'verb-irregular', gloss: 'estando; existe' },
-    おおって: { lemma: 'おおう', kind: 'verb-godan', gloss: 'cobrindo' },
-    いきかえらせ: { lemma: 'いきかえる', kind: 'verb-ichidan', gloss: 'fazendo voltar; revivendo' },
-    負い: { lemma: '負い', kind: 'verb-godan', gloss: 'carregando; levando' },
-    // Substantivos (não são verbos/adjetivos-i).
-    はじめ: { lemma: 'はじめ', kind: 'noun', gloss: 'princípio; começo; início' },
-    おもて: { lemma: 'おもて', kind: 'noun', gloss: 'face; superfície; frente; exterior' },
-    いこい: { lemma: 'いこい', kind: 'noun', gloss: 'descanso; repouso' },
-    わざわい: { lemma: 'わざわい', kind: 'noun', gloss: 'calamidade; desgraça; infortúnio' },
-    // Advérbios.
-    また: { lemma: 'また', kind: 'adverb', gloss: 'também; novamente; e; além disso' },
-    すべて: { lemma: 'すべて', kind: 'adverb', gloss: 'tudo; todos; inteiramente' },
-    したがって: { lemma: 'したがって', kind: 'adverb', gloss: 'portanto; consequentemente' },
-    むなしく: { lemma: 'むなしく', kind: 'adverb', gloss: 'em vão; inutilmente' },
-    たとい: { lemma: 'たとい', kind: 'adverb', gloss: 'ainda que; mesmo que' },
-    // Partículas (não são verbos/adjetivos).
-    さ: { lemma: 'さ', kind: 'particle', gloss: 'certamente; qualidade; nominalizador' },
-    なく: { lemma: 'ない', kind: 'adverb', gloss: 'não; sem' },
-    // Conjunção.
-    そして: { lemma: 'そして', kind: 'conjunction', gloss: 'e; então; depois' },
-    // Partículas gramaticais (já tratadas, mas listadas para clareza).
-    の: { lemma: 'の', kind: 'particle', gloss: 'de; do; da; possessivo; sujeito; objeto' },
-    は: { lemma: 'は', kind: 'particle', gloss: 'tópico; quanto a' },
-    が: { lemma: 'が', kind: 'particle', gloss: 'sujeito; que; porém' },
-    を: { lemma: 'を', kind: 'particle', gloss: 'objeto direto; a; o' },
-    に: { lemma: 'に', kind: 'particle', gloss: 'em; no; na; para; a' },
-    // Adjetivo corrigido.
-    正い: { lemma: '正しい', kind: 'adjective-i', gloss: 'certo; correto' },
-    良し: { lemma: '良い', kind: 'adjective-i', gloss: 'bom' },
-  };
+  const JA_PUNCTUAL: Record<string, { lemma: string; kind: JapaneseKind; gloss?: string }> = semProto(JA_PUNCTUAL_JSON) as unknown as Record<string, { lemma: string; kind: JapaneseKind; gloss?: string }>;
   const punt = JA_PUNCTUAL[word];
   if (punt) {
     return {
@@ -390,12 +359,7 @@ export function analyzeJapaneseWord(input: string, opts?: { posHint?: string | n
 
   // ERR-124/132/142: forma de ligação (連用形) e forma -te de verbos comuns.
   // Antes da leitura verbal direta, que lia 知って como 知く.
-  const JA_RENYOU: Record<string, string> = {
-    呼び: '呼ぶ', 呼んで: '呼ぶ', 呼んだ: '呼ぶ',
-    信じ: '信じる', 信じて: '信じる', 信じた: '信じる',
-    知って: '知る', 知っ: '知る', 知った: '知る', 知り: '知る',
-    祈り: '祈る', 祈って: '祈る', 祈った: '祈る',
-  };
+  const JA_RENYOU: Record<string, string> = semProto(JA_RENYOU_JSON) as unknown as Record<string, string>;
   if (JA_RENYOU[word]) {
     const base = analyzeJapaneseWord(JA_RENYOU[word], { posHint: 'verb' });
     if (base) {
@@ -448,36 +412,8 @@ export function analyzeJapaneseWord(input: string, opts?: { posHint?: string | n
   }
   // Formas bíblicas fora de João 1 (Mateus 5) que a desflexão geral não alcança.
   // Antes de classifyAsVerb: 乏しく termina em く e seria lido como verbo godan.
-  const JP_SURFACE: Record<string, string> = {
-    慰さめられるで: '慰める',
-    慰められるで: '慰める',
-    // Okurigana perdido na tokenização: 乏い é grafia incompleta de 乏しい.
-    乏い: '乏しい',
-    乏し: '乏しい',
-    乏かった: '乏しい',
-    乏く: '乏しい',
-    乏しく: '乏しい',
-    乏しければ: '乏しい',
-    乏いです: '乏しい',
-    // Formas flexionadas/fragmentos de JPKJV Gênesis 1
-    あり: 'ある', にあり: 'ある', があり: 'ある', あっ: 'ある', があっ: 'ある', あれ: 'ある',
-    し: 'する', とし: 'する', さ: 'する', され: 'する', とさ: 'する', とされ: 'する',
-    なっ: 'なる', になっ: 'なる', ようになっ: 'なる',
-    // ERR-74: formas clássicas/JPKJV que caíam em unknown ou em lemma errado.
-    なった: 'なる', なり: 'なる', せよ: 'する',
-    なかっ: 'ない', もなかっ: 'ない',
-  };
-  const JP_EXTRA_LEX: Record<string, { kind: JapaneseKind; lemma: string; note: string }> = {
-    やみ: { kind: 'noun', lemma: '闇（やみ）', note: 'Substantivo invariável: やみ (yami) = trevas, escuridão.' },
-    その: { kind: 'pronoun', lemma: 'その', note: 'Pronome/determinante demonstrativo: その (sono) = esse, essa.' },
-    ように: { kind: 'particle', lemma: 'ように', note: 'Locução adverbial/conjuntiva: ように (yō ni) = como, de modo que.' },
-    た: { kind: 'particle', lemma: 'た', note: 'Auxiliar verbal de passado/aspecto perfeito (-ta).' },
-    て: { kind: 'particle', lemma: 'て', note: 'Partícula conectiva (forma -te) que encadeia ações.' },
-    られ: { kind: 'particle', lemma: 'られる', note: 'Auxiliar de voz passiva / potencial (-rare-).' },
-    れ: { kind: 'particle', lemma: 'れる', note: 'Auxiliar de voz passiva / potencial (-re-).' },
-    れた: { kind: 'particle', lemma: 'れる', note: 'Passado do auxiliar passivo (-reta).' },
-    い: { kind: 'particle', lemma: 'いる', note: 'Raiz de いる (aspecto contínuo -te iru) ou terminação adjetival.' },
-  };
+  const JP_SURFACE: Record<string, string> = semProto(JP_SURFACE_JSON) as unknown as Record<string, string>;
+  const JP_EXTRA_LEX: Record<string, { kind: JapaneseKind; lemma: string; note: string }> = semProto(JP_EXTRA_LEX_JSON) as unknown as Record<string, { kind: JapaneseKind; lemma: string; note: string }>;
   if (JP_EXTRA_LEX[word]) {
     const info = JP_EXTRA_LEX[word];
     return {

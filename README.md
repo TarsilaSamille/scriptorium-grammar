@@ -9,6 +9,8 @@ Consumido por:
 ## Estrutura
 
 - `src/morphology/` — 15 motores + tabelas de classe, adapters, resolve, i18n de tabelas.
+- `tabelas/<idioma>/*.json` — os dados da gramática (verbos irregulares, plurais, listas…), um arquivo por assunto; índice em `tabelas/indice.json`.
+- `docs/FORMATO-CORRECOES-GRAMATICA.md` — como escrever e aplicar uma correção.
 - `src/grammar/` — `viewModel`, `forms`, `tabs` (a UI em si fica nos apps).
 - `src/morphology/adaptersSync.ts` — versão síncrona dos adapters (imports estáticos) para o bundle.
 - `src/runtime/bundleEntry.ts` — API global `ScriptoriumGrammar` para o QuickJS.

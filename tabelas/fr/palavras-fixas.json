@@ -1,0 +1,19 @@
+{
+  "lumière": { "lemma": "lumière", "kind": "noun", "gloss": "luz" },
+  "mer": { "lemma": "mer", "kind": "noun", "gloss": "mar" },
+  "arbre": { "lemma": "arbre", "kind": "noun", "gloss": "árvore" },
+  "soir": { "lemma": "soir", "kind": "noun", "gloss": "noite" },
+  "notre": { "lemma": "notre", "kind": "adjective", "gloss": "nosso; nossa" },
+  "votre": { "lemma": "votre", "kind": "adjective", "gloss": "vosso; vossa" },
+  "premier": { "lemma": "premier", "kind": "adjective", "gloss": "primeiro" },
+  "paraisse": { "lemma": "paraître", "kind": "verb-irregular", "gloss": "parecer" },
+  "produise": { "lemma": "produire", "kind": "verb-irregular", "gloss": "produzir" },
+  "meuvent": { "lemma": "mouvoir", "kind": "verb-irregular", "gloss": "mover" },
+  "manquerai": { "lemma": "manquer", "kind": "verb-irregular", "gloss": "faltar" },
+  "desséchée": { "lemma": "dessécher", "kind": "verb-irregular", "gloss": "ressecar" },
+  "c'est": { "lemma": "être", "kind": "verb-irregular", "gloss": "ser" },
+  "rendra-t-on": { "lemma": "rendre", "kind": "verb-irregular", "gloss": "dar" },
+  "donnera-t-il": { "lemma": "donner", "kind": "verb-irregular", "gloss": "dar" },
+  "au": { "lemma": "à", "kind": "preposition", "gloss": "a; ao; à" },
+  "ne": { "lemma": "ne", "kind": "adverb", "gloss": "não" }
+}

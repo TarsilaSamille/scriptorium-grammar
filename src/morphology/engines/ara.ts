@@ -4,6 +4,11 @@
 // Substantivo: masc./fem., singular/dual/plural. Pronomes pessoais.
 // Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
+import { semProto } from '../semProto';
+import AR_BILITERAL_JSON from '../../../tabelas/ar/palavras-fixas.json';
+import AR_ADVERB_JSON from '../../../tabelas/ar/adverbios.json';
+import HOLLOW_IMP_MAP_JSON from '../../../tabelas/ar/imperativos-concavos.json';
+import ADJECTIVE_LEX_JSON from '../../../tabelas/ar/adjetivos.json';
 import ARABIC_KIND_LABEL_JSON from '../../../tabelas/ar/rotulos.json';
 import AJWAF_YA_JSON from '../../../tabelas/ar/verbos-concavos-ya.json';
 import BROKEN_SINGULAR_JSON from '../../../tabelas/ar/plurais.json';
@@ -41,7 +46,7 @@ export interface ArabicAnalysis {
 
 export const wiktionaryUrlAr = (lemma: string): string => wiktionaryUrl(lemma, 'Arabic');
 
-export const ARABIC_KIND_LABEL: Record<ArabicKind, string> = ARABIC_KIND_LABEL_JSON as unknown as Record<ArabicKind, string>;
+export const ARABIC_KIND_LABEL: Record<ArabicKind, string> = semProto(ARABIC_KIND_LABEL_JSON) as unknown as Record<ArabicKind, string>;
 
 const HEAD10 = [
   '',
@@ -406,7 +411,7 @@ const AR_SURFACE_LEMMA: Record<
   string,
   { lemma: string; analyzeAs: string; root: string; note: string; pos?: string }
 > = (() => {
-  const out: Record<string, { lemma: string; analyzeAs: string; root: string; note: string; pos?: string }> = {};
+  const out: Record<string, { lemma: string; analyzeAs: string; root: string; note: string; pos?: string }> = semProto({});
   const add = (forms: string[], lemma: string, analyzeAs: string, root: string, note: string, pos?: string) => {
     for (const f of forms) out[f] = { lemma, analyzeAs, root, note: note.replace('{f}', f), ...(pos ? { pos } : {}) };
   };
@@ -753,7 +758,7 @@ function nounTables(display: string, letters: string): { tables: MorphTable[]; n
 }
 
 // Plurais quebrados frequentes (plural → singular).
-const BROKEN_SINGULAR: Record<string, string> = BROKEN_SINGULAR_JSON as unknown as Record<string, string>;
+const BROKEN_SINGULAR: Record<string, string> = semProto(BROKEN_SINGULAR_JSON) as unknown as Record<string, string>;
 
 function pronounTables(): MorphTable[] {
   return [
@@ -1150,7 +1155,7 @@ const AR_RADICAL_INICIAL =
 
 export function analyzeArabicWord(
   input: string,
-  opts?: { posHint?: string | null; afterArticle?: boolean },
+  opts?: { posHint?: string | null; afterArticle?: boolean; /** `input` é o lema do dicionário: não tem proclítico colado. */ verbete?: boolean },
 ): ArabicAnalysis | null {
   const word = input.trim();
   if (!word || !/[ء-غف-ي]/.test(word)) return null;
@@ -1211,16 +1216,7 @@ export function analyzeArabicWord(
   // em vez de manter a partícula colada no lema.
   // AR-SYS-08: palavras biliterais/geminadas essenciais (كُنْ → كان, قُلْ → قال, ظِلِّ, دَمٍ…).
   // Declarado ANTES dos proclíticos para que كُنْ não seja lido como ك + نْ.
-  const AR_BILITERAL: Record<string, { lemma: string; kind: 'noun' | 'verb'; gloss: string }> = {
-    'كُنْ': { lemma: 'كان', kind: 'verb', gloss: 'seja; torna-te' },
-    'قُلْ': { lemma: 'قال', kind: 'verb', gloss: 'diga' },
-    'ظِلِّ': { lemma: 'ظل', kind: 'noun', gloss: 'sombra de' },
-    'غِشٌّ': { lemma: 'غش', kind: 'noun', gloss: 'fraude; falsidade' },
-    'دَمٍ': { lemma: 'دم', kind: 'noun', gloss: 'sangue de' },
-    'بْنُ': { lemma: 'ابن', kind: 'noun', gloss: 'filho de' },
-    'ذا': { lemma: 'هذا', kind: 'noun', gloss: 'isto' },
-    'قَطُّ': { lemma: 'قط', kind: 'noun', gloss: 'único; somente' },
-  };
+  const AR_BILITERAL: Record<string, { lemma: string; kind: 'noun' | 'verb'; gloss: string }> = semProto(AR_BILITERAL_JSON) as unknown as Record<string, { lemma: string; kind: 'noun' | 'verb'; gloss: string }>;
   const bil = AR_BILITERAL[word];
   if (bil) {
     return {
@@ -1256,7 +1252,7 @@ export function analyzeArabicWord(
   const radicalInicial = AR_RADICAL_INICIAL.test(word.replace(DIACR, ''));
   // GRAM-73: depois do artigo não vem outro proclítico (الْبَدْءِ não é
   // ال + ب + دْء). A preposição/conjunção vem antes do artigo (بِالْ…, وَالْ…).
-  const proclitico = radicalInicial || opts?.afterArticle
+  const proclitico = radicalInicial || opts?.afterArticle || (opts?.verbete && !word.startsWith('ال'))
     ? undefined
     : PROCLITICOS_AR.find((p) => word.startsWith(p) && word.length > p.length + 1);
   if (proclitico) {
@@ -1348,14 +1344,7 @@ export function analyzeArabicWord(
   }
   // AR-SYS-05: advérbios e não-verbos não se conjugam como verbos.
   if (hint === 'adverb') {
-    const AR_ADVERB: Record<string, string> = {
-      'كذلك': 'assim também; igualmente',
-      'هكذا': 'assim; de tal modo',
-      'جدًّا': 'muito; grandemente',
-      'ليلا': 'à noite; durante a noite',
-      'أيضًا': 'também',
-      'هناك': 'ali; lá',
-    };
+    const AR_ADVERB: Record<string, string> = semProto(AR_ADVERB_JSON) as unknown as Record<string, string>;
     const gloss = AR_ADVERB[word];
     if (gloss) {
       return {
@@ -1563,21 +1552,7 @@ export function analyzeArabicWord(
       notes: [`Verbo geminado (مضاعف) da Forma I — raiz ${r1}-${r2}-${r2}.`],
     };
   }
-  const HOLLOW_IMP_MAP: Record<string, string> = {
-    قل: 'قال',
-    كن: 'كان',
-    قم: 'قام',
-    سر: 'سار',
-    خف: 'خاف',
-    نم: 'نام',
-    بع: 'باع',
-    عش: 'عاش',
-    ذق: 'ذاق',
-    تب: 'تاب',
-    زر: 'زار',
-    صم: 'صام',
-    طر: 'طار',
-  };
+  const HOLLOW_IMP_MAP: Record<string, string> = semProto(HOLLOW_IMP_MAP_JSON) as unknown as Record<string, string>;
   if (!hint && HOLLOW_IMP_MAP[letters]) {
     const target = HOLLOW_IMP_MAP[letters];
     const base = analyzeArabicWord(target, { posHint: 'verb' });
@@ -1790,7 +1765,7 @@ export function analyzeArabicWord(
   }
   // Adjetivos em padrões consonantais (خُضْرٍ "verdes") caíam no fallback
   // verbal por terem 3 consoantes e nenhuma ة.
-  const ADJECTIVE_LEX = new Set(['خضر', 'اخضر', 'احمر', 'اسود', 'ابيض', 'اصفر', 'كبير', 'صغير']);
+  const ADJECTIVE_LEX = new Set<string>(ADJECTIVE_LEX_JSON);
   if (ADJECTIVE_LEX.has(letters)) {
     const n = nounTables(word, letters);
     return {

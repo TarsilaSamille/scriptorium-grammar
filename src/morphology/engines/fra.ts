@@ -5,6 +5,11 @@
 // dire, pouvoir...). Substantivo: gênero + plural. Adjetivo: flexão + grau.
 // Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
+import { semProto } from '../semProto';
+import FR_PUNCTUAL_JSON from '../../../tabelas/fr/palavras-fixas.json';
+import FR_CONTRACTIONS_JSON from '../../../tabelas/fr/contracoes.json';
+import FR_SURFACE_JSON from '../../../tabelas/fr/formas-verbais-extra.json';
+import FR_NOMINAL_EXCEPTIONS_JSON from '../../../tabelas/fr/substantivos-fixos.json';
 import FR_COMPOUND_JSON from '../../../tabelas/fr/verbos-compostos.json';
 import { tabelasDoComposto } from './compostos';
 import FRENCH_KIND_LABEL_JSON from '../../../tabelas/fr/rotulos.json';
@@ -48,7 +53,7 @@ export interface FrenchAnalysis {
 
 export const wiktionaryUrlFr = (lemma: string): string => wiktionaryUrl(lemma, 'French');
 
-export const FRENCH_KIND_LABEL: Record<FrenchKind, string> = FRENCH_KIND_LABEL_JSON as unknown as Record<FrenchKind, string>;
+export const FRENCH_KIND_LABEL: Record<FrenchKind, string> = semProto(FRENCH_KIND_LABEL_JSON) as unknown as Record<FrenchKind, string>;
 
 const PERSONS = ['je', 'tu', 'il/elle', 'nous', 'vous', 'ils/elles'];
 
@@ -68,7 +73,7 @@ interface FullIrreg {
   notes: string[];
 }
 
-const FULL: Record<string, FullIrreg> = FULL_JSON as unknown as Record<string, FullIrreg>;
+const FULL: Record<string, FullIrreg> = semProto(FULL_JSON) as unknown as Record<string, FullIrreg>;
 
 interface StemSpec {
   pres: string[];
@@ -86,10 +91,10 @@ interface StemSpec {
   imperative?: string[];
 }
 // Tema do imperfeito/subjuntivo deriva do 1pl do presente; aqui vai direto.
-const STEM: Record<string, StemSpec> = STEM_JSON as unknown as Record<string, StemSpec>;
+const STEM: Record<string, StemSpec> = semProto(STEM_JSON) as unknown as Record<string, StemSpec>;
 
 // Verbo composto -> verbo-base (devenir -> venir).
-const COMPOUND: Record<string, string> = FR_COMPOUND_JSON as unknown as Record<string, string>;
+const COMPOUND: Record<string, string> = semProto(FR_COMPOUND_JSON) as unknown as Record<string, string>;
 
 // GRAM-74: verbos em -uire (produire, conduire, construire…) conjugavam como
 // -re regular (produi, produions). Tema em -uis- no plural, imperfeito,
@@ -361,9 +366,9 @@ function adjectiveTables(word: string): MorphTable[] {
   ];
 }
 
-const FR_IRREG_SURFACE: Record<string, string> = FR_IRREG_SURFACE_JSON as unknown as Record<string, string>;
+const FR_IRREG_SURFACE: Record<string, string> = semProto(FR_IRREG_SURFACE_JSON) as unknown as Record<string, string>;
 
-const FR_PL_IRREG: Record<string, string> = FR_PL_IRREG_JSON as unknown as Record<string, string>;
+const FR_PL_IRREG: Record<string, string> = semProto(FR_PL_IRREG_JSON) as unknown as Record<string, string>;
 // Singulares terminados em -s/-x/-z (não são plurais).
 const FR_SG_S = new Set<string>(FR_SG_S_JSON);
 
@@ -379,39 +384,14 @@ function frenchNounSingular(word: string): string | null {
   return null;
 }
 
-export function analyzeFrenchWord(input: string): FrenchAnalysis | null {
+export function analyzeFrenchWord(input: string, posHint?: string | null): FrenchAnalysis | null {
   let word = input.trim().toLowerCase();
   if (!word) return null;
 
   // FR-SYS-01/02/03/04/05/06/07/08/09 — casos pontuais de regressão (auditoria).
-  const FR_PUNCTUAL: Record<string, { lemma: string; kind: FrenchKind; gloss?: string }> = {
-    // Substantivos comuns que caíam como verbo.
-    lumière: { lemma: 'lumière', kind: 'noun', gloss: 'luz' },
-    mer: { lemma: 'mer', kind: 'noun', gloss: 'mar' },
-    arbre: { lemma: 'arbre', kind: 'noun', gloss: 'árvore' },
-    soir: { lemma: 'soir', kind: 'noun', gloss: 'noite' },
-    // Determinantes possessivos / adjetivos.
-    notre: { lemma: 'notre', kind: 'adjective', gloss: 'nosso; nossa' },
-    votre: { lemma: 'votre', kind: 'adjective', gloss: 'vosso; vossa' },
-    premier: { lemma: 'premier', kind: 'adjective', gloss: 'primeiro' },
-    // Verbos (subjuntivo, futuro, particípio).
-    paraisse: { lemma: 'paraître', kind: 'verb-irregular', gloss: 'parecer' },
-    produise: { lemma: 'produire', kind: 'verb-irregular', gloss: 'produzir' },
-    meuvent: { lemma: 'mouvoir', kind: 'verb-irregular', gloss: 'mover' },
-    manquerai: { lemma: 'manquer', kind: 'verb-irregular', gloss: 'faltar' },
-    desséchée: { lemma: 'dessécher', kind: 'verb-irregular', gloss: 'ressecar' },
-    // Contrações e elisões.
-    "c'est": { lemma: 'être', kind: 'verb-irregular', gloss: 'ser' },
-    "rendra-t-on": { lemma: 'rendre', kind: 'verb-irregular', gloss: 'dar' },
-    "donnera-t-il": { lemma: 'donner', kind: 'verb-irregular', gloss: 'dar' },
-    au: { lemma: 'à', kind: 'preposition', gloss: 'a; ao; à' },
-    // Advérbio de negação.
-    ne: { lemma: 'ne', kind: 'adverb', gloss: 'não' },
-  };
+  const FR_PUNCTUAL: Record<string, { lemma: string; kind: FrenchKind; gloss?: string }> = semProto(FR_PUNCTUAL_JSON) as unknown as Record<string, { lemma: string; kind: FrenchKind; gloss?: string }>;
   // Contrações de preposição + artigo (au = à + le).
-  const FR_CONTRACTIONS: Record<string, string> = {
-    au: 'à + le', aux: 'à + les', du: 'de + le', des: 'de + les',
-  };
+  const FR_CONTRACTIONS: Record<string, string> = semProto(FR_CONTRACTIONS_JSON) as unknown as Record<string, string>;
   if (FR_CONTRACTIONS[word]) {
     const parts = FR_CONTRACTIONS[word];
     return {
@@ -469,22 +449,10 @@ export function analyzeFrenchWord(input: string): FrenchAnalysis | null {
     }
   }
   // Formas flexionadas frequentes fora de João 1 (Romanos 8).
-  const FR_SURFACE: Record<string, string> = {
-    affectionnent: 'affectionner',
-    affectionnes: 'affectionner',
-    affectionné: 'affectionner',
-    // "je suis" em Romanos 8 é o auxiliar être, não a 1ª sg de suivre. O
-    // verbete do dicionário tem root "être; suivre" e a glosa "am; follow".
-    suis: 'être',
-    est: 'être',
-    sont: 'être',
-    sommes: 'être',
-    étais: 'être',
-    étaient: 'être',
-    fus: 'être',
-    fûmes: 'être',
-  };
-  if (FR_SURFACE[word]) {
+  const FR_SURFACE: Record<string, string> = semProto(FR_SURFACE_JSON) as unknown as Record<string, string>;
+  // étendue sem classe é o substantivo (Gn 1:6); só vira étendre com dica de verbo.
+  const soComDica = /^étendues?$/.test(word) && posHint !== 'verb';
+  if (FR_SURFACE[word] && !soComDica) {
     const base = analyzeFrenchWord(FR_SURFACE[word]);
     if (base) {
       return {
@@ -560,7 +528,7 @@ export function analyzeFrenchWord(input: string): FrenchAnalysis | null {
     };
   }
   // Nomes comuns que terminam em -re e não são verbos (ERR-51: falsos positivos verbais).
-  const FR_NOMINAL_EXCEPTIONS = new Set(['père', 'mère', 'terre', 'titre', 'oeuvre']);
+  const FR_NOMINAL_EXCEPTIONS = new Set<string>(FR_NOMINAL_EXCEPTIONS_JSON);
   if (FR_NOMINAL_EXCEPTIONS.has(word)) {
     const n = nounTables(word);
     return {
@@ -703,3 +671,9 @@ export function frenchAuxNote(lemma: string): string | null {
   }
   return 'Passé composto com avoir (j’ai parlé); com être só na passiva e nos reflexivos (ils se sont aimés).';
 }
+
+/** Tabelas de nome e adjetivo para a palavra que o dicionário diz não ser verbo. */
+export const nominalTables = {
+  noun: (w: string) => nounTables(w).tables,
+  adjective: (w: string) => adjectiveTables(w),
+};

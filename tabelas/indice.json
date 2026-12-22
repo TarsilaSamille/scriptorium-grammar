@@ -1,4 +1,6 @@
 {
+  "ar/adjetivos": { "descricao": "Adjetivos que não são lidos como substantivo", "origem": "engines/ara.ts:ADJECTIVE_LEX", "tipo": { "conjunto": "texto" } },
+  "ar/adverbios": { "descricao": "Advérbios invariáveis e a glosa", "origem": "engines/ara.ts:AR_ADVERB", "tipo": { "mapa": "texto" } },
   "ar/antes-de-verbo": { "descricao": "Palavras que anunciam um verbo", "origem": "contextDisambiguate.ts:VERB_TRIGGERS", "tipo": { "conjunto": "texto" } },
   "ar/classes-corrigidas": {
     "descricao": "Classe (UD) que vence a do dicionário. POS novo vai para o dicionário",
@@ -185,6 +187,11 @@
       }
     }
   },
+  "ar/formas-fechadas": {
+    "descricao": "Forma de artigo, pronome ou outra palavra fechada → lema mostrado",
+    "origem": "formasFechadas.ts:FORMAS",
+    "tipo": { "mapa": "texto" }
+  },
   "ar/glosas": {
     "descricao": "Lema ou forma -> glosa",
     "origem": "gloss/glossTable.ts:RAW",
@@ -194,6 +201,31 @@
     "descricao": "Glosa que vence a do dicionário",
     "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
     "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto", "es?": "texto", "id?": "texto" } } }
+  },
+  "ar/homografos-classe": {
+    "descricao": "Forma exata do texto → classe, quando a grafia sem sinais confunde duas palavras",
+    "origem": "homografos.ts:HOMOGRAFOS",
+    "tipo": {
+      "mapa": {
+        "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "numeral", "conjunction", "article", "interjection"]
+      }
+    }
+  },
+  "ar/imperativos-concavos": { "descricao": "Imperativo de verbo côncavo → verbo", "origem": "engines/ara.ts:HOLLOW_IMP_MAP", "tipo": { "mapa": "texto" } },
+  "ar/palavras-fixas": {
+    "descricao": "Palavras com análise escrita à mão (lema, classe, glosa)",
+    "origem": "engines/ara.ts:AR_BILITERAL",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma": "texto",
+          "kind": {
+            "um": ["verb", "verb-weak", "verb-derived", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "proper", "unknown"]
+          },
+          "gloss": "texto"
+        }
+      }
+    }
   },
   "ar/particulas": { "descricao": "Partículas e palavras invariáveis", "origem": "engines/ara.ts:PARTICLES", "tipo": { "lista": "texto" } },
   "ar/plurais": { "descricao": "Plural quebrado -> singular", "origem": "engines/ara.ts:BROKEN_SINGULAR", "tipo": { "mapa": "texto" } },
@@ -436,6 +468,7 @@
       }
     }
   },
+  "de/demonstrativos": { "descricao": "Demonstrativos que não são artigo", "origem": "engines/deu.ts:DEMONSTRATIVES", "tipo": { "conjunto": "texto" } },
   "de/exemplos": {
     "descricao": "Lema de exemplo de cada classe aberta",
     "origem": "classTables/index.ts:OPEN_EXAMPLES",
@@ -455,6 +488,11 @@
     }
   },
   "de/femininos-nis": { "descricao": "Substantivos femininos em -nis", "origem": "engines/deu.ts:DE_NIS_FEM", "tipo": { "conjunto": "texto" } },
+  "de/formas-fechadas": {
+    "descricao": "Forma de artigo, pronome ou outra palavra fechada → lema mostrado",
+    "origem": "formasFechadas.ts:FORMAS",
+    "tipo": { "mapa": "texto" }
+  },
   "de/formas-verbais": { "descricao": "Forma do texto -> infinitivo", "origem": "engines/deu.ts:DE_SURFACE_LEMMA", "tipo": { "mapa": "texto" } },
   "de/glosas": {
     "descricao": "Lema ou forma -> glosa",
@@ -472,9 +510,17 @@
     "origem": "engines/deu.ts:DE_WEAK_MASC",
     "tipo": { "conjunto": "texto" }
   },
+  "de/modais": {
+    "descricao": "Verbos modais: presente, passado e subjuntivo",
+    "origem": "engines/deu.ts:forms",
+    "tipo": { "mapa": { "lista": { "lista": "texto" } } }
+  },
   "de/plurais": { "descricao": "Plural -> singular", "origem": "engines/deu.ts:DE_SG_OF_PL", "tipo": { "mapa": "texto" } },
+  "de/plurais-com-umlaut": { "descricao": "Plural com trema → singular", "origem": "engines/deu.ts:DE_UMLAUT_PL", "tipo": { "mapa": "texto" } },
+  "de/plurais-irregulares": { "descricao": "Substantivo (ou plural) → plural", "origem": "engines/deu.ts:PLURAL_IRREG", "tipo": { "mapa": "texto" } },
   "de/prefixos-inseparaveis": { "descricao": "Prefixos verbais inseparáveis", "origem": "engines/deu.ts:INSEPARABLE", "tipo": { "lista": "texto" } },
   "de/prefixos-separaveis": { "descricao": "Prefixos verbais separáveis", "origem": "engines/deu.ts:SEPARABLE", "tipo": { "lista": "texto" } },
+  "de/preteritos": { "descricao": "Forma de passado → infinitivo", "origem": "engines/deu.ts:DE_PRETERITE", "tipo": { "mapa": "texto" } },
   "de/regencia": {
     "descricao": "Verbo ou preposição -> regência",
     "origem": "government.ts:RAW_GOVERNMENT",
@@ -728,6 +774,8 @@
       }
     }
   },
+  "en/comparacao-irregular": { "descricao": "Adjetivo → comparativo e superlativo", "origem": "engines/eng.ts:irr", "tipo": { "mapa": { "lista": "texto" } } },
+  "en/ed-do-tema": { "descricao": "Palavras em que -ed faz parte do tema", "origem": "engines/eng.ts:ED_DO_TEMA", "tipo": { "conjunto": "texto" } },
   "en/exemplos": {
     "descricao": "Lema de exemplo de cada classe aberta",
     "origem": "classTables/index.ts:OPEN_EXAMPLES",
@@ -745,6 +793,16 @@
         "article?": "texto"
       }
     }
+  },
+  "en/formas-arcaicas": {
+    "descricao": "Forma da KJV → verbo e nota",
+    "origem": "engines/eng.ts:KJV_ARCHAIC_MAP",
+    "tipo": { "mapa": { "campos": { "lemma": "texto", "note": "texto" } } }
+  },
+  "en/formas-fechadas": {
+    "descricao": "Forma de artigo, pronome ou outra palavra fechada → lema mostrado",
+    "origem": "formasFechadas.ts:FORMAS",
+    "tipo": { "mapa": "texto" }
   },
   "en/formas-verbais": { "descricao": "Forma do texto -> verbo base", "origem": "engines/eng.ts:IRREG_SURFACE_BASE", "tipo": { "mapa": "texto" } },
   "en/glosas": {
@@ -784,6 +842,21 @@
     "origem": "engines/eng.ts:NOME_E_VERBO",
     "tipo": { "conjunto": "texto" }
   },
+  "en/palavras-fixas": {
+    "descricao": "Palavras com análise escrita à mão (classe, plural, glosa)",
+    "origem": "engines/eng.ts:EN_CORE_EXTRA",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "kind": {
+            "um": ["verb", "verb-irregular", "modal", "adverb", "noun", "adjective", "pronoun", "proper", "preposition", "conjunction", "unknown"]
+          },
+          "plural?": "texto",
+          "gloss": "texto"
+        }
+      }
+    }
+  },
   "en/phrasal-verbs": { "descricao": "Phrasal verb -> glosa", "origem": "engines/eng.ts:PHRASAL", "tipo": { "mapa": "texto" } },
   "en/plurais": { "descricao": "Plural irregular -> singular", "origem": "engines/eng.ts:IRREG_PLURAL_TO_SINGULAR", "tipo": { "mapa": "texto" } },
   "en/plurais-ves": { "descricao": "Plural em -ves -> singular", "origem": "engines/eng.ts:EN_VES_PLURALS", "tipo": { "mapa": "texto" } },
@@ -821,10 +894,17 @@
       }
     }
   },
+  "en/so-plural": {
+    "descricao": "Nomes em -s que não têm singular (ficam como estão)",
+    "origem": "engines/eng.ts:SO_PLURAL",
+    "tipo": { "conjunto": "texto" }
+  },
   "en/substantivo-ou-verbo": { "descricao": "Palavras que são substantivo e verbo", "origem": "engines/eng.ts:DUAL_NOUN_VERB", "tipo": { "conjunto": "texto" } },
   "en/substantivos": { "descricao": "Substantivos conhecidos", "origem": "engines/eng.ts:KNOWN_NOUNS", "tipo": { "conjunto": "texto" } },
+  "en/substantivos-em-ing": { "descricao": "Palavras em -ing que são substantivo", "origem": "engines/eng.ts:LEXICALIZED_ING_NOUNS", "tipo": { "conjunto": "texto" } },
   "en/verbos": { "descricao": "Verbos conhecidos (forma base)", "origem": "engines/eng.ts:BASE_VERBS", "tipo": { "conjunto": "texto" } },
   "en/verbos-dobram-consoante": { "descricao": "Verbos que dobram a consoante final", "origem": "engines/eng.ts:STRESSED_FINAL_DOUBLE", "tipo": { "conjunto": "texto" } },
+  "en/verbos-em-ly": { "descricao": "Verbos terminados em -ly", "origem": "engines/eng.ts:LY_VERBS", "tipo": { "conjunto": "texto" } },
   "en/verbos-irregulares": { "descricao": "Verbo -> [passado, particípio]", "origem": "engines/eng.ts:IRREG", "tipo": { "mapa": { "tupla": ["texto", "texto"] } } },
   "en/verbos-modais": { "descricao": "Verbos modais", "origem": "engines/eng.ts:MODALS", "tipo": { "conjunto": "texto" } },
   "es/antes-de-adjetivo": { "descricao": "Palavras que anunciam um adjetivo", "origem": "contextDisambiguate.ts:ADJ_TRIGGERS", "tipo": { "conjunto": "texto" } },
@@ -998,6 +1078,7 @@
     }
   },
   "es/cliticos": { "descricao": "Pronomes clíticos", "origem": "engines/spa.ts:ES_CLIT", "tipo": { "lista": "texto" } },
+  "es/demonstrativos": { "descricao": "Demonstrativos sem conjugação", "origem": "engines/spa.ts:INVARIANT_DEMONSTRATIVES", "tipo": { "conjunto": "texto" } },
   "es/exemplos": {
     "descricao": "Lema de exemplo de cada classe aberta",
     "origem": "classTables/index.ts:OPEN_EXAMPLES",
@@ -1015,6 +1096,11 @@
         "article?": "texto"
       }
     }
+  },
+  "es/formas-fechadas": {
+    "descricao": "Forma de artigo, pronome ou outra palavra fechada → lema mostrado",
+    "origem": "formasFechadas.ts:FORMAS",
+    "tipo": { "mapa": "texto" }
   },
   "es/formas-verbais": { "descricao": "Forma do texto -> infinitivo", "origem": "engines/spa.ts:ES_IRREG_SURFACE", "tipo": { "mapa": "texto" } },
   "es/glosas": {
@@ -1043,6 +1129,7 @@
   "es/infinitivos": { "descricao": "Infinitivos conhecidos", "origem": "engines/spa.ts:ES_KNOWN_INF", "tipo": { "conjunto": "texto" } },
   "es/participios-irregulares": { "descricao": "Infinitivo -> particípio irregular", "origem": "engines/spa.ts:PART_IRREG", "tipo": { "mapa": "texto" } },
   "es/plurais": { "descricao": "Plural -> singular", "origem": "engines/spa.ts:ES_NOUN_PL", "tipo": { "mapa": "texto" } },
+  "es/primeira-pessoa-go": { "descricao": "Infinitivo → 1ª pessoa em -go", "origem": "engines/spa.ts:goVerbs", "tipo": { "mapa": "texto" } },
   "es/regencia": {
     "descricao": "Verbo ou preposição -> regência",
     "origem": "government.ts:RAW_GOVERNMENT",
@@ -1059,6 +1146,8 @@
     "tipo": { "campos": { "verb": "texto", "noun": "texto", "adjective": "texto", "unknown": "texto", "verb-irregular": "texto" } }
   },
   "es/singulares-em-s": { "descricao": "Singulares em -s (não são plurais)", "origem": "engines/spa.ts:ES_SG_S", "tipo": { "conjunto": "texto" } },
+  "es/substantivos-excecao": { "descricao": "Palavras que parecem verbo e não são", "origem": "engines/spa.ts:NOMINAL_EXCEPTIONS", "tipo": { "conjunto": "texto" } },
+  "es/substantivos-fixos": { "descricao": "Substantivos que mantêm a própria tabela", "origem": "engines/spa.ts:FIXED_NOUNS", "tipo": { "conjunto": "texto" } },
   "es/verbos-alternancia": {
     "descricao": "Infinitivo -> alternância vocálica",
     "origem": "engines/spaMorphRules.ts:ES_STEM_CHANGE",
@@ -1276,6 +1365,7 @@
     }
   },
   "fr/cliticos": { "descricao": "Pronomes clíticos", "origem": "engines/fra.ts:FR_CLIT", "tipo": { "conjunto": "texto" } },
+  "fr/contracoes": { "descricao": "Contração → preposição + artigo", "origem": "engines/fra.ts:FR_CONTRACTIONS", "tipo": { "mapa": "texto" } },
   "fr/exemplos": {
     "descricao": "Lema de exemplo de cada classe aberta",
     "origem": "classTables/index.ts:OPEN_EXAMPLES",
@@ -1294,7 +1384,13 @@
       }
     }
   },
+  "fr/formas-fechadas": {
+    "descricao": "Forma de artigo, pronome ou outra palavra fechada → lema mostrado",
+    "origem": "formasFechadas.ts:FORMAS",
+    "tipo": { "mapa": "texto" }
+  },
   "fr/formas-verbais": { "descricao": "Forma do texto -> infinitivo", "origem": "engines/fra.ts:FR_IRREG_SURFACE", "tipo": { "mapa": "texto" } },
+  "fr/formas-verbais-extra": { "descricao": "Forma do texto → infinitivo", "origem": "engines/fra.ts:FR_SURFACE", "tipo": { "mapa": "texto" } },
   "fr/glosas": {
     "descricao": "Lema ou forma -> glosa",
     "origem": "gloss/glossTable.ts:RAW",
@@ -1314,6 +1410,19 @@
           "lemma": "texto",
           "kindLabel": "texto",
           "wordClass": { "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "numeral", "conjunction", "article"] }
+        }
+      }
+    }
+  },
+  "fr/palavras-fixas": {
+    "descricao": "Palavras com análise escrita à mão (lema, classe, glosa)",
+    "origem": "engines/fra.ts:FR_PUNCTUAL",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma": "texto",
+          "kind": { "um": ["verb", "verb-irregular", "noun", "adjective", "adverb", "pronoun", "preposition", "conjunction", "unknown"] },
+          "gloss": "texto"
         }
       }
     }
@@ -1342,6 +1451,7 @@
     }
   },
   "fr/singulares-em-s": { "descricao": "Singulares em -s/-x/-z (não são plurais)", "origem": "engines/fra.ts:FR_SG_S", "tipo": { "conjunto": "texto" } },
+  "fr/substantivos-fixos": { "descricao": "Substantivos que parecem verbo", "origem": "engines/fra.ts:FR_NOMINAL_EXCEPTIONS", "tipo": { "conjunto": "texto" } },
   "fr/verbos-com-etre": { "descricao": "Verbos que usam être no passé composé", "origem": "engines/fra.ts:ETRE_VERBS", "tipo": { "conjunto": "texto" } },
   "fr/verbos-compostos": { "descricao": "Verbo composto -> verbo-base", "origem": "engines/fra.ts:COMPOUND", "tipo": { "mapa": "texto" } },
   "fr/verbos-dobram-consoante": { "descricao": "Verbos em -er que dobram a consoante", "origem": "engines/fra.ts:FR_DOUBLE_ER", "tipo": { "conjunto": "texto" } },
@@ -1575,6 +1685,12 @@
       }
     }
   },
+  "grc/formas-exatas": { "descricao": "Forma acentuada → lema", "origem": "engines/grc.ts:EXACT_SURFACE_LEMMA", "tipo": { "mapa": "texto" } },
+  "grc/formas-fechadas": {
+    "descricao": "Forma de artigo, pronome ou outra palavra fechada → lema mostrado",
+    "origem": "formasFechadas.ts:FORMAS",
+    "tipo": { "mapa": "texto" }
+  },
   "grc/formas-lemas": { "descricao": "Forma do texto (sem acento) -> lema", "origem": "engines/grc.ts:GRC_SURFACE_LEMMA", "tipo": { "mapa": "texto" } },
   "grc/glosas": {
     "descricao": "Lema ou forma -> glosa",
@@ -1622,10 +1738,44 @@
     "origem": "engines/grc.ts:INDECLINABLE",
     "tipo": { "mapa": { "campos": { "gloss": "texto", "heb?": "texto" } } }
   },
+  "grc/nomes-indeclinaveis-grafia": {
+    "descricao": "Nome próprio indeclinável → grafia e nota",
+    "origem": "engines/grc.ts:GRC_INDECL_PROPER",
+    "tipo": { "mapa": { "lista": "texto" } }
+  },
   "grc/nomes-neutros-plurais": {
     "descricao": "Nomes próprios neutros plurais",
     "origem": "engines/grc.ts:NEUTER_PL_PROPER",
     "tipo": { "mapa": { "campos": { "gloss": "texto", "gen": "texto", "dat": "texto" } } }
+  },
+  "grc/palavras-fixas": {
+    "descricao": "Palavras com análise escrita à mão (lema, classe, glosa)",
+    "origem": "engines/grc.ts:GRC_PUNCTUAL",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma": "texto",
+          "kind": {
+            "um": [
+              "verb-regular",
+              "verb-contract",
+              "verb-deponent",
+              "verb-irregular",
+              "noun",
+              "adjective",
+              "pronoun",
+              "adverb",
+              "preposition",
+              "conjunction",
+              "article",
+              "proper",
+              "unknown"
+            ]
+          },
+          "gloss": "texto"
+        }
+      }
+    }
   },
   "grc/partes-principais": {
     "descricao": "Partes principais dos verbos",
@@ -1649,6 +1799,7 @@
       }
     }
   },
+  "grc/perfeitos": { "descricao": "Forma do perfeito → verbo", "origem": "engines/grc.ts:perfMap", "tipo": { "mapa": "texto" } },
   "grc/preverbios": {
     "descricao": "Prevérbios e suas variantes",
     "origem": "engines/grcPrincipalParts.ts:PREVERB_RULES",
@@ -1692,6 +1843,11 @@
         "verb-deponent": "texto"
       }
     }
+  },
+  "grc/terceira-declinacao-irregular": {
+    "descricao": "Substantivos irregulares da 3ª declinação",
+    "origem": "engines/grc.ts:GRC_3RD_IRREG",
+    "tipo": { "mapa": { "campos": { "lemma": "texto", "stem": "texto", "sg": { "lista": "texto" }, "pl": { "lista": "texto" }, "note": "texto" } } }
   },
   "grc/verbos-contratos": {
     "descricao": "Terminações dos verbos contratos em α/ε/ο",
@@ -1982,6 +2138,12 @@
       }
     }
   },
+  "heb/formas-com-prefixo": { "descricao": "Forma do texto → prefixos", "origem": "engines/heb.ts:HEB_SURFACE_CLITICS", "tipo": { "mapa": "texto" } },
+  "heb/formas-nominais": {
+    "descricao": "Forma do texto → lema e explicação",
+    "origem": "engines/heb.ts:HEB_SURFACE_TO_LEMMA",
+    "tipo": { "mapa": { "lista": "texto" } }
+  },
   "heb/glosas": {
     "descricao": "Lema ou forma -> glosa",
     "origem": "gloss/glossTable.ts:RAW",
@@ -1992,10 +2154,33 @@
     "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
     "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto", "es?": "texto", "id?": "texto" } } }
   },
+  "heb/homografos-classe": {
+    "descricao": "Forma exata do texto → classe, quando a grafia sem sinais confunde duas palavras",
+    "origem": "homografos.ts:HOMOGRAFOS",
+    "tipo": {
+      "mapa": {
+        "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "numeral", "conjunction", "article", "interjection"]
+      }
+    }
+  },
   "heb/nomes-proprios": {
     "descricao": "Nomes próprios",
     "origem": "engines/heb-noun.ts:HEBREW_PROPER",
     "tipo": { "mapa": { "campos": { "v": "texto", "g": { "um": ["m", "f"] }, "gloss": "texto", "note?": "texto", "root?": "texto" } } }
+  },
+  "heb/palavras-fixas": {
+    "descricao": "Palavras com análise escrita à mão (lema, classe, glosa, raiz)",
+    "origem": "engines/heb.ts:HEB_PUNCTUAL",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma": "texto",
+          "kind": { "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "conjunction", "particle", "proper", "unknown"] },
+          "gloss": "texto",
+          "root": "texto"
+        }
+      }
+    }
   },
   "heb/particulas": { "descricao": "Partícula -> explicação", "origem": "engines/heb-noun.ts:PARTICLES", "tipo": { "mapa": "texto" } },
   "heb/prefixos": { "descricao": "Prefixos que o motor separa", "origem": "engines/heb.ts:PREFIXES", "tipo": { "lista": "texto" } },
@@ -2051,6 +2236,7 @@
     }
   },
   "heb/sufixos": { "descricao": "Sufixos que o motor separa", "origem": "engines/heb.ts:SUFFIXES", "tipo": { "lista": "texto" } },
+  "heb/verbos-basicos": { "descricao": "Raízes lidas sempre como verbo", "origem": "engines/heb.ts:CORE_HEB_VERBS", "tipo": { "conjunto": "texto" } },
   "heb/verbos-pe-alef": { "descricao": "Raízes pe-alef quiescentes", "origem": "engines/heb.ts:PE_ALEPH_QUIESCENT", "tipo": { "conjunto": "texto" } },
   "heb/verbos-pe-waw": {
     "descricao": "Paradigmas pe-waw",
@@ -2264,6 +2450,21 @@
     "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto", "es?": "texto", "id?": "texto" } } }
   },
   "id/nomes-proprios": { "descricao": "Nomes próprios", "origem": "engines/ind.tables.ts:PROPER", "tipo": { "conjunto": "texto" } },
+  "id/palavras-fixas": {
+    "descricao": "Palavras com análise escrita à mão (lema, classe, glosa)",
+    "origem": "engines/ind.ts:ID_PUNCTUAL",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma": "texto",
+          "kind": {
+            "um": ["verb", "noun", "adjective", "adverb", "pronoun", "particle", "preposition", "conjunction", "base", "proper", "unknown"]
+          },
+          "gloss": "texto"
+        }
+      }
+    }
+  },
   "id/palavras-funcionais": { "descricao": "Palavras funcionais", "origem": "engines/ind.tables.ts:FUNCTION", "tipo": { "conjunto": "texto" } },
   "id/prefixos": { "descricao": "Prefixos", "origem": "engines/ind.tables.ts:PREFIXES", "tipo": { "lista": "texto" } },
   "id/pronomes": { "descricao": "Pronomes pessoais", "origem": "engines/ind.tables.ts:PRONOUNS", "tipo": { "conjunto": "texto" } },
@@ -2468,6 +2669,7 @@
     }
   },
   "it/cliticos": { "descricao": "Pronomes clíticos", "origem": "engines/ita.ts:IT_CLIT", "tipo": { "lista": "texto" } },
+  "it/contracoes": { "descricao": "Contração → partes e glosa", "origem": "engines/ita.ts:IT_CONTRACTIONS", "tipo": { "mapa": { "lista": "texto" } } },
   "it/exemplos": {
     "descricao": "Lema de exemplo de cada classe aberta",
     "origem": "classTables/index.ts:OPEN_EXAMPLES",
@@ -2486,10 +2688,30 @@
       }
     }
   },
+  "it/femininos-em-e": { "descricao": "Substantivos femininos em -e (e outros fixos)", "origem": "engines/ita.ts:FEM_NOUNS_E", "tipo": { "conjunto": "texto" } },
+  "it/formas-fechadas": {
+    "descricao": "Forma de artigo, pronome ou outra palavra fechada → lema mostrado",
+    "origem": "formasFechadas.ts:FORMAS",
+    "tipo": { "mapa": "texto" }
+  },
+  "it/formas-verbais": { "descricao": "Forma do texto → infinitivo", "origem": "engines/ita.ts:IT_SURFACE", "tipo": { "mapa": "texto" } },
   "it/glosas": {
     "descricao": "Lema ou forma -> glosa",
     "origem": "gloss/glossTable.ts:RAW",
     "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto" } } }
+  },
+  "it/palavras-fixas": {
+    "descricao": "Palavras com análise escrita à mão (lema, classe, glosa)",
+    "origem": "engines/ita.ts:IT_PUNCTUAL",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma": "texto",
+          "kind": { "um": ["verb", "verb-irregular", "noun", "adjective", "adverb", "pronoun", "preposition", "conjunction", "unknown"] },
+          "gloss": "texto"
+        }
+      }
+    }
   },
   "it/plurais": { "descricao": "Plural -> singular", "origem": "engines/ita.ts:IT_SG_OF_PL", "tipo": { "mapa": "texto" } },
   "it/plurais-irregulares": { "descricao": "Singular -> plural irregular", "origem": "engines/ita.ts:IT_IRREG_PL", "tipo": { "mapa": "texto" } },
@@ -2516,6 +2738,7 @@
     }
   },
   "it/so-plural": { "descricao": "Palavras que só existem no plural", "origem": "engines/ita.ts:IT_PLURALE_TANTUM", "tipo": { "conjunto": "texto" } },
+  "it/substantivos-fixos": { "descricao": "Substantivos que parecem verbo", "origem": "engines/ita.ts:FIXED_NOUNS", "tipo": { "conjunto": "texto" } },
   "it/verbos-irregulares": {
     "descricao": "Paradigma completo de verbos irregulares",
     "origem": "engines/ita.ts:FULL",
@@ -2742,6 +2965,8 @@
       }
     }
   },
+  "ja/formas-de-ligacao": { "descricao": "Forma de ligação ou em -te → verbo", "origem": "engines/jpn.ts:JA_RENYOU", "tipo": { "mapa": "texto" } },
+  "ja/formas-verbais": { "descricao": "Forma do texto → forma de dicionário", "origem": "engines/jpn.ts:JP_SURFACE", "tipo": { "mapa": "texto" } },
   "ja/glosas": {
     "descricao": "Lema ou forma -> glosa",
     "origem": "gloss/glossTable.ts:RAW",
@@ -2751,6 +2976,15 @@
     "descricao": "Glosa que vence a do dicionário",
     "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
     "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto", "es?": "texto", "id?": "texto" } } }
+  },
+  "ja/homografos-classe": {
+    "descricao": "Forma exata do texto → classe, quando a grafia sem sinais confunde duas palavras",
+    "origem": "homografos.ts:HOMOGRAFOS",
+    "tipo": {
+      "mapa": {
+        "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "numeral", "conjunction", "article", "interjection"]
+      }
+    }
   },
   "ja/leituras-adjetivos": {
     "descricao": "Leituras e glosas de adjetivos",
@@ -2766,6 +3000,60 @@
     "descricao": "Leituras e glosas de verbos ichidan",
     "origem": "engines/jpn.ts:JA_ICHIDAN_READING",
     "tipo": { "mapa": { "campos": { "romaji": "texto", "gloss": "texto" } } }
+  },
+  "ja/palavras-extra": {
+    "descricao": "Palavras e auxiliares com nota própria",
+    "origem": "engines/jpn.ts:JP_EXTRA_LEX",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "kind": {
+            "um": [
+              "verb-godan",
+              "verb-ichidan",
+              "verb-irregular",
+              "adjective-i",
+              "adverb",
+              "copula",
+              "particle",
+              "pronoun",
+              "noun",
+              "conjunction",
+              "unknown"
+            ]
+          },
+          "lemma": "texto",
+          "note": "texto"
+        }
+      }
+    }
+  },
+  "ja/palavras-fixas": {
+    "descricao": "Palavras com análise escrita à mão (lema, classe, glosa)",
+    "origem": "engines/jpn.ts:JA_PUNCTUAL",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma": "texto",
+          "kind": {
+            "um": [
+              "verb-godan",
+              "verb-ichidan",
+              "verb-irregular",
+              "adjective-i",
+              "adverb",
+              "copula",
+              "particle",
+              "pronoun",
+              "noun",
+              "conjunction",
+              "unknown"
+            ]
+          },
+          "gloss": "texto"
+        }
+      }
+    }
   },
   "ja/particulas": { "descricao": "Partículas", "origem": "engines/jpn.ts:PARTICLES", "tipo": { "conjunto": "texto" } },
   "ja/regencia": {
@@ -2813,6 +3101,7 @@
     }
   },
   "ja/verbos-godan-em-ru": { "descricao": "Verbos em -iru/-eru que são godan", "origem": "engines/jpn.ts:RU_AMBIG", "tipo": { "conjunto": "texto" } },
+  "ko/adjetivos": { "descricao": "Adjetivos descritivos em -다", "origem": "engines/kor.ts:KO_ADJ", "tipo": { "conjunto": "texto" } },
   "ko/classes-corrigidas": {
     "descricao": "Classe (UD) que vence a do dicionário. POS novo vai para o dicionário",
     "origem": "resolve.ts:POS_CORRECTIONS",
@@ -3003,7 +3292,17 @@
       }
     }
   },
+  "ko/formas-da-palavra": {
+    "descricao": "Palavra → formas mostradas na tabela",
+    "origem": "engines/kor.ts:KO_SURFACE_FORMS",
+    "tipo": { "mapa": { "lista": "texto" } }
+  },
   "ko/formas-existenciais": { "descricao": "Forma -> 있다/없다/이다", "origem": "engines/kor.ts:KO_EXISTENTIAL_SURFACES", "tipo": { "mapa": { "um": ["있다", "없다"] } } },
+  "ko/formas-fechadas": {
+    "descricao": "Forma de artigo, pronome ou outra palavra fechada → lema mostrado",
+    "origem": "formasFechadas.ts:FORMAS",
+    "tipo": { "mapa": "texto" }
+  },
   "ko/formas-verbais": { "descricao": "Forma do texto -> lema", "origem": "engines/kor.ts:IRREGULARES", "tipo": { "mapa": "texto" } },
   "ko/glosas": {
     "descricao": "Lema ou forma -> glosa",
@@ -3015,11 +3314,35 @@
     "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
     "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto", "es?": "texto", "id?": "texto" } } }
   },
+  "ko/homografos-classe": {
+    "descricao": "Forma exata do texto → classe, quando a grafia sem sinais confunde duas palavras",
+    "origem": "homografos.ts:HOMOGRAFOS",
+    "tipo": {
+      "mapa": {
+        "um": ["verb", "noun", "adjective", "adverb", "pronoun", "preposition", "particle", "numeral", "conjunction", "article", "interjection"]
+      }
+    }
+  },
   "ko/nomes-proprios": {
     "descricao": "Nome próprio -> [romanização, glosa]",
     "origem": "engines/kor.ts:KO_PROPER",
     "tipo": { "mapa": { "tupla": ["texto", "texto"] } }
   },
+  "ko/palavras-fixas": {
+    "descricao": "Palavras com análise escrita à mão (lema, classe, glosa, papel)",
+    "origem": "engines/kor.ts:KO_PUNCTUAL",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma": "texto",
+          "kind": { "um": ["word", "noun", "adjective", "adverb", "pronoun", "proper", "verb", "particle", "unknown"] },
+          "gloss?": "texto",
+          "papel?": "texto"
+        }
+      }
+    }
+  },
+  "ko/palavras-indivisiveis": { "descricao": "Palavras que não se partem em nome + partícula", "origem": "engines/kor.ts:KO_LEXICON", "tipo": { "conjunto": "texto" } },
   "ko/particulas": { "descricao": "Partícula -> papel", "origem": "engines/kor.ts:PARTICULAS", "tipo": { "mapa": "texto" } },
   "ko/regencia": {
     "descricao": "Verbo ou preposição -> regência",
@@ -3043,6 +3366,8 @@
       }
     }
   },
+  "ko/verbos-com-paradigma": { "descricao": "Verbos com conjugação completa", "origem": "engines/kor.ts:KO_VERBS_WITH_PARADIGM", "tipo": { "conjunto": "texto" } },
+  "la/adjetivos-em-is": { "descricao": "Adjetivos em -is (não são genitivo)", "origem": "engines/lat.ts:ADJ_IS", "tipo": { "conjunto": "texto" } },
   "la/antes-de-substantivo": { "descricao": "Palavras que anunciam um substantivo", "origem": "contextDisambiguate.ts:NOUN_TRIGGERS", "tipo": { "conjunto": "texto" } },
   "la/antes-de-verbo": { "descricao": "Palavras que anunciam um verbo", "origem": "contextDisambiguate.ts:VERB_TRIGGERS", "tipo": { "conjunto": "texto" } },
   "la/classes-corrigidas": {
@@ -3231,7 +3556,14 @@
       }
     }
   },
+  "la/formas-fechadas": {
+    "descricao": "Forma de artigo, pronome ou outra palavra fechada → lema mostrado",
+    "origem": "formasFechadas.ts:FORMAS",
+    "tipo": { "mapa": "texto" }
+  },
+  "la/formas-finitas": { "descricao": "Forma finita → lema", "origem": "engines/lat.ts:FINITE", "tipo": { "mapa": "texto" } },
   "la/formas-lemas": { "descricao": "Forma da Vulgata -> lema", "origem": "engines/lat.ts:LA_VULG_SURFACE", "tipo": { "mapa": "texto" } },
+  "la/formas-verbais": { "descricao": "Forma do texto → infinitivo", "origem": "engines/lat.ts:SURFACE_VERB", "tipo": { "mapa": "texto" } },
   "la/genitivos": { "descricao": "Nominativo -> genitivo", "origem": "engines/lat.ts:LA_KNOWN_GEN", "tipo": { "mapa": "texto" } },
   "la/glosas": {
     "descricao": "Lema ou forma -> glosa",
@@ -3271,6 +3603,38 @@
     }
   },
   "la/nomes-proprios": { "descricao": "Nome próprio -> glosa", "origem": "engines/lat.ts:LA_VULG_PROPER", "tipo": { "mapa": "texto" } },
+  "la/palavras-fixas": {
+    "descricao": "Palavras com análise escrita à mão (lema, classe, glosa)",
+    "origem": "engines/lat.ts:LA_PUNCTUAL",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma": "texto",
+          "kind": {
+            "um": [
+              "verb-1",
+              "verb-2",
+              "verb-3",
+              "verb-4",
+              "verb-3io",
+              "verb-deponent",
+              "verb-irregular",
+              "noun",
+              "adjective",
+              "adverb",
+              "pronoun",
+              "preposition",
+              "conjunction",
+              "numeral",
+              "proper",
+              "unknown"
+            ]
+          },
+          "gloss": "texto"
+        }
+      }
+    }
+  },
   "la/regencia": {
     "descricao": "Verbo ou preposição -> regência",
     "origem": "government.ts:RAW_GOVERNMENT",
@@ -3552,6 +3916,11 @@
       }
     }
   },
+  "pt/formas-fechadas": {
+    "descricao": "Forma de artigo, pronome ou outra palavra fechada → lema mostrado",
+    "origem": "formasFechadas.ts:FORMAS",
+    "tipo": { "mapa": "texto" }
+  },
   "pt/formas-lemas": { "descricao": "Forma do texto -> infinitivo", "origem": "engines/por.ts:PT_SURFACE_LEMMA", "tipo": { "mapa": "texto" } },
   "pt/formas-ser-ir": { "descricao": "Formas comuns a ser e ir", "origem": "morphologyLookup.ts:PT_SER_IR", "tipo": { "conjunto": "texto" } },
   "pt/formas-verbais": { "descricao": "Forma do texto -> infinitivo", "origem": "engines/por.ts:PT_IRREG_SURFACE", "tipo": { "mapa": "texto" } },
@@ -3579,6 +3948,19 @@
     }
   },
   "pt/mesoclise-terminacoes": { "descricao": "Terminações depois do pronome na mesóclise", "origem": "engines/por.ts:PT_MESO_END", "tipo": { "conjunto": "texto" } },
+  "pt/palavras-fixas": {
+    "descricao": "Palavras com análise escrita à mão (lema, classe, glosa)",
+    "origem": "engines/por.ts:PT_PUNCTUAL",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma": "texto",
+          "kind": { "um": ["verb", "verb-irregular", "noun", "adjective", "adverb", "pronoun", "preposition", "proper", "unknown"] },
+          "gloss": "texto"
+        }
+      }
+    }
+  },
   "pt/participios-duplos": { "descricao": "Infinitivo -> particípio irregular", "origem": "engines/por.ts:PART2", "tipo": { "mapa": "texto" } },
   "pt/participios-irregulares": { "descricao": "Infinitivo -> particípio irregular", "origem": "engines/por.ts:PART_IRREG", "tipo": { "mapa": "texto" } },
   "pt/plurais": { "descricao": "Plural -> singular", "origem": "engines/por.ts:PT_NOUN_PL", "tipo": { "mapa": "texto" } },
@@ -3814,6 +4196,7 @@
       }
     }
   },
+  "ru/classes-fechadas-formas": { "descricao": "Forma → classe fechada", "origem": "engines/rus.ts:RU_FECHADO", "tipo": { "mapa": "texto" } },
   "ru/classes-fechadas-membros": {
     "descricao": "Palavras que pertencem a cada classe fechada",
     "origem": "closedClassDetect.ts:MEMBROS",
@@ -3846,6 +4229,19 @@
       }
     }
   },
+  "ru/formas-com-mutacao": {
+    "descricao": "1ª pessoa com troca de consoante → infinitivo",
+    "origem": "engines/rus.ts:RU_MUTATION_SURFACE",
+    "tipo": { "mapa": "texto" }
+  },
+  "ru/formas-de-luz": { "descricao": "Forma do texto → infinitivo", "origem": "engines/rus.ts:RU_SURFACE", "tipo": { "mapa": "texto" } },
+  "ru/formas-fechadas": {
+    "descricao": "Forma de artigo, pronome ou outra palavra fechada → lema mostrado",
+    "origem": "formasFechadas.ts:FORMAS",
+    "tipo": { "mapa": "texto" }
+  },
+  "ru/formas-verbais": { "descricao": "Forma do texto → infinitivo", "origem": "engines/rus.ts:RU_VERB_FORMS", "tipo": { "mapa": "texto" } },
+  "ru/genitivo-plural": { "descricao": "Substantivo → genitivo plural", "origem": "engines/rus.ts:RU_GEN_PL", "tipo": { "mapa": "texto" } },
   "ru/glosas": {
     "descricao": "Lema ou forma -> glosa",
     "origem": "gloss/glossTable.ts:RAW",
@@ -3856,6 +4252,12 @@
     "descricao": "Glosa que vence a do dicionário",
     "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
     "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto", "es?": "texto", "id?": "texto" } } }
+  },
+  "ru/imperativos": { "descricao": "Tema → imperativo", "origem": "engines/rus.ts:IMP_FIX", "tipo": { "mapa": "texto" } },
+  "ru/imperfectivos-sem-prefixo": {
+    "descricao": "Verbos imperfectivos que parecem ter prefixo",
+    "origem": "engines/rus.ts:IMPERFECTIVE_PREFIX_LOOKALIKES",
+    "tipo": { "conjunto": "texto" }
   },
   "ru/pares-aspecto": { "descricao": "Imperfectivo -> perfectivo", "origem": "engines/rus.ts:ASPECT_PAIRS", "tipo": { "mapa": "texto" } },
   "ru/primeira-conjugacao-excecoes": { "descricao": "Verbos em -ить de 1ª conjugação", "origem": "engines/rus.ts:FIRST_EXC", "tipo": { "lista": "texto" } },
@@ -4130,5 +4532,10 @@
     "descricao": "Rótulo que a tela mostra para cada tipo de palavra do motor",
     "origem": "engines/zho.ts:CHINESE_KIND_LABEL",
     "tipo": { "campos": { "proper": "texto", "unknown": "texto", "word": "texto" } }
+  },
+  "zh/tradicional-simplificado": {
+    "descricao": "Caractere tradicional → simplificado",
+    "origem": "../utils/diacriticPolicy.ts:ZH_TRAD_TO_SIMP",
+    "tipo": { "mapa": "texto" }
   }
 }

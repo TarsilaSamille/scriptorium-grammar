@@ -530,5 +530,7 @@
   "O coreano não tem artigo; 은/는 marca tópico, não determinidade.": "Korean has no article; 은/는 marks topic, not definiteness.",
   "O sistema é decimal posicional: um é o mesmo em 1 (一), 10 (十一) e 1000 (一千).": "The system is positional decimal: one is the same in 1 (一), 10 (十一) and 1000 (一千).",
   "O japonês tem dois sistemas: sino-japonês (counters) e nativo wago (itens soltos).": "Japanese has two systems: Sino-Japanese (with counters) and native wago (loose items).",
-  "Sistema sino-coreano, com classifiers obrigatórios: 1 é sempre 일 개 (um item), nunca il sozinho.": "Sino-Korean system with mandatory counters: 1 is always 일 개 (one item), never il alone."
+  "Sistema sino-coreano, com classifiers obrigatórios: 1 é sempre 일 개 (um item), nunca il sozinho.": "Sino-Korean system with mandatory counters: 1 is always 일 개 (one item), never il alone.",
+  "Pronomes demonstrativos e indefinidos (ille · quidam · quis)": "Demonstrative and indefinite pronouns (ille · quidam · quis)",
+  "Artigo (latim: não tem)": "Article (Latin has none)"
 }

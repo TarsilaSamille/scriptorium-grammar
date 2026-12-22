@@ -4,6 +4,14 @@
 // есть, дать...). Substantivo: 3 declinações × 6 casos. Adjetivo: duro/mole.
 // Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
+import { semProto } from '../semProto';
+import IMP_FIX_JSON from '../../../tabelas/ru/imperativos.json';
+import IMPERFECTIVE_PREFIX_LOOKALIKES_JSON from '../../../tabelas/ru/imperfectivos-sem-prefixo.json';
+import RU_GEN_PL_JSON from '../../../tabelas/ru/genitivo-plural.json';
+import RU_FECHADO_JSON from '../../../tabelas/ru/classes-fechadas-formas.json';
+import RU_SURFACE_JSON from '../../../tabelas/ru/formas-de-luz.json';
+import RU_VERB_FORMS_JSON from '../../../tabelas/ru/formas-verbais.json';
+import RU_MUTATION_SURFACE_JSON from '../../../tabelas/ru/formas-com-mutacao.json';
 import RU_COMPOUND_JSON from '../../../tabelas/ru/verbos-compostos.json';
 import { tabelasDoComposto } from './compostos';
 import RUSSIAN_KIND_LABEL_JSON from '../../../tabelas/ru/rotulos.json';
@@ -59,7 +67,7 @@ export interface RussianAnalysis {
 
 export const wiktionaryUrlRu = (lemma: string): string => wiktionaryUrl(lemma, 'Russian');
 
-export const RUSSIAN_KIND_LABEL: Record<RussianKind, string> = RUSSIAN_KIND_LABEL_JSON as unknown as Record<RussianKind, string>;
+export const RUSSIAN_KIND_LABEL: Record<RussianKind, string> = semProto(RUSSIAN_KIND_LABEL_JSON) as unknown as Record<RussianKind, string>;
 
 const CASES = ['nominativo', 'genitivo', 'dativo', 'acusativo', 'instrumental', 'preposicional'];
 
@@ -78,7 +86,7 @@ interface FullIrreg {
   notes: string[];
 }
 
-const FULL: Record<string, FullIrreg> = FULL_JSON as unknown as Record<string, FullIrreg>;
+const FULL: Record<string, FullIrreg> = semProto(FULL_JSON) as unknown as Record<string, FullIrreg>;
 
 // ERR-121/139: verbos de tema alternante que a regra -ать gerava errado
 // (*сказаю, *назваю, *стаю, *пошёать). Gerados por família.
@@ -150,11 +158,11 @@ for (const pre of ['', 'на', 'за', 'пере', 'под', 'вы', 'о']) {
 }
 
 // Pares aspectuais (imperfeito ↔ perfectivo): o russo quase sempre anda em par.
-const ASPECT_PAIRS: Record<string, string> = ASPECT_PAIRS_JSON as unknown as Record<string, string>;
+const ASPECT_PAIRS: Record<string, string> = semProto(ASPECT_PAIRS_JSON) as unknown as Record<string, string>;
 // Glosas PT de verbos regulares comuns que não estão em FULL (irregulares).
-const RU_GLOSS: Record<string, string> = RU_GLOSS_JSON as unknown as Record<string, string>;
+const RU_GLOSS: Record<string, string> = semProto(RU_GLOSS_JSON) as unknown as Record<string, string>;
 // Verbos de movimento: unidirecional × multidirecional.
-const MOTION_NOTES: Record<string, string> = MOTION_NOTES_JSON as unknown as Record<string, string>;
+const MOTION_NOTES: Record<string, string> = semProto(MOTION_NOTES_JSON) as unknown as Record<string, string>;
 
 /** Nota de par aspectual/movimento para o cartão do verbo. */
 export function russianPairNote(lemma: string): string | null {
@@ -207,7 +215,7 @@ function conjOf(inf: string): 1 | 2 {
 }
 
 // Verbo prefixado -> verbo-base (пожить -> жить).
-const COMPOUND: Record<string, string> = RU_COMPOUND_JSON as unknown as Record<string, string>;
+const COMPOUND: Record<string, string> = semProto(RU_COMPOUND_JSON) as unknown as Record<string, string>;
 
 function verbTables(display: string, inf: string): { tables: MorphTable[]; notes: string[] } {
   const conj = conjOf(inf);
@@ -244,13 +252,7 @@ function verbTables(display: string, inf: string): { tables: MorphTable[]; notes
   }
   const past = [`${pastStem}л`, `${pastStem}ла`, `${pastStem}ло`, `${pastStem}ли`];
   // imperativo: 2ª conj → -и; 1ª → -й após vogal, -и após consoante (exceções à parte)
-  const IMP_FIX: Record<string, string> = {
-    писа: 'пиши',
-    каза: 'кажи',
-    пляса: 'пляши',
-    чеса: 'чеши',
-    реза: 'режь',
-  };
+  const IMP_FIX: Record<string, string> = semProto(IMP_FIX_JSON) as unknown as Record<string, string>;
   // M2-BUG-05: a regra mecânica -ишь → -и dava *вери; o imperativo de
   // -ерить é -ерь (верить → верь/верьте, мерить → мерь).
   const IMP_FIX_2: Record<string, string> = { вер: 'верь', мер: 'мерь' };
@@ -267,7 +269,7 @@ function verbTables(display: string, inf: string): { tables: MorphTable[]; notes
   // Prefixos como в-, вы-, вз- existem, mas verbos como верить / видеть /
   // велить NÃO são prefixados: são imperfectivos simples (o в- é parte da raiz).
   // Sem esta exceção eles ganhavam o título errado "Presente (= futuro)".
-  const IMPERFECTIVE_PREFIX_LOOKALIKES = new Set(['верить', 'видеть', 'велить', 'вещать', 'вляться']);
+  const IMPERFECTIVE_PREFIX_LOOKALIKES = new Set<string>(IMPERFECTIVE_PREFIX_LOOKALIKES_JSON);
   const perfective =
     /^(по|про|с|на|за|при|у|в|вы|пере|до|о|от|под|раз|воз|ис|пре)/.test(inf) &&
     !IMPERFECTIVE_PREFIX_LOOKALIKES.has(inf);
@@ -319,7 +321,7 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gend
     const pl = (s: string) => (hard ? s + yi(s) : s + 'и');
     // ERR-121/GRAM-76: acusativo sg. -у/-ю (тьму, землю); tema mole -ям/-ями/-ях;
     // gen. pl. com vogal móvel nos casos conhecidos (земель).
-    const RU_GEN_PL: Record<string, string> = { земля: 'земель', сестра: 'сестёр', душа: 'душ', звезда: 'звёзд', овца: 'овец', тьма: 'тем' };
+    const RU_GEN_PL: Record<string, string> = semProto(RU_GEN_PL_JSON) as unknown as Record<string, string>;
     const genPl = RU_GEN_PL[low] ?? (low.endsWith('ия') ? `${st.slice(0, -1)}ий` : hard ? st : `${st}ь`);
     tables.push(
       table(
@@ -449,7 +451,7 @@ function adjectiveTables(word: string): MorphTable[] {
 }
 
 // ERR-121/131/139: substantivos de declinação irregular.
-const RU_IRREG_NOUNS: Record<string, { sg: string[]; pl: string[]; note: string; gloss?: string }> = RU_IRREG_NOUNS_JSON as unknown as Record<string, { sg: string[]; pl: string[]; note: string; gloss?: string }>;
+const RU_IRREG_NOUNS: Record<string, { sg: string[]; pl: string[]; note: string; gloss?: string }> = semProto(RU_IRREG_NOUNS_JSON) as unknown as Record<string, { sg: string[]; pl: string[]; note: string; gloss?: string }>;
 const RU_IRREG_NOUN_OF: Record<string, string> = Object.fromEntries(
   Object.entries(RU_IRREG_NOUNS).flatMap(([lemma, s]) =>
     [...s.sg, ...s.pl].flatMap((f) => f.split(/\s*\(|\)/)[0].trim()).filter(Boolean).map((f) => [f, lemma]),
@@ -458,7 +460,7 @@ const RU_IRREG_NOUN_OF: Record<string, string> = Object.fromEntries(
 let ruFullIdx: Record<string, string> | null = null;
 function ruFullFormIndex(): Record<string, string> {
   if (ruFullIdx) return ruFullIdx;
-  const idx: Record<string, string> = {};
+  const idx: Record<string, string> = semProto({});
   for (const [inf, f] of Object.entries(FULL)) {
     for (const form of [...f.pres, ...(f.fut ?? []), ...f.past, ...f.imperative]) {
       if (form && form !== '—' && !idx[form]) idx[form] = inf;
@@ -475,22 +477,7 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
   const hint = opts?.posHint ?? null;
 
   // RU-SYS-03 / RU-SYS-06: classes fechadas com kind específico (não unknown).
-  const RU_FECHADO: Record<string, RussianKind> = {
-    'не': 'particle', 'ни': 'particle', 'бы': 'particle', 'ли': 'particle',
-    'как': 'conjunction', 'чтобы': 'conjunction', 'если': 'conjunction', 'когда': 'conjunction',
-    'где': 'adverb', 'там': 'adverb', 'здесь': 'adverb', 'сейчас': 'adverb', 'вчера': 'adverb',
-    'сегодня': 'adverb', 'завтра': 'adverb', 'уже': 'adverb', 'ещё': 'adverb', 'очень': 'adverb',
-    'его': 'pronoun', 'ее': 'pronoun', 'их': 'pronoun', 'что': 'pronoun', 'вам': 'pronoun', 'всех': 'pronoun',
-    'своему': 'pronoun', 'мой': 'pronoun', 'твой': 'pronoun', 'наш': 'pronoun', 'ваш': 'pronoun',
-    'себя': 'pronoun', 'мне': 'pronoun', 'тебе': 'pronoun', 'себе': 'pronoun',
-    'я': 'pronoun', 'ты': 'pronoun', 'он': 'pronoun', 'она': 'pronoun', 'оно': 'pronoun',
-    'мы': 'pronoun', 'вы': 'pronoun', 'они': 'pronoun',
-    'в': 'preposition', 'на': 'preposition', 'из': 'preposition', 'с': 'preposition',
-    'по': 'preposition', 'за': 'preposition', 'у': 'preposition', 'к': 'preposition',
-    'от': 'preposition', 'о': 'preposition', 'об': 'preposition', 'для': 'preposition',
-    'со': 'preposition', 'во': 'preposition', 'ко': 'preposition', 'ради': 'preposition',
-    'один': 'numeral', 'два': 'numeral',
-  };
+  const RU_FECHADO: Record<string, RussianKind> = semProto(RU_FECHADO_JSON) as unknown as Record<string, RussianKind>;
   if (RU_FECHADO[word] && (!hint || RU_FECHADO[word] === hint)) {
     return invariantResult({
       word,
@@ -522,16 +509,7 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
 
   // Formas flexionadas que caíam no fallback de substantivo (светит → *светит
   // com plural inventado): o lema é o infinitivo, não a superfície.
-  const RU_SURFACE: Record<string, string> = {
-    светит: 'светить',
-    светил: 'светить',
-    светили: 'светить',
-    свечу: 'светить',
-    // ERR-74/ERR-76: forma verbal e casos oblíquos que geravam lemas inexistentes.
-    отделил: 'отделить',
-    землю: 'земля',
-    водою: 'вода',
-  };
+  const RU_SURFACE: Record<string, string> = semProto(RU_SURFACE_JSON) as unknown as Record<string, string>;
   const irrN = RU_IRREG_NOUN_OF[word];
   if (irrN && hint !== 'verb') {
     const spec = RU_IRREG_NOUNS[irrN];
@@ -582,21 +560,7 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
   }
   // RU-SYS-01: formas verbais presentes/futuro/gerúndio/imperativo que não
   // batem no padrão de infinitivo -ть.
-  const RU_VERB_FORMS: Record<string, string> = {
-    отделяет: 'отделить',
-    отделят: 'отделить',
-    отделяю: 'отделить',
-    носился: 'носиться',
-    пойду: 'пойти',
-    иду: 'идти',
-    идет: 'идти',
-    идут: 'идти',
-    говоря: 'говорить',
-    говорит: 'говорить',
-    говорим: 'говорить',
-    сказав: 'сказать',
-    сделав: 'сделать',
-  };
+  const RU_VERB_FORMS: Record<string, string> = semProto(RU_VERB_FORMS_JSON) as unknown as Record<string, string>;
   if (RU_VERB_FORMS[word]) {
     const base = analyzeRussianWord(RU_VERB_FORMS[word]);
     if (base?.tables.length)
@@ -635,17 +599,7 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
       notes: [...FULL[word].notes, ...(pair ? [pair] : [])],
     };
   }
-  const RU_MUTATION_SURFACE: Record<string, string> = {
-    вижу: 'видеть',
-    люблю: 'любить',
-    прошу: 'просить',
-    хожу: 'ходить',
-    пишу: 'писать',
-    сижу: 'сидеть',
-    ношу: 'носить',
-    вожу: 'водить',
-    молюсь: 'молиться',
-  };
+  const RU_MUTATION_SURFACE: Record<string, string> = semProto(RU_MUTATION_SURFACE_JSON) as unknown as Record<string, string>;
   if (RU_MUTATION_SURFACE[word]) {
     const base = analyzeRussianWord(RU_MUTATION_SURFACE[word]);
     if (base) {
@@ -895,6 +849,7 @@ function reflexivizeRuTables(tables: MorphTable[], baseInf: string, reflInf: str
   // Voz reflexiva (-ся/-сь): sem isto "утешатся" caía no fallback nominal
   // em -я e gerava *утешитьси / *утешитьсах.
   const reflRules: Array<[RegExp, (s: string) => string]> = [
+    [/тись$/, (s) => `${s}ти`],
     [/аться$/, (s) => `${s}ать`],
     [/иться$/, (s) => `${s}ить`],
     [/атся$/, (s) => `${s}ить`],
@@ -910,7 +865,7 @@ function reflexivizeRuTables(tables: MorphTable[], baseInf: string, reflInf: str
     const infinitive = makeInf(word.slice(0, m.index));
     const base = analyzeRussianWord(infinitive);
     if (base && (base.kind === 'verb' || base.kind === 'verb-irregular')) {
-      const reflInf = `${infinitive}ся`;
+      const reflInf = `${infinitive}${infinitive.endsWith('ти') ? 'сь' : 'ся'}`;
       return {
         ...base,
         lemma: reflInf,
@@ -954,3 +909,9 @@ export function russianLemmaOfForm(form: string): string[] {
   const surfaces = [form.toLowerCase()];
   return lemmaOfForm(russianIdx(), analyzeRussianWord, isRuVerb, surfaces);
 }
+
+/** Tabelas de nome e adjetivo para a palavra que o dicionário diz não ser verbo. */
+export const nominalTables = {
+  noun: (w: string) => nounTables(w).tables,
+  adjective: (w: string) => adjectiveTables(w),
+};

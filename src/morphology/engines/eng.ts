@@ -4,6 +4,13 @@
 // (be, have, do, go, say...). Substantivo: plural. Adjetivo: comparação.
 // Pronomes pessoais. Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
+import { semProto } from '../semProto';
+import EN_COMPARACAO_IRREGULAR_JSON from '../../../tabelas/en/comparacao-irregular.json';
+import KJV_ARCHAIC_MAP_JSON from '../../../tabelas/en/formas-arcaicas.json';
+import EN_CORE_EXTRA_JSON from '../../../tabelas/en/palavras-fixas.json';
+import ED_DO_TEMA_JSON from '../../../tabelas/en/ed-do-tema.json';
+import LEXICALIZED_ING_NOUNS_JSON from '../../../tabelas/en/substantivos-em-ing.json';
+import LY_VERBS_JSON from '../../../tabelas/en/verbos-em-ly.json';
 import ENGLISH_KIND_LABEL_JSON from '../../../tabelas/en/rotulos.json';
 import PHRASAL_JSON from '../../../tabelas/en/phrasal-verbs.json';
 import IRREG_JSON from '../../../tabelas/en/verbos-irregulares.json';
@@ -21,6 +28,7 @@ import ADVERBS_JSON from '../../../tabelas/en/adverbios.json';
 import INVARIANT_FINAL_S_JSON from '../../../tabelas/en/invariaveis-em-s.json';
 import ADJECTIVES_JSON from '../../../tabelas/en/adjetivos.json';
 import IRREG_PLURAL_TO_SINGULAR_JSON from '../../../tabelas/en/plurais.json';
+import SO_PLURAL_JSON from '../../../tabelas/en/so-plural.json';
 import EN_VES_PLURALS_JSON from '../../../tabelas/en/plurais-ves.json';
 import EN_IRREG_DEGREE_JSON from '../../../tabelas/en/graus-irregulares.json';
 import { detectProperNoun } from '../properNouns';
@@ -64,15 +72,15 @@ export interface EnglishAnalysis {
 
 export const wiktionaryUrlEn = (lemma: string): string => wiktionaryUrl(lemma, 'English');
 
-export const ENGLISH_KIND_LABEL: Record<EnglishKind, string> = ENGLISH_KIND_LABEL_JSON as unknown as Record<EnglishKind, string>;
+export const ENGLISH_KIND_LABEL: Record<EnglishKind, string> = semProto(ENGLISH_KIND_LABEL_JSON) as unknown as Record<EnglishKind, string>;
 
 
 
 // Phrasal verbs frequentes na Bíblia (partícula muda o sentido).
-const PHRASAL: Record<string, string> = PHRASAL_JSON as unknown as Record<string, string>;
+const PHRASAL: Record<string, string> = semProto(PHRASAL_JSON) as unknown as Record<string, string>;
 
 // infinitivo → [passado, particípio]
-const IRREG: Record<string, [string, string]> = IRREG_JSON as unknown as Record<string, [string, string]>;
+const IRREG: Record<string, [string, string]> = semProto(IRREG_JSON) as unknown as Record<string, [string, string]>;
 
 // Verbos regulares frequentes na Bíblia (forma base sem marca: o reverso só
 // acha flexionadas; sem esta lista "believe" caía em substantivo).
@@ -86,7 +94,7 @@ import { verbLemma, verbLemmaVersion } from '../verbLemmas';
 
 // Formas irregulares que não são infinitivo (made → make). Sem este mapa a
 // forma "made" caía no fallback e perdia a conjugação completa.
-const IRREG_SURFACE_BASE: Record<string, string> = IRREG_SURFACE_BASE_JSON as unknown as Record<string, string>;
+const IRREG_SURFACE_BASE: Record<string, string> = semProto(IRREG_SURFACE_BASE_JSON) as unknown as Record<string, string>;
 
 // Só aceita o mapa gerado quando a root é um infinitivo que o motor conhece:
 // evita que rótulos ruidosos do dicionário criem lemas inexistentes.
@@ -96,7 +104,7 @@ let irregSurfaceCache: { version: number; map: Record<string, string> } | undefi
 function irregularSurface(): Record<string, string> {
   const version = verbLemmaVersion();
   if (!irregSurfaceCache || irregSurfaceCache.version !== version) {
-    const map: Record<string, string> = { ...IRREG_SURFACE_BASE };
+    const map: Record<string, string> = semProto({ ...IRREG_SURFACE_BASE });
     for (const [surface, root] of Object.entries(verbLemma('en') ?? {})) {
       if (IRREG[root] && !map[surface]) map[surface] = root;
     }
@@ -177,9 +185,9 @@ function ingOf(base: string): string {
 // O analisador tratava -eth/-est como sufixo nominal e inventava "shineths".
 // Aqui as formas arcaicas são lematizadas antes de qualquer heurística de
 // substantivo, e os pronomes antigos entram na tabela ao lado dos modernos.
-const KJV_ETH: Record<string, string> = KJV_ETH_JSON as unknown as Record<string, string>;
+const KJV_ETH: Record<string, string> = semProto(KJV_ETH_JSON) as unknown as Record<string, string>;
 
-const KJV_IRREGULAR: Record<string, string> = KJV_IRREGULAR_JSON as unknown as Record<string, string>;
+const KJV_IRREGULAR: Record<string, string> = semProto(KJV_IRREGULAR_JSON) as unknown as Record<string, string>;
 
 const KJV_PRONOUNS = new Set<string>(KJV_PRONOUNS_JSON);
 
@@ -194,7 +202,7 @@ const INVARIANT_FINAL_S = new Set<string>(INVARIANT_FINAL_S_JSON);
 // Adjetivos básicos que caíam no fallback de substantivo ("true" → "trues") ou "Sem classe" ("wise").
 const ADJECTIVES = new Set<string>(ADJECTIVES_JSON);
 
-const IRREG_PLURAL_TO_SINGULAR: Record<string, string> = IRREG_PLURAL_TO_SINGULAR_JSON as unknown as Record<string, string>;
+const IRREG_PLURAL_TO_SINGULAR: Record<string, string> = semProto(IRREG_PLURAL_TO_SINGULAR_JSON) as unknown as Record<string, string>;
 
 function modalTables(word: string): MorphTable[] {
   const past =
@@ -508,14 +516,7 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[] } {
 
 function adjectiveTables(word: string): MorphTable[] {
   const low = word.toLowerCase();
-  const irr: Record<string, [string, string]> = {
-    good: ['better', 'best'],
-    bad: ['worse', 'worst'],
-    far: ['farther', 'farthest'],
-    little: ['less', 'least'],
-    much: ['more', 'most'],
-    many: ['more', 'most'],
-  };
+  const irr: Record<string, [string, string]> = semProto(EN_COMPARACAO_IRREGULAR_JSON) as unknown as Record<string, [string, string]>;
   let comp: string;
   let sup: string;
   if (irr[low]) {
@@ -613,8 +614,21 @@ export function englishLemmaOfForm(form: string): string[] {
   return out;
 }
 
-const EN_VES_PLURALS: Record<string, string> = EN_VES_PLURALS_JSON as unknown as Record<string, string>;
-const EN_IRREG_DEGREE: Record<string, string> = EN_IRREG_DEGREE_JSON as unknown as Record<string, string>;
+const SO_PLURAL = new Set<string>(SO_PLURAL_JSON);
+
+/** words → word, enemies → enemy; nome próprio e plural sem singular ficam como estão. */
+function singularRegular(input: string): string | null {
+  const w = input.trim();
+  if (w !== w.toLowerCase() || !/^[a-z]{4,}$/.test(w) || SO_PLURAL.has(w)) return null;
+  if (EN_VES_PLURALS[w]) return EN_VES_PLURALS[w];
+  if (!w.endsWith('s') || /(ss|us|is|as|os)$/.test(w)) return null;
+  if (/ies$/.test(w) && w.length > 4) return w.slice(0, -3) + 'y';
+  if (/(ss|x|z|ch|sh)es$/.test(w)) return w.slice(0, -2);
+  return w.slice(0, -1);
+}
+
+const EN_VES_PLURALS: Record<string, string> = semProto(EN_VES_PLURALS_JSON) as unknown as Record<string, string>;
+const EN_IRREG_DEGREE: Record<string, string> = semProto(EN_IRREG_DEGREE_JSON) as unknown as Record<string, string>;
 
 export function analyzeEnglishWord(input: string, opts?: MorphAnalyzeOptions): EnglishAnalysis | null {
   const word = input.trim().toLowerCase();
@@ -624,58 +638,13 @@ export function analyzeEnglishWord(input: string, opts?: MorphAnalyzeOptions): E
     if (first) return analyzeEnglishWord(first, opts);
   }
   const posHint = opts?.posHint ?? null;
-    const KJV_ARCHAIC_MAP: Record<string, { lemma: string; note: string }> = {
-    wrought: { lemma: 'work', note: 'Passado/particípio arcaico (KJV) de work (“operou, fez”).' },
-    slew: { lemma: 'slay', note: 'Passado irregular de slay (“matou”).' },
-    smote: { lemma: 'smite', note: 'Passado irregular de smite (“feriu, golpeou”).' },
-    forsook: { lemma: 'forsake', note: 'Passado irregular de forsake (“abandonou”).' },
-    beheld: { lemma: 'behold', note: 'Passado/particípio irregular de behold (“contemplou, viu”).' },
-    spake: { lemma: 'speak', note: 'Passado arcaico (KJV) de speak (“falou”).' },
-    brake: { lemma: 'break', note: 'Passado arcaico (KJV) de break (“quebrou, partiu”).' },
-    begat: { lemma: 'beget', note: 'Passado arcaico (KJV) de beget (“gerou”).' },
-    clave: { lemma: 'cleave', note: 'Passado arcaico (KJV) de cleave (“apegou-se / fendeu”).' },
-    gat: { lemma: 'get', note: 'Passado arcaico (KJV) de get (“obteve”).' },
-    sware: { lemma: 'swear', note: 'Passado arcaico (KJV) de swear (“jurou”).' },
-    drave: { lemma: 'drive', note: 'Passado arcaico (KJV) de drive (“expulsou, conduziu”).' },
-    shalt: { lemma: 'shall', note: '2ª sg. arcaica (thou shalt) do modal shall.' },
-    wilt: { lemma: 'will', note: '2ª sg. arcaica (thou wilt) do modal will.' },
-    wouldest: { lemma: 'will', note: '2ª sg. arcaica (thou wouldest) de will/would.' },
-    shouldest: { lemma: 'shall', note: '2ª sg. arcaica (thou shouldest) de shall/should.' },
-    couldest: { lemma: 'can', note: '2ª sg. arcaica (thou couldest) de can/could.' },
-    mightest: { lemma: 'may', note: '2ª sg. arcaica (thou mightest) de may/might.' },
-    doeth: { lemma: 'do', note: '3ª sg. arcaica (KJV) de do (“faz”).' },
-    dost: { lemma: 'do', note: '2ª sg. arcaica (thou dost) de do (“fazes”).' },
-    shew: { lemma: 'show', note: 'Grafia arcaica (KJV) de show (“mostrar”).' },
-    shewed: { lemma: 'show', note: 'Passado arcaico (KJV) de show (“mostrou”).' },
-    sheweth: { lemma: 'show', note: '3ª sg. arcaica (KJV) de show (“mostra”).' },
-    sworn: { lemma: 'swear', note: 'Particípio passado irregular de swear (“jurado”).' },
-    torn: { lemma: 'tear', note: 'Particípio passado irregular de tear (“rasgado”).' },
-    worn: { lemma: 'wear', note: 'Particípio passado irregular de wear (“gasto, usado”).' },
-    borne: { lemma: 'bear', note: 'Particípio passado irregular de bear (“carregado, suportado”).' },
-    hewn: { lemma: 'hew', note: 'Particípio passado irregular de hew (“talhado, cortado”).' },
-    slain: { lemma: 'slay', note: 'Particípio passado irregular de slay (“morto”).' },
-    smitten: { lemma: 'smite', note: 'Particípio passado irregular de smite (“ferido”).' },
-    forsaken: { lemma: 'forsake', note: 'Particípio passado irregular de forsake (“abandonado”).' },
-    begotten: { lemma: 'beget', note: 'Particípio passado irregular de beget (“gerado”).' },
-    fled: { lemma: 'flee', note: 'Passado/particípio irregular de flee (“fugiu, fugido”).' },
-    forgiven: { lemma: 'forgive', note: 'Particípio passado irregular de forgive (“perdoado”).' },
-    forgave: { lemma: 'forgive', note: 'Passado irregular de forgive (“perdoou”).' },
-    hidden: { lemma: 'hide', note: 'Particípio passado irregular de hide (“escondido, oculto”).' },
-    hid: { lemma: 'hide', note: 'Passado irregular de hide (“escondeu”).' },
-    trod: { lemma: 'tread', note: 'Passado irregular de tread (“pisou”).' },
-    trodden: { lemma: 'tread', note: 'Particípio passado irregular de tread (“pisado”).' },
-    dwelt: { lemma: 'dwell', note: 'Passado/particípio irregular de dwell (“habitou, morou”).' },
-    wept: { lemma: 'weep', note: 'Passado/particípio irregular de weep (“chorou”).' },
-    slept: { lemma: 'sleep', note: 'Passado/particípio irregular de sleep (“dormiu”).' },
-    kept: { lemma: 'keep', note: 'Passado/particípio irregular de keep (“guardou”).' },
-    crept: { lemma: 'creep', note: 'Passado/particípio irregular de creep (“rastejou”).' },
-    swept: { lemma: 'sweep', note: 'Passado/particípio irregular de sweep (“varreu”).' },
-    knelt: { lemma: 'kneel', note: 'Passado/particípio irregular de kneel (“ajoelhou-se”).' },
-    leapt: { lemma: 'leap', note: 'Passado/particípio irregular de leap (“saltou”).' },
-    clad: { lemma: 'clothe', note: 'Passado/particípio arcaico de clothe (“vestido”).' },
-    shod: { lemma: 'shoe', note: 'Passado/particípio irregular de shoe (“calçado”).' },
-  };
-  if (KJV_ARCHAIC_MAP[word]) {
+    const KJV_ARCHAIC_MAP: Record<string, { lemma: string; note: string }> = semProto(KJV_ARCHAIC_MAP_JSON) as unknown as Record<string, { lemma: string; note: string }>;
+  const singular = posHint === 'noun' ? singularRegular(input) : null;
+  if (singular) {
+    const n = nounTables(singular);
+    return { lemma: singular, kind: 'noun', stem: singular, conj: '—', tables: n.tables, notes: n.notes };
+  }
+  if (Object.hasOwn(KJV_ARCHAIC_MAP, word)) {
     const info = KJV_ARCHAIC_MAP[word];
     const base = info.lemma !== word ? analyzeEnglishWord(info.lemma, { posHint: 'verb' }) : null;
     if (base && base.kind !== 'unknown') {
@@ -714,34 +683,7 @@ export function analyzeEnglishWord(input: string, opts?: MorphAnalyzeOptions): E
       }
     }
   }
-  const EN_CORE_EXTRA: Record<string, { kind: 'noun' | 'verb' | 'adjective' | 'adverb' | 'proper'; plural?: string; gloss: string }> = {
-    god: { kind: 'noun', plural: 'gods', gloss: 'Deus; deus' },
-    hebrew: { kind: 'proper', gloss: 'hebraico; hebreu' },
-    heb: { kind: 'proper', gloss: 'hebraico (código)' },
-    form: { kind: 'noun', plural: 'forms', gloss: 'forma' },
-    void: { kind: 'adjective', gloss: 'vazio; informe' },
-    spirit: { kind: 'noun', plural: 'spirits', gloss: 'espírito; sopro' },
-    firmament: { kind: 'noun', plural: 'firmaments', gloss: 'firmamento; expansão' },
-    midst: { kind: 'noun', plural: 'midst', gloss: 'meio; centro' },
-    expansion: { kind: 'noun', plural: 'expansions', gloss: 'expansão; firmamento' },
-    place: { kind: 'noun', plural: 'places', gloss: 'lugar' },
-    grass: { kind: 'noun', plural: 'grasses', gloss: 'relva; erva' },
-    herb: { kind: 'noun', plural: 'herbs', gloss: 'erva; planta' },
-    sign: { kind: 'noun', plural: 'signs', gloss: 'sinal' },
-    rule: { kind: 'verb', gloss: 'governar; reger' },
-    divide: { kind: 'verb', gloss: 'dividir; separar' },
-    appear: { kind: 'verb', gloss: 'aparecer; surgir' },
-    yield: { kind: 'verb', gloss: 'produzir; dar fruto' },
-    tender: { kind: 'adjective', gloss: 'tenro; macio' },
-    greater: { kind: 'adjective', gloss: 'maior (comparativo de great)' },
-    less: { kind: 'adjective', gloss: 'menor; menos (comparativo de little)' },
-    lesser: { kind: 'adjective', gloss: 'menor (comparativo arcaico)' },
-    even: { kind: 'adverb', gloss: 'até mesmo; ainda' },
-    so: { kind: 'adverb', gloss: 'assim; portanto' },
-    together: { kind: 'adverb', gloss: 'junto; juntamente' },
-    forth: { kind: 'adverb', gloss: 'adiante; para fora' },
-    etc: { kind: 'adverb', gloss: 'etc. (abreviação)' },
-  };
+  const EN_CORE_EXTRA: Record<string, { kind: 'noun' | 'verb' | 'adjective' | 'adverb' | 'proper'; plural?: string; gloss: string }> = semProto(EN_CORE_EXTRA_JSON) as unknown as Record<string, { kind: 'noun' | 'verb' | 'adjective' | 'adverb' | 'proper'; plural?: string; gloss: string }>;
   if (!posHint && EN_CORE_EXTRA[word]) {
     const info = EN_CORE_EXTRA[word];
     if (info.kind === 'verb') {
@@ -925,30 +867,8 @@ export function analyzeEnglishWord(input: string, opts?: MorphAnalyzeOptions): E
     if (u === s || u.length < 3 || /[eolsz]$/.test(s)) return s;
     return u;
   };
-const ED_DO_TEMA = new Set(['indeed', 'seed', 'deed', 'weed', 'reed', 'steed', 'speed', 'heed', 'creed', 'greed', 'naked', 'wicked', 'sacred', 'wretched', 'hundred', 'kindred', 'hatred', 'shed', 'sled']);
-const LEXICALIZED_ING_NOUNS = new Set([
-  'beginning',
-  'understanding',
-  'offering',
-  'blessing',
-  'saying',
-  'building',
-  'dwelling',
-  'teaching',
-  'meaning',
-  'feeling',
-  'morning',
-  'evening',
-  'wedding',
-  'clothing',
-  'hearing',
-  'meeting',
-  'reading',
-  'writing',
-  'finding',
-  'keeping',
-  'standing',
-]);
+const ED_DO_TEMA = new Set<string>(ED_DO_TEMA_JSON);
+const LEXICALIZED_ING_NOUNS = new Set<string>(LEXICALIZED_ING_NOUNS_JSON);
 
   // forma flexionada de irregular (-s/-es/-ed/-ing) → base do mapa
   if (LEXICALIZED_ING_NOUNS.has(word)) {
@@ -1185,7 +1105,7 @@ const LEXICALIZED_ING_NOUNS = new Set([
   }
   // advérbio em -ly → advérbio invariável com base restaurada (verily → very, nunca *veri)
   // ERR-123: verbos em -ly (multiply, apply, reply) não são advérbios.
-  const LY_VERBS = new Set(['multiply', 'apply', 'reply', 'supply', 'rely', 'ally', 'comply', 'imply', 'sully', 'bully', 'rally', 'tally', 'dally', 'fly']);
+  const LY_VERBS = new Set<string>(LY_VERBS_JSON);
   if (word.endsWith('ly') && word.length > 4 && !LY_VERBS.has(word)) {
     const base = adverbBaseOf(word);
     return {

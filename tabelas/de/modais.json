@@ -1,0 +1,44 @@
+{
+  "können": [
+    ["kann", "kannst", "kann", "können", "könnt", "können"],
+    ["konnte", "konntest", "konnte", "konnten", "konntet", "konnten"],
+    ["könne", "könnest", "könne", "können", "könnet", "können"],
+    ["könnte", "könntest", "könnte", "könnten", "könntet", "könnten"]
+  ],
+  "müssen": [
+    ["muss", "musst", "muss", "müssen", "müsst", "müssen"],
+    ["musste", "musstest", "musste", "mussten", "musstet", "mussten"],
+    ["müsse", "müssest", "müsse", "müssen", "müsset", "müssen"],
+    ["müsste", "müsstest", "müsste", "müssten", "müsstet", "müssten"]
+  ],
+  "dürfen": [
+    ["darf", "darfst", "darf", "dürfen", "dürft", "dürfen"],
+    ["durfte", "durftest", "durfte", "durften", "durftet", "durften"],
+    ["dürfe", "dürfest", "dürfe", "dürfen", "dürfet", "dürfen"],
+    ["dürfte", "dürftest", "dürfte", "dürften", "dürftet", "dürften"]
+  ],
+  "sollen": [
+    ["soll", "sollst", "soll", "sollen", "sollt", "sollen"],
+    ["sollte", "solltest", "sollte", "sollten", "solltet", "sollten"],
+    ["solle", "sollest", "solle", "sollen", "sollet", "sollen"],
+    ["sollte", "solltest", "sollte", "sollten", "solltet", "sollten"]
+  ],
+  "wollen": [
+    ["will", "willst", "will", "wollen", "wollt", "wollen"],
+    ["wollte", "wolltest", "wollte", "wollten", "wolltet", "wollten"],
+    ["wolle", "wollest", "wolle", "wollen", "wollet", "wollen"],
+    ["wollte", "wolltest", "wollte", "wollten", "wolltet", "wollten"]
+  ],
+  "mögen": [
+    ["mag", "magst", "mag", "mögen", "mögt", "mögen"],
+    ["mochte", "mochtest", "mochte", "mochten", "mochtet", "mochten"],
+    ["möge", "mögest", "möge", "mögen", "möget", "mögen"],
+    ["möchte", "möchtest", "möchte", "möchten", "möchtet", "möchten"]
+  ],
+  "wissen": [
+    ["weiß", "weißt", "weiß", "wissen", "wisst", "wissen"],
+    ["wusste", "wusstest", "wusste", "wussten", "wusstet", "wussten"],
+    ["wisse", "wissest", "wisse", "wissen", "wisset", "wissen"],
+    ["wüsste", "wüsstest", "wüsste", "wüssten", "wüsstet", "wüssten"]
+  ]
+}

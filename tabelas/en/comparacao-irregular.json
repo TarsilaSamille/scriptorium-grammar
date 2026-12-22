@@ -1,0 +1,8 @@
+{
+  "good": ["better", "best"],
+  "bad": ["worse", "worst"],
+  "far": ["farther", "farthest"],
+  "little": ["less", "least"],
+  "much": ["more", "most"],
+  "many": ["more", "most"]
+}

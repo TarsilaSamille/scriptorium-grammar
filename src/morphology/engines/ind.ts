@@ -8,6 +8,8 @@
 // forma de entrada se regenera a partir do paradigma da raiz (autoverificação).
 // Fonte ao vivo: Wiktionary (sem chave).
 
+import { semProto } from '../semProto';
+import ID_PUNCTUAL_JSON from '../../../tabelas/id/palavras-fixas.json';
 import INDONESIAN_KIND_LABEL_JSON from '../../../tabelas/id/rotulos.json';
 import NON_ADJECTIVE_ROOTS_JSON from '../../../tabelas/id/raizes-nao-adjetivas.json';
 import ID_VERB_ROOTS_JSON from '../../../tabelas/id/raizes-verbais.json';
@@ -47,7 +49,7 @@ export interface IndonesianAnalysis {
 
 export const wiktionaryUrlId = (lemma: string): string => wiktionaryUrl(lemma, 'Indonesian');
 
-export const INDONESIAN_KIND_LABEL: Record<IndonesianKind, string> = INDONESIAN_KIND_LABEL_JSON as unknown as Record<IndonesianKind, string>;
+export const INDONESIAN_KIND_LABEL: Record<IndonesianKind, string> = semProto(INDONESIAN_KIND_LABEL_JSON) as unknown as Record<IndonesianKind, string>;
 
 // ---- morfofonêmica meN- / peN- ----
 const VOWELS = 'aiueo';
@@ -127,8 +129,11 @@ function nounTables(word: string): MorphTable[] {
   return [
     nounNumberTable({
       word: R,
-      plural: `${R}-${R}`,
-      note: 'Plural por reduplicação plena (buku-buku = livros).',
+      // laki-laki já é dobrada no singular: o plural vem de uma palavra ao lado.
+      plural: R.includes('-') ? `banyak ${R}` : `${R}-${R}`,
+      note: R.includes('-')
+        ? 'A palavra já é dobrada; o plural se marca com banyak, para ou um número.'
+        : 'Plural por reduplicação plena (buku-buku = livros).',
       section: SEC_NOUN,
     }),
     table(
@@ -421,7 +426,32 @@ export function isKnownIndonesianRoot(w: string): boolean {
   return COMMON_ROOTS.has(l) || ID_VERB_ROOTS.has(l) || NOUN_ROOTS.has(l);
 }
 
+/**
+ * O verbete dá a raiz (terang) e a classe da FORMA: penerang é substantivo e
+ * menerangi é verbo, embora a raiz sozinha seja adjetivo.
+ */
 export function analyzeIndonesianWord(
+  input: string,
+  opts?: { posHint?: string | null; surface?: string },
+): IndonesianAnalysis | null {
+  const a = analisarPalavra(input, opts);
+  const hint = opts?.posHint;
+  if (!a || !opts?.surface || (hint !== 'noun' && hint !== 'verb')) return a;
+  if (a.kind === hint || a.kind === 'proper') return a;
+  if (opts.surface.toLowerCase() === input.trim().toLowerCase()) return a;
+  const R = input.trim().toLowerCase();
+  const forma = opts.surface.toLowerCase().replace(/(ku|mu|nya|lah|kah|pun)$/, '');
+  const derivado = /^(pe|ke.+an$)|an$/.test(forma) && forma !== R;
+  return {
+    lemma: R,
+    kind: hint,
+    stem: R,
+    tables: hint === 'verb' ? verbTables(R) : nounTables(derivado ? forma : R),
+    notes: [`${opts.surface} vem da raiz ${R}.`],
+  };
+}
+
+function analisarPalavra(
   input: string,
   opts?: { posHint?: string | null },
 ): IndonesianAnalysis | null {
@@ -430,54 +460,7 @@ export function analyzeIndonesianWord(
   const _idLow = trimmed.toLowerCase();
 
   // ID-SYS-01/02/03/04/05/06 — casos pontuais de regressão (auditoria).
-  const ID_PUNCTUAL: Record<string, { lemma: string; kind: IndonesianKind; gloss?: string }> = {
-    // Verbos com prefixo meN- (não devem ser tratados como substantivo).
-    meminta: { lemma: 'minta', kind: 'verb', gloss: 'pedir; solicitar' },
-    penggallah: { lemma: 'penggal', kind: 'verb', gloss: 'cortar; decepar; dividir' },
-    menampar: { lemma: 'tampar', kind: 'verb', gloss: 'ferir; esbofetear' },
-    mengaku: { lemma: 'aku', kind: 'verb', gloss: 'confessar; reconhecer; admitir' },
-    mengutus: { lemma: 'utus', kind: 'verb', gloss: 'enviar; mandar' },
-    menganiaya: { lemma: 'aniaya', kind: 'verb', gloss: 'perseguir; oprimir; maltratar' },
-    mengusir: { lemma: 'usir', kind: 'verb', gloss: 'expulsar; afugentar' },
-    menyerahkan: { lemma: 'serah', kind: 'verb', gloss: 'entregar; render' },
-    menyalakan: { lemma: 'nyala', kind: 'verb', gloss: 'acender; atear fogo' },
-    // Verbos com clíticos pronominais (ku- / ke-).
-    kuberikan: { lemma: 'beri', kind: 'verb', gloss: 'eu dou; eu dei' },
-    kumaksudkan: { lemma: 'maksud', kind: 'verb', gloss: 'eu pretendo; eu tenciono' },
-    kukatakan: { lemma: 'kata', kind: 'verb', gloss: 'eu digo; eu falo' },
-    // Substantivos (não devem ser verbos).
-    ternak: { lemma: 'ternak', kind: 'noun', gloss: 'gado; rebanho' },
-    berita: { lemma: 'berita', kind: 'noun', gloss: 'notícia; mensagem; relato' },
-    perempuan: { lemma: 'perempuan', kind: 'noun', gloss: 'mulher; fêmea' },
-    pelita: { lemma: 'pelita', kind: 'noun', gloss: 'lâmpada' },
-    penjara: { lemma: 'penjara', kind: 'noun', gloss: 'prisão; cárcere' },
-    makananmu: { lemma: 'makanan', kind: 'noun', gloss: 'teu alimento; tua comida' },
-    pohon: { lemma: 'pohon', kind: 'noun', gloss: 'árvore' },
-    // Verbos que caíam como substantivo (prefixo meN-).
-    menggallah: { lemma: 'penggal', kind: 'verb', gloss: 'cortar; decepar; dividir' },
-    kelahiran: { lemma: 'lahir', kind: 'verb', gloss: 'nascer; nascimento' },
-    kelihatan: { lemma: 'lihat', kind: 'verb', gloss: 'aparecer; ser visto; visível' },
-    // Substantivos derivados com sufixo -an.
-    penganiayaan: { lemma: 'aniaya', kind: 'noun', gloss: 'perseguição; opressão' },
-    permukaan: { lemma: 'muka', kind: 'noun', gloss: 'superfície; face' },
-    perseteruan: { lemma: 'seteru', kind: 'noun', gloss: 'inimizade; hostilidade' },
-    perbudakan: { lemma: 'budak', kind: 'noun', gloss: 'escravidão; servidão; cativeiro' },
-    // Substantivos compostos com reduplicação.
-    'tumbuh-tumbuhan': { lemma: 'tumbuh', kind: 'noun', gloss: 'plantas; vegetação' },
-    'buah-buahan': { lemma: 'buah', kind: 'noun', gloss: 'frutos; frutas' },
-    // Partículas enclíticas e classes fechadas.
-    'kepada-nya': { lemma: 'kepada', kind: 'preposition', gloss: 'a Ele; para Ele' },
-    'gada-mu': { lemma: 'gada', kind: 'noun', gloss: 'Tua vara; Tua clava' },
-    'murid-murid-nya': { lemma: 'murid', kind: 'noun', gloss: 'Seus discípulos' },
-    empunya: { lemma: 'empunya', kind: 'noun', gloss: 'dono; possuidor; possuir' },
-    // Palavras com inicial maiúscula que NÃO são nomes próprios.
-    berfirmanlah: { lemma: 'firman', kind: 'verb', gloss: 'falou; disse' },
-    jadilah: { lemma: 'jadi', kind: 'verb', gloss: 'sê; faça-se; tornou-se' },
-    berbahagialah: { lemma: 'bahagia', kind: 'adjective', gloss: 'bem-aventurado; feliz' },
-    bumi: { lemma: 'bumi', kind: 'noun', gloss: 'terra' },
-    // Advérbio de negação.
-    ne: { lemma: 'ne', kind: 'adverb', gloss: 'não' },
-  };
+  const ID_PUNCTUAL: Record<string, { lemma: string; kind: IndonesianKind; gloss?: string }> = semProto(ID_PUNCTUAL_JSON) as unknown as Record<string, { lemma: string; kind: IndonesianKind; gloss?: string }>;
   const punt = ID_PUNCTUAL[_idLow];
   if (punt) {
     return {

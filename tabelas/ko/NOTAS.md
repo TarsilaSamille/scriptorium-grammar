@@ -27,3 +27,21 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 ## particulas
 
 - `하다`: '하다' e '되da' são verbos-auxiliar que aparecem como palavra solta no contrato Web×Mobile; mantê-los aqui preserva o contrato (kind=word, 1 tabela).
+
+## palavras-fixas
+
+- Verbos (lema no dicionário -다).
+- Adjetivos atributivos / descritivos.
+- Advérbios.
+- Substantivos compostos (sem falsa partícula).
+- Nomes próprios / substantivos puros (não caem em falso verbo).
+- Partículas isoladas NÃO ocorrem (classe real da palavra).
+- Nome próprio.
+- Nome + partícula (lema da raiz, partícula separada).
+- ERR-142: 것 + 임 (이다 nominalizado) + 이요 (cópula conectiva).
+
+## formas-da-palavra
+
+- O verbete guarda a raiz sem -다; a forma de dicionário tem de aparecer
+- na tabela, senão o painel mostra só "푸르" e o aluno não vê 푸르다.
+- ERR-142: 기도 (“oração”) é uma palavra só, não 기 + partícula 도.

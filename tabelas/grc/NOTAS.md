@@ -22,3 +22,10 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 ## verbos-contratos
 
 - `impfIndAct`: 3ª sg sem ν móvel: a terminação -α não admite o ν (ἠγάπα, não ἠγάπα(ν)).
+
+## palavras-fixas
+
+- Verbos (incluindo aoristos, imperativos, futuros, particípios).
+- Substantivos oblíquos (genitivo/dativo/plural).
+- Classes fechadas.
+- Advérbios.

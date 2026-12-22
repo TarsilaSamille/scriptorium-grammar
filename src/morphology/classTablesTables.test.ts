@@ -470,31 +470,22 @@ const ESPERADO_GRC: Record<string, unknown[]> = {
 const ESPERADO_LA: Record<string, unknown[]> = {
   article: [
     {
-      "caption": "Artigos",
+      "caption": "Artigo (latim: não tem)",
       "head": [
-        "Tipo",
-        "Masc.",
-        "Fem.",
-        "Neutro"
+        "",
+        "forma",
+        "nota"
       ],
       "rows": [
         [
           "Definido",
-          "ille",
-          "illa",
-          "illud"
+          "—",
+          "ille, illa, illud é pronome demonstrativo"
         ],
         [
-          "Indefinido (adjetivo)",
-          "quidam",
-          "quaedam",
-          "quiddam"
-        ],
-        [
-          "Indefinido (substantivo)",
-          "quis",
-          "qua",
-          "quid"
+          "Indefinido",
+          "—",
+          "quidam (um certo) é pronome indefinido"
         ]
       ],
       "note": "O latim clássico não tinha artigo definido; o demonstrativo (ille, illa, illud) originou os artigos das línguas românicas."
@@ -703,6 +694,36 @@ const ESPERADO_LA: Record<string, unknown[]> = {
           "sui, sua, suum"
         ]
       ]
+    },
+    {
+      "caption": "Pronomes demonstrativos e indefinidos (ille · quidam · quis)",
+      "head": [
+        "Tipo",
+        "Masc.",
+        "Fem.",
+        "Neutro"
+      ],
+      "rows": [
+        [
+          "Demonstrativo (aquele)",
+          "ille",
+          "illa",
+          "illud"
+        ],
+        [
+          "Indefinido (um certo)",
+          "quidam",
+          "quaedam",
+          "quiddam"
+        ],
+        [
+          "Interrogativo / indefinido (quem? alguém)",
+          "quis",
+          "qua",
+          "quid"
+        ]
+      ],
+      "note": "O latim clássico não tinha artigo definido; o demonstrativo (ille, illa, illud) originou os artigos das línguas românicas."
     }
   ],
   preposition: [

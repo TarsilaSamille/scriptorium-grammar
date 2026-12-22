@@ -19,3 +19,12 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 
 - `facio`: ERR-74: facio não é substantivo da 3ª declinação; é verbo irregular.
 - `presente`: ERR-139: sitis é 2ª pl (vós); 3ª pl é sint.
+
+## palavras-fixas
+
+- Verbos (incl. particípios e formas finitas).
+- Enclítico -que (verbo + conjunção).
+- Substantivos oblíquos e exceções nominais em -are/-ere/-i.
+- Classes fechadas.
+- Advérbio.
+- Composto com cum (pronome + preposição).

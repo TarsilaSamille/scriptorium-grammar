@@ -6,11 +6,12 @@
  * tipado de verbos com mudança vocálica (e>ie, o>ue, e>i, e>ie/i, o>ue/u, u>ue).
  */
 
+import { semProto } from '../semProto';
 import ES_STEM_CHANGE_JSON from '../../../tabelas/es/verbos-alternancia.json';
 import C_ZCO_EXCLUDED_JSON from '../../../tabelas/es/verbos-sem-zco.json';
 export type EsStemChangeKind = 'e>ie' | 'o>ue' | 'e>i' | 'e>ie/i' | 'o>ue/u' | 'u>ue';
 
-export const ES_STEM_CHANGE: Record<string, EsStemChangeKind> = ES_STEM_CHANGE_JSON as unknown as Record<string, EsStemChangeKind>;
+export const ES_STEM_CHANGE: Record<string, EsStemChangeKind> = semProto(ES_STEM_CHANGE_JSON) as unknown as Record<string, EsStemChangeKind>;
 
 function replaceLastChar(s: string, target: string, repl: string): string {
   const idx = s.lastIndexOf(target);

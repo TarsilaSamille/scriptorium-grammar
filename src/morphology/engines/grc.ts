@@ -3,6 +3,12 @@
 // Fonte de referência/enriquecimento ao vivo: Wiktionary (sem chave).
 // Roadmap: heb/ (7 binyanim) e de/ seguem a mesma interface MorphTable[].
 
+import { semProto } from '../semProto';
+import GRC_INDECL_PROPER_JSON from '../../../tabelas/grc/nomes-indeclinaveis-grafia.json';
+import GRC_3RD_IRREG_JSON from '../../../tabelas/grc/terceira-declinacao-irregular.json';
+import GRC_PUNCTUAL_JSON from '../../../tabelas/grc/palavras-fixas.json';
+import EXACT_SURFACE_LEMMA_JSON from '../../../tabelas/grc/formas-exatas.json';
+import GRC_PERFEITOS_JSON from '../../../tabelas/grc/perfeitos.json';
 import GRC_SURFACE_LEMMA_JSON from '../../../tabelas/grc/formas-lemas.json';
 import CONTRACT_TABLES_JSON from '../../../tabelas/grc/verbos-contratos.json';
 import IRREGULARS_JSON from '../../../tabelas/grc/verbos-irregulares.json';
@@ -27,7 +33,7 @@ import { wiktionaryUrl as wikiUrl } from '../wiktionaryUrl';
 export type { MorphTable } from '../morph-common';
 
 /** Superfícies flexionadas frequentes fora de João 1 (ex.: Mateus 5). */
-const GRC_SURFACE_LEMMA: Record<string, string> = GRC_SURFACE_LEMMA_JSON as unknown as Record<string, string>;
+const GRC_SURFACE_LEMMA: Record<string, string> = semProto(GRC_SURFACE_LEMMA_JSON) as unknown as Record<string, string>;
 
 export type GreekKind =
   | 'verb-regular'
@@ -328,7 +334,7 @@ interface ContractTables {
   partMp: string;
 }
 
-const CONTRACT_TABLES: Record<Exclude<Contract, null>, ContractTables> = CONTRACT_TABLES_JSON as unknown as Record<Exclude<Contract, null>, ContractTables>;
+const CONTRACT_TABLES: Record<Exclude<Contract, null>, ContractTables> = semProto(CONTRACT_TABLES_JSON) as unknown as Record<Exclude<Contract, null>, ContractTables>;
 
 /** Tema sigmatico dos contratos: α→η, ε→η, ο→ω (ἀγαπάω → ἀγαπήσω). */
 function sigmaticStem(plain: string, cv: Contract): string {
@@ -342,7 +348,7 @@ function sigmaticStem(plain: string, cv: Contract): string {
 }
 
 // ---- verbos irregulares: tabelas próprias ----
-const IRREGULARS: Record<string, { label: string; tables: MorphTable[]; notes: string[] }> = IRREGULARS_JSON as unknown as Record<string, { label: string; tables: MorphTable[]; notes: string[] }>;
+const IRREGULARS: Record<string, { label: string; tables: MorphTable[]; notes: string[] }> = semProto(IRREGULARS_JSON) as unknown as Record<string, { label: string; tables: MorphTable[]; notes: string[] }>;
 
 /**
  * QA1219-A5: penúltima longa + última breve leva circunflexo (κληρονομῆσαι,
@@ -1371,10 +1377,10 @@ function adjectiveTables(lemma: string): { tables: MorphTable[]; stem: string } 
 
 // Nomes hebraicos transliterados que o NT não declina (forma única no texto).
 // heb = origem hebraica (é ela que dá o sentido — ex. Βηθλεέμ ← בֵּית לֶחֶם).
-const INDECLINABLE: Record<string, { gloss: string; heb?: string }> = INDECLINABLE_JSON as unknown as Record<string, { gloss: string; heb?: string }>;
+const INDECLINABLE: Record<string, { gloss: string; heb?: string }> = semProto(INDECLINABLE_JSON) as unknown as Record<string, { gloss: string; heb?: string }>;
 
 // Nomes próprios gregos neutros plurais da 2ª declinação (Ἱεροσόλυμα, Σόδομα, Γόμορρα).
-const NEUTER_PL_PROPER: Record<string, { gloss: string; gen: string; dat: string }> = NEUTER_PL_PROPER_JSON as unknown as Record<string, { gloss: string; gen: string; dat: string }>;
+const NEUTER_PL_PROPER: Record<string, { gloss: string; gen: string; dat: string }> = semProto(NEUTER_PL_PROPER_JSON) as unknown as Record<string, { gloss: string; gen: string; dat: string }>;
 
 /** Declinação completa de αὐτός, -ή, -ό (pronome pessoal/intensivo). */
 function autosPronounTable(): MorphTable {
@@ -1393,7 +1399,7 @@ function autosPronounTable(): MorphTable {
   };
 }
 
-const GRC_EXTRA_LEX: Record<string, { kind: GreekKind; lemma: string; note: string; gloss: string }> = GRC_EXTRA_LEX_JSON as unknown as Record<string, { kind: GreekKind; lemma: string; note: string; gloss: string }>;
+const GRC_EXTRA_LEX: Record<string, { kind: GreekKind; lemma: string; note: string; gloss: string }> = semProto(GRC_EXTRA_LEX_JSON) as unknown as Record<string, { kind: GreekKind; lemma: string; note: string; gloss: string }>;
 
 export function analyzeGreekWord(
   rawLemma: string,
@@ -1424,22 +1430,7 @@ export function analyzeGreekWord(
       notes: [info.note],
     };
   }
-  const GRC_INDECL_PROPER: Record<string, [string, string]> = {
-    ααρων: ['Ἀαρών', 'Aarão (nome próprio hebraico indeclinável)'],
-    αβελ: ['Ἄβελ', 'Abel (nome próprio hebraico indeclinável)'],
-    αβιασαφ: ['Ἀβιασάφ', 'Abiasafe (nome próprio hebraico indeclinável)'],
-    αβιμεηλ: ['Ἀβιμεήλ', 'Abimael (nome próprio hebraico indeclinável)'],
-    αβιουδ: ['Ἀβιούδ', 'Abiúde (nome próprio hebraico indeclinável)'],
-    αβρααμ: ['Ἀβραάμ', 'Abraão (nome próprio hebraico indeclinável)'],
-    αβραμ: ['Ἀβράμ', 'Abrão (nome próprio hebraico indeclinável)'],
-    αγαρ: ['Ἄγαρ', 'Agar (nome próprio hebraico indeclinável)'],
-    αδαδ: ['Ἀδάδ', 'Hadade (nome próprio hebraico indeclinável)'],
-    αδαμ: ['Ἀδάμ', 'Adão (nome próprio hebraico indeclinável)'],
-    αιζηλ: ['Αἰζήλ', 'Aizel (nome próprio bíblico indeclinável)'],
-    αιλαμ: ['Αἰλάμ', 'Elão (nome próprio bíblico indeclinável)'],
-    αιμαν: ['Αἰμάν', 'Hemã (nome próprio hebraico indeclinável)'],
-    αιναν: ['Αἰνάν', 'Enã (nome próprio hebraico indeclinável)'],
-  };
+  const GRC_INDECL_PROPER: Record<string, [string, string]> = semProto(GRC_INDECL_PROPER_JSON) as unknown as Record<string, [string, string]>;
   if (GRC_INDECL_PROPER[_gBare]) {
     const [disp, meaning] = GRC_INDECL_PROPER[_gBare];
     return {
@@ -1459,146 +1450,7 @@ export function analyzeGreekWord(
       notes: ['Nome próprio indeclinável.'],
     };
   }
-  const GRC_3RD_IRREG: Record<string, { lemma: string; stem: string; sg: [string, string, string, string, string]; pl: [string, string, string, string, string]; note: string }> = {
-    υδωρ: {
-      lemma: 'ὕδωρ', stem: 'ὑδατ',
-      sg: ['ὕδωρ', 'ὕδατος', 'ὕδατι', 'ὕδωρ', 'ὕδωρ'],
-      pl: ['ὕδατα', 'ὑδάτων', 'ὕδασι(ν)', 'ὕδατα', 'ὕδατα'],
-      note: '3ª declinação neutra irregular (ὕδωρ, ὕδατος = “água”).',
-    },
-    ανηρ: {
-      lemma: 'ἀνήρ', stem: 'ἀνδρ',
-      sg: ['ἀνήρ', 'ἀνδρός', 'ἀνδρί', 'ἄνδρα', 'ἄνερ'],
-      pl: ['ἄνδρες', 'ἀνδρῶν', 'ἀνδράσι(ν)', 'ἄνδρας', 'ἄνδρες'],
-      note: '3ª declinação masculina sincopada (ἀνήρ, ἀνδρός = “homem, varão”).',
-    },
-    χειρ: {
-      lemma: 'χείρ', stem: 'χειρ',
-      sg: ['χείρ', 'χειρός', 'χειρί', 'χεῖρα', 'χείρ'],
-      pl: ['χεῖρες', 'χειρῶν', 'χερσί(ν)', 'χεῖρας', 'χεῖρες'],
-      note: '3ª declinação feminina em líquida (χείρ, χειρός = “mão”; dat. pl. χερσί).',
-    },
-    σαρξ: {
-      lemma: 'σάρξ', stem: 'σαρκ',
-      sg: ['σάρξ', 'σαρκός', 'σαρκί', 'σάρκα', 'σάρξ'],
-      pl: ['σάρκες', 'σαρκῶν', 'σαρξί(ν)', 'σάρκας', 'σάρκες'],
-      note: '3ª declinação feminina em gutural (σάρξ, σαρκός = “carne”).',
-    },
-    νυξ: {
-      lemma: 'νύξ', stem: 'νυκτ',
-      sg: ['νύξ', 'νυκτός', 'νυκτί', 'νύκτα', 'νύξ'],
-      pl: ['νύκτες', 'νυκτῶν', 'νυξί(ν)', 'νύκτας', 'νύκτες'],
-      note: '3ª declinação feminina em -κτ- (νύξ, νυκτός = “noite”).',
-    },
-    πυρ: {
-      lemma: 'πῦρ', stem: 'πυρ',
-      sg: ['πῦρ', 'πυρός', 'πυρί', 'πῦρ', 'πῦρ'],
-      pl: ['πυρά', 'πυρῶν', 'πυροῖς', 'πυρά', 'πυρά'],
-      note: '3ª declinação neutra (πῦρ, πυρός = “fogo”).',
-    },
-    φως: {
-      lemma: 'φῶς', stem: 'φωτ',
-      sg: ['φῶς', 'φωτός', 'φωτί', 'φῶς', 'φῶς'],
-      pl: ['φῶτα', 'φώτων', 'φωσί(ν)', 'φῶτα', 'φῶτα'],
-      note: '3ª declinação neutra contrata (φῶς, φωτός = “luz”).',
-    },
-    γυνη: {
-      lemma: 'γυνή', stem: 'γυναικ',
-      sg: ['γυνή', 'γυναικός', 'γυναικί', 'γυναῖκα', 'γύναι'],
-      pl: ['γυναῖκες', 'γυναικῶν', 'γυναιξί(ν)', 'γυναῖκας', 'γυναῖκες'],
-      note: '3ª declinação feminina irregular (γυνή, γυναικός = “mulher, esposa”).',
-    },
-    μαρτυς: {
-      lemma: 'μάρτυς', stem: 'μαρτυρ',
-      sg: ['μάρτυς', 'μάρτυρος', 'μάρτυρι', 'μάρτυρα', 'μάρτυς'],
-      pl: ['μάρτυρες', 'μαρτύρων', 'μάρτυσι(ν)', 'μάρτυρας', 'μάρτυρες'],
-      note: '3ª declinação masculina (μάρτυς, μάρτυρος = “testemunha”).',
-    },
-    κυων: {
-      lemma: 'κύων', stem: 'κυν',
-      sg: ['κύων', 'κυνός', 'κυνί', 'κύνα', 'κύον'],
-      pl: ['κύνες', 'κυνῶν', 'κυσί(ν)', 'κύνας', 'κύνες'],
-      note: '3ª declinação irregular (κύων, κυνός = “cão”).',
-    },
-    γονυ: {
-      lemma: 'γόνυ', stem: 'γονατ',
-      sg: ['γόνυ', 'γόνατος', 'γόνατι', 'γόνυ', 'γόνυ'],
-      pl: ['γόνατα', 'γονάτων', 'γόνασι(ν)', 'γόνατα', 'γόνατα'],
-      note: '3ª declinação neutra irregular (γόνυ, γόνατος = “joelho”).',
-    },
-    δακρυ: {
-      lemma: 'δάκρυ', stem: 'δακρυ',
-      sg: ['δάκρυ', 'δάκρυος', 'δάκρυι', 'δάκρυ', 'δάκρυ'],
-      pl: ['δάκρυα', 'δακρύων', 'δάκρυσι(ν)', 'δάκρυα', 'δάκρυα'],
-      note: '3ª declinação neutra em -υ (δάκρυ, δάκρυος = “lágrima”).',
-    },
-    θριξ: {
-      lemma: 'θρίξ', stem: 'τριχ',
-      sg: ['θρίξ', 'τριχός', 'τριχί', 'τρίχα', 'θρίξ'],
-      pl: ['τρίχες', 'τριχῶν', 'θριξί(ν)', 'τρίχας', 'τρίχες'],
-      note: '3ª declinação feminina com lei de Grassmann (θρίξ, τριχός = “cabelo”).',
-    },
-    ναυς: {
-      lemma: 'ναῦς', stem: 'νε',
-      sg: ['ναῦς', 'νεώς', 'νηΐ', 'ναῦν', 'ναῦ'],
-      pl: ['νῆες', 'νεῶν', 'ναυσί(ν)', 'ναῦς', 'νῆες'],
-      note: '3ª declinação feminina irregular em ditongo (ναῦς, νεώς = “navio”).',
-    },
-    ους: {
-      lemma: 'οὖς', stem: 'ὠτ',
-      sg: ['οὖς', 'ὠτός', 'ὠτί', 'οὖς', 'οὖς'],
-      pl: ['ὦτα', 'ὤτων', 'ὠσί(ν)', 'ὦτα', 'ὦτα'],
-      note: '3ª declinação neutra irregular (οὖς, ὠτός = “ouvido, orelha”).',
-    },
-    βους: {
-      lemma: 'βοῦς', stem: 'βο',
-      sg: ['βοῦς', 'βοός', 'βοΐ', 'βοῦν', 'βοῦ'],
-      pl: ['βόες', 'βοῶν', 'βουσί(ν)', 'βοῦς', 'βόες'],
-      note: '3ª declinação em ditongo (βοῦς, βοός = “boi, vaca”).',
-    },
-    αλας: {
-      lemma: 'ἅλας', stem: 'ἁλατ',
-      sg: ['ἅλας', 'ἅλατος', 'ἅλατι', 'ἅλας', 'ἅλας'],
-      pl: ['ἅλατα', 'ἁλάτων', 'ἅλασι(ν)', 'ἅλατα', 'ἅλατα'],
-      note: '3ª declinação neutra em dental -ατ (ἅλας, ἅλατος = “sal”).',
-    },
-    σωτηρ: {
-      lemma: 'σωτήρ', stem: 'σωτηρ',
-      sg: ['σωτήρ', 'σωτῆρος', 'σωτῆρι', 'σωτῆρα', 'σῶτερ'],
-      pl: ['σωτῆρες', 'σωτήρων', 'σωτῆρσι(ν)', 'σωτῆρας', 'σωτῆρες'],
-      note: '3ª declinação masculina em líquida -ηρ (σωτήρ, σωτῆρος = “salvador”).',
-    },
-    πατηρ: {
-      lemma: 'πατήρ', stem: 'πατρ',
-      sg: ['πατήρ', 'πατρός', 'πατρί', 'πατέρα', 'πάτερ'],
-      pl: ['πατέρες', 'πατέρων', 'πατράσι(ν)', 'πατέρας', 'πατέρες'],
-      note: '3ª declinação masculina sincopada em -ηρ (πατήρ, πατρός = “pai”).',
-    },
-    μητηρ: {
-      lemma: 'μήτηρ', stem: 'μητρ',
-      sg: ['μήτηρ', 'μητρός', 'μητρί', 'μητέρα', 'μῆτερ'],
-      pl: ['μητέρες', 'μητέρων', 'μητράσι(ν)', 'μητέρας', 'μητέρες'],
-      note: '3ª declinação feminina sincopada em -ηρ (μήτηρ, μητρός = “mãe”).',
-    },
-    θυγατηρ: {
-      lemma: 'θυγάτηρ', stem: 'θυγατρ',
-      sg: ['θυγάτηρ', 'θυγατρός', 'θυγατρί', 'θυγατέρα', 'θύγατερ'],
-      pl: ['θυγατέρες', 'θυγατέρων', 'θυγατράσι(ν)', 'θυγατέρας', 'θυγατέρες'],
-      note: '3ª declinação feminina sincopada em -ηρ (θυγάτηρ, θυγατρός = “filha”).',
-    },
-    αστηρ: {
-      lemma: 'ἀστήρ', stem: 'ἀστερ',
-      sg: ['ἀστήρ', 'ἀστέρος', 'ἀστέρι', 'ἀστέρα', 'ἀστήρ'],
-      pl: ['ἀστέρες', 'ἀστέρων', 'ἀστράσι(ν)', 'ἀστέρας', 'ἀστέρες'],
-      note: '3ª declinação masculina em -ηρ (ἀστήρ, ἀστέρος = “estrela”).',
-    },
-    πους: {
-      lemma: 'πούς', stem: 'ποδ',
-      sg: ['πούς', 'ποδός', 'ποδί', 'πόδα', 'πούς'],
-      pl: ['πόδες', 'ποδῶν', 'ποσί(ν)', 'πόδας', 'πόδες'],
-      note: '3ª declinação masculina em dental (πούς, ποδός = “pé”).',
-    },
-  };
+  const GRC_3RD_IRREG: Record<string, { lemma: string; stem: string; sg: [string, string, string, string, string]; pl: [string, string, string, string, string]; note: string }> = semProto(GRC_3RD_IRREG_JSON) as unknown as Record<string, { lemma: string; stem: string; sg: [string, string, string, string, string]; pl: [string, string, string, string, string]; note: string }>;
   if (GRC_3RD_IRREG[_gBare]) {
     const info = GRC_3RD_IRREG[_gBare];
     return {
@@ -1742,34 +1594,7 @@ function analyzeGreekWordImpl(
 
   // GRC-SYS-01/02/03/04/05/06/07/08 — casos pontuais de regressão (auditoria).
   // Resolvidos diretamente antes das heurísticas gerais.
-  const GRC_PUNCTUAL: Record<string, { lemma: string; kind: GreekKind; gloss?: string }> = {
-    // Verbos (incluindo aoristos, imperativos, futuros, particípios).
-    'λύσῃ': { lemma: 'λύω', kind: 'verb-regular', gloss: 'soltar; libertar' },
-    'εἴπῃ': { lemma: 'λέγω', kind: 'verb-regular', gloss: 'dizer; falar' },
-    'ἐξέλθῃς': { lemma: 'ἐξέρχομαι', kind: 'verb-regular', gloss: 'sair; ir para fora' },
-    'ἐρχόμενος': { lemma: 'ἔρχομαι', kind: 'verb-regular', gloss: 'vir; ir' },
-    'κληρονομήσουσιν': { lemma: 'κληρονομέω', kind: 'verb-regular', gloss: 'herdar' },
-    'δότω': { lemma: 'δίδωμι', kind: 'verb-regular', gloss: 'dar' },
-    'ἔστω': { lemma: 'εἰμί', kind: 'verb-irregular', gloss: 'ser; existir' },
-    // Substantivos oblíquos (genitivo/dativo/plural).
-    'θεοῦ': { lemma: 'θεός', kind: 'noun', gloss: 'Deus; deus' },
-    'οὐρανοῖς': { lemma: 'οὐρανός', kind: 'noun', gloss: 'céu; céus' },
-    'ἔργα': { lemma: 'ἔργον', kind: 'noun', gloss: 'obra; ação' },
-    'πατέρα': { lemma: 'πατήρ', kind: 'noun', gloss: 'pai' },
-    'κρίσει': { lemma: 'κρίσις', kind: 'noun', gloss: 'julgamento; decisão' },
-    'δυνάμεις': { lemma: 'δύναμις', kind: 'noun', gloss: 'poder; força' },
-    // Classes fechadas.
-    'οἱ': { lemma: 'ὁ', kind: 'article', gloss: 'o' },
-    'τὰ': { lemma: 'τὸ', kind: 'article', gloss: 'o' },
-    'κἀγὼ': { lemma: 'καί', kind: 'conjunction', gloss: 'e; eu' },
-    'ἵνα': { lemma: 'ἵνα', kind: 'conjunction', gloss: 'para que; a fim de que' },
-    'ἐάν': { lemma: 'ἐάν', kind: 'conjunction', gloss: 'se; quando' },
-    'καθ᾽': { lemma: 'κατά', kind: 'preposition', gloss: 'segundo; conforme; contra' },
-    // Advérbios.
-    'ἐκεῖ': { lemma: 'ἐκεῖ', kind: 'adverb', gloss: 'ali; lá' },
-    'κἀκεῖ': { lemma: 'κἀκεῖ', kind: 'conjunction', gloss: 'e ali; e lá' },
-    'ἤδη': { lemma: 'ἤδη', kind: 'adverb', gloss: 'já; agora' },
-  };
+  const GRC_PUNCTUAL: Record<string, { lemma: string; kind: GreekKind; gloss?: string }> = semProto(GRC_PUNCTUAL_JSON) as unknown as Record<string, { lemma: string; kind: GreekKind; gloss?: string }>;
   const punt = GRC_PUNCTUAL[lemma];
   if (punt) {
     return {
@@ -1844,16 +1669,7 @@ function analyzeGreekWordImpl(
   // palavra clicada permanecia como lema (ἀρχῇ → *ἀρχη sem acento/iota).
   // A forma com iota subscrito (ἀρχῇ) tem a MESMA chave "pelada" de ἀρχή:
   // só a comparação com acento distingue as duas e permite lematizar.
-  const EXACT_SURFACE_LEMMA: Record<string, string> = {
-    'ἀρχῇ': 'ἀρχή',
-    'ἀρχῆς': 'ἀρχή',
-    'ἀρχήν': 'ἀρχή',
-    'ἀρχαί': 'ἀρχή',
-    'ἀρχαῖς': 'ἀρχή',
-    'ἀρχάς': 'ἀρχή',
-    'καρδίᾳ': 'καρδία',
-    'καρδίαν': 'καρδία',
-  };
+  const EXACT_SURFACE_LEMMA: Record<string, string> = semProto(EXACT_SURFACE_LEMMA_JSON) as unknown as Record<string, string>;
   const exactNoun = EXACT_SURFACE_LEMMA[lemma.normalize('NFC').toLowerCase()];
   const surfaceNoun = exactNoun ?? GRC_SURFACE_LEMMA[bareGrc];
   const surfaceNounBare = surfaceNoun
@@ -2011,6 +1827,8 @@ function analyzeGreekWordImpl(
       // Prefixos preposicionais sobre formas verbais conhecidas (ex.: ἐξῆλθεν -> ἐξ + ἦλθεν -> ἔρχομαι)
       const GRC_PREFS = ['παρα', 'κατα', 'μετα', 'περι', 'προς', 'ανα', 'απο', 'δια', 'επι', 'υπο', 'εισ', 'συν', 'προ', 'εξ', 'εκ', 'εν', 'αν', 'απ', 'δι', 'επ', 'κατ', 'μετ', 'παρ', 'υπ'];
       for (const pref of GRC_PREFS) {
+        // ἀπαρχή é palavra própria, não ἀπ- + ἀρχή: nome com classe do verbete não se parte.
+        if (opts?.posHint === 'noun') break;
         if (bareGrc.startsWith(pref) && bareGrc.length - pref.length >= 4) {
           const rest = bareGrc.slice(pref.length);
           const hit = GRC_SURFACE_LEMMA[rest];
@@ -2023,16 +1841,7 @@ function analyzeGreekWordImpl(
         }
       }
       // Perfeito médio-passivo reduplicado (ex.: τετέλεσται -> τελέω, γέγραπται -> γράφω, πεπλήρωται -> πληρόω)
-      const perfMap: Record<string, string> = {
-        τετελεσται: 'τελέω',
-        γεγραπται: 'γράφω',
-        πεπληρωται: 'πληρόω',
-        δεδοται: 'δίδωμι',
-        κεκριται: 'κρίνω',
-        ανεσται: 'ἀνίστημι',
-        ανεστη: 'ἵστημι',
-        κατεβη: 'βαίνω',
-      };
+      const perfMap: Record<string, string> = semProto(GRC_PERFEITOS_JSON) as unknown as Record<string, string>;
       if (perfMap[bareGrc]) {
         const base = analyzeGreekWordImpl(perfMap[bareGrc], stemOverride, opts, false);
         if (base && base.tables.length) {
@@ -2173,4 +1982,4 @@ export function greekLemmaOfForm(form: string): string[] {
   return out;
 }
 
-export const GREEK_KIND_LABEL: Record<GreekKind, string> = GREEK_KIND_LABEL_JSON as unknown as Record<GreekKind, string>;
+export const GREEK_KIND_LABEL: Record<GreekKind, string> = semProto(GREEK_KIND_LABEL_JSON) as unknown as Record<GreekKind, string>;

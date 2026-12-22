@@ -13,6 +13,7 @@
 //
 // Ver docs/planos/CLASSES-DE-PALAVRAS.md.
 
+import { classeDoHomografo } from './homografos';
 import MEMBROS_JSON_grc from '../../tabelas/grc/classes-fechadas-membros.json';
 import MEMBROS_JSON_la from '../../tabelas/la/classes-fechadas-membros.json';
 import MEMBROS_JSON_heb from '../../tabelas/heb/classes-fechadas-membros.json';
@@ -191,7 +192,18 @@ export const closedClassFor = (
   lang: LangTab,
   word: string,
   fromTag?: WordClassId | null,
+  /** Forma do texto, quando `word` é o lema do verbete. */
+  surface?: string,
 ): WordClassId | null => {
+  const homografo = classeDoHomografo(lang, surface ?? word);
+  if (homografo) return isClosedClass(homografo) ? homografo : null;
+  // A lista descreve a palavra solta (bagi, oleh, 이). Se o que está no texto é
+  // outra forma (membagikan, 이를) e o verbete diz a classe, vale o verbete.
+  if (fromTag && surface && normalizar(surface, lang) !== normalizar(word, lang) && !closedClassOf(lang, surface)) {
+    if (!isClosedClass(fromTag)) return null;
+    const doLema = closedClassOf(lang, word);
+    if (!doLema || doLema === 'particle' || doLema === 'preposition') return fromTag;
+  }
   // Um VERBO irregular (ex.: alemão "sein") não é classe fechada, mesmo que
   // a forma esteja na lista de pronomes — o motor decide essa homografia.
   if (fromTag === 'verb') return null;
@@ -210,11 +222,14 @@ export const closedClassFor = (
     const canon = canonicalSurfaceKey('grc', word);
     if (canon) {
       for (const klass of ORDEM_CLASSES) {
-        if (tabelaGrcExact(klass).has(canon)) return klass;
+        if (!tabelaGrcExact(klass).has(canon)) continue;
+        return klass === 'conjunction' && fromTag === 'adverb' ? null : klass;
       }
     }
   }
   const daLista = closedClassOf(lang, word);
+  // alors, luego, οὕτως, 또한: a tabela de conjunções também ensina advérbios de ligação.
+  if (daLista === 'conjunction' && fromTag === 'adverb') return null;
   if (daLista) {
     // Se o verbete ou o usuário escolheu explicitamente uma classe fechada e a
     // palavra também pertence a essa classe (ex.: "for" = conjunção/preposição,

@@ -5,6 +5,12 @@
 // dire, stare, dare...). Substantivo: gênero + plural. Adjetivo: flexão + grau.
 // Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
+import { semProto } from '../semProto';
+import FEM_NOUNS_E_JSON from '../../../tabelas/it/femininos-em-e.json';
+import IT_PUNCTUAL_JSON from '../../../tabelas/it/palavras-fixas.json';
+import IT_CONTRACTIONS_JSON from '../../../tabelas/it/contracoes.json';
+import IT_SURFACE_JSON from '../../../tabelas/it/formas-verbais.json';
+import FIXED_NOUNS_JSON from '../../../tabelas/it/substantivos-fixos.json';
 import ITALIAN_KIND_LABEL_JSON from '../../../tabelas/it/rotulos.json';
 import ISC_VERBS_JSON from '../../../tabelas/it/verbos-isc.json';
 import FULL_JSON from '../../../tabelas/it/verbos-irregulares.json';
@@ -47,7 +53,7 @@ export interface ItalianAnalysis {
 
 export const wiktionaryUrlIt = (lemma: string): string => wiktionaryUrl(lemma, 'Italian');
 
-export const ITALIAN_KIND_LABEL: Record<ItalianKind, string> = ITALIAN_KIND_LABEL_JSON as unknown as Record<ItalianKind, string>;
+export const ITALIAN_KIND_LABEL: Record<ItalianKind, string> = semProto(ITALIAN_KIND_LABEL_JSON) as unknown as Record<ItalianKind, string>;
 
 
 // O italiano nomeia o modo "Subjuntivo (congiuntivo)": é o mesmo modo, com o
@@ -72,7 +78,7 @@ interface FullIrreg {
   notes: string[];
 }
 
-const FULL: Record<string, FullIrreg> = FULL_JSON as unknown as Record<string, FullIrreg>;
+const FULL: Record<string, FullIrreg> = semProto(FULL_JSON) as unknown as Record<string, FullIrreg>;
 
 interface StemSpec {
   pres: string[];
@@ -85,7 +91,7 @@ interface StemSpec {
   ger?: string;
 }
 
-const STEM: Record<string, StemSpec> = STEM_JSON as unknown as Record<string, StemSpec>;
+const STEM: Record<string, StemSpec> = semProto(STEM_JSON) as unknown as Record<string, StemSpec>;
 
 function fullTables(display: string, s: FullIrreg): MorphTable[] {
   return buildFullVerbTables({
@@ -286,20 +292,20 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
 
 // ERR-123/132/137: plurais irregulares e plurale tantum (uomini, occhi,
 // dita, mani, tenebre) — o gerador genérico inventava uomi/occhii/dite/manii.
-const IT_IRREG_PL: Record<string, string> = IT_IRREG_PL_JSON as unknown as Record<string, string>;
+const IT_IRREG_PL: Record<string, string> = semProto(IT_IRREG_PL_JSON) as unknown as Record<string, string>;
 const IT_PLURALE_TANTUM = new Set<string>(IT_PLURALE_TANTUM_JSON);
-const IT_SG_OF_PL: Record<string, string> = {
+const IT_SG_OF_PL: Record<string, string> = semProto({
   ...Object.fromEntries(Object.entries(IT_IRREG_PL).map(([sg, pl]) => [pl, sg])),
   ...IT_SG_OF_PL_JSON,
-};
-const IT_ADJ_PL: Record<string, string> = IT_ADJ_PL_JSON as unknown as Record<string, string>;
+});
+const IT_ADJ_PL: Record<string, string> = semProto(IT_ADJ_PL_JSON) as unknown as Record<string, string>;
 
 function nounTables(word: string): { tables: MorphTable[]; notes: string[] } {
   const low = word.toLowerCase();
   // Substantivos femininos conhecidos que terminam em -e (sem sufixo feminino
   // óbvio): o padrão genérico não os classifica, então abriam o gênero
   // "masculino / feminino (ver dicionário)". luz (la luce) é o caso reportado.
-  const FEM_NOUNS_E = new Set(['luce', 'fede', 'croce', 'notte', 'pace', 'morte', 'vita', 'carne', 'chiave', 'nave']);
+  const FEM_NOUNS_E = new Set<string>(FEM_NOUNS_E_JSON);
   let gender = 'masculino / feminino (ver dicionário)';
   if (FEM_NOUNS_E.has(low)) gender = 'feminino (provável)';
   if (/(o|ore|iere|ale|ore)$/.test(low)) gender = 'masculino (provável)';
@@ -371,38 +377,10 @@ export function analyzeItalianWord(input: string): ItalianAnalysis | null {
   if (!word) return null;
 
   // IT-SYS-01/03/05/06/07/08/09 — casos pontuais de regressão (auditoria).
-  const IT_PUNCTUAL: Record<string, { lemma: string; kind: ItalianKind; gloss?: string }> = {
-    // Verbos (incluindo enclíticos e particípios).
-    è: { lemma: 'essere', kind: 'verb-irregular', gloss: 'ser' },
-    sei: { lemma: 'essere', kind: 'verb-irregular', gloss: 'ser' },
-    moltiplicatevi: { lemma: 'moltiplicarsi', kind: 'verb-irregular', gloss: 'multiplicar-se' },
-    rendetevela: { lemma: 'rendere', kind: 'verb-irregular', gloss: 'dar' },
-    piacerci: { lemma: 'piacere', kind: 'verb-irregular', gloss: 'agradar' },
-    produsse: { lemma: 'produrre', kind: 'verb-irregular', gloss: 'produzir' },
-    appaia: { lemma: 'apparire', kind: 'verb-irregular', gloss: 'aparecer' },
-    stati: { lemma: 'essere', kind: 'verb-irregular', gloss: 'ser' },
-    // Substantivos/adjetivos terminados em -are/-ere que não são verbos.
-    familiare: { lemma: 'familiare', kind: 'adjective', gloss: 'familiar' },
-    candeliere: { lemma: 'candeliere', kind: 'noun', gloss: 'candelabro' },
-    opere: { lemma: 'opera', kind: 'noun', gloss: 'obra' },
-    altare: { lemma: 'altare', kind: 'noun', gloss: 'altar' },
-    // Preposições articuladas.
-    nel: { lemma: 'in', kind: 'preposition', gloss: 'em; no' },
-    "dell'": { lemma: 'di', kind: 'preposition', gloss: 'de; do' },
-    // Classes fechadas.
-    non: { lemma: 'non', kind: 'adverb', gloss: 'não' },
-    più: { lemma: 'più', kind: 'adverb', gloss: 'mais; mais ainda' },
-    gwarire: { lemma: 'guarire', kind: 'noun', gloss: 'curar' },
-  };
+  const IT_PUNCTUAL: Record<string, { lemma: string; kind: ItalianKind; gloss?: string }> = semProto(IT_PUNCTUAL_JSON) as unknown as Record<string, { lemma: string; kind: ItalianKind; gloss?: string }>;
   // Preposições articuladas (nel = in + il).
-  const IT_CONTRACTIONS: Record<string, [string, string]> = {
-    nel: ['in + il', 'no; em o'], nella: ['in + la', 'na'], nei: ['in + i', 'nos'], negli: ['in + gli', 'nos'], nelle: ['in + le', 'nas'], nello: ['in + lo', 'no'],
-    del: ['di + il', 'do'], della: ['di + la', 'da'], dei: ['di + i', 'dos'], degli: ['di + gli', 'dos'], delle: ['di + le', 'das'], dello: ['di + lo', 'do'],
-    al: ['a + il', 'ao'], alla: ['a + la', 'à'], ai: ['a + i', 'aos'], agli: ['a + gli', 'aos'], alle: ['a + le', 'às'], allo: ['a + lo', 'ao'],
-    dal: ['da + il', 'do; desde o'], dalla: ['da + la', 'da; desde a'], dai: ['da + i', 'dos'], dagli: ['da + gli', 'dos'], dalle: ['da + le', 'das'],
-    sul: ['su + il', 'sobre o'], sulla: ['su + la', 'sobre a'], sui: ['su + i', 'sobre os'], sugli: ['su + gli', 'sobre os'], sulle: ['su + le', 'sobre as'],
-  };
-  if (IT_CONTRACTIONS[word]) {
+  const IT_CONTRACTIONS: Record<string, [string, string]> = semProto(IT_CONTRACTIONS_JSON) as unknown as Record<string, [string, string]>;
+  if (Object.hasOwn(IT_CONTRACTIONS, word)) {
     const [parts, gl] = IT_CONTRACTIONS[word];
     return {
       lemma: word,
@@ -469,18 +447,7 @@ export function analyzeItalianWord(input: string): ItalianAnalysis | null {
       notes: ['“uomini” é o plural irregular de uomo (“homem”).'],
     };
   }
-  const IT_SURFACE: Record<string, string> = {
-    temerei: 'temere', temereo: 'temere',
-    disse: 'dire', dissero: 'dire', dissi: 'dire',
-    fece: 'fare', fecero: 'fare', feci: 'fare',
-    venne: 'venire', vennero: 'venire', venni: 'venire',
-    vide: 'vedere', videro: 'vedere', vidi: 'vedere',
-    diede: 'dare', diedero: 'dare', diedi: 'dare',
-    prese: 'prendere', presero: 'prendere',
-    andò: 'andare', andarono: 'andare',
-    // ERR-74/ERR-76: cópula e plurais irregulares que caíam em substantivo.
-    è: 'essere', cieli: 'cielo', acque: 'acqua',
-  };
+  const IT_SURFACE: Record<string, string> = semProto(IT_SURFACE_JSON) as unknown as Record<string, string>;
   if (IT_PLURALE_TANTUM.has(word)) {
     const n = nounTables(word);
     return {
@@ -612,7 +579,7 @@ export function analyzeItalianWord(input: string): ItalianAnalysis | null {
   const n = nounTables(word);
   // Substantivos conhecidos que terminam em -e não são adjetivos ("carne"):
   // a tabela de adjetivo vinha primeiro e o painel abria a leitura errada.
-  const FIXED_NOUNS = new Set(['carne', 'morte', 'vita', 'luce', 'fede', 'pane']);
+  const FIXED_NOUNS = new Set<string>(FIXED_NOUNS_JSON);
   // QA1219-A11: nome com plural irregular (uomo → uomini) não é adjetivo —
   // a tabela «uomi/uoma/uome» era inventada.
   if (/[oe]$/.test(word) && word.length > 3 && !FIXED_NOUNS.has(word) && !IT_IRREG_PL[word]) {
@@ -652,3 +619,9 @@ export function italianLemmaOfForm(form: string): string[] {
     ...new Set([...fromDict, ...lemmaOfForm(italianIdx(), analyzeItalianWord, isItVerb, surfaces)]),
   ];
 }
+
+/** Tabelas de nome e adjetivo para a palavra que o dicionário diz não ser verbo. */
+export const nominalTables = {
+  noun: (w: string) => nounTables(w).tables,
+  adjective: (w: string) => adjectiveTables(w),
+};
