@@ -10,5 +10,7 @@
   "amamos": { "pt": "amamos (1ª pl do presente / pretérito)", "en": "we love / we loved (amar)", "es": "amamos (1.ª pl del presente / pretérito)" },
   "amasteis": { "pt": "amar (2ª pl do pretérito)", "en": "you loved (preterite of amar)", "es": "amar (2.ª pl del pretérito simple)" },
   "amaron": { "pt": "amar (3ª pl do pretérito)", "en": "they loved (preterite of amar)", "es": "amar (3.ª pl del pretérito simple)" },
-  "era": { "pt": "era — passado de ser", "en": "was — past of ser" }
+  "era": { "pt": "era — passado de ser", "en": "was — past of ser" },
+  "eran": { "pt": "eram", "en": "were" },
+  "hay": { "pt": "há; existe", "en": "there is; there are" }
 }

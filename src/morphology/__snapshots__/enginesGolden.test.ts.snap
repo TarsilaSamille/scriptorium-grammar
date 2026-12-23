@@ -154947,38 +154947,30 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Partícula",
     "lemma": "itu",
     "notes": [
-      "Palavra invariável (preposição, conjunção, pronome relativo, advérbio ou auxiliar).",
+      "Demonstrativo: isso / aquele / aquilo.",
     ],
     "tables": [
       {
-        "caption": "Kata ganti (pronomes)",
+        "caption": "Demonstrativos — itu",
         "head": [
-          "Tipo",
-          "Singular",
-          "Plural",
+          "proximidade",
+          "forma",
+          "significado",
         ],
+        "note": "Em indonésio, os demonstrativos ini/itu vêm depois do substantivo (ex.: rumah itu = aquela casa) e também marcam definitude.",
         "rows": [
           [
-            "Personais",
-            "saya/aku, kamu/Anda/engkau, dia/ia",
-            "kami/kita, kalian/mereka",
+            "perto (este/esta/isto)",
+            "ini",
+            "aqui, próximo do falante",
           ],
           [
-            "Possessivos",
-            "-ku, -mu, -nya",
-            "-kami, -mereka",
-          ],
-          [
-            "Demonstrativos",
-            "ini, itu",
-            "ini, itu",
-          ],
-          [
-            "Indefinidos / Quantificadores",
-            "semua, segala, setiap, sesuatu",
-            "semua, segala, masing-masing",
+            "longe (esse/essa/aquele/aquilo)",
+            "itu",
+            "ali, distante do falante ou já mencionado",
           ],
         ],
+        "section": "Determinante",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/itu#Indonesian",
@@ -158966,7 +158958,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Substantivo",
     "lemma": "mula",
     "notes": [
-      "Forma flexionada de mula (enclítico -nya (pronominal/possessivo)).",
+      "Forma possessiva/definida de mula (mula + -nya = seu princípio / originalmente).",
     ],
     "tables": [
       {

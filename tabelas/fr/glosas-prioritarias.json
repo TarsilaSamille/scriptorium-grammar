@@ -7,5 +7,8 @@
   "étais": { "pt": "era; eras (être)", "en": "was — 1st/2nd sg. (être)" },
   "fus": { "pt": "fui; foste (être)", "en": "was — 1st/2nd sg. (être)" },
   "condamnation": { "pt": "condenação", "en": "condemnation" },
-  "aimiez": { "pt": "amáveis", "en": "you loved" }
+  "aimiez": { "pt": "amáveis", "en": "you loved" },
+  "suis": { "pt": "sou; estou", "en": "am" },
+  "étiez": { "pt": "éreis; estáveis", "en": "were" },
+  "créer": { "pt": "criar", "en": "create" }
 }

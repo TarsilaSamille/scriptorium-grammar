@@ -39,5 +39,7 @@
   "اِذْهَبْنَ": { "pt": "ide! (f. pl.)", "en": "go! (f. pl. imperative)" },
   "ذَهَاب": { "pt": "ida; partida (masdar)", "en": "going; departure (verbal noun)" },
   "ذَاهِب": { "pt": "indo; que vai (particípio ativo)", "en": "going (active participle)" },
-  "مَذْهُوب": { "pt": "levado; ido (particípio passivo)", "en": "taken; gone (passive participle)" }
+  "مَذْهُوب": { "pt": "levado; ido (particípio passivo)", "en": "taken; gone (passive participle)" },
+  "أرسل": { "pt": "enviar; enviou", "en": "send; sent" },
+  "أَرْسَلَ": { "pt": "enviar; enviou", "en": "send; sent" }
 }

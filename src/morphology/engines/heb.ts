@@ -1351,6 +1351,15 @@ function fixVerbPointing(form: string, sin: boolean): string {
 }
 
 export function analyzeHebrewWord(raw: string): HebrewAnalysis {
+  // ERR-193: וָאֱהִי é 1ª sg vav-consecutivo (wayyiqtol) de היה, nunca substantivo.
+  const nfc = (raw || '').normalize('NFC').trim();
+  if (nfc === 'וָאֱהִי' || nfc === 'וָאֶהִי') {
+    const base = finishHebrewVerb(analyzeHebrewWordImpl('היה'));
+    return {
+      ...base,
+      notes: [`“${nfc}” é 1ª pessoa do singular do vav-consecutivo (wayyiqtol) de הָיָה (“e eu fui / estive”).`, ...base.notes],
+    };
+  }
   return finishHebrewVerb(analyzeHebrewWordImpl(raw));
 }
 

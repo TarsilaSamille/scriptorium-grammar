@@ -730,6 +730,10 @@ function analyzeSpanishWordImpl(
   // Formas irregulares e enclíticos (serán → ser, viendo → ver, sentándose → sentar, gozaos → gozar)
   if (allowReverse && !naoVerbo) {
     const decliticized = decliticizeEs(word);
+    const encM = word.match(/^(.+?)(se|les|le|lo|la|los|las|me|te|nos|os)$/i);
+    const encNote = encM && encM[1].length >= 4 && decliticized.length > 0 && word !== decliticized[0]
+      ? `Enclítico: ${word} = ${encM[1]} + -${encM[2]}.`
+      : null;
     for (const d of decliticized) {
       if (FULL_IRREG[d]) {
         const s = FULL_IRREG[d];
@@ -752,7 +756,7 @@ function analyzeSpanishWordImpl(
           stem: dStem,
           conj: dConj,
           tables: conjVerb(d, dStem, dConj, IRREG_STEM[d]),
-          notes: [`Forma flexionada de ${d}.`],
+          notes: [...(encNote ? [encNote] : []), `Forma flexionada de ${d}.`],
         };
       }
       // Imperativo vosotros sem clítico (gozaos → gozad → gozar)

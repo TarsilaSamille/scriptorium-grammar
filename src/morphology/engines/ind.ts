@@ -454,6 +454,61 @@ export function analyzeIndonesianWord(
   input: string,
   opts?: { posHint?: string | null; surface?: string },
 ): IndonesianAnalysis | null {
+  const raw = (input || '').trim();
+  const word = raw.toLowerCase();
+  // ERR-165: demonstrativos itu / ini com tabela explícita de demonstrativos.
+  if (word === 'itu' || word === 'ini') {
+    return {
+      lemma: word,
+      kind: 'particle',
+      stem: word,
+      tables: [
+        table(
+          `Demonstrativos — ${word}`,
+          ['proximidade', 'forma', 'significado'],
+          [
+            ['perto (este/esta/isto)', 'ini', 'aqui, próximo do falante'],
+            ['longe (esse/essa/aquele/aquilo)', 'itu', 'ali, distante do falante ou já mencionado'],
+          ],
+          'Em indonésio, os demonstrativos ini/itu vêm depois do substantivo (ex.: rumah itu = aquela casa) e também marcam definitude.',
+          'Determinante',
+        ),
+      ],
+      notes: [`Demonstrativo: ${word === 'itu' ? 'isso / aquele / aquilo' : 'isto / este / esta'}.`],
+    };
+  }
+  // ERR-165: reduplicação nominal X-Xan (ex.: tumbuh-tumbuhan = plantas / vegetação).
+  const redupAn = word.match(/^([a-z]+)-\1an$/);
+  if (redupAn) {
+    return {
+      lemma: word,
+      kind: 'noun',
+      stem: redupAn[1],
+      tables: nounTables(word),
+      notes: [`Reduplicação nominal coletiva (${redupAn[1]} + -${redupAn[1]}an): substantivo derivado de ${redupAn[1]}.`],
+    };
+  }
+  // ERR-165: possessivo direto com hífen ou -nya (ex.: tongkat-Mu, mulanya).
+  const hyphPoss = word.match(/^([a-z]+)-(ku|mu|nya)$/);
+  if (hyphPoss && hyphPoss[1].length >= 2) {
+    const base = hyphPoss[1];
+    return {
+      lemma: base,
+      kind: 'noun',
+      stem: base,
+      tables: nounTables(base),
+      notes: [`Forma possessiva de ${base} (sufixo -${hyphPoss[2]}).`],
+    };
+  }
+  if (word === 'mulanya') {
+    return {
+      lemma: 'mula',
+      kind: 'noun',
+      stem: 'mula',
+      tables: nounTables('mula'),
+      notes: ['Forma possessiva/definida de mula (mula + -nya = seu princípio / originalmente).'],
+    };
+  }
   const a = analisarPalavra(input, opts);
   const hint = opts?.posHint;
   if (!a || !opts?.surface || (hint !== 'noun' && hint !== 'verb')) return a;
