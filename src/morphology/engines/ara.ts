@@ -1736,6 +1736,26 @@ export function analyzeArabicWord(
     }
   }
   if ((hint === 'noun' || hint === 'adjective') && Array.from(letters).length >= 3) {
+    const bareFa3il = letters.replace(/ّ/g, '');
+    const NOMINAL_FA3IL_HINT = new Set(['راعي', 'قاضي', 'صانع', 'عابد', 'كاتب', 'خالق']);
+    if (hint === 'noun' && NOMINAL_FA3IL_HINT.has(bareFa3il)) {
+      const has1sgSuffix = /(?:يَّ|يّ|ي)$/u.test(word) && word !== bareFa3il;
+      if (has1sgSuffix) {
+        const n = nounTables(bareFa3il, letters);
+        return {
+          lemma: bareFa3il,
+          kind: 'noun',
+          stem: bareFa3il,
+          root: '—',
+          tables: n.tables,
+          notes: [
+            `Decomposição: ${word} = ${bareFa3il} + -يَّ (sufixo pronominal 1ª sg possessivo = “meu”).`,
+            'Substantivo no padrão فاعل com sufixo pronominal 1ª sg.',
+            ...n.notes,
+          ],
+        };
+      }
+    }
     const n = nounTables(word, letters);
     const isAdj = hint === 'adjective';
     return {
