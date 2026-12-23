@@ -38,5 +38,6 @@
   "carne": { "pt": "carne", "en": "flesh" },
   "sangue": { "pt": "sangue", "en": "blood" },
   "amare": { "pt": "amar", "en": "love" },
-  "essere": { "pt": "ser", "en": "be" }
+  "essere": { "pt": "ser", "en": "be" },
+  "creare": { "pt": "criar", "en": "create" }
 }

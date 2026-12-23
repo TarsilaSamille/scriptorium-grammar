@@ -901,11 +901,17 @@ export function portugueseLemmaOfForm(form: string): string[] {
 
 /** Resolve forma com pronome (amá-lo = amar + o) ou null. */
 function analyzePtClitic(word: string): PortugueseAnalysis | null {
-  const clitics = word.split('-').slice(1).join('-');
+  const parts = word.split('-').filter(Boolean);
+  const clitics = parts.slice(1).join('-');
+  const isMeso =
+    parts.length === 3 && PT_CLIT.has(parts[1]) && PT_MESO_END.has(parts[2]);
   for (const lemma of portugueseLemmaOfForm(word)) {
     const a = analyzePortugueseWord(lemma);
     if (a && (a.kind === 'verb' || a.kind === 'verb-irregular')) {
-      return { ...a, notes: [`${word} = ${a.lemma} + pronome (${clitics}).`, ...a.notes] };
+      const note = isMeso
+        ? `Enclítico: ${word} = ${parts[0] + parts[2]} + pronome (${parts[1]}) [mesóclise].`
+        : `Enclítico: ${word} = ${a.lemma} + pronome (${clitics}).`;
+      return { ...a, notes: [note, ...a.notes] };
     }
   }
   return null;
