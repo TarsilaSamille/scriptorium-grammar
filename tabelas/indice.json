@@ -1703,6 +1703,7 @@
     "origem": "formasFechadas.ts:FORMAS",
     "tipo": { "mapa": "texto" }
   },
+  "grc/formas-de-nomes": { "descricao": "Substantivo -> suas formas (sem acento) no texto do NT", "origem": "engines/grc.ts:NOME_DA_FORMA", "tipo": { "mapa": "texto" } },
   "grc/formas-lemas": { "descricao": "Forma do texto (sem acento) -> lema", "origem": "engines/grc.ts:GRC_SURFACE_LEMMA", "tipo": { "mapa": "texto" } },
   "grc/glosas": {
     "descricao": "Lema ou forma -> glosa",
@@ -1959,6 +1960,23 @@
             }
           },
           "notes": { "lista": "texto" }
+        }
+      }
+    }
+  },
+  "grc/terceira-declinacao": {
+    "descricao": "Substantivo -> formas que mostram o tema, ou as dez formas (singular/pluralTodo)",
+    "origem": "engines/grc.ts:TERCEIRA",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "genitivo?": "texto",
+          "acusativo?": "texto",
+          "dativoPlural?": "texto",
+          "plural?": "texto",
+          "vocativo?": "texto",
+          "singular?": "texto",
+          "pluralTodo?": "texto"
         }
       }
     }

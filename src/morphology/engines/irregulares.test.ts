@@ -48,3 +48,25 @@ describe('verbos irregulares (ERR-154)', () => {
     }
   }
 });
+
+describe('grc: substantivos abrem na palavra certa, com a declinação completa', () => {
+  const casos: [string, string, string][] = [
+    ['τόπον', 'τόπος', 'τόπους'],
+    ['ἀρχῇ', 'ἀρχή', 'ἀρχαῖς'],
+    ['φθορᾷ', 'φθορά', 'φθορᾶς'],
+    ['ἀληθείας', 'ἀλήθεια', 'ἀληθείᾳ'],
+    ['θαλάσσης', 'θάλασσα', 'θαλάσσῃ'],
+    ['μαθητοῦ', 'μαθητής', 'μαθηταί'],
+    ['φλόγα', 'φλόξ', 'φλογός'],
+    ['μῆνας', 'μήν', 'μηνῶν'],
+    ['ἰσότητος', 'ἰσότης', 'ἰσότητα'],
+    ['ἄρχοντες', 'ἄρχων', 'ἀρχόντων'],
+    ['νομοδιδάσκαλοι', 'νομοδιδάσκαλος', 'νομοδιδασκάλων'],
+  ];
+  for (const [forma, lema, celula] of casos)
+    it(`${forma} → ${lema}`, async () => {
+      const a = (await loadMorph('grc')).analyze(forma, { posHint: 'noun', surface: forma }, 'pt');
+      expect(a?.lemma).toBe(lema);
+      expect(a?.tables.flatMap((t) => t.rows.flat())).toContain(celula);
+    });
+});

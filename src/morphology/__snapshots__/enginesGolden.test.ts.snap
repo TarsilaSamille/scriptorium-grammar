@@ -6120,7 +6120,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Substantivo (declinação)",
     "lemma": "αἴξ",
     "notes": [
-      "3ª declinação em gutural: αἴξ, αἰγός (“cabra”).",
+      "αἴξ, gen. αἰγός.",
     ],
     "tables": [
       {
@@ -13086,12 +13086,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "ἀλήθειας",
+            "ἀληθείας",
             "ἀληθειῶν",
           ],
           [
             "dativo",
-            "ἀλήθειᾳ",
+            "ἀληθείᾳ",
             "ἀληθείαις",
           ],
           [
@@ -13615,13 +13615,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "ἀληθής": {
     "action": null,
-    "extra": "tema: ἀληθ-",
+    "extra": "tema: ἀληθεσ-",
     "gloss": null,
     "kindId": "noun",
     "kindLabel": "Substantivo (declinação)",
     "lemma": "ἀληθής",
     "notes": [
-      "Masculino da 1ª declinação.",
+      "3ª declinação em -ής (gen. -οῦς). Acima, o masculino e feminino; o neutro singular é em -ές, o plural em -ῆ.",
     ],
     "tables": [
       {
@@ -13634,28 +13634,28 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "nominativo",
-            "ἀληθης",
-            "ἀληθαι",
+            "ἀληθής",
+            "ἀληθεῖς",
           ],
           [
             "genitivo",
-            "ἀληθου",
+            "ἀληθοῦς",
             "ἀληθῶν",
           ],
           [
             "dativo",
-            "ἀληθῃ",
-            "ἀληθαις",
+            "ἀληθεῖ",
+            "ἀληθέσι(ν)",
           ],
           [
             "acusativo",
-            "ἀληθην",
-            "ἀληθας",
+            "ἀληθῆ",
+            "ἀληθεῖς",
           ],
           [
             "vocativo",
-            "ἀληθα",
-            "ἀληθαι",
+            "ἀληθές",
+            "ἀληθεῖς",
           ],
         ],
         "section": "Substantivo",
@@ -14939,13 +14939,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "ἀλλογενής": {
     "action": null,
-    "extra": "tema: ἀλλογεν-",
+    "extra": "tema: ἀλλογενεσ-",
     "gloss": null,
     "kindId": "noun",
     "kindLabel": "Substantivo (declinação)",
     "lemma": "ἀλλογενής",
     "notes": [
-      "Masculino da 1ª declinação.",
+      "3ª declinação em -ής (gen. -οῦς). Acima, o masculino e feminino; o neutro singular é em -ές, o plural em -ῆ.",
     ],
     "tables": [
       {
@@ -14958,28 +14958,28 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "nominativo",
-            "ἀλλογενης",
-            "ἀλλογεναι",
+            "ἀλλογενής",
+            "ἀλλογενεῖς",
           ],
           [
             "genitivo",
-            "ἀλλογενου",
+            "ἀλλογενοῦς",
             "ἀλλογενῶν",
           ],
           [
             "dativo",
-            "ἀλλογενῃ",
-            "ἀλλογεναις",
+            "ἀλλογενεῖ",
+            "ἀλλογενέσι(ν)",
           ],
           [
             "acusativo",
-            "ἀλλογενην",
-            "ἀλλογενας",
+            "ἀλλογενῆ",
+            "ἀλλογενεῖς",
           ],
           [
             "vocativo",
-            "ἀλλογενα",
-            "ἀλλογεναι",
+            "ἀλλογενές",
+            "ἀλλογενεῖς",
           ],
         ],
         "section": "Substantivo",
@@ -17955,12 +17955,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "ἄγνοιας",
+            "ἀγνοίας",
             "ἀγνοιῶν",
           ],
           [
             "dativo",
-            "ἄγνοιᾳ",
+            "ἀγνοίᾳ",
             "ἀγνοίαις",
           ],
           [
@@ -18850,12 +18850,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "ἄκανθας",
+            "ἀκάνθας",
             "ἀκανθῶν",
           ],
           [
             "dativo",
-            "ἄκανθᾳ",
+            "ἀκάνθᾳ",
             "ἀκάνθαις",
           ],
           [
@@ -20334,7 +20334,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "nominativo",
             "ᾅδης",
-            "ᾅδαι",
+            "ᾇδαι",
           ],
           [
             "genitivo",
@@ -20353,8 +20353,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "vocativo",
-            "ᾅδα",
-            "ᾅδαι",
+            "ᾇδα",
+            "ᾇδαι",
           ],
         ],
         "section": "Substantivo",

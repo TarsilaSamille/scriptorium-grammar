@@ -9,6 +9,8 @@ import GRC_3RD_IRREG_JSON from '../../../tabelas/grc/terceira-declinacao-irregul
 import GRC_PUNCTUAL_JSON from '../../../tabelas/grc/palavras-fixas.json';
 import EXACT_SURFACE_LEMMA_JSON from '../../../tabelas/grc/formas-exatas.json';
 import GRC_PERFEITOS_JSON from '../../../tabelas/grc/perfeitos.json';
+import FORMAS_DE_NOMES_JSON from '../../../tabelas/grc/formas-de-nomes.json';
+import TERCEIRA_JSON from '../../../tabelas/grc/terceira-declinacao.json';
 import GRC_SURFACE_LEMMA_JSON from '../../../tabelas/grc/formas-lemas.json';
 import CONTRACT_TABLES_JSON from '../../../tabelas/grc/verbos-contratos.json';
 import IRREGULARS_JSON from '../../../tabelas/grc/verbos-irregulares.json';
@@ -34,6 +36,14 @@ export type { MorphTable } from '../morph-common';
 
 /** Superfícies flexionadas frequentes fora de João 1 (ex.: Mateus 5). */
 const GRC_SURFACE_LEMMA: Record<string, string> = semProto(GRC_SURFACE_LEMMA_JSON) as unknown as Record<string, string>;
+/** forma sem acento → substantivo (τοπον → τόπος). Só entram formas que aparecem na declinação do lema. */
+const NOME_DA_FORMA: Record<string, string> = semProto(
+  Object.fromEntries(
+    Object.entries(FORMAS_DE_NOMES_JSON as Record<string, string>).flatMap(([lema, formas]) =>
+      formas.split(' ').map((forma) => [forma, lema]),
+    ),
+  ),
+) as Record<string, string>;
 
 export type GreekKind =
   | 'verb-regular'
@@ -1019,6 +1029,48 @@ function regularVerbTablesRaw(
 // Neutros da 3ª declinação em -ος (sem acento): gen. -ους, pl. -η.
 const GRC_NEUTER_S_STEMS = new Set<string>(GRC_NEUTER_S_STEMS_JSON);
 
+type Terceira = Partial<
+  Record<'genitivo' | 'acusativo' | 'dativoPlural' | 'plural' | 'vocativo' | 'singular' | 'pluralTodo', string>
+>;
+const TERCEIRA = semProto(TERCEIRA_JSON) as unknown as Record<string, Terceira>;
+
+/** Os 3ª declinação cujo tema não se vê no nominativo: singular e plural na ordem nom., gen., dat., ac., voc. */
+function formasDaTerceira(lemma: string): { singular: string[]; plural: string[]; tema: string } | null {
+  // -ότης/-ύτης abstratos (ἰσότης, πραΰτης): femininos em -τητ-, não masculinos da 1ª.
+  const abstrato =
+    /(ότης|ύτης|ΰτης)$/.test(lemma) && !/(δεσπ|προδ|δ|τοξ|ἱππ|π|πρεσβ)(ότης|ύτης)$/.test(lemma)
+      ? {
+          genitivo: `${lemma.slice(0, -1)}τος`,
+          acusativo: `${lemma.slice(0, -1)}τα`,
+          dativoPlural: `${lemma.slice(0, -1)}σι`,
+        }
+      : undefined;
+  const d: Terceira | undefined = TERCEIRA[lemma.normalize('NFC')] ?? abstrato;
+  if (!d) return null;
+  if (d.singular && d.pluralTodo) {
+    const singular = d.singular.split(' ');
+    return { singular, plural: d.pluralTodo.split(' '), tema: singular[1].normalize('NFC') };
+  }
+  const gen = (d.genitivo ?? '').normalize('NFC');
+  const naTerminacao = gen.endsWith('ός');
+  const tema = gen.slice(0, -2);
+  const neutro = !d.acusativo;
+  const base = (d.acusativo ?? d.plural ?? '').normalize('NFC').slice(0, -1);
+  const genPl = naTerminacao ? `${withoutAccent(tema)}ῶν` : recessive(`${withoutAccent(tema)}ων`);
+  const dat = `${tema}${naTerminacao ? 'ί' : 'ι'}`;
+  const datPl = `${d.dativoPlural}(ν)`;
+  if (neutro) {
+    const pl = d.plural ?? '';
+    return { singular: [lemma, gen, dat, lemma, lemma], plural: [pl, genPl, datPl, pl, pl], tema };
+  }
+  const nomPl = d.plural ?? `${base}ες`;
+  return {
+    singular: [lemma, gen, dat, d.acusativo ?? '', d.vocativo ?? lemma],
+    plural: [nomPl, genPl, datPl, nomPl.replace(/ες$/, 'ας'), nomPl],
+    tema,
+  };
+}
+
 function nounTables(
   lemma: string,
   stemOverride?: string,
@@ -1040,6 +1092,24 @@ function nounTables(
   // nos oxítonos; proparoxítonos descem para a penúltima com última longa.
   const pa = (forms: string[]): string[] =>
     forms.map((f, i) => persistentAccent(lemma, f, { genDat: i === 1 || i === 2 }));
+  const terceira = stemOverride ? null : formasDaTerceira(lemma);
+  if (terceira) {
+    return {
+      stem: terceira.tema,
+      notes: [`${terceira.singular[0]}, gen. ${terceira.singular[1]}.`],
+      tables: [nc(terceira.singular, terceira.plural)],
+    };
+  }
+  // 1ª declinação: acento persistente em todas as células. `alfaLongo` = α longo nas terminações -ας/-αν/-α.
+  const primeira = (fins: string[], alfaLongo = false): string[] => {
+    const tema = withoutAccent(lemma.replace(/(ας|ης|α|ᾶς|ῆς)$/u, '')).replace(/(ας|ης|α)$/u, '');
+    return fins.map((fim, i) =>
+      persistentAccent(lemma, `${tema}${fim}`, {
+        genDat: i === 1 || i === 2,
+        ...(/α/.test(fim) && fim !== 'αι' ? { longUltima: fim === 'αις' || fim === 'ας' || alfaLongo } : {}),
+      }),
+    );
+  };
   // 3ª declinação neutra em -ος (σκότος, γένος, ἔθνος): tema em -εσ-.
   if (GRC_NEUTER_S_STEMS.has(bareLemma)) {
     const s = lemma.slice(0, -2);
@@ -1090,8 +1160,22 @@ function nounTables(
       notes: ['Masculino da 1ª declinação.'],
       tables: [
         nc(
-          [`${s}ας`, `${s}ου`, `${s}ᾳ`, `${s}αν`, `${s}α`],
-          [`${s}αι`, `${sBare}ῶν`, `${s}αις`, `${s}ας`, `${s}αι`],
+          primeira(['ας', 'ου', 'ᾳ', 'αν', 'α'], true),
+          [...primeira(['αι']), `${sBare}ῶν`, ...primeira(['', '', 'αις', 'ας', 'αι'], true).slice(2)],
+        ),
+      ],
+    };
+  }
+  // Adjetivos (e συγγενής) oxítonos em -ής da 3ª declinação: ἀληθής, gen. ἀληθοῦς. Os em -τής são da 1ª.
+  if (/[^τ]ής$/.test(lemma.normalize('NFC'))) {
+    const b = withoutAccent(lemma.slice(0, -2));
+    return {
+      stem: `${b}εσ`,
+      notes: ['3ª declinação em -ής (gen. -οῦς). Acima, o masculino e feminino; o neutro singular é em -ές, o plural em -ῆ.'],
+      tables: [
+        nc(
+          [lemma, `${b}οῦς`, `${b}εῖ`, `${b}ῆ`, `${b}ές`],
+          [`${b}εῖς`, `${b}ῶν`, `${b}έσι(ν)`, `${b}εῖς`, `${b}εῖς`],
         ),
       ],
     };
@@ -1104,8 +1188,8 @@ function nounTables(
       notes: ['Masculino da 1ª declinação.'],
       tables: [
         nc(
-          [`${s}ης`, `${s}ου`, `${s}ῃ`, `${s}ην`, `${s}α`],
-          [`${s}αι`, `${sBare}ῶν`, `${s}αις`, `${s}ας`, `${s}αι`],
+          primeira(['ης', 'ου', 'ῃ', 'ην', 'α'], false),
+          [...primeira(['αι']), `${sBare}ῶν`, ...primeira(['', '', 'αις', 'ας', 'αι'], true).slice(2)],
         ),
       ],
     };
@@ -1160,20 +1244,19 @@ function nounTables(
   }
   if (bareLemma.endsWith('α')) {
     const s = lemma.slice(0, -1);
+    // -α depois de σ, ζ, ξ, ψ, λλ, νν (θάλασσα, δόξα, γέεννα) e estes em ρ no NT: gen. -ης, dat. -ῃ.
+    const alfaImpuro =
+      /([σζξψ]|λλ|νν)α$/.test(bareLemma) || /^(μαχαιρα|σπειρα|σμυρνα|πρυμνα|πλημμυρα)$/.test(bareLemma);
     const sBare = withoutAccent(s);
     return {
       stem: s,
       notes: ['Feminino da 1ª declinação (puro após ρ/ε/ι; senão pode seguir -η no sg.).'],
       tables: [
         nc(
-          [`${s}α`, `${s}ας`, `${s}ᾳ`, `${s}αν`, `${s}α`],
-          [
-            persistentAccent(lemma, `${sBare}αι`),
-            `${sBare}ῶν`,
-            persistentAccent(lemma, `${sBare}αις`, { longUltima: true }),
-            persistentAccent(lemma, `${sBare}ας`, { longUltima: true }),
-            persistentAccent(lemma, `${sBare}αι`),
-          ],
+          alfaImpuro
+            ? [lemma, ...primeira(['', 'ης', 'ῃ']).slice(1), `${lemma}ν`, lemma]
+            : [lemma, ...primeira(['', 'ας', 'ᾳ']).slice(1), `${lemma}ν`, lemma],
+          [...primeira(['αι']), `${sBare}ῶν`, ...primeira(['', '', 'αις', 'ας', 'αι']).slice(2)],
         ),
       ],
     };
@@ -1249,7 +1332,7 @@ function nounTables(
     };
   }
   if (bareLemma.endsWith('ις') && bareLemma.length >= 4) {
-    const isIotaStem = /(σις|ξις|ψις|τις|λις|μις)$/.test(bareLemma) && !/ίς$/.test(lemma);
+    const isIotaStem = /(σις|ξις|ψις|τις|λις|μις|φις|βρις|υρις)$/.test(bareLemma) && !/ίς$/.test(lemma);
     const s = lemma.slice(0, -2);
     const sBare = withoutAccent(s);
     if (isIotaStem) {
@@ -1671,11 +1754,12 @@ function analyzeGreekWordImpl(
   // só a comparação com acento distingue as duas e permite lematizar.
   const EXACT_SURFACE_LEMMA: Record<string, string> = semProto(EXACT_SURFACE_LEMMA_JSON) as unknown as Record<string, string>;
   const exactNoun = EXACT_SURFACE_LEMMA[lemma.normalize('NFC').toLowerCase()];
-  const surfaceNoun = exactNoun ?? GRC_SURFACE_LEMMA[bareGrc];
+  const nomeDaForma = opts?.posHint === 'verb' ? undefined : NOME_DA_FORMA[bareGrc];
+  const surfaceNoun = exactNoun ?? GRC_SURFACE_LEMMA[bareGrc] ?? nomeDaForma;
   const surfaceNounBare = surfaceNoun
     ? surfaceNoun.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     : '';
-  if (surfaceNoun && surfaceNoun !== lemma && (exactNoun || surfaceNounBare !== bareGrc)) {
+  if (surfaceNoun && surfaceNoun !== lemma && (exactNoun || nomeDaForma || surfaceNounBare !== bareGrc)) {
     const base = analyzeGreekWordImpl(surfaceNoun, stemOverride, opts, false);
     if (base && base.tables.length) {
       return { ...base, notes: [`Forma flexionada de ${surfaceNoun}.`, ...base.notes] };
@@ -1895,7 +1979,7 @@ function analyzeGreekWordImpl(
       }
     }
   }
-  if (bareGrc.endsWith('ος') && lemma.length <= 12) {
+  if (bareGrc.endsWith('ος') && (lemma.length <= 12 || posHint === 'noun')) {
     if (posHint === 'adjective') {
       const { tables: at, stem } = adjectiveTables(lemma);
       return {
