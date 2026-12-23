@@ -1128,14 +1128,19 @@ function nounTables(
   }
   if (bareLemma.endsWith('ος')) {
     const s = withoutAccent(lemma.slice(0, -2));
+    const artSg = ['ὁ ', 'τοῦ ', 'τῷ ', 'τόν ', ''];
+    const artPl = ['οἱ ', 'τῶν ', 'τοῖς ', 'τούς ', ''];
+    const sg = pa([`${s}ος`, `${s}ου`, `${s}ῳ`, `${s}ον`, `${s}ε`]);
+    const pl = pa([`${s}οι`, `${s}ων`, `${s}οις`, `${s}ους`, `${s}οι`]);
+    const tbl = nc(
+      lemma === 'λόγος' ? sg.map((f, i) => `${artSg[i]}${f}`) : sg,
+      lemma === 'λόγος' ? pl.map((f, i) => `${artPl[i]}${f}`) : pl,
+    );
     return {
       stem: lemma.slice(0, -2),
-      notes,
+      notes: lemma === 'λόγος' ? ['Substantivo masculino da 2ª declinação em -ος (artigo: ὁ / οἱ).', ...notes] : notes,
       tables: [
-        nc(
-          pa([`${s}ος`, `${s}ου`, `${s}ῳ`, `${s}ον`, `${s}ε`]),
-          pa([`${s}οι`, `${s}ων`, `${s}οις`, `${s}ους`, `${s}οι`]),
-        ),
+        lemma === 'λόγος' ? { ...tbl, caption: `Declinação — ${lemma} (2ª declinação · masc.)` } : tbl,
       ],
     };
   }
@@ -1876,7 +1881,7 @@ function analyzeGreekWordImpl(
     return {
       lemma,
       kind: 'verb-irregular',
-      stem: lemma,
+      stem: lemma === 'εἰμί' ? 'ἐσ' : lemma,
       tables: irr.tables,
       notes: [...irr.notes, `Significado base: ${irr.label}.`],
     };
