@@ -1013,5 +1013,55 @@
     "futStem": "exclur",
     "part": "exclu",
     "pretType": "u"
+  },
+  "paître": {
+    "pres": ["pais", "pais", "paît", "paissons", "paissez", "paissent"],
+    "impStem": "paiss",
+    "pretStem": "p",
+    "futStem": "paîtr",
+    "part": "pu",
+    "pretType": "u"
+  },
+  "croître": {
+    "pres": ["croîs", "croîs", "croît", "croissons", "croissez", "croissent"],
+    "impStem": "croiss",
+    "pretStem": "cr",
+    "futStem": "croîtr",
+    "part": "crû",
+    "pretType": "u"
+  },
+  "dissoudre": {
+    "pres": ["dissous", "dissous", "dissout", "dissolvons", "dissolvez", "dissolvent"],
+    "impStem": "dissolv",
+    "pretStem": "dissol",
+    "futStem": "dissoudr",
+    "part": "dissous",
+    "pretType": "u"
+  },
+  "absoudre": {
+    "pres": ["absous", "absous", "absout", "absolvons", "absolvez", "absolvent"],
+    "impStem": "absolv",
+    "pretStem": "absol",
+    "futStem": "absoudr",
+    "part": "absous",
+    "pretType": "u"
+  },
+  "déchoir": {
+    "pres": ["déchois", "déchois", "déchoit", "déchoyons", "déchoyez", "déchoient"],
+    "impStem": "déchoy",
+    "pretStem": "déch",
+    "futStem": "déchoir",
+    "part": "déchu",
+    "pretType": "u",
+    "subjStem": "déchoi"
+  },
+  "échoir": {
+    "pres": ["échois", "échois", "échoit", "échoyons", "échoyez", "échoient"],
+    "impStem": "échoy",
+    "pretStem": "éch",
+    "futStem": "écherr",
+    "part": "échu",
+    "pretType": "u",
+    "subjStem": "échoi"
   }
 }

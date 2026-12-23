@@ -388,5 +388,13 @@
     "futStem": "prover",
     "subjStem": "provej",
     "part": "provido"
+  },
+  "aprazer": {
+    "pres": ["aprazo", "aprazes", "apraz", "aprazemos", "aprazeis", "aprazem"],
+    "pretStem": "aprouv",
+    "strongPret": true,
+    "futStem": "aprazer",
+    "subjStem": "apraz",
+    "part": "aprazido"
   }
 }

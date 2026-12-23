@@ -3,6 +3,7 @@
 // normalizado para `NormAnalysis` — mesma saída da tela (e dos testes).
 
 import { norm, type FlatTable, type NormAnalysis } from './analysis';
+import { completarVerbo } from './engines/complementos';
 import { detectProperNoun, properGloss } from './properNouns';
 import { properNounTable, NOTE_PROPER } from './morph-common';
 import { deinflectJapaneseVerb } from '../utils';
@@ -441,7 +442,7 @@ export const ADAPTER_FACTORIES = {
             a.lemma,
             a.kind,
             m.SPANISH_KIND_LABEL[a.kind],
-            a.tables,
+            completarVerbo('es', a.tables),
             a.notes ?? [],
             '',
             m.wiktionaryUrlEs(a.lemma),
@@ -463,7 +464,7 @@ export const ADAPTER_FACTORIES = {
           a.lemma,
           a.kind,
           m.FRENCH_KIND_LABEL[a.kind],
-          a.tables,
+          completarVerbo('fr', a.tables),
           a.notes ?? [],
           '',
           m.wiktionaryUrlFr(a.lemma),
@@ -484,7 +485,7 @@ export const ADAPTER_FACTORIES = {
           a.lemma,
           a.kind,
           m.ITALIAN_KIND_LABEL[a.kind],
-          a.tables,
+          completarVerbo('it', a.tables),
           a.notes ?? [],
           '',
           m.wiktionaryUrlIt(a.lemma),
@@ -505,7 +506,7 @@ export const ADAPTER_FACTORIES = {
           a.lemma,
           a.kind,
           m.PORTUGUESE_KIND_LABEL[a.kind],
-          a.tables,
+          completarVerbo('pt', a.tables),
           a.notes ?? [],
           '',
           m.wiktionaryUrlPt(a.lemma),

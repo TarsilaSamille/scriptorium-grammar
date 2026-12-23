@@ -151,7 +151,8 @@
     "pretStem": "mor",
     "futStem": "morir",
     "subjStem": "muoi",
-    "part": "morto"
+    "part": "morto",
+    "futAlt": "morr"
   },
   "uscire": {
     "pres": ["esco", "esci", "esce", "usciamo", "uscite", "escono"],
@@ -1103,7 +1104,8 @@
     "pretStem": "ud",
     "futStem": "udir",
     "part": "udito",
-    "subjStem": "od"
+    "subjStem": "od",
+    "futAlt": "udr"
   },
   "riempire": {
     "pres": ["riempio", "riempi", "riempie", "riempiamo", "riempite", "riempiono"],
@@ -1116,18 +1118,18 @@
   },
   "compiere": {
     "pres": ["compio", "compi", "compie", "compiamo", "compiete", "compiono"],
-    "impStem": "compiev",
-    "pretStem": "compi",
-    "futStem": "compier",
+    "impStem": "compiv",
+    "pretStem": "comp",
+    "futStem": "compir",
     "part": "compiuto",
     "subjStem": "compi",
     "ger": "compiendo"
   },
   "adempiere": {
     "pres": ["adempio", "adempi", "adempie", "adempiamo", "adempiete", "adempiono"],
-    "impStem": "adempiev",
-    "pretStem": "adempi",
-    "futStem": "adempier",
+    "impStem": "adempiv",
+    "pretStem": "ademp",
+    "futStem": "adempir",
     "part": "adempiuto",
     "subjStem": "adempi",
     "ger": "adempiendo"
@@ -1195,5 +1197,29 @@
     "futStem": "rifar",
     "part": "rifatto",
     "subjStem": "rifacci"
+  },
+  "godere": {
+    "pres": ["godo", "godi", "gode", "godiamo", "godete", "godono"],
+    "impStem": "godev",
+    "pretStem": "god",
+    "futStem": "godr",
+    "part": "goduto",
+    "subjStem": "god"
+  },
+  "soccombere": {
+    "pres": ["soccombo", "soccombi", "soccombe", "soccombiamo", "soccombete", "soccombono"],
+    "impStem": "soccombev",
+    "pretStem": "soccomb",
+    "futStem": "soccomber",
+    "part": "soccombuto",
+    "subjStem": "soccomb"
+  },
+  "piovere": {
+    "pres": ["piovo", "piovi", "piove", "pioviamo", "piovete", "piovono"],
+    "impStem": "piovev",
+    "pretStem": "piovv",
+    "futStem": "piover",
+    "part": "piovuto",
+    "subjStem": "piov"
   }
 }

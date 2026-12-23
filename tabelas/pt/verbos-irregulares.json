@@ -84,7 +84,7 @@
     "subj": ["faça", "faças", "faça", "façamos", "façais", "façam"],
     "impSubj": ["fizesse", "fizesses", "fizesse", "fizéssemos", "fizésseis", "fizessem"],
     "futSubj": ["fizer", "fizeres", "fizer", "fizermos", "fizerdes", "fizerem"],
-    "imperative": ["faz", "faça", "façamos", "fazei", "façam"],
+    "imperative": ["faz / faze", "faça", "façamos", "fazei", "façam"],
     "ger": "fazendo",
     "part": "feito",
     "notes": []
@@ -99,7 +99,7 @@
     "subj": ["diga", "digas", "diga", "digamos", "digais", "digam"],
     "impSubj": ["dissesse", "dissesses", "dissesse", "disséssemos", "dissésseis", "dissessem"],
     "futSubj": ["disser", "disseres", "disser", "dissermos", "disserdes", "disserem"],
-    "imperative": ["diz", "diga", "digamos", "dizei", "digam"],
+    "imperative": ["diz / dize", "diga", "digamos", "dizei", "digam"],
     "ger": "dizendo",
     "part": "dito",
     "notes": []

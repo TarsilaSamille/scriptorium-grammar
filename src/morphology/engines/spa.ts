@@ -180,7 +180,8 @@ function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec)
     ];
   } else {
     pret = pretEnd.map((en, i) => {
-      const base = sc && !spec && (i === 2 || i === 5) ? pretStem : stem;
+      // convirtió, convirtieron: o tema fechado vale também para o verbo com tema na tabela.
+      const base = sc && (!spec || conj === 'ir') && (i === 2 || i === 5) ? pretStem : stem;
       if (/ñ$/.test(base) && i === 2) return `${base}ó`; // ciñó, riñó
       if (/ñ$/.test(base) && i === 5) return `${base}eron`;
       if (/[aeo]$/.test(base) && conj !== 'ar' && /^i[sm]/.test(en)) return `${base}í${en.slice(1)}`; // leíste, leímos
@@ -301,7 +302,7 @@ function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec)
       [
         ['imperativo tú', impTuFixed],
         ['imperativo Ud.', subj[2]],
-        ['imperativo vosotros', stem + e.impVos],
+        ['imperativo vosotros', /[aeo]$/.test(stem) && conj !== 'ar' ? `${stem}${conj === 'ir' ? 'íd' : 'ed'}` : stem + e.impVos],
         ['imperativo Uds.', subj[5]],
         ['infinitivo', display],
         ['gerúndio', gerund],

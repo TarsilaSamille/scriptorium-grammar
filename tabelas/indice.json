@@ -865,6 +865,11 @@
     }
   },
   "en/phrasal-verbs": { "descricao": "Phrasal verb -> glosa", "origem": "engines/eng.ts:PHRASAL", "tipo": { "mapa": "texto" } },
+  "en/passado-arcaico": {
+    "descricao": "Formas verbais que a KJV usa ao lado das de hoje (speak: spake; help: holpen)",
+    "origem": "engines/eng.ts:ARCAICO",
+    "tipo": { "mapa": { "campos": { "past?": { "lista": "texto" }, "part?": { "lista": "texto" }, "outras?": { "lista": "texto" } } } }
+  },
   "en/plurais": { "descricao": "Plural irregular -> singular", "origem": "engines/eng.ts:IRREG_PLURAL_TO_SINGULAR", "tipo": { "mapa": "texto" } },
   "en/plurais-ves": { "descricao": "Plural em -ves -> singular", "origem": "engines/eng.ts:EN_VES_PLURALS", "tipo": { "mapa": "texto" } },
   "en/regencia": {
@@ -1158,7 +1163,7 @@
   "es/verbos-alternancia": {
     "descricao": "Infinitivo -> alternância vocálica",
     "origem": "engines/spaMorphRules.ts:ES_STEM_CHANGE",
-    "tipo": { "mapa": { "um": ["e>ie", "o>ue", "e>i", "e>ie/i", "o>ue/u", "u>ue"] } }
+    "tipo": { "mapa": { "um": ["e>ie", "o>ue", "e>i", "e>ie/i", "o>ue/u", "u>ue", "í/ú"] } }
   },
   "es/verbos-compostos": { "descricao": "Verbo composto -> verbo-base", "origem": "engines/spa.ts:COMPOUND", "tipo": { "mapa": "texto" } },
   "es/verbos-irregulares": {
@@ -2799,7 +2804,8 @@
           "subjStem?": "texto",
           "imp2?": "texto",
           "part": "texto",
-          "ger?": "texto"
+          "ger?": "texto",
+          "futAlt?": "texto"
         }
       }
     }

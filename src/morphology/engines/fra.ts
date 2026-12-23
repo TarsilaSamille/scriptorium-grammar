@@ -226,9 +226,10 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
   // jette, lever → lève, acheter → achète, espérer → espère).
   let strong = stem;
   let futOverride: string | null = null;
+  let duplo = '';
   if (conj === 'er') {
     const m1 = stem.match(/^(.*)e([^aeiouyéèêëh])$/);
-    const m2 = stem.match(/^(.*)é([^aeiouyéèêë][rl]?)$/);
+    const m2 = stem.match(/^(.*)é(gn|ch|gu|[^aeiouyéèêë][rl]?)$/);
     if (FR_DOUBLE_ER.has(display)) {
       strong = stem + stem.slice(-1);
       futOverride = `${strong}er`;
@@ -239,6 +240,8 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
       strong = `${m2[1]}è${m2[2]}`;
     }
   }
+  // payer: as duas grafias valem (il paie / il paye).
+  if (conj === 'er' && /ay$/.test(stem)) duplo = `${stem.slice(0, -1)}i`;
   // -oyer/-uyer: y -> i antes de e mudo (nettoie, appuiera).
   if (conj === 'er' && /[ou]y$/.test(stem)) {
     strong = `${stem.slice(0, -1)}i`;
@@ -284,6 +287,13 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
   const subj = ['e', 'es', 'e', 'ions', 'iez', 'ent'].map(
     (en, i) => (i === 3 || i === 4 ? impStem : subjStem) + en,
   );
+  // régnera / règnera: as duas grafias do futuro aparecem nas edições.
+  if (conj === 'er' && !futOverride && strong !== stem && /è/.test(strong))
+    for (const arr of [fut, cond]) arr.splice(0, arr.length, ...arr.map((f) => `${f} / ${strong}${f.slice(stem.length)}`));
+  if (duplo) {
+    const comI = (f: string): string => (/^(e|es|ent|er.*)$/.test(f.slice(stem.length)) ? `${duplo}${f.slice(stem.length)} / ${f}` : f);
+    for (const arr of [pres, fut, cond, subj]) arr.splice(0, arr.length, ...arr.map(comI));
+  }
   return [
     table(`Presente — ${display}`, HEAD6, [['ativo', ...pres]], undefined, SEC_IND),
     table(`Imperfeito — ${display}`, HEAD6, [['ativo', ...imp]], undefined, SEC_IND),
@@ -295,7 +305,7 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
       `Imperativo · formas nominais — ${display}`,
       ['categoria', 'forma'],
       [
-        ['imperativo', `${conj === 'er' ? pres[0].replace(/s$/, '') : pres[0]} / ${pres[3]} / ${pres[4]}`],
+        ['imperativo', `${conj === 'er' ? pres[0].split(' / ')[0] : pres[0]} / ${pres[3]} / ${pres[4]}`],
         ['infinitivo', display],
         ['gerúndio', `en ${imp[0].slice(0, -3)}ant`],
         ['particípio', part],

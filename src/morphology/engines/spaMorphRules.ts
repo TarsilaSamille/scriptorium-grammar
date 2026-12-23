@@ -9,7 +9,7 @@
 import { semProto } from '../semProto';
 import ES_STEM_CHANGE_JSON from '../../../tabelas/es/verbos-alternancia.json';
 import C_ZCO_EXCLUDED_JSON from '../../../tabelas/es/verbos-sem-zco.json';
-export type EsStemChangeKind = 'e>ie' | 'o>ue' | 'e>i' | 'e>ie/i' | 'o>ue/u' | 'u>ue';
+export type EsStemChangeKind = 'e>ie' | 'o>ue' | 'e>i' | 'e>ie/i' | 'o>ue/u' | 'u>ue' | 'í/ú';
 
 export const ES_STEM_CHANGE: Record<string, EsStemChangeKind> = semProto(ES_STEM_CHANGE_JSON) as unknown as Record<string, EsStemChangeKind>;
 
@@ -50,6 +50,8 @@ export function computeStemChangePair(infinitive: string, kind: EsStemChangeKind
     const iStem = replaceLastChar(stem, 'e', 'i');
     return [iStem, iStem];
   }
+  // enviar → envío, reunir → reúno, prohibir → prohíbo: hiato com acento.
+  if (kind === 'í/ú') return [stem.replace(/([iu])([^aeiouáéíóú]*)$/, (_, v: string, c: string) => (v === 'i' ? 'í' : 'ú') + c), stem];
   // u>ue (jugar)
   return [replaceLastChar(stem, 'u', 'ue'), stem];
 }

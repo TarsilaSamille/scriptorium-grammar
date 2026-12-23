@@ -20,6 +20,7 @@ import IRREG_SURFACE_BASE_JSON from '../../../tabelas/en/formas-verbais.json';
 import KNOWN_NOUNS_JSON from '../../../tabelas/en/substantivos.json';
 import DUAL_NOUN_VERB_JSON from '../../../tabelas/en/substantivo-ou-verbo.json';
 import STRESSED_FINAL_DOUBLE_JSON from '../../../tabelas/en/verbos-dobram-consoante.json';
+import PASSADO_ARCAICO_JSON from '../../../tabelas/en/passado-arcaico.json';
 import KJV_ETH_JSON from '../../../tabelas/en/kjv-formas-eth.json';
 import KJV_IRREGULAR_JSON from '../../../tabelas/en/kjv-formas-irregulares.json';
 import KJV_PRONOUNS_JSON from '../../../tabelas/en/kjv-pronomes.json';
@@ -107,7 +108,7 @@ function irregularSurface(): Record<string, string> {
     const map: Record<string, string> = semProto({ ...IRREG_SURFACE_BASE });
     for (const [surface, root] of Object.entries(verbLemma('en') ?? {})) {
       // be tem tabela própria (am/art/is…), montada mais adiante: não é um irregular comum.
-      if (root !== 'be' && IRREG[root] && !map[surface]) map[surface] = root;
+      if (root !== 'be' && !BASE_VERBS.has(surface) && IRREG[root] && !map[surface]) map[surface] = root;
     }
     irregSurfaceCache = { version, map };
   }
@@ -158,6 +159,36 @@ function kjvEthOf(base: string): string {
   // ERR-154: KJV dobra a consoante como em -ing (runneth, begetteth, sitteth).
   if (shouldDoubleFinalConsonant(base)) return `${base}${base.slice(-1)}eth`;
   return `${base}eth`;
+}
+
+/** thou + presente: speakest, criest, runnest. */
+function kjvEstOf(base: string): string {
+  if (/^(have|do)$/.test(base)) return base === 'have' ? 'hast' : 'doest / dost';
+  if (/^(shall|will)$/.test(base)) return base === 'shall' ? 'shalt' : 'wilt';
+  if (base.endsWith('e')) return `${base}st`;
+  if (/[^aeiou]y$/.test(base)) return `${base.slice(0, -1)}iest`;
+  return shouldDoubleFinalConsonant(base) ? `${base}${base.slice(-1)}est` : `${base}est`;
+}
+
+/** thou + passado: walkedst, madest, camest, saidst. */
+function kjvPastEstOf(past: string): string {
+  if (/(ed|aid|did|had)$/.test(past) && !/^(bled|bred|fed|led|shed|wed|fled|sped)$/.test(past)) return `${past}st`;
+  return past.endsWith('e') ? `${past}st` : `${past}est`;
+}
+
+// Passados e particípios que a KJV usa ao lado dos de hoje (spake, gat, holpen).
+const ARCAICO: Record<string, { past?: string[]; part?: string[]; outras?: string[] }> = semProto(PASSADO_ARCAICO_JSON);
+
+function linhasKjv(base: string, past: string): string[][] {
+  const a = Object.hasOwn(ARCAICO, base) ? ARCAICO[base] : {};
+  const passados = [...new Set([...past.split('/'), ...(a.past ?? [])])];
+  const linhas = [
+    ['2ª sg (KJV)', kjvEstOf(base)],
+    ['2ª sg passado (KJV)', [...new Set(passados.map(kjvPastEstOf))].join(' / ')],
+  ];
+  const antigos = [...new Set([...(a.past ?? []), ...(a.part ?? []), ...(a.outras ?? [])])];
+  if (antigos.length) linhas.push(['outras formas (KJV)', antigos.join(' / ')]);
+  return linhas;
 }
 
 function thirdSg(base: string): string {
@@ -478,6 +509,7 @@ function verbTables(
         ['particípio passado', part],
         ['3ª sg', s3],
         ['3ª sg (KJV)', kjvEthOf(base)],
+        ...linhasKjv(base, past),
       ],
       irreg ? 'Verbo irregular (passado/particípio próprios).' : 'Verbo regular (-ed, -ing).',
       SEC_VERB,
@@ -774,9 +806,9 @@ export function analyzeEnglishWord(input: string, opts?: MorphAnalyzeOptions): E
     created: 'create',
     createth: 'create',
   };
-  const dictLemma = EN_LOCAL_LEMMA[word] ?? verbLemma('en')?.[word];
+  const dictLemma = BASE_VERBS.has(word) ? undefined : EN_LOCAL_LEMMA[word] ?? verbLemma('en')?.[word];
   const dictStemOk =
-    dictLemma && dictLemma.length >= 3 && word.startsWith(dictLemma.slice(0, -1));
+    dictLemma && dictLemma !== word && dictLemma.length >= 3 && word.startsWith(dictLemma.slice(0, -1));
   if (dictStemOk) {
     const base = analyzeEnglishWord(dictLemma, opts);
     if (base && /verb/.test(base.kind)) {

@@ -89,7 +89,15 @@ interface StemSpec {
   imp2?: string;
   part: string;
   ger?: string;
+  /** Outro tema de futuro em uso (udirò / udrò). */
+  futAlt?: string;
 }
+
+/** -ere fraco: credei / credetti; depois de t só credei (battei). */
+const pretFracoEre = (tema: string): string[] =>
+  [['ei', 'etti'], ['esti'], ['é', 'ette'], ['emmo'], ['este'], ['erono', 'ettero']].map((fs) =>
+    fs.filter((f) => !/^ett/.test(f) || !tema.endsWith('t')).map((f) => tema + f).join(' / '),
+  );
 
 const STEM: Record<string, StemSpec> = semProto(STEM_JSON) as unknown as Record<string, StemSpec>;
 
@@ -138,7 +146,7 @@ function stemTables(display: string, spec: StemSpec): MorphTable[] {
     spec.pretStem === weak
       ? conjV === 'i'
         ? ['ii', 'isti', 'ì', 'immo', 'iste', 'irono'].map((en) => weak + en)
-        : ['ei', 'esti', 'é', 'emmo', 'este', 'erono'].map((en) => weak + en)
+        : pretFracoEre(weak)
       : [
           spec.pretStem + 'i',
           weak + conjV + 'sti',
@@ -147,8 +155,8 @@ function stemTables(display: string, spec: StemSpec): MorphTable[] {
           weak + conjV + 'ste',
           spec.pretStem + 'ero',
         ];
-  const fut = ['ò', 'ai', 'à', 'emo', 'ete', 'anno'].map((en) => spec.futStem + en);
-  const cond = ['ei', 'esti', 'ebbe', 'emmo', 'este', 'ebbero'].map((en) => spec.futStem + en);
+  const fut = ['ò', 'ai', 'à', 'emo', 'ete', 'anno'].map((en) => [spec.futStem, spec.futAlt].filter(Boolean).map((t) => t + en).join(' / '));
+  const cond = ['ei', 'esti', 'ebbe', 'emmo', 'este', 'ebbero'].map((en) => [spec.futStem, spec.futAlt].filter(Boolean).map((t) => t + en).join(' / '));
   const subStem = spec.subjStem ?? spec.impStem.replace(/ev$/, '');
   // 1pl/2pl do congiuntivo = 1pl do presente (sappiamo/sappiate, mettiamo/mettiate).
   const subj = [
@@ -224,7 +232,7 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
       ? ['ai', 'asti', 'ò', 'ammo', 'aste', 'arono'].map((en) => stem + en)
       : conj === 'ire'
         ? ['ii', 'isti', 'ì', 'immo', 'iste', 'irono'].map((en) => stem + en)
-        : ['ei', 'esti', 'é', 'emmo', 'este', 'erono'].map((en) => stem + en);
+        : pretFracoEre(stem);
   // ERR-154: o futuro de -ire perde o -e do infinitivo (finirò, não finireò).
   const futStem = conj === 'ire' ? stem + 'ir' : stem + 'er';
   const fut = ['ò', 'ai', 'à', 'emo', 'ete', 'anno'].map((en) => futStem + en);
@@ -372,6 +380,8 @@ function adjectiveTables(word: string): MorphTable[] {
   ];
 }
 
+const VERBO_COMPOSTO_IT = /(tenere|porre|mettere|prendere|volgere|chiudere|correre|scrivere|vedere|scendere|trarre|durre|cogliere|togliere|sciogliere)$/;
+
 export function analyzeItalianWord(input: string): ItalianAnalysis | null {
   const word = input.trim().toLowerCase();
   if (!word) return null;
@@ -446,6 +456,16 @@ export function analyzeItalianWord(input: string): ItalianAnalysis | null {
       ],
       notes: ['“uomini” é o plural irregular de uomo (“homem”).'],
     };
+  }
+  // rallegrarsi = rallegrare + si: conjuga como o verbo sem o pronome.
+  const semSi = /^(.{2,}[aeio]r)si$/.exec(word);
+  if (semSi && !/^(comp|app|scomp|sp|cosp|sc|p)arsi$/.test(word)) {
+    const inf = semSi[1].endsWith('or') ? `${semSi[1]}re` : `${semSi[1]}e`;
+    if (/[ai]re$/.test(inf) || STEM[inf] || FULL[inf] || VERBO_COMPOSTO_IT.test(inf)) {
+      const base = analyzeItalianWord(inf);
+      if (base && /^verb/.test(base.kind))
+        return { ...base, lemma: word, notes: [`Verbo pronominal: ${inf} + si (mi, ti, si, ci, vi, si antes do verbo).`, ...base.notes] };
+    }
   }
   const IT_SURFACE: Record<string, string> = semProto(IT_SURFACE_JSON) as unknown as Record<string, string>;
   if (IT_PLURALE_TANTUM.has(word)) {
