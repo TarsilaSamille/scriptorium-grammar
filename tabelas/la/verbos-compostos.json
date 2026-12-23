@@ -39,5 +39,8 @@
   "sufferre": { "base": "ferre", "perfeito": "sus", "participio": "sub" },
   "superesse": { "base": "esse" },
   "transferre": { "base": "ferre", "perfeito": "trans", "participio": "trans" },
-  "transire": { "base": "ire" }
+  "transire": { "base": "ire" },
+  "circuire": { "base": "ire" },
+  "pertransire": { "base": "ire" },
+  "prodesse": { "base": "esse" }
 }

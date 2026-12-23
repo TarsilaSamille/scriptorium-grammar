@@ -440,7 +440,7 @@
         "expected": {
           "lemma": "amare",
           "kindLabel": "Verbo · 1ª conjugação (-āre)",
-          "tablesCount": 9,
+          "tablesCount": 12,
           "notesCount": 1,
           "extra": "tema: am-"
         },
@@ -457,7 +457,7 @@
         "expected": {
           "lemma": "esse",
           "kindLabel": "Verbo irregular",
-          "tablesCount": 5,
+          "tablesCount": 7,
           "notesCount": 1,
           "extra": "tema: esse-"
         },

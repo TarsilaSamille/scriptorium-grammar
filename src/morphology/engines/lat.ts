@@ -42,6 +42,7 @@ import {
   SEC_ADJ,
   type MorphTable,
 } from '../morph-common';
+import { irregularLa, tabelasCompletasLa } from './latCompleto';
 import { wiktionaryUrl } from '../wiktionaryUrl';
 export type { MorphTable } from '../morph-common';
 
@@ -221,7 +222,7 @@ function infectumTables(display: string, conj: Conj, stem: string): MorphTable[]
       presA = [`${io}o`, `${io}s`, `${io}t`, `${io}mus`, `${io}tis`, `${io}unt`];
       impf = [`${io}ebam`, `${io}ebas`, `${io}ebat`, `${io}ebamus`, `${io}ebatis`, `${io}ebant`];
       fut = [`${io}am`, `${io}es`, `${io}et`, `${io}emus`, `${io}etis`, `${io}ent`];
-      presP = [`${io}or`, `${io}ris`, `${io}tur`, `${io}mur`, `${io}mini`, `${io}untur`];
+      presP = [`${io}or`, `${io.slice(0, -1)}eris`, `${io}tur`, `${io}mur`, `${io}mini`, `${io}untur`];
       break;
     }
     default:
@@ -469,6 +470,15 @@ function nominalTables(
 }
 
 type ConjDep = Conj;
+
+function completoDepoente(low: string): MorphTable[] {
+  const conj = conjDepoente(low);
+  const tema = low.slice(0, conj === 'c3' || conj === 'c3io' ? -1 : -3);
+  const part = DEP_PART[low] ?? (conj === 'c1' ? `${tema}atus` : conj === 'c4' ? `${tema}itus` : undefined);
+  const inf = tema + (conj === 'c1' ? 'are' : conj === 'c4' ? 'ire' : 'ere');
+  return tabelasCompletasLa({ display: low, conj, tema, inf, part, depoente: true });
+}
+
 
 /** Conjugação do depoente: -ari, -eri (2ª), -iri (4ª), -i (3ª; mista em mori, pati, -gredi). */
 function conjDepoente(inf: string): ConjDep {
@@ -1078,6 +1088,20 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
       notes: [info.gloss],
     };
   }
+  // odi, memini: só têm perfectum, com sentido de presente (odeio, lembro-me).
+  if (/^(odi|odisse|memini|meminisse)$/.test(_laLow)) {
+    const perf = _laLow.startsWith('o') ? 'od' : 'memin';
+    const tables = tabelasCompletasLa({ display: `${perf}isse`, conj: 'c3', tema: '', inf: '', perf, semPassiva: true }).slice(0, 1);
+    if (perf === 'memin')
+      tables.push(table('Imperativo — meminisse', ['pessoa', 'forma'], [['tu', 'memento'], ['vós', 'mementote']], undefined, 'Verbo'));
+    return {
+      lemma: `${perf}i`,
+      kind: 'verb-irregular',
+      stem: perf,
+      tables,
+      notes: [`Verbo defectivo: só tem as formas do perfeito, com sentido de presente (${perf === 'od' ? 'odeio' : 'lembro-me'}).`],
+    };
+  }
   if (_laLow === 'fero' || _laLow === 'ferre') {
     return {
       lemma: 'fero',
@@ -1101,6 +1125,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
           undefined,
           'Verbo',
         ),
+        ...irregularLa('ferre', '', '', ''),
       ],
       notes: ['Verbo irregular: fero, ferre, tuli, latum (“levar, trazer, suportar”).'],
     };
@@ -1263,7 +1288,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
       lemma: low,
       kind: 'verb-irregular',
       stem: low,
-      tables: irr.tables,
+      tables: [...irr.tables, ...irregularLa(low, '', '', '')],
       notes: [...irr.notes, ...(gloss ? [`Significado base: ${gloss}.`] : [])],
       gloss,
     };
@@ -1291,7 +1316,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
       lemma: low,
       kind: 'verb-irregular',
       stem: low,
-      tables,
+      tables: [...tables, ...irregularLa(base, pre, perfeito ?? pre, participio ?? pre)],
       notes: [`Composto de ${base}.`, ...(gloss ? [`Significado base: ${gloss}.`] : [])],
       gloss,
     };
@@ -1311,7 +1336,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
       lemma: low,
       kind: 'verb-deponent',
       stem: low.replace(/(ari|eri|iri|i)$/, ''),
-      tables: deponentTables(low, conjDepoente(low)),
+      tables: [...deponentTables(low, conjDepoente(low)), ...completoDepoente(low)],
       notes: gloss ? [`Significado base: ${gloss}.`] : [],
       gloss,
     };
@@ -1329,6 +1354,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
       ...perfectumTables(low, perf, certain, part2),
       ...subjTables(low, conj, stem, low),
       ...nominalTables(low, conj, stem, low, part2, false, perf),
+      ...tabelasCompletasLa({ display: low, conj, tema: stem, inf: low, perf, part: part2 }),
     ];
     const notes = [
       ...(certain
