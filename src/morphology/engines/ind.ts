@@ -716,7 +716,7 @@ function analisarPalavra(
     };
   }
   // 2) substantivos comuns não abrem conjugação verbal mecânica (ex.: manusia → *memanusia)
-  if (NOUN_ROOTS.has(w)) {
+  if (NOUN_ROOTS.has(w) || (opts?.posHint === 'noun' && COMMON_ROOTS.has(w))) {
     return {
       lemma: w,
       kind: 'noun',

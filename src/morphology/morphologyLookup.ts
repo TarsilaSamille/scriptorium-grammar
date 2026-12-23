@@ -489,6 +489,8 @@ function buildLemmaOptionsInner(
     'es/carne',
     'es/condenación',
     'es/condenacion',
+    // ERR-196: "du" é contração (de + le) / artigo partitivo; não colidir com "dû" (devoir).
+    'fr/du',
     // γίνομαι é depoente: o "γίνω" regular é só candidato por sufixo.
     'grc/γίνομαι',
     // QA1219-A4: ἅλας (“sal”, tema ἁλατ-) — ἅλος/ἅλα/ἅλη eram só sufixos.

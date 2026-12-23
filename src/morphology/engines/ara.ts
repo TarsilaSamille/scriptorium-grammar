@@ -2042,13 +2042,20 @@ export function analyzeArabicWord(
   if (NOMINAL_FA3IL_TOP.has(letters.replace(/ّ/g, ''))) {
     const baseWord = letters.replace(/ّ/g, '');
     const n = nounTables(baseWord, letters);
+    const has1sgSuffix = /(?:يَّ|يّ|ي)$/u.test(word) && word !== baseWord;
     return {
       lemma: baseWord,
       kind: 'noun',
       stem: baseWord,
       root: '—',
       tables: n.tables,
-      notes: [`Decomposição: ${word} = ${baseWord} + -يَّ (sufixo pronominal 1ª sg possessivo = “meu”).`, 'Substantivo no padrão فاعل com sufixo pronominal 1ª sg.', ...n.notes],
+      notes: [
+        ...(has1sgSuffix
+          ? [`Decomposição: ${word} = ${baseWord} + -يَّ (sufixo pronominal 1ª sg possessivo = “meu”).`]
+          : []),
+        'Substantivo no padrão فاعل' + (has1sgSuffix ? ' com sufixo pronominal 1ª sg.' : '.'),
+        ...n.notes,
+      ],
     };
   }
   // Adjetivos em padrões consonantais (خُضْرٍ "verdes") caíam no fallback
