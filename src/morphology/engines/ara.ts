@@ -1579,7 +1579,13 @@ export function analyzeArabicWord(
 
   // Sufixo de objeto colado (يُعْوِزُنِي): removido antes da detecção de raiz,
   // senão o ي final engana detectWeakType (naqis) e a forma IV some.
-  const verbWord = word.replace(/(ونِي|وني|نِي|ني)$/u, '');
+  const objSuffixMatch = /(ونِي|وني|نِي|ني)$/u.exec(word);
+  const verbWord = objSuffixMatch ? word.slice(0, -objSuffixMatch[0].length) : word;
+  const objSuffixNote = objSuffixMatch
+    ? `Decomposição: ${word} = ${verbWord} + -${objSuffixMatch[1]} (sufixo pronominal 1ª sg objeto = “me”).`
+    : null;
+  const withObjNote = (res: ArabicAnalysis | null): ArabicAnalysis | null =>
+    res && objSuffixNote ? { ...res, notes: [objSuffixNote, ...res.notes] } : res;
   // Detecção de verbo fraco ANTES de normalizar hamza (cleanLetters mapeia أ→ا
   // e apagaria a hamza que distingue أخذ de verbo são). Preserva shadda (ّ)
   // p/ detectar geminadas (مدّ).
@@ -1981,13 +1987,13 @@ export function analyzeArabicWord(
   // Ta marbuta (ة) é estritamente nominal/adjetival (ex.: قِصَّةٍ): nunca derivação verbal.
   const derived = word.includes('ة') ? null : detectDerived(letters, verbWord);
   if (derived) {
-    return analiseDerivada(
+    return withObjNote(analiseDerivada(
       word.replace(DIACR, ''),
       word,
       derived.info,
       derived.root,
       derived.info.build(...derived.root),
-    );
+    ));
   }
   // Extrai raiz baseada no tipo (wt detectado com hamza preservada)
   let r = [
@@ -2032,12 +2038,12 @@ export function analyzeArabicWord(
     const baseWord = letters.replace(/ّ/g, '');
     const n = nounTables(baseWord, letters);
     return {
-      lemma: word,
+      lemma: baseWord,
       kind: 'noun',
-      stem: word,
+      stem: baseWord,
       root: '—',
       tables: n.tables,
-      notes: ['Substantivo no padrão فاعل com sufixo pronominal 1ª sg.', ...n.notes],
+      notes: [`Decomposição: ${word} = ${baseWord} + -يَّ (sufixo pronominal 1ª sg possessivo = “meu”).`, 'Substantivo no padrão فاعل com sufixo pronominal 1ª sg.', ...n.notes],
     };
   }
   // Adjetivos em padrões consonantais (خُضْرٍ "verdes") caíam no fallback
