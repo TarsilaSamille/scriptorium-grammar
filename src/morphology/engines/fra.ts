@@ -450,6 +450,17 @@ export function analyzeFrenchWord(input: string, posHint?: string | null): Frenc
       };
     }
   }
+  if (word === 'créer' && posHint !== 'noun') {
+    return {
+      lemma: 'créer',
+      kind: 'verb',
+      stem: 'cré',
+      conj: 'er',
+      gloss: 'criar',
+      tables: regularTables('créer', 'cré', 'er'),
+      notes: ['Verbo regular do 1º grupo (-er): créer = criar.'],
+    };
+  }
 
   // FR-SYS-01/02/03/04/05/06/07/08/09 — casos pontuais de regressão (auditoria).
   const FR_PUNCTUAL: Record<string, { lemma: string; kind: FrenchKind; gloss?: string }> = semProto(FR_PUNCTUAL_JSON) as unknown as Record<string, { lemma: string; kind: FrenchKind; gloss?: string }>;

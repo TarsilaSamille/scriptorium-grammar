@@ -85258,6 +85258,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "note": undefined,
         "rows": [
           [
+            "impessoal (há / existe)",
+            "hay",
+          ],
+          [
             "imperativo tú",
             "he",
           ],
@@ -85697,6 +85701,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "note": undefined,
         "rows": [
+          [
+            "impessoal (há / existe)",
+            "hay",
+          ],
           [
             "imperativo tú",
             "he",
@@ -92689,8 +92697,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "créer",
     "notes": [
       "Passé simple (3ª pessoa do singular) de créer.",
-      "Verbo regular.",
-      "Passé composto com avoir (j’ai parlé); com être só na passiva e nos reflexivos (ils se sont aimés).",
+      "Verbo regular do 1º grupo (-er): créer = criar.",
     ],
     "tables": [
       {
@@ -92905,13 +92912,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   "créer": {
     "action": null,
     "extra": "",
-    "gloss": null,
+    "gloss": "criar",
     "kindId": "verb",
     "kindLabel": "Verbo (conjugação regular)",
     "lemma": "créer",
     "notes": [
-      "Verbo regular.",
-      "Passé composto com avoir (j’ai parlé); com être só na passiva e nos reflexivos (ils se sont aimés).",
+      "Verbo regular do 1º grupo (-er): créer = criar.",
     ],
     "tables": [
       {

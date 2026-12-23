@@ -374,6 +374,7 @@ function fullIrregTables(display: string, s: (typeof FULL_IRREG)['ser']): MorphT
     subj: s.subj,
     impSubj: s.impSubj,
     imperativeRows: [
+      ...(display === 'haber' ? [['impessoal (há / existe)', 'hay'] as [string, string]] : []),
       ['imperativo tú', s.impTu],
       ['imperativo Ud.', s.subj[2]],
       ['imperativo vosotros', s.impVos],
@@ -731,8 +732,9 @@ function analyzeSpanishWordImpl(
   if (allowReverse && !naoVerbo) {
     const decliticized = decliticizeEs(word);
     const encM = word.match(/^(.+?)(se|les|le|lo|la|los|las|me|te|nos|os)$/i);
-    const encNote = encM && encM[1].length >= 4 && decliticized.length > 0 && word !== decliticized[0]
-      ? `Enclítico: ${word} = ${encM[1]} + -${encM[2]}.`
+    const encBase = encM ? encM[1].normalize('NFD').replace(/[\u0300-\u036f]/g, '') : '';
+    const encNote = encM && encM[1].length >= 4 && decliticized.length > 1
+      ? `Enclítico: ${word} = ${encBase} + -${encM[2]}.`
       : null;
     for (const d of decliticized) {
       if (FULL_IRREG[d]) {
@@ -805,7 +807,7 @@ function analyzeSpanishWordImpl(
           stem: target,
           conj: '—',
           tables: fullIrregTables(target, s),
-          notes: [`Forma flexionada de ${target}.`, ...s.notes],
+          notes: [...(encNote ? [encNote] : []), `Forma flexionada de ${target}.`, ...s.notes],
         };
       }
       const tm = target.match(/^(.*?)(ar|er|ir|ír)$/);
@@ -818,7 +820,7 @@ function analyzeSpanishWordImpl(
           stem: tStem,
           conj: tConj,
           tables: conjVerb(target, tStem, tConj, IRREG_STEM[target]),
-          notes: [`Forma flexionada de ${target}.`],
+          notes: [...(encNote ? [encNote] : []), `Forma flexionada de ${target}.`],
         };
       }
     }

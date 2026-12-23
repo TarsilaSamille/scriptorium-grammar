@@ -1330,11 +1330,16 @@ function analiseDerivada(
     r1 === 'و' && info.n === 'IV'
       ? formas.map((f) => f.replace('ُوْ', 'ُو').replace('إِوْ', 'إِي'))
       : formas;
+  const DERIVED_GLOSS: Record<string, string> = {
+    أرسل: 'enviar; enviou',
+  };
+  const gloss = DERIVED_GLOSS[lemma];
   return {
     lemma,
     kind: 'verb-derived',
     stem: word,
     root: `${r1}${r2}${r3}`,
+    ...(gloss ? { gloss } : {}),
     tables: [
       table(
         `Verbo ${info.n} forma (${info.name}) — raiz ${r1}${r2}${r3}`,
