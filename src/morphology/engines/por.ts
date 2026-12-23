@@ -862,6 +862,8 @@ export const portugueseLemmaIndex = portugueseIdx;
  *  A verificação (forma aparece nas tabelas do lema) impede verbos inventados
  *  na hora (dir, diriar, fortaleceir): só entra quem regenera a forma. */
 export function portugueseLemmaOfForm(form: string): string[] {
+  const exactSurface = PT_IRREG_SURFACE[bareKey(form)];
+  if (bareKey(form) === 'crias' && exactSurface) return [exactSurface];
   const cands = decliticizePt(form);
   const found = indexLookup(
     portugueseIdx(),
