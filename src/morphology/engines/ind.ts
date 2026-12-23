@@ -657,7 +657,7 @@ function analisarPalavra(
       kind: 'verb',
       stem: w,
       tables: verbTables(w),
-      notes: ['Kata dasar verbal: meN- (ativa), di- (passiva), ber-/ter- e -kan/-i derivam as formas abaixo.'],
+      notes: ['Raiz verbal (kata dasar): meN- (ativa), di- (passiva), ber-/ter- e -kan/-i derivam as formas abaixo.'],
     };
   }
   // 2) substantivos comuns não abrem conjugação verbal mecânica (ex.: manusia → *memanusia)
@@ -679,7 +679,7 @@ function analisarPalavra(
       kind: 'verb',
       stem: w,
       tables: [...verbTables(w), ...nounTables(w)],
-      notes: ['Kata dasar verbal: meN- (ativa), di- (passiva), ber-/ter- e -kan/-i derivam as formas abaixo.'],
+      notes: ['Raiz verbal (kata dasar): meN- (ativa), di- (passiva), ber-/ter- e -kan/-i derivam as formas abaixo.'],
     };
   }
   const isAdj = w === 'gelap' || opts?.posHint === 'adjective' || (COMMON_ROOTS.has(w) && !NON_ADJECTIVE_ROOTS.has(w) && w !== 'baik');
@@ -705,7 +705,7 @@ function analisarPalavra(
       stem: w,
       tables: rootTables(w),
       notes: [
-        'Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.',
+        'Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.',
       ],
     };
   }
@@ -853,7 +853,7 @@ function analisarPalavra(
       stem: w,
       tables: verbTables(w),
       notes: [
-        'Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.',
+        'Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.',
       ],
     };
   }

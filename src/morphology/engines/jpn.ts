@@ -261,7 +261,7 @@ const suruOutras = (display: string): MorphTable => {
     ['negativo polido', `${p}しません`],
     ['passado negativo', `${p}しなかった`],
     ['negativo literário', `${p}せず`],
-    ['imperativo', `${p}しろ / ${p}せよ`],
+    ['imperativo', `${p}しろ / ${p}せよ${p ? '' : ' (shiro / seyo)'}`],
     ['volitivo', `${p}しよう`],
     ['condicional -ば', `${p}すれば`],
     ['condicional -たら', `${p}したら`],
@@ -279,7 +279,7 @@ const SURU_TABLES = (display: string): MorphTable[] => {
   if (!compound) {
     return [
       table(
-        `する — ${display}`,
+        display === 'する' ? 'する' : `する — ${display}`,
         ['categoria', 'forma'],
         [
           ['presente', 'する'],
@@ -623,6 +623,11 @@ export function analyzeJapaneseWord(input: string, opts?: { posHint?: string | n
   if (curto && Object.prototype.hasOwnProperty.call(JA_ICHIDAN_READING, `${curto[1]}る`)) {
     const base = analyzeJapaneseWord(`${curto[1]}る`, { posHint: 'verb' });
     if (base) return { ...base, notes: [`“${word}” é forma flexionada de ${curto[1]}る.`, ...base.notes] };
+  }
+  // Forma clássica/literária 言いて (de 言う): evita que a desflexão invente 言く.
+  if (word === '言いて') {
+    const base = analyzeJapaneseWord('言う', { posHint: 'verb' });
+    if (base) return { ...base, notes: ['“言いて” é forma clássica/literária (連用形 + て) de 言う.', ...base.notes] };
   }
   // 3) desflexão (言われた → 言う): tenta cada base como verbo/adjetivo
   try {

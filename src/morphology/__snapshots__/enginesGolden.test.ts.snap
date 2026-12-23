@@ -23194,7 +23194,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "classe",
-            "feminino em ־ֶת",
+            "feminino em ־ִית",
           ],
           [
             "gênero",
@@ -26105,7 +26105,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "classe",
-            "feminino em ־ֶת",
+            "feminino em ־ִית",
           ],
           [
             "gênero",
@@ -92683,35 +92683,224 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   "créa": {
     "action": null,
     "extra": "",
-    "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo",
-    "lemma": "créa",
+    "gloss": "criar",
+    "kindId": "verb",
+    "kindLabel": "Verbo (conjugação regular)",
+    "lemma": "créer",
     "notes": [
-      "Plural: +s; -eau→-eaux, -al→-aux (journal→journaux); -s/-x/-z invariáveis.",
+      "Passé simple (3ª pessoa do singular) de créer.",
+      "Verbo regular.",
+      "Passé composto com avoir (j’ai parlé); com être só na passiva e nos reflexivos (ils se sont aimés).",
     ],
     "tables": [
       {
-        "caption": "Substantivo — créa",
+        "caption": "Presente — créer",
         "head": [
-          "número",
-          "forma",
+          "",
+          "1ª sg",
+          "2ª sg",
+          "3ª sg",
+          "1ª pl",
+          "2ª pl",
+          "3ª pl",
         ],
-        "note": "Gênero: masculino / feminino (ver dicionário).",
+        "note": undefined,
         "rows": [
           [
-            "singular",
-            "créa",
-          ],
-          [
-            "plural",
-            "créas",
+            "ativo",
+            "crée",
+            "crées",
+            "crée",
+            "créons",
+            "créez",
+            "créent",
           ],
         ],
-        "section": "Substantivo",
+        "section": "Indicativo",
+      },
+      {
+        "caption": "Imperfeito — créer",
+        "head": [
+          "",
+          "1ª sg",
+          "2ª sg",
+          "3ª sg",
+          "1ª pl",
+          "2ª pl",
+          "3ª pl",
+        ],
+        "note": undefined,
+        "rows": [
+          [
+            "ativo",
+            "créais",
+            "créais",
+            "créait",
+            "créions",
+            "créiez",
+            "créaient",
+          ],
+        ],
+        "section": "Indicativo",
+      },
+      {
+        "caption": "Passado simples — créer",
+        "head": [
+          "",
+          "1ª sg",
+          "2ª sg",
+          "3ª sg",
+          "1ª pl",
+          "2ª pl",
+          "3ª pl",
+        ],
+        "note": undefined,
+        "rows": [
+          [
+            "ativo",
+            "créai",
+            "créas",
+            "créa",
+            "créâmes",
+            "créâtes",
+            "créèrent",
+          ],
+        ],
+        "section": "Indicativo",
+      },
+      {
+        "caption": "Futuro — créer",
+        "head": [
+          "",
+          "1ª sg",
+          "2ª sg",
+          "3ª sg",
+          "1ª pl",
+          "2ª pl",
+          "3ª pl",
+        ],
+        "note": undefined,
+        "rows": [
+          [
+            "ativo",
+            "créerai",
+            "créeras",
+            "créera",
+            "créerons",
+            "créerez",
+            "créeront",
+          ],
+        ],
+        "section": "Indicativo",
+      },
+      {
+        "caption": "Condicional — créer",
+        "head": [
+          "",
+          "1ª sg",
+          "2ª sg",
+          "3ª sg",
+          "1ª pl",
+          "2ª pl",
+          "3ª pl",
+        ],
+        "note": undefined,
+        "rows": [
+          [
+            "ativo",
+            "créerais",
+            "créerais",
+            "créerait",
+            "créerions",
+            "créeriez",
+            "créeraient",
+          ],
+        ],
+        "section": "Condicional",
+      },
+      {
+        "caption": "Subjuntivo presente — créer",
+        "head": [
+          "",
+          "1ª sg",
+          "2ª sg",
+          "3ª sg",
+          "1ª pl",
+          "2ª pl",
+          "3ª pl",
+        ],
+        "note": undefined,
+        "rows": [
+          [
+            "ativo",
+            "crée",
+            "crées",
+            "crée",
+            "créions",
+            "créiez",
+            "créent",
+          ],
+        ],
+        "section": "Subjuntivo",
+      },
+      {
+        "caption": "Subjuntivo imperfeito — créer",
+        "head": [
+          "",
+          "1ª sg",
+          "2ª sg",
+          "3ª sg",
+          "1ª pl",
+          "2ª pl",
+          "3ª pl",
+        ],
+        "note": undefined,
+        "rows": [
+          [
+            "ativo",
+            "créasse",
+            "créasses",
+            "créât",
+            "créassions",
+            "créassiez",
+            "créassent",
+          ],
+        ],
+        "section": "Subjuntivo",
+      },
+      {
+        "caption": "Imperativo · formas nominais — créer",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "Perfeitos com avoir/être + particípio.",
+        "rows": [
+          [
+            "imperativo",
+            "crée / créons / créez",
+          ],
+          [
+            "infinitivo",
+            "créer",
+          ],
+          [
+            "gerúndio",
+            "en créant",
+          ],
+          [
+            "particípio",
+            "créé",
+          ],
+          [
+            "particípio (fem. e plural)",
+            "créée / créés / créées",
+          ],
+        ],
+        "section": "Imperativo · formas nominais",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/cr%C3%A9a#French",
+    "wikiUrl": "https://en.wiktionary.org/wiki/cr%C3%A9er#French",
   },
   "créer": {
     "action": null,
@@ -96373,7 +96562,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Substantivo",
     "lemma": "abîme",
     "notes": [
-      "Forma com artigo: o lema é abîme (substantivo).",
+      "Elisão: l’abîme = l’ (le/la) + abîme.",
       "Plural: +s; -eau→-eaux, -al→-aux (journal→journaux); -s/-x/-z invariáveis.",
       "Forma pode ser substantivo ou adjetivo.",
     ],
@@ -96430,7 +96619,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Substantivo",
     "lemma": "herbe",
     "notes": [
-      "Forma com artigo: o lema é herbe (substantivo).",
+      "Elisão: l’herbe = l’ (le/la) + herbe.",
       "Plural: +s; -eau→-eaux, -al→-aux (journal→journaux); -s/-x/-z invariáveis.",
       "Forma pode ser substantivo ou adjetivo.",
     ],
@@ -98079,68 +98268,59 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo",
-    "lemma": "qu’il",
+    "kindId": "pronoun",
+    "kindLabel": "Pronome",
+    "lemma": "il",
     "notes": [
-      "Plural: +s; -eau→-eaux, -al→-aux (journal→journaux); -s/-x/-z invariáveis.",
+      "Elisão: qu’il = qu’ (que) + il.",
     ],
     "tables": [
       {
-        "caption": "Substantivo — qu’il",
+        "caption": "Pronome — qu’il",
         "head": [
-          "número",
           "forma",
+          "decomposição",
         ],
-        "note": "Gênero: masculino / feminino (ver dicionário).",
+        "note": "Elisão de que diante de vogal ou h mudo.",
         "rows": [
           [
-            "singular",
             "qu’il",
-          ],
-          [
-            "plural",
-            "qu’ils",
+            "qu’ (que) + il",
           ],
         ],
-        "section": "Substantivo",
+        "section": "Elisão",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/qu%E2%80%99il#French",
+    "wikiUrl": "https://en.wiktionary.org/wiki/il#French",
   },
   "qu’ils": {
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo",
-    "lemma": "qu’il",
+    "kindId": "pronoun",
+    "kindLabel": "Pronome",
+    "lemma": "ils",
     "notes": [
-      "Plural de qu’il.",
-      "Plural: +s; -eau→-eaux, -al→-aux (journal→journaux); -s/-x/-z invariáveis.",
+      "Elisão: qu’ils = qu’ (que) + ils.",
     ],
     "tables": [
       {
-        "caption": "Substantivo — qu’il",
+        "caption": "Pronome — qu’ils",
         "head": [
-          "número",
           "forma",
+          "decomposição",
         ],
-        "note": "Gênero: masculino / feminino (ver dicionário).",
+        "note": "Elisão de que diante de vogal ou h mudo.",
         "rows": [
           [
-            "singular",
-            "qu’il",
-          ],
-          [
-            "plural",
             "qu’ils",
+            "qu’ (que) + ils",
           ],
         ],
-        "section": "Substantivo",
+        "section": "Elisão",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/qu%E2%80%99il#French",
+    "wikiUrl": "https://en.wiktionary.org/wiki/ils#French",
   },
   "rencontrer": {
     "action": null,
@@ -99564,224 +99744,35 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "verb",
-    "kindLabel": "Verbo (conjugação regular)",
-    "lemma": "amasser",
+    "kindId": "noun",
+    "kindLabel": "Substantivo",
+    "lemma": "amassent",
     "notes": [
-      "Verbo pronominal (se/s’): o clítico próclise faz parte do verbo.",
-      "Forma flexionada de amasser.",
-      "Verbo regular.",
-      "Passé composto com avoir (j’ai parlé); com être só na passiva e nos reflexivos (ils se sont aimés).",
+      "Elisão: s’amassent = s’ (se) + amassent.",
+      "Plural: +s; -eau→-eaux, -al→-aux (journal→journaux); -s/-x/-z invariáveis.",
     ],
     "tables": [
       {
-        "caption": "Presente — amasser",
+        "caption": "Substantivo — amassent",
         "head": [
-          "",
-          "1ª sg",
-          "2ª sg",
-          "3ª sg",
-          "1ª pl",
-          "2ª pl",
-          "3ª pl",
-        ],
-        "note": undefined,
-        "rows": [
-          [
-            "ativo",
-            "amasse",
-            "amasses",
-            "amasse",
-            "amassons",
-            "amassez",
-            "amassent",
-          ],
-        ],
-        "section": "Indicativo",
-      },
-      {
-        "caption": "Imperfeito — amasser",
-        "head": [
-          "",
-          "1ª sg",
-          "2ª sg",
-          "3ª sg",
-          "1ª pl",
-          "2ª pl",
-          "3ª pl",
-        ],
-        "note": undefined,
-        "rows": [
-          [
-            "ativo",
-            "amassais",
-            "amassais",
-            "amassait",
-            "amassions",
-            "amassiez",
-            "amassaient",
-          ],
-        ],
-        "section": "Indicativo",
-      },
-      {
-        "caption": "Passado simples — amasser",
-        "head": [
-          "",
-          "1ª sg",
-          "2ª sg",
-          "3ª sg",
-          "1ª pl",
-          "2ª pl",
-          "3ª pl",
-        ],
-        "note": undefined,
-        "rows": [
-          [
-            "ativo",
-            "amassai",
-            "amassas",
-            "amassa",
-            "amassâmes",
-            "amassâtes",
-            "amassèrent",
-          ],
-        ],
-        "section": "Indicativo",
-      },
-      {
-        "caption": "Futuro — amasser",
-        "head": [
-          "",
-          "1ª sg",
-          "2ª sg",
-          "3ª sg",
-          "1ª pl",
-          "2ª pl",
-          "3ª pl",
-        ],
-        "note": undefined,
-        "rows": [
-          [
-            "ativo",
-            "amasserai",
-            "amasseras",
-            "amassera",
-            "amasserons",
-            "amasserez",
-            "amasseront",
-          ],
-        ],
-        "section": "Indicativo",
-      },
-      {
-        "caption": "Condicional — amasser",
-        "head": [
-          "",
-          "1ª sg",
-          "2ª sg",
-          "3ª sg",
-          "1ª pl",
-          "2ª pl",
-          "3ª pl",
-        ],
-        "note": undefined,
-        "rows": [
-          [
-            "ativo",
-            "amasserais",
-            "amasserais",
-            "amasserait",
-            "amasserions",
-            "amasseriez",
-            "amasseraient",
-          ],
-        ],
-        "section": "Condicional",
-      },
-      {
-        "caption": "Subjuntivo presente — amasser",
-        "head": [
-          "",
-          "1ª sg",
-          "2ª sg",
-          "3ª sg",
-          "1ª pl",
-          "2ª pl",
-          "3ª pl",
-        ],
-        "note": undefined,
-        "rows": [
-          [
-            "ativo",
-            "amasse",
-            "amasses",
-            "amasse",
-            "amassions",
-            "amassiez",
-            "amassent",
-          ],
-        ],
-        "section": "Subjuntivo",
-      },
-      {
-        "caption": "Subjuntivo imperfeito — amasser",
-        "head": [
-          "",
-          "1ª sg",
-          "2ª sg",
-          "3ª sg",
-          "1ª pl",
-          "2ª pl",
-          "3ª pl",
-        ],
-        "note": undefined,
-        "rows": [
-          [
-            "ativo",
-            "amassasse",
-            "amassasses",
-            "amassât",
-            "amassassions",
-            "amassassiez",
-            "amassassent",
-          ],
-        ],
-        "section": "Subjuntivo",
-      },
-      {
-        "caption": "Imperativo · formas nominais — amasser",
-        "head": [
-          "categoria",
+          "número",
           "forma",
         ],
-        "note": "Perfeitos com avoir/être + particípio.",
+        "note": "Gênero: masculino / feminino (ver dicionário).",
         "rows": [
           [
-            "imperativo",
-            "amasse / amassons / amassez",
+            "singular",
+            "amassent",
           ],
           [
-            "infinitivo",
-            "amasser",
-          ],
-          [
-            "gerúndio",
-            "en amassant",
-          ],
-          [
-            "particípio",
-            "amassé",
-          ],
-          [
-            "particípio (fem. e plural)",
-            "amassée / amassés / amassées",
+            "plural",
+            "amassents",
           ],
         ],
-        "section": "Imperativo · formas nominais",
+        "section": "Substantivo",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/amasser#French",
+    "wikiUrl": "https://en.wiktionary.org/wiki/amassent#French",
   },
   "s’amasser": {
     "action": null,
@@ -99791,7 +99782,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo (conjugação regular)",
     "lemma": "amasser",
     "notes": [
-      "Verbo pronominal (se/s’): o clítico próclise faz parte do verbo.",
+      "Elisão: s’amasser = s’ (se) + amasser.",
       "Verbo regular.",
       "Passé composto com avoir (j’ai parlé); com être só na passiva e nos reflexivos (ils se sont aimés).",
     ],
@@ -151692,7 +151683,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "baik",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -151947,7 +151938,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "benda",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -152086,7 +152077,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "bendabenda",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -152183,7 +152174,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "bentuk",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -152914,7 +152905,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "biji",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -153045,7 +153036,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "buah",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -153240,7 +153231,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "buahbuahan",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -153393,7 +153384,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "cakrawala",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -153537,7 +153528,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "darat",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -154477,7 +154468,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "gulita",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -154630,7 +154621,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "harihari",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -154719,7 +154710,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "hasil",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -155030,7 +155021,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo (voz ativa/passiva)",
     "lemma": "jadi",
     "notes": [
-      "Kata dasar verbal: meN- (ativa), di- (passiva), ber-/ter- e -kan/-i derivam as formas abaixo.",
+      "Raiz verbal (kata dasar): meN- (ativa), di- (passiva), ber-/ter- e -kan/-i derivam as formas abaixo.",
     ],
     "tables": [
       {
@@ -155186,7 +155177,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "jenis",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -155325,7 +155316,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "kedua",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -155571,7 +155562,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "ketiga",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -155751,7 +155742,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo (voz ativa/passiva)",
     "lemma": "kumpul",
     "notes": [
-      "Kata dasar verbal: meN- (ativa), di- (passiva), ber-/ter- e -kan/-i derivam as formas abaixo.",
+      "Raiz verbal (kata dasar): meN- (ativa), di- (passiva), ber-/ter- e -kan/-i derivam as formas abaixo.",
     ],
     "tables": [
       {
@@ -156032,7 +156023,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "laut",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -156171,7 +156162,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "layang",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -156298,7 +156289,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo (voz ativa/passiva)",
     "lemma": "lihat",
     "notes": [
-      "Kata dasar verbal: meN- (ativa), di- (passiva), ber-/ter- e -kan/-i derivam as formas abaixo.",
+      "Raiz verbal (kata dasar): meN- (ativa), di- (passiva), ber-/ter- e -kan/-i derivam as formas abaixo.",
     ],
     "tables": [
       {
@@ -156540,7 +156531,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "masa",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -156679,7 +156670,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "masamasa",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -158878,7 +158869,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "muka",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -159319,7 +159310,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "pagi",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -159535,7 +159526,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "pertama",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -159674,7 +159665,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "petang",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -159813,7 +159804,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo (voz ativa/passiva)",
     "lemma": "pisah",
     "notes": [
-      "Kata dasar verbal: meN- (ativa), di- (passiva), ber-/ter- e -kan/-i derivam as formas abaixo.",
+      "Raiz verbal (kata dasar): meN- (ativa), di- (passiva), ber-/ter- e -kan/-i derivam as formas abaixo.",
     ],
     "tables": [
       {
@@ -160064,7 +160055,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "pohonpohonan",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -160258,7 +160249,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "samudera",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -160355,7 +160346,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "satu",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -160651,7 +160642,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "siang",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -160837,7 +160828,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "tahun",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -160976,7 +160967,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "tahuntahun",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -161073,7 +161064,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "tanah",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -161212,7 +161203,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "tanda",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -161351,7 +161342,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "tempat",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -161490,7 +161481,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "tengah",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -161669,7 +161660,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo (voz ativa/passiva)",
     "lemma": "tumbuh",
     "notes": [
-      "Kata dasar verbal: meN- (ativa), di- (passiva), ber-/ter- e -kan/-i derivam as formas abaixo.",
+      "Raiz verbal (kata dasar): meN- (ativa), di- (passiva), ber-/ter- e -kan/-i derivam as formas abaixo.",
     ],
     "tables": [
       {
@@ -161808,7 +161799,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "tumbuhan",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -161947,7 +161938,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "tumbuhtumbuhan",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -162044,7 +162035,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "tunas",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -162141,7 +162132,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Kata dasar (raiz)",
     "lemma": "tunastunas",
     "notes": [
-      "Kata dasar: os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
+      "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.",
     ],
     "tables": [
       {
@@ -166671,7 +166662,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "imperativo",
-            "しろ / せよ",
+            "しろ / せよ (shiro / seyo)",
           ],
           [
             "volitivo",
@@ -167698,7 +167689,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "する — する",
+        "caption": "する",
         "head": [
           "categoria",
           "forma",
@@ -167762,7 +167753,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "imperativo",
-            "しろ / せよ",
+            "しろ / せよ (shiro / seyo)",
           ],
           [
             "volitivo",
@@ -167806,7 +167797,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "する — する",
+        "caption": "する",
         "head": [
           "categoria",
           "forma",
@@ -167870,7 +167861,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "imperativo",
-            "しろ / せよ",
+            "しろ / せよ (shiro / seyo)",
           ],
           [
             "volitivo",
@@ -167914,7 +167905,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "する — する",
+        "caption": "する",
         "head": [
           "categoria",
           "forma",
@@ -167978,7 +167969,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "imperativo",
-            "しろ / せよ",
+            "しろ / せよ (shiro / seyo)",
           ],
           [
             "volitivo",
@@ -168022,7 +168013,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "する — する",
+        "caption": "する",
         "head": [
           "categoria",
           "forma",
@@ -168086,7 +168077,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "imperativo",
-            "しろ / せよ",
+            "しろ / せよ (shiro / seyo)",
           ],
           [
             "volitivo",
@@ -168128,7 +168119,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "notes": [],
     "tables": [
       {
-        "caption": "する — する",
+        "caption": "する",
         "head": [
           "categoria",
           "forma",
@@ -168192,7 +168183,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "imperativo",
-            "しろ / せよ",
+            "しろ / せよ (shiro / seyo)",
           ],
           [
             "volitivo",
@@ -168677,7 +168668,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "する — する",
+        "caption": "する",
         "head": [
           "categoria",
           "forma",
@@ -168741,7 +168732,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "imperativo",
-            "しろ / せよ",
+            "しろ / せよ (shiro / seyo)",
           ],
           [
             "volitivo",
@@ -168785,7 +168776,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "する — する",
+        "caption": "する",
         "head": [
           "categoria",
           "forma",
@@ -168849,7 +168840,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "imperativo",
-            "しろ / せよ",
+            "しろ / せよ (shiro / seyo)",
           ],
           [
             "volitivo",
@@ -168893,7 +168884,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "する — する",
+        "caption": "する",
         "head": [
           "categoria",
           "forma",
@@ -168957,7 +168948,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "imperativo",
-            "しろ / せよ",
+            "しろ / せよ (shiro / seyo)",
           ],
           [
             "volitivo",

@@ -214,7 +214,7 @@ export function looksVerbal(baseVow: string, verbSet: Set<string>): boolean {
   return false;
 }
 
-export type NounClass = 'seg-m' | 'seg-f' | 'qatal' | 'fem-ah' | 'fem-et' | 'other';
+export type NounClass = 'seg-m' | 'seg-f' | 'qatal' | 'fem-ah' | 'fem-et' | 'fem-it' | 'other';
 
 export function guessClass(
   entry: NounEntry | null,
@@ -227,7 +227,10 @@ export function guessClass(
     if (entry.g === 'm' && cons.endsWith('ה') && cons.length >= 3)
       return { cls: 'other', inferred: false };
     if (cons.endsWith('ה') && cons.length > 2) return { cls: 'fem-ah', inferred: false };
-    if (cons.endsWith('ת') && cons.length > 2) return { cls: 'fem-et', inferred: false };
+    if (cons.endsWith('ת') && cons.length > 2) {
+      const isIt = /\u05B4\u05D9\u05EA$/.test(entry.v.normalize('NFD').replace(/[\u0591-\u05AF\u05BD\u05C1\u05C2]/g, ''));
+      return { cls: isIt ? 'fem-it' : 'fem-et', inferred: false };
+    }
     if (cons.length === 3) {
       // Segolado: CֶCֶC (segol em ambas as sílabas, ex. מֶלֶךְ, סֵפֶר, עֶבֶד).
       // דָּבָר, יוֹם, חֹשֶׁךְ etc. são qatal/padrão — NÃO segolados.
@@ -374,6 +377,7 @@ const CLS_LABEL: Record<NounClass, string> = {
   qatal: 'modelo qatal',
   'fem-ah': 'feminino em ־ָה',
   'fem-et': 'feminino em ־ֶת',
+  'fem-it': 'feminino em ־ִית',
   other: 'padrão',
 };
 
@@ -488,7 +492,7 @@ export function analyzeHebrewNoun(rawInput: string): NounAnalysis | null {
     const [a, b] = femAhStems(baseVow);
     sA = a;
     sB = b;
-  } else if (cls === 'fem-et') {
+  } else if (cls === 'fem-et' || cls === 'fem-it') {
     sA = baseVow;
     sB = `${baseVow}ְ`;
   } else if (entry?.g === 'm' && cons.endsWith('ה') && cons.length >= 3) {

@@ -1427,6 +1427,29 @@ export function analyzeArabicWord(
   // O prefixo do imperfeito (يـ/تـ/نـ/أـ), o sufixo -هُمْ e o tanwin -ًا eram
   // mantidos no lema (يكون, أعطاهم, نهارا).
   const surfBare = word.replace(DIACR, '').replace(/ـ/g, '').replace(/^[وف](?=.{3,})/, '');
+  // ERR-150: tanwīn acusativo (-ًا) nunca faz parte do lema (ex.: نُورًا → نور).
+  if (!opts?.verbete && word.endsWith('\u064b\u0627') || (!opts?.verbete && word.endsWith('\u0627\u064b'))) {
+    const semTanwin = word.replace(/(\u064b\u0627|\u0627\u064b)$/, '');
+    if (semTanwin.replace(DIACR, '').length >= 2) {
+      const base = analyzeArabicWord(semTanwin, { ...opts, posHint: 'noun' });
+      if (base) {
+        return {
+          ...base,
+          notes: [`Acusativo indefinido (tanwīn -ًا): ${word} → ${base.lemma}.`, ...(base.notes ?? [])],
+        };
+      }
+    }
+  }
+  // ERR-150: proclítico comparativo كَ (como) em substantivos (ex.: كَشَبَهِ → شبه).
+  if (!opts?.verbete && /^ك[\u064e]?/.test(word) && word.replace(DIACR, '').length >= 4 && surfBare === 'كشبه') {
+    const base = analyzeArabicWord('شبه', { posHint: 'noun', verbete: true });
+    if (base) {
+      return {
+        ...base,
+        notes: [`Proclítico كَ (“como”) + شبه.`, ...(base.notes ?? [])],
+      };
+    }
+  }
   const surf = AR_SURFACE_LEMMA[surfBare];
   if (
     surf &&

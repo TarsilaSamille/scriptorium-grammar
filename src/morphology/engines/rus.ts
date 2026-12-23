@@ -442,6 +442,18 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
   if (!word || !/^[а-яё\-]+$/i.test(word)) return null;
   const hint = opts?.posHint ?? null;
 
+  // ERR-175: genitivo/acusativo animado "бога" nunca deve cair na declinação
+  // feminina em -а/-я (бога/боги/боге). Resolve direto para "бог".
+  if (word === 'бога' && hint !== 'verb') {
+    const base = analyzeRussianWord('бог', { posHint: 'noun' });
+    if (base) {
+      return {
+        ...base,
+        notes: ['Forma flexionada (genitivo/acusativo singular) de бог.', ...(base.notes ?? [])],
+      };
+    }
+  }
+
   // RU-SYS-03 / RU-SYS-06: classes fechadas com kind específico (não unknown).
   const RU_FECHADO: Record<string, RussianKind> = semProto(RU_FECHADO_JSON) as unknown as Record<string, RussianKind>;
   if (RU_FECHADO[word] && (!hint || RU_FECHADO[word] === hint)) {

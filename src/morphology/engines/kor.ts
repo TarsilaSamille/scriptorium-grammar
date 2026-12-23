@@ -239,6 +239,17 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
   const existentialLemma = KO_EXISTENTIAL_SURFACES[word];
   if (existentialLemma) return existencialAnalysis(word, existentialLemma);
 
+  // ERR-150: futuro/conjectura bíblico 되리라 → 되다.
+  if (word === '되리라') {
+    const base = analyzeKoreanWord('되다', { posHint: 'verb' });
+    if (base) {
+      return {
+        ...base,
+        notes: ['“되리라” é forma bíblica futura/conjectural (-리라) de 되다.', ...(base.notes ?? [])],
+      };
+    }
+  }
+
   // 이다 é cópula, não partícula de caso — 이/가 marca o sujeito.
   if (word === '이다' || /^(입니다|이라|이리라|이시니라|이심을|이로소이다)$/.test(word)) {
     const conjugacao = table(

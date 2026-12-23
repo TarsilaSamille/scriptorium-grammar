@@ -398,6 +398,59 @@ export function analyzeFrenchWord(input: string, posHint?: string | null): Frenc
   let word = input.trim().toLowerCase();
   if (!word) return null;
 
+  // ERR-196: elisões explícitas (l’Éternel = l’ + Éternel, qu’il = que + il, etc.).
+  const elisM = word.match(/^(qu|l|d|s|n|m|t|c|j)['’](.+)$/);
+  if (elisM && elisM[2].length >= 1) {
+    const pre = elisM[1];
+    const resto = elisM[2];
+    const formaCheia: Record<string, string> = {
+      qu: 'que',
+      l: 'le/la',
+      d: 'de',
+      s: 'se',
+      n: 'ne',
+      m: 'me',
+      t: 'te',
+      c: 'ce',
+      j: 'je',
+    };
+    const base = analyzeFrenchWord(resto, posHint);
+    if (base && base.tables.length > 0 && base.kind !== 'unknown') {
+      return {
+        ...base,
+        notes: [`Elisão: ${word} = ${pre}’ (${formaCheia[pre] ?? pre}) + ${resto}.`, ...(base.notes ?? [])],
+      };
+    }
+    return {
+      lemma: resto,
+      kind: 'pronoun',
+      stem: resto,
+      conj: '—',
+      tables: [
+        table(
+          `Pronome — ${word}`,
+          ['forma', 'decomposição'],
+          [[word, `${pre}’ (${formaCheia[pre] ?? pre}) + ${resto}`]],
+          `Elisão de ${formaCheia[pre] ?? pre} diante de vogal ou h mudo.`,
+          'Elisão',
+        ),
+      ],
+      notes: [`Elisão: ${word} = ${pre}’ (${formaCheia[pre] ?? pre}) + ${resto}.`],
+    };
+  }
+
+  // ERR-196: passado simples "créa" deve resolver para "créer" (glosa "criar").
+  if (word === 'créa' && posHint !== 'noun') {
+    const base = analyzeFrenchWord('créer', 'verb');
+    if (base) {
+      return {
+        ...base,
+        gloss: base.gloss || 'criar',
+        notes: ['Passé simple (3ª pessoa do singular) de créer.', ...(base.notes ?? [])],
+      };
+    }
+  }
+
   // FR-SYS-01/02/03/04/05/06/07/08/09 — casos pontuais de regressão (auditoria).
   const FR_PUNCTUAL: Record<string, { lemma: string; kind: FrenchKind; gloss?: string }> = semProto(FR_PUNCTUAL_JSON) as unknown as Record<string, { lemma: string; kind: FrenchKind; gloss?: string }>;
   // Contrações de preposição + artigo (au = à + le).

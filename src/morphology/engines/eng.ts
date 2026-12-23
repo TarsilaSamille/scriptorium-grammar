@@ -192,6 +192,7 @@ function linhasKjv(base: string, past: string): string[][] {
 }
 
 function thirdSg(base: string): string {
+  if (base === 'have') return 'has';
   if (base.endsWith('zz')) return `${base}es`;
   if (base.endsWith('z')) return `${base}zes`;
   if (/(s|ch|sh|x|o)$/.test(base)) return base + 'es';
@@ -671,6 +672,35 @@ export function analyzeEnglishWord(input: string, opts?: MorphAnalyzeOptions): E
   if (word.includes(';')) {
     const first = word.split(';')[0]?.trim();
     if (first) return analyzeEnglishWord(first, opts);
+  }
+  if (word === 'cannot' || word === "can't" || word === 'can’t') {
+    return {
+      lemma: 'can',
+      kind: 'verb-irregular',
+      stem: 'can',
+      conj: 'modal (contração)',
+      tables: [
+        table(
+          'Verbo modal — can (contração negativa)',
+          ['forma', 'construção', 'passado / condicional'],
+          [['cannot / can’t', 'can + not', 'could not / couldn’t']],
+          'Contração negativa do verbo modal "can" (can + not). Nunca é verbo regular (*cannots, *cannoted, *cannoting).',
+          SEC_VERB,
+        ),
+      ],
+      notes: ['Contração modal: can + not.'],
+    };
+  }
+  const possM = word.match(/^([a-z]+)['’]s$/);
+  if (possM && possM[1].length >= 2) {
+    const baseWord = possM[1];
+    const baseRes = analyzeEnglishWord(baseWord, { posHint: 'noun' });
+    if (baseRes) {
+      return {
+        ...baseRes,
+        notes: [`Forma possessiva de “${baseWord}” (-’s).`, ...baseRes.notes],
+      };
+    }
   }
   const posHint = opts?.posHint ?? null;
     const KJV_ARCHAIC_MAP: Record<string, { lemma: string; note: string }> = semProto(KJV_ARCHAIC_MAP_JSON) as unknown as Record<string, { lemma: string; note: string }>;
