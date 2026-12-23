@@ -551,6 +551,11 @@
     }
   },
   "de/substantivos-isch": { "descricao": "Substantivos em -isch (não são adjetivos)", "origem": "engines/deu.ts:DE_NOUN_ISCH", "tipo": { "conjunto": "texto" } },
+  "de/verbos-com-prefixo": {
+    "descricao": "Verbos com prefixo que fogem à regra: separáveis e inseparáveis, sem ge- no particípio, auxiliar sein, fracos apesar da base forte",
+    "origem": "engines/deu.ts:COM_PREFIXO",
+    "tipo": { "mapa": { "lista": "texto" } }
+  },
   "de/verbos-fortes": {
     "descricao": "Infinitivo -> [presente 3ª sg, pretérito, particípio, usa sein?]",
     "origem": "engines/deu.ts:STRONG",
@@ -4304,14 +4309,7 @@
     "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
     "tipo": { "mapa": { "campos": { "pt": "texto", "en": "texto", "es?": "texto", "id?": "texto" } } }
   },
-  "ru/imperativos": { "descricao": "Tema → imperativo", "origem": "engines/rus.ts:IMP_FIX", "tipo": { "mapa": "texto" } },
-  "ru/imperfectivos-sem-prefixo": {
-    "descricao": "Verbos imperfectivos que parecem ter prefixo",
-    "origem": "engines/rus.ts:IMPERFECTIVE_PREFIX_LOOKALIKES",
-    "tipo": { "conjunto": "texto" }
-  },
   "ru/pares-aspecto": { "descricao": "Imperfectivo -> perfectivo", "origem": "engines/rus.ts:ASPECT_PAIRS", "tipo": { "mapa": "texto" } },
-  "ru/primeira-conjugacao-excecoes": { "descricao": "Verbos em -ить de 1ª conjugação", "origem": "engines/rus.ts:FIRST_EXC", "tipo": { "lista": "texto" } },
   "ru/regencia": {
     "descricao": "Verbo ou preposição -> regência",
     "origem": "government.ts:RAW_GOVERNMENT",
@@ -4337,7 +4335,6 @@
       }
     }
   },
-  "ru/segunda-conjugacao-excecoes": { "descricao": "Verbos de 2ª conjugação fora de -ить", "origem": "engines/rus.ts:SECOND_EXC", "tipo": { "lista": "texto" } },
   "ru/substantivos-irregulares": {
     "descricao": "Declinação completa de substantivos irregulares",
     "origem": "engines/rus.ts:RU_IRREG_NOUNS",
@@ -4365,6 +4362,16 @@
         }
       }
     }
+  },
+  "ru/raizes-verbais": {
+    "descricao": "Verbos-base de conjugação irregular; valem também com prefixo. Valor: 1ª sg, 2ª sg, 3ª pl, passado masc., passado fem., imperativo (ou as seis pessoas + passado masc., fem., imperativo)",
+    "origem": "engines/rusVerbo.ts:RAIZES",
+    "tipo": { "mapa": "texto" }
+  },
+  "ru/classes-verbais": {
+    "descricao": "Listas de exceção das classes regulares (2ª conjugação em -еть/-ать, -нуть que perde o sufixo, imperativo em -ь, aspecto…)",
+    "origem": "engines/rusVerbo.ts:CLASSES",
+    "tipo": { "mapa": { "lista": "texto" } }
   },
   "ru/verbos-movimento": { "descricao": "Notas dos verbos de movimento", "origem": "engines/rus.ts:MOTION_NOTES", "tipo": { "mapa": "texto" } },
   "ru/verbos-yti": {

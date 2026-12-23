@@ -548,5 +548,7 @@
   "Antes de nome ou título": "Before a name or title",
   "O 관형사 fica sempre antes do nome, não recebe partícula e não muda de forma: 모든 사람 (todas as pessoas), 각 나라 (cada nação).": "A 관형사 always stands before the noun, takes no particle and never changes form: 모든 사람 (all people), 각 나라 (each nation).",
   "O 連体詞 só existe antes de um nome e não muda de forma: この人 (esta pessoa). Sozinho, o japonês usa o pronome: これ, それ, あれ, どれ.": "A 連体詞 only exists before a noun and never changes form: この人 (this person). On its own, Japanese uses the pronoun: これ, それ, あれ, どれ.",
-  "O determinante vem antes do nome e não muda de forma: setiap orang (cada pessoa). Semua também pode ficar sozinho e aparece como pronome; ini e itu vêm depois do nome.": "The determiner stands before the noun and never changes form: setiap orang (each person). Semua can also stand alone and is shown as a pronoun; ini and itu follow the noun."
+  "O determinante vem antes do nome e não muda de forma: setiap orang (cada pessoa). Semua também pode ficar sozinho e aparece como pronome; ini e itu vêm depois do nome.": "The determiner stands before the noun and never changes form: setiap orang (each person). Semua can also stand alone and is shown as a pronoun; ini and itu follow the noun.",
+  "pretérito": "preterite",
+  "infinitivo com zu": "infinitive with zu"
 }

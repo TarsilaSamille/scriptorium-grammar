@@ -5,8 +5,6 @@
 // Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
 import { semProto } from '../semProto';
-import IMP_FIX_JSON from '../../../tabelas/ru/imperativos.json';
-import IMPERFECTIVE_PREFIX_LOOKALIKES_JSON from '../../../tabelas/ru/imperfectivos-sem-prefixo.json';
 import RU_GEN_PL_JSON from '../../../tabelas/ru/genitivo-plural.json';
 import RU_FECHADO_JSON from '../../../tabelas/ru/classes-fechadas-formas.json';
 import RU_SURFACE_JSON from '../../../tabelas/ru/formas-de-luz.json';
@@ -14,14 +12,13 @@ import RU_VERB_FORMS_JSON from '../../../tabelas/ru/formas-verbais.json';
 import RU_MUTATION_SURFACE_JSON from '../../../tabelas/ru/formas-com-mutacao.json';
 import RU_COMPOUND_JSON from '../../../tabelas/ru/verbos-compostos.json';
 import { tabelasDoComposto } from './compostos';
+import { conjugarRu, ehInfinitivoRu, temRaizRu } from './rusVerbo';
 import RUSSIAN_KIND_LABEL_JSON from '../../../tabelas/ru/rotulos.json';
 import FULL_JSON from '../../../tabelas/ru/verbos-irregulares.json';
 import RU_YTI_JSON from '../../../tabelas/ru/verbos-yti.json';
 import ASPECT_PAIRS_JSON from '../../../tabelas/ru/pares-aspecto.json';
 import RU_GLOSS_JSON from '../../../tabelas/ru/glosas-motor.json';
 import MOTION_NOTES_JSON from '../../../tabelas/ru/verbos-movimento.json';
-import SECOND_EXC_JSON from '../../../tabelas/ru/segunda-conjugacao-excecoes.json';
-import FIRST_EXC_JSON from '../../../tabelas/ru/primeira-conjugacao-excecoes.json';
 import RU_IRREG_NOUNS_JSON from '../../../tabelas/ru/substantivos-irregulares.json';
 import RU_MASC_JSON from '../../../tabelas/ru/substantivos-masculinos.json';
 import RU_SHORT_ADJ_JSON from '../../../tabelas/ru/adjetivos-forma-curta.json';
@@ -102,7 +99,7 @@ for (const [inf, ps, pp] of RU_YTI) {
   addFull(
     inf,
     'ir/vir (perfectivo de идти com prefixo)',
-    [`${p}ду`, `${p}дёшь`, `${p}дёт`, `${p}дём`, `${p}дёте`, `${p}дут`],
+    [`${p}ду`, `${p}дёшь`, `${p}дёт`, `${p}дём`, `${p}дёте`, `${p}дут`].map((f) => (inf === 'выйти' ? f.replace('ё', 'е') : f)),
     [sh, `${pp}шла`, `${pp}шло`, `${pp}шли`, `${pp}шли`, `${pp}шли`],
     [`${p}ди`, `${p}дите`],
     'Perfectivo de movimento: futuro sintético (приду) e passado supletivo em -шёл.',
@@ -175,6 +172,14 @@ export function russianPairNote(lemma: string): string | null {
   return null;
 }
 
+const linhaGerundio = (g: string): string[][] => (g === '—' ? [] : [['gerúndio', g]]);
+
+function gerundioDe(s: FullIrreg): string {
+  if (s.inf === 'быть') return 'будучи';
+  const nu = (x: string): string => (/(ся|сь)$/.test(s.inf) ? x.replace(/(ся|сь)$/, '') : x);
+  return conjugarRu(s.inf, { pres: s.pres.map(nu), past: s.past.map(nu), imp: s.imperative.map(nu) }).gerundio;
+}
+
 function fullTables(display: string, s: FullIrreg): MorphTable[] {
   const presFutRows = s.fut
     ? [
@@ -197,6 +202,7 @@ function fullTables(display: string, s: FullIrreg): MorphTable[] {
       [
         ['imperativo', s.imperative.join(' / ')],
         ['infinitivo', s.inf],
+        ...linhaGerundio(gerundioDe(s)),
       ],
       undefined,
       SEC_VERB,
@@ -204,76 +210,17 @@ function fullTables(display: string, s: FullIrreg): MorphTable[] {
   ];
 }
 
-// 1ª conjugação: -ать/-ять/-еть; 2ª: -ить (+ exceções).
-const SECOND_EXC = SECOND_EXC_JSON as unknown as string[];
-const FIRST_EXC = FIRST_EXC_JSON as unknown as string[];
-
-function conjOf(inf: string): 1 | 2 {
-  if (FIRST_EXC.includes(inf)) return 1;
-  if (inf.endsWith('ить')) return 2;
-  if (SECOND_EXC.includes(inf)) return 2;
-  return 1;
-}
+/** 2ª conjugação = 2ª pessoa em -ишь. */
+const conjOf = (inf: string): 1 | 2 => (/ишь(ся)?$/.test(conjugarRu(inf).pres[1]) ? 2 : 1);
 
 // Verbo prefixado -> verbo-base (пожить -> жить).
 const COMPOUND: Record<string, string> = semProto(RU_COMPOUND_JSON) as unknown as Record<string, string>;
 
 function verbTables(display: string, inf: string): { tables: MorphTable[]; notes: string[] } {
   const conj = conjOf(inf);
-  // Tema do passado mantém a vogal (говори-л); tema do presente a perde nos
-  // -ить/-еть/-ать de 2ª (говор-ю, смотр-ят) — antes gerava "говориит".
-  const pastStem = inf.replace(/ть$/, '');
-  const presStem = conj === 2 ? inf.replace(/(ить|еть|ать)$/, '') : pastStem;
-  const stem = presStem;
-  const notes = [`${conj}ª conjugação (${conj === 1 ? '-ать/-ять/-еть' : '-ить'}).`];
-  let pres: string[];
-  if (conj === 1) {
-    const e = ['ю', 'ешь', 'ет', 'ем', 'ете', 'ют'];
-    pres = e.map((en) => stem + en);
-    if (/[гк]$/.test(stem)) {
-      pres[1] = stem + 'ешь';
-    }
-  } else {
-    // Regra ortográfica russa: após sibilante (ж, ч, ш, щ), 2ª conjugação usa -у/-ат em vez de -ю/-ят.
-    const hush = /[жчшщ]$/.test(stem);
-    const e = hush ? ['у', 'ишь', 'ит', 'им', 'ите', 'ат'] : ['ю', 'ишь', 'ит', 'им', 'ите', 'ят'];
-    pres = e.map((en, i) => {
-      // Mutação na 1ª sg: ст→щ, с→ш, з→ж, labial + л, т→ч, д→ж (прощу, прошу, люблю, свечу).
-      if (i === 0 && !hush) {
-        if (/ст$/.test(stem)) return `${stem.slice(0, -2)}щу`;
-        if (/с$/.test(stem)) return `${stem.slice(0, -1)}шу`;
-        if (/з$/.test(stem)) return `${stem.slice(0, -1)}жу`;
-        if (/[бпвмф]$/.test(stem)) return `${stem}лю`;
-      }
-      if (i === 0 && !hush && /[тд]$/.test(stem)) {
-        return `${stem.slice(0, -1)}${stem.endsWith('т') ? 'ч' : 'ж'}у`;
-      }
-      return stem + en;
-    });
-  }
-  const past = [`${pastStem}л`, `${pastStem}ла`, `${pastStem}ло`, `${pastStem}ли`];
-  // imperativo: 2ª conj → -и; 1ª → -й após vogal, -и após consoante (exceções à parte)
-  const IMP_FIX: Record<string, string> = semProto(IMP_FIX_JSON) as unknown as Record<string, string>;
-  // M2-BUG-05: a regra mecânica -ишь → -и dava *вери; o imperativo de
-  // -ерить é -ерь (верить → верь/верьте, мерить → мерь).
-  const IMP_FIX_2: Record<string, string> = { вер: 'верь', мер: 'мерь' };
-  const p1 = pres[1];
-  let impSg: string;
-  if (IMP_FIX_2[stem]) impSg = IMP_FIX_2[stem];
-  else if (p1.endsWith('ишь')) impSg = p1.slice(0, -3) + 'и';
-  else if (p1.endsWith('ёшь')) impSg = p1.slice(0, -3) + 'й';
-  else if (p1.endsWith('ешь')) {
-    const b = inf.replace(/ть$/, '');
-    impSg = IMP_FIX[b] ?? (/[аеёиоуыэюя]$/.test(b) ? p1.slice(0, -3) + 'й' : p1.slice(0, -3) + 'и');
-  } else impSg = p1;
-  const imperative = [`${impSg}`, `${impSg}те`];
-  // Prefixos como в-, вы-, вз- existem, mas verbos como верить / видеть /
-  // велить NÃO são prefixados: são imperfectivos simples (o в- é parte da raiz).
-  // Sem esta exceção eles ganhavam o título errado "Presente (= futuro)".
-  const IMPERFECTIVE_PREFIX_LOOKALIKES = new Set<string>(IMPERFECTIVE_PREFIX_LOOKALIKES_JSON);
-  const perfective =
-    /^(по|про|с|на|за|при|у|в|вы|пере|до|о|от|под|раз|воз|ис|пре)/.test(inf) &&
-    !IMPERFECTIVE_PREFIX_LOOKALIKES.has(inf);
+  const notes = [`${conj}ª conjugação (${conj === 1 ? '-ешь, -ут/-ют' : '-ишь, -ат/-ят'}).`];
+  const v = conjugarRu(inf);
+  const { pres, past, imp: imperative, perfectivo: perfective } = v;
   if (perfective)
     notes.push(
       'Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.',
@@ -301,6 +248,7 @@ function verbTables(display: string, inf: string): { tables: MorphTable[]; notes
         [
           ['imperativo', imperative.join(' / ')],
           ['infinitivo', display],
+          ...linhaGerundio(v.gerundio),
         ],
         undefined,
         SEC_VERB,
@@ -694,7 +642,7 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
       notes: ['Substantivo comum — exceção nominal para evitar classificação verbal incorreta.', ...n.notes],
     };
   }
-  if (COMPOUND[word]) {
+  if (COMPOUND[word] && !temRaizRu(word)) {
     const b = analyzeRussianWord(COMPOUND[word]);
     if (b?.tables.length) {
       const pair = russianPairNote(word);
@@ -708,12 +656,15 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
       };
     }
   }
-  if (/^(.*?)(ать|ять|еть|ить|ти|чь|сти)$/.test(word)) {
+  if (
+    hint !== 'noun' &&
+    (/(ать|ять|еть|ить|ти|нуть|ться|тись|чься)$/.test(word) || (/чь$/.test(word) && temRaizRu(word)) || (hint === 'verb' && ehInfinitivoRu(word)))
+  ) {
     const v = verbTables(word, word);
     const pair = russianPairNote(word);
     return {
       lemma: word,
-      kind: 'verb',
+      kind: temRaizRu(word) ? 'verb-irregular' : 'verb',
       stem: word.replace(/ть$/, ''),
       conj: `${conjOf(word)}ª`,
       tables: v.tables,

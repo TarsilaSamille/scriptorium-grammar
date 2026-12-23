@@ -19,6 +19,7 @@ import STRONG_JSON from '../../../tabelas/de/verbos-fortes.json';
 import MIXED_JSON from '../../../tabelas/de/verbos-mistos.json';
 import INSEPARABLE_JSON from '../../../tabelas/de/prefixos-inseparaveis.json';
 import KONJ2_STEM_FIX_JSON from '../../../tabelas/de/konjunktiv2-radicais.json';
+import COM_PREFIXO from '../../../tabelas/de/verbos-com-prefixo.json';
 import NAO_SEPARAVEIS_JSON from '../../../tabelas/de/verbos-nao-separaveis.json';
 import SEPARABLE_JSON from '../../../tabelas/de/prefixos-separaveis.json';
 import IRREGULARS_JSON from '../../../tabelas/de/verbos-irregulares.json';
@@ -77,23 +78,48 @@ const STRONG: Record<string, [string, string, string, boolean]> = semProto(STRON
 // Verbos mistos (tema muda, desinências fracas): nennen → nannte → genannt.
 const MIXED: Record<string, [string, string, string]> = semProto(MIXED_JSON) as unknown as Record<string, [string, string, string]>;
 
-const INSEPARABLE = INSEPARABLE_JSON as unknown as string[];
+// über-, unter-, wider-, voll-, hinter- costumam ser átonos (inseparáveis); um-,
+// durch- e wieder- só nos verbos da lista. Exceções em tabelas/de/verbos-com-prefixo.json.
+const ATONOS = ['über', 'unter', 'hinter', 'wider', 'voll'];
+const SEPARA_MESMO_ASSIM = new Set(COM_PREFIXO.separaveisComSentidoProprio);
+const INSEPARAVEIS_INTEIROS = new Set(COM_PREFIXO.inseparaveis);
+const SEM_GE = new Set(COM_PREFIXO.semGe);
+const COM_SEIN = new Set(COM_PREFIXO.sein);
+const FRACOS = new Set(COM_PREFIXO.fracosApesarDaBase);
+const PREFIXOS_ATONOS = INSEPARABLE_JSON as unknown as string[];
+
+/** Prefixo átono do verbo (verstehen → ver, übersetzen → über), ou ''. */
+function prefixoAtono(inf: string): string {
+  if (SEPARA_MESMO_ASSIM.has(inf)) return '';
+  const forte = ATONOS.find((p) => inf.startsWith(p) && inf.length >= p.length + 4);
+  if (forte) return forte;
+  if (INSEPARAVEIS_INTEIROS.has(inf)) return /^(um|durch|wieder)/.exec(inf)?.[1] ?? '';
+  return '';
+}
+
+const INSEPARABLE = PREFIXOS_ATONOS;
+const prefixosDe = (inf: string): string[] => {
+  const p = prefixoAtono(inf);
+  return p ? [p] : INSEPARABLE;
+};
 
 /** Forte com prefixo inseparável (vergeben, erkennen…): sem ge- no particípio. */
 function inseparableStrong(inf: string): [string, string, string, boolean] | undefined {
-  for (const p of INSEPARABLE) {
+  if (FRACOS.has(inf)) return undefined;
+  for (const p of prefixosDe(inf)) {
     if (!inf.startsWith(p) || inf.length < p.length + 4) continue;
     const s = STRONG[inf.slice(p.length)];
     if (!s) continue;
-    const [sg3, pret3, part2, useSein] = s;
-    return [p + sg3, p + pret3, p + part2.replace(/^ge/, ''), useSein];
+    const [sg3, pret3, part2] = s;
+    // O auxiliar é do verbo inteiro: ich bin gegangen, mas ich habe begangen.
+    return [p + sg3, p + pret3, p + part2.replace(/^ge/, ''), COM_SEIN.has(inf)];
   }
   return undefined;
 }
 
 /** Misto com prefixo inseparável (erkennen → erkannte → erkannt). */
 function inseparableMixed(inf: string): [string, string, string] | undefined {
-  for (const p of INSEPARABLE) {
+  for (const p of prefixosDe(inf)) {
     const m = inf.startsWith(p) ? MIXED[inf.slice(p.length)] : undefined;
     if (m) return [p + m[0], p + m[1].replace(/^ge/, ''), p + m[2]];
   }
@@ -102,7 +128,7 @@ function inseparableMixed(inf: string): [string, string, string] | undefined {
 
 /** Fraco sem ge- no particípio: prefixo inseparável (verkauft) ou -ieren (regiert). */
 function semGe(inf: string): boolean {
-  if (/ieren$/.test(inf)) return true;
+  if (/ieren$/.test(inf) || SEM_GE.has(inf) || prefixoAtono(inf)) return true;
   if (/^(be[iu]|ge[iu]|beten|enden)/.test(inf) && !/^beu(n|r)|^be(un|ur)/.test(inf)) return false;
   return INSEPARABLE.some((p) => {
     const resto = inf.startsWith(p) ? stemOf(inf.slice(p.length)) : '';
@@ -120,9 +146,9 @@ const NAO_SEPARAVEIS: ReadonlySet<string> = new Set(NAO_SEPARAVEIS_JSON as unkno
 function splitPrefix(inf: string): { prefix: string; base: string } {
   const low = inf.toLowerCase();
   // antworten, herrschen, beißen: começam como prefixo, mas são a raiz inteira.
-  if (NAO_SEPARAVEIS.has(low)) return { prefix: '', base: inf };
+  if (NAO_SEPARAVEIS.has(low) || prefixoAtono(low)) return { prefix: '', base: inf };
   for (const p of [...SEPARABLE].sort((a, b) => b.length - a.length)) {
-    if (low.startsWith(p) && low.length > p.length + 3) {
+    if (low.startsWith(p) && (low.length > p.length + 3 || (low === `${p}tun` && p !== 'ver'))) {
       const base = inf.slice(p.length);
       if (base.endsWith('en') || base.endsWith('n'))
         return { prefix: inf.slice(0, p.length), base };
@@ -137,7 +163,10 @@ function stemOf(inf: string): string {
   return inf;
 }
 
-const NEEDS_E = (stem: string): boolean => /[dt]$/.test(stem);
+// -d/-t e consoante + m/n (segnen, rechnen, öffnen, atmen): segnet, segnete, gesegnet.
+const NEEDS_E = (stem: string): boolean => /[dt]$|(?:ch|[bcdfgkpstvwxz])[mn]$/.test(stem);
+/** 1ª pessoa: wandeln → ich wandle. */
+const ichForm = (stem: string): string => (/[^aeiouäöü]el$/.test(stem) ? `${stem.slice(0, -2)}le` : `${stem}e`);
 const SIBILANT = (stem: string): boolean => /[sßxz]$/.test(stem);
 
 /** du-forma: deriva da 3sg (gibt→gibst, sieht→siehst, isst→isst, lädt→lädst). */
@@ -165,7 +194,10 @@ function konj2Stem(pret3: string): string {
 /** Konjunktiv I: tema do infinitivo + -e/-est/-e/-en/-et/-en. */
 function konj1Forms(inf: string): string[] {
   const st = stemOf(inf);
-  if (!inf.endsWith('en')) return [`${st}e`, `${st}est`, `${st}e`, inf, `${st}et`, inf];
+  if (!inf.endsWith('en')) {
+    const eu = ichForm(st);
+    return /eln$/.test(inf) ? [eu, `${st}st`, eu, inf, `${st}t`, inf] : [eu, `${st}est`, eu, inf, `${st}et`, inf];
+  }
   return [`${st}e`, `${st}est`, `${st}e`, `${st}en`, `${st}et`, `${st}en`];
 }
 
@@ -251,7 +283,7 @@ function fullTables(
       `Imperativo · infinitivos · particípios — ${display}`,
       ['categoria', 'forma', 'exemplo'],
       [
-        ['imperativo sg', g(impSg ?? `${stemOf(display)}e`), '—'],
+        ['imperativo sg', g(impSg ?? ichForm(stemOf(display))), '—'],
         ['imperativo pl', g(pres[4]), '—'],
         ['infinitivo', `${display}`, `zu ${display}`],
         (() => {
@@ -546,6 +578,45 @@ const DE_SURFACE_LEMMA: Record<string, string> = semProto(DE_SURFACE_LEMMA_JSON)
 // advérbios, numerais e contrações.
 const DE_CLOSED: Record<string, GermanKind> = semProto(DE_CLOSED_JSON) as unknown as Record<string, GermanKind>;
 
+const tabelaSubordinada = (inf: string, rows: string[][]): MorphTable =>
+  table(
+    `Oração subordinada (prefixo junto) — ${inf}`,
+    ['', ...HEAD6.slice(1)],
+    rows,
+    'Depois de dass, wenn, als, der… o verbo vai para o fim e o prefixo volta a se juntar a ele.',
+    SEC_IND,
+  );
+
+/** tun, haben, sein, werden e modais com prefixo: auftun → tat auf, aufgetan; vermögen → vermag. */
+function irregularComPrefixo(tabelas: MorphTable[], prefix: string, base: string, separa: boolean): MorphTable[] {
+  const inf = prefix + base;
+  const pessoal = (f: string): string => (separa ? `${f} ${prefix}` : prefix + f);
+  const part = (f: string): string => f.replace(/(?<![a-zäöüß])ge(?=[a-zäöü])/, separa ? `${prefix}ge` : prefix);
+  const saida = tabelas.map((t) => {
+    const legenda = t.caption.replace(`— ${base}`, `— ${inf}`);
+    const rows = t.rows.map((r) => {
+      if (r.length >= 7) return [r[0], ...r.slice(1).map(pessoal)];
+      const v = r[1];
+      if (/^imperativo/.test(r[0])) return [r[0], v.split(/( [/·] )/).map((x) => (/[/·]/.test(x) ? x : pessoal(x))).join(''), ...r.slice(2)];
+      if (/^part\. I$/.test(r[0])) return [r[0], prefix + v, ...r.slice(2)];
+      return [r[0], part(v).replace(new RegExp(`(?<=… |^)${base}`, 'g'), inf), ...r.slice(2).map(() => '')];
+    });
+    return { ...t, caption: legenda, rows };
+  });
+  if (separa) {
+    const nominais = saida[saida.length - 1].rows;
+    nominais.push([nominais[0]?.length > 2 ? 'infinitivo com zu' : 'infinitivo', `${prefix}zu${base}`, '']);
+    const cola = (r: string[]): string[] => r.slice(1).map((f) => prefix + f);
+    const seis = tabelas.filter((t) => t.rows[0]?.length >= 7);
+    saida.push(tabelaSubordinada(inf, [
+      ['presente', ...cola(seis[0].rows[0])],
+      ['pretérito', ...cola(seis[1].rows[0])],
+      ['konj. II', ...cola(seis[2].rows[1])],
+    ]));
+  }
+  return saida;
+}
+
 /**
  * Prefixo separável: vai para o fim nas formas pessoais (geht … aus) e fica
  * grudado no infinitivo, no zu e nos particípios (auszugehen, ausgegangen).
@@ -554,6 +625,12 @@ function separar(tables: MorphTable[], prefix: string, base: string, part2: stri
   const inf = prefix + base;
   const p2 = prefix + part2;
   const p1 = `${inf}d`;
+  const colar = (linha: string[]): string[] => linha.slice(1).map((f) => prefix + f);
+  const subordinada = [
+    ['presente', ...colar(tables[0].rows[0])],
+    ['pretérito', ...colar(tables[1].rows[0])],
+    ['konj. II', ...colar(tables[4].rows[1])],
+  ];
   for (const t of tables) t.caption = t.caption.replace(`— ${base}`, `— ${inf}`);
   for (const n of [0, 1, 4])
     for (const row of tables[n].rows)
@@ -569,6 +646,7 @@ function separar(tables: MorphTable[], prefix: string, base: string, part2: stri
   nom[2] = [nom[2][0], inf, `${prefix}zu${base}`];
   nom[3] = [nom[3][0], p1, `der ${p1.charAt(0).toUpperCase()}${p1.slice(1)}e (substantivado)`];
   nom[4] = [nom[4][0], p2, `als Adjektiv: die ${p2}e …`];
+  tables.push(tabelaSubordinada(inf, subordinada));
 }
 
 export function analyzeGermanWord(
@@ -690,6 +768,20 @@ export function analyzeGermanWord(
   const { prefix, base } = splitPrefix(stripZu);
   const gloss = DE_GLOSS[stripZu] ?? DE_GLOSS[base] ?? DE_GLOSS[lemma];
 
+  const pAtono = prefix ? '' : prefixosDe(base).find((p) => base.startsWith(p) && (IRREGULARS[base.slice(p.length)] || MODALS[base.slice(p.length)])) ?? '';
+  if (pAtono && base !== 'gehaben') {
+    const nu = base.slice(pAtono.length);
+    const t = IRREGULARS[nu]?.tables ?? modalFull(nu).tables;
+    return {
+      lemma: base,
+      kind: 'verb-irregular',
+      stem: base,
+      prefix: '',
+      tables: irregularComPrefixo(t, pAtono, nu, false),
+      notes: [`Conjuga como ${nu}, com o prefixo inseparável ${pAtono}- (particípio sem ge-).`, ...(gloss ? [`Significado base: ${gloss}.`] : [])],
+      gloss,
+    };
+  }
   if (IRREGULARS[base] || IRREGULARS[stripZu]) {
     const irr = IRREGULARS[base] ?? IRREGULARS[stripZu];
     return {
@@ -697,7 +789,7 @@ export function analyzeGermanWord(
       kind: 'verb-irregular',
       stem: stripZu,
       prefix,
-      tables: irr.tables,
+      tables: prefix ? irregularComPrefixo(irr.tables, prefix, base, true) : irr.tables,
       notes: [...irr.notes, ...(gloss ? [`Significado base: ${gloss}.`] : [])],
       gloss,
     };
@@ -719,7 +811,7 @@ export function analyzeGermanWord(
   // "Verdammliches" é o neutro de "verdammlich", não um substantivo.
   // Se posHint === 'noun' ou for substantivo em -isch (Harnisch), não trata como adjetivo.
   const ehVerboForte = opts?.posHint !== 'adjective' && (opts?.posHint === 'verb' || lemma !== 'gleichen') && /^[a-zäöüß]/.test(lemma) && !!(STRONG[lemma] ?? inseparableStrong(lemma));
-  const ehInfinitivo = opts?.posHint === 'verb' && lemma.endsWith('en');
+  const ehInfinitivo = opts?.posHint === 'verb' && /(en|ern|eln)$/.test(lemma);
   if (opts?.posHint !== 'noun' && !ehVerboForte && !ehInfinitivo && isGermanAdjectiveForm(lemma)) {
     // A forma flexionada não é o lema: "Verdammliches" é o neutro de "verdammlich"
     // e "bösen" é flexão de "böse". Sem normalizar, gerava *bösee / *böseen.
@@ -775,7 +867,7 @@ export function analyzeGermanWord(
     };
   }
   // Adjetivo minúsculo (gut, heilig…): antes caía em verbo fraco.
-  if (isGermanAdjective(lemma) && !(opts?.posHint === 'verb' && lemma.endsWith('en'))) {
+  if (isGermanAdjective(lemma) && !ehInfinitivo) {
     const w = lemma;
     return {
       lemma: w,
@@ -790,14 +882,15 @@ export function analyzeGermanWord(
       gloss,
     };
   }
-  const strong = STRONG[base] ?? inseparableStrong(base);
+  const strong = FRACOS.has(base) || FRACOS.has(stripZu) ? undefined : STRONG[base] ?? inseparableStrong(base);
   const stem = stemOf(base);
   const sepNote = prefix
     ? `Verbo de prefixo SEPARÁVEL (${prefix}-): na oração principal o prefixo vai para o fim (… ${prefix}). No particípio, ge- entra no meio: ${prefix}${strong ? strong[2] : MIXED[base] ? MIXED[base][1] : `${semGe(base) ? '' : 'ge'}${stem}${NEEDS_E(stem) ? 'e' : ''}t`}.`
     : undefined;
   if (strong) {
     const [sg3, pret3, part2, useSein] = strong;
-    const aux = (useSein ? 'sein' : 'haben') as 'haben' | 'sein';
+    const comSein = COM_SEIN.has(prefix + base) || (useSein && prefix + base !== 'anfahren');
+    const aux = (comSein ? 'sein' : 'haben') as 'haben' | 'sein';
     const presForms = [
       `${stem}e`,
       duForm(stem, sg3),
@@ -818,10 +911,10 @@ export function analyzeGermanWord(
     ];
     const k2 = konj2Forms(pret3);
     // Imperativo sg com e→i (gib, sieh, nimm, sprich, vergib); demais: gehe/bleibe.
-    const impSg = /i/.test(sg3) && !/i/.test(stem) ? (stem.endsWith('t') ? sg3 : sg3.replace(/t$/, '')) : undefined;
+    const impSg = /i/.test(sg3) && !/i/.test(stem) ? (stem.endsWith('t') ? sg3 : sg3.replace(/t$/, '')) : NEEDS_E(stem) ? undefined : `${stem} / ${stem}e`;
     const { tables } = fullTables(base, presForms, pret, part2, aux, k2, '', sepNote, impSg);
     // aplica o prefixo separável às formas e ao particípio real do mapa
-    if (prefix) separar(tables, prefix, base, part2, useSein);
+    if (prefix) separar(tables, prefix, base, part2, comSein);
     return {
       lemma: (prefix ? prefix : '') + base,
       kind: 'verb-strong',
@@ -861,7 +954,7 @@ export function analyzeGermanWord(
   }
   // Verbo fraco (regular)
   const presW = [
-    `${stem}e`,
+    ichForm(stem),
     duForm(stem, erFormWeak(stem)),
     erFormWeak(stem),
     `${base}`,
@@ -887,12 +980,12 @@ export function analyzeGermanWord(
     presW,
     pretW,
     part2,
-    'haben',
+    COM_SEIN.has(prefix + base) ? 'sein' : 'haben',
     k2w,
     '',
     sepNote,
   );
-  if (prefix) separar(tables, prefix, base, part2, false);
+  if (prefix) separar(tables, prefix, base, part2, COM_SEIN.has(prefix + base));
   return {
     lemma: (prefix || '') + base,
     kind: 'verb-weak',

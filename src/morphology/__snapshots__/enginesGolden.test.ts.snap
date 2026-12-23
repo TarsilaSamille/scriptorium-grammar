@@ -52852,7 +52852,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo sg",
-            "gehe auf",
+            "geh / gehe auf",
             "—",
           ],
           [
@@ -52877,6 +52877,49 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
+      },
+      {
+        "caption": "Oração subordinada (prefixo junto) — aufgehen",
+        "head": [
+          "",
+          "1ª sg",
+          "2ª sg",
+          "3ª sg",
+          "1ª pl",
+          "2ª pl",
+          "3ª pl",
+        ],
+        "note": "Depois de dass, wenn, als, der… o verbo vai para o fim e o prefixo volta a se juntar a ele.",
+        "rows": [
+          [
+            "presente",
+            "aufgehe",
+            "aufgehst",
+            "aufgeht",
+            "aufgehen",
+            "aufgeht",
+            "aufgehen",
+          ],
+          [
+            "pretérito",
+            "aufging",
+            "aufgingst",
+            "aufging",
+            "aufgingen",
+            "aufgingt",
+            "aufgingen",
+          ],
+          [
+            "konj. II",
+            "aufginge",
+            "aufgingest",
+            "aufginge",
+            "aufgingen",
+            "aufginget",
+            "aufgingen",
+          ],
+        ],
+        "section": "Indicativo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/aufgehen#German",
@@ -58612,7 +58655,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo sg",
-            "lasse",
+            "lass / lasse",
             "—",
           ],
           [
@@ -60239,7 +60282,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "forma",
-            "sammele",
+            "sammle",
             "sammelst",
             "sammelt",
             "sammeln",
@@ -60331,11 +60374,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "konj. I",
-            "sammele",
-            "sammelest",
-            "sammele",
+            "sammle",
+            "sammelst",
+            "sammle",
             "sammeln",
-            "sammelet",
+            "sammelt",
             "sammeln",
           ],
           [
@@ -60361,7 +60404,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo sg",
-            "sammele",
+            "sammle",
             "—",
           ],
           [
@@ -60889,7 +60932,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo sg",
-            "schaffe",
+            "schaff / schaffe",
             "—",
           ],
           [
@@ -61420,7 +61463,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo sg",
-            "schaffe",
+            "schaff / schaffe",
             "—",
           ],
           [
@@ -63832,10 +63875,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "tema: unterscheid-",
     "gloss": null,
-    "kindId": "verb-weak",
-    "kindLabel": "Verbo fraco (regular)",
+    "kindId": "verb-strong",
+    "kindLabel": "Verbo forte",
     "lemma": "unterscheiden",
-    "notes": [],
+    "notes": [
+      "Verbo forte: unterscheiden → unterschied → unterschieden (muda a vogal do tema).",
+    ],
     "tables": [
       {
         "caption": "Presente (Präsens) — unterscheiden",
@@ -63877,12 +63922,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "forma",
-            "unterscheidete",
-            "unterscheidetest",
-            "unterscheidete",
-            "unterscheideten",
-            "unterscheidetet",
-            "unterscheideten",
+            "unterschied",
+            "unterschiedest",
+            "unterschied",
+            "unterschieden",
+            "unterschiedet",
+            "unterschieden",
           ],
         ],
         "section": "Indicativo",
@@ -63897,15 +63942,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "perfeito",
-            "habe / hat … geunterscheidet",
+            "habe / hat … unterschieden",
           ],
           [
             "ex.: 1ª sg",
-            "ich habe geunterscheidet",
+            "ich habe unterschieden",
           ],
           [
             "m-q-perfeito",
-            "hatte … geunterscheidet",
+            "hatte … unterschieden",
           ],
         ],
         "section": "Indicativo",
@@ -63924,7 +63969,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "futuro II",
-            "werde … geunterscheidet haben",
+            "werde … unterschieden haben",
           ],
         ],
         "section": "Indicativo",
@@ -63953,12 +63998,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "konj. II",
-            "unterscheidete",
-            "unterscheidetest",
-            "unterscheidete",
-            "unterscheideten",
-            "unterscheidetet",
-            "unterscheideten",
+            "ünterschiede",
+            "ünterschiedest",
+            "ünterschiede",
+            "ünterschieden",
+            "ünterschiedet",
+            "ünterschieden",
           ],
         ],
         "section": "Conjuntivo (Konjunktiv)",
@@ -63994,8 +64039,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "particípio II",
-            "geunterscheidet",
-            "als Adjektiv: die geunterscheidete …",
+            "unterschieden",
+            "als Adjektiv: die unterschiedene …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -64072,15 +64117,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "perfeito",
-            "habe / hat … geunterschiedet",
+            "habe / hat … unterschiedet",
           ],
           [
             "ex.: 1ª sg",
-            "ich habe geunterschiedet",
+            "ich habe unterschiedet",
           ],
           [
             "m-q-perfeito",
-            "hatte … geunterschiedet",
+            "hatte … unterschiedet",
           ],
         ],
         "section": "Indicativo",
@@ -64099,7 +64144,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "futuro II",
-            "werde … geunterschiedet haben",
+            "werde … unterschiedet haben",
           ],
         ],
         "section": "Indicativo",
@@ -64169,8 +64214,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "particípio II",
-            "geunterschiedet",
-            "als Adjektiv: die geunterschiedete …",
+            "unterschiedet",
+            "als Adjektiv: die unterschiedete …",
           ],
         ],
         "section": "Imperativo · infinitivo · particípio",
@@ -117641,6 +117686,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "infinitivo",
             "быть",
           ],
+          [
+            "gerúndio",
+            "будучи",
+          ],
         ],
         "section": "Verbo",
         "wordClass": "verb",
@@ -117732,6 +117781,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "infinitivo",
             "быть",
+          ],
+          [
+            "gerúndio",
+            "будучи",
           ],
         ],
         "section": "Verbo",
@@ -117825,6 +117878,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "infinitivo",
             "быть",
           ],
+          [
+            "gerúndio",
+            "будучи",
+          ],
         ],
         "section": "Verbo",
         "wordClass": "verb",
@@ -117916,6 +117973,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "infinitivo",
             "быть",
+          ],
+          [
+            "gerúndio",
+            "будучи",
           ],
         ],
         "section": "Verbo",
@@ -118009,6 +118070,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "infinitivo",
             "быть",
           ],
+          [
+            "gerúndio",
+            "будучи",
+          ],
         ],
         "section": "Verbo",
         "wordClass": "verb",
@@ -118099,6 +118164,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "infinitivo",
             "быть",
+          ],
+          [
+            "gerúndio",
+            "будучи",
           ],
         ],
         "section": "Verbo",
@@ -120065,6 +120134,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "infinitivo",
             "назвать",
           ],
+          [
+            "gerúndio",
+            "назвав",
+          ],
         ],
         "section": "Verbo",
         "wordClass": "verb",
@@ -120146,6 +120219,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "infinitivo",
             "назвать",
+          ],
+          [
+            "gerúndio",
+            "назвав",
           ],
         ],
         "section": "Verbo",
@@ -120288,6 +120365,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "infinitivo",
             "начать",
+          ],
+          [
+            "gerúndio",
+            "начав",
           ],
         ],
         "section": "Verbo",
@@ -120620,8 +120701,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "носиться",
     "notes": [
       "Forma flexionada de носиться.",
-      "Forma reflexiva (-ся/-сь) de носиться (base носить).",
-      "2ª conjugação (-ить).",
+      "2ª conjugação (-ишь, -ат/-ят).",
       "Imperfectivo: presente + futuro composto (буду читать) + passado.",
     ],
     "tables": [
@@ -120688,6 +120768,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "infinitivo",
             "носиться",
+          ],
+          [
+            "gerúndio",
+            "носясь",
           ],
         ],
         "section": "Verbo",
@@ -120704,8 +120788,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo (conjugação)",
     "lemma": "носиться",
     "notes": [
-      "Forma reflexiva (-ся/-сь) de носиться (base носить).",
-      "2ª conjugação (-ить).",
+      "2ª conjugação (-ишь, -ат/-ят).",
       "Imperfectivo: presente + futuro composto (буду читать) + passado.",
     ],
     "tables": [
@@ -120773,6 +120856,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "infinitivo",
             "носиться",
           ],
+          [
+            "gerúndio",
+            "носясь",
+          ],
         ],
         "section": "Verbo",
         "wordClass": "verb",
@@ -120784,81 +120871,56 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "verb",
-    "kindLabel": "Verbo (conjugação)",
+    "kindId": "noun",
+    "kindLabel": "Substantivo (declinação)",
     "lemma": "ночь",
     "notes": [
-      "1ª conjugação (-ать/-ять/-еть).",
-      "Imperfectivo: presente + futuro composto (буду читать) + passado.",
+      "-ь pode ser masculino (день) ou feminino (ночь) — ver dicionário.",
+      "Gênero: masc./fem. em -ь (ver dicionário).",
     ],
     "tables": [
       {
-        "caption": "Presente — ночь",
+        "caption": "Substantivo em -ь — ночь",
         "head": [
-          "",
-          "1ª sg",
-          "2ª sg",
-          "3ª sg",
-          "1ª pl",
-          "2ª pl",
-          "3ª pl",
+          "caso",
+          "masc. (день)",
+          "fem. (ночь)",
         ],
-        "note": undefined,
+        "note": "Masc. segue день; fem. segue ночь.",
         "rows": [
           [
-            "forma",
-            "ночью",
-            "ночьешь",
-            "ночьет",
-            "ночьем",
-            "ночьете",
-            "ночьют",
-          ],
-        ],
-        "section": "Verbo",
-        "wordClass": "verb",
-      },
-      {
-        "caption": "Passado — ночь",
-        "head": [
-          "",
-          "masc.",
-          "fem.",
-          "neutro",
-          "plural",
-        ],
-        "note": "Passado = tema + -л/-ла/-ло/-ли.",
-        "rows": [
-          [
-            "forma",
-            "ночьл",
-            "ночьла",
-            "ночьло",
-            "ночьли",
-          ],
-        ],
-        "section": "Verbo",
-        "wordClass": "verb",
-      },
-      {
-        "caption": "Imperativo · infinitivo — ночь",
-        "head": [
-          "categoria",
-          "forma",
-        ],
-        "note": undefined,
-        "rows": [
-          [
-            "imperativo",
-            "ночьи / ночьите",
-          ],
-          [
-            "infinitivo",
+            "nominativo",
+            "ночь",
             "ночь",
           ],
+          [
+            "genitivo",
+            "ночя",
+            "ночи",
+          ],
+          [
+            "dativo",
+            "ночю",
+            "ночи",
+          ],
+          [
+            "acusativo",
+            "ночь",
+            "ночь",
+          ],
+          [
+            "instrumental",
+            "ночем",
+            "ночью",
+          ],
+          [
+            "preposicional",
+            "ноче",
+            "ночи",
+          ],
         ],
-        "section": "Verbo",
-        "wordClass": "verb",
+        "section": "Substantivo",
+        "wordClass": "noun",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%D0%BD%D0%BE%D1%87%D1%8C#Russian",
@@ -121395,7 +121457,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "отделить",
     "notes": [
       "Forma flexionada de отделить.",
-      "2ª conjugação (-ить).",
+      "2ª conjugação (-ишь, -ат/-ят).",
       "Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.",
     ],
     "tables": [
@@ -121462,6 +121524,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "infinitivo",
             "отделить",
+          ],
+          [
+            "gerúndio",
+            "отделив",
           ],
         ],
         "section": "Verbo",
@@ -121478,7 +121544,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo (conjugação)",
     "lemma": "отделить",
     "notes": [
-      "2ª conjugação (-ить).",
+      "2ª conjugação (-ишь, -ат/-ят).",
       "Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.",
     ],
     "tables": [
@@ -121545,6 +121611,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "infinitivo",
             "отделить",
+          ],
+          [
+            "gerúndio",
+            "отделив",
           ],
         ],
         "section": "Verbo",
@@ -121562,7 +121632,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "отделить",
     "notes": [
       "Forma flexionada de отделить.",
-      "2ª conjugação (-ить).",
+      "2ª conjugação (-ишь, -ат/-ят).",
       "Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.",
     ],
     "tables": [
@@ -121629,6 +121699,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "infinitivo",
             "отделить",
+          ],
+          [
+            "gerúndio",
+            "отделив",
           ],
         ],
         "section": "Verbo",
@@ -122083,11 +122157,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "произвести",
     "notes": [
       "Forma flexionada de произвести.",
-      "Conjuga como вести, com prefixo perfectivo: presente morfológico = futuro.",
+      "1ª conjugação (-ешь, -ут/-ют).",
+      "Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.",
     ],
     "tables": [
       {
-        "caption": "Presente/futuro — произвести",
+        "caption": "Presente (= futuro) — произвести",
         "head": [
           "",
           "1ª sg",
@@ -122121,7 +122196,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "neutro",
           "plural",
         ],
-        "note": "Passado concorda em gênero/número, não em pessoa.",
+        "note": "Passado = tema + -л/-ла/-ло/-ли.",
         "rows": [
           [
             "forma",
@@ -122149,6 +122224,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "infinitivo",
             "произвести",
+          ],
+          [
+            "gerúndio",
+            "произведя",
           ],
         ],
         "section": "Verbo",
@@ -122165,11 +122244,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo irregular",
     "lemma": "произвести",
     "notes": [
-      "Conjuga como вести, com prefixo perfectivo: presente morfológico = futuro.",
+      "1ª conjugação (-ешь, -ут/-ют).",
+      "Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.",
     ],
     "tables": [
       {
-        "caption": "Presente/futuro — произвести",
+        "caption": "Presente (= futuro) — произвести",
         "head": [
           "",
           "1ª sg",
@@ -122203,7 +122283,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "neutro",
           "plural",
         ],
-        "note": "Passado concorda em gênero/número, não em pessoa.",
+        "note": "Passado = tema + -л/-ла/-ло/-ли.",
         "rows": [
           [
             "forma",
@@ -122231,6 +122311,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "infinitivo",
             "произвести",
+          ],
+          [
+            "gerúndio",
+            "произведя",
           ],
         ],
         "section": "Verbo",
@@ -122248,7 +122332,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "произрастить",
     "notes": [
       "Forma flexionada de произрастить.",
-      "2ª conjugação (-ить).",
+      "2ª conjugação (-ишь, -ат/-ят).",
       "Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.",
     ],
     "tables": [
@@ -122315,6 +122399,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "infinitivo",
             "произрастить",
+          ],
+          [
+            "gerúndio",
+            "произрастив",
           ],
         ],
         "section": "Verbo",
@@ -122331,7 +122419,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo (conjugação)",
     "lemma": "произрастить",
     "notes": [
-      "2ª conjugação (-ить).",
+      "2ª conjugação (-ишь, -ат/-ят).",
       "Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.",
     ],
     "tables": [
@@ -122398,6 +122486,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "infinitivo",
             "произрастить",
+          ],
+          [
+            "gerúndio",
+            "произрастив",
           ],
         ],
         "section": "Verbo",
@@ -122718,12 +122810,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "светиать",
     "notes": [
       "Forma do passado (светила) de светиать.",
-      "1ª conjugação (-ать/-ять/-еть).",
-      "Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.",
+      "1ª conjugação (-ешь, -ут/-ют).",
+      "Imperfectivo: presente + futuro composto (буду читать) + passado.",
     ],
     "tables": [
       {
-        "caption": "Presente (= futuro) — светиать",
+        "caption": "Presente — светиать",
         "head": [
           "",
           "1ª sg",
@@ -122786,6 +122878,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "infinitivo",
             "светиать",
           ],
+          [
+            "gerúndio",
+            "светиая",
+          ],
         ],
         "section": "Verbo",
         "wordClass": "verb",
@@ -122802,12 +122898,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "светить",
     "notes": [
       "Forma flexionada de светить.",
-      "2ª conjugação (-ить).",
-      "Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.",
+      "2ª conjugação (-ишь, -ат/-ят).",
+      "Imperfectivo: presente + futuro composto (буду читать) + passado.",
     ],
     "tables": [
       {
-        "caption": "Presente (= futuro) — светить",
+        "caption": "Presente — светить",
         "head": [
           "",
           "1ª sg",
@@ -122869,6 +122965,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "infinitivo",
             "светить",
+          ],
+          [
+            "gerúndio",
+            "светя",
           ],
         ],
         "section": "Verbo",
@@ -122885,12 +122985,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo (conjugação)",
     "lemma": "светить",
     "notes": [
-      "2ª conjugação (-ить).",
-      "Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.",
+      "2ª conjugação (-ишь, -ат/-ят).",
+      "Imperfectivo: presente + futuro composto (буду читать) + passado.",
     ],
     "tables": [
       {
-        "caption": "Presente (= futuro) — светить",
+        "caption": "Presente — светить",
         "head": [
           "",
           "1ª sg",
@@ -122952,6 +123052,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "infinitivo",
             "светить",
+          ],
+          [
+            "gerúndio",
+            "светя",
           ],
         ],
         "section": "Verbo",
@@ -123374,6 +123478,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "infinitivo",
             "сказать",
           ],
+          [
+            "gerúndio",
+            "сказав",
+          ],
         ],
         "section": "Verbo",
         "wordClass": "verb",
@@ -123457,6 +123565,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "infinitivo",
             "сказать",
           ],
+          [
+            "gerúndio",
+            "сказав",
+          ],
         ],
         "section": "Verbo",
         "wordClass": "verb",
@@ -123531,12 +123643,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "собраться",
     "notes": [
       "Forma flexionada de собраться.",
-      "Forma reflexiva (-ся/-сь) de собраться (base собрать).",
-      "Tema do presente diferente do infinitivo.",
+      "1ª conjugação (-ешь, -ут/-ют).",
+      "Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.",
     ],
     "tables": [
       {
-        "caption": "Presente/futuro — собраться",
+        "caption": "Presente (= futuro) — собраться",
         "head": [
           "",
           "1ª sg",
@@ -123570,7 +123682,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "neutro",
           "plural",
         ],
-        "note": "Passado concorda em gênero/número, não em pessoa.",
+        "note": "Passado = tema + -л/-ла/-ло/-ли.",
         "rows": [
           [
             "forma",
@@ -123598,6 +123710,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "infinitivo",
             "собраться",
+          ],
+          [
+            "gerúndio",
+            "собравшись",
           ],
         ],
         "section": "Verbo",
@@ -123685,12 +123801,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo irregular",
     "lemma": "собраться",
     "notes": [
-      "Forma reflexiva (-ся/-сь) de собраться (base собрать).",
-      "Tema do presente diferente do infinitivo.",
+      "1ª conjugação (-ешь, -ут/-ют).",
+      "Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.",
     ],
     "tables": [
       {
-        "caption": "Presente/futuro — собраться",
+        "caption": "Presente (= futuro) — собраться",
         "head": [
           "",
           "1ª sg",
@@ -123724,7 +123840,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "neutro",
           "plural",
         ],
-        "note": "Passado concorda em gênero/número, não em pessoa.",
+        "note": "Passado = tema + -л/-ла/-ло/-ли.",
         "rows": [
           [
             "forma",
@@ -123752,6 +123868,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "infinitivo",
             "собраться",
+          ],
+          [
+            "gerúndio",
+            "собравшись",
           ],
         ],
         "section": "Verbo",
@@ -123836,6 +123956,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "infinitivo",
             "создать",
           ],
+          [
+            "gerúndio",
+            "создав",
+          ],
         ],
         "section": "Verbo",
         "wordClass": "verb",
@@ -123852,7 +123976,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "сотворить",
     "notes": [
       "Forma flexionada de сотворить.",
-      "2ª conjugação (-ить).",
+      "2ª conjugação (-ишь, -ат/-ят).",
       "Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.",
     ],
     "tables": [
@@ -123919,6 +124043,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "infinitivo",
             "сотворить",
+          ],
+          [
+            "gerúndio",
+            "сотворив",
           ],
         ],
         "section": "Verbo",
@@ -123935,7 +124063,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo (conjugação)",
     "lemma": "сотворить",
     "notes": [
-      "2ª conjugação (-ить).",
+      "2ª conjugação (-ишь, -ат/-ят).",
       "Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.",
     ],
     "tables": [
@@ -124002,6 +124130,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "infinitivo",
             "сотворить",
+          ],
+          [
+            "gerúndio",
+            "сотворив",
           ],
         ],
         "section": "Verbo",
@@ -124086,6 +124218,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "infinitivo",
             "стать",
           ],
+          [
+            "gerúndio",
+            "став",
+          ],
         ],
         "section": "Verbo",
         "wordClass": "verb",
@@ -124169,6 +124305,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "infinitivo",
             "стать",
           ],
+          [
+            "gerúndio",
+            "став",
+          ],
         ],
         "section": "Verbo",
         "wordClass": "verb",
@@ -124250,6 +124390,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "infinitivo",
             "стать",
+          ],
+          [
+            "gerúndio",
+            "став",
           ],
         ],
         "section": "Verbo",
@@ -124975,7 +125119,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "увидеть",
     "notes": [
       "Forma flexionada de увидеть.",
-      "1ª conjugação (-ать/-ять/-еть).",
+      "2ª conjugação (-ишь, -ат/-ят).",
       "Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.",
     ],
     "tables": [
@@ -124994,12 +125138,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "forma",
-            "увидею",
-            "увидеешь",
-            "увидеет",
-            "увидеем",
-            "увидеете",
-            "увидеют",
+            "увижу",
+            "увидишь",
+            "увидит",
+            "увидим",
+            "увидите",
+            "увидят",
           ],
         ],
         "section": "Verbo",
@@ -125037,11 +125181,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "увидей / увидейте",
+            "увидь / увидьте",
           ],
           [
             "infinitivo",
             "увидеть",
+          ],
+          [
+            "gerúndio",
+            "увидев",
           ],
         ],
         "section": "Verbo",
@@ -125058,7 +125206,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo (conjugação)",
     "lemma": "увидеть",
     "notes": [
-      "1ª conjugação (-ать/-ять/-еть).",
+      "2ª conjugação (-ишь, -ат/-ят).",
       "Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.",
     ],
     "tables": [
@@ -125077,12 +125225,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "forma",
-            "увидею",
-            "увидеешь",
-            "увидеет",
-            "увидеем",
-            "увидеете",
-            "увидеют",
+            "увижу",
+            "увидишь",
+            "увидит",
+            "увидим",
+            "увидите",
+            "увидят",
           ],
         ],
         "section": "Verbo",
@@ -125120,11 +125268,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "увидей / увидейте",
+            "увидь / увидьте",
           ],
           [
             "infinitivo",
             "увидеть",
+          ],
+          [
+            "gerúndio",
+            "увидев",
           ],
         ],
         "section": "Verbo",
@@ -125699,13 +125851,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "явиться",
     "notes": [
       "Forma flexionada de явиться.",
-      "Forma reflexiva (-ся/-сь) de явиться (base явить).",
-      "2ª conjugação (-ить).",
-      "Imperfectivo: presente + futuro composto (буду читать) + passado.",
+      "2ª conjugação (-ишь, -ат/-ят).",
+      "Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.",
     ],
     "tables": [
       {
-        "caption": "Presente — явиться",
+        "caption": "Presente (= futuro) — явиться",
         "head": [
           "",
           "1ª sg",
@@ -125767,6 +125918,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "infinitivo",
             "явиться",
+          ],
+          [
+            "gerúndio",
+            "явившись",
           ],
         ],
         "section": "Verbo",
