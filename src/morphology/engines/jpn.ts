@@ -106,7 +106,26 @@ function onbinTail(kana: string): [string, string] {
   }
 }
 
+const A2O: Record<string, string> = {
+  う: 'お', く: 'こ', ぐ: 'ご', す: 'そ', つ: 'と', ぬ: 'の', ぶ: 'ぼ', む: 'も', る: 'ろ',
+};
+
+/** Formas além das básicas: ligação, imperativo, condicional, passivo, causativo… */
+function outrasFormas(display: string, linhas: Array<[string, string]>): MorphTable {
+  return table(
+    `Outras formas — ${display}`,
+    ['categoria', 'forma'],
+    linhas,
+    'O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).',
+    SEC_VERB,
+  );
+}
+
 // Verbos る ambíguos (godan com e/i antes: 帰る, 切る…): mostra godan + aviso.
+// Godan em -eru/-iru escritos em kana (はいる→はいった), que pela vogal pareceriam ichidan.
+const GODAN_ER_IR =
+  /^(?:はいる|はしる|しる|まいる|かぎる|ののしる|あざける|しげる|まじる|混じる|交じる|みなぎる|ちぎる|にぎる|うらぎる|さえぎる|くつがえる|(?:いき|生き|よみ|ひるが|たち|立ち)かえる|よみがえる|ひるがえる)$/;
+
 const RU_AMBIG = new Set<string>(RU_AMBIG_JSON);
 
 function godanTables(display: string, stem: string, last: string): MorphTable[] {
@@ -147,6 +166,25 @@ function godanTables(display: string, stem: string, last: string): MorphTable[] 
         : 'Passado/te seguem o 音便 da fileira (く→いた, う・つ・る→った, ぬ・ぶ・む→んだ, す→した, ぐ→いだ).',
       SEC_VERB,
     ),
+    outrasFormas(display, [
+      ['forma de ligação (連用形)', `${stem}${i}`],
+      ['passado polido', `${stem}${i}ました`],
+      ['negativo polido', `${stem}${i}ません`],
+      ['passado negativo', isAru ? 'なかった' : `${stem}${a}なかった`],
+      ['negativo literário', isAru ? 'あらず' : `${stem}${a}ず`],
+      ['imperativo', `${stem}${e}`],
+      ['volitivo', `${stem}${A2O[last] ?? 'こ'}う`],
+      ['condicional -ば', `${stem}${e}ば`],
+      ['condicional -たら', `${stem}${ta}ら`],
+      // ある não tem passivo nem causativo.
+      ...(isAru
+        ? []
+        : ([
+            ['passivo', `${stem}${a}れる`],
+            ['causativo', `${stem}${a}せる`],
+            ['desiderativo', `${stem}${i}たい`],
+          ] as Array<[string, string]>)),
+    ]),
   ];
 }
 
@@ -194,6 +232,18 @@ function ichidanTables(display: string, stem: string): MorphTable[] {
       'Ichidan: tira o る e cola a terminação (食べる→食べた/食べない).',
       SEC_VERB,
     ),
+    outrasFormas(display, [
+      ['forma de ligação (連用形)', stem],
+      ['passado negativo', `${stem}なかった`],
+      ['negativo literário', `${stem}ず`],
+      ['imperativo', `${stem}ろ / ${stem}よ`],
+      ['volitivo', `${stem}よう`],
+      ['condicional -ば', `${stem}れば`],
+      ['condicional -たら', `${stem}たら`],
+      ['passivo', `${stem}られる`],
+      ['causativo', `${stem}させる`],
+      ['desiderativo', `${stem}たい`],
+    ]),
   ];
 }
 
@@ -202,6 +252,24 @@ function ichidanTables(display: string, stem: string): MorphTable[] {
 // 愛する a leitura é aisuru e as glosas são de “amar”, não de “fazer/poder”.
 const SURU_PREFIX_ROMAJI: Record<string, string> = semProto(SURU_PREFIX_ROMAJI_JSON) as unknown as Record<string, string>;
 const SURU_COMPOUND_GLOSS: Record<string, string> = semProto(SURU_COMPOUND_GLOSS_JSON) as unknown as Record<string, string>;
+
+const suruOutras = (display: string): MorphTable => {
+  const p = display.slice(0, -2);
+  return outrasFormas(display, [
+    ['forma de ligação (連用形)', `${p}し`],
+    ['passado polido', `${p}しました`],
+    ['negativo polido', `${p}しません`],
+    ['passado negativo', `${p}しなかった`],
+    ['negativo literário', `${p}せず`],
+    ['imperativo', `${p}しろ / ${p}せよ`],
+    ['volitivo', `${p}しよう`],
+    ['condicional -ば', `${p}すれば`],
+    ['condicional -たら', `${p}したら`],
+    ['passivo', `${p}される`],
+    ['causativo', `${p}させる`],
+    ['desiderativo', `${p}したい`],
+  ]);
+};
 
 const SURU_TABLES = (display: string): MorphTable[] => {
   const prefix = display === 'する' ? '' : display.slice(0, -2);
@@ -224,6 +292,7 @@ const SURU_TABLES = (display: string): MorphTable[] => {
         'する faz compostos (創造する “criar”): a conjugação é sempre do する final.',
         SEC_VERB,
       ),
+      suruOutras('する'),
     ];
   }
   const romaji = SURU_PREFIX_ROMAJI[prefix] ?? '';
@@ -244,6 +313,7 @@ const SURU_TABLES = (display: string): MorphTable[] => {
       `Composto de する: ${prefix} + する. A conjugação segue o する final (${prefix}した, ${prefix}して, ${prefix}しない). できる é só o auxiliar する, não o potencial do composto.`,
       SEC_VERB,
     ),
+    suruOutras(display),
   ];
 };
 
@@ -313,6 +383,7 @@ function classifyAsVerb(base: string): {
   if (!stem) return null;
   if (last === 'る') {
     const prev = stem.slice(-1);
+    if (GODAN_ER_IR.test(base)) return { kind: 'verb-godan', stem, last };
     if (/[えけげせぜてでねへべぺめれいきぎしじちぢにひびぴみり]/.test(prev)) {
       return {
         kind: 'verb-ichidan',
@@ -322,6 +393,8 @@ function classifyAsVerb(base: string): {
           : undefined,
       };
     }
+    // 進み出る, 心得る, 顧みる…: composto de um ichidan de um kanji só.
+    if (stem.length > 1 && /[出得見着寝似]/.test(prev)) return { kind: 'verb-ichidan', stem };
     // Kanji + る verbs where the preceding char is kanji (not kana): check known ichidan list
     if (Object.prototype.hasOwnProperty.call(JA_ICHIDAN_READING, base)) {
       return { kind: 'verb-ichidan', stem };
@@ -342,6 +415,12 @@ export function analyzeJapaneseWord(input: string, opts?: { posHint?: string | n
   const JA_PUNCTUAL: Record<string, { lemma: string; kind: JapaneseKind; gloss?: string }> = semProto(JA_PUNCTUAL_JSON) as unknown as Record<string, { lemma: string; kind: JapaneseKind; gloss?: string }>;
   const punt = JA_PUNCTUAL[word];
   if (punt) {
+    // Forma de verbo: a tabela útil é a do verbo inteiro, não a linha forma → lema.
+    if (punt.kind.startsWith('verb-') && punt.lemma !== word) {
+      const base = analyzeJapaneseWord(punt.lemma, { posHint: 'verb' });
+      if (base?.kind.startsWith('verb-'))
+        return { ...base, notes: [`“${word}” é forma flexionada de ${punt.lemma}.`, ...base.notes], gloss: punt.gloss };
+    }
     return {
       lemma: punt.lemma,
       kind: punt.kind,
@@ -538,6 +617,12 @@ export function analyzeJapaneseWord(input: string, opts?: { posHint?: string | n
   if (word.endsWith('い') && word.length >= 2 && isKanaEnd(word)) {
     const stem = word.slice(0, -1);
     return { lemma: word, kind: 'adjective-i', tables: adjTables(word, stem), notes: [] };
+  }
+  // 得た, 出なかった, 着よ: ichidan de um kanji só (o tema é o próprio kanji).
+  const curto = word.match(/^([\u4E00-\u9FAF])(?:た|て|ない|なかった|ます|ました|ません|ず|よ|ろ|よう|れば|たら|られる|させる|たい)$/);
+  if (curto && Object.prototype.hasOwnProperty.call(JA_ICHIDAN_READING, `${curto[1]}る`)) {
+    const base = analyzeJapaneseWord(`${curto[1]}る`, { posHint: 'verb' });
+    if (base) return { ...base, notes: [`“${word}” é forma flexionada de ${curto[1]}る.`, ...base.notes] };
   }
   // 3) desflexão (言われた → 言う): tenta cada base como verbo/adjetivo
   try {

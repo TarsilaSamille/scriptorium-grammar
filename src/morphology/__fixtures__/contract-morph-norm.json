@@ -1169,7 +1169,7 @@
         "expected": {
           "lemma": "愛する",
           "kindLabel": "Verbo irregular (する・来る)",
-          "tablesCount": 1,
+          "tablesCount": 2,
           "notesCount": 1,
           "extra": ""
         }
@@ -1179,7 +1179,7 @@
         "expected": {
           "lemma": "食べる",
           "kindLabel": "Verbo ichidan (一段)",
-          "tablesCount": 1,
+          "tablesCount": 2,
           "notesCount": 0,
           "extra": ""
         }
@@ -1189,7 +1189,7 @@
         "expected": {
           "lemma": "行く",
           "kindLabel": "Verbo godan (五段)",
-          "tablesCount": 1,
+          "tablesCount": 2,
           "notesCount": 0,
           "extra": ""
         }

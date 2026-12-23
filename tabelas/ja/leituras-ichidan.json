@@ -8,5 +8,15 @@
   "慰める": { "romaji": "nagusameru", "gloss": "consolar" },
   "受け入れる": { "romaji": "ukeireru", "gloss": "aceitar; receber; acolher" },
   "名づける": { "romaji": "nazukeru", "gloss": "dar nome; chamar" },
-  "名付ける": { "romaji": "nazukeru", "gloss": "dar nome; chamar" }
+  "名付ける": { "romaji": "nazukeru", "gloss": "dar nome; chamar" },
+  "得る": { "romaji": "eru", "gloss": "obter" },
+  "居る": { "romaji": "iru", "gloss": "estar; existir" },
+  "着る": { "romaji": "kiru", "gloss": "vestir" },
+  "寝る": { "romaji": "neru", "gloss": "dormir; deitar-se" },
+  "出る": { "romaji": "deru", "gloss": "sair" },
+  "似る": { "romaji": "niru", "gloss": "parecer-se" },
+  "経る": { "romaji": "heru", "gloss": "passar; decorrer" },
+  "射る": { "romaji": "iru", "gloss": "atirar (flecha)" },
+  "煮る": { "romaji": "niru", "gloss": "cozinhar" },
+  "鋳る": { "romaji": "iru", "gloss": "fundir (metal)" }
 }

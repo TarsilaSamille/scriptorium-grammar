@@ -1,6 +1,21 @@
 // Código extraído de Bible Reader Web (utils/asianText.ts), sem dependências de UI.
 // Mantido idêntico para preservar o comportamento dos motores.
 
+/**
+ * Bases possíveis de um tema em -った/-って, a mais provável primeiro:
+ * 行った → 行く, 言った → 言う, 立った → 立つ, 立ち上がった → 立ち上がる.
+ */
+const basesDeTta = (stem: string): string[] => {
+  const ordem = /(?:行|いっ?)$/.test(stem)
+    ? ['く', 'う', 'つ', 'る']
+    : /(?:[言云買会合思笑歌救従習願洗払扱養争誘奪負失追疑祝酔問舞縫慕戦迷違伴償覆]|向か|味わ|おこな|行な|うしな|ともな|もら|なら|はら|うた|たたか|したが|ねが|おお)$/.test(stem)
+      ? ['う', 'る', 'つ', 'く']
+      : /(?:[立持待打勝育放断保]|も|ま|う)$/.test(stem)
+        ? ['つ', 'る', 'う', 'く']
+        : ['る', 'う', 'つ', 'く'];
+  return ordem.map((b) => stem + b);
+};
+
 export const deinflectJapaneseVerb = (c: string): string[] => {
   const out: string[] = [];
   const push = (s: string) => {
@@ -27,6 +42,7 @@ export const deinflectJapaneseVerb = (c: string): string[] => {
     おられた: ['おる', 'いる'],
     おられる: ['おる', 'いる'],
     おられ: ['おる', 'いる'],
+    来た: ['来る'],
     照す: ['照らす'],
     生れた: ['生まれる'],
   };
@@ -168,8 +184,7 @@ export const deinflectJapaneseVerb = (c: string): string[] => {
   // progressivo (おおっていた → おおう; 動いていた → 動く; 読んでいる → 読む; している → する).
   for (const suf of ['っている', 'っていた', 'っておられる', 'っておられた', 'っておられ']) {
     if (c.endsWith(suf) && c.length > suf.length) {
-      const stem = c.slice(0, -suf.length);
-      for (const b of ['く', 'う', 'つ', 'る']) push(stem + b);
+      for (const b of basesDeTta(c.slice(0, -suf.length))) push(b);
     }
   }
   for (const suf of ['いている', 'いていた', 'いておられる', 'いておられた', 'いておられ']) {
@@ -214,8 +229,7 @@ export const deinflectJapaneseVerb = (c: string): string[] => {
   if (c.endsWith('した') || c.endsWith('して')) push(c.slice(0, -2) + 'す');
   for (const suf of ['った', 'って']) {
     if (c.endsWith(suf) && c.length > suf.length) {
-      const stem = c.slice(0, -suf.length);
-      for (const b of ['く', 'う', 'つ', 'る']) push(stem + b);
+      for (const b of basesDeTta(c.slice(0, -suf.length))) push(b);
     }
   }
   for (const suf of ['んだ', 'んで']) {

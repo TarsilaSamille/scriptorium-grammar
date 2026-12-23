@@ -129755,20 +129755,20 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Verbo همزة القطع (همزة أول): hamza mantém-se no passado; no presente move-se para depois do prefixo.",
+        "note": "Verbo com hamza no primeiro radical: no passado a hamza fica no início.",
         "rows": [
           [
             "ativo",
-            "أرَضْتُ",
-            "أرَضْتَ",
-            "أرَضْتِ",
-            "أرَضَ",
-            "أرَضَتْ",
-            "أرَضْنَا",
-            "أرَضْتُمْ",
-            "أرَضْتُنَّ",
-            "أرَضُوا",
-            "أرَضْنَ",
+            "أَرَضْتُ",
+            "أَرَضْتَ",
+            "أَرَضْتِ",
+            "أَرَضَ",
+            "أَرَضَتْ",
+            "أَرَضْنَا",
+            "أَرَضْتُمْ",
+            "أَرَضْتُنَّ",
+            "أَرَضُوا",
+            "أَرَضْنَ",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
@@ -129789,20 +129789,20 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Presente: يَأْفَعُلُ — hamza após prefixo (يَأْخُذُ).",
+        "note": "Presente: a hamza vem depois do prefixo (يَأْرُضُ); na 1ª sg, أَأْ vira آ (آرُضُ).",
         "rows": [
           [
             "ativo",
-            "أَرْضُ",
-            "تَأرْضُ",
-            "تَأرْضُينْ",
-            "يَأرْضُ",
-            "تَأرْضُ",
-            "نَأرْضُ",
-            "تَأرْضُونْ",
-            "تَأرْضُنَ",
-            "يَأرْضُونْ",
-            "يَأرْضُنَ",
+            "آرُضُ",
+            "تَأْرُضُ",
+            "تَأْرُضِينَ",
+            "يَأْرُضُ",
+            "تَأْرُضُ",
+            "نَأْرُضُ",
+            "تَأْرُضُونَ",
+            "تَأْرُضْنَ",
+            "يَأْرُضُونَ",
+            "يَأْرُضْنَ",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
@@ -129814,23 +129814,23 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Verbo com hamza no primeiro radical. Imperativo perde a hamza (خُذْ).",
+        "note": "No imperativo a hamza do radical fica sobre uma vogal de apoio.",
         "rows": [
           [
             "imperativo 2ª m",
-            "رُضْ",
+            "اُؤْرُضْ",
           ],
           [
             "imperativo 2ª f",
-            "رُضْي",
+            "اُؤْرُضِي",
           ],
           [
             "imperativo 2ª pl m",
-            "رُضْوا",
+            "اُؤْرُضُوا",
           ],
           [
             "masdar (nome verbal)",
-            "رَضْ",
+            "أَرْض",
           ],
           [
             "particípio ativo",
@@ -129838,7 +129838,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "particípio passivo",
-            "مُأرُض",
+            "مَأْرُوض",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
@@ -129873,20 +129873,20 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Verbo همزة القطع (همزة أول): hamza mantém-se no passado; no presente move-se para depois do prefixo.",
+        "note": "Verbo com hamza no primeiro radical: no passado a hamza fica no início.",
         "rows": [
           [
             "ativo",
-            "أنَتْتُ",
-            "أنَتْتَ",
-            "أنَتْتِ",
-            "أنَتَ",
-            "أنَتَتْ",
-            "أنَتْنَا",
-            "أنَتْتُمْ",
-            "أنَتْتُنَّ",
-            "أنَتُوا",
-            "أنَتْنَ",
+            "أَنَتُّ",
+            "أَنَتَّ",
+            "أَنَتِّ",
+            "أَنَتَ",
+            "أَنَتَتْ",
+            "أَنَتْنَا",
+            "أَنَتُّمْ",
+            "أَنَتُّنَّ",
+            "أَنَتُوا",
+            "أَنَتْنَ",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
@@ -129907,20 +129907,20 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Presente: يَأْفَعُلُ — hamza após prefixo (يَأْخُذُ).",
+        "note": "Presente: a hamza vem depois do prefixo (يَأْنُتُ); na 1ª sg, أَأْ vira آ (آنُتُ).",
         "rows": [
           [
             "ativo",
-            "أَنْتُ",
-            "تَأنْتُ",
-            "تَأنْتُينْ",
-            "يَأنْتُ",
-            "تَأنْتُ",
-            "نَأنْتُ",
-            "تَأنْتُونْ",
-            "تَأنْتُنَ",
-            "يَأنْتُونْ",
-            "يَأنْتُنَ",
+            "آنُتُ",
+            "تَأْنُتُ",
+            "تَأْنُتِينَ",
+            "يَأْنُتُ",
+            "تَأْنُتُ",
+            "نَأْنُتُ",
+            "تَأْنُتُونَ",
+            "تَأْنُتْنَ",
+            "يَأْنُتُونَ",
+            "يَأْنُتْنَ",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
@@ -129932,23 +129932,23 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Verbo com hamza no primeiro radical. Imperativo perde a hamza (خُذْ).",
+        "note": "No imperativo a hamza do radical fica sobre uma vogal de apoio.",
         "rows": [
           [
             "imperativo 2ª m",
-            "نُتْ",
+            "اُؤْنُتْ",
           ],
           [
             "imperativo 2ª f",
-            "نُتْي",
+            "اُؤْنُتِي",
           ],
           [
             "imperativo 2ª pl m",
-            "نُتْوا",
+            "اُؤْنُتُوا",
           ],
           [
             "masdar (nome verbal)",
-            "نَتْ",
+            "أَنْت",
           ],
           [
             "particípio ativo",
@@ -129956,7 +129956,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "particípio passivo",
-            "مُأنُت",
+            "مَأْنُوت",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
@@ -130085,20 +130085,20 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Verbo همزة القطع (همزة أول): hamza mantém-se no passado; no presente move-se para depois do prefixo.",
+        "note": "Verbo com hamza no primeiro radical: no passado a hamza fica no início.",
         "rows": [
           [
             "ativo",
-            "أجَلْتُ",
-            "أجَلْتَ",
-            "أجَلْتِ",
-            "أجَلَ",
-            "أجَلَتْ",
-            "أجَلْنَا",
-            "أجَلْتُمْ",
-            "أجَلْتُنَّ",
-            "أجَلُوا",
-            "أجَلْنَ",
+            "أَجَلْتُ",
+            "أَجَلْتَ",
+            "أَجَلْتِ",
+            "أَجَلَ",
+            "أَجَلَتْ",
+            "أَجَلْنَا",
+            "أَجَلْتُمْ",
+            "أَجَلْتُنَّ",
+            "أَجَلُوا",
+            "أَجَلْنَ",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
@@ -130119,20 +130119,20 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Presente: يَأْفَعُلُ — hamza após prefixo (يَأْخُذُ).",
+        "note": "Presente: a hamza vem depois do prefixo (يَأْجُلُ); na 1ª sg, أَأْ vira آ (آجُلُ).",
         "rows": [
           [
             "ativo",
-            "أَجْلُ",
-            "تَأجْلُ",
-            "تَأجْلُينْ",
-            "يَأجْلُ",
-            "تَأجْلُ",
-            "نَأجْلُ",
-            "تَأجْلُونْ",
-            "تَأجْلُنَ",
-            "يَأجْلُونْ",
-            "يَأجْلُنَ",
+            "آجُلُ",
+            "تَأْجُلُ",
+            "تَأْجُلِينَ",
+            "يَأْجُلُ",
+            "تَأْجُلُ",
+            "نَأْجُلُ",
+            "تَأْجُلُونَ",
+            "تَأْجُلْنَ",
+            "يَأْجُلُونَ",
+            "يَأْجُلْنَ",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
@@ -130144,23 +130144,23 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Verbo com hamza no primeiro radical. Imperativo perde a hamza (خُذْ).",
+        "note": "No imperativo a hamza do radical fica sobre uma vogal de apoio.",
         "rows": [
           [
             "imperativo 2ª m",
-            "جُلْ",
+            "اُؤْجُلْ",
           ],
           [
             "imperativo 2ª f",
-            "جُلْي",
+            "اُؤْجُلِي",
           ],
           [
             "imperativo 2ª pl m",
-            "جُلْوا",
+            "اُؤْجُلُوا",
           ],
           [
             "masdar (nome verbal)",
-            "جَلْ",
+            "أَجْل",
           ],
           [
             "particípio ativo",
@@ -130168,7 +130168,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "particípio passivo",
-            "مُأجُل",
+            "مَأْجُول",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
@@ -130203,20 +130203,20 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Verbo همزة القطع (همزة أول): hamza mantém-se no passado; no presente move-se para depois do prefixo.",
+        "note": "Verbo com hamza no primeiro radical: no passado a hamza fica no início.",
         "rows": [
           [
             "ativo",
-            "أخَذْتُ",
-            "أخَذْتَ",
-            "أخَذْتِ",
-            "أخَذَ",
-            "أخَذَتْ",
-            "أخَذْنَا",
-            "أخَذْتُمْ",
-            "أخَذْتُنَّ",
-            "أخَذُوا",
-            "أخَذْنَ",
+            "أَخَذْتُ",
+            "أَخَذْتَ",
+            "أَخَذْتِ",
+            "أَخَذَ",
+            "أَخَذَتْ",
+            "أَخَذْنَا",
+            "أَخَذْتُمْ",
+            "أَخَذْتُنَّ",
+            "أَخَذُوا",
+            "أَخَذْنَ",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
@@ -130237,20 +130237,20 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Presente: يَأْفَعُلُ — hamza após prefixo (يَأْخُذُ).",
+        "note": "Presente: a hamza vem depois do prefixo (يَأْخُذُ); na 1ª sg, أَأْ vira آ (آخُذُ).",
         "rows": [
           [
             "ativo",
-            "أَخْذُ",
-            "تَأخْذُ",
-            "تَأخْذُينْ",
-            "يَأخْذُ",
-            "تَأخْذُ",
-            "نَأخْذُ",
-            "تَأخْذُونْ",
-            "تَأخْذُنَ",
-            "يَأخْذُونْ",
-            "يَأخْذُنَ",
+            "آخُذُ",
+            "تَأْخُذُ",
+            "تَأْخُذِينَ",
+            "يَأْخُذُ",
+            "تَأْخُذُ",
+            "نَأْخُذُ",
+            "تَأْخُذُونَ",
+            "تَأْخُذْنَ",
+            "يَأْخُذُونَ",
+            "يَأْخُذْنَ",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
@@ -130262,7 +130262,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Verbo com hamza no primeiro radical. Imperativo perde a hamza (خُذْ).",
+        "note": "No imperativo este verbo perde a hamza.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -130270,15 +130270,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "imperativo 2ª f",
-            "خُذْي",
+            "خُذِي",
           ],
           [
             "imperativo 2ª pl m",
-            "خُذْوا",
+            "خُذُوا",
           ],
           [
             "masdar (nome verbal)",
-            "خَذْ",
+            "أَخْذ",
           ],
           [
             "particípio ativo",
@@ -130286,7 +130286,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "particípio passivo",
-            "مُأخُذ",
+            "مَأْخُوذ",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
@@ -130435,20 +130435,20 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Verbo همزة القطع (همزة أول): hamza mantém-se no passado; no presente move-se para depois do prefixo.",
+        "note": "Verbo com hamza no primeiro radical: no passado a hamza fica no início.",
         "rows": [
           [
             "ativo",
-            "ألَهْتُ",
-            "ألَهْتَ",
-            "ألَهْتِ",
-            "ألَهَ",
-            "ألَهَتْ",
-            "ألَهْنَا",
-            "ألَهْتُمْ",
-            "ألَهْتُنَّ",
-            "ألَهُوا",
-            "ألَهْنَ",
+            "أَلَهْتُ",
+            "أَلَهْتَ",
+            "أَلَهْتِ",
+            "أَلَهَ",
+            "أَلَهَتْ",
+            "أَلَهْنَا",
+            "أَلَهْتُمْ",
+            "أَلَهْتُنَّ",
+            "أَلَهُوا",
+            "أَلَهْنَ",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
@@ -130469,20 +130469,20 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Presente: يَأْفَعُلُ — hamza após prefixo (يَأْخُذُ).",
+        "note": "Presente: a hamza vem depois do prefixo (يَأْلُهُ); na 1ª sg, أَأْ vira آ (آلُهُ).",
         "rows": [
           [
             "ativo",
-            "أَلْهُ",
-            "تَألْهُ",
-            "تَألْهُينْ",
-            "يَألْهُ",
-            "تَألْهُ",
-            "نَألْهُ",
-            "تَألْهُونْ",
-            "تَألْهُنَ",
-            "يَألْهُونْ",
-            "يَألْهُنَ",
+            "آلُهُ",
+            "تَأْلُهُ",
+            "تَأْلُهِينَ",
+            "يَأْلُهُ",
+            "تَأْلُهُ",
+            "نَأْلُهُ",
+            "تَأْلُهُونَ",
+            "تَأْلُهْنَ",
+            "يَأْلُهُونَ",
+            "يَأْلُهْنَ",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
@@ -130494,23 +130494,23 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Verbo com hamza no primeiro radical. Imperativo perde a hamza (خُذْ).",
+        "note": "No imperativo a hamza do radical fica sobre uma vogal de apoio.",
         "rows": [
           [
             "imperativo 2ª m",
-            "لُهْ",
+            "اُؤْلُهْ",
           ],
           [
             "imperativo 2ª f",
-            "لُهْي",
+            "اُؤْلُهِي",
           ],
           [
             "imperativo 2ª pl m",
-            "لُهْوا",
+            "اُؤْلُهُوا",
           ],
           [
             "masdar (nome verbal)",
-            "لَهْ",
+            "أَلْه",
           ],
           [
             "particípio ativo",
@@ -130518,7 +130518,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "particípio passivo",
-            "مُألُه",
+            "مَأْلُوه",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
@@ -130583,20 +130583,20 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Verbo همزة القطع (همزة أول): hamza mantém-se no passado; no presente move-se para depois do prefixo.",
+        "note": "Verbo com hamza no primeiro radical: no passado a hamza fica no início.",
         "rows": [
           [
             "ativo",
-            "أنَاْتُ",
-            "أنَاْتَ",
-            "أنَاْتِ",
-            "أنَاَ",
-            "أنَاَتْ",
-            "أنَاْنَا",
-            "أنَاْتُمْ",
-            "أنَاْتُنَّ",
-            "أنَاُوا",
-            "أنَاْنَ",
+            "أَنَاْتُ",
+            "أَنَاْتَ",
+            "أَنَاْتِ",
+            "أَنَاَ",
+            "أَنَاَتْ",
+            "أَنَاْنَا",
+            "أَنَاْتُمْ",
+            "أَنَاْتُنَّ",
+            "أَنَاُوا",
+            "أَنَاْنَ",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
@@ -130617,20 +130617,20 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Presente: يَأْفَعُلُ — hamza após prefixo (يَأْخُذُ).",
+        "note": "Presente: a hamza vem depois do prefixo (يَأْنُاُ); na 1ª sg, أَأْ vira آ (آنُاُ).",
         "rows": [
           [
             "ativo",
-            "أَنْاُ",
-            "تَأنْاُ",
-            "تَأنْاُينْ",
-            "يَأنْاُ",
-            "تَأنْاُ",
-            "نَأنْاُ",
-            "تَأنْاُونْ",
-            "تَأنْاُنَ",
-            "يَأنْاُونْ",
-            "يَأنْاُنَ",
+            "آنُاُ",
+            "تَأْنُاُ",
+            "تَأْنُاِينَ",
+            "يَأْنُاُ",
+            "تَأْنُاُ",
+            "نَأْنُاُ",
+            "تَأْنُاُونَ",
+            "تَأْنُاْنَ",
+            "يَأْنُاُونَ",
+            "يَأْنُاْنَ",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
@@ -130642,23 +130642,23 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Verbo com hamza no primeiro radical. Imperativo perde a hamza (خُذْ).",
+        "note": "No imperativo a hamza do radical fica sobre uma vogal de apoio.",
         "rows": [
           [
             "imperativo 2ª m",
-            "نُاْ",
+            "اُؤْنُاْ",
           ],
           [
             "imperativo 2ª f",
-            "نُاْي",
+            "اُؤْنُاِي",
           ],
           [
             "imperativo 2ª pl m",
-            "نُاْوا",
+            "اُؤْنُاُوا",
           ],
           [
             "masdar (nome verbal)",
-            "نَاْ",
+            "أَنْا",
           ],
           [
             "particípio ativo",
@@ -130666,7 +130666,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "particípio passivo",
-            "مُأنُا",
+            "مَأْنُوا",
           ],
         ],
         "section": "Verbo (تصريف الأفعال)",
@@ -166102,6 +166102,53 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
+      {
+        "caption": "Outras formas — ある",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "あり",
+          ],
+          [
+            "passado polido",
+            "ありました",
+          ],
+          [
+            "negativo polido",
+            "ありません",
+          ],
+          [
+            "passado negativo",
+            "なかった",
+          ],
+          [
+            "negativo literário",
+            "あらず",
+          ],
+          [
+            "imperativo",
+            "あれ",
+          ],
+          [
+            "volitivo",
+            "あろう",
+          ],
+          [
+            "condicional -ば",
+            "あれば",
+          ],
+          [
+            "condicional -たら",
+            "あったら",
+          ],
+        ],
+        "section": "Verbo",
+      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E3%81%82%E3%82%8B#Japanese",
   },
@@ -166162,6 +166209,53 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "あり得る",
             "ariuru / arieru",
             "ser possível; poder haver",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — ある",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "あり",
+          ],
+          [
+            "passado polido",
+            "ありました",
+          ],
+          [
+            "negativo polido",
+            "ありません",
+          ],
+          [
+            "passado negativo",
+            "なかった",
+          ],
+          [
+            "negativo literário",
+            "あらず",
+          ],
+          [
+            "imperativo",
+            "あれ",
+          ],
+          [
+            "volitivo",
+            "あろう",
+          ],
+          [
+            "condicional -ば",
+            "あれば",
+          ],
+          [
+            "condicional -たら",
+            "あったら",
           ],
         ],
         "section": "Verbo",
@@ -166230,6 +166324,53 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
+      {
+        "caption": "Outras formas — ある",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "あり",
+          ],
+          [
+            "passado polido",
+            "ありました",
+          ],
+          [
+            "negativo polido",
+            "ありません",
+          ],
+          [
+            "passado negativo",
+            "なかった",
+          ],
+          [
+            "negativo literário",
+            "あらず",
+          ],
+          [
+            "imperativo",
+            "あれ",
+          ],
+          [
+            "volitivo",
+            "あろう",
+          ],
+          [
+            "condicional -ば",
+            "あれば",
+          ],
+          [
+            "condicional -たら",
+            "あったら",
+          ],
+        ],
+        "section": "Verbo",
+      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E3%81%82%E3%82%8B#Japanese",
   },
@@ -166289,6 +166430,53 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "あり得る",
             "ariuru / arieru",
             "ser possível; poder haver",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — ある",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "あり",
+          ],
+          [
+            "passado polido",
+            "ありました",
+          ],
+          [
+            "negativo polido",
+            "ありません",
+          ],
+          [
+            "passado negativo",
+            "なかった",
+          ],
+          [
+            "negativo literário",
+            "あらず",
+          ],
+          [
+            "imperativo",
+            "あれ",
+          ],
+          [
+            "volitivo",
+            "あろう",
+          ],
+          [
+            "condicional -ば",
+            "あれば",
+          ],
+          [
+            "condicional -たら",
+            "あったら",
           ],
         ],
         "section": "Verbo",
@@ -166357,6 +166545,53 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
+      {
+        "caption": "Outras formas — ある",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "あり",
+          ],
+          [
+            "passado polido",
+            "ありました",
+          ],
+          [
+            "negativo polido",
+            "ありません",
+          ],
+          [
+            "passado negativo",
+            "なかった",
+          ],
+          [
+            "negativo literário",
+            "あらず",
+          ],
+          [
+            "imperativo",
+            "あれ",
+          ],
+          [
+            "volitivo",
+            "あろう",
+          ],
+          [
+            "condicional -ば",
+            "あれば",
+          ],
+          [
+            "condicional -たら",
+            "あったら",
+          ],
+        ],
+        "section": "Verbo",
+      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E3%81%82%E3%82%8B#Japanese",
   },
@@ -166406,6 +166641,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
+      {
+        "caption": "Outras formas — する",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "し",
+          ],
+          [
+            "passado polido",
+            "しました",
+          ],
+          [
+            "negativo polido",
+            "しません",
+          ],
+          [
+            "passado negativo",
+            "しなかった",
+          ],
+          [
+            "negativo literário",
+            "せず",
+          ],
+          [
+            "imperativo",
+            "しろ / せよ",
+          ],
+          [
+            "volitivo",
+            "しよう",
+          ],
+          [
+            "condicional -ば",
+            "すれば",
+          ],
+          [
+            "condicional -たら",
+            "したら",
+          ],
+          [
+            "passivo",
+            "される",
+          ],
+          [
+            "causativo",
+            "させる",
+          ],
+          [
+            "desiderativo",
+            "したい",
+          ],
+        ],
+        "section": "Verbo",
+      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E3%81%82%E3%82%8C%E3%81%99%E3%82%8B#Japanese",
   },
@@ -166442,27 +166736,130 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": "estando; existe",
-    "kindId": "verb-irregular",
-    "kindLabel": "Verbo irregular (する・来る)",
+    "kindId": "verb-ichidan",
+    "kindLabel": "Verbo ichidan (一段)",
     "lemma": "いる",
     "notes": [
-      "いた → lema いる (verb-irregular); estando; existe",
+      "“いた” é forma flexionada de いる.",
     ],
     "tables": [
       {
-        "caption": "Verbo — いた",
+        "caption": "Presente · passado · te-form — いる",
         "head": [
+          "categoria",
           "forma",
-          "lema",
+          "leitura",
+          "significado",
         ],
-        "note": "Análise direta do verbete curado (auditoria de gramática).",
+        "note": "Ichidan: tira o る e cola a terminação (食べる→食べた/食べない).",
         "rows": [
           [
-            "いた",
+            "presente (dicionário)",
             "いる",
+            "",
+            "—",
+          ],
+          [
+            "passado",
+            "いた",
+            "",
+            "—",
+          ],
+          [
+            "te-form",
+            "いて",
+            "",
+            "—",
+          ],
+          [
+            "negativo",
+            "いない",
+            "",
+            "—",
+          ],
+          [
+            "polido",
+            "います",
+            "",
+            "—",
+          ],
+          [
+            "passado polido",
+            "いました",
+            "",
+            "—",
+          ],
+          [
+            "polido negativo",
+            "いません",
+            "",
+            "—",
+          ],
+          [
+            "passado polido negativo",
+            "いませんでした",
+            "",
+            "—",
+          ],
+          [
+            "potencial",
+            "いられる",
+            "",
+            "—",
           ],
         ],
-        "section": undefined,
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — いる",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "い",
+          ],
+          [
+            "passado negativo",
+            "いなかった",
+          ],
+          [
+            "negativo literário",
+            "いず",
+          ],
+          [
+            "imperativo",
+            "いろ / いよ",
+          ],
+          [
+            "volitivo",
+            "いよう",
+          ],
+          [
+            "condicional -ば",
+            "いれば",
+          ],
+          [
+            "condicional -たら",
+            "いたら",
+          ],
+          [
+            "passivo",
+            "いられる",
+          ],
+          [
+            "causativo",
+            "いさせる",
+          ],
+          [
+            "desiderativo",
+            "いたい",
+          ],
+        ],
+        "section": "Verbo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E3%81%84%E3%82%8B#Japanese",
@@ -166539,6 +166936,57 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "いられる",
             "",
             "—",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — いる",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "い",
+          ],
+          [
+            "passado negativo",
+            "いなかった",
+          ],
+          [
+            "negativo literário",
+            "いず",
+          ],
+          [
+            "imperativo",
+            "いろ / いよ",
+          ],
+          [
+            "volitivo",
+            "いよう",
+          ],
+          [
+            "condicional -ば",
+            "いれば",
+          ],
+          [
+            "condicional -たら",
+            "いたら",
+          ],
+          [
+            "passivo",
+            "いられる",
+          ],
+          [
+            "causativo",
+            "いさせる",
+          ],
+          [
+            "desiderativo",
+            "いたい",
           ],
         ],
         "section": "Verbo",
@@ -166653,6 +167101,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
+      {
+        "caption": "Outras formas — かわく",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "かわき",
+          ],
+          [
+            "passado polido",
+            "かわきました",
+          ],
+          [
+            "negativo polido",
+            "かわきません",
+          ],
+          [
+            "passado negativo",
+            "かわかなかった",
+          ],
+          [
+            "negativo literário",
+            "かわかず",
+          ],
+          [
+            "imperativo",
+            "かわけ",
+          ],
+          [
+            "volitivo",
+            "かわこう",
+          ],
+          [
+            "condicional -ば",
+            "かわけば",
+          ],
+          [
+            "condicional -たら",
+            "かわいたら",
+          ],
+          [
+            "passivo",
+            "かわかれる",
+          ],
+          [
+            "causativo",
+            "かわかせる",
+          ],
+          [
+            "desiderativo",
+            "かわきたい",
+          ],
+        ],
+        "section": "Verbo",
+      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E3%81%8B%E3%82%8F%E3%81%8F#Japanese",
   },
@@ -166696,6 +167203,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "potencial",
             "かわける",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — かわく",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "かわき",
+          ],
+          [
+            "passado polido",
+            "かわきました",
+          ],
+          [
+            "negativo polido",
+            "かわきません",
+          ],
+          [
+            "passado negativo",
+            "かわかなかった",
+          ],
+          [
+            "negativo literário",
+            "かわかず",
+          ],
+          [
+            "imperativo",
+            "かわけ",
+          ],
+          [
+            "volitivo",
+            "かわこう",
+          ],
+          [
+            "condicional -ば",
+            "かわけば",
+          ],
+          [
+            "condicional -たら",
+            "かわいたら",
+          ],
+          [
+            "passivo",
+            "かわかれる",
+          ],
+          [
+            "causativo",
+            "かわかせる",
+          ],
+          [
+            "desiderativo",
+            "かわきたい",
           ],
         ],
         "section": "Verbo",
@@ -166793,6 +167359,53 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
+      {
+        "caption": "Outras formas — ある",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "あり",
+          ],
+          [
+            "passado polido",
+            "ありました",
+          ],
+          [
+            "negativo polido",
+            "ありません",
+          ],
+          [
+            "passado negativo",
+            "なかった",
+          ],
+          [
+            "negativo literário",
+            "あらず",
+          ],
+          [
+            "imperativo",
+            "あれ",
+          ],
+          [
+            "volitivo",
+            "あろう",
+          ],
+          [
+            "condicional -ば",
+            "あれば",
+          ],
+          [
+            "condicional -たら",
+            "あったら",
+          ],
+        ],
+        "section": "Verbo",
+      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E3%81%82%E3%82%8B#Japanese",
   },
@@ -166802,13 +167415,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "gloss": null,
     "kindId": "verb-godan",
     "kindLabel": "Verbo godan (五段)",
-    "lemma": "があく",
+    "lemma": "がある",
     "notes": [
-      "“があった” é forma flexionada de があく.",
+      "“があった” é forma flexionada de がある.",
     ],
     "tables": [
       {
-        "caption": "Presente · passado · te-form — があく",
+        "caption": "Presente · passado · te-form — がある",
         "head": [
           "categoria",
           "forma",
@@ -166817,33 +167430,92 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "presente (dicionário)",
-            "があく",
+            "がある",
           ],
           [
             "passado",
-            "があいた",
+            "があった",
           ],
           [
             "te-form",
-            "があいて",
+            "があって",
           ],
           [
             "negativo",
-            "があかない",
+            "があらない",
           ],
           [
             "polido",
-            "があきます",
+            "があります",
           ],
           [
             "potencial",
-            "があける",
+            "があれる",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — がある",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "があり",
+          ],
+          [
+            "passado polido",
+            "がありました",
+          ],
+          [
+            "negativo polido",
+            "がありません",
+          ],
+          [
+            "passado negativo",
+            "があらなかった",
+          ],
+          [
+            "negativo literário",
+            "があらず",
+          ],
+          [
+            "imperativo",
+            "があれ",
+          ],
+          [
+            "volitivo",
+            "があろう",
+          ],
+          [
+            "condicional -ば",
+            "があれば",
+          ],
+          [
+            "condicional -たら",
+            "があったら",
+          ],
+          [
+            "passivo",
+            "があられる",
+          ],
+          [
+            "causativo",
+            "があらせる",
+          ],
+          [
+            "desiderativo",
+            "がありたい",
           ],
         ],
         "section": "Verbo",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%E3%81%8C%E3%81%82%E3%81%8F#Japanese",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%E3%81%8C%E3%81%82%E3%82%8B#Japanese",
   },
   "があり": {
     "action": null,
@@ -166902,6 +167574,53 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "あり得る",
             "ariuru / arieru",
             "ser possível; poder haver",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — ある",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "あり",
+          ],
+          [
+            "passado polido",
+            "ありました",
+          ],
+          [
+            "negativo polido",
+            "ありません",
+          ],
+          [
+            "passado negativo",
+            "なかった",
+          ],
+          [
+            "negativo literário",
+            "あらず",
+          ],
+          [
+            "imperativo",
+            "あれ",
+          ],
+          [
+            "volitivo",
+            "あろう",
+          ],
+          [
+            "condicional -ば",
+            "あれば",
+          ],
+          [
+            "condicional -たら",
+            "あったら",
           ],
         ],
         "section": "Verbo",
@@ -167013,6 +167732,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
+      {
+        "caption": "Outras formas — する",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "し",
+          ],
+          [
+            "passado polido",
+            "しました",
+          ],
+          [
+            "negativo polido",
+            "しません",
+          ],
+          [
+            "passado negativo",
+            "しなかった",
+          ],
+          [
+            "negativo literário",
+            "せず",
+          ],
+          [
+            "imperativo",
+            "しろ / せよ",
+          ],
+          [
+            "volitivo",
+            "しよう",
+          ],
+          [
+            "condicional -ば",
+            "すれば",
+          ],
+          [
+            "condicional -たら",
+            "したら",
+          ],
+          [
+            "passivo",
+            "される",
+          ],
+          [
+            "causativo",
+            "させる",
+          ],
+          [
+            "desiderativo",
+            "したい",
+          ],
+        ],
+        "section": "Verbo",
+      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E3%81%99%E3%82%8B#Japanese",
   },
@@ -167058,6 +167836,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "potencial",
             "できる",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — する",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "し",
+          ],
+          [
+            "passado polido",
+            "しました",
+          ],
+          [
+            "negativo polido",
+            "しません",
+          ],
+          [
+            "passado negativo",
+            "しなかった",
+          ],
+          [
+            "negativo literário",
+            "せず",
+          ],
+          [
+            "imperativo",
+            "しろ / せよ",
+          ],
+          [
+            "volitivo",
+            "しよう",
+          ],
+          [
+            "condicional -ば",
+            "すれば",
+          ],
+          [
+            "condicional -たら",
+            "したら",
+          ],
+          [
+            "passivo",
+            "される",
+          ],
+          [
+            "causativo",
+            "させる",
+          ],
+          [
+            "desiderativo",
+            "したい",
           ],
         ],
         "section": "Verbo",
@@ -167111,6 +167948,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
+      {
+        "caption": "Outras formas — する",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "し",
+          ],
+          [
+            "passado polido",
+            "しました",
+          ],
+          [
+            "negativo polido",
+            "しません",
+          ],
+          [
+            "passado negativo",
+            "しなかった",
+          ],
+          [
+            "negativo literário",
+            "せず",
+          ],
+          [
+            "imperativo",
+            "しろ / せよ",
+          ],
+          [
+            "volitivo",
+            "しよう",
+          ],
+          [
+            "condicional -ば",
+            "すれば",
+          ],
+          [
+            "condicional -たら",
+            "したら",
+          ],
+          [
+            "passivo",
+            "される",
+          ],
+          [
+            "causativo",
+            "させる",
+          ],
+          [
+            "desiderativo",
+            "したい",
+          ],
+        ],
+        "section": "Verbo",
+      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E3%81%99%E3%82%8B#Japanese",
   },
@@ -167160,6 +168056,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
+      {
+        "caption": "Outras formas — する",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "し",
+          ],
+          [
+            "passado polido",
+            "しました",
+          ],
+          [
+            "negativo polido",
+            "しません",
+          ],
+          [
+            "passado negativo",
+            "しなかった",
+          ],
+          [
+            "negativo literário",
+            "せず",
+          ],
+          [
+            "imperativo",
+            "しろ / せよ",
+          ],
+          [
+            "volitivo",
+            "しよう",
+          ],
+          [
+            "condicional -ば",
+            "すれば",
+          ],
+          [
+            "condicional -たら",
+            "したら",
+          ],
+          [
+            "passivo",
+            "される",
+          ],
+          [
+            "causativo",
+            "させる",
+          ],
+          [
+            "desiderativo",
+            "したい",
+          ],
+        ],
+        "section": "Verbo",
+      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E3%81%99%E3%82%8B#Japanese",
   },
@@ -167203,6 +168158,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "potencial",
             "できる",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — する",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "し",
+          ],
+          [
+            "passado polido",
+            "しました",
+          ],
+          [
+            "negativo polido",
+            "しません",
+          ],
+          [
+            "passado negativo",
+            "しなかった",
+          ],
+          [
+            "negativo literário",
+            "せず",
+          ],
+          [
+            "imperativo",
+            "しろ / せよ",
+          ],
+          [
+            "volitivo",
+            "しよう",
+          ],
+          [
+            "condicional -ば",
+            "すれば",
+          ],
+          [
+            "condicional -たら",
+            "したら",
+          ],
+          [
+            "passivo",
+            "される",
+          ],
+          [
+            "causativo",
+            "させる",
+          ],
+          [
+            "desiderativo",
+            "したい",
           ],
         ],
         "section": "Verbo",
@@ -167443,6 +168457,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
+      {
+        "caption": "Outras formas — てく",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "てき",
+          ],
+          [
+            "passado polido",
+            "てきました",
+          ],
+          [
+            "negativo polido",
+            "てきません",
+          ],
+          [
+            "passado negativo",
+            "てかなかった",
+          ],
+          [
+            "negativo literário",
+            "てかず",
+          ],
+          [
+            "imperativo",
+            "てけ",
+          ],
+          [
+            "volitivo",
+            "てこう",
+          ],
+          [
+            "condicional -ば",
+            "てけば",
+          ],
+          [
+            "condicional -たら",
+            "ていたら",
+          ],
+          [
+            "passivo",
+            "てかれる",
+          ],
+          [
+            "causativo",
+            "てかせる",
+          ],
+          [
+            "desiderativo",
+            "てきたい",
+          ],
+        ],
+        "section": "Verbo",
+      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E3%81%A6%E3%81%8F#Japanese",
   },
@@ -167638,6 +168711,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
+      {
+        "caption": "Outras formas — する",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "し",
+          ],
+          [
+            "passado polido",
+            "しました",
+          ],
+          [
+            "negativo polido",
+            "しません",
+          ],
+          [
+            "passado negativo",
+            "しなかった",
+          ],
+          [
+            "negativo literário",
+            "せず",
+          ],
+          [
+            "imperativo",
+            "しろ / せよ",
+          ],
+          [
+            "volitivo",
+            "しよう",
+          ],
+          [
+            "condicional -ば",
+            "すれば",
+          ],
+          [
+            "condicional -たら",
+            "したら",
+          ],
+          [
+            "passivo",
+            "される",
+          ],
+          [
+            "causativo",
+            "させる",
+          ],
+          [
+            "desiderativo",
+            "したい",
+          ],
+        ],
+        "section": "Verbo",
+      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E3%81%99%E3%82%8B#Japanese",
   },
@@ -167687,6 +168819,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
+      {
+        "caption": "Outras formas — する",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "し",
+          ],
+          [
+            "passado polido",
+            "しました",
+          ],
+          [
+            "negativo polido",
+            "しません",
+          ],
+          [
+            "passado negativo",
+            "しなかった",
+          ],
+          [
+            "negativo literário",
+            "せず",
+          ],
+          [
+            "imperativo",
+            "しろ / せよ",
+          ],
+          [
+            "volitivo",
+            "しよう",
+          ],
+          [
+            "condicional -ば",
+            "すれば",
+          ],
+          [
+            "condicional -たら",
+            "したら",
+          ],
+          [
+            "passivo",
+            "される",
+          ],
+          [
+            "causativo",
+            "させる",
+          ],
+          [
+            "desiderativo",
+            "したい",
+          ],
+        ],
+        "section": "Verbo",
+      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E3%81%99%E3%82%8B#Japanese",
   },
@@ -167732,6 +168923,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "potencial",
             "できる",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — する",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "し",
+          ],
+          [
+            "passado polido",
+            "しました",
+          ],
+          [
+            "negativo polido",
+            "しません",
+          ],
+          [
+            "passado negativo",
+            "しなかった",
+          ],
+          [
+            "negativo literário",
+            "せず",
+          ],
+          [
+            "imperativo",
+            "しろ / せよ",
+          ],
+          [
+            "volitivo",
+            "しよう",
+          ],
+          [
+            "condicional -ば",
+            "すれば",
+          ],
+          [
+            "condicional -たら",
+            "したら",
+          ],
+          [
+            "passivo",
+            "される",
+          ],
+          [
+            "causativo",
+            "させる",
+          ],
+          [
+            "desiderativo",
+            "したい",
           ],
         ],
         "section": "Verbo",
@@ -167927,13 +169177,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "gloss": null,
     "kindId": "verb-godan",
     "kindLabel": "Verbo godan (五段)",
-    "lemma": "なかく",
+    "lemma": "なかる",
     "notes": [
-      "“なかった” é forma flexionada de なかく.",
+      "“なかった” é forma flexionada de なかる.",
     ],
     "tables": [
       {
-        "caption": "Presente · passado · te-form — なかく",
+        "caption": "Presente · passado · te-form — なかる",
         "head": [
           "categoria",
           "forma",
@@ -167942,33 +169192,92 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "presente (dicionário)",
-            "なかく",
+            "なかる",
           ],
           [
             "passado",
-            "なかいた",
+            "なかった",
           ],
           [
             "te-form",
-            "なかいて",
+            "なかって",
           ],
           [
             "negativo",
-            "なかかない",
+            "なからない",
           ],
           [
             "polido",
-            "なかきます",
+            "なかります",
           ],
           [
             "potencial",
-            "なかける",
+            "なかれる",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — なかる",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "なかり",
+          ],
+          [
+            "passado polido",
+            "なかりました",
+          ],
+          [
+            "negativo polido",
+            "なかりません",
+          ],
+          [
+            "passado negativo",
+            "なからなかった",
+          ],
+          [
+            "negativo literário",
+            "なからず",
+          ],
+          [
+            "imperativo",
+            "なかれ",
+          ],
+          [
+            "volitivo",
+            "なかろう",
+          ],
+          [
+            "condicional -ば",
+            "なかれば",
+          ],
+          [
+            "condicional -たら",
+            "なかったら",
+          ],
+          [
+            "passivo",
+            "なかられる",
+          ],
+          [
+            "causativo",
+            "なからせる",
+          ],
+          [
+            "desiderativo",
+            "なかりたい",
           ],
         ],
         "section": "Verbo",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%E3%81%AA%E3%81%8B%E3%81%8F#Japanese",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%E3%81%AA%E3%81%8B%E3%82%8B#Japanese",
   },
   "なっ": {
     "action": null,
@@ -168030,6 +169339,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
+      {
+        "caption": "Outras formas — なる",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "なり",
+          ],
+          [
+            "passado polido",
+            "なりました",
+          ],
+          [
+            "negativo polido",
+            "なりません",
+          ],
+          [
+            "passado negativo",
+            "ならなかった",
+          ],
+          [
+            "negativo literário",
+            "ならず",
+          ],
+          [
+            "imperativo",
+            "なれ",
+          ],
+          [
+            "volitivo",
+            "なろう",
+          ],
+          [
+            "condicional -ば",
+            "なれば",
+          ],
+          [
+            "condicional -たら",
+            "なったら",
+          ],
+          [
+            "passivo",
+            "なられる",
+          ],
+          [
+            "causativo",
+            "ならせる",
+          ],
+          [
+            "desiderativo",
+            "なりたい",
+          ],
+        ],
+        "section": "Verbo",
+      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E3%81%AA%E3%82%8B#Japanese",
   },
@@ -168041,23 +169409,116 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo godan (五段)",
     "lemma": "なる",
     "notes": [
-      "なった → lema なる (verb-godan); tornou-se",
+      "“なった” é forma flexionada de なる.",
     ],
     "tables": [
       {
-        "caption": "Verbo — なった",
+        "caption": "Presente · passado · te-form — なる",
         "head": [
+          "categoria",
           "forma",
-          "lema",
+          "leitura",
+          "significado",
         ],
-        "note": "Análise direta do verbete curado (auditoria de gramática).",
+        "note": "Passado/te seguem o 音便 da fileira (く→いた, う・つ・る→った, ぬ・ぶ・む→んだ, す→した, ぐ→いだ).",
         "rows": [
           [
-            "なった",
+            "presente (dicionário)",
             "なる",
+            "naru",
+            "tornar-se; vir a ser",
+          ],
+          [
+            "passado",
+            "なった",
+            "natta",
+            "tornou-se; houve",
+          ],
+          [
+            "te-form",
+            "なって",
+            "natte",
+            "tornando-se",
+          ],
+          [
+            "negativo",
+            "ならない",
+            "naranai",
+            "não se tornar",
+          ],
+          [
+            "polido",
+            "なります",
+            "narimasu",
+            "tornar-se (polido)",
+          ],
+          [
+            "potencial",
+            "なれる",
+            "nareru",
+            "poder tornar-se",
           ],
         ],
-        "section": undefined,
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — なる",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "なり",
+          ],
+          [
+            "passado polido",
+            "なりました",
+          ],
+          [
+            "negativo polido",
+            "なりません",
+          ],
+          [
+            "passado negativo",
+            "ならなかった",
+          ],
+          [
+            "negativo literário",
+            "ならず",
+          ],
+          [
+            "imperativo",
+            "なれ",
+          ],
+          [
+            "volitivo",
+            "なろう",
+          ],
+          [
+            "condicional -ば",
+            "なれば",
+          ],
+          [
+            "condicional -たら",
+            "なったら",
+          ],
+          [
+            "passivo",
+            "なられる",
+          ],
+          [
+            "causativo",
+            "ならせる",
+          ],
+          [
+            "desiderativo",
+            "なりたい",
+          ],
+        ],
+        "section": "Verbo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E3%81%AA%E3%82%8B#Japanese",
@@ -168116,6 +169577,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "なれる",
             "nareru",
             "poder tornar-se",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — なる",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "なり",
+          ],
+          [
+            "passado polido",
+            "なりました",
+          ],
+          [
+            "negativo polido",
+            "なりません",
+          ],
+          [
+            "passado negativo",
+            "ならなかった",
+          ],
+          [
+            "negativo literário",
+            "ならず",
+          ],
+          [
+            "imperativo",
+            "なれ",
+          ],
+          [
+            "volitivo",
+            "なろう",
+          ],
+          [
+            "condicional -ば",
+            "なれば",
+          ],
+          [
+            "condicional -たら",
+            "なったら",
+          ],
+          [
+            "passivo",
+            "なられる",
+          ],
+          [
+            "causativo",
+            "ならせる",
+          ],
+          [
+            "desiderativo",
+            "なりたい",
           ],
         ],
         "section": "Verbo",
@@ -168213,6 +169733,53 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
+      {
+        "caption": "Outras formas — ある",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "あり",
+          ],
+          [
+            "passado polido",
+            "ありました",
+          ],
+          [
+            "negativo polido",
+            "ありません",
+          ],
+          [
+            "passado negativo",
+            "なかった",
+          ],
+          [
+            "negativo literário",
+            "あらず",
+          ],
+          [
+            "imperativo",
+            "あれ",
+          ],
+          [
+            "volitivo",
+            "あろう",
+          ],
+          [
+            "condicional -ば",
+            "あれば",
+          ],
+          [
+            "condicional -たら",
+            "あったら",
+          ],
+        ],
+        "section": "Verbo",
+      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E3%81%82%E3%82%8B#Japanese",
   },
@@ -168276,6 +169843,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
+      {
+        "caption": "Outras formas — なる",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "なり",
+          ],
+          [
+            "passado polido",
+            "なりました",
+          ],
+          [
+            "negativo polido",
+            "なりません",
+          ],
+          [
+            "passado negativo",
+            "ならなかった",
+          ],
+          [
+            "negativo literário",
+            "ならず",
+          ],
+          [
+            "imperativo",
+            "なれ",
+          ],
+          [
+            "volitivo",
+            "なろう",
+          ],
+          [
+            "condicional -ば",
+            "なれば",
+          ],
+          [
+            "condicional -たら",
+            "なったら",
+          ],
+          [
+            "passivo",
+            "なられる",
+          ],
+          [
+            "causativo",
+            "ならせる",
+          ],
+          [
+            "desiderativo",
+            "なりたい",
+          ],
+        ],
+        "section": "Verbo",
+      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E3%81%AA%E3%82%8B#Japanese",
   },
@@ -168285,13 +169911,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "gloss": null,
     "kindId": "verb-godan",
     "kindLabel": "Verbo godan (五段)",
-    "lemma": "になく",
+    "lemma": "になる",
     "notes": [
-      "“になった” é forma flexionada de になく.",
+      "“になった” é forma flexionada de になる.",
     ],
     "tables": [
       {
-        "caption": "Presente · passado · te-form — になく",
+        "caption": "Presente · passado · te-form — になる",
         "head": [
           "categoria",
           "forma",
@@ -168300,33 +169926,92 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "presente (dicionário)",
-            "になく",
+            "になる",
           ],
           [
             "passado",
-            "にないた",
+            "になった",
           ],
           [
             "te-form",
-            "にないて",
+            "になって",
           ],
           [
             "negativo",
-            "になかない",
+            "にならない",
           ],
           [
             "polido",
-            "になきます",
+            "になります",
           ],
           [
             "potencial",
-            "になける",
+            "になれる",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — になる",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "になり",
+          ],
+          [
+            "passado polido",
+            "になりました",
+          ],
+          [
+            "negativo polido",
+            "になりません",
+          ],
+          [
+            "passado negativo",
+            "にならなかった",
+          ],
+          [
+            "negativo literário",
+            "にならず",
+          ],
+          [
+            "imperativo",
+            "になれ",
+          ],
+          [
+            "volitivo",
+            "になろう",
+          ],
+          [
+            "condicional -ば",
+            "になれば",
+          ],
+          [
+            "condicional -たら",
+            "になったら",
+          ],
+          [
+            "passivo",
+            "になられる",
+          ],
+          [
+            "causativo",
+            "にならせる",
+          ],
+          [
+            "desiderativo",
+            "になりたい",
           ],
         ],
         "section": "Verbo",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%E3%81%AB%E3%81%AA%E3%81%8F#Japanese",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%E3%81%AB%E3%81%AA%E3%82%8B#Japanese",
   },
   "に集まれ": {
     "action": null,
@@ -168579,6 +170264,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "potencial",
             "はかわける",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — はかわく",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "はかわき",
+          ],
+          [
+            "passado polido",
+            "はかわきました",
+          ],
+          [
+            "negativo polido",
+            "はかわきません",
+          ],
+          [
+            "passado negativo",
+            "はかわかなかった",
+          ],
+          [
+            "negativo literário",
+            "はかわかず",
+          ],
+          [
+            "imperativo",
+            "はかわけ",
+          ],
+          [
+            "volitivo",
+            "はかわこう",
+          ],
+          [
+            "condicional -ば",
+            "はかわけば",
+          ],
+          [
+            "condicional -たら",
+            "はかわいたら",
+          ],
+          [
+            "passivo",
+            "はかわかれる",
+          ],
+          [
+            "causativo",
+            "はかわかせる",
+          ],
+          [
+            "desiderativo",
+            "はかわきたい",
           ],
         ],
         "section": "Verbo",
@@ -168899,6 +170643,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
+      {
+        "caption": "Outras formas — もる",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "もり",
+          ],
+          [
+            "passado polido",
+            "もりました",
+          ],
+          [
+            "negativo polido",
+            "もりません",
+          ],
+          [
+            "passado negativo",
+            "もらなかった",
+          ],
+          [
+            "negativo literário",
+            "もらず",
+          ],
+          [
+            "imperativo",
+            "もれ",
+          ],
+          [
+            "volitivo",
+            "もろう",
+          ],
+          [
+            "condicional -ば",
+            "もれば",
+          ],
+          [
+            "condicional -たら",
+            "もったら",
+          ],
+          [
+            "passivo",
+            "もられる",
+          ],
+          [
+            "causativo",
+            "もらせる",
+          ],
+          [
+            "desiderativo",
+            "もりたい",
+          ],
+        ],
+        "section": "Verbo",
+      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E3%82%82%E3%82%8B#Japanese",
   },
@@ -168971,6 +170774,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "potencial",
             "よえる",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — よう",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "よい",
+          ],
+          [
+            "passado polido",
+            "よいました",
+          ],
+          [
+            "negativo polido",
+            "よいません",
+          ],
+          [
+            "passado negativo",
+            "よわなかった",
+          ],
+          [
+            "negativo literário",
+            "よわず",
+          ],
+          [
+            "imperativo",
+            "よえ",
+          ],
+          [
+            "volitivo",
+            "よおう",
+          ],
+          [
+            "condicional -ば",
+            "よえば",
+          ],
+          [
+            "condicional -たら",
+            "よったら",
+          ],
+          [
+            "passivo",
+            "よわれる",
+          ],
+          [
+            "causativo",
+            "よわせる",
+          ],
+          [
+            "desiderativo",
+            "よいたい",
           ],
         ],
         "section": "Verbo",
@@ -169063,6 +170925,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "なれる",
             "nareru",
             "poder tornar-se",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — なる",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "なり",
+          ],
+          [
+            "passado polido",
+            "なりました",
+          ],
+          [
+            "negativo polido",
+            "なりません",
+          ],
+          [
+            "passado negativo",
+            "ならなかった",
+          ],
+          [
+            "negativo literário",
+            "ならず",
+          ],
+          [
+            "imperativo",
+            "なれ",
+          ],
+          [
+            "volitivo",
+            "なろう",
+          ],
+          [
+            "condicional -ば",
+            "なれば",
+          ],
+          [
+            "condicional -たら",
+            "なったら",
+          ],
+          [
+            "passivo",
+            "なられる",
+          ],
+          [
+            "causativo",
+            "ならせる",
+          ],
+          [
+            "desiderativo",
+            "なりたい",
           ],
         ],
         "section": "Verbo",
@@ -169177,6 +171098,57 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
+      {
+        "caption": "Outras formas — られる",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "られ",
+          ],
+          [
+            "passado negativo",
+            "られなかった",
+          ],
+          [
+            "negativo literário",
+            "られず",
+          ],
+          [
+            "imperativo",
+            "られろ / られよ",
+          ],
+          [
+            "volitivo",
+            "られよう",
+          ],
+          [
+            "condicional -ば",
+            "られれば",
+          ],
+          [
+            "condicional -たら",
+            "られたら",
+          ],
+          [
+            "passivo",
+            "られられる",
+          ],
+          [
+            "causativo",
+            "られさせる",
+          ],
+          [
+            "desiderativo",
+            "られたい",
+          ],
+        ],
+        "section": "Verbo",
+      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E3%82%89%E3%82%8C%E3%82%8B#Japanese",
   },
@@ -169252,6 +171224,57 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "られられる",
             "",
             "—",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — られる",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "られ",
+          ],
+          [
+            "passado negativo",
+            "られなかった",
+          ],
+          [
+            "negativo literário",
+            "られず",
+          ],
+          [
+            "imperativo",
+            "られろ / られよ",
+          ],
+          [
+            "volitivo",
+            "られよう",
+          ],
+          [
+            "condicional -ば",
+            "られれば",
+          ],
+          [
+            "condicional -たら",
+            "られたら",
+          ],
+          [
+            "passivo",
+            "られられる",
+          ],
+          [
+            "causativo",
+            "られさせる",
+          ],
+          [
+            "desiderativo",
+            "られたい",
           ],
         ],
         "section": "Verbo",
@@ -169389,6 +171412,57 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "れられる",
             "",
             "—",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — れる",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "れ",
+          ],
+          [
+            "passado negativo",
+            "れなかった",
+          ],
+          [
+            "negativo literário",
+            "れず",
+          ],
+          [
+            "imperativo",
+            "れろ / れよ",
+          ],
+          [
+            "volitivo",
+            "れよう",
+          ],
+          [
+            "condicional -ば",
+            "れれば",
+          ],
+          [
+            "condicional -たら",
+            "れたら",
+          ],
+          [
+            "passivo",
+            "れられる",
+          ],
+          [
+            "causativo",
+            "れさせる",
+          ],
+          [
+            "desiderativo",
+            "れたい",
           ],
         ],
         "section": "Verbo",
@@ -169828,6 +171902,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
+      {
+        "caption": "Outras formas — 仰す",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "仰し",
+          ],
+          [
+            "passado polido",
+            "仰しました",
+          ],
+          [
+            "negativo polido",
+            "仰しません",
+          ],
+          [
+            "passado negativo",
+            "仰さなかった",
+          ],
+          [
+            "negativo literário",
+            "仰さず",
+          ],
+          [
+            "imperativo",
+            "仰せ",
+          ],
+          [
+            "volitivo",
+            "仰そう",
+          ],
+          [
+            "condicional -ば",
+            "仰せば",
+          ],
+          [
+            "condicional -たら",
+            "仰したら",
+          ],
+          [
+            "passivo",
+            "仰される",
+          ],
+          [
+            "causativo",
+            "仰させる",
+          ],
+          [
+            "desiderativo",
+            "仰したい",
+          ],
+        ],
+        "section": "Verbo",
+      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E4%BB%B0%E3%81%99#Japanese",
   },
@@ -169963,6 +172096,57 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "仰せられる",
             "",
             "—",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — 仰せる",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "仰せ",
+          ],
+          [
+            "passado negativo",
+            "仰せなかった",
+          ],
+          [
+            "negativo literário",
+            "仰せず",
+          ],
+          [
+            "imperativo",
+            "仰せろ / 仰せよ",
+          ],
+          [
+            "volitivo",
+            "仰せよう",
+          ],
+          [
+            "condicional -ば",
+            "仰せれば",
+          ],
+          [
+            "condicional -たら",
+            "仰せたら",
+          ],
+          [
+            "passivo",
+            "仰せられる",
+          ],
+          [
+            "causativo",
+            "仰せさせる",
+          ],
+          [
+            "desiderativo",
+            "仰せたい",
           ],
         ],
         "section": "Verbo",
@@ -170176,6 +172360,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
+      {
+        "caption": "Outras formas — 創造する",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "創造し",
+          ],
+          [
+            "passado polido",
+            "創造しました",
+          ],
+          [
+            "negativo polido",
+            "創造しません",
+          ],
+          [
+            "passado negativo",
+            "創造しなかった",
+          ],
+          [
+            "negativo literário",
+            "創造せず",
+          ],
+          [
+            "imperativo",
+            "創造しろ / 創造せよ",
+          ],
+          [
+            "volitivo",
+            "創造しよう",
+          ],
+          [
+            "condicional -ば",
+            "創造すれば",
+          ],
+          [
+            "condicional -たら",
+            "創造したら",
+          ],
+          [
+            "passivo",
+            "創造される",
+          ],
+          [
+            "causativo",
+            "創造させる",
+          ],
+          [
+            "desiderativo",
+            "創造したい",
+          ],
+        ],
+        "section": "Verbo",
+      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E5%89%B5%E9%80%A0%E3%81%99%E3%82%8B#Japanese",
   },
@@ -170280,6 +172523,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "potencial",
             "動ける",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — 動く",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "動き",
+          ],
+          [
+            "passado polido",
+            "動きました",
+          ],
+          [
+            "negativo polido",
+            "動きません",
+          ],
+          [
+            "passado negativo",
+            "動かなかった",
+          ],
+          [
+            "negativo literário",
+            "動かず",
+          ],
+          [
+            "imperativo",
+            "動け",
+          ],
+          [
+            "volitivo",
+            "動こう",
+          ],
+          [
+            "condicional -ば",
+            "動けば",
+          ],
+          [
+            "condicional -たら",
+            "動いたら",
+          ],
+          [
+            "passivo",
+            "動かれる",
+          ],
+          [
+            "causativo",
+            "動かせる",
+          ],
+          [
+            "desiderativo",
+            "動きたい",
           ],
         ],
         "section": "Verbo",
@@ -170510,6 +172812,57 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
+      {
+        "caption": "Outras formas — 名づける",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "名づけ",
+          ],
+          [
+            "passado negativo",
+            "名づけなかった",
+          ],
+          [
+            "negativo literário",
+            "名づけず",
+          ],
+          [
+            "imperativo",
+            "名づけろ / 名づけよ",
+          ],
+          [
+            "volitivo",
+            "名づけよう",
+          ],
+          [
+            "condicional -ば",
+            "名づければ",
+          ],
+          [
+            "condicional -たら",
+            "名づけたら",
+          ],
+          [
+            "passivo",
+            "名づけられる",
+          ],
+          [
+            "causativo",
+            "名づけさせる",
+          ],
+          [
+            "desiderativo",
+            "名づけたい",
+          ],
+        ],
+        "section": "Verbo",
+      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E5%90%8D%E3%81%A5%E3%81%91%E3%82%8B#Japanese",
   },
@@ -170585,6 +172938,57 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "名づけられる",
             "nazukerareru",
             "poder dar nome; chamar",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — 名づける",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "名づけ",
+          ],
+          [
+            "passado negativo",
+            "名づけなかった",
+          ],
+          [
+            "negativo literário",
+            "名づけず",
+          ],
+          [
+            "imperativo",
+            "名づけろ / 名づけよ",
+          ],
+          [
+            "volitivo",
+            "名づけよう",
+          ],
+          [
+            "condicional -ば",
+            "名づければ",
+          ],
+          [
+            "condicional -たら",
+            "名づけたら",
+          ],
+          [
+            "passivo",
+            "名づけられる",
+          ],
+          [
+            "causativo",
+            "名づけさせる",
+          ],
+          [
+            "desiderativo",
+            "名づけたい",
           ],
         ],
         "section": "Verbo",
@@ -170840,6 +173244,57 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "恐れられる",
             "",
             "—",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — 恐れる",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "恐れ",
+          ],
+          [
+            "passado negativo",
+            "恐れなかった",
+          ],
+          [
+            "negativo literário",
+            "恐れず",
+          ],
+          [
+            "imperativo",
+            "恐れろ / 恐れよ",
+          ],
+          [
+            "volitivo",
+            "恐れよう",
+          ],
+          [
+            "condicional -ば",
+            "恐れれば",
+          ],
+          [
+            "condicional -たら",
+            "恐れたら",
+          ],
+          [
+            "passivo",
+            "恐れられる",
+          ],
+          [
+            "causativo",
+            "恐れさせる",
+          ],
+          [
+            "desiderativo",
+            "恐れたい",
           ],
         ],
         "section": "Verbo",
@@ -171126,6 +173581,57 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
+      {
+        "caption": "Outras formas — 現れる",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "現れ",
+          ],
+          [
+            "passado negativo",
+            "現れなかった",
+          ],
+          [
+            "negativo literário",
+            "現れず",
+          ],
+          [
+            "imperativo",
+            "現れろ / 現れよ",
+          ],
+          [
+            "volitivo",
+            "現れよう",
+          ],
+          [
+            "condicional -ば",
+            "現れれば",
+          ],
+          [
+            "condicional -たら",
+            "現れたら",
+          ],
+          [
+            "passivo",
+            "現れられる",
+          ],
+          [
+            "causativo",
+            "現れさせる",
+          ],
+          [
+            "desiderativo",
+            "現れたい",
+          ],
+        ],
+        "section": "Verbo",
+      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E7%8F%BE%E3%82%8C%E3%82%8B#Japanese",
   },
@@ -171379,6 +173885,57 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "section": "Verbo",
       },
+      {
+        "caption": "Outras formas — 見る",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "見",
+          ],
+          [
+            "passado negativo",
+            "見なかった",
+          ],
+          [
+            "negativo literário",
+            "見ず",
+          ],
+          [
+            "imperativo",
+            "見ろ / 見よ",
+          ],
+          [
+            "volitivo",
+            "見よう",
+          ],
+          [
+            "condicional -ば",
+            "見れば",
+          ],
+          [
+            "condicional -たら",
+            "見たら",
+          ],
+          [
+            "passivo",
+            "見られる",
+          ],
+          [
+            "causativo",
+            "見させる",
+          ],
+          [
+            "desiderativo",
+            "見たい",
+          ],
+        ],
+        "section": "Verbo",
+      },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%E8%A6%8B%E3%82%8B#Japanese",
   },
@@ -171480,6 +174037,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "potencial",
             "集まれる",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — 集まる",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "集まり",
+          ],
+          [
+            "passado polido",
+            "集まりました",
+          ],
+          [
+            "negativo polido",
+            "集まりません",
+          ],
+          [
+            "passado negativo",
+            "集まらなかった",
+          ],
+          [
+            "negativo literário",
+            "集まらず",
+          ],
+          [
+            "imperativo",
+            "集まれ",
+          ],
+          [
+            "volitivo",
+            "集まろう",
+          ],
+          [
+            "condicional -ば",
+            "集まれば",
+          ],
+          [
+            "condicional -たら",
+            "集まったら",
+          ],
+          [
+            "passivo",
+            "集まられる",
+          ],
+          [
+            "causativo",
+            "集まらせる",
+          ],
+          [
+            "desiderativo",
+            "集まりたい",
           ],
         ],
         "section": "Verbo",
@@ -171619,6 +174235,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "potencial",
             "集まれかわける",
+          ],
+        ],
+        "section": "Verbo",
+      },
+      {
+        "caption": "Outras formas — 集まれかわく",
+        "head": [
+          "categoria",
+          "forma",
+        ],
+        "note": "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).",
+        "rows": [
+          [
+            "forma de ligação (連用形)",
+            "集まれかわき",
+          ],
+          [
+            "passado polido",
+            "集まれかわきました",
+          ],
+          [
+            "negativo polido",
+            "集まれかわきません",
+          ],
+          [
+            "passado negativo",
+            "集まれかわかなかった",
+          ],
+          [
+            "negativo literário",
+            "集まれかわかず",
+          ],
+          [
+            "imperativo",
+            "集まれかわけ",
+          ],
+          [
+            "volitivo",
+            "集まれかわこう",
+          ],
+          [
+            "condicional -ば",
+            "集まれかわけば",
+          ],
+          [
+            "condicional -たら",
+            "集まれかわいたら",
+          ],
+          [
+            "passivo",
+            "集まれかわかれる",
+          ],
+          [
+            "causativo",
+            "集まれかわかせる",
+          ],
+          [
+            "desiderativo",
+            "集まれかわきたい",
           ],
         ],
         "section": "Verbo",

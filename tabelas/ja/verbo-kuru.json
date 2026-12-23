@@ -2,8 +2,35 @@
   {
     "caption": "来る (くる)",
     "head": ["categoria", "forma"],
-    "rows": [["presente", "来る／くる"], ["passado", "来た／きた"], ["te-form", "来て／きて"], ["negativo", "来ない／こない"], ["polido", "来ます／きます"]],
-    "note": "来る é o outro irregular (k-irregular).",
+    "rows": [
+      ["presente", "来る／くる"],
+      ["passado", "来た／きた"],
+      ["te-form", "来て／きて"],
+      ["negativo", "来ない／こない"],
+      ["polido", "来ます／きます"],
+      ["potencial", "来られる／こられる"]
+    ],
+    "note": "来る é irregular: a leitura do kanji muda (く, き, こ) conforme a forma.",
+    "section": "Verbo"
+  },
+  {
+    "caption": "Outras formas — 来る",
+    "head": ["categoria", "forma"],
+    "rows": [
+      ["forma de ligação (連用形)", "来／き"],
+      ["passado polido", "来ました／きました"],
+      ["negativo polido", "来ません／きません"],
+      ["passado negativo", "来なかった／こなかった"],
+      ["negativo literário", "来ず／こず"],
+      ["imperativo", "来い／こい"],
+      ["volitivo", "来よう／こよう"],
+      ["condicional -ば", "来れば／くれば"],
+      ["condicional -たら", "来たら／きたら"],
+      ["passivo", "来られる／こられる"],
+      ["causativo", "来させる／こさせる"],
+      ["desiderativo", "来たい／きたい"]
+    ],
+    "note": "A escrita com kanji esconde a mudança de leitura; confira a forma em hiragana.",
     "section": "Verbo"
   }
 ]
