@@ -1211,7 +1211,12 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
   // O dicionário cita o verbo na 1ª pessoa (mitto): conjuga pelo infinitivo e guarda o lema.
   const inf = LA_1SG[low];
   if (inf && low !== 'sum' && (!posHint || posHint === 'verb') && (posHint === 'verb' || !LA_1SG_OU_NOME.test(low))) {
-    const v = analyzeLatinWord(inf, undefined, 'verb');
+    // jaceo e pareo (2ª) têm o infinitivo escrito igual ao de jacio e pario (3ª em -io);
+    // conjugam-se como taceo, trocado o tema.
+    const homografo = low === 'jaceo' ? 'jac' : low === 'pareo' ? 'par' : null;
+    const v: LatinAnalysis = homografo
+      ? JSON.parse(JSON.stringify({ ...analyzeLatinWord('tacere', undefined, 'verb'), gloss: undefined }).replace(/tac(?=[eiu])/g, homografo))
+      : analyzeLatinWord(inf, undefined, 'verb');
     if (v.tables.length && /verb/.test(v.kind)) {
       return {
         ...v,

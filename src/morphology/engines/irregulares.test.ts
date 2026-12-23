@@ -7,6 +7,9 @@ const CASOS: Record<string, Array<[string, string, string[]]>> = {
     ['prosum', 'prosum', ['prodest', 'profuit', 'prodesse']],
     ['fero', 'fero', ['tulerat', 'ferebantur', 'ferens']],
     ['memini', 'memini', ['memento', 'meminerunt']],
+    ['jaceo', 'jaceo', ['jacebat', 'jacuit', 'jacent']],
+    ['jacio', 'jacio', ['jecit', 'jaciunt']],
+    ['pareo', 'pareo', ['paret', 'paruit']],
     ['pario', 'pario', ['peperit', 'pareris']],
   ],
   ja: [
