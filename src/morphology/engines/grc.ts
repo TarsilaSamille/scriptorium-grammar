@@ -1128,8 +1128,8 @@ function nounTables(
   }
   if (bareLemma.endsWith('ος')) {
     const s = withoutAccent(lemma.slice(0, -2));
-    const artSg = ['ὁ ', 'τοῦ ', 'τῷ ', 'τόν ', ''];
-    const artPl = ['οἱ ', 'τῶν ', 'τοῖς ', 'τούς ', ''];
+    const artSg = ['ὁ ', 'τοῦ ', 'τῷ ', 'τὸν ', ''];
+    const artPl = ['οἱ ', 'τῶν ', 'τοῖς ', 'τοὺς ', ''];
     const sg = pa([`${s}ος`, `${s}ου`, `${s}ῳ`, `${s}ον`, `${s}ε`]);
     const pl = pa([`${s}οι`, `${s}ων`, `${s}οις`, `${s}ους`, `${s}οι`]);
     const tbl = nc(
