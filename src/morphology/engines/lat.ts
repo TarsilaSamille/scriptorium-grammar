@@ -30,6 +30,7 @@ import LA_VULG_SURFACE_JSON from '../../../tabelas/la/formas-lemas.json';
 import LA_VULG_PROPER_JSON from '../../../tabelas/la/nomes-proprios.json';
 import LA_VULG_INVARIANT_JSON from '../../../tabelas/la/invariaveis.json';
 import LA_PURE_US_NOUNS_JSON from '../../../tabelas/la/substantivos-us.json';
+import LA_4TH_DECL_JSON from '../../../tabelas/la/quarta-declinacao.json';
 import { detectProperNoun } from '../properNouns';
 import { lazyLemmaIndex, lemmaOfForm } from '../fullIndex';
 import {
@@ -548,6 +549,7 @@ function deponentTables(display: string, conj: ConjDep): MorphTable[] {
 // Genitivos conhecidos da 3ª declinação (tema = gen. sem -is).
 const LA_KNOWN_GEN: Record<string, string> = semProto(LA_KNOWN_GEN_JSON) as unknown as Record<string, string>;
 const LA_I_STEM = new Set<string>(LA_I_STEM_JSON);
+const LA_4TH_DECL = semProto(LA_4TH_DECL_JSON) as unknown as Record<string, { fem?: boolean; ubus?: boolean }>;
 const LA_PL_TANTUM_1 = new Set<string>(LA_PL_TANTUM_1_JSON);
 
 function nounDeclension(
@@ -596,6 +598,38 @@ function nounDeclension(
     };
   }
   // 2ª: -us (m), -um (n), -er/-ir (m)
+  // ERR-224: 4ª declinação (-us, gen. -ūs): spiritus, manus, fructus...
+  const quarta = Object.hasOwn(LA_4TH_DECL, low) ? LA_4TH_DECL[low] : undefined;
+  if (quarta && (!gen || /us$/i.test(gen))) {
+    const s = word.slice(0, -2);
+    if (low === 'domus') {
+      return {
+        label: '4ª decl. (f.) · mista',
+        tables: [
+          nc(
+            '4ª declinação · fem. (mista com a 2ª)',
+            [word, `${s}us`, `${s}ui/${s}o`, `${s}um`, `${s}o/${s}u`, word],
+            [`${s}us`, `${s}uum/${s}orum`, `${s}ibus`, `${s}os/${s}us`, `${s}ibus`, `${s}us`],
+            'Locativo domi (em casa); domum (para casa), domo (de casa).',
+          ),
+        ],
+        notes: [],
+      };
+    }
+    const dat = quarta.ubus ? `${s}ubus` : `${s}ibus`;
+    return {
+      label: `4ª decl. (${quarta.fem ? 'f.' : 'm.'})`,
+      tables: [
+        nc(
+          `4ª declinação · ${quarta.fem ? 'fem.' : 'masc.'}`,
+          [word, `${s}us`, `${s}ui`, `${s}um`, `${s}u`, word],
+          [`${s}us`, `${s}uum`, dat, `${s}us`, dat, `${s}us`],
+          'Genitivo singular e nominativo plural em -ūs (u longo).',
+        ),
+      ],
+      notes: [],
+    };
+  }
   if (low.endsWith('us') && !gen) {
     if (low === 'deus') {
       return {
@@ -1469,12 +1503,42 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
       gloss: LA_GLOSS.civitas,
     };
   }
+  // ERR-224: 3ª declinação em -tas flexionada (caritate, veritatem -> caritas, veritas).
+  const tat = !genOverride && LA_GLOSS[low] === undefined ? low.match(/^(.{2,})tat(e|em|is|i|es|um|ibus)$/) : null;
+  if (tat) {
+    const lema = `${clean.slice(0, tat[1].length)}tas`;
+    const { tables, notes } = nounDeclension(lema, `${clean.slice(0, tat[1].length)}tatis`);
+    return {
+      lemma: lema,
+      kind: 'noun',
+      stem: `${clean.slice(0, tat[1].length)}tat`,
+      tables,
+      notes: [`${clean} → ${lema} (3ª declinação).`, ...notes],
+      gloss: LA_GLOSS[lema.toLowerCase()],
+    };
+  }
+  // ERR-224: adjetivo de 1ª/2ª flexionado (bonum, bona, boni -> bonus).
+  const adjFlex =
+    posHint === 'adjective' && !low.endsWith('us') && !/(ia|ium|ibus|e|es|is)$/.test(low)
+      ? low.match(/^(.{2,}?)(orum|arum|um|ae|am|os|as|a|i|o)$/)
+      : null;
+  if (adjFlex && !(ADJ_IS_JSON as string[]).includes(`${adjFlex[1]}is`)) {
+    const lema = `${clean.slice(0, adjFlex[1].length)}us`;
+    return {
+      lemma: lema,
+      kind: 'adjective',
+      stem: clean.slice(0, adjFlex[1].length),
+      tables: adjectiveTables(lema),
+      notes: [`${clean} → ${lema} (adjetivo de 1ª e 2ª declinação: -us, -a, -um).`],
+      gloss: LA_GLOSS[lema.toLowerCase()],
+    };
+  }
   // Substantivo / adjetivo
   if (
     (LA_GLOSS[low] !== undefined ||
       /(a|us|um|er|ir|es|u|o|ex|ix|as|ns|rs|ps|bs|cs|x|men|tio|sio|tas)$/.test(low))
   ) {
-    const isPureNoun = LA_PURE_US_NOUNS.has(low) || posHint === 'noun';
+    const isPureNoun = LA_PURE_US_NOUNS.has(low) || Object.hasOwn(LA_4TH_DECL, low) || posHint === 'noun';
     const isPureAdj = low.endsWith('us') && posHint === 'adjective';
     if (isPureAdj) {
       const adj = adjectiveTables(clean);

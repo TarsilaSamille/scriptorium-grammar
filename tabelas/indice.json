@@ -3715,6 +3715,7 @@
       }
     }
   },
+  "la/quarta-declinacao": { "descricao": "Substantivos da 4ª declinação (-us, gen. -ūs)", "origem": "engines/lat.ts:LA_4TH_DECL", "tipo": { "mapa": { "campos": { "fem?": "booleano", "ubus?": "booleano" } } } },
   "la/regencia": {
     "descricao": "Verbo ou preposição -> regência",
     "origem": "government.ts:RAW_GOVERNMENT",
