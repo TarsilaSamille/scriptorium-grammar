@@ -429,7 +429,7 @@ export function analyzeJapaneseWord(input: string, opts?: { posHint?: string | n
           `${punt.kind === 'adverb' ? 'Advérbio' : punt.kind === 'particle' ? 'Partícula' : punt.kind === 'conjunction' ? 'Conjunção' : punt.kind === 'verb-godan' || punt.kind === 'verb-ichidan' || punt.kind === 'verb-irregular' ? 'Verbo' : punt.kind === 'adjective-i' ? 'Adjetivo-i' : 'Substantivo'} — ${word}`,
           ['forma', 'lema'],
           [[word, punt.lemma]],
-          'Análise direta do verbete curado (auditoria de gramática).',
+          undefined,
         ),
       ],
       notes: [`${word} → lema ${punt.lemma} (${punt.kind}); ${punt.gloss ?? ''}`],
