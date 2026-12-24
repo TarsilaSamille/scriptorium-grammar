@@ -803,7 +803,9 @@ export function analyzePortugueseWord(
   // evitando que substantivos como "verbo" ou "princípio" abram Adjetivo (*verba, *princípia).
   const adjProductive =
     /(oso|ivo|ável|ível|ico|ino|ano|ário|ório|ês|al|ar|el|il|ul|nte|dor|igno|egno)$/.test(word);
-  if (adjProductive && word.length > 3) {
+  // ERR-203: cônsul/procônsul são só substantivos (plural cônsules, nunca *cônsuis).
+  const soSubstantivo = /^(pro|vice-)?cônsul$/.test(word);
+  if (adjProductive && word.length > 3 && !soSubstantivo) {
     return {
       lemma: word,
       kind: 'noun',

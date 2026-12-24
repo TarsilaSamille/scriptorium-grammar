@@ -25,3 +25,7 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 - Verbos irregulares/forma imperativa/particípio (ERR-74/PT-SYS-03).
 - Pronomes/determinantes que caíam como verbos.
 - Substantivos terminados em -ar/-er/-ir que não são verbos (PT-SYS-08).
+
+## plurais
+
+- `procônsules`: ERR-203: plural de procônsul, como cônsul

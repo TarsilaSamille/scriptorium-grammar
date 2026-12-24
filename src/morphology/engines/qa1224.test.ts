@@ -23,4 +23,14 @@ describe('QA 24/12 — auditorias da gramática', () => {
     expect(b?.lemma).toBe('bonus');
     expect(b?.tables[0].caption).toContain('Adjetivo');
   });
+
+  it('ERR-203: cônsul e procônsul sem tabela de adjetivo (*cônsuis)', () => {
+    for (const w of ['cônsul', 'procônsul']) {
+      const c = cells('pt', w);
+      expect(c).toContain(w.replace('ul', 'ules'));
+      expect(c.some((x) => /cônsuis$/.test(x))).toBe(false);
+    }
+    expect(cells('pt', 'azul')).toContain('azuis');
+  });
 });
+
