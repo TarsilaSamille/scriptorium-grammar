@@ -43,5 +43,7 @@
   "светить": { "pt": "brilhar; iluminar", "en": "to shine; to give light" },
   "светит": { "pt": "brilha; ilumina", "en": "shines; gives light" },
   "светил": { "pt": "brilhava; iluminava", "en": "shone; gave light" },
-  "словах": { "pt": "palavras (locativo de слово)", "en": "words (locative of слово)" }
+  "словах": { "pt": "palavras (locativo de слово)", "en": "words (locative of слово)" },
+  "сотворить": { "pt": "criar; fazer", "en": "to create; to make" },
+  "блаженный": { "pt": "bem-aventurado; feliz", "en": "blessed" }
 }

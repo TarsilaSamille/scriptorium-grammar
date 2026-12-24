@@ -413,8 +413,30 @@ function adjectiveTables(word: string): MorphTable[] {
       'Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.',
       SEC_ADJ,
     ),
+    ...shortAdjectiveTable(word),
   ];
 }
+
+// ERR-250 (reteste 24/12): ao abrir o lema (блаженный) a tela perdia a linha
+// das formas curtas, e "блаженны" ficava sem destaque. A linha vem junto com
+// a declinação sempre que o adjetivo é da lista curada ou termina em -нный.
+function shortAdjectiveTable(word: string): MorphTable[] {
+  const low = word.toLowerCase();
+  if (!/(ый|ий|ой)$/.test(low)) return [];
+  if (!RU_SHORT_ADJ_LIST.has(low) && !/нный$/.test(low)) return [];
+  const st = word.slice(0, -2);
+  const masc = /нн$/.test(st) ? st.slice(0, -1) : /[бвгдзклмпрстфхцчшщ]н$/.test(st) ? `${st.slice(0, -1)}ен` : st;
+  return [
+    table(
+      `Adjetivo (forma curta) — ${word}`,
+      ['forma', 'masc.', 'fem.', 'neutro', 'plural'],
+      [['curta', masc, `${st}а`, /[жчшщц]$/.test(st) ? `${st}е` : `${st}о`, /[жчшщгкх]$/.test(st) || /ий$/.test(low) ? `${st}и` : `${st}ы`]],
+      'Forma curta: só predicativa (Блаженны нищие = bem-aventurados os pobres).',
+      SEC_ADJ,
+    ),
+  ];
+}
+const RU_SHORT_ADJ_LIST = new Set<string>(RU_SHORT_ADJ_JSON);
 
 // ERR-121/131/139: substantivos de declinação irregular.
 const RU_IRREG_NOUNS: Record<string, { sg: string[]; pl: string[]; note: string; gloss?: string }> = semProto(RU_IRREG_NOUNS_JSON) as unknown as Record<string, { sg: string[]; pl: string[]; note: string; gloss?: string }>;
@@ -518,16 +540,7 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
       kind: 'adjective',
       stem: shortAdj[1],
       conj: '—',
-      tables: [
-        table(
-          `Adjetivo (forma curta) — ${lemma}`,
-          ['forma', 'masc.', 'fem.', 'neutro', 'plural'],
-          [['curta', shortAdj[1].replace(/нн$/, 'н'), `${shortAdj[1]}а`, `${shortAdj[1]}о`, `${shortAdj[1]}ы`]],
-          'Forma curta: só predicativa (Блаженны нищие = bem-aventurados os pobres).',
-          SEC_ADJ,
-        ),
-        ...adjectiveTables(lemma),
-      ],
+      tables: adjectiveTables(lemma),
       notes: [`Forma curta de ${lemma}.`],
     };
   }
@@ -764,9 +777,12 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
       const stem = pastVerbMatch[1];
       // Tentar infinitivos em -ать, -ить, -еть, -уть, -оть, -ыть, -ять, -ти, -чь, -сти
       // Evitar duplicação de vogal temática (ex.: нача + ать → *начаать)
-      for (const ending of ['ать', 'ить', 'еть', 'уть', 'оть', 'ыть', 'ять', 'ти', 'чь', 'сти']) {
-        const thematicVowel = ending[0]; // 'а', 'и', 'е', 'у', 'о', 'ы', 'я'
-        const infinitive = stem.endsWith(thematicVowel) ? stem + 'ть' : stem + ending;
+      // ERR-250 (reteste 24/12): сотвори-л ia para *сотвориать (a 1ª tentativa
+      // colava -ать no tema que já termina em vogal). Tema em vogal → só -ть.
+      const endsInVowel = /[аеиоуыя]$/.test(stem);
+      const endings = endsInVowel ? ['ть'] : ['ать', 'ить', 'еть', 'уть', 'оть', 'ыть', 'ять', 'ти', 'чь', 'сти'];
+      for (const ending of endings) {
+        const infinitive = stem + ending;
         const base = analyzeRussianWord(infinitive);
         if (base && (base.kind === 'verb' || base.kind === 'verb-irregular')) {
           return {

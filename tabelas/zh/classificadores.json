@@ -1,0 +1,11 @@
+{
+  "個": { "pinyin": "gè (ge)", "uso": "classificador geral: pessoas e coisas", "exemplo": "一個人 yí ge rén — uma pessoa" },
+  "个": { "pinyin": "gè (ge)", "uso": "classificador geral: pessoas e coisas", "exemplo": "一个人 yí ge rén — uma pessoa" },
+  "位": { "pinyin": "wèi", "uso": "pessoas (respeitoso)", "exemplo": "一位先知 yí wèi xiānzhī — um profeta" },
+  "隻": { "pinyin": "zhī", "uso": "animais; um de um par", "exemplo": "一隻羊 yì zhī yáng — uma ovelha" },
+  "條": { "pinyin": "tiáo", "uso": "coisas longas (rio, caminho, peixe)", "exemplo": "一條路 yì tiáo lù — um caminho" },
+  "本": { "pinyin": "běn", "uso": "livros", "exemplo": "一本書 yì běn shū — um livro" },
+  "件": { "pinyin": "jiàn", "uso": "assuntos, roupas", "exemplo": "一件事 yí jiàn shì — uma coisa" },
+  "座": { "pinyin": "zuò", "uso": "montes, cidades, construções", "exemplo": "一座城 yí zuò chéng — uma cidade" },
+  "棵": { "pinyin": "kē", "uso": "árvores, plantas", "exemplo": "一棵樹 yì kē shù — uma árvore" }
+}

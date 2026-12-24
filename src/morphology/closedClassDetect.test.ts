@@ -7,6 +7,9 @@ import {
 } from './closedClassDetect';
 import { closedTables } from './classTables';
 
+const SIMP_TRAD: Record<string, string> = { 万:'萬',与:'與',两:'兩',个:'個',为:'為',么:'麼',亿:'億',仅:'僅',从:'從',们:'們',儿:'兒',关:'關',况:'況',几:'幾',则:'則',别:'別',后:'後',国:'國',对:'對',尽:'盡',师:'師',并:'並',当:'當',据:'據',数:'數',无:'無',时:'時',样:'樣',气:'氣',没:'沒',着:'著',称:'稱',见:'見',论:'論',词:'詞',语:'語',谁:'誰',还:'還',这:'這',连:'連',钉:'釘',问:'問',虽:'雖',里:'裡',于:'於',给:'給',让:'讓',过:'過',吗:'嗎' };
+const paraTradicional = (s: string): string => Array.from(s.replace('尽管', '儘管'), (c) => SIMP_TRAD[c] ?? c).join('');
+
 /**
  * Os membros de zh, classe por classe — a mesma lista que closedClassDetect.ts
  * usa. Serve de espelho: se uma palavra entrar no fonte e não entrar aqui, o
@@ -301,7 +304,9 @@ describe('detecção de classe fechada', () => {
         .join(' ');
       for (const forma of MEMBROS_ZH[klass]) {
         expect(closedClassOf('zh', forma), forma).toBe(klass);
-        expect(texto, `${forma} não aparece na tabela de ${klass}`).toContain(forma);
+        // ERR-254 (reteste 24/12): as tabelas são em chinês tradicional (o da
+        // CUV); a forma simplificada da lista vale pela tradicional.
+        expect(texto, `${forma} não aparece na tabela de ${klass}`).toContain(paraTradicional(forma));
       }
     }
     for (const klass of [

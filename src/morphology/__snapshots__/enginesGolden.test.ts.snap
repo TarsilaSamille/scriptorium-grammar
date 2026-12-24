@@ -126761,15 +126761,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "gloss": null,
     "kindId": "verb",
     "kindLabel": "Verbo (conjugação)",
-    "lemma": "светиать",
+    "lemma": "светить",
     "notes": [
-      "Forma do passado (светила) de светиать.",
-      "1ª conjugação (-ешь, -ут/-ют).",
+      "Forma do passado (светила) de светить.",
+      "2ª conjugação (-ишь, -ат/-ят).",
       "Imperfectivo: presente + futuro composto (буду читать) + passado.",
     ],
     "tables": [
       {
-        "caption": "Presente — светиать",
+        "caption": "Presente — светить",
         "head": [
           "",
           "1ª sg",
@@ -126783,19 +126783,19 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "forma",
-            "светиаю",
-            "светиаешь",
-            "светиает",
-            "светиаем",
-            "светиаете",
-            "светиают",
+            "свечу",
+            "светишь",
+            "светит",
+            "светим",
+            "светите",
+            "светят",
           ],
         ],
         "section": "Verbo",
         "wordClass": "verb",
       },
       {
-        "caption": "Passado — светиать",
+        "caption": "Passado — светить",
         "head": [
           "",
           "masc.",
@@ -126807,17 +126807,17 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "forma",
-            "светиал",
-            "светиала",
-            "светиало",
-            "светиали",
+            "светил",
+            "светила",
+            "светило",
+            "светили",
           ],
         ],
         "section": "Verbo",
         "wordClass": "verb",
       },
       {
-        "caption": "Imperativo · infinitivo — светиать",
+        "caption": "Imperativo · infinitivo — светить",
         "head": [
           "categoria",
           "forma",
@@ -126826,22 +126826,22 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "светиай / светиайте",
+            "свети / светите",
           ],
           [
             "infinitivo",
-            "светиать",
+            "светить",
           ],
           [
             "gerúndio",
-            "светиая",
+            "светя",
           ],
         ],
         "section": "Verbo",
         "wordClass": "verb",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%D1%81%D0%B2%D0%B5%D1%82%D0%B8%D0%B0%D1%82%D1%8C#Russian",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%D1%81%D0%B2%D0%B5%D1%82%D0%B8%D1%82%D1%8C#Russian",
   },
   "светит": {
     "action": null,

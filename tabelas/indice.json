@@ -4577,6 +4577,11 @@
       }
     }
   },
+  "zh/classificadores": {
+    "descricao": "Classificadores (量詞): leitura, uso e exemplo",
+    "origem": "engines/zho.ts:ZH_CLASSIFIERS",
+    "tipo": { "mapa": { "campos": { "pinyin": "texto", "uso": "texto", "exemplo": "texto" } } }
+  },
   "zh/exemplos": {
     "descricao": "Lema de exemplo de cada classe aberta",
     "origem": "classTables/index.ts:OPEN_EXAMPLES",

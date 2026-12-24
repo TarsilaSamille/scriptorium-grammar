@@ -3168,7 +3168,7 @@ const ESPERADO_ID: Record<string, unknown[]> = {
 const ESPERADO_ZH: Record<string, unknown[]> = {
   article: [
     {
-      "caption": "没有冠词 (não há artigo)",
+      "caption": "沒有冠詞 (não há artigo)",
       "head": [
         "Tipo",
         "Nota"
@@ -3188,7 +3188,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
   ],
   pronoun: [
     {
-      "caption": "人称代词 (pronomes pessoais)",
+      "caption": "人稱代詞 (pronomes pessoais)",
       "head": [
         "Pessoa",
         "Singular",
@@ -3198,12 +3198,12 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
         [
           "1ª",
           "我 wǒ",
-          "我们 / 我們 wǒmen"
+          "我們 wǒmen"
         ],
         [
           "2ª",
           "你 nǐ",
-          "你们 / 你們 nǐmen"
+          "你們 nǐmen"
         ],
         [
           "2ª (polido)",
@@ -3213,12 +3213,12 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
         [
           "2ª (incl.)",
           "咱 zán",
-          "咱们 / 咱們 zánmen"
+          "咱們 zánmen"
         ],
         [
           "3ª",
           "他 tā / 她 tā / 它 tā",
-          "他们 / 他們 tāmen / 她们 / 它们"
+          "他們 tāmen / 她們 / 它們"
         ],
         [
           "Reflexivo",
@@ -3227,14 +3227,14 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
         ],
         [
           "Indefinido (outro)",
-          "别人 / 別人 biéren / 凡事 fánshì",
+          "別人 biéren / 凡事 fánshì",
           "大家 dàjiā"
         ]
       ],
-      "note": "O plural não é uma palavra nova: é o pronome + a partícula 们/們. Os três pronomes de 3ª pessoa (tā: 他, 她, 它) têm o mesmo som na fala, mas grafias diferentes na escrita."
+      "note": "O plural não é uma palavra nova: é o pronome + a partícula 們. Os três pronomes de 3ª pessoa (tā: 他, 她, 它) têm o mesmo som na fala, mas grafias diferentes na escrita."
     },
     {
-      "caption": "指示代词与疑问代词 (demonstrativos e interrogativos)",
+      "caption": "指示代詞與疑問代詞 (demonstrativos e interrogativos)",
       "head": [
         "Tipo",
         "Perto",
@@ -3243,38 +3243,38 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
       "rows": [
         [
           "Demonstrativo (pronome)",
-          "这 zhè / 这里 zhèlǐ",
-          "那 nà / 那里 nàlǐ"
+          "這 zhè / 這裡 zhèlǐ",
+          "那 nà / 那裡 nàlǐ"
         ],
         [
           "Demonstrativo (plural)",
-          "这些 zhèxiē",
+          "這些 zhèxiē",
           "那些 nàxiē"
         ],
         [
           "Interrogativo (pessoa)",
-          "谁 shuí",
-          "谁 shuí"
+          "誰 shuí",
+          "誰 shuí"
         ],
         [
           "Interrogativo (coisa)",
-          "什么 shénme",
-          "什么 shénme"
+          "什麼 shénme",
+          "什麼 shénme"
         ],
         [
           "Interrogativo (lugar)",
-          "哪里 / 哪儿 nǎlǐ",
-          "哪里 / 哪儿 nǎlǐ"
+          "哪裡 / 哪兒 nǎlǐ",
+          "哪裡 / 哪兒 nǎlǐ"
         ],
         [
           "Interrogativo (modo)",
-          "怎么 / 怎样 zěnme",
-          "怎么 / 怎样 zěnme"
+          "怎麼 / 怎樣 zěnme",
+          "怎麼 / 怎樣 zěnme"
         ],
         [
           "Interrogativo (quantidade)",
-          "几 jǐ / 多少 duōshao",
-          "几 jǐ / 多少 duōshao"
+          "幾 jǐ / 多少 duōshao",
+          "幾 jǐ / 多少 duōshao"
         ]
       ],
       "note": "O Mandarin não inverte a ordem para perguntar: 疑問代詞 fica no mesmo lugar do termo que substitui, e a interrogação é marcada por 嗎, 呢 ou pelo tom."
@@ -3295,7 +3295,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
           "在耶路撒冷 em Jerusalém"
         ],
         [
-          "從 / 从 cóng",
+          "從 cóng",
           "de, a partir de",
           "從…到… de…até"
         ],
@@ -3305,7 +3305,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
           "到城門 até o portão"
         ],
         [
-          "對 / 对 duì",
+          "對 duì",
           "para, em relação a",
           "對神 para com Deus"
         ],
@@ -3335,7 +3335,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
           "按律法 conforme a lei"
         ],
         [
-          "依 yī / 據 (据) jù",
+          "依 yī / 據 jù",
           "conforme, segundo",
           "據聖經 segundo a Escritura"
         ],
@@ -3355,12 +3355,12 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
           "朝他 toque — em direção a ele"
         ],
         [
-          "為 / 为 wèi",
+          "為 wèi",
           "por, em prol de",
           "為他捨己 — por ele"
         ],
         [
-          "關於 (关于) guānyú / 對於 (对于) duìyú",
+          "關於 guānyú / 對於 duìyú",
           "acerca de, a respeito de",
           "關於律法 acerca da lei"
         ]
@@ -3370,7 +3370,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
   ],
   conjunction: [
     {
-      "caption": "连词 (conjunções)",
+      "caption": "連詞 (conjunções)",
       "head": [
         "Conjunção",
         "Função",
@@ -3378,7 +3378,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
       ],
       "rows": [
         [
-          "和 hé / 与 yǔ",
+          "和 hé / 與 yǔ",
           "e",
           "—"
         ],
@@ -3388,7 +3388,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
           "—"
         ],
         [
-          "还是 háishi",
+          "還是 háishi",
           "ou (na dúvida)",
           "—"
         ],
@@ -3398,22 +3398,22 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
           "—"
         ],
         [
-          "而 ér / 而且 érqiě / 并且 bìngqiě",
+          "而 ér / 而且 érqiě / 並且 bìngqiě",
           "e (adição), também",
           "—"
         ],
         [
-          "因为 yīnwèi",
+          "因為 yīnwèi",
           "porque",
           "…所以 suǒyǐ"
         ],
         [
-          "由于 yóuyú",
+          "由於 yóuyú",
           "por causa de",
           "—"
         ],
         [
-          "所以 suǒyǐ / 因此 yīncǐ / 那么 nàme",
+          "所以 suǒyǐ / 因此 yīncǐ / 那麼 nàme",
           "portanto, então",
           "—"
         ],
@@ -3423,7 +3423,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
           "—"
         ],
         [
-          "虽然 / 雖然 suīrán / 尽管 / 儘管 jǐnguǎn",
+          "雖然 suīrán / 儘管 jǐnguǎn",
           "embora",
           "…但是 dànshì"
         ],
@@ -3443,7 +3443,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
           "—"
         ],
         [
-          "无论 wúlùn / 不管 bùguǎn",
+          "無論 wúlùn / 不管 bùguǎn",
           "seja qual for",
           "都 dōu"
         ],
@@ -3453,32 +3453,32 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
           "—"
         ],
         [
-          "为了 wèile / 以便 yǐbiàn / 以免 yǐmiǎn",
+          "為了 wèile / 以便 yǐbiàn / 以免 yǐmiǎn",
           "para que, a fim de que, para que não",
           "—"
         ],
         [
-          "不仅 bùjǐn / 不但 bùdàn",
+          "不僅 bùjǐn / 不但 bùdàn",
           "não só, mas também",
-          "还 hái"
+          "還 hái"
         ],
         [
-          "与其 yǔqí",
+          "與其 yǔqí",
           "em vez de (comparando opções)",
           "不如 bùrú"
         ],
         [
-          "然后 ránhòu",
+          "然後 ránhòu",
           "depois, em seguida",
           "—"
         ],
         [
-          "不然 bùrán / 否则 fǒuzé",
+          "不然 bùrán / 否則 fǒuzé",
           "caso contrário",
           "—"
         ],
         [
-          "况且 kuàngqiě",
+          "況且 kuàngqiě",
           "aliás, e ainda mais",
           "—"
         ],
@@ -3491,7 +3491,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
       "note": "As conjunções do Mandarin são quase todas DOIS itens: porque…portanto, embora…mas, se…então. A segunda metade (而且, 但是, 所以, 就) às vezes fica de fora, e é a omissão que dá a leveza da escrita."
     },
     {
-      "caption": "当 dāng: verbo ou conjunção?",
+      "caption": "當 dāng: verbo ou conjunção?",
       "head": [
         "Leitura",
         "Exemplo",
@@ -3500,21 +3500,21 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
       "rows": [
         [
           "Verbo",
-          "当老师 (dāng lǎoshī)",
+          "當老師 (dāng lǎoshī)",
           "ser, ocupar o cargo de"
         ],
         [
           "Preposição/locução",
-          "当…的时候",
+          "當…的時候",
           "quando, no momento em que"
         ]
       ],
-      "note": "当 sozinho é verbo (\"ocupar, servir de\"). Só vira conjunção dentro da locução 当…的时候; por isso ele não entra na lista de membros da classe conjunção."
+      "note": "當 sozinho é verbo (\"ocupar, servir de\"). Só vira conjunção dentro da locução 當…的時候; por isso ele não entra na lista de membros da classe conjunção."
     }
   ],
   numeral: [
     {
-      "caption": "数词 (numerais)",
+      "caption": "數詞 (numerais)",
       "head": [
         "Número",
         "Cardinal",
@@ -3533,7 +3533,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
         ],
         [
           "2",
-          "二 èr / 两 liǎng",
+          "二 èr / 兩 liǎng",
           "第二 dì-èr"
         ],
         [
@@ -3588,19 +3588,19 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
         ],
         [
           "10.000",
-          "万 wàn",
-          "第一万"
+          "萬 wàn",
+          "第一萬"
         ],
         [
           "100.000.000",
-          "亿 yì",
-          "第一亿"
+          "億 yì",
+          "第一億"
         ]
       ],
       "note": "Sistema decimal posicional: um é o mesmo em 1 (一), 10 (十一) e 1000 (一千). O ordinal é sempre 第 + cardinal — não há palavra nova para ordinal."
     },
     {
-      "caption": "两 liǎng: o \"dois\" do classifier",
+      "caption": "兩 liǎng: o \"dois\" do classifier",
       "head": [
         "Forma",
         "Quando",
@@ -3608,9 +3608,9 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
       ],
       "rows": [
         [
-          "两 liǎng",
+          "兩 liǎng",
           "diante de um classifier",
-          "两个人 duas pessoas"
+          "兩個人 duas pessoas"
         ],
         [
           "二 èr",
@@ -3618,7 +3618,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
           "二月 fevereiro, 二分之一 metade"
         ]
       ],
-      "note": "A forma 两 não flexiona. O numeral 二 é que muda de pronúncia: èr no isolamento, ér antes de um classifier."
+      "note": "A forma 兩 não flexiona. O numeral 二 é que muda de pronúncia: èr no isolamento, ér antes de um classifier."
     }
   ],
   particle: [
@@ -3651,9 +3651,9 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
           "吃了 comeu"
         ],
         [
-          "着 zhe",
+          "著 zhe",
           "aspecto durativo / progressivo",
-          "看着…看着 de longe em longe — enquanto se olha"
+          "看著…看著 de longe em longe — enquanto se olha"
         ],
         [
           "過 guò",
@@ -3664,7 +3664,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
       "note": "O verbo mandarim não flexiona: o ASPECTO é inteiro feito de partícula. 著, 過 e 得 não são preposições nem advérbios — não têm forma própria."
     },
     {
-      "caption": "语气助词 (partículas de atitude)",
+      "caption": "語氣助詞 (partículas de atitude)",
       "head": [
         "Partícula",
         "Atitude",
@@ -3694,13 +3694,13 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
         [
           "嘛 ma",
           "certeza do que se sabe",
-          "他是老师嘛 — ele é professor, claro"
+          "他是老師嘛 — ele é professor, claro"
         ]
       ],
       "note": "A pergunta do Mandarin não inverte nada: mantém a ordem da afirmação e acrescenta a partícula no fim (é a lição 21)."
     },
     {
-      "caption": "其他助词 (outras partículas)",
+      "caption": "其他助詞 (outras partículas)",
       "head": [
         "Partícula",
         "Função",
@@ -3708,19 +3708,19 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
       ],
       "rows": [
         [
-          "们 men",
+          "們 men",
           "plural (só em pronomes)",
-          "我们 nós"
+          "我們 nós"
         ],
         [
           "所 suǒ",
           "nominalizador",
-          "所见 o que se vê"
+          "所見 o que se vê"
         ],
         [
           "之 zhī",
           "posse literária, objeto (clássico)",
-          "神之国 o reino de Deus"
+          "神之國 o reino de Deus"
         ],
         [
           "把 bǎ",
@@ -3730,7 +3730,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
         [
           "被 bèi",
           "marcador: passivo",
-          "被钉十字架 foi crucificado"
+          "被釘十字架 foi crucificado"
         ]
       ],
       "note": "把 e 被 são MARCADORES, não preposições: não indicam relação de sentido por si, só deslocam o objeto (把) ou marcam o paciente (被). Por isso vivem aqui."

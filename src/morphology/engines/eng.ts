@@ -239,6 +239,18 @@ const ADJECTIVES = new Set<string>(ADJECTIVES_JSON);
 
 const IRREG_PLURAL_TO_SINGULAR: Record<string, string> = semProto(IRREG_PLURAL_TO_SINGULAR_JSON) as unknown as Record<string, string>;
 
+// Plurais arcaicos da KJV ao lado do plural moderno.
+const EN_ARCHAIC_PLURAL: Record<string, string> = { brother: 'brethren', cow: 'kine' };
+
+// ERR-255 (reteste 24/12): formas de 2ª sg da KJV (thou shalt, thou wilt…).
+const EN_MODAL_THOU: Record<string, [string, string]> = {
+  shall: ['shalt', 'shouldest / shouldst'],
+  will: ['wilt', 'wouldest / wouldst'],
+  can: ['canst', 'couldest / couldst'],
+  may: ['mayest / mayst', 'mightest / mightst'],
+  must: ['must', '—'],
+};
+
 function modalTables(word: string): MorphTable[] {
   const past =
     word === 'may'
@@ -257,6 +269,12 @@ function modalTables(word: string): MorphTable[] {
       [
         ['presente', word],
         ['passado', past],
+        ...(EN_MODAL_THOU[word] && EN_MODAL_THOU[word][0] !== word
+          ? [
+              ['presente 2ª sg (thou, KJV)', EN_MODAL_THOU[word][0]],
+              ['passado 2ª sg (thou, KJV)', EN_MODAL_THOU[word][1]],
+            ]
+          : []),
         ['infinitivo', '— (modal defectivo: sem infinitivo próprio)'],
         ['negação', `${word} not`],
       ],
@@ -545,15 +563,13 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[] } {
   ) {
     plural = word.replace(/fe?$/, 'ves');
   }
+  const numberTable = nounNumberTable({ word, plural, note: undefined, section: SEC_NOUN });
+  // ERR-255 (reteste 24/12): a KJV usa o plural arcaico "brethren" (~560×);
+  // sem a linha, a forma ficava sem destaque e fora da contagem de brother.
+  const archaicPl = EN_ARCHAIC_PLURAL[low];
+  if (archaicPl) numberTable.rows.push(['plural (arcaico, KJV)', archaicPl]);
   return {
-    tables: [
-      nounNumberTable({
-        word,
-        plural,
-        note: undefined,
-        section: SEC_NOUN,
-      }),
-    ],
+    tables: [numberTable],
     notes: ['Plural: +s; -s/-x/-ch/-sh + -es; consoante+y → -ies; f→-ves (knife→knives).'],
   };
 }

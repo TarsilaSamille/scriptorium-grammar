@@ -965,10 +965,10 @@
         "input": "كبير",
         "expected": {
           "lemma": "كبير",
-          "kindLabel": "Substantivo",
+          "kindLabel": "Adjetivo",
           "tablesCount": 2,
           "notesCount": 2,
-          "extra": ""
+          "extra": "raiz: كبر"
         },
         "mobileDiff": {
           "lemma": "كبير",

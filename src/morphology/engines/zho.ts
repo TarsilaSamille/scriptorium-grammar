@@ -10,7 +10,9 @@ import ZH_READING_JSON from '../../../tabelas/zh/leituras.json';
 import ZH_GLoss_JSON from '../../../tabelas/zh/glosas-motor.json';
 import CHINESE_KIND_LABEL_JSON from '../../../tabelas/zh/rotulos.json';
 import ZH_PROPER_JSON from '../../../tabelas/zh/nomes-proprios.json';
+import ZH_CLASSIFIERS_JSON from '../../../tabelas/zh/classificadores.json';
 import { pinyin } from 'pinyin-pro';
+const ZH_CLASSIFIERS = semProto(ZH_CLASSIFIERS_JSON);
 import { table, type MorphTable } from '../morph-common';
 import type { WordClassId } from '../wordClasses';
 import { wiktionaryUrl } from '../wiktionaryUrl';
@@ -128,11 +130,29 @@ export function analyzeChineseWord(
     'Toque num caractere para ver o dicionário (definição por forma).',
     'Caracteres',
   );
+  // ERR-254 (reteste 24/12): 個 é classificador (量詞), não partícula; a
+  // tela mostrava as três tabelas de partículas sem 個 nelas.
+  const clf = (ZH_CLASSIFIERS as Record<string, { pinyin: string; uso: string; exemplo: string } | undefined>)[word];
+  const clfTables = clf
+    ? [
+        table(
+          `量詞 (classificador) — ${word}`,
+          ['campo', 'valor'],
+          [
+            ['leitura', clf.pinyin],
+            ['uso', clf.uso],
+            ['exemplo', clf.exemplo],
+          ],
+          'Entre o número (ou 這/那) e o substantivo vai um classificador: 一個人, 這本書. Não é partícula nem tem flexão.',
+          'Classificador',
+        ),
+      ]
+    : [];
   return {
     lemma: word,
     kind: 'word',
     ...(resolvedWc ? { wordClass: resolvedWc } : {}),
-    tables: [resolvedWc ? { ...charTable, wordClass: resolvedWc } : charTable],
+    tables: [...clfTables, resolvedWc ? { ...charTable, wordClass: resolvedWc } : charTable],
     gloss: ZH_GLoss[word],
     notes: [
       `Leitura: ${ZH_READING[word] ?? han.map(reading).join(' ')}.`,

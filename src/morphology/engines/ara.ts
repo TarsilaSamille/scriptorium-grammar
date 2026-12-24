@@ -1409,6 +1409,54 @@ function verboDaForma(bare: string): string | null {
   return achados?.size === 1 ? [...achados][0] : null;
 }
 
+const FA3IL_ADJ_LEX = new Set<string>(ADJECTIVE_LEX_JSON);
+/**
+ * Adjetivo no padrão فَعِيل (رَحِيم → raiz ر-ح-م). Sem `lexOnly`, qualquer
+ * C1C2يC3 sem vogal contrária ao padrão; com `lexOnly` (a tela pediu
+ * "substantivo"), só os da lista de adjetivos.
+ */
+function fa3ilAdjective(word: string, letters: string, lexOnly: boolean): ArabicAnalysis | null {
+  if (
+    letters.length !== 4 ||
+    letters[2] !== 'ي' ||
+    /^[اأإآميت]/.test(letters) ||
+    word.includes('ة') ||
+    (/[َُِ]/.test(word) && !/^.[َ]?.ِ?ي/.test(word.replace(/[ًٌٍّْ]/g, '')))
+  )
+    return null;
+  const isAdj = FA3IL_ADJ_LEX.has(letters);
+  if (lexOnly && !isAdj) return null;
+  const n = nounTables(word, letters);
+  const derivedRoot = `${letters[0]}${letters[1]}${letters[3]}`;
+  if (!isAdj) {
+    // سَبِيل, طَرِيق, حَدِيد: mesmo molde, mas substantivo.
+    return {
+      lemma: word,
+      kind: 'noun',
+      stem: word,
+      root: derivedRoot,
+      tables: n.tables,
+      notes: [`Substantivo no padrão فَعِيل (raiz ${derivedRoot.split('').join('-')}).`, ...n.notes],
+    };
+  }
+  return {
+    lemma: word,
+    kind: 'adjective',
+    stem: word,
+    root: derivedRoot,
+    tables: n.tables.map((t) => ({
+      ...t,
+      caption: t.caption.replace(/^Substantivo/, 'Adjetivo'),
+      section: 'Adjetivo',
+      wordClass: 'adjective' as const,
+    })),
+    notes: [
+      `Adjetivo no padrão فَعِيل (raiz ${derivedRoot.split('').join('-')}): qualidade permanente; declina como substantivo.`,
+      ...n.notes,
+    ],
+  };
+}
+
 export function analyzeArabicWord(
   input: string,
   opts?: { posHint?: string | null; afterArticle?: boolean; /** `input` é o lema do dicionário: não tem proclítico colado. */ verbete?: boolean },
@@ -1765,6 +1813,8 @@ export function analyzeArabicWord(
     }
   }
   if ((hint === 'noun' || hint === 'adjective') && Array.from(letters).length >= 3) {
+    const fa = fa3ilAdjective(word, letters, hint === 'noun');
+    if (fa) return fa;
     const bareFa3il = letters.replace(/ّ/g, '');
     const NOMINAL_FA3IL_HINT = new Set(['راعي', 'قاضي', 'صانع', 'عابد', 'كاتب', 'خالق']);
     if (hint === 'noun' && NOMINAL_FA3IL_HINT.has(bareFa3il)) {
@@ -2106,6 +2156,13 @@ export function analyzeArabicWord(
         ...n.notes,
       ],
     };
+  }
+  // ERR-257 (reteste 24/12): o padrão فَعِيل (رَحِيم, حَكِيم, عَظِيم) é
+  // adjetivo/substantivo de raiz C1 C2 C3; o motor cortava o م final como
+  // sufixo e inventava o verbo *رحي.
+  {
+    const fa = fa3ilAdjective(word, letters, false);
+    if (fa) return fa;
   }
   // Adjetivos em padrões consonantais (خُضْرٍ "verdes") caíam no fallback
   // verbal por terem 3 consoantes e nenhuma ة.
