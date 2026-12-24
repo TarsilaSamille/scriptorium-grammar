@@ -14,6 +14,7 @@ import KO_PUNCTUAL_JSON from '../../../tabelas/ko/palavras-fixas.json';
 import KO_LEXICON_JSON from '../../../tabelas/ko/palavras-indivisiveis.json';
 import KO_SURFACE_FORMS_JSON from '../../../tabelas/ko/formas-da-palavra.json';
 import KO_ADJ_JSON from '../../../tabelas/ko/adjetivos.json';
+import KO_COPULA_JSON from '../../../tabelas/ko/copula-honorifica.json';
 import KO_VERBS_WITH_PARADIGM_JSON from '../../../tabelas/ko/verbos-com-paradigma.json';
 import KOREAN_KIND_LABEL_JSON from '../../../tabelas/ko/rotulos.json';
 import DESINENCIAS_JSON from '../../../tabelas/ko/desinencias.json';
@@ -199,6 +200,58 @@ function existencialAnalysis(word: string, lemma: '있다' | '없다'): KoreanAn
   };
 }
 
+const KO_COPULA_NOUNS = new Set<string>(KO_COPULA_JSON);
+const KO_COPULA_ENDINGS: Record<string, string> = {
+  시니라: 'declarativo bíblico (“é”)',
+  시니이다: 'declarativo solene (“és/é”)',
+  시니: 'conectivo (“é …, e/pois”)',
+  시라: 'declarativo bíblico (“é”)',
+  시요: 'enumerativo (“é …, e”)',
+  시로다: 'exclamativo (“é mesmo …!”)',
+  시도다: 'exclamativo (“é mesmo …!”)',
+  시로소이다: 'declarativo solene (“é”)',
+};
+
+/**
+ * ERR-245 (reteste 24/12): 목자시니 é o substantivo 목자 + cópula honorífica
+ * -시니 (이다 com -시-). O fatiamento verbal inventava o verbo *목자다.
+ */
+function copulaHonorifica(word: string): KoreanAnalysis | null {
+  for (const [fim, papel] of Object.entries(KO_COPULA_ENDINGS)) {
+    if (!word.endsWith(fim)) continue;
+    let nome = word.slice(0, -fim.length);
+    let comI = false;
+    if (nome.endsWith('이') && KO_COPULA_NOUNS.has(nome.slice(0, -1))) {
+      nome = nome.slice(0, -1);
+      comI = true;
+    }
+    if (!KO_COPULA_NOUNS.has(nome)) continue;
+    const cop = `${comI ? '이' : ''}${fim}`;
+    return {
+      lemma: nome,
+      kind: 'noun',
+      tables: [
+        table(
+          `Substantivo + cópula — ${word}`,
+          ['parte', 'forma', 'papel'],
+          [
+            ['substantivo', nome, 'não flexiona'],
+            ['cópula honorífica', cop, `이다 + -시- (honorífico) · ${papel}`],
+            ['forma no texto', word, ''],
+          ],
+          'A cópula 이다 (“ser”) cola no substantivo; depois de vogal o 이 cai (목자시니), depois de consoante fica (반석이시라).',
+          'noun',
+        ),
+      ],
+      notes: [
+        `Decomposição: ${nome} + ${cop} (cópula honorífica ${papel}).`,
+        'O coreano não flexiona o substantivo: “ser” vem da cópula 이다 colada a ele.',
+      ],
+    };
+  }
+  return null;
+}
+
 export function analyzeKoreanWord(input: string, opts?: { posHint?: string | null }): KoreanAnalysis | null {
   const word = (input || '').trim();
   if (!word) return null;
@@ -235,6 +288,9 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
   if (!hangul.length) {
     return { lemma: word, kind: 'unknown', tables: [], notes: ['Sem hangul para analisar.'] };
   }
+
+  const copula = copulaHonorifica(word);
+  if (copula) return copula;
 
   const existentialLemma = KO_EXISTENTIAL_SURFACES[word];
   if (existentialLemma) return existencialAnalysis(word, existentialLemma);

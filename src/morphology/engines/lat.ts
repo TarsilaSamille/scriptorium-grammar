@@ -858,7 +858,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
           ...base,
           lemma: punt.lemma,
           kind: punt.kind as LatinKind,
-          notes: [`Enclítica -que (“e”) separada de ${punt.lemma}.`, ...(base.notes ?? [])],
+          notes: [`Enclítico: -que (“e”) separado de ${_laLow.slice(0, -3)}.`, ...(base.notes ?? [])],
         };
       }
     }
@@ -1218,7 +1218,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
     if (got && got.tables.length && /verb/.test(got.kind)) {
       return {
         ...got,
-        notes: [`Enclítica -que (“e”) separada de ${base}.`, ...got.notes],
+        notes: [`Enclítico: -que (“e”) separado de ${base}.`, ...got.notes],
       };
     }
   }

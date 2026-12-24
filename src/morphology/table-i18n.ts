@@ -20,6 +20,8 @@ function trCaptionTailEs(tail: string): string {
     .replace(/\(tema /g, '(raíz ')
     .replace(/ — raiz /g, ' — raíz ')
     .replace(/ — declinação completa$/, ' — declinación completa')
+    .replace(/\(([123])ª declinação( · (masc\.|fem\.|neutro))?\)$/, (_m, n: string, _g, g?: string) =>
+      `(${n}.ª declinación${g ? ` · ${g === 'neutro' ? 'neutro' : g}` : ''})`)
     .replace(/ — a peça central da gramática$/, ' — núcleo de la gramática japonesa')
     .replace(/ — o passado narrativo/, ' — pasado narrativo')
     .replace(/\(a ele\)/g, '(a él)')
@@ -54,6 +56,8 @@ function trCaptionTail(tail: string): string {
     .replace(/ — raiz /g, ' — root ')
     .replace(/ — presente$/, ' — present')
     .replace(/ — declinação completa$/, ' — full declension')
+    .replace(/\(([123])ª declinação( · (masc\.|fem\.|neutro))?\)$/, (_m, n: string, _g, g?: string) =>
+      `(${n === '1' ? '1st' : n === '2' ? '2nd' : '3rd'} declension${g ? ` · ${g === 'neutro' ? 'neut.' : g}` : ''})`)
     .replace(/ — a peça central da gramática$/, ' — core of Japanese grammar')
     .replace(/ — o passado narrativo/, ' — narrative past')
     .replace(/ — singular/, ' — singular')

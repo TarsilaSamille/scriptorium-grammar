@@ -3349,6 +3349,7 @@
       }
     }
   },
+  "ko/copula-honorifica": { "descricao": "Substantivos que levam a cópula honorífica -(이)시니/-(이)시라 (목자시니 = 목자 + 이다)", "origem": "engines/kor.ts:KO_COPULA_NOUNS", "tipo": { "conjunto": "texto" } },
   "ko/desinencias": {
     "descricao": "Desinências verbais e seu papel",
     "origem": "engines/kor.ts:DESINENCIAS",

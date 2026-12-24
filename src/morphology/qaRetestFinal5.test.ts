@@ -45,7 +45,10 @@ describe('reteste final · cinco bugs de QA', () => {
     for (const form of ['kasih', 'kata']) {
       const forms = generateForms(id, form, 'pt', undefined, 'id');
       expect(forms).toContain(form);
-      expect(forms, form).not.toContain(`${form}-${form}`);
+      // Reteste 24/12 (ERR-221): a reduplicação volta à lista porque o índice
+      // guarda a palavra com hífen inteira; a busca a procura como chave única
+      // (searchParts no app), então ela não herda a contagem da raiz.
+      expect(forms, form).toContain(`${form}-${form}`);
     }
     for (const form of ['kasih-kasih', 'kata-kata']) {
       expect(generateForms(id, form, 'pt', undefined, 'id'), form).toEqual([]);

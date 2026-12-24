@@ -122,11 +122,9 @@ export function generateFormsFromTables(
     // ERR-227: a partícula solta (이 de 빛이) não é forma da palavra: contá-la
     // trazia os versículos do demonstrativo 이 ("este").
     if (tab === 'ko' && tok !== cleanLemma && /^(이|가|을|를|은|는|의|에|도|와|과|로|으로|에서|께서)$/.test(tok)) return;
-    // Reduplicação plena do indonésio (kasih-kasih, kata-kata): o índice de
-    // ocorrências guarda só o token `kasih`, sem hífen. Dividir a forma em
-    // duas partes iguais contava todas as ocorrências da raiz (481x/876x).
-    // Não havendo contagem exata da forma reduzida, omita-a (∅).
-    if (tab === 'id' && /^(.+)-\1$/.test(tok.toLowerCase())) return;
+    // Reduplicação plena do indonésio (kasih-kasih, raja-raja): desde o
+    // reteste de 24/12 (ERR-221) o índice guarda a palavra com hífen inteira,
+    // e a busca a procura como chave única (sem herdar a contagem da raiz).
     const key = surfaceOccurrenceKey(tab, tok) || tok.toLowerCase();
     if (seenKeys.has(key)) return;
     seenKeys.add(key);

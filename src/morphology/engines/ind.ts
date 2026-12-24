@@ -440,6 +440,36 @@ function describeAffixes(affixes: string[], possessive: boolean): string {
   return parts.join(' + ');
 }
 
+/**
+ * ERR-242 (reteste 24/12): a forma afixada da tabela pontual (berbahagialah)
+ * abria o lema (bahagia) sem dizer o que caiu. Prefixo e enclítico em volta do
+ * lema viram uma nota "Decomposição:", que a tela mostra sobre o paradigma.
+ */
+function decomposicaoPontual(forma: string, lema: string): string[] {
+  const l = lema.toLowerCase();
+  const i = forma.indexOf(l);
+  if (i < 0 || forma === l) return [];
+  const pre = forma.slice(0, i);
+  const suf = forma.slice(i + l.length);
+  const PRE: Record<string, string> = {
+    ber: 'estado/intransitiva', be: 'estado/intransitiva', bel: 'estado/intransitiva',
+    me: 'voz ativa', mem: 'voz ativa', men: 'voz ativa', meng: 'voz ativa', meny: 'voz ativa', menge: 'voz ativa',
+    di: 'voz passiva', ter: 'acidental/superlativo', se: 'um/mesmo', ke: 'ordinal/estado', per: 'causativa', pe: 'agente', pem: 'agente', pen: 'agente', peng: 'agente',
+  };
+  const SUF: Record<string, string> = {
+    lah: 'ênfase/imperativo', kah: 'interrogação', pun: 'ênfase/inclusivo', kan: 'transitivizador', i: 'transitivizador', an: 'nominal',
+    nya: 'pronominal/possessivo', ku: 'meu', mu: 'teu/vosso', nyalah: 'possessivo + ênfase', kanlah: 'transitivizador + ênfase',
+  };
+  if (pre && !PRE[pre]) return [];
+  if (suf && !SUF[suf]) return [];
+  const partes = [
+    ...(pre ? [`${pre}- (${PRE[pre]})`] : []),
+    l,
+    ...(suf ? [`-${suf} (${SUF[suf]})`] : []),
+  ];
+  return [`Decomposição: ${partes.join(' + ')}.`];
+}
+
 /** Raiz indonésia conhecida (léxico do motor), para filtrar raízes inventadas. */
 export function isKnownIndonesianRoot(w: string): boolean {
   const l = w.toLowerCase();
@@ -545,12 +575,15 @@ function analisarPalavra(
       // O substantivo que já é o lema tem plural e possessivos como os demais.
       tables: punt.kind === 'noun' && _idLow === punt.lemma ? nounTables(punt.lemma) : [
         table(
-          `${punt.kind === 'adverb' ? 'Advérbio' : punt.kind === 'preposition' ? 'Preposição' : punt.kind === 'conjunction' ? 'Conjunção' : punt.kind === 'verb' ? 'Verbo' : 'Substantivo'} — ${trimmed}`,
+          `${punt.kind === 'adverb' ? 'Advérbio' : punt.kind === 'preposition' ? 'Preposição' : punt.kind === 'conjunction' ? 'Conjunção' : punt.kind === 'verb' ? 'Verbo' : punt.kind === 'adjective' ? 'Adjetivo' : 'Substantivo'} — ${trimmed}`,
           ['forma', 'lema'],
           [[trimmed, punt.lemma]],
         ),
       ],
-      notes: [`${trimmed} → lema ${punt.lemma} (${punt.kind}); ${punt.gloss ?? ''}`],
+      notes: [
+        `${trimmed} → lema ${punt.lemma} (${punt.kind}); ${punt.gloss ?? ''}`,
+        ...decomposicaoPontual(_idLow, punt.lemma),
+      ],
       gloss: punt.gloss,
     };
   }

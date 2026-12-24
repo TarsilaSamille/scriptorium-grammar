@@ -135,5 +135,10 @@
   "Antes de nome ou título": "Antes de nombre o título",
   "O 관형사 fica sempre antes do nome, não recebe partícula e não muda de forma: 모든 사람 (todas as pessoas), 각 나라 (cada nação).": "El 관형사 va siempre antes del nombre, no lleva partícula y no cambia de forma: 모든 사람 (todas las personas), 각 나라 (cada nación).",
   "O 連体詞 só existe antes de um nome e não muda de forma: この人 (esta pessoa). Sozinho, o japonês usa o pronome: これ, それ, あれ, どれ.": "El 連体詞 solo existe antes de un nombre y no cambia de forma: この人 (esta persona). Solo, el japonés usa el pronombre: これ, それ, あれ, どれ.",
-  "O determinante vem antes do nome e não muda de forma: setiap orang (cada pessoa). Semua também pode ficar sozinho e aparece como pronome; ini e itu vêm depois do nome.": "El determinante va antes del nombre y no cambia de forma: setiap orang (cada persona). Semua también puede ir solo y aparece como pronombre; ini e itu van después del nombre."
+  "O determinante vem antes do nome e não muda de forma: setiap orang (cada pessoa). Semua também pode ficar sozinho e aparece como pronome; ini e itu vêm depois do nome.": "El determinante va antes del nombre y no cambia de forma: setiap orang (cada persona). Semua también puede ir solo y aparece como pronombre; ini e itu van después del nombre.",
+  "passivo / honorífico (-される)": "pasiva / honorífico (-される)",
+  "passivo / honorífico passado (-された)": "pasiva / honorífico pasado (-された)",
+  "substantivo": "sustantivo",
+  "cópula honorífica": "cópula honorífica",
+  "passivo": "pasiva"
 }

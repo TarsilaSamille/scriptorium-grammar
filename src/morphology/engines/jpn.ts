@@ -265,7 +265,10 @@ const suruOutras = (display: string): MorphTable => {
     ['volitivo', `${p}しよう`],
     ['condicional -ば', `${p}すれば`],
     ['condicional -たら', `${p}したら`],
-    ['passivo', `${p}される`],
+    // ERR-248 (reteste 24/12): 創造された (Gn 1) é passivo/honorífico
+    // passado; a linha faltava e a forma do texto ficava sem destaque.
+    ['passivo / honorífico (-される)', `${p}される`],
+    ['passivo / honorífico passado (-された)', `${p}された`],
     ['causativo', `${p}させる`],
     ['desiderativo', `${p}したい`],
   ]);
@@ -462,6 +465,7 @@ export function analyzeJapaneseWord(input: string, opts?: { posHint?: string | n
           lemma: word,
           kind: 'verb-irregular',
           tables: isSuru ? SURU_TABLES(word) : KURU_TABLES,
+          ...(SURU_COMPOUND_GLOSS[word] ? { gloss: SURU_COMPOUND_GLOSS[word] } : {}),
           notes: isSuru && word !== 'する'
             ? [`Composto de する (“${word.replace(/する$/, '')}” + する).`]
             : [],
@@ -566,6 +570,7 @@ export function analyzeJapaneseWord(input: string, opts?: { posHint?: string | n
         lemma: word,
         kind: 'verb-irregular',
         tables: isSuru ? SURU_TABLES(word) : KURU_TABLES,
+        ...(SURU_COMPOUND_GLOSS[word] ? { gloss: SURU_COMPOUND_GLOSS[word] } : {}),
         notes:
           isSuru && word !== 'する'
             ? [`Composto de する (“${word.replace(/する$/, '')}” + する).`]

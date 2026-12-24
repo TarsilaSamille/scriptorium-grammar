@@ -1071,7 +1071,41 @@ function formasDaTerceira(lemma: string): { singular: string[]; plural: string[]
   };
 }
 
+/**
+ * ERR-218 (reteste 24/12): só λόγος dizia a declinação e o gênero no título
+ * da tabela; ἀγάπη e πνεῦμα abriam só "Declinação — …". O título padrão ganha
+ * a declinação e o gênero que a terminação do nominativo indica.
+ */
+function declinacaoDoLema(lemma: string): string {
+  const b = lemma.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (/^(οδος|ερημος|παρθενος|νησος|αμπελος|βιβλος|ψηφος|νοσος|ραβδος|αβυσσος|ληνος)$/.test(b)) return '2ª declinação · fem.';
+  if (/ος$/.test(b)) return '2ª declinação · masc.';
+  if (/ον$/.test(b)) return '2ª declinação · neutro';
+  if (/μα$/.test(b)) return '3ª declinação · neutro';
+  // -ής oxítono (ἀληθής, ἀλλογενής) é 3ª declinação; -ης paroxítono (προφήτης), 1ª.
+  if (/ής$/.test(lemma.normalize('NFC')) && !/ῆς$/.test(lemma)) return '3ª declinação';
+  if (/ως$/.test(b)) return '';
+  if (/(ης|ας)$/.test(b)) return '1ª declinação · masc.';
+  if (/(η|α)$/.test(b)) return '1ª declinação · fem.';
+  if (/ευς$/.test(b)) return '3ª declinação · masc.';
+  if (/(ις|ξ|ψ|ς|ρ|ν)$/.test(b)) return '3ª declinação';
+  return '';
+}
+
 function nounTables(
+  lemma: string,
+  stemOverride?: string,
+): { tables: MorphTable[]; notes: string[]; stem: string } {
+  const r = nounTablesBase(lemma, stemOverride);
+  const decl = declinacaoDoLema(lemma);
+  if (!decl) return r;
+  return {
+    ...r,
+    tables: r.tables.map((t) => (t.caption === `Declinação — ${lemma}` ? { ...t, caption: `Declinação — ${lemma} (${decl})` } : t)),
+  };
+}
+
+function nounTablesBase(
   lemma: string,
   stemOverride?: string,
 ): { tables: MorphTable[]; notes: string[]; stem: string } {

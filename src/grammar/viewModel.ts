@@ -238,7 +238,10 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
   } else if (
     analysis?.kindId === 'proper' ||
     initialProper ||
-    correctedPos(tab, input.initialForm || lemma) === 'PROPN'
+    (correctedPos(tab, input.initialForm || lemma) === 'PROPN' &&
+      // ERR-203 (reteste 24/12): "dios" minúsculo buscado na Gramática é o
+      // substantivo comum (plural dioses); a correção PROPN vale para "Dios".
+      !(engineClass === 'noun' && /^(es|pt|fr|it|en|la)$/.test(tab) && /^\p{Ll}/u.test((input.initialForm || lemma).trim())))
   ) {
     activeClass = 'proper';
   } else if (engineClass === 'verb' && (!initialWordClass || !isClosedClass(initialWordClass))) {

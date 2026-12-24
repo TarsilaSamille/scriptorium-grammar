@@ -77,3 +77,47 @@ describe('QA 24/12 — auditorias da gramática', () => {
   });
 });
 
+
+import { buildLemmaOptions } from '../morphologyLookup';
+import { analyzeWithProperGate } from '../adapterFactories';
+
+const opcoes = (lang: string, q: string) => {
+  const ad = loadMorphSync(lang);
+  return buildLemmaOptions((l) => analyzeWithProperGate(ad, l, undefined, 'pt'), lang, q, ad.lemmaOfForm, null);
+};
+
+describe('QA 24/12 — reteste da tarde', () => {
+  it('ERR-203: Glaube com maiúscula é substantivo, glaube minúsculo é verbo', () => {
+    expect(opcoes('de', 'Glaube')[0]?.lemma).toBe('Glaube');
+    expect(opcoes('de', 'glaube')[0]?.lemma).toBe('glauben');
+  });
+  it('ERR-241: dixitque destaca dixit e traz a nota do enclítico', () => {
+    expect(opcoes('la', 'dixitque')[0]?.form).toBe('dixit');
+    expect(analisar('la', 'dixitque')?.notes[0]).toMatch(/^Enclítico: -que/);
+  });
+  it('ERR-242/221: berbahagialah decompõe ber- e -lah; kerajaan abre como lema próprio', () => {
+    expect(analisar('id', 'berbahagialah')?.notes.join(' ')).toContain('Decomposição: ber-');
+    expect(opcoes('id', 'kerajaan').map((o) => o.lemma)).toEqual(['kerajaan']);
+  });
+  it('ERR-245: 목자시니 é substantivo + cópula honorífica', () => {
+    const a = analisar('ko', '목자시니');
+    expect(a?.lemma).toBe('목자');
+    expect(a?.kindId).toBe('noun');
+    expect(analisar('ko', '반석이시라')?.lemma).toBe('반석');
+  });
+  it('ERR-246: πιστεύων abre o verbo, sem o nome inventado', () => {
+    expect(opcoes('grc', 'πιστεύων').map((o) => o.lemma)).toEqual(['πιστεύω']);
+  });
+  it('ERR-243: dual de أَرْض com tashkeel', () => {
+    expect(cells('ar', 'أَرْض', { posHint: 'noun' })).toContain('أَرْضَانِ / أَرْضَيْنِ');
+  });
+  it('ERR-248: 創造された tem glosa e linha de passivo/honorífico passado', () => {
+    const a = analisar('ja', '創造された');
+    expect(a?.gloss).toBe('criar');
+    expect(cells('ja', '創造された')).toContain('創造された');
+  });
+  it('ERR-218: título da declinação de ἀγάπη e πνεῦμα', () => {
+    expect(analisar('grc', 'ἀγάπη')?.tables[0].caption).toBe('Declinação — ἀγάπη (1ª declinação · fem.)');
+    expect(analisar('grc', 'πνεῦμα')?.tables[0].caption).toContain('3ª declinação · neutro');
+  });
+});

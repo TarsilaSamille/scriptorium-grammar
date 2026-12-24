@@ -160,6 +160,10 @@ function corpusVerbOption(
   posHint: WordClassId | null,
 ): ReverseOption | null {
   if (posHint && posHint !== 'verb') return null;
+  // ERR-203 (reteste 24/12): em alemão a maiúscula marca o substantivo
+  // (Glaube, Wille); o mapa de formas verbais (glaube → glauben) só vale para
+  // a forma minúscula digitada.
+  if (lang === 'de' && /^\p{Lu}/u.test(q)) return null;
   const fixed = correctedPos(lang, q);
   if (fixed && !/^(VERB|AUX)$/i.test(fixed)) return null;
   const lemma = corpusVerbLemma(lang, q);
@@ -197,8 +201,12 @@ export function buildLemmaOptions(
   /** Classe conhecida da forma digitada (ex.: verbete NOUN do dicionário). */
   posHint?: WordClassId | null,
 ): ReverseOption[] {
-  const opts0 = buildLemmaOptionsInner(analyze, lang, q0, extraLemmas, posHint);
-  const opts = lang === 'grc' ? dropGrcStemVariants(opts0) : opts0;
+  const opts1 = buildLemmaOptionsInner(analyze, lang, q0, extraLemmas, posHint);
+  const opts0 =
+    lang === 'la' ? latinEncliticForm(analyze, q0.trim(), opts1)
+    : lang === 'id' ? idDirectLemmaFirst(q0.trim(), opts1)
+    : opts1;
+  const opts = lang === 'grc' ? dropGrcParticipleNoun(q0.trim(), dropGrcStemVariants(opts0)) : opts0;
   // Indonésio: a forma afixada (berfirman, mengasihi) já foi lida como verbo;
   // a classe segue para o lema, senão firman/kasih abriam como substantivo.
   if (lang === 'id' || lang === 'ko' || lang === 'ja') {
@@ -229,6 +237,57 @@ export function buildLemmaOptions(
         ? { ...o, wordClass: 'noun' as WordClassId }
         : o,
   );
+}
+
+/**
+ * ERR-241 (reteste 24/12): em "dixitque" a opção apontava a forma "dixitque",
+ * que não existe na tabela, e a célula dixit ficava sem destaque. Sem -que/-ve/
+ * -ne, a forma volta a casar com a célula do paradigma.
+ */
+function latinEncliticForm(analyze: AnalyzeFn, q: string, opts: ReverseOption[]): ReverseOption[] {
+  const m = /^(.{2,}?)(que|ve|ne)$/i.exec(q);
+  if (!m) return opts;
+  return opts.map((o) => {
+    if (o.form.toLowerCase() !== q.toLowerCase()) return o;
+    let a: NormAnalysis | null = null;
+    try {
+      a = analyze(o.lemma);
+    } catch {
+      a = null;
+    }
+    const cell = a ? findCell(a.tables, m[1]) : null;
+    return cell ? { ...o, form: cell } : o;
+  });
+}
+
+/**
+ * ERR-221 (reteste 24/12): kerajaan é lema próprio (ke-…-an), mas o reverso
+ * propunha raja antes e a tela abria "Você quis dizer: raja". Quando a forma
+ * digitada já é um dos lemas propostos, ela vem primeiro.
+ */
+function idDirectLemmaFirst(q: string, opts: ReverseOption[]): ReverseOption[] {
+  // Só substantivo derivado (ke-…-an, peN-…-an): belajar continua → ajar.
+  const i = opts.findIndex((o) => o.lemma.toLowerCase() === q.toLowerCase() && /^Substantivo/i.test(o.kindLabel));
+  if (i < 0) return opts;
+  return [opts[i]];
+}
+
+/**
+ * ERR-246 (reteste 24/12): πιστεύων é particípio de πιστεύω; o reverso
+ * nominal lia -ων como genitivo plural e inventava *πιστεύος em 1º lugar.
+ * Com o verbo do mesmo tema entre as opções, o nome em -ος sai.
+ */
+function dropGrcParticipleNoun(q: string, opts: ReverseOption[]): ReverseOption[] {
+  const bare = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  if (!/(ων|ουσα|ον|οντος|οντες)$/u.test(bare(q))) return opts;
+  const verbStems = new Set(
+    opts.filter((o) => o.wordClass === 'verb' || /^Verbo/i.test(o.kindLabel)).map((o) => bare(o.lemma).replace(/ω$/u, '')),
+  );
+  if (!verbStems.size) return opts;
+  return opts.filter((o) => {
+    const nominal = /^Substantivo/i.test(o.kindLabel) || o.wordClass === 'noun';
+    return !(nominal && verbStems.has(bare(o.lemma).replace(/ος$/u, '')));
+  });
 }
 
 /**
