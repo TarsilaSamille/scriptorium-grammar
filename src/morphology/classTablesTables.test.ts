@@ -1473,8 +1473,8 @@ const ESPERADO_ES: Record<string, unknown[]> = {
         ],
         [
           "Posesivos",
-          "mío, tuyo, suyo, nuestro, vuestro",
-          "nuestros, vuestros, suyos"
+          "mío/a, tuyo/a, suyo/a, nuestro/a, vuestro/a",
+          "míos/as, tuyos/as, suyos/as, nuestros/as, vuestros/as"
         ],
         [
           "Demonstrativos",
@@ -1662,7 +1662,7 @@ const ESPERADO_FR: Record<string, unknown[]> = {
       "rows": [
         [
           "Possessifs",
-          "mon, ma, ton, ta, son, sa",
+          "mon, ma, ton, ta, son, sa, notre, votre, leur",
           "mes, tes, ses, nos, vos, leurs"
         ],
         [

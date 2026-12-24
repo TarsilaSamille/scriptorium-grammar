@@ -6270,6 +6270,1128 @@
       "en": "field",
       "es": "campo",
       "id": "ladang"
+    },
+    "again": {
+      "pt": "novamente",
+      "en": "again",
+      "es": "otra vez",
+      "id": "lagi"
+    },
+    "and": {
+      "pt": "e",
+      "en": "and",
+      "es": "y",
+      "id": "dan"
+    },
+    "arrive": {
+      "pt": "chegar",
+      "en": "arrive",
+      "es": "llegar",
+      "id": "tiba"
+    },
+    "arrow": {
+      "pt": "flecha",
+      "en": "arrow",
+      "es": "flecha",
+      "id": "panah"
+    },
+    "axe": {
+      "pt": "machado",
+      "en": "axe",
+      "es": "hacha",
+      "id": "kapak"
+    },
+    "badger": {
+      "pt": "texugo",
+      "en": "badger",
+      "es": "tejón",
+      "id": "luwak"
+    },
+    "bamboo": {
+      "pt": "bambu",
+      "en": "bamboo",
+      "es": "bambú",
+      "id": "bambu"
+    },
+    "bean": {
+      "pt": "feijão",
+      "en": "bean",
+      "es": "frijol",
+      "id": "kacang"
+    },
+    "bird": {
+      "pt": "ave",
+      "en": "bird",
+      "es": "ave",
+      "id": "burung"
+    },
+    "bitter": {
+      "pt": "amargo",
+      "en": "bitter",
+      "es": "amargo",
+      "id": "pahit"
+    },
+    "black": {
+      "pt": "preto",
+      "en": "black",
+      "es": "negro",
+      "id": "hitam"
+    },
+    "blood": {
+      "pt": "sangue",
+      "en": "blood",
+      "es": "sangre",
+      "id": "darah"
+    },
+    "blue": {
+      "pt": "azul",
+      "en": "blue",
+      "es": "azul",
+      "id": "biru"
+    },
+    "boat": {
+      "pt": "barco",
+      "en": "boat",
+      "es": "barco",
+      "id": "perahu"
+    },
+    "body": {
+      "pt": "corpo",
+      "en": "body",
+      "es": "cuerpo",
+      "id": "tubuh"
+    },
+    "bone": {
+      "pt": "osso",
+      "en": "bone",
+      "es": "hueso",
+      "id": "tulang"
+    },
+    "bow": {
+      "pt": "arco",
+      "en": "bow",
+      "es": "arco",
+      "id": "busur"
+    },
+    "box": {
+      "pt": "caixa",
+      "en": "box",
+      "es": "caja",
+      "id": "kotak"
+    },
+    "branch": {
+      "pt": "ramo",
+      "en": "branch",
+      "es": "rama",
+      "id": "cabang"
+    },
+    "bristle": {
+      "pt": "cerda",
+      "en": "bristle",
+      "es": "cerda",
+      "id": "bulu kaku"
+    },
+    "brush": {
+      "pt": "pincel",
+      "en": "brush",
+      "es": "pincel",
+      "id": "kuas"
+    },
+    "cart": {
+      "pt": "carroça",
+      "en": "cart",
+      "es": "carro",
+      "id": "kereta"
+    },
+    "cave": {
+      "pt": "caverna",
+      "en": "cave",
+      "es": "cueva",
+      "id": "gua"
+    },
+    "child": {
+      "pt": "criança",
+      "en": "child",
+      "es": "niño",
+      "id": "anak"
+    },
+    "city": {
+      "pt": "cidade",
+      "en": "city",
+      "es": "ciudad",
+      "id": "kota"
+    },
+    "clan": {
+      "pt": "clã",
+      "en": "clan",
+      "es": "clan",
+      "id": "marga"
+    },
+    "claw": {
+      "pt": "garra",
+      "en": "claw",
+      "es": "garra",
+      "id": "cakar"
+    },
+    "cliff": {
+      "pt": "penhasco",
+      "en": "cliff",
+      "es": "acantilado",
+      "id": "tebing"
+    },
+    "cloth": {
+      "pt": "pano",
+      "en": "cloth",
+      "es": "tela",
+      "id": "kain"
+    },
+    "color": {
+      "pt": "cor",
+      "en": "color",
+      "es": "color",
+      "id": "warna"
+    },
+    "compare": {
+      "pt": "comparar",
+      "en": "compare",
+      "es": "comparar",
+      "id": "membandingkan"
+    },
+    "corpse": {
+      "pt": "cadáver",
+      "en": "corpse",
+      "es": "cadáver",
+      "id": "jenazah"
+    },
+    "cover": {
+      "pt": "tampa; cobertura",
+      "en": "cover",
+      "es": "cubierta",
+      "id": "tutup"
+    },
+    "cow": {
+      "pt": "vaca; boi",
+      "en": "cow",
+      "es": "vaca; buey",
+      "id": "sapi"
+    },
+    "crooked": {
+      "pt": "torto",
+      "en": "crooked",
+      "es": "torcido",
+      "id": "bengkok"
+    },
+    "death": {
+      "pt": "morte",
+      "en": "death",
+      "es": "muerte",
+      "id": "kematian"
+    },
+    "deer": {
+      "pt": "cervo",
+      "en": "deer",
+      "es": "ciervo",
+      "id": "rusa"
+    },
+    "dipper": {
+      "pt": "concha",
+      "en": "dipper",
+      "es": "cucharón",
+      "id": "gayung"
+    },
+    "dish": {
+      "pt": "prato",
+      "en": "dish",
+      "es": "plato",
+      "id": "piring"
+    },
+    "distinguish": {
+      "pt": "distinguir",
+      "en": "distinguish",
+      "es": "distinguir",
+      "id": "membedakan"
+    },
+    "divination": {
+      "pt": "adivinhação",
+      "en": "divination",
+      "es": "adivinación",
+      "id": "ramalan"
+    },
+    "dog": {
+      "pt": "cão",
+      "en": "dog",
+      "es": "perro",
+      "id": "anjing"
+    },
+    "door": {
+      "pt": "porta",
+      "en": "door",
+      "es": "puerta",
+      "id": "pintu"
+    },
+    "dot": {
+      "pt": "ponto",
+      "en": "dot",
+      "es": "punto",
+      "id": "titik"
+    },
+    "down box": {
+      "pt": "caixa inferior",
+      "en": "down box",
+      "es": "caja abierta abajo",
+      "id": "kotak bawah"
+    },
+    "dragon": {
+      "pt": "dragão",
+      "en": "dragon",
+      "es": "dragón",
+      "id": "naga"
+    },
+    "drum": {
+      "pt": "tambor",
+      "en": "drum",
+      "es": "tambor",
+      "id": "gendang"
+    },
+    "dry": {
+      "pt": "seco",
+      "en": "dry",
+      "es": "seco",
+      "id": "kering"
+    },
+    "ear": {
+      "pt": "orelha",
+      "en": "ear",
+      "es": "oreja",
+      "id": "telinga"
+    },
+    "earth": {
+      "pt": "terra",
+      "en": "earth",
+      "es": "tierra",
+      "id": "tanah"
+    },
+    "eat": {
+      "pt": "comer",
+      "en": "eat",
+      "es": "comer",
+      "id": "makan"
+    },
+    "eight": {
+      "pt": "oito",
+      "en": "eight",
+      "es": "ocho",
+      "id": "delapan"
+    },
+    "enclosure": {
+      "pt": "recinto",
+      "en": "enclosure",
+      "es": "recinto",
+      "id": "pagar"
+    },
+    "enter": {
+      "pt": "entrar",
+      "en": "enter",
+      "es": "entrar",
+      "id": "masuk"
+    },
+    "even": {
+      "pt": "igual; par",
+      "en": "even",
+      "es": "parejo",
+      "id": "rata"
+    },
+    "evening": {
+      "pt": "entardecer",
+      "en": "evening",
+      "es": "atardecer",
+      "id": "sore"
+    },
+    "eye": {
+      "pt": "olho",
+      "en": "eye",
+      "es": "ojo",
+      "id": "mata"
+    },
+    "face": {
+      "pt": "rosto",
+      "en": "face",
+      "es": "rostro",
+      "id": "wajah"
+    },
+    "fangs": {
+      "pt": "presa",
+      "en": "fangs",
+      "es": "colmillo",
+      "id": "taring"
+    },
+    "father": {
+      "pt": "pai",
+      "en": "father",
+      "es": "padre",
+      "id": "ayah"
+    },
+    "fight": {
+      "pt": "luta",
+      "en": "fight",
+      "es": "lucha",
+      "id": "berkelahi"
+    },
+    "fish": {
+      "pt": "peixe",
+      "en": "fish",
+      "es": "pez",
+      "id": "ikan"
+    },
+    "fly": {
+      "pt": "voar",
+      "en": "fly",
+      "es": "volar",
+      "id": "terbang"
+    },
+    "foot": {
+      "pt": "pé",
+      "en": "foot",
+      "es": "pie",
+      "id": "kaki"
+    },
+    "fragrant": {
+      "pt": "perfumado",
+      "en": "fragrant",
+      "es": "fragante",
+      "id": "harum"
+    },
+    "fur": {
+      "pt": "pelo",
+      "en": "fur",
+      "es": "pelo",
+      "id": "bulu"
+    },
+    "gate": {
+      "pt": "portão",
+      "en": "gate",
+      "es": "portón",
+      "id": "gerbang"
+    },
+    "ghost": {
+      "pt": "espírito; fantasma",
+      "en": "ghost",
+      "es": "fantasma",
+      "id": "roh; hantu"
+    },
+    "good": {
+      "pt": "bom",
+      "en": "good",
+      "es": "bueno",
+      "id": "baik"
+    },
+    "grain": {
+      "pt": "grão",
+      "en": "grain",
+      "es": "grano",
+      "id": "biji-bijian"
+    },
+    "hair": {
+      "pt": "cabelo",
+      "en": "hair",
+      "es": "cabello",
+      "id": "rambut"
+    },
+    "half tree": {
+      "pt": "meia árvore",
+      "en": "half tree",
+      "es": "medio tronco",
+      "id": "setengah pohon"
+    },
+    "head": {
+      "pt": "cabeça",
+      "en": "head",
+      "es": "cabeza",
+      "id": "kepala"
+    },
+    "hemp": {
+      "pt": "cânhamo",
+      "en": "hemp",
+      "es": "cáñamo",
+      "id": "rami"
+    },
+    "hide": {
+      "pt": "couro",
+      "en": "hide",
+      "es": "cuero",
+      "id": "kulit"
+    },
+    "hook": {
+      "pt": "gancho",
+      "en": "hook",
+      "es": "gancho",
+      "id": "kait"
+    },
+    "horn": {
+      "pt": "chifre",
+      "en": "horn",
+      "es": "cuerno",
+      "id": "tanduk"
+    },
+    "horse": {
+      "pt": "cavalo",
+      "en": "horse",
+      "es": "caballo",
+      "id": "kuda"
+    },
+    "ice": {
+      "pt": "gelo",
+      "en": "ice",
+      "es": "hielo",
+      "id": "es"
+    },
+    "inch": {
+      "pt": "polegada",
+      "en": "inch",
+      "es": "pulgada",
+      "id": "inci"
+    },
+    "insect": {
+      "pt": "inseto",
+      "en": "insect",
+      "es": "insecto",
+      "id": "serangga"
+    },
+    "jade": {
+      "pt": "jade",
+      "en": "jade",
+      "es": "jade",
+      "id": "giok"
+    },
+    "jar": {
+      "pt": "jarro",
+      "en": "jar",
+      "es": "jarra",
+      "id": "tempayan"
+    },
+    "lack": {
+      "pt": "falta",
+      "en": "lack",
+      "es": "falta",
+      "id": "kurang"
+    },
+    "lame": {
+      "pt": "manco",
+      "en": "lame",
+      "es": "cojo",
+      "id": "pincang"
+    },
+    "leather": {
+      "pt": "couro",
+      "en": "leather",
+      "es": "cuero",
+      "id": "kulit samak"
+    },
+    "leek": {
+      "pt": "alho-poró",
+      "en": "leek",
+      "es": "puerro",
+      "id": "kucai"
+    },
+    "legs": {
+      "pt": "pernas",
+      "en": "legs",
+      "es": "piernas",
+      "id": "kaki"
+    },
+    "lid": {
+      "pt": "tampa",
+      "en": "lid",
+      "es": "tapa",
+      "id": "tutup"
+    },
+    "life": {
+      "pt": "vida",
+      "en": "life",
+      "es": "vida",
+      "id": "hidup"
+    },
+    "line": {
+      "pt": "linha",
+      "en": "line",
+      "es": "línea",
+      "id": "garis"
+    },
+    "lines": {
+      "pt": "traços",
+      "en": "lines",
+      "es": "trazos",
+      "id": "goresan"
+    },
+    "long": {
+      "pt": "longo",
+      "en": "long",
+      "es": "largo",
+      "id": "panjang"
+    },
+    "man": {
+      "pt": "homem",
+      "en": "man",
+      "es": "hombre",
+      "id": "orang"
+    },
+    "meat": {
+      "pt": "carne",
+      "en": "meat",
+      "es": "carne",
+      "id": "daging"
+    },
+    "melon": {
+      "pt": "melão",
+      "en": "melon",
+      "es": "melón",
+      "id": "melon"
+    },
+    "millet": {
+      "pt": "painço",
+      "en": "millet",
+      "es": "mijo",
+      "id": "jawawut"
+    },
+    "minister": {
+      "pt": "ministro",
+      "en": "minister",
+      "es": "ministro",
+      "id": "menteri"
+    },
+    "morning": {
+      "pt": "manhã",
+      "en": "morning",
+      "es": "mañana",
+      "id": "pagi"
+    },
+    "mortar": {
+      "pt": "almofariz",
+      "en": "mortar",
+      "es": "mortero",
+      "id": "lesung"
+    },
+    "mound": {
+      "pt": "monte; colina",
+      "en": "mound",
+      "es": "colina",
+      "id": "bukit"
+    },
+    "mountain": {
+      "pt": "montanha",
+      "en": "mountain",
+      "es": "montaña",
+      "id": "gunung"
+    },
+    "mysterious": {
+      "pt": "misterioso",
+      "en": "mysterious",
+      "es": "misterioso",
+      "id": "misterius"
+    },
+    "net": {
+      "pt": "rede",
+      "en": "net",
+      "es": "red",
+      "id": "jaring"
+    },
+    "nose": {
+      "pt": "nariz",
+      "en": "nose",
+      "es": "nariz",
+      "id": "hidung"
+    },
+    "not": {
+      "pt": "não",
+      "en": "not",
+      "es": "no",
+      "id": "tidak"
+    },
+    "old": {
+      "pt": "velho",
+      "en": "old",
+      "es": "viejo",
+      "id": "tua"
+    },
+    "one": {
+      "pt": "um",
+      "en": "one",
+      "es": "uno",
+      "id": "satu"
+    },
+    "oneself": {
+      "pt": "si mesmo",
+      "en": "oneself",
+      "es": "sí mismo",
+      "id": "diri sendiri"
+    },
+    "open box": {
+      "pt": "caixa aberta",
+      "en": "open box",
+      "es": "caja abierta",
+      "id": "kotak terbuka"
+    },
+    "oppose": {
+      "pt": "opor-se",
+      "en": "oppose",
+      "es": "oponerse",
+      "id": "menentang"
+    },
+    "page": {
+      "pt": "página; folha",
+      "en": "page",
+      "es": "página",
+      "id": "halaman"
+    },
+    "pig": {
+      "pt": "porco",
+      "en": "pig",
+      "es": "cerdo",
+      "id": "babi"
+    },
+    "plow": {
+      "pt": "arado",
+      "en": "plow",
+      "es": "arado",
+      "id": "bajak"
+    },
+    "power": {
+      "pt": "força; poder",
+      "en": "power",
+      "es": "fuerza; poder",
+      "id": "kuasa; tenaga"
+    },
+    "private": {
+      "pt": "privado",
+      "en": "private",
+      "es": "privado",
+      "id": "pribadi"
+    },
+    "rain": {
+      "pt": "chuva",
+      "en": "rain",
+      "es": "lluvia",
+      "id": "hujan"
+    },
+    "rat": {
+      "pt": "rato",
+      "en": "rat",
+      "es": "ratón",
+      "id": "tikus"
+    },
+    "red": {
+      "pt": "vermelho",
+      "en": "red",
+      "es": "rojo",
+      "id": "merah"
+    },
+    "rice": {
+      "pt": "arroz",
+      "en": "rice",
+      "es": "arroz",
+      "id": "beras"
+    },
+    "river": {
+      "pt": "rio",
+      "en": "river",
+      "es": "río",
+      "id": "sungai"
+    },
+    "roof": {
+      "pt": "telhado",
+      "en": "roof",
+      "es": "techo",
+      "id": "atap"
+    },
+    "row": {
+      "pt": "fileira",
+      "en": "row",
+      "es": "fila",
+      "id": "baris"
+    },
+    "run": {
+      "pt": "correr",
+      "en": "run",
+      "es": "correr",
+      "id": "berlari"
+    },
+    "salt": {
+      "pt": "sal",
+      "en": "salt",
+      "es": "sal",
+      "id": "garam"
+    },
+    "say": {
+      "pt": "dizer",
+      "en": "say",
+      "es": "decir",
+      "id": "berkata"
+    },
+    "scholar": {
+      "pt": "erudito",
+      "en": "scholar",
+      "es": "erudito",
+      "id": "cendekiawan"
+    },
+    "script": {
+      "pt": "escrita",
+      "en": "script",
+      "es": "escritura",
+      "id": "tulisan"
+    },
+    "seal": {
+      "pt": "selo",
+      "en": "seal",
+      "es": "sello",
+      "id": "meterai"
+    },
+    "second": {
+      "pt": "segundo",
+      "en": "second",
+      "es": "segundo",
+      "id": "kedua"
+    },
+    "see": {
+      "pt": "ver",
+      "en": "see",
+      "es": "ver",
+      "id": "melihat"
+    },
+    "self": {
+      "pt": "próprio",
+      "en": "self",
+      "es": "propio",
+      "id": "diri"
+    },
+    "sheep": {
+      "pt": "ovelha",
+      "en": "sheep",
+      "es": "oveja",
+      "id": "domba"
+    },
+    "shell": {
+      "pt": "concha",
+      "en": "shell",
+      "es": "concha",
+      "id": "kerang"
+    },
+    "shoot": {
+      "pt": "broto",
+      "en": "shoot",
+      "es": "brote",
+      "id": "tunas"
+    },
+    "sickness": {
+      "pt": "doença",
+      "en": "sickness",
+      "es": "enfermedad",
+      "id": "penyakit"
+    },
+    "skin": {
+      "pt": "pele",
+      "en": "skin",
+      "es": "piel",
+      "id": "kulit"
+    },
+    "slash": {
+      "pt": "traço inclinado",
+      "en": "slash",
+      "es": "barra",
+      "id": "garis miring"
+    },
+    "slave": {
+      "pt": "servo",
+      "en": "slave",
+      "es": "siervo",
+      "id": "budak"
+    },
+    "slice": {
+      "pt": "fatia",
+      "en": "slice",
+      "es": "rebanada",
+      "id": "irisan"
+    },
+    "slowly": {
+      "pt": "devagar",
+      "en": "slowly",
+      "es": "despacio",
+      "id": "perlahan"
+    },
+    "small": {
+      "pt": "pequeno",
+      "en": "small",
+      "es": "pequeño",
+      "id": "kecil"
+    },
+    "sound": {
+      "pt": "som",
+      "en": "sound",
+      "es": "sonido",
+      "id": "suara"
+    },
+    "spear": {
+      "pt": "lança",
+      "en": "spear",
+      "es": "lanza",
+      "id": "tombak"
+    },
+    "spirit": {
+      "pt": "espírito",
+      "en": "spirit",
+      "es": "espíritu",
+      "id": "roh"
+    },
+    "spoon": {
+      "pt": "colher",
+      "en": "spoon",
+      "es": "cuchara",
+      "id": "sendok"
+    },
+    "sprout": {
+      "pt": "broto",
+      "en": "sprout",
+      "es": "brote",
+      "id": "kecambah"
+    },
+    "square": {
+      "pt": "quadrado",
+      "en": "square",
+      "es": "cuadrado",
+      "id": "persegi"
+    },
+    "stand": {
+      "pt": "ficar de pé",
+      "en": "stand",
+      "es": "estar de pie",
+      "id": "berdiri"
+    },
+    "steam": {
+      "pt": "vapor",
+      "en": "steam",
+      "es": "vapor",
+      "id": "uap"
+    },
+    "step": {
+      "pt": "passo",
+      "en": "step",
+      "es": "paso",
+      "id": "langkah"
+    },
+    "stone": {
+      "pt": "pedra",
+      "en": "stone",
+      "es": "piedra",
+      "id": "batu"
+    },
+    "stop": {
+      "pt": "parar",
+      "en": "stop",
+      "es": "parar",
+      "id": "berhenti"
+    },
+    "stride": {
+      "pt": "passo largo",
+      "en": "stride",
+      "es": "zancada",
+      "id": "langkah lebar"
+    },
+    "sweet": {
+      "pt": "doce",
+      "en": "sweet",
+      "es": "dulce",
+      "id": "manis"
+    },
+    "table": {
+      "pt": "mesa",
+      "en": "table",
+      "es": "mesa",
+      "id": "meja"
+    },
+    "tall": {
+      "pt": "alto",
+      "en": "tall",
+      "es": "alto",
+      "id": "tinggi"
+    },
+    "tap": {
+      "pt": "bater",
+      "en": "tap",
+      "es": "golpear",
+      "id": "mengetuk"
+    },
+    "ten": {
+      "pt": "dez",
+      "en": "ten",
+      "es": "diez",
+      "id": "sepuluh"
+    },
+    "tent": {
+      "pt": "tenda",
+      "en": "tent",
+      "es": "tienda",
+      "id": "tenda"
+    },
+    "thread": {
+      "pt": "fio",
+      "en": "thread",
+      "es": "hilo",
+      "id": "benang"
+    },
+    "tiger": {
+      "pt": "tigre",
+      "en": "tiger",
+      "es": "tigre",
+      "id": "harimau"
+    },
+    "tile": {
+      "pt": "telha",
+      "en": "tile",
+      "es": "teja",
+      "id": "genteng"
+    },
+    "tiny": {
+      "pt": "minúsculo",
+      "en": "tiny",
+      "es": "diminuto",
+      "id": "sangat kecil"
+    },
+    "tongue": {
+      "pt": "língua",
+      "en": "tongue",
+      "es": "lengua",
+      "id": "lidah"
+    },
+    "tooth": {
+      "pt": "dente",
+      "en": "tooth",
+      "es": "diente",
+      "id": "gigi"
+    },
+    "track": {
+      "pt": "rastro",
+      "en": "track",
+      "es": "huella",
+      "id": "jejak"
+    },
+    "tree": {
+      "pt": "árvore",
+      "en": "tree",
+      "es": "árbol",
+      "id": "pohon"
+    },
+    "tripod": {
+      "pt": "trípode",
+      "en": "tripod",
+      "es": "trípode",
+      "id": "tungku berkaki tiga"
+    },
+    "turban": {
+      "pt": "turbante",
+      "en": "turban",
+      "es": "turbante",
+      "id": "sorban"
+    },
+    "twenty": {
+      "pt": "vinte",
+      "en": "twenty",
+      "es": "veinte",
+      "id": "dua puluh"
+    },
+    "two": {
+      "pt": "dois",
+      "en": "two",
+      "es": "dos",
+      "id": "dua"
+    },
+    "use": {
+      "pt": "usar",
+      "en": "use",
+      "es": "usar",
+      "id": "memakai"
+    },
+    "valley": {
+      "pt": "vale",
+      "en": "valley",
+      "es": "valle",
+      "id": "lembah"
+    },
+    "village": {
+      "pt": "vila",
+      "en": "village",
+      "es": "aldea",
+      "id": "desa"
+    },
+    "weak": {
+      "pt": "fraco",
+      "en": "weak",
+      "es": "débil",
+      "id": "lemah"
+    },
+    "weapon": {
+      "pt": "arma",
+      "en": "weapon",
+      "es": "arma",
+      "id": "senjata"
+    },
+    "west": {
+      "pt": "oeste",
+      "en": "west",
+      "es": "oeste",
+      "id": "barat"
+    },
+    "wheat": {
+      "pt": "trigo",
+      "en": "wheat",
+      "es": "trigo",
+      "id": "gandum"
+    },
+    "white": {
+      "pt": "branco",
+      "en": "white",
+      "es": "blanco",
+      "id": "putih"
+    },
+    "wind": {
+      "pt": "vento",
+      "en": "wind",
+      "es": "viento",
+      "id": "angin"
+    },
+    "wine": {
+      "pt": "vinho",
+      "en": "wine",
+      "es": "vino",
+      "id": "anggur"
+    },
+    "woman": {
+      "pt": "mulher",
+      "en": "woman",
+      "es": "mujer",
+      "id": "perempuan"
+    },
+    "work": {
+      "pt": "trabalho",
+      "en": "work",
+      "es": "trabajo",
+      "id": "kerja"
+    },
+    "wrap": {
+      "pt": "embrulhar",
+      "en": "wrap",
+      "es": "envolver",
+      "id": "membungkus"
+    },
+    "wrong": {
+      "pt": "errado",
+      "en": "wrong",
+      "es": "incorrecto",
+      "id": "salah"
+    },
+    "yellow": {
+      "pt": "amarelo",
+      "en": "yellow",
+      "es": "amarillo",
+      "id": "kuning"
     }
   },
   "curatedLexEntries": {

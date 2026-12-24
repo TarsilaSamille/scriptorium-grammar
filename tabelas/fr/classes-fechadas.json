@@ -14,7 +14,10 @@
     {
       "caption": "Déterminants",
       "head": ["Type", "Singulier", "Pluriel"],
-      "rows": [["Possessifs", "mon, ma, ton, ta, son, sa", "mes, tes, ses, nos, vos, leurs"], ["Démonstratifs", "ce, cet, cette", "ces"]]
+      "rows": [
+        ["Possessifs", "mon, ma, ton, ta, son, sa, notre, votre, leur", "mes, tes, ses, nos, vos, leurs"],
+        ["Démonstratifs", "ce, cet, cette", "ces"]
+      ]
     }
   ],
   "pronoun": [
