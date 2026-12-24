@@ -63,5 +63,12 @@ describe('QA 24/12 — auditorias da gramática', () => {
     };
     expect(filterVerbHomographForms(['ἀγάπη', 'ἀγάπης', 'ἀγαπῶν'], 'ἀγάπη', false, (f) => dic[f] as never)).toEqual(['ἀγάπη', 'ἀγάπης']);
   });
+
+  it('ERR-227: 믿는 é verbo (믿다); formas da KRV lematizam', () => {
+    expect(analisar('ko', '믿는')?.lemma).toBe('믿다');
+    expect(analisar('ko', '사랑하사')?.lemma).toBe('사랑하다');
+    expect(analisar('ko', '이르시되')?.lemma).toBe('이르다');
+    expect(analisar('ko', '빛이')?.lemma).toBe('빛');
+  });
 });
 

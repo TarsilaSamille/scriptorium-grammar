@@ -302,7 +302,7 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
           `${exc.kind === 'proper' ? 'Nome próprio' : exc.kind === 'adverb' ? 'Advérbio' : exc.kind === 'particle' ? 'Partícula' : exc.kind === 'verb' ? 'Verbo' : 'Substantivo'} — ${word}`,
           ['forma', 'lema', 'papel'],
           [[word, exc.lemma, exc.papel ?? (exc.kind === 'proper' ? 'Nome próprio' : 'não flexiona')]],
-          exc.papel ?? 'Análise direta do verbete curado.',
+          exc.papel ?? 'Forma conferida à mão.',
           exc.kind,
         ),
       ],
@@ -361,6 +361,38 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
     };
   }
 
+  // ERR-227: desinências bíblicas (KRV) — 사랑하사 → 사랑하다, 이르시되 → 이르다.
+  const krv = word.match(/^(.+?)(하사|하시되|하시니|시되|시니)$/);
+  if (krv && krv[1].length >= 1 && !KO_PROPER[krv[1]]) {
+    const base = krv[2].startsWith('하') ? `${krv[1]}하다` : `${krv[1]}다`;
+    const analise = analyzeKoreanWord(base, { posHint: 'verb' });
+    if (analise && analise.kind !== 'particle') {
+      return {
+        ...analise,
+        lemma: base,
+        kind: 'verb',
+        notes: [`${word} = ${base.slice(0, -1)} + -${krv[2].replace(/^하/, '')} (desinência bíblica, honorífica/conectiva) → ${base}.`, ...analise.notes],
+      };
+    }
+  }
+  // ERR-227: -는 depois de consoante final é desinência adnominal do verbo
+  // (믿는 = 믿다 + -는 “que crê”); o 는 de tópico só vem depois de vogal.
+  if (word.length >= 2 && word.endsWith('는')) {
+    const antes = word.charCodeAt(word.length - 2) - 0xac00;
+    const temBatchim = antes >= 0 && antes < 11172 && antes % 28 !== 0;
+    if (temBatchim && !KO_PROPER[word.slice(0, -1)]) {
+      const base = `${word.slice(0, -1)}다`;
+      const analise = analyzeKoreanWord(base, { posHint: 'verb' });
+      if (analise && analise.kind !== 'particle') {
+        return {
+          ...analise,
+          lemma: base,
+          kind: 'verb',
+          notes: [`${word} = ${base.slice(0, -1)} + -는 (desinência adnominal do presente: “que …”) → ${base}.`, ...analise.notes],
+        };
+      }
+    }
+  }
   // Nome + partícula no fim (학교에, 책을): é sintaxe, não flexão — mostrar a
   // divisão é mais útil que classificar como verbo.
   const KO_LEXICON = new Set<string>(KO_LEXICON_JSON);

@@ -119,6 +119,9 @@ export function generateFormsFromTables(
     if (!tok || tok === '-' || tok === '—') return;
     // KO: "믿음" (substantivo fé) e a raiz crua "믿" não são formas do verbo.
     if (tab === 'ko' && (tok === '믿음' || tok === '믿')) return;
+    // ERR-227: a partícula solta (이 de 빛이) não é forma da palavra: contá-la
+    // trazia os versículos do demonstrativo 이 ("este").
+    if (tab === 'ko' && tok !== cleanLemma && /^(이|가|을|를|은|는|의|에|도|와|과|로|으로|에서|께서)$/.test(tok)) return;
     // Reduplicação plena do indonésio (kasih-kasih, kata-kata): o índice de
     // ocorrências guarda só o token `kasih`, sem hífen. Dividir a forma em
     // duas partes iguais contava todas as ocorrências da raiz (481x/876x).
