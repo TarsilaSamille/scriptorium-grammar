@@ -949,16 +949,16 @@
         "expected": {
           "lemma": "الله",
           "kindLabel": "Substantivo",
-          "tablesCount": 0,
+          "tablesCount": 1,
           "notesCount": 1,
           "extra": ""
         },
         "mobileDiff": {
           "lemma": "الله",
           "kindLabel": "Substantivo",
-          "tablesCount": 0,
+          "tablesCount": 1,
           "notesCount": 1,
-          "extra": "Nome próprio (alá/Deus em árabe)."
+          "extra": "Nome próprio (Deus em árabe)."
         }
       },
       {

@@ -44,5 +44,15 @@ describe('QA 24/12 — auditorias da gramática', () => {
     const card = a?.tables.find((t) => t.caption === 'A palavra');
     expect(card?.rows.find((r) => r[0] === 'clíticos')?.[1]).toContain('הַ');
   });
+
+  it('ERR-216: notas de verbo oco usam o próprio verbo; Forma IV sem "virá"; اللهُ com casos', () => {
+    const notas = (analisar('ar', 'قَالَ')?.tables ?? []).map((t) => t.note ?? '').join(' ');
+    expect(notas).toContain('قَالَ');
+    expect(notas).toContain('قُلْتُ');
+    expect(notas).not.toContain('كُنْتُ');
+    const iv = (analisar('ar', 'يُضِيءُ')?.tables ?? []).map((t) => t.note ?? '').join(' ');
+    expect(iv).not.toContain('virá');
+    expect(cells('ar', 'اللهُ')).toContain('allāhi');
+  });
 });
 

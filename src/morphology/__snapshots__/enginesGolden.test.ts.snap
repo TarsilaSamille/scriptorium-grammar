@@ -132616,9 +132616,38 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Substantivo",
     "lemma": "الله",
     "notes": [
-      "Nome próprio (alá/Deus em árabe).",
+      "Nome próprio (Deus em árabe).",
     ],
-    "tables": [],
+    "tables": [
+      {
+        "caption": "Casos — اللهُ (Allāh, Deus)",
+        "head": [
+          "caso",
+          "forma",
+          "transliteração",
+        ],
+        "note": "Nome próprio, sempre definido: só singular. Depois de vogal o alif da primeira sílaba não se pronuncia (بِسْمِ اللهِ, bismi-llāhi).",
+        "rows": [
+          [
+            "nominativo",
+            "اللهُ",
+            "allāhu",
+          ],
+          [
+            "genitivo",
+            "اللهِ",
+            "allāhi",
+          ],
+          [
+            "acusativo",
+            "اللهَ",
+            "allāha",
+          ],
+        ],
+        "section": "Substantivo (الأسماء)",
+        "wordClass": "noun",
+      },
+    ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%D8%A7%D9%84%D9%84%D9%87#Arabic",
   },
   "الليل": {
@@ -134924,7 +134953,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (كَانَ) e cai diante de sufixo consonantal (كُنْتُ).",
+        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (جَاءَ) e cai diante de sufixo consonantal (جِءْتُ).",
         "rows": [
           [
             "ativo",
@@ -134958,7 +134987,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Presente: يَفْعِلُ → يَبِيعُ (médio vira ي longa).",
+        "note": "Presente: يَفْعِلُ → يَجِيءُ (médio vira ي longa).",
         "rows": [
           [
             "ativo",
@@ -135260,7 +135289,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (كَانَ) e cai diante de sufixo consonantal (كُنْتُ).",
+        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (زَاجَ) e cai diante de sufixo consonantal (زُجْتُ).",
         "rows": [
           [
             "ativo",
@@ -135294,7 +135323,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Presente: يَفْعُلُ → يَكُونُ (médio vira و longa).",
+        "note": "Presente: يَفْعُلُ → يَزُوجُ (médio vira و longa).",
         "rows": [
           [
             "ativo",
@@ -135412,7 +135441,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (كَانَ) e cai diante de sufixo consonantal (كُنْتُ).",
+        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (سَادَ) e cai diante de sufixo consonantal (سُدْتُ).",
         "rows": [
           [
             "ativo",
@@ -135446,7 +135475,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Presente: يَفْعُلُ → يَكُونُ (médio vira و longa).",
+        "note": "Presente: يَفْعُلُ → يَسُودُ (médio vira و longa).",
         "rows": [
           [
             "ativo",
@@ -135530,7 +135559,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (كَانَ) e cai diante de sufixo consonantal (كُنْتُ).",
+        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (سَادَ) e cai diante de sufixo consonantal (سِدْتُ).",
         "rows": [
           [
             "ativo",
@@ -135564,7 +135593,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Presente: يَفْعِلُ → يَبِيعُ (médio vira ي longa).",
+        "note": "Presente: يَفْعِلُ → يَسِيدُ (médio vira ي longa).",
         "rows": [
           [
             "ativo",
@@ -135648,7 +135677,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (كَانَ) e cai diante de sufixo consonantal (كُنْتُ).",
+        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (شَارَ) e cai diante de sufixo consonantal (شُرْتُ).",
         "rows": [
           [
             "ativo",
@@ -135682,7 +135711,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Presente: يَفْعُلُ → يَكُونُ (médio vira و longa).",
+        "note": "Presente: يَفْعُلُ → يَشُورُ (médio vira و longa).",
         "rows": [
           [
             "ativo",
@@ -136304,7 +136333,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (كَانَ) e cai diante de sufixo consonantal (كُنْتُ).",
+        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (جَاءَ) e cai diante de sufixo consonantal (جِءْتُ).",
         "rows": [
           [
             "ativo",
@@ -136338,7 +136367,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Presente: يَفْعِلُ → يَبِيعُ (médio vira ي longa).",
+        "note": "Presente: يَفْعِلُ → يَجِيءُ (médio vira ي longa).",
         "rows": [
           [
             "ativo",
@@ -136667,7 +136696,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (كَانَ) e cai diante de sufixo consonantal (كُنْتُ).",
+        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (قَالَ) e cai diante de sufixo consonantal (قُلْتُ).",
         "rows": [
           [
             "ativo",
@@ -136701,7 +136730,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Presente: يَفْعُلُ → يَكُونُ (médio vira و longa).",
+        "note": "Presente: يَفْعُلُ → يَقُولُ (médio vira و longa).",
         "rows": [
           [
             "ativo",
@@ -136897,7 +136926,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (كَانَ) e cai diante de sufixo consonantal (كُنْتُ).",
+        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (قَالَ) e cai diante de sufixo consonantal (قُلْتُ).",
         "rows": [
           [
             "ativo",
@@ -136931,7 +136960,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Presente: يَفْعُلُ → يَكُونُ (médio vira و longa).",
+        "note": "Presente: يَفْعُلُ → يَقُولُ (médio vira و longa).",
         "rows": [
           [
             "ativo",
@@ -137063,7 +137092,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (كَانَ) e cai diante de sufixo consonantal (كُنْتُ).",
+        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (قَالَ) e cai diante de sufixo consonantal (قُلْتُ).",
         "rows": [
           [
             "ativo",
@@ -137097,7 +137126,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Presente: يَفْعُلُ → يَكُونُ (médio vira و longa).",
+        "note": "Presente: يَفْعُلُ → يَقُولُ (médio vira و longa).",
         "rows": [
           [
             "ativo",
@@ -137813,7 +137842,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (كَانَ) e cai diante de sufixo consonantal (كُنْتُ).",
+        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (قَالَ) e cai diante de sufixo consonantal (قُلْتُ).",
         "rows": [
           [
             "ativo",
@@ -137847,7 +137876,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Presente: يَفْعُلُ → يَكُونُ (médio vira و longa).",
+        "note": "Presente: يَفْعُلُ → يَقُولُ (médio vira و longa).",
         "rows": [
           [
             "ativo",
@@ -138680,7 +138709,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (كَانَ) e cai diante de sufixo consonantal (كُنْتُ).",
+        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (مَاتَ) e cai diante de sufixo consonantal (مُتْتُ).",
         "rows": [
           [
             "ativo",
@@ -138714,7 +138743,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Presente: يَفْعُلُ → يَكُونُ (médio vira و longa).",
+        "note": "Presente: يَفْعُلُ → يَمُوتُ (médio vira و longa).",
         "rows": [
           [
             "ativo",
@@ -138798,7 +138827,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (كَانَ) e cai diante de sufixo consonantal (كُنْتُ).",
+        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (مَاتَ) e cai diante de sufixo consonantal (مِتْتُ).",
         "rows": [
           [
             "ativo",
@@ -138832,7 +138861,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Presente: يَفْعِلُ → يَبِيعُ (médio vira ي longa).",
+        "note": "Presente: يَفْعِلُ → يَمِيتُ (médio vira ي longa).",
         "rows": [
           [
             "ativo",
@@ -140281,7 +140310,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (كَانَ) e cai diante de sufixo consonantal (كُنْتُ).",
+        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (شَارَ) e cai diante de sufixo consonantal (شُرْتُ).",
         "rows": [
           [
             "ativo",
@@ -140315,7 +140344,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Presente: يَفْعُلُ → يَكُونُ (médio vira و longa).",
+        "note": "Presente: يَفْعُلُ → يَشُورُ (médio vira و longa).",
         "rows": [
           [
             "ativo",
@@ -140400,7 +140429,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (كَانَ) e cai diante de sufixo consonantal (كُنْتُ).",
+        "note": "Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (قَالَ) e cai diante de sufixo consonantal (قُلْتُ).",
         "rows": [
           [
             "ativo",
@@ -140434,7 +140463,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Presente: يَفْعُلُ → يَكُونُ (médio vira و longa).",
+        "note": "Presente: يَفْعُلُ → يَقُولُ (médio vira و longa).",
         "rows": [
           [
             "ativo",
@@ -141164,7 +141193,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Forma IV causativa de raiz côncava: و longo virá أ no passado (أَضَاءَ), ي no presente (يُضِيءُ).",
+        "note": "Forma IV causativa de raiz côncava: o و do meio vira ا longa no passado (أَضَاءَ) e ي longo no presente (يُضِيءُ).",
         "rows": [
           [
             "passado 3sg m",

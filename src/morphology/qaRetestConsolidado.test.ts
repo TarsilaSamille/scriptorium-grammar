@@ -344,7 +344,8 @@ describe('ERR-44 — Deus é substantivo/nome próprio, nunca verbo', () => {
     expect(es.analyze('Dios')?.kindId).toBe('noun');
     const ar = loadMorphSync('ar');
     expect(ar.analyze('الله')?.kindId).toBe('noun');
-    expect(ar.analyze('الله')?.tables).toEqual([]);
+    // ERR-216: tabela de casos (nominativo/genitivo/acusativo), nunca paradigma verbal.
+    expect(ar.analyze('الله')?.tables.map((t) => t.caption)).toEqual(['Casos — اللهُ (Allāh, Deus)']);
   });
 });
 

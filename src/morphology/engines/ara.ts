@@ -520,14 +520,14 @@ function verbTablesAjwaf(display: string, r1: string, r2: string, r3: string): M
       `Passado (الماضي) — ${display}`,
       HEAD10,
       [['ativo', ...past]],
-      'Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (كَانَ) e cai diante de sufixo consonantal (كُنْتُ).',
+      `Verbo أجوف (médio و/ي): o radical médio aparece como ا longa na 3ª pessoa (${past[3]}) e cai diante de sufixo consonantal (${past[0]}).`,
       SEC_VERB,
     ),
     table(
       `Presente (المضارع) — ${display}`,
       HEAD10,
       [['ativo', ...pres]],
-      `Presente: ${tipoA ? 'يَفْعَلُ → يَخَافُ' : isYa ? 'يَفْعِلُ → يَبِيعُ' : 'يَفْعُلُ → يَكُونُ'} (médio vira ${L} longa).`,
+      `Presente: ${tipoA ? 'يَفْعَلُ' : isYa ? 'يَفْعِلُ' : 'يَفْعُلُ'} → ${pres[3]} (médio vira ${L} longa).`,
       SEC_VERB,
     ),
     table(
@@ -1423,8 +1423,21 @@ export function analyzeArabicWord(
       kind: 'noun',
       stem: word,
       root: '—',
-      tables: [],
-      notes: ['Nome próprio (alá/Deus em árabe).'],
+      // ERR-216: casos e transliteração (Deus não tem dual nem plural).
+      tables: [
+        table(
+          'Casos — اللهُ (Allāh, Deus)',
+          ['caso', 'forma', 'transliteração'],
+          [
+            ['nominativo', 'اللهُ', 'allāhu'],
+            ['genitivo', 'اللهِ', 'allāhi'],
+            ['acusativo', 'اللهَ', 'allāha'],
+          ],
+          'Nome próprio, sempre definido: só singular. Depois de vogal o alif da primeira sílaba não se pronuncia (بِسْمِ اللهِ, bismi-llāhi).',
+          SEC_NOUN,
+        ),
+      ],
+      notes: ['Nome próprio (Deus em árabe).'],
       gloss: 'Deus',
     };
   }
@@ -1981,7 +1994,7 @@ export function analyzeArabicWord(
             ['masdar', 'إِضَاءَةٌ'],
             ['particípio ativo', 'مُضِيءٌ'],
           ],
-          'Forma IV causativa de raiz côncava: و longo virá أ no passado (أَضَاءَ), ي no presente (يُضِيءُ).',
+          'Forma IV causativa de raiz côncava: o و do meio vira ا longa no passado (أَضَاءَ) e ي longo no presente (يُضِيءُ).',
           SEC_VERB,
         ),
       ],
