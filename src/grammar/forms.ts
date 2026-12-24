@@ -131,6 +131,18 @@ export function generateFormsFromTables(
     if (seenKeys.has(key)) return;
     seenKeys.add(key);
     forms.push(tok);
+    // ERR-221: o texto escreve o possessivo de Deus com hífen (firman-Nya,
+    // kasih-Mu): a célula firmannya também procura essa grafia.
+    const cl = tab === 'id' ? tok.match(/^([a-z]{3,})(nya|ku|mu)$/) : null;
+    // Só quando a base é o próprio lema (firman + nya), não palavras que terminam assim.
+    if (cl && cl[1] === cleanLemma.toLowerCase()) {
+      const hif = `${cl[1]}-${cl[2] === 'nya' ? 'Nya' : cl[2] === 'ku' ? 'Ku' : 'Mu'}`;
+      const k2 = surfaceOccurrenceKey(tab, hif);
+      if (!seenKeys.has(k2)) {
+        seenKeys.add(k2);
+        forms.push(hif);
+      }
+    }
   };
 
   if (cleanLemma && !(hasPointedArabicForms && !hasDistinctiveMarks('ar', cleanLemma))) {

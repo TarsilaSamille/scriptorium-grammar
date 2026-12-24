@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { loadMorphSync } from '../adaptersSync';
-import { filterVerbHomographForms } from '../../grammar/forms';
+import { filterVerbHomographForms, generateFormsFromTables } from '../../grammar/forms';
 
 const analisar = (lang: string, w: string, opts?: Parameters<ReturnType<typeof loadMorphSync>['analyze']>[1]) =>
   loadMorphSync(lang).analyze(w, opts);
@@ -69,6 +69,11 @@ describe('QA 24/12 — auditorias da gramática', () => {
     expect(analisar('ko', '사랑하사')?.lemma).toBe('사랑하다');
     expect(analisar('ko', '이르시되')?.lemma).toBe('이르다');
     expect(analisar('ko', '빛이')?.lemma).toBe('빛');
+  });
+
+  it('ERR-221: a célula firmannya também procura firman-Nya', () => {
+    const tabelas = [{ caption: 'Possessivos — firman', head: ['pessoa', 'forma'], rows: [['3ª', 'firmannya']] }] as never;
+    expect(generateFormsFromTables(tabelas, 'firman', 'id')).toEqual(expect.arrayContaining(['firmannya', 'firman-Nya']));
   });
 });
 
