@@ -39,24 +39,24 @@
   ],
   "preposition": [
     {
-      "caption": "介词 (preposições)",
+      "caption": "介詞 (preposições)",
       "head": ["Preposição", "Uso", "Exemplo"],
       "rows": [
         ["在 zài", "em, no lugar de", "在耶路撒冷 em Jerusalém"],
-        ["从 cóng", "de, a partir de", "从…到… de…até"],
-        ["到 dào", "até, para", "到城门 até o portão"],
-        ["对 duì", "para, em relação a", "对神 para com Deus"],
+        ["從 / 从 cóng", "de, a partir de", "從…到… de…até"],
+        ["到 dào", "até, para", "到城門 até o portão"],
+        ["對 / 对 duì", "para, em relação a", "對神 para com Deus"],
         ["跟 gēn", "com", "跟他一起 com ele"],
-        ["向 xiàng", "em direção a", "向东方 — para o leste"],
-        ["往 wǎng", "em direção a", "往城里 para a cidade"],
+        ["向 xiàng", "em direção a", "向東方 — para o leste"],
+        ["往 wǎng", "em direção a", "往城裡 para a cidade"],
         ["由 yóu", "por (agente), por (meio)", "由他所造 — por ele criado"],
         ["按 àn", "conforme, de acordo com", "按律法 conforme a lei"],
-        ["依 yī / 据 jù", "conforme, segundo", "据圣经 segundo a Escritura"],
+        ["依 yī / 據 (据) jù", "conforme, segundo", "據聖經 segundo a Escritura"],
         ["比 bǐ", "que (comparação)", "比…更大 maior que"],
         ["除 chú", "exceto, além de", "除了耶穌 além de Jesus"],
         ["朝 cháo", "em direção a (pessoa)", "朝他 toque — em direção a ele"],
-        ["为 wèi", "por, em prol de", "为他舍己 — por ele"],
-        ["关于 guānyú / 对于 duìyú", "acerca de, a respeito de", "关于律法 acerca da lei"]
+        ["為 / 为 wèi", "por, em prol de", "為他捨己 — por ele"],
+        ["關於 (关于) guānyú / 對於 (对于) duìyú", "acerca de, a respeito de", "關於律法 acerca da lei"]
       ],
       "note": "Atenção: 把 (bǎ) e 被 (bèi) NÃO estão aqui — são marcadores de construção (ver Partícula), não preposições. Também não são partículas aspectuais: não marcam aspecto."
     }

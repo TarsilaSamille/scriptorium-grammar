@@ -276,9 +276,13 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
       analysis?.tables?.length && analysis.kindId !== 'unknown'
         ? analysis.tables.filter(
             (t) =>
-              t.wordClass === activeClass || (activeClass === 'determiner' && t.wordClass === 'pronoun'),
+              !/^Caracteres\b/.test(t.caption ?? '') &&
+              (t.wordClass === activeClass || (activeClass === 'determiner' && t.wordClass === 'pronoun')),
           )
         : [];
+    const charTables = (analysis?.tables ?? []).filter(
+      (t) => /^Caracteres\b/.test(t.caption ?? '') && !dedicatedClosedTables.includes(t),
+    );
     // ERR-133: a tabela da contração (nele = em + ele, au = à + le) é a
     // explicação da própria palavra; vem antes da tabela geral da classe.
     const contractionTables = (analysis?.tables ?? []).filter(
@@ -296,8 +300,9 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
       // ERR-148: sem tabela própria da classe, a palavra invariável caía nas
       // tabelas de flexão do motor (plural, conjugação) — ~2.150 casos nos 15
       // idiomas. Agora mostra a ficha de palavra invariável.
+      // ERR-211: preserva o bloco "Caracteres — ..." junto à tabela da classe fechada (ZH).
       rawTables = closed.length
-        ? [...contractionTables, ...closed]
+        ? [...contractionTables, ...closed, ...charTables]
         : [...contractionTables, ...buildInvariantTable(targetSurface, activeClass, appLang, tab)];
     }
   } else if (analysis?.tables?.length) {

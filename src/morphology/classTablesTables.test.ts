@@ -3282,7 +3282,7 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
   ],
   preposition: [
     {
-      "caption": "介词 (preposições)",
+      "caption": "介詞 (preposições)",
       "head": [
         "Preposição",
         "Uso",
@@ -3295,19 +3295,19 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
           "在耶路撒冷 em Jerusalém"
         ],
         [
-          "从 cóng",
+          "從 / 从 cóng",
           "de, a partir de",
-          "从…到… de…até"
+          "從…到… de…até"
         ],
         [
           "到 dào",
           "até, para",
-          "到城门 até o portão"
+          "到城門 até o portão"
         ],
         [
-          "对 duì",
+          "對 / 对 duì",
           "para, em relação a",
-          "对神 para com Deus"
+          "對神 para com Deus"
         ],
         [
           "跟 gēn",
@@ -3317,12 +3317,12 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
         [
           "向 xiàng",
           "em direção a",
-          "向东方 — para o leste"
+          "向東方 — para o leste"
         ],
         [
           "往 wǎng",
           "em direção a",
-          "往城里 para a cidade"
+          "往城裡 para a cidade"
         ],
         [
           "由 yóu",
@@ -3335,9 +3335,9 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
           "按律法 conforme a lei"
         ],
         [
-          "依 yī / 据 jù",
+          "依 yī / 據 (据) jù",
           "conforme, segundo",
-          "据圣经 segundo a Escritura"
+          "據聖經 segundo a Escritura"
         ],
         [
           "比 bǐ",
@@ -3355,14 +3355,14 @@ const ESPERADO_ZH: Record<string, unknown[]> = {
           "朝他 toque — em direção a ele"
         ],
         [
-          "为 wèi",
+          "為 / 为 wèi",
           "por, em prol de",
-          "为他舍己 — por ele"
+          "為他捨己 — por ele"
         ],
         [
-          "关于 guānyú / 对于 duìyú",
+          "關於 (关于) guānyú / 對於 (对于) duìyú",
           "acerca de, a respeito de",
-          "关于律法 acerca da lei"
+          "關於律法 acerca da lei"
         ]
       ],
       "note": "Atenção: 把 (bǎ) e 被 (bèi) NÃO estão aqui — são marcadores de construção (ver Partícula), não preposições. Também não são partículas aspectuais: não marcam aspecto."
