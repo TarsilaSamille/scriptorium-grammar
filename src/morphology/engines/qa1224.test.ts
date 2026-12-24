@@ -32,5 +32,17 @@ describe('QA 24/12 — auditorias da gramática', () => {
     }
     expect(cells('pt', 'azul')).toContain('azuis');
   });
+
+  it('ERR-213: אֵת é partícula com transliteração', () => {
+    const a = analisar('heb', 'אֵת');
+    expect(a?.tables[0].caption).toBe('Partícula — אֵת');
+    expect(cells('heb', 'אֵת')).toContain('ʾet');
+  });
+
+  it('ERR-213: a ficha do lema mostra os clíticos da forma do texto', () => {
+    const a = analisar('heb', 'שָׁמַיִם', { surface: 'הַשָּׁמַיִם' });
+    const card = a?.tables.find((t) => t.caption === 'A palavra');
+    expect(card?.rows.find((r) => r[0] === 'clíticos')?.[1]).toContain('הַ');
+  });
 });
 

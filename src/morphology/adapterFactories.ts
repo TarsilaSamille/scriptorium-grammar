@@ -346,7 +346,14 @@ export const ADAPTER_FACTORIES = {
         // leva ao mesmo lema (בַּעֲצַת → עֵצָה: clíticos בַּ).
         if (a && opts.surface && opts.surface !== lemma && !String(a.kind).startsWith('verb')) {
           const r = m.analyzeHebrewWord(opts.surface);
-          const card = r?.lemma.normalize('NFC') === a.lemma.normalize('NFC') ? r.tables.find((t) => t.caption === 'A palavra') : undefined;
+          const cardDaForma = r?.tables.find((t) => t.caption === 'A palavra');
+          // A análise da forma devolve a própria forma como lema (הַשָּׁמַיִם) e
+          // a base sem clítico na linha "base": vale também quando a base é o lema (ERR-213).
+          const baseDaForma = cardDaForma?.rows.find((row) => row[0] === 'base')?.[1];
+          const mesmoLema =
+            r?.lemma.normalize('NFC') === a.lemma.normalize('NFC') ||
+            (!!baseDaForma && m.stripNiqqud(baseDaForma) === m.stripNiqqud(a.lemma));
+          const card = mesmoLema ? cardDaForma : undefined;
           if (card) {
             const pick = (k: string) => card.rows.find((row) => row[0] === k);
             const cur = a;

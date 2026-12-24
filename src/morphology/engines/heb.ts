@@ -1476,6 +1476,29 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
         ? (punt.root?.length === 3 ? verbResult(punt.lemma, punt.root) : analyzeHebrewWordImpl(punt.lemma)).tables.filter((t) => /qatal|yiqtol|Pa'al|Imperativo/i.test(t.caption))
         : [];
     const comVav = punt.kind === 'verb' && /^ו[\u05B0-\u05BC]/.test(input);
+    // ERR-213: אֵת é partícula; mostra a transliteração e as formas que ela toma.
+    if (punt.lemma === 'אֵת') {
+      return {
+        lemma: punt.lemma,
+        kind: 'particle',
+        root: punt.root ?? '',
+        tables: [
+          table(
+            `Partícula — ${input}`,
+            ['forma', 'transliteração', 'uso'],
+            [
+              ['אֵת', 'ʾet', 'marca o objeto direto definido (não se traduz)'],
+              ['אֶת־', 'ʾet-', 'a mesma partícula ligada por maqaf à palavra seguinte'],
+              ['אֹתוֹ', 'ʾoto', 'com sufixo pronominal: “o, a ele”'],
+            ],
+            'Partícula invariável: não tem gênero, número nem casos. A mesma grafia também é a preposição “com” (com sufixo: אִתּוֹ, “com ele”). Não confundir com o pronome אַתְּ (tu, fem.).',
+            'Partícula',
+          ),
+        ],
+        notes: [`${input} → partícula do objeto direto (ʾet).`],
+        gloss: punt.gloss,
+      };
+    }
     return {
       lemma: punt.lemma,
       kind: punt.kind,
@@ -1488,7 +1511,7 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
             [input, punt.lemma, punt.root ?? '—'],
             ...(comVav ? [['clítico', 'וַ “e” (sequência da narrativa)', '—']] : []),
           ],
-          'Análise direta do verbete curado (auditoria de gramática).',
+          `${puntLabel}: análise conferida à mão.`,
           // ERR-151: a seção aparecia em inglês ("conjunction").
           puntLabel,
         ),
