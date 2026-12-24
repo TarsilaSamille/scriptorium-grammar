@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { loadMorphSync } from '../adaptersSync';
+import { filterVerbHomographForms } from '../../grammar/forms';
 
 const analisar = (lang: string, w: string, opts?: Parameters<ReturnType<typeof loadMorphSync>['analyze']>[1]) =>
   loadMorphSync(lang).analyze(w, opts);
@@ -53,6 +54,14 @@ describe('QA 24/12 — auditorias da gramática', () => {
     const iv = (analisar('ar', 'يُضِيءُ')?.tables ?? []).map((t) => t.note ?? '').join(' ');
     expect(iv).not.toContain('virá');
     expect(cells('ar', 'اللهُ')).toContain('allāhi');
+  });
+
+  it('ERR-218: no paradigma do nome, a forma que é verbo de outro lema não conta (ἀγαπῶν)', () => {
+    const dic: Record<string, { root: string; pos: string }> = {
+      ἀγαπῶν: { root: 'ἀγαπάω', pos: 'VERB/ADJ' },
+      ἀγάπης: { root: 'ἀγάπη', pos: 'NOUN' },
+    };
+    expect(filterVerbHomographForms(['ἀγάπη', 'ἀγάπης', 'ἀγαπῶν'], 'ἀγάπη', false, (f) => dic[f] as never)).toEqual(['ἀγάπη', 'ἀγάπης']);
   });
 });
 

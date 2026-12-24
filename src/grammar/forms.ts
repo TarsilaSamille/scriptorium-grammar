@@ -283,8 +283,22 @@ export function filterVerbHomographForms(
   isVerb: boolean,
   lookupEntry: (form: string) => HomographDictEntry | null | undefined,
 ): string[] {
-  if (!isVerb) return forms;
   const wanted = lemma.trim().toLowerCase();
+  if (!isVerb) {
+    // ERR-218: no paradigma de um nome (ἀγάπη), a forma que o dicionário dá
+    // como verbo de outro lema (ἀγαπῶν ← ἀγαπάω) não conta: seus versículos
+    // são do particípio, não do substantivo.
+    return forms.filter((f) => {
+      if (f.trim().toLowerCase() === wanted) return true;
+      const entry = lookupEntry(f);
+      if (!entry || typeof entry !== 'object') return true;
+      const pos = typeof entry.pos === 'string' ? entry.pos : '';
+      if (!/^VERB(\/|$)/i.test(pos)) return true;
+      const root = typeof entry.root === 'string' ? entry.root.trim() : '';
+      if (!root || root.includes(';')) return true;
+      return root.normalize('NFC').toLowerCase() === wanted.normalize('NFC');
+    });
+  }
   return forms.filter((f) => {
     if (f.trim().toLowerCase() === wanted) return true;
     const entry = lookupEntry(f);
