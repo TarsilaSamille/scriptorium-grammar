@@ -1473,7 +1473,7 @@ const ESPERADO_ES: Record<string, unknown[]> = {
         ],
         [
           "Posesivos",
-          "mío, tuyo, suyo",
+          "mío, tuyo, suyo, nuestro, vuestro",
           "nuestros, vuestros, suyos"
         ],
         [

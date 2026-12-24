@@ -319,8 +319,9 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
 function nounTables(word: string): { tables: MorphTable[]; notes: string[] } {
   const low = word.toLowerCase();
   let gender = 'masculino / feminino (ver dicionário)';
-  if (/(age|ment|eau|isme|al|er|oir|teur)$/.test(low)) gender = 'masculino (provável)';
-  if (/(tion|sion|té|ance|ence|ure|ette|elle|aison|ade)$/.test(low)) gender = 'feminino (provável)';
+  if (low === 'eau' || low === 'peau') gender = 'feminino';
+  else if (/(age|ment|eau|isme|al|er|oir|teur)$/.test(low)) gender = 'masculino (provável)';
+  else if (/(tion|sion|té|ance|ence|ure|ette|elle|aison|ade)$/.test(low)) gender = 'feminino (provável)';
   let plural = word + 's';
   const irregPl = Object.keys(FR_PL_IRREG).find((k) => FR_PL_IRREG[k] === low);
   if (irregPl) plural = irregPl;

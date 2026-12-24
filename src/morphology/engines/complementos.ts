@@ -13,11 +13,17 @@ const partes = (c: string): string[] => c.split(' / ').map((x) => x.trim()).filt
 const troca = (formas: string[], pares: [RegExp, string][]): string[] =>
   formas.map((f) => partes(f).map((p) => pares.reduce((a, [de, para]) => a.replace(de, para), p)).join(' / '));
 
+const PARTICIPIO_INVARIAVEL: Partial<Record<LinguaRomanica, Set<string>>> = {
+  es: new Set(['sido']),
+  fr: new Set(['été']),
+};
+
 /** falado → falada, falados, faladas; mis → mise, mises. */
 function concordancia(lang: LinguaRomanica, part: string): string {
   const saida: string[] = [];
   for (const p of partes(part)) {
     if (!/^[a-zà-ÿœ]+$/.test(p)) continue;
+    if (PARTICIPIO_INVARIAVEL[lang]?.has(p)) continue;
     if (lang === 'fr') {
       const f = `${p.replace(/û$/, 'u')}e`;
       saida.push(f, ...(/[sx]$/.test(p) ? [] : [`${p.replace(/û$/, 'u')}s`]), `${f}s`);

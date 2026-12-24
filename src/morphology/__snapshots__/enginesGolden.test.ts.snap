@@ -82112,7 +82112,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "2ª pl",
           "3ª pl",
         ],
-        "note": "Futuro e condicional usam o tema do infinitivo (dir-).",
+        "note": "Futuro e condicional usam radical irregular (dir-).",
         "rows": [
           [
             "futuro",
@@ -82595,7 +82595,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "2ª pl",
           "3ª pl",
         ],
-        "note": "Futuro e condicional usam o tema do infinitivo (dir-).",
+        "note": "Futuro e condicional usam radical irregular (dir-).",
         "rows": [
           [
             "futuro",
@@ -83153,10 +83153,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "particípio",
             "sido",
           ],
-          [
-            "particípio (fem. e plural)",
-            "sida / sidos / sidas",
-          ],
         ],
         "section": "Imperativo · formas nominais",
         "wordClass": "verb",
@@ -83190,7 +83186,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "Posesivos",
-            "mío, tuyo, suyo",
+            "mío, tuyo, suyo, nuestro, vuestro",
             "nuestros, vuestros, suyos",
           ],
           [
@@ -83321,7 +83317,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "Posesivos",
-            "mío, tuyo, suyo",
+            "mío, tuyo, suyo, nuestro, vuestro",
             "nuestros, vuestros, suyos",
           ],
           [
@@ -84753,10 +84749,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "particípio",
             "sido",
           ],
-          [
-            "particípio (fem. e plural)",
-            "sida / sidos / sidas",
-          ],
         ],
         "section": "Imperativo · formas nominais",
         "wordClass": "verb",
@@ -85400,7 +85392,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "2ª pl",
           "3ª pl",
         ],
-        "note": "Futuro e condicional usam o tema do infinitivo (har-).",
+        "note": "Futuro e condicional usam radical irregular (har-).",
         "rows": [
           [
             "futuro",
@@ -85880,7 +85872,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "2ª pl",
           "3ª pl",
         ],
-        "note": "Futuro e condicional usam o tema do infinitivo (har-).",
+        "note": "Futuro e condicional usam radical irregular (har-).",
         "rows": [
           [
             "futuro",
@@ -87102,7 +87094,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "número",
           "forma",
         ],
-        "note": "Gênero: masculino / feminino (indefinido).",
+        "note": "Gênero: feminino.",
         "rows": [
           [
             "singular",
@@ -87171,7 +87163,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "número",
           "forma",
         ],
-        "note": "Gênero: masculino / feminino (indefinido).",
+        "note": "Gênero: feminino.",
         "rows": [
           [
             "singular",
@@ -88997,10 +88989,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "particípio",
             "sido",
           ],
-          [
-            "particípio (fem. e plural)",
-            "sida / sidos / sidas",
-          ],
         ],
         "section": "Imperativo · formas nominais",
         "wordClass": "verb",
@@ -89679,10 +89667,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "particípio",
             "sido",
           ],
-          [
-            "particípio (fem. e plural)",
-            "sida / sidos / sidas",
-          ],
         ],
         "section": "Imperativo · formas nominais",
         "wordClass": "verb",
@@ -90106,7 +90090,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "Posesivos",
-            "mío, tuyo, suyo",
+            "mío, tuyo, suyo, nuestro, vuestro",
             "nuestros, vuestros, suyos",
           ],
           [
@@ -91006,7 +90990,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "2ª pl",
           "3ª pl",
         ],
-        "note": "Futuro e condicional usam o tema do infinitivo (vendr-).",
+        "note": "Futuro e condicional usam radical irregular (vendr-).",
         "rows": [
           [
             "futuro",
@@ -91231,7 +91215,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "2ª pl",
           "3ª pl",
         ],
-        "note": "Futuro e condicional usam o tema do infinitivo (vendr-).",
+        "note": "Futuro e condicional usam radical irregular (vendr-).",
         "rows": [
           [
             "futuro",
@@ -94154,7 +94138,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "número",
           "forma",
         ],
-        "note": "Gênero: masculino (provável).",
+        "note": "Gênero: feminino.",
         "rows": [
           [
             "singular",
@@ -94188,7 +94172,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "número",
           "forma",
         ],
-        "note": "Gênero: masculino (provável).",
+        "note": "Gênero: feminino.",
         "rows": [
           [
             "singular",
@@ -94588,10 +94572,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio",
             "été",
-          ],
-          [
-            "particípio (fem. e plural)",
-            "étée / étés / étées",
           ],
         ],
         "section": "Imperativo · formas nominais",
@@ -99323,10 +99303,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "particípio",
             "été",
           ],
-          [
-            "particípio (fem. e plural)",
-            "étée / étés / étées",
-          ],
         ],
         "section": "Imperativo · formas nominais",
       },
@@ -101534,10 +101510,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "particípio",
             "été",
-          ],
-          [
-            "particípio (fem. e plural)",
-            "étée / étés / étées",
           ],
         ],
         "section": "Imperativo · formas nominais",

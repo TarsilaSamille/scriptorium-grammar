@@ -19,7 +19,7 @@
       "head": ["Tipo", "Singular", "Plural"],
       "rows": [
         ["Personales", "yo, tú, él/ella", "nosotros, vosotros, ellos/ellas"],
-        ["Posesivos", "mío, tuyo, suyo", "nuestros, vuestros, suyos"],
+        ["Posesivos", "mío, tuyo, suyo, nuestro, vuestro", "nuestros, vuestros, suyos"],
         ["Demonstrativos", "este, ese, aquel", "estos, esos, aquellos"]
       ]
     }

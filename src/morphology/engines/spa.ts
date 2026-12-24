@@ -282,7 +282,9 @@ function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec)
         ['futuro', ...fut],
         ['condicional', ...cond],
       ],
-      `Futuro e condicional usam o tema do infinitivo (${futStem}-).`,
+      futStem === display
+        ? `Futuro e condicional usam o tema do infinitivo (${futStem}-).`
+        : `Futuro e condicional usam radical irregular (${futStem}-).`,
       SEC_IND,
     ),
     table(
@@ -388,10 +390,16 @@ function fullIrregTables(display: string, s: (typeof FULL_IRREG)['ser']): MorphT
 
 function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gender: string } {
   const low = word.toLowerCase();
-  let gender = 'masculino / feminino (indefinido)';
-  if (/(o|or|aje|ambre|ema|oma|ista)$/.test(low)) gender = 'masculino (provável)';
-  if (/(a|ad|ud|umbre|ie|sis|itis|triz|esa|isa|ina)$/.test(low)) gender = 'feminino (provável)';
-  if (low.endsWith('ista')) gender = 'comum de dois gêneros';
+  const genderOverrides: Record<string, string> = {
+    luz: 'feminino',
+    país: 'masculino',
+  };
+  let gender = genderOverrides[low] ?? 'masculino / feminino (indefinido)';
+  if (!genderOverrides[low]) {
+    if (/(o|or|aje|ambre|ema|oma|ista)$/.test(low)) gender = 'masculino (provável)';
+    if (/(a|ad|ud|umbre|ie|sis|itis|triz|esa|isa|ina)$/.test(low)) gender = 'feminino (provável)';
+    if (low.endsWith('ista')) gender = 'comum de dois gêneros';
+  }
   let plural = word + 's';
   const irregPl = Object.keys(ES_NOUN_PL).find((k) => ES_NOUN_PL[k] === low);
   if (irregPl) plural = irregPl;
