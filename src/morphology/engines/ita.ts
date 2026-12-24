@@ -357,16 +357,22 @@ function adjectiveTables(word: string): MorphTable[] {
     ms = word;
     fs = word;
   }
-  const mpl = ms.endsWith('o')
-    ? ms.slice(0, -1) + 'i'
-    : ms.endsWith('e')
-      ? ms.slice(0, -1) + 'i'
-      : ms + 'i';
-  const fpl = fs.endsWith('a')
-    ? fs.slice(0, -1) + 'e'
-    : fs.endsWith('e')
-      ? fs.slice(0, -1) + 'i'
-      : fs + 'i';
+  const mpl = /[^ì]io$/i.test(ms)
+    ? ms.slice(0, -1)
+    : /([cg])o$/i.test(ms)
+      ? ms.slice(0, -1) + 'hi'
+      : ms.endsWith('o')
+        ? ms.slice(0, -1) + 'i'
+        : ms.endsWith('e')
+          ? ms.slice(0, -1) + 'i'
+          : ms + 'i';
+  const fpl = /([cg])a$/i.test(fs)
+    ? fs.slice(0, -1) + 'he'
+    : fs.endsWith('a')
+      ? fs.slice(0, -1) + 'e'
+      : fs.endsWith('e')
+        ? fs.slice(0, -1) + 'i'
+        : fs + 'i';
   return [
     adjectiveGenderTable({
       word,

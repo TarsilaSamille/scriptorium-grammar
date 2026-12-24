@@ -326,6 +326,7 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[] } {
   if (irregPl) plural = irregPl;
   else if (/[sxz]$/.test(low)) plural = word;
   else if (low.endsWith('eau')) plural = word.slice(0, -3) + 'eaux';
+  else if (low.endsWith('eu') && !['bleu', 'pneu'].includes(low)) plural = word + 'x';
   else if (low.endsWith('al')) plural = word.slice(0, -2) + 'aux';
   return {
     tables: [

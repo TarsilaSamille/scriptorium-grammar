@@ -51336,7 +51336,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des Morgens/es",
+            "des Morgens",
             "der Morgen",
           ],
           [
@@ -54086,7 +54086,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des Grass/es",
+            "des Grases",
             "der Grase",
           ],
           [
@@ -54159,11 +54159,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Substantivo (declinação)",
     "lemma": "Licht",
     "notes": [
-      "Gênero inferido: das (neutro). Plural inferido: Lichte — confira no dicionário da aba Leitura.",
+      "Gênero inferido: das (neutro). Plural inferido: Lichter — confira no dicionário da aba Leitura.",
     ],
     "tables": [
       {
-        "caption": "Declinação — Licht (das (neutro)) · plural Lichte",
+        "caption": "Declinação — Licht (das (neutro)) · plural Lichter",
         "head": [
           "caso",
           "singular",
@@ -54174,22 +54174,22 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "nominativo",
             "das Licht",
-            "die Lichte",
+            "die Lichter",
           ],
           [
             "genitivo",
             "des Lichts/es",
-            "der Lichte",
+            "der Lichter",
           ],
           [
             "dativo",
             "dem Licht",
-            "den Lichten",
+            "den Lichtern",
           ],
           [
             "acusativo",
             "das Licht",
-            "die Lichte",
+            "die Lichter",
           ],
         ],
         "section": "Substantivo",
@@ -54224,7 +54224,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des Meers/es",
+            "des Meers",
             "der Meer",
           ],
           [
@@ -54270,7 +54270,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des Wassers/es",
+            "des Wassers",
             "der Wasser",
           ],
           [
@@ -54840,7 +54840,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des Himmels/es",
+            "des Himmels",
             "der Himmel",
           ],
           [
@@ -57975,7 +57975,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des himmels/es",
+            "des himmels",
             "der himmel",
           ],
           [
@@ -58855,11 +58855,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Substantivo (declinação)",
     "lemma": "licht",
     "notes": [
-      "Gênero inferido: das (neutro). Plural inferido: lichte — confira no dicionário da aba Leitura.",
+      "Gênero inferido: das (neutro). Plural inferido: Lichter — confira no dicionário da aba Leitura.",
     ],
     "tables": [
       {
-        "caption": "Declinação — licht (das (neutro)) · plural lichte",
+        "caption": "Declinação — licht (das (neutro)) · plural Lichter",
         "head": [
           "caso",
           "singular",
@@ -58870,22 +58870,22 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "nominativo",
             "das licht",
-            "die lichte",
+            "die Lichter",
           ],
           [
             "genitivo",
             "des lichts/es",
-            "der lichte",
+            "der Lichter",
           ],
           [
             "dativo",
             "dem licht",
-            "den lichten",
+            "den Lichtern",
           ],
           [
             "acusativo",
             "das licht",
-            "die lichte",
+            "die Lichter",
           ],
         ],
         "section": "Substantivo",
@@ -59623,7 +59623,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des morgens/es",
+            "des morgens",
             "der morgen",
           ],
           [
@@ -64571,7 +64571,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des Wassers/es",
+            "des Wassers",
             "der Wasser",
           ],
           [
@@ -64618,7 +64618,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des Wassers/es",
+            "des Wassers",
             "der Wasser",
           ],
           [
@@ -78325,7 +78325,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "plural",
-            "dios",
+            "dioses",
           ],
         ],
         "section": "Substantivo",
@@ -82745,7 +82745,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "plural",
-            "dios",
+            "dioses",
           ],
         ],
         "section": "Substantivo",
@@ -91454,7 +91454,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "plural",
-            "dieus",
+            "dieux",
           ],
         ],
         "section": "Substantivo",
@@ -93412,7 +93412,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "plural",
-            "dieus",
+            "dieux",
           ],
         ],
         "section": "Substantivo",
@@ -96269,7 +96269,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "plural",
-            "lieus",
+            "lieux",
           ],
         ],
         "section": "Substantivo",
@@ -97038,7 +97038,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "plural",
-            "milieus",
+            "milieux",
           ],
         ],
         "section": "Substantivo",

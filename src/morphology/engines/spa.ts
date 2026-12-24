@@ -393,7 +393,9 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gend
   if (/(a|ad|ud|umbre|ie|sis|itis|triz|esa|isa|ina)$/.test(low)) gender = 'feminino (provável)';
   if (low.endsWith('ista')) gender = 'comum de dois gêneros';
   let plural = word + 's';
-  if (/[aeiouáéíóú]s$/.test(low)) plural = word;
+  const irregPl = Object.keys(ES_NOUN_PL).find((k) => ES_NOUN_PL[k] === low);
+  if (irregPl) plural = irregPl;
+  else if (/[aeiouáéíóú]s$/.test(low)) plural = word;
   else if (/[áéíóú][ns]$/.test(low)) {
     const deacc: Record<string, string> = { á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u' };
     plural = `${word.slice(0, -2)}${deacc[word.slice(-2, -1).toLowerCase()] ?? word.slice(-2, -1)}${word.slice(-1)}es`;

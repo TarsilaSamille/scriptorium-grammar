@@ -425,12 +425,15 @@ function nounTables(word: string): {
       'tier',
       'gebet',
       'evangelium',
+      'glas',
+      'herz',
     ].includes(low)
   )
     gender = 'das (neutro)';
   // -nis: neutro por padrão (Geheimnis), feminino nos abstratos listados.
   if (low.endsWith('nis')) gender = DE_NIS_FEM.has(low) ? 'die (fem.)' : 'das (neutro)';
-  if (DE_WEAK_MASC.has(low)) gender = 'der (masc.)';
+  const MIXED_MASC = new Set(['name', 'glaube', 'friede', 'wille', 'gedanke']);
+  if (DE_WEAK_MASC.has(low) || MIXED_MASC.has(low)) gender = 'der (masc.)';
   const umlautLast = (w: string): string =>
     w.replace(/(au|Au|[aouAOU])([^aouäöüAOUÄÖÜ]*)$/, (_, v: string, tail: string) => {
       const map: Record<string, string> = {
@@ -448,11 +451,12 @@ function nounTables(word: string): {
   // Plurais irregulares lexicais: a regra mecânica *Anfange não existe.
   const PLURAL_IRREG: Record<string, string> = semProto(PLURAL_IRREG_JSON) as unknown as Record<string, string>;
   let plural = PLURAL_IRREG[low] ?? `${word}e`;
-  const weakMasc = DE_WEAK_MASC.has(low);
+  const weakMasc = DE_WEAK_MASC.has(low) || MIXED_MASC.has(low);
+  const mixedMasc = MIXED_MASC.has(low);
   if (low.endsWith('nis')) plural = `${word}se`;
-  else if (weakMasc) plural = low.endsWith('e') ? `${word}n` : `${word}en`;
-  else if (!PLURAL_IRREG[low] && low.endsWith('e')) plural = `${word}n`;
   else if (PLURAL_IRREG[low]) plural = PLURAL_IRREG[low];
+  else if (weakMasc) plural = low.endsWith('e') ? `${word}n` : `${word}en`;
+  else if (low.endsWith('e')) plural = `${word}n`;
   else if (/vater$|mutter$|bruder$/.test(low)) plural = umlautLast(word);
   else if (/el$|er$|en$/.test(low)) plural = word;
   else if (gender.startsWith('die')) plural = `${word}en`;
@@ -463,6 +467,42 @@ function nounTables(word: string): {
     : gender.startsWith('die')
       ? ['die', 'der', 'der', 'die']
       : ['das', 'des', 'dem', 'das'];
+  let genSg: string;
+  let datSg: string;
+  let accSg: string;
+  if (gender.startsWith('die')) {
+    genSg = word;
+    datSg = word;
+    accSg = word;
+  } else if (low === 'herz') {
+    genSg = `${word}ens`;
+    datSg = `${word}en`;
+    accSg = word;
+  } else if (low === 'herr') {
+    genSg = `${word}n`;
+    datSg = `${word}n`;
+    accSg = `${word}n`;
+  } else if (mixedMasc) {
+    genSg = `${word}ns`;
+    datSg = `${word}n`;
+    accSg = `${word}n`;
+  } else if (weakMasc) {
+    genSg = plural;
+    datSg = plural;
+    accSg = plural;
+  } else if (/[sßxz]$/.test(low)) {
+    genSg = `${word}es`;
+    datSg = word;
+    accSg = word;
+  } else if (/(er|el|en)$/.test(low)) {
+    genSg = `${word}s`;
+    datSg = word;
+    accSg = word;
+  } else {
+    genSg = `${word}s/es`;
+    datSg = word;
+    accSg = word;
+  }
   return {
     gender,
     plural,
@@ -472,13 +512,9 @@ function nounTables(word: string): {
         ['caso', 'singular', 'plural'],
         [
           ['nominativo', `${art[0]} ${word}`, `die ${plural}`],
-          [
-            'genitivo',
-            `${art[1]} ${weakMasc ? plural : `${word}${gender.startsWith('die') ? '' : 's/es'}`}`,
-            `der ${plural}`,
-          ],
-          ['dativo', `${art[2]} ${weakMasc ? plural : word}`, `den ${plural}${/[ns]$/.test(plural) ? '' : 'n'}`],
-          ['acusativo', `${art[3]} ${weakMasc ? plural : word}`, `die ${plural}`],
+          ['genitivo', `${art[1]} ${genSg}`, `der ${plural}`],
+          ['dativo', `${art[2]} ${datSg}`, `den ${plural}${/[ns]$/.test(plural) ? '' : 'n'}`],
+          ['acusativo', `${art[3]} ${accSg}`, `die ${plural}`],
         ],
         'Masculinos fracos (Herr, Mensch, Name) fazem acus./gen./dat. sg. em -(e)n.',
         'Substantivo',

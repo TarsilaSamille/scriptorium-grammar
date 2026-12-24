@@ -520,8 +520,22 @@ function verbTables(
 
 function nounTables(word: string): { tables: MorphTable[]; notes: string[] } {
   const low = word.toLowerCase();
+  const IRREG_PL: Record<string, string> = {
+    man: 'men',
+    woman: 'women',
+    child: 'children',
+    foot: 'feet',
+    tooth: 'teeth',
+    mouse: 'mice',
+    ox: 'oxen',
+    sheep: 'sheep',
+    fish: 'fish',
+    deer: 'deer',
+    species: 'species',
+  };
   let plural = word + 's';
-  if (/(s|x|z|ch|sh)$/.test(low)) plural = word + 'es';
+  if (IRREG_PL[low]) plural = IRREG_PL[low];
+  else if (/(s|x|z|ch|sh)$/.test(low)) plural = word + 'es';
   else if (/[^aeiou]y$/.test(low)) plural = word.slice(0, -1) + 'ies';
   else if (
     /(fe?)$/.test(low) &&
@@ -530,13 +544,7 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[] } {
     )
   ) {
     plural = word.replace(/fe?$/, 'ves');
-  } else if (low === 'man') plural = 'men';
-  else if (low === 'woman') plural = 'women';
-  else if (low === 'child') plural = 'children';
-  else if (low === 'foot') plural = 'feet';
-  else if (low === 'tooth') plural = 'teeth';
-  else if (low === 'mouse') plural = 'mice';
-  else if (low === 'ox') plural = 'oxen';
+  }
   return {
     tables: [
       nounNumberTable({
