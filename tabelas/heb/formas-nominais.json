@@ -7,5 +7,7 @@
   "פְּנֵי": ["פָּנִים", "estado construto (“a face de”)"],
   "חֶפְצוֹ": ["חֵפֶץ", "sufixo 3ª ms -וֹ (“o prazer dele”)"],
   "תֹהוּ": ["תֹּהוּ", "sem dagesh após palavra terminada em vogal"],
-  "וָבֹהוּ": ["בֹּהוּ", "וָ “e” + בֹהוּ (“e vazia”)"]
+  "וָבֹהוּ": ["בֹּהוּ", "וָ “e” + בֹהוּ (“e vazia”)"],
+  "נָשִׁים": ["אִשָּׁה", "plural irregular (“mulheres”)"],
+  "נְשֵׁי": ["אִשָּׁה", "construto plural (“as mulheres de”)"]
 }

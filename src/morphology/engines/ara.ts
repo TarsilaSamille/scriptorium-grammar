@@ -1505,6 +1505,55 @@ export function analyzeArabicWord(
       gloss: 'Deus',
     };
   }
+  // Reteste QA 24/12 (22h) — moldes vocalizados que o motor errava:
+  {
+    const v = word.normalize('NFC').replace(/[\u0640]/g, '');
+    const L = '([\u0621-\u064A])';
+    // ERR-272: imperfeito I يَفْعِلُ / يَفْعُلُ / يَفْعَلُ (يَغْفِرُ → غفر). O
+    // prefixo ficava como radical (*يغف) e o motor conjugava *يَغَفَ.
+    const imp = new RegExp(`^([يتنأ])\u064E${L}\u0652${L}([\u064E\u064F\u0650])([\u0621-\u0647\u0648\u064A])\u064F?$`, 'u').exec(v);
+    // أَفْعَلَ (forma IV, passado) e أَوْفَى não são imperfeito: com أَ exige
+    // ِ/ُ na 2ª radical, e a 3ª não pode ser ى/ا.
+    if (imp && imp[1] === 'أ' && imp[4] === '\u064E') imp.length = 0;
+    if (imp && imp.length && (!opts?.posHint || opts.posHint === 'verb')) {
+      const raiz = `${imp[2]}${imp[3]}${imp[5]}`;
+      const base = analyzeArabicWord(raiz, { posHint: 'verb', verbete: true });
+      if (base && /verb/.test(base.kind)) {
+        return { ...base, notes: [`Imperfeito (المضارع): ${word} = prefixo ${imp[1]}ـ + raiz ${raiz.split('').join('-')}.`, ...(base.notes ?? [])] };
+      }
+    }
+    // ERR-273: maṣdar da forma II تَفْعِيل (تَعْلِيم → raiz ع-ل-م): substantivo.
+    const taf = new RegExp(`^ت\u064E${L}\u0652${L}\u0650?ي${L}[\u064B-\u0650]?$`, 'u').exec(v);
+    // ERR-283: particípio ativo فَاعِل (مَالِك → raiz م-ل-ك, “dono; possuidor”).
+    const fail = new RegExp(`^${L}\u064E?ا${L}\u0650${L}[\u064B-\u0650]?$`, 'u').exec(v);
+    // ERR-272: substantivo abstrato فَعَلُوت (مَلَكُوت, جَبَرُوت): masculino, sem
+    // plural regular; o ت não é feminino.
+    const falut = new RegExp(`^${L}\u064E${L}\u064E${L}\u064Fو\u062A[\u064B-\u0650]?$`, 'u').exec(v);
+    const m = taf ?? fail ?? falut;
+    if (m && opts?.posHint !== 'verb') {
+      const raiz = `${m[1]}${m[2]}${m[3]}`;
+      const molde = taf ? 'maṣdar da forma II (تَفْعِيل)' : fail ? 'particípio ativo (فَاعِل)' : 'substantivo abstrato (فَعَلُوت)';
+      const bare = v.replace(DIACR, '');
+      const rows = falut
+        ? [
+            ['nominativo', `${bare}ُ`],
+            ['genitivo', `${bare}ِ`],
+            ['acusativo', `${bare}َ`],
+          ]
+        : undefined;
+      const n = rows ? null : nounTables(word, bare);
+      return {
+        lemma: word,
+        kind: 'noun',
+        stem: word,
+        root: raiz,
+        tables: rows
+          ? [table(`Substantivo — ${word}`, ['caso', 'forma'], rows, 'Masculino, abstrato: só singular na Bíblia (o reino, o poder).', SEC_NOUN)]
+          : n!.tables,
+        notes: [`${word}: ${molde}, raiz ${raiz.split('').join('-')}.`, ...(n?.notes ?? [])],
+      };
+    }
+  }
   // QA ERR-118/129/135, GRAM-76: superfícies flexionadas frequentes → lema.
   // O prefixo do imperfeito (يـ/تـ/نـ/أـ), o sufixo -هُمْ e o tanwin -ًا eram
   // mantidos no lema (يكون, أعطاهم, نهارا).

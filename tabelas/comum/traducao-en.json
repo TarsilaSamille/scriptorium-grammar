@@ -243,6 +243,8 @@
   "proclítico kau- (tu)": "proclitic kau- (you)",
   "ku- + -kan (eu)": "ku- + -kan (I)",
   "kau- + -kan (tu)": "kau- + -kan (you)",
+  "ku- + -i (eu)": "ku- + -i (I)",
+  "kau- + -i (tu)": "kau- + -i (you)",
   "-ος pode ser substantivo masculino ou adjetivo. Acima: as duas leituras.": "-ος can be a masculine noun or an adjective. Both readings above.",
   "Adjetivo longo (declinável); curto é predicativo (нов, нова).": "Long adjective (declinable); short form is predicative (нов, нова).",
   "Advérbio em -mente (invariável).": "-mente adverb (invariable).",
@@ -578,5 +580,9 @@
   "Classificador": "Classifier",
   "leitura": "reading",
   "campo": "field",
-  "valor": "value"
+  "valor": "value",
+  "Objet direct (COD)": "Direct object (COD)",
+  "Objet indirect (COI)": "Indirect object (COI)",
+  "Possessifs (pronoms)": "Possessive pronouns",
+  "Classificador (量詞)": "Classifier (量詞)"
 }

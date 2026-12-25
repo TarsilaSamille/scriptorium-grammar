@@ -1688,6 +1688,21 @@ const ESPERADO_FR: Record<string, unknown[]> = {
           "nous, vous, ils/elles"
         ],
         [
+          "Objet direct (COD)",
+          "me, te, le/la",
+          "nous, vous, les"
+        ],
+        [
+          "Objet indirect (COI)",
+          "me, te, lui",
+          "nous, vous, leur"
+        ],
+        [
+          "Possessifs (pronoms)",
+          "le mien, le tien, le sien",
+          "le nôtre, le vôtre, le leur"
+        ],
+        [
           "Indéfinis",
           "rien, personne, aucun, quelqu’un",
           "tous, toutes, quelques-uns"

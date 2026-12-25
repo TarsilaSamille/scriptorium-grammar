@@ -2213,6 +2213,11 @@
     }
   },
   "heb/particulas": { "descricao": "Partícula -> explicação", "origem": "engines/heb-noun.ts:PARTICLES", "tipo": { "mapa": "texto" } },
+  "heb/preposicoes-sufixos": {
+    "descricao": "Preposição inseparável com sufixos pronominais (forma e sentido)",
+    "origem": "engines/heb.ts:PREP_SUFFIX_JSON",
+    "tipo": { "mapa": { "lista": { "lista": "texto" } } }
+  },
   "heb/prefixos": { "descricao": "Prefixos que o motor separa", "origem": "engines/heb.ts:PREFIXES", "tipo": { "lista": "texto" } },
   "heb/prefixos-dicionario": { "descricao": "Prefixos removidos para achar o verbete", "origem": "dictCandidates.ts:HEBREW_PREFIXES", "tipo": { "lista": "texto" } },
   "heb/qal-tema-a": { "descricao": "Raízes com vogal a no imperfeito qal", "origem": "engines/heb.ts:QAL_A_THEME", "tipo": { "conjunto": "texto" } },
@@ -4625,7 +4630,7 @@
   "zh/rotulos": {
     "descricao": "Rótulo que a tela mostra para cada tipo de palavra do motor",
     "origem": "engines/zho.ts:CHINESE_KIND_LABEL",
-    "tipo": { "campos": { "proper": "texto", "unknown": "texto", "word": "texto" } }
+    "tipo": { "campos": { "classifier": "texto", "proper": "texto", "unknown": "texto", "word": "texto" } }
   },
   "zh/tradicional-simplificado": {
     "descricao": "Caractere tradicional → simplificado",

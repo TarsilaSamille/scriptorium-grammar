@@ -155,7 +155,7 @@ const REGENCIA: [lang: string, lemma: string, pt: string, en: string][] = [
   ['id', 'percaya', "+ kepada (crer em)", "+ kepada"],
   ['id', 'takut', "+ akan (temer algo)", "+ akan"],
   ['id', 'harap', "+ akan (esperar algo)", "+ akan"],
-  ['id', 'kasih', "+ akan (amar alguém)", "+ akan"],
+  ['id', 'kasih', "objeto direto, com -i (mengasihi Yusuf = amar José)", "direct object, with -i"],
   ['id', 'memberi', "+ kepada (dar a alguém)", "+ kepada"],
   ['id', 'berkata', "+ kepada (dizer a)", "+ kepada"],
   ['id', 'datang', "ke / kepada (vir a)", "ke / kepada"],

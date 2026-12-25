@@ -167,7 +167,10 @@ export function generateFormsFromTables(
   };
   for (const v of KO_VARIANTS[cleanLemma] ?? []) addForm(v);
 
-  if (opts?.isProper) {
+  // ERR-287 (reteste 24/12): no russo o nome próprio declina (Бога, Богу,
+  // Иисуса): a tabela de casos também conta, senão só o nominativo tinha número.
+  const properDeclines = tab === 'ru' && tables.some((t) => t.rows.length > 1);
+  if (opts?.isProper && !properDeclines) {
     if (shouldEmitBareProperVariant(tab) && cleanLemma) {
       const bare = normWithoutMarksNoArabic(cleanLemma);
       if (bare !== cleanLemma) addForm(bare);
@@ -306,7 +309,8 @@ export function filterVerbHomographForms(
       const entry = lookupEntry(f);
       if (!entry || typeof entry !== 'object') return true;
       const pos = typeof entry.pos === 'string' ? entry.pos : '';
-      if (!/^VERB(\/|$)/i.test(pos)) return true;
+      // "AUX/VERB" (ru начал ← начать) também é verbo de outro lema (ERR-287).
+      if (!/(^|\/)VERB(\/|$)/i.test(pos)) return true;
       const root = typeof entry.root === 'string' ? entry.root.trim() : '';
       if (!root || root.includes(';')) return true;
       return root.normalize('NFC').toLowerCase() === wanted.normalize('NFC');

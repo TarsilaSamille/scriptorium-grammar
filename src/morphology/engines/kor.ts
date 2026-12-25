@@ -240,7 +240,8 @@ function copulaHonorifica(word: string): KoreanAnalysis | null {
             ['forma no texto', word, ''],
           ],
           'A cópula 이다 (“ser”) cola no substantivo; depois de vogal o 이 cai (목자시니), depois de consoante fica (반석이시라).',
-          'noun',
+          // ERR-284 (reteste 24/12): a seção aparecia como "noun" no índice.
+          'Substantivo',
         ),
       ],
       notes: [
@@ -428,6 +429,23 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
         lemma: base,
         kind: 'verb',
         notes: [`${word} = ${base.slice(0, -1)} + -${krv[2].replace(/^하/, '')} (desinência bíblica, honorífica/conectiva) → ${base}.`, ...analise.notes],
+      };
+    }
+  }
+  // ERR-284 (reteste 24/12): honoríficos KRV 주셨으니 (주다 + -시- + -었- +
+  // -으니) e 크신 (크다 + -시- + -ㄴ adnominal) caíam só em blocos.
+  const hon = word.match(/^(.+?)(셨으니|셨으매|셨나니|셨도다|셨으며|셨고|셨다|신)$/);
+  const honBase = hon ? (hon[1] === '계' ? '계시다' : `${hon[1]}다`) : '';
+  const honConhecido = (b: string) => new Set<string>(KO_ADJ_JSON).has(b) || /^(크다|주다|하다|계시다|오다|가다|보다|알다|살다|죽다|믿다|받다|사랑하다)$/.test(b);
+  if (hon && hon[1].length >= 1 && !KO_PROPER[hon[1]] && (hon[2] !== '신' || honConhecido(honBase))) {
+    const base = honBase;
+    const analise = analyzeKoreanWord(base, { posHint: new Set<string>(KO_ADJ_JSON).has(base) ? 'adjective' : 'verb' });
+    if (analise && analise.kind !== 'particle' && analise.kind !== 'proper') {
+      const papel = hon[2] === '신' ? 'honorífico -시- + adnominal -ㄴ (“que é/que …”)' : 'honorífico -시- + passado -었- + conectivo';
+      return {
+        ...analise,
+        lemma: base,
+        notes: [`${word} = ${base.slice(0, -1)} + -${hon[2]} (${papel}) → ${base}.`, ...analise.notes],
       };
     }
   }
@@ -718,7 +736,8 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
           `Blocos — ${word}`,
           ['bloco', 'romanização'],
           romanizaPorBloco(hangul.join('')).map((b) => [b.bloco, b.leitura]),
-          'Cada bloco é uma sílaba. A vogal final define a pronúncia e a voz do verbo.',
+          // ERR-284 (reteste 24/12): a vogal do bloco não define voz verbal.
+          'Cada bloco é uma sílaba (consoante inicial + vogal + consoante final opcional).',
           'Blocos',
         ),
       ],

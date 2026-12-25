@@ -269,7 +269,10 @@ export function resolvedClass(
 /** Classe correspondente ao `kindId` do motor morfológico. */
 export function kindToClass(kind?: string | null): WordClassId | null {
   switch (kind) {
-    case 'noun': return 'noun';
+    case 'noun':
+    // ERR-254: o classificador chinês (個) se comporta como nome na tela.
+    case 'classifier':
+      return 'noun';
     case 'verb':
     case 'verb-irregular':
     case 'verb-regular':

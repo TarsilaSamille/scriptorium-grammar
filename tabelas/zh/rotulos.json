@@ -1,5 +1,6 @@
 {
   "word": "Palavra (por caractere)",
+  "classifier": "Classificador (量詞)",
   "proper": "Nome próprio",
   "unknown": "—"
 }

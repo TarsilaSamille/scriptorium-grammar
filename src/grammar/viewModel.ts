@@ -332,10 +332,10 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
     kindLabel = analysis?.kindId === 'proper' && baseLabel && baseLabel !== '—' ? baseLabel : properLabel;
   } else if (activeClass) {
     if (
-      activeClass === 'verb' &&
-      engineClass === 'verb' &&
-      baseLabel &&
-      baseLabel !== '—'
+      (activeClass === 'verb' && engineClass === 'verb' && baseLabel && baseLabel !== '—') ||
+      // ERR-254 (reteste 24/12): 個 mostrava SUBSTANTIVO; o rótulo do motor diz
+      // "Classificador (量詞)".
+      (activeClass === 'noun' && analysis?.kindId === 'classifier' && baseLabel)
     ) {
       kindLabel = baseLabel;
     } else {

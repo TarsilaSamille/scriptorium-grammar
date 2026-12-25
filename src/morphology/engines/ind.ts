@@ -129,6 +129,8 @@ function verbTables(root: string): MorphTable[] {
     ['proclítico kau- (tu)', `kau${R}`],
     ['ku- + -kan (eu)', `ku${R}kan`],
     ['kau- + -kan (tu)', `kau${R}kan`],
+    // ERR-275 (reteste 24/12): kukasihi / kaukasihi faltavam.
+    ...(endsI ? [] : [['ku- + -i (eu)', `ku${R}i`], ['kau- + -i (tu)', `kau${R}i`]]),
     ['nominalização (peN-)', P],
     ['nominalização + -an', `${P}an`],
     ['abstrato (ke-…-an)', `ke${R}an`],
@@ -144,13 +146,17 @@ function verbTables(root: string): MorphTable[] {
   ];
 }
 
+const KE_AN_CONTAVEIS = new Set(['kerajaan', 'kebenaran', 'kekuatan', 'kediaman']);
+const RAIZ_NOMINAL_KE = new Set(['raja', 'diam', 'bangsa']);
+
 function nounTables(word: string): MorphTable[] {
   const R = word.toLowerCase();
   return [
     nounNumberTable({
       word: R,
       // laki-laki já é dobrada no singular: o plural vem de uma palavra ao lado.
-      plural: R.includes('-') ? `banyak ${R}` : `${R}-${R}`,
+      // ERR-277: hati-hati é “cuidado; atento”, não o plural de hati.
+      plural: R.includes('-') ? `banyak ${R}` : R === 'hati' ? '— (hati-hati = “cuidado”, não é plural)' : `${R}-${R}`,
       note: R.includes('-')
         ? 'A palavra já é dobrada; o plural se marca com banyak, para ou um número.'
         : 'Plural por reduplicação plena (buku-buku = livros).',
@@ -193,6 +199,10 @@ function adjectiveTables(word: string): MorphTable[] {
 // Substantivos e numerais da lista de raízes: sem dica de classe não são adjetivo
 // (*lebih laut, *paling tanah).
 const NON_ADJECTIVE_ROOTS = new Set<string>(NON_ADJECTIVE_ROOTS_JSON);
+/** Adjetivos que formam o superlativo com ter- (terbesar, terkecil). */
+const ID_SUPERLATIVE_ROOTS = new Set([
+  'besar', 'kecil', 'baik', 'tinggi', 'rendah', 'kuat', 'lemah', 'mulia', 'indah', 'dekat', 'jauh', 'tua', 'muda', 'utama', 'kaya', 'miskin', 'luas', 'dalam',
+]);
 function rootTables(w: string): MorphTable[] {
   return [
     ...verbTables(w),
@@ -486,6 +496,18 @@ export function analyzeIndonesianWord(
 ): IndonesianAnalysis | null {
   const raw = (input || '').trim();
   const word = raw.toLowerCase();
+  // ERR-277 (reteste 24/12): ter- + adjetivo é o superlativo (terbesar “o
+  // maior”), não a voz acidental de um verbo.
+  const sup = /^ter([a-z]{3,})$/.exec(word);
+  if (sup && ID_SUPERLATIVE_ROOTS.has(sup[1]) && (!opts?.posHint || opts.posHint === 'adjective')) {
+    return {
+      lemma: sup[1],
+      kind: 'adjective',
+      stem: sup[1],
+      tables: adjectiveTables(sup[1]),
+      notes: [`Superlativo: ${word} = ter- + ${sup[1]} (“o mais ${sup[1]}”).`],
+    };
+  }
   // ERR-165: demonstrativos itu / ini com tabela explícita de demonstrativos.
   if (word === 'itu' || word === 'ini') {
     return {
@@ -665,10 +687,12 @@ function analisarPalavra(
           ['categoria', 'forma'],
           [
             ['singular', w],
-            ['plural', '— (substantivo abstrato: sem plural derivado)'],
-            ['raiz', `${keAn[1]} (adjetivo/verbo-raiz)`],
+            // ERR-275 (reteste 24/12): substantivo contável (kerajaan “reino”)
+            // tem plural por reduplicação na Bíblia: kerajaan-kerajaan.
+            ['plural', KE_AN_CONTAVEIS.has(w) ? `${w}-${w}` : '— (substantivo abstrato: sem plural derivado)'],
+            ['raiz', `${keAn[1]} (${RAIZ_NOMINAL_KE.has(keAn[1]) ? 'substantivo' : 'adjetivo/verbo'}-raiz)`],
           ],
-          'O prefixo ke- + sufixo -an nominaliza: kegelapan (escuridão) ← gelap (escuro). Não é flexão de plural.',
+          'O prefixo ke- + sufixo -an nominaliza: kegelapan (escuridão) ← gelap (escuro), kerajaan (reino) ← raja (rei). Não é flexão de plural.',
           'Substantivo',
         ),
       ],

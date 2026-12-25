@@ -96,6 +96,9 @@ const IO3 = new Set<string>(LA_IO_JSON);
 const LA_1SG: Record<string, string> = LA_1SG_JSON;
 const LA_INFINITIVOS = new Set(Object.values(LA_1SG));
 const LA_DEPOENTES = new Set(Object.keys(LA_1SG).filter((k) => k.endsWith('or')).map((k) => LA_1SG[k]));
+const DEP_GLOSS_1SG: Record<string, string> = {
+  conari: 'esforço-me', loqui: 'falo', sequi: 'sigo', mori: 'morro', nasci: 'nasço', pati: 'sofro', ingredi: 'entro', egredi: 'saio', proficisci: 'parto', hortari: 'exorto', mirari: 'admiro-me', uti: 'uso', fateri: 'confesso', confiteri: 'confesso', laetari: 'alegro-me', misereri: 'compadeço-me', dominari: 'domino', gloriari: 'glorio-me', operari: 'opero', precari: 'rogo', testificari: 'testemunho', venerari: 'venero', vereri: 'temo', polliceri: 'prometo'
+};
 const DEP_PART: Record<string, string> = DEP_PART_JSON;
 const LA_COMPOUND: Record<string, { base: string; perfeito?: string; participio?: string }> = LA_COMPOUND_JSON;
 const PERF_SUFIXO: Record<string, string[]> = PERF_SUFIXO_JSON;
@@ -516,7 +519,8 @@ function deponentTables(display: string, conj: ConjDep): MorphTable[] {
       `Presente (sentido ativo) — ${display}`,
       ['pessoa', 'forma'],
       P.map((p, i) => [p, pres[i]]),
-      'Forma passiva, tradução ativa (“eu esforço-me”).',
+      // ERR-280 (reteste 24/12): a nota citava conor em todo depoente.
+      `Forma passiva, tradução ativa: ${pres[0]} = “eu ${DEP_GLOSS_1SG[display] ?? 'faço (sentido ativo)'}”.`,
       'Depoente',
     ),
     table(

@@ -232,7 +232,8 @@ describe('detecção de classe fechada', () => {
 
   it('hebraico e árabe comparam sem niqqud nem harakat', () => {
     expect(closedClassOf('heb', 'הָעוֹלָם'.slice(0, 1))).toBe('article');
-    expect(closedClassOf('heb', 'לִי')).toBe('pronoun');
+    // ERR-265 (reteste 24/12): לִי/לָהֶם são לְ + sufixo (preposição), não pronome.
+    expect(closedClassOf('heb', 'לִי')).toBeNull();
     expect(closedClassOf('ar', 'مِن')).toBe('preposition');
     expect(closedClassOf('ar', 'إِلَى')).toBe('preposition');
   });

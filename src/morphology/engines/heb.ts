@@ -10,6 +10,8 @@
 
 import { semProto } from '../semProto';
 import HEB_PUNCTUAL_JSON from '../../../tabelas/heb/palavras-fixas.json';
+import NOUN_LEXICON_FOR_VOW from '../../../tabelas/heb/substantivos.json';
+import PREP_SUFFIX_JSON from '../../../tabelas/heb/preposicoes-sufixos.json';
 import HEB_SURFACE_TO_LEMMA_JSON from '../../../tabelas/heb/formas-nominais.json';
 import HEB_SURFACE_CLITICS_JSON from '../../../tabelas/heb/formas-com-prefixo.json';
 import CORE_HEB_VERBS_JSON from '../../../tabelas/heb/verbos-basicos.json';
@@ -962,7 +964,15 @@ function nounResult(eff: string, display?: string): HebrewAnalysis {
     lemma: lexLemma ?? display ?? eff,
     root: '',
     kind: 'noun',
-    tables: n.tables,
+    // ERR-267: a ficha mostrava a forma já cortada (עינ) em "forma no texto".
+    tables:
+      display && display !== eff
+        ? n.tables.map((t) =>
+            t.caption === 'A palavra'
+              ? { ...t, rows: t.rows.map((r) => (r[0] === 'forma no texto' ? [r[0], display] : r)) }
+              : t,
+          )
+        : n.tables,
     notes: n.notes,
     gloss: n.gloss,
     titleExtra: n.titleExtra,
@@ -1420,6 +1430,18 @@ function finishHebrewVerb(a: HebrewAnalysis): HebrewAnalysis {
   return peGut ? { ...fixed, tables: fixed.tables.map((t) => peGutturalTables(t, rootCons)) } : fixed;
 }
 
+let nounByVowCache: Map<string, string> | null = null;
+/** Substantivos do léxico pela forma vocalizada (sem cantilação). */
+function NOUN_BY_VOWELED(): Map<string, string> {
+  if (nounByVowCache) return nounByVowCache;
+  const m = new Map<string, string>();
+  for (const e of Object.values(NOUN_LEXICON_FOR_VOW as Record<string, { v?: string }>)) {
+    if (e?.v) m.set(e.v.normalize('NFC').replace(/[\u0591-\u05AF\u05BD\u05C0\u05C3\u05C6]/g, ''), e.v);
+  }
+  nounByVowCache = m;
+  return m;
+}
+
 function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
   const input = (raw || '').replace(/[\u05C3\u05BE]+$/g, '').trim();
   if (!input) return { lemma: '', root: '', kind: 'unknown', tables: [], notes: [] };
@@ -1455,6 +1477,13 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
       );
       return { ...base, tables, notes: [`${pointedIn} = ${redir[0]}: ${redir[1]}.`, ...base.notes] };
     }
+  }
+  // ERR-273 (reteste 24/12): com niqqud, a forma exata de um substantivo do
+  // léxico (אַהֲבָה “amor”) decide antes da raiz verbal (אָהֲבָה “ela amou”).
+  const nounByVow = NOUN_BY_VOWELED().get(pointedIn);
+  if (nounByVow && /[\u05B0-\u05BB]/.test(pointedIn)) {
+    const a = nounResult(nounByVow, input);
+    if (a.kind === 'noun') return a;
   }
   const punt = HEB_PUNCTUAL[input];
   if (punt) {
@@ -1516,6 +1545,19 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
           puntLabel,
         ),
         ...(ARC_DEMONSTRATIVE_FORMS.has(punt.lemma) ? [arcDemonstrativeTable()] : []),
+        // ERR-265 (reteste 24/12): לָהֶם = לְ + sufixo; mostra a preposição com
+        // todos os sufixos, para a forma ter onde ser destacada.
+        ...((PREP_SUFFIX_JSON as Record<string, string[][]>)[punt.lemma]
+          ? [
+              table(
+                `Preposição com sufixo — ${punt.lemma}`,
+                ['pessoa', 'forma', 'sentido'],
+                (PREP_SUFFIX_JSON as Record<string, string[][]>)[punt.lemma],
+                'A preposição inseparável recebe os sufixos pronominais: לִי “para mim”, לָהֶם “para eles”.',
+                'Preposição',
+              ),
+            ]
+          : []),
         ...doLema,
       ],
       notes: [
@@ -1781,19 +1823,27 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
     ];
     const s = singulars.find((x) => lookupNoun(x));
     if (s) {
-      const a = nounResult(s);
+      const a = nounResult(s, input);
       a.notes.unshift(`“${input}” = plural de ${s} — abaixo o paradigma do singular.`);
       return withChain(a);
     }
   }
-  const verbRootHit =
-    VERB_SET.has(bare) || VERB_SET.has(bare.slice(-3)) || VERB_SET.has(bare.slice(0, 3));
+  // ERR-266/265 (reteste 24/12): `bare` vem com letras mediais (ברכ, רחפ) e
+  // as raízes estão com a final (ברך, רחף); sem converter, בֵּרַךְ e רָחַף
+  // caíam como substantivo segolado.
+  const comFinal = (x: string) => x.replace(/[כמנפצ]$/, (c) => ({ כ: 'ך', מ: 'ם', נ: 'ן', פ: 'ף', צ: 'ץ' })[c] ?? c);
+  const temRaiz = (x: string) => VERB_SET.has(x) || VERB_SET.has(comFinal(x));
+  const verbRootHit = temRaiz(bare) || temRaiz(bare.slice(-3)) || temRaiz(bare.slice(0, 3));
   // Raízes verbais bíblicas nucleares (הלך, נתן, בוא) não devem ser sequestradas por substantivo homógrafo raro.
   const CORE_HEB_VERBS = new Set<string>(CORE_HEB_VERBS_JSON);
   if (lookupNoun(bare) && !verbal && !CORE_HEB_VERBS.has(bare)) return withChain(nounWithDual(input, effInput, bare));
   if (!verbal && (DUAL_NOUN_FIRST.has(bare) || DUAL_NOUN_FIRST.has(bare.slice(-3))))
     return withChain(nounWithDual(input, effInput, bare));
   if (!verbal && !verbRootHit) return withChain(nounWithDual(input, effInput, bare));
+  // Segolado (CֶCֶC: בֶּרֶךְ “joelho”, מֶלֶךְ) é substantivo mesmo quando as
+  // consoantes coincidem com uma raiz verbal (ברך “abençoar”).
+  if (!verbal && /^[א-ת][\u05BC\u05C1\u05C2]*\u05B6[א-ת][\u05BC]?\u05B6/u.test(effInput.normalize('NFC')))
+    return withChain(nounWithDual(input, effInput, bare));
   const root = extractRoot(effInput);
   const result = withChain(verbResult(input, root));
   // בָּרְאָה (3ª fs) é flexão de בָּרָא (lamed-aleph), não o verbo ראה ("ver").
@@ -1812,6 +1862,28 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
 /** Gera o paradigma verbal dos 7 binyanim para uma raiz. Se `properAlso` vier
  *  preenchido (colisão nome↔raiz, ex. לבן = Labão / "ser branco"), o cartão do
  *  nome vem PRIMEIRO e o paradigma depois, com nota de desambiguação. */
+/**
+ * Tira o dagesh forte da 2ª radical gutural/ר nas formas intensivas. Com
+ * א/ע/ר a vogal curta da 1ª radical alonga (ִ→ֵ, ַ→ָ, ֻ→ֹ); com ח/ה a
+ * duplicação é só virtual e a vogal fica.
+ */
+function degeminateMiddle(form: string, c1: string, c2: string): string {
+  const LONG: Record<string, string> = { '\u05B4': '\u05B5', '\u05B7': '\u05B8', '\u05BB': '\u05B9' };
+  const re = new RegExp(
+    `(${c1}[\u05BC\u05C1\u05C2]*)([\u05B4\u05B7\u05BB])(${c2})([\u05B0-\u05BB]?)\u05BC([\u05B0-\u05BB]?)`,
+    'gu',
+  );
+  return form.replace(
+    re,
+    (_m, a: string, v: string, b: string, v1: string, v2: string) =>
+      `${a}${/[אער]/.test(c2) ? LONG[v] : v}${b}${v1}${v2}`,
+  );
+}
+
+function finalForm(ch: string): string {
+  return ({ כ: 'ך', מ: 'ם', נ: 'ן', פ: 'ף', צ: 'ץ' } as Record<string, string>)[ch] ?? ch;
+}
+
 function verbResult(
   input: string,
   root: string,
@@ -1910,11 +1982,95 @@ function verbResult(
     });
   }
 
+  // ERR-265 (reteste 24/12): Pi'el/Pu'al/Hitpa'el dobram a 2ª radical com
+  // dagesh forte, mas gutural e ר não recebem dagesh: ח/ה ficam sem ele
+  // (מְרַחֶפֶת), e א/ע/ר alongam a vogal anterior (בֵּרַךְ, בֹּרַךְ, מְבָרֵךְ).
+  // A 1ª radical begadkefat no início da palavra leva dagesh lene (בִּקֵּשׁ,
+  // בֵּרַךְ): o modelo do Pi'el/Pu'al saía "בִרֵּךְ".
+  for (let i = 0; i < tables.length; i++) {
+    const t = tables[i];
+    if (!/^Passado \(qatal\) — (Pi'el|Pu'al)/.test(t.caption)) continue;
+    tables[i] = {
+      ...t,
+      rows: t.rows.map((r) => r.map((c, j) => (j === 0 ? c : c.replace(/^([בגדכפת])(?=[\u05B0-\u05BB])/u, '$1\u05BC')))),
+    };
+  }
+  if (/[אהחער]/.test(r3[1])) {
+    const intensivo = /Pi'el|Pu'al|Hitpa'el/;
+    const degem = (form: string) => degeminateMiddle(form, r3[0], r3[1]);
+    for (let i = 0; i < tables.length; i++) {
+      const t = tables[i];
+      if (!intensivo.test(t.caption) && !intensivo.test(t.section ?? '')) continue;
+      tables[i] = { ...t, rows: t.rows.map((r) => r.map((c, j) => (j === 0 ? c : degem(c)))) };
+    }
+  }
+
+  // ERR-267 (reteste 24/12): נתן assimila o נ final antes de consoante
+  // (נָתַתִּי, não נָתַנְתִּי) e faz o yiqtol com tsere (יִתֵּן “yitten”).
+  if (root === 'נתן') {
+    const NATAN: Record<string, string[]> = {
+      qatal: ['נָתַן', 'נָתְנָה', 'נָתַתָּ', 'נָתַתְּ', 'נָתַתִּי', 'נָתְנוּ', 'נָתְנוּ', 'נְתַתֶּם', 'נְתַתֶּן', 'נָתַנּוּ'],
+      yiqtol: ['יִתֵּן', 'תִּתֵּן', 'תִּתְּנִי', 'אֶתֵּן', 'יִתְּנוּ', 'תִּתֵּנָּה', 'תִּתְּנוּ', 'תִּתֵּנָּה', 'נִתֵּן'],
+    };
+    for (let i = 0; i < tables.length; i++) {
+      const t = tables[i];
+      const key = /^Passado \(qatal\) — Pa'al/.test(t.caption) ? 'qatal' : /^Futuro \(yiqtol\) — Pa'al/.test(t.caption) ? 'yiqtol' : '';
+      if (key) tables[i] = { ...t, rows: t.rows.map((r, j) => [r[0], NATAN[key][j] ?? r[1]]) };
+      else if (/^Imperativo · infinitivo · particípio — Pa'al/.test(t.caption)) {
+        tables[i] = {
+          ...t,
+          rows: t.rows.map((r) =>
+            r[0] === 'imperativo' ? ['imperativo', 'תֵּן', 'תְּנִי', 'תְּנוּ', 'תֵּנָּה'] : r[0] === 'infinitivo' ? ['infinitivo', 'לָתֵת', 'נָתוֹן', r[3], r[4]] : r,
+          ),
+        };
+      }
+    }
+  }
+  // Raiz oca (ע״ו: קום, שוב, בוא): infinitivo לָקוּם / קוֹם e sem particípio
+  // passivo (a linha repetia o imperativo קוּם).
+  if (r3[1] === 'ו') {
+    for (let i = 0; i < tables.length; i++) {
+      const t = tables[i];
+      if (!/^Imperativo · infinitivo · particípio — Pa'al/.test(t.caption)) continue;
+      tables[i] = {
+        ...t,
+        rows: t.rows.map((r) =>
+          r[0] === 'infinitivo'
+            ? ['infinitivo', `לָ${r3[0]}וּ${finalForm(r3[2])}`, `${r3[0]}וֹ${finalForm(r3[2])}`, r[3], r[4]]
+            : /particípio passivo/.test(r[0])
+              ? [r[0], '—', '—', '—', '—']
+              : r,
+        ),
+      };
+    }
+  }
+
+  // ERR-267 (reteste 24/12): o jussivo curto de היה/חיה (יְהִי אוֹר “haja
+  // luz”) não aparecia em tabela nenhuma.
+  const JUSSIVO: Record<string, string[][]> = {
+    היה: [['3ª ms', 'יְהִי', 'haja; seja'], ['3ª fs', 'תְּהִי', 'haja; seja (f)']],
+    חיה: [['3ª ms', 'יְחִי', 'viva']],
+  };
+  if (JUSSIVO[root]) {
+    tables.push({
+      caption: `Jussivo (yiqtol curto) — Pa'al פָּעַל`,
+      head: ['pessoa', 'forma', 'sentido'],
+      rows: JUSSIVO[root],
+      note: 'O jussivo é o yiqtol encurtado que exprime desejo ou ordem na 3ª pessoa (יְהִי אוֹר “haja luz”).',
+      section: `Pa'al פָּעַל`,
+    });
+  }
+
   // Vav-consecutivo: o passado NARRATIVO da Bíblia (wayyiqtol = “e…”)
   tables.push({
     caption: 'Vav-consecutivo (wayyiqtol) — o passado narrativo · וַיִּכְתֹּב “e escreveu”',
     head: ['binyan', 'ele', 'ela / tu', 'tu (f)', 'eu', 'eles', 'nós'],
-    rows: BINYANIM.map((b) => [`${b.latin}`, ...wayyiqtolRow(b.id, r3)]),
+    rows: BINYANIM.map((b) => [
+      `${b.latin}`,
+      ...wayyiqtolRow(b.id, r3).map((c) =>
+        /[אהחער]/.test(r3[1]) && /^(piel|pual|hitpael)$/.test(b.id) ? degeminateMiddle(c, r3[0], r3[1]) : c,
+      ),
+    ]),
     note: 'Wayyiqtol conta a história (“e foi, e disse, e fez”). O reverso (wəqatal = וְ + passado: וְכָתַבְתָּ “e escreverás”) projeta o futuro. Raízes fracas encurtam a forma (ל״ה perde o ה: וַיַּרְא ← ראה).',
     section: 'Vav-consecutivo',
   });

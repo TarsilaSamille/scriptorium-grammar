@@ -133,5 +133,15 @@
   "كثيرين": { "pt": "muitos (obl.)", "en": "many (obl.)" },
   "لِيَكُنْ": { "pt": "haja; que haja", "en": "let there be" },
   "رَحِيم": { "pt": "misericordioso; compassivo", "en": "merciful; compassionate" },
-  "رحيم": { "pt": "misericordioso; compassivo", "en": "merciful; compassionate" }
+  "رحيم": { "pt": "misericordioso; compassivo", "en": "merciful; compassionate" },
+  "مَالِك": { "pt": "dono; possuidor; senhor", "en": "owner; master" },
+  "مالك": { "pt": "dono; possuidor; senhor", "en": "owner; master" },
+  "تَعْلِيم": { "pt": "ensino; doutrina", "en": "teaching; doctrine" },
+  "تعليم": { "pt": "ensino; doutrina", "en": "teaching; doctrine" },
+  "مَلَكُوت": { "pt": "reino", "en": "kingdom" },
+  "ملكوت": { "pt": "reino", "en": "kingdom" },
+  "حَمِيد": { "pt": "louvável; digno de louvor", "en": "praiseworthy" },
+  "حميد": { "pt": "louvável; digno de louvor", "en": "praiseworthy" },
+  "رَحْمَة": { "pt": "misericórdia; compaixão", "en": "mercy; compassion" },
+  "رحمة": { "pt": "misericórdia; compaixão", "en": "mercy; compassion" }
 }

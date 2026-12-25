@@ -65,12 +65,13 @@ describe('findCell', () => {
     expect(findCell(t, 'amas')).toBe('amas');
   });
 
-  it('sem acento exato: devolve a primeira célula "pelada" que casar', () => {
+  it('sem acento exato: devolve a célula "pelada" mais parecida (empate: a primeira)', () => {
     const t: FlatTable[] = [
       { caption: 'c', head: ['a', 'b'], rows: [['x', 'coração']] },
       { caption: 'd', head: ['a', 'b'], rows: [['x', 'coracão']] },
     ];
-    expect(findCell(t, 'coracao')).toBe('coração');
+    expect(findCell(t, 'coracao')).toBe('coracão');
+    expect(findCell(t, 'coraçao')).toBe('coração');
   });
 
   it('lista vazia devolve null', () => {

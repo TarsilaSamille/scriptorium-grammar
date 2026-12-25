@@ -79,17 +79,41 @@ export function findCell(tables: FlatTable[], form: string): string | null {
   const nfc = form.normalize('NFC');
   const bare = (s: string) => bareKeyOf(s);
   const target = bare(nfc);
+  // ERR-265 (reteste 24/12): sem niqqud, וַיְבָרֶךְ casa com o Pa'al
+  // וַיִּבְרֹךְ e com o Pi'el וַיְבָרֵךְ; a célula mais parecida (vogais
+  // incluídas) é a certa, não a primeira.
   let bareHit: string | null = null;
+  let bestDist = Infinity;
   for (const tbl of tables) {
     for (const row of tbl.rows) {
       for (const cell of row) {
         if (!cell || cell.length <= 1) continue;
         if (cell.normalize('NFC') === nfc) return cell;
-        if (!bareHit && bare(cell) === target) bareHit = cell;
+        if (bare(cell) === target) {
+          const d = editDistance(cell.normalize('NFC'), nfc);
+          if (d < bestDist) {
+            bestDist = d;
+            bareHit = cell;
+          }
+        }
       }
     }
   }
   return bareHit;
+}
+
+function editDistance(a: string, b: string): number {
+  const A = Array.from(a);
+  const B = Array.from(b);
+  let prev = Array.from({ length: B.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= A.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= B.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (A[i - 1] === B[j - 1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return prev[B.length];
 }
 
 export type AnalyzeFn = (lemma: string, stem?: string) => NormAnalysis | null;
@@ -193,6 +217,25 @@ function arHasArticle(q: string): boolean {
   return /^(?:[وفبلك])?ال\S{2,}$/.test(bare);
 }
 
+/**
+ * ERR-283/273 (reteste 24/12): com harakat, os moldes nominais que o motor
+ * reconhece (مَالِك فَاعِل, تَعْلِيم تَفْعِيل, مَلَكُوت) vêm primeiro; a forma
+ * sem vogais caía num verbo III (مَالَكَ) e a tela abria a conjugação.
+ */
+function arVocalizedNounFirst(analyze: AnalyzeFn, q: string, opts: ReverseOption[]): ReverseOption[] {
+  if (!/[\u064B-\u0652]/.test(q)) return opts;
+  let a: NormAnalysis | null = null;
+  try {
+    a = analyze(q);
+  } catch {
+    a = null;
+  }
+  if (!a || kindToClass(a.kindId) !== 'noun' || !a.notes?.some((n) => /^\S+: (maṣdar|particípio ativo|substantivo abstrato)/.test(n)))
+    return opts;
+  const head: ReverseOption = { lemma: a.lemma, kindLabel: a.kindLabel, form: q, wordClass: 'noun' };
+  return [head, ...opts.filter((o) => o.lemma.normalize('NFC') !== a!.lemma.normalize('NFC') && !/^Verbo/.test(o.kindLabel))];
+}
+
 export function buildLemmaOptions(
   analyze: AnalyzeFn,
   lang: string,
@@ -206,7 +249,10 @@ export function buildLemmaOptions(
     lang === 'la' ? latinEncliticForm(analyze, q0.trim(), opts1)
     : lang === 'id' ? idDirectLemmaFirst(q0.trim(), opts1)
     : opts1;
-  const opts = lang === 'grc' ? dropGrcParticipleNoun(q0.trim(), dropGrcStemVariants(opts0)) : opts0;
+  const opts =
+    lang === 'grc' ? dropGrcParticipleNoun(q0.trim(), dropGrcStemVariants(opts0))
+    : lang === 'ar' ? arVocalizedNounFirst(analyze, q0.trim(), opts0)
+    : opts0;
   // Indonésio: a forma afixada (berfirman, mengasihi) já foi lida como verbo;
   // a classe segue para o lema, senão firman/kasih abriam como substantivo.
   if (lang === 'id' || lang === 'ko' || lang === 'ja') {

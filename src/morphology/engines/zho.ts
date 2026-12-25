@@ -18,7 +18,7 @@ import type { WordClassId } from '../wordClasses';
 import { wiktionaryUrl } from '../wiktionaryUrl';
 export type { MorphTable } from '../morph-common';
 
-export type ChineseKind = 'word' | 'proper' | 'unknown';
+export type ChineseKind = 'word' | 'classifier' | 'proper' | 'unknown';
 
 const ZH_CLASS_MAP: Record<string, WordClassId> = semProto(ZH_CLASS_MAP_JSON) as unknown as Record<string, WordClassId>;
 
@@ -150,7 +150,7 @@ export function analyzeChineseWord(
     : [];
   return {
     lemma: word,
-    kind: 'word',
+    kind: clf ? 'classifier' : 'word',
     ...(resolvedWc ? { wordClass: resolvedWc } : {}),
     tables: [...clfTables, resolvedWc ? { ...charTable, wordClass: resolvedWc } : charTable],
     gloss: ZH_GLoss[word],

@@ -350,12 +350,11 @@ function qatalStems(vow: string): [string, string] {
 }
 
 function femAhStems(vow: string): [string, string] {
-  const base = stripVowels(vow).replace(/ה$/, '');
-  const c = Array.from(medial(consOf(base))).join('');
-  void c;
-  // תּוֹרָה → tronco A תּוֹרָת / tronco B תּוֹרַתְ
-  // reconstrói com a vogal original + ת
-  const stemCore = base;
+  // תּוֹרָה → tronco A תּוֹרָת / tronco B תּוֹרַתְ. ERR-265 (reteste 24/12): o
+  // tronco perdia todas as vogais e o dagesh (תורָתִי, lido "tvrati"); agora
+  // fica com a vocalização da base, sem o ־ָה final.
+  const nfc = vow.normalize('NFC');
+  const stemCore = /\u05B8ה$/.test(nfc) ? nfc.replace(/\u05B8ה$/, '') : stripVowels(vow).replace(/ה$/, '');
   return [`${stemCore}ָת`, `${stemCore}ַתְ`];
 }
 
@@ -464,7 +463,17 @@ export function analyzeHebrewNoun(rawInput: string): NounAnalysis | null {
         : [['singular', baseVow, csg, withArticle(baseVow)] as string[]]),
       ...(hasPl ? [['plural', entry!.pl!, cpl || '—', withArticle(entry!.pl!)] as string[]] : []),
       ...(entry?.dual
-        ? [['dual', entry.dual, entry.cdual ?? '—', withArticle(entry.dual)] as string[]]
+        ? [
+            [
+              'dual',
+              entry.dual,
+              entry.cdual ??
+                (/\u05B7?\u05D9\u05B4\u05DD$/.test(entry.dual.normalize('NFC'))
+                  ? `${entry.dual.normalize('NFC').replace(/\u05B7?\u05D9\u05B4\u05DD$/, '')}ֵי`
+                  : '—'),
+              withArticle(entry.dual),
+            ] as string[],
+          ]
         : []),
     ],
     note: 'O construto liga duas palavras (דְּבַר־יְהוָה “a palavra do SENHOR”); o artigo some no construto e reaparece no 2º termo.',
@@ -515,18 +524,20 @@ export function analyzeHebrewNoun(rawInput: string): NounAnalysis | null {
   if (entry?.pl) {
     const plStem = stripVowels(entry.pl).replace(/ם$/, '');
     const femPl = medial(consOf(entry.pl)).endsWith('ות');
+    // Plural feminino: o tema é o plural vocalizado (תּוֹרוֹתַי, não תורותַי).
+    const femStem = entry.pl.normalize('NFC');
     const forms = femPl
       ? [
-          `${plStem}ַי`,
-          `${plStem}ֶיךָ`,
-          `${plStem}ַיִךְ`,
-          `${plStem}ָיו`,
-          `${plStem}ֶיהָ`,
-          `${plStem}ֵינוּ`,
-          `${plStem}ֵיכֶם`,
-          `${plStem}ֵיכֶן`,
-          `${plStem}ֵיהֶם`,
-          `${plStem}ֵיהֶן`,
+          `${femStem}ַי`,
+          `${femStem}ֶיךָ`,
+          `${femStem}ַיִךְ`,
+          `${femStem}ָיו`,
+          `${femStem}ֶיהָ`,
+          `${femStem}ֵינוּ`,
+          `${femStem}ֵיכֶם`,
+          `${femStem}ֵיכֶן`,
+          `${femStem}ֵיהֶם`,
+          `${femStem}ֵיהֶן`,
         ]
       : (() => {
           // ERR-134: o plural masculino já termina em -ִים; somar -ַי ao tema
@@ -562,7 +573,12 @@ export function analyzeHebrewNoun(rawInput: string): NounAnalysis | null {
 
   // T5 — dual com sufixo (só se houver dual)
   if (entry?.dual) {
-    const d0 = stripVowels(entry.dual).replace(/יִם$/, '');
+    // ERR-267 (reteste 24/12): sem vogais o ־ַיִם não saía e ficava עיניםַי.
+    const dualNfc = entry.dual.normalize('NFC');
+    const d0 = /\u05B7?\u05D9\u05B4\u05DD$/.test(dualNfc)
+      ? dualNfc.replace(/\u05B7?\u05D9\u05B4\u05DD$/, '')
+      : stripVowels(entry.dual).replace(/ים$/, '');
+    const cdual = entry.cdual ?? `${d0}ֵי`;
     tables.push({
       caption: 'Dual com sufixo',
       head: ['pessoa', 'forma'],
@@ -571,7 +587,7 @@ export function analyzeHebrewNoun(rawInput: string): NounAnalysis | null {
         ['2ª ms', `${d0}ֶיךָ`],
         ['3ª ms', `${d0}ָיו`],
         ['1ª pl', `${d0}ֵינוּ`],
-        ['3ª mpl', `${entry.cdual ?? ''}הֶם`],
+        ['3ª mpl', `${cdual}הֶם`],
       ],
       note: 'Ex.: עֵינַי “meus olhos”, יָדֶיךָ “tuas mãos”.',
       section: sec,
