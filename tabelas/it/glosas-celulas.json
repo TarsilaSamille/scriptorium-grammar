@@ -1,0 +1,7 @@
+{
+  "fare": { "congiuntivo": { "faccia": { "pt": "faça", "en": "do; make (subj.)" } } },
+  "essere": {
+    "indicativo": { "sei": { "pt": "és; estás", "en": "you are" } },
+    "congiuntivo": { "siamo": { "pt": "sejamos; estejamos", "en": "we be (subj.)" } }
+  }
+}

@@ -7,12 +7,14 @@ import HOMOGRAFOS_ar from '../../tabelas/ar/homografos-classe.json';
 import HOMOGRAFOS_heb from '../../tabelas/heb/homografos-classe.json';
 import HOMOGRAFOS_ja from '../../tabelas/ja/homografos-classe.json';
 import HOMOGRAFOS_ko from '../../tabelas/ko/homografos-classe.json';
+import HOMOGRAFOS_la from '../../tabelas/la/homografos-classe.json';
 
 const HOMOGRAFOS: Record<string, Record<string, string>> = {
   ar: HOMOGRAFOS_ar,
   heb: HOMOGRAFOS_heb,
   ja: HOMOGRAFOS_ja,
   ko: HOMOGRAFOS_ko,
+  la: HOMOGRAFOS_la,
 };
 
 export function classeDoHomografo(lang: string, forma?: string | null): WordClassId | null {
