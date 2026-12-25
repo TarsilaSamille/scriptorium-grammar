@@ -48,3 +48,20 @@ describe('reteste QA 24/12 (22h)', () => {
     expect(an('ko', '크신').lemma).toBe('크다');
   });
 });
+
+describe('reteste QA 25/12', () => {
+  it('ERR-254: 個 continua Classificador com a classe de substantivo', () => {
+    const a = analyzeWithProperGate(loadMorphSync('zh'), '個', { posHint: 'noun' }, 'pt')!;
+    expect(a.kindLabel).toBe('Classificador (量詞)');
+  });
+  it('ERR-295: حُكْم vocalizado é substantivo', () => {
+    expect(an('ar', 'حُكْم').kindId).toBe('noun');
+    expect(an('ar', 'حُكْم').lemma).toBe('حُكْم');
+  });
+  it('ERR-294: adjetivo-na 静か e 聖なる', () => {
+    const a = analyzeWithProperGate(loadMorphSync('ja'), '静か', { posHint: 'adjective' }, 'pt')!;
+    expect(a.kindId).toBe('adjective-na');
+    expect(cells(a)).toEqual(expect.arrayContaining(['静かな', '静かだった', '静かではない']));
+    expect(analyzeWithProperGate(loadMorphSync('ja'), '聖なる', { posHint: 'adjective' }, 'pt')!.kindId).toBe('adjective-na');
+  });
+});

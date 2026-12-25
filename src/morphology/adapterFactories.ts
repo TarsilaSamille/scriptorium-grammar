@@ -633,8 +633,10 @@ export const ADAPTER_FACTORIES = {
         return stampTableWordClasses(
           norm(
             a.lemma,
-            a.wordClass ?? a.kind,
-            a.wordClass ? classLabel(a.wordClass, 'pt') : m.CHINESE_KIND_LABEL[a.kind],
+            // ERR-254 (reteste 25/12): o classificador (個) com classe de
+            // substantivo forçada pelo dicionário continua "Classificador".
+            a.kind === 'classifier' ? a.kind : (a.wordClass ?? a.kind),
+            a.kind === 'classifier' || !a.wordClass ? m.CHINESE_KIND_LABEL[a.kind] : classLabel(a.wordClass, 'pt'),
             a.tables,
             a.notes ?? [],
             '',

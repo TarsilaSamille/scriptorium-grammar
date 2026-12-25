@@ -181069,7 +181069,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "보다",
     "notes": [
       "보시기에 = 보 + 시기에 (honorífico -시- + -기에 “ao/porque”) → 보다.",
-      "Raiz: 보 — bo. Desinência: 다 (forma de dicionário (plain form)).",
+      "Raiz: 보 — bo. Desinência: 다 (forma de dicionário, plain form).",
       "O verbo coreano conjuga colando: não muda a raiz, acresce-se a desinência.",
     ],
     "tables": [
@@ -181080,7 +181080,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "forma",
           "papel",
         ],
-        "note": "A raiz é 보 (bo); -다 é desinência colada (forma de dicionário (plain form)), não uma palavra à parte.",
+        "note": "A raiz é 보 (bo); -다 é desinência colada (forma de dicionário, plain form), não uma palavra à parte.",
         "rows": [
           [
             "forma completa",

@@ -28,6 +28,7 @@ export type JapaneseKind =
   | 'verb-ichidan'
   | 'verb-irregular'
   | 'adjective-i'
+  | 'adjective-na'
   | 'adverb'
   | 'copula'
   | 'particle'
@@ -334,6 +335,56 @@ const JA_ADJECTIVE_READING: Record<
   { romaji: string; gloss: string; neg: string; adv: string }
 >;
 
+/** Leitura dos adjetivos-na mais comuns na Bíblia (o radical, sem な). */
+const NA_ADJ: Record<string, [string, string]> = {
+  静か: ['shizuka', 'quieto; calmo; tranquilo'],
+  豊か: ['yutaka', 'rico; abundante'],
+  確か: ['tashika', 'certo; seguro'],
+  明らか: ['akiraka', 'claro; evidente'],
+  穏やか: ['odayaka', 'sereno; manso'],
+  安らか: ['yasuraka', 'em paz; tranquilo'],
+  清らか: ['kiyoraka', 'puro; limpo'],
+  愚か: ['oroka', 'tolo; insensato'],
+  聖: ['sei', 'santo; sagrado'],
+};
+const NA_ADJ_READING: Record<string, string> = Object.fromEntries(Object.entries(NA_ADJ).map(([k, v]) => [k, v[0]]));
+
+function naAdjTables(stem: string, display: string): MorphTable[] {
+  const r = NA_ADJ_READING[stem] ?? '';
+  const rd = (tail: string) => (r ? `${r}${tail}` : '');
+  if (display.endsWith('なる')) {
+    return [
+      table(
+        `Adjetivo-na (forma literária) — ${display}`,
+        ['categoria', 'forma', 'leitura'],
+        [
+          ['atributivo literário', display, rd(' naru')],
+        ],
+        'なる é o atributivo literário (聖なる神 = o Deus santo), comum no texto bíblico.',
+        SEC_ADJ,
+      ),
+    ];
+  }
+  return [
+    table(
+      `Adjetivo-na — ${stem}`,
+      ['categoria', 'forma', 'leitura'],
+      [
+        ['forma de dicionário', stem, r],
+        ['predicado (だ)', `${stem}だ`, rd(' da')],
+        ['atributivo (な)', `${stem}な`, rd(' na')],
+        ['negativo', `${stem}ではない`, rd(' de wa nai')],
+        ['passado', `${stem}だった`, rd(' datta')],
+        ['passado negativo', `${stem}ではなかった`, rd(' de wa nakatta')],
+        ['advérbio (に)', `${stem}に`, rd(' ni')],
+        ['polido', `${stem}です`, rd(' desu')],
+      ],
+      'Adjetivo-na: o radical (静か) recebe な antes do nome (静かな夜) e だ/です no predicado.',
+      SEC_ADJ,
+    ),
+  ];
+}
+
 function adjTables(display: string, stem: string): MorphTable[] {
   const isIi = display === 'いい';
   const flexStem = isIi ? 'よ' : stem;
@@ -492,6 +543,13 @@ export function analyzeJapaneseWord(input: string, opts?: { posHint?: string | n
     if (word.endsWith('い') && word.length >= 2 && isKanaEnd(word)) {
       const stem = word.slice(0, -1);
       return { lemma: word, kind: 'adjective-i', tables: adjTables(word, stem), notes: [] };
+    }
+    // ERR-294 (reteste 25/12): adjetivo-na (静か) e o atributivo literário em
+    // なる (聖なる) não são verbos nem palavras sem flexão.
+    const naStem = /^[\u4E00-\u9FFF]+[ぁ-ん]*なる$/.test(word) ? word.slice(0, -2) : /[\u4E00-\u9FFF]/.test(word) && !/[いうくすつぬふむゆるぐぶ]$/.test(word) ? word.replace(/[なだ]$/, '') : '';
+    if (naStem) {
+      const gloss = NA_ADJ[naStem]?.[1];
+      return { lemma: word, kind: 'adjective-na', tables: naAdjTables(naStem, word), notes: [], ...(gloss ? { gloss } : {}) };
     }
   }
   // Formas bíblicas fora de João 1 (Mateus 5) que a desflexão geral não alcança.

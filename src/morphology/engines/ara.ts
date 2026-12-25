@@ -1529,10 +1529,12 @@ export function analyzeArabicWord(
     // ERR-272: substantivo abstrato فَعَلُوت (مَلَكُوت, جَبَرُوت): masculino, sem
     // plural regular; o ت não é feminino.
     const falut = new RegExp(`^${L}\u064E${L}\u064E${L}\u064Fو\u062A[\u064B-\u0650]?$`, 'u').exec(v);
-    const m = taf ?? fail ?? falut;
+    // ERR-295: substantivo فُعْل vocalizado (حُكْم “juízo; governo”, مُلْك): não é o verbo فَعَلَ.
+    const fuxl = new RegExp(`^${L}\u064F${L}\u0652${L}[\u064B-\u0650]?$`, 'u').exec(v);
+    const m = taf ?? fail ?? falut ?? fuxl;
     if (m && opts?.posHint !== 'verb') {
       const raiz = `${m[1]}${m[2]}${m[3]}`;
-      const molde = taf ? 'maṣdar da forma II (تَفْعِيل)' : fail ? 'particípio ativo (فَاعِل)' : 'substantivo abstrato (فَعَلُوت)';
+      const molde = taf ? 'maṣdar da forma II (تَفْعِيل)' : fail ? 'particípio ativo (فَاعِل)' : falut ? 'substantivo abstrato (فَعَلُوت)' : 'substantivo (فُعْل)';
       const bare = v.replace(DIACR, '');
       const rows = falut
         ? [

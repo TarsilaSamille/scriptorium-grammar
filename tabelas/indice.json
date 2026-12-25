@@ -3146,6 +3146,7 @@
         "verb-godan": "texto",
         "verb-ichidan": "texto",
         "adjective-i": "texto",
+        "adjective-na": "texto",
         "copula": "texto"
       }
     }

@@ -280,7 +280,9 @@ export function kindToClass(kind?: string | null): WordClassId | null {
     case 'verb-deponent':
     case 'modal':
       return 'verb';
-    case 'adjective': return 'adjective';
+    case 'adjective':
+    case 'adjective-na':
+      return 'adjective';
     case 'adverb': return 'adverb';
     case 'pronoun': return 'pronoun';
     case 'determiner': return 'determiner';

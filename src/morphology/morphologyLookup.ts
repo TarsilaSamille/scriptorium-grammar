@@ -230,7 +230,7 @@ function arVocalizedNounFirst(analyze: AnalyzeFn, q: string, opts: ReverseOption
   } catch {
     a = null;
   }
-  if (!a || kindToClass(a.kindId) !== 'noun' || !a.notes?.some((n) => /^\S+: (maṣdar|particípio ativo|substantivo abstrato)/.test(n)))
+  if (!a || kindToClass(a.kindId) !== 'noun' || !a.notes?.some((n) => /^\S+: (maṣdar|particípio ativo|substantivo abstrato|substantivo \(فُعْل\))/.test(n)))
     return opts;
   const head: ReverseOption = { lemma: a.lemma, kindLabel: a.kindLabel, form: q, wordClass: 'noun' };
   return [head, ...opts.filter((o) => o.lemma.normalize('NFC') !== a!.lemma.normalize('NFC') && !/^Verbo/.test(o.kindLabel))];
