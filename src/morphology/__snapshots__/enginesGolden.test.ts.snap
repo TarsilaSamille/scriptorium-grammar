@@ -24464,7 +24464,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "בָּרַא",
+            "בָּרָא",
           ],
           [
             "3ª fs ela",
@@ -24472,15 +24472,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "בָּרַאְתָּ",
+            "בָּרָאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "בָּרַאְתְּ",
+            "בָּרָאתְ",
           ],
           [
             "1ª sg eu",
-            "בָּרַאְתִּי",
+            "בָּרָאתִי",
           ],
           [
             "3ª mpl eles",
@@ -24492,15 +24492,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "בְּרַאְתֶּם",
+            "בְּרָאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "בְּרַאְתֶּן",
+            "בְּרָאתֶן",
           ],
           [
             "1ª pl nós",
-            "בָּרַאְנוּ",
+            "בָּרָאנוּ",
           ],
         ],
         "section": "Pa'al פָּעַל",
@@ -24515,11 +24515,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יִבְרַא",
+            "יִבְרָא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תִּבְרַא",
+            "תִּבְרָא",
           ],
           [
             "2ª fs tu (f)",
@@ -24527,7 +24527,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֶבְרַא",
+            "אֶבְרָא",
           ],
           [
             "3ª mpl eles",
@@ -24547,7 +24547,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נִבְרַא",
+            "נִבְרָא",
           ],
         ],
         "section": "Pa'al פָּעַל",
@@ -24565,14 +24565,14 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "בְּרַא",
+            "בְּרָא",
             "בִּרְאִי",
             "בִּרְאוּ",
-            "בְּרַאְנָה",
+            "בְּרָאנָה",
           ],
           [
             "infinitivo",
-            "לִבְרַא",
+            "לִבְרָא",
             "בָרֹא",
             "construto · absoluto",
             "",
@@ -24604,7 +24604,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "נִבְרַא",
+            "נִבְרָא",
           ],
           [
             "3ª fs ela",
@@ -24612,15 +24612,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "נִבְרַאְתָּ",
+            "נִבְרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "נִבְרַאְתְּ",
+            "נִבְרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "נִבְרַאְתִּי",
+            "נִבְרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -24632,15 +24632,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "נִבְרַאְתֶּם",
+            "נִבְרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "נִבְרַאְתֶּן",
+            "נִבְרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "נִבְרַאְנוּ",
+            "נִבְרֵאנוּ",
           ],
         ],
         "section": "Nif'al נִפְעַל",
@@ -24655,11 +24655,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יִבָּרַא",
+            "יִבָּרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תִּבָּרַא",
+            "תִּבָּרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -24667,7 +24667,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֶבָּרַא",
+            "אֶבָּרֵא",
           ],
           [
             "3ª mpl eles",
@@ -24687,7 +24687,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נִבָּרַא",
+            "נִבָּרֵא",
           ],
         ],
         "section": "Nif'al נִפְעַל",
@@ -24705,10 +24705,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "הִבָּרַא",
+            "הִבָּרֵא",
             "הִבָּרְאִי",
             "הִבָּרְאוּ",
-            "הִבָּרַאְנָה",
+            "הִבָּרֵאנָה",
           ],
           [
             "infinitivo",
@@ -24745,15 +24745,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "בֵּרַאְתָּ",
+            "בֵּרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "בֵּרַאְתְּ",
+            "בֵּרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "בֵּרַאְתִּי",
+            "בֵּרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -24765,15 +24765,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "בֵּרַאְתֶּם",
+            "בֵּרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "בֵּרַאְתֶּן",
+            "בֵּרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "בֵּרַאְנוּ",
+            "בֵּרֵאנוּ",
           ],
         ],
         "section": "Pi'el פִּעֵל",
@@ -24788,11 +24788,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יְבָרַא",
+            "יְבָרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תְּבָרַא",
+            "תְּבָרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -24800,7 +24800,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֲבָרַא",
+            "אֲבָרֵא",
           ],
           [
             "3ª mpl eles",
@@ -24820,7 +24820,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נְבָרַא",
+            "נְבָרֵא",
           ],
         ],
         "section": "Pi'el פִּעֵל",
@@ -24838,10 +24838,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "בָרַא",
+            "בָרֵא",
             "בָרְאִי",
             "בָרְאוּ",
-            "בָרַאְנָה",
+            "בָרֵאנָה",
           ],
           [
             "infinitivo",
@@ -24870,7 +24870,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "בֹּרַא",
+            "בֹּרֵא",
           ],
           [
             "3ª fs ela",
@@ -24878,15 +24878,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "בֹּרַאְתָּ",
+            "בֹּרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "בֹּרַאְתְּ",
+            "בֹּרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "בֹּרַאְתִּי",
+            "בֹּרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -24898,15 +24898,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "בֹּרַאְתֶּם",
+            "בֹּרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "בֹּרַאְתֶּן",
+            "בֹּרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "בֹּרַאְנוּ",
+            "בֹּרֵאנוּ",
           ],
         ],
         "section": "Pu'al פֻּעַל",
@@ -24921,11 +24921,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יְבֹרַא",
+            "יְבֹרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תְּבֹרַא",
+            "תְּבֹרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -24933,7 +24933,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֲבֹרַא",
+            "אֲבֹרֵא",
           ],
           [
             "3ª mpl eles",
@@ -24953,7 +24953,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נְבֹרַא",
+            "נְבֹרֵא",
           ],
         ],
         "section": "Pu'al פֻּעַל",
@@ -25104,15 +25104,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "הַבְרַא",
+            "הַבְרֵא",
             "הַבְרִיאִי",
             "הַבְרִיאוּ",
-            "הַבְרַאְנָה",
+            "הַבְרֵאנָה",
           ],
           [
             "infinitivo",
             "לְהַבְרִיא",
-            "הַבְרַא",
+            "הַבְרֵא",
             "construto · absoluto",
             "",
           ],
@@ -25277,15 +25277,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "הִתְבָרַאְתָּ",
+            "הִתְבָרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "הִתְבָרַאְתְּ",
+            "הִתְבָרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "הִתְבָרַאְתִּי",
+            "הִתְבָרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -25297,15 +25297,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "הִתְבָרַאְתֶּם",
+            "הִתְבָרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "הִתְבָרַאְתֶּן",
+            "הִתְבָרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "הִתְבָרַאְנוּ",
+            "הִתְבָרֵאנוּ",
           ],
         ],
         "section": "Hitpa'el הִתְפַּעֵל",
@@ -25407,39 +25407,39 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "Pa'al",
-            "וַיִּבְרַא",
-            "וַתִּבְרַא",
+            "וַיִּבְרָא",
+            "וַתִּבְרָא",
             "וַתִּבְרְאִי",
-            "וָאֶבְרַא",
+            "וָאֶבְרָא",
             "וַיִּבְרְאוּ",
-            "וַנִּבְרַא",
+            "וַנִּבְרָא",
           ],
           [
             "Nif'al",
-            "וַיִּבָּרַא",
-            "וַתִּבָּרַא",
+            "וַיִּבָּרֵא",
+            "וַתִּבָּרֵא",
             "וַתִּבָּרְאִי",
-            "וָאֶבָּרַא",
+            "וָאֶבָּרֵא",
             "וַיִּבָּרְאוּ",
-            "וַנִּבָּרַא",
+            "וַנִּבָּרֵא",
           ],
           [
             "Pi'el",
-            "וַיְבָרַא",
-            "וַתְּבָרַא",
+            "וַיְבָרֵא",
+            "וַתְּבָרֵא",
             "וַתְּבָרְאִי",
-            "וָאֲבָרַא",
+            "וָאֲבָרֵא",
             "וַיְבָרְאוּ",
-            "וַנְבָרַא",
+            "וַנְבָרֵא",
           ],
           [
             "Pu'al",
-            "וַיְבֹרַא",
-            "וַתְּבֹרַא",
+            "וַיְבֹרֵא",
+            "וַתְּבֹרֵא",
             "וַתְּבֹרְאִי",
-            "וָאֲבֹרַא",
+            "וָאֲבֹרֵא",
             "וַיְבֹרְאוּ",
-            "וַנְבֹרַא",
+            "וַנְבֹרֵא",
           ],
           [
             "Hif'il",
@@ -26888,7 +26888,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "בָּרַא",
+            "בָּרָא",
           ],
           [
             "3ª fs ela",
@@ -26896,15 +26896,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "בָּרַאְתָּ",
+            "בָּרָאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "בָּרַאְתְּ",
+            "בָּרָאתְ",
           ],
           [
             "1ª sg eu",
-            "בָּרַאְתִּי",
+            "בָּרָאתִי",
           ],
           [
             "3ª mpl eles",
@@ -26916,15 +26916,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "בְּרַאְתֶּם",
+            "בְּרָאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "בְּרַאְתֶּן",
+            "בְּרָאתֶן",
           ],
           [
             "1ª pl nós",
-            "בָּרַאְנוּ",
+            "בָּרָאנוּ",
           ],
         ],
         "section": "Pa'al פָּעַל",
@@ -26939,11 +26939,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יִבְרַא",
+            "יִבְרָא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תִּבְרַא",
+            "תִּבְרָא",
           ],
           [
             "2ª fs tu (f)",
@@ -26951,7 +26951,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֶבְרַא",
+            "אֶבְרָא",
           ],
           [
             "3ª mpl eles",
@@ -26971,7 +26971,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נִבְרַא",
+            "נִבְרָא",
           ],
         ],
         "section": "Pa'al פָּעַל",
@@ -26989,14 +26989,14 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "בְּרַא",
+            "בְּרָא",
             "בִּרְאִי",
             "בִּרְאוּ",
-            "בְּרַאְנָה",
+            "בְּרָאנָה",
           ],
           [
             "infinitivo",
-            "לִבְרַא",
+            "לִבְרָא",
             "בָרֹא",
             "construto · absoluto",
             "",
@@ -27028,7 +27028,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "נִבְרַא",
+            "נִבְרָא",
           ],
           [
             "3ª fs ela",
@@ -27036,15 +27036,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "נִבְרַאְתָּ",
+            "נִבְרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "נִבְרַאְתְּ",
+            "נִבְרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "נִבְרַאְתִּי",
+            "נִבְרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -27056,15 +27056,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "נִבְרַאְתֶּם",
+            "נִבְרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "נִבְרַאְתֶּן",
+            "נִבְרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "נִבְרַאְנוּ",
+            "נִבְרֵאנוּ",
           ],
         ],
         "section": "Nif'al נִפְעַל",
@@ -27079,11 +27079,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יִבָּרַא",
+            "יִבָּרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תִּבָּרַא",
+            "תִּבָּרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -27091,7 +27091,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֶבָּרַא",
+            "אֶבָּרֵא",
           ],
           [
             "3ª mpl eles",
@@ -27111,7 +27111,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נִבָּרַא",
+            "נִבָּרֵא",
           ],
         ],
         "section": "Nif'al נִפְעַל",
@@ -27129,10 +27129,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "הִבָּרַא",
+            "הִבָּרֵא",
             "הִבָּרְאִי",
             "הִבָּרְאוּ",
-            "הִבָּרַאְנָה",
+            "הִבָּרֵאנָה",
           ],
           [
             "infinitivo",
@@ -27169,15 +27169,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "בֵּרַאְתָּ",
+            "בֵּרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "בֵּרַאְתְּ",
+            "בֵּרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "בֵּרַאְתִּי",
+            "בֵּרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -27189,15 +27189,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "בֵּרַאְתֶּם",
+            "בֵּרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "בֵּרַאְתֶּן",
+            "בֵּרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "בֵּרַאְנוּ",
+            "בֵּרֵאנוּ",
           ],
         ],
         "section": "Pi'el פִּעֵל",
@@ -27212,11 +27212,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יְבָרַא",
+            "יְבָרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תְּבָרַא",
+            "תְּבָרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -27224,7 +27224,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֲבָרַא",
+            "אֲבָרֵא",
           ],
           [
             "3ª mpl eles",
@@ -27244,7 +27244,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נְבָרַא",
+            "נְבָרֵא",
           ],
         ],
         "section": "Pi'el פִּעֵל",
@@ -27262,10 +27262,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "בָרַא",
+            "בָרֵא",
             "בָרְאִי",
             "בָרְאוּ",
-            "בָרַאְנָה",
+            "בָרֵאנָה",
           ],
           [
             "infinitivo",
@@ -27294,7 +27294,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "בֹּרַא",
+            "בֹּרֵא",
           ],
           [
             "3ª fs ela",
@@ -27302,15 +27302,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "בֹּרַאְתָּ",
+            "בֹּרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "בֹּרַאְתְּ",
+            "בֹּרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "בֹּרַאְתִּי",
+            "בֹּרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -27322,15 +27322,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "בֹּרַאְתֶּם",
+            "בֹּרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "בֹּרַאְתֶּן",
+            "בֹּרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "בֹּרַאְנוּ",
+            "בֹּרֵאנוּ",
           ],
         ],
         "section": "Pu'al פֻּעַל",
@@ -27345,11 +27345,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יְבֹרַא",
+            "יְבֹרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תְּבֹרַא",
+            "תְּבֹרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -27357,7 +27357,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֲבֹרַא",
+            "אֲבֹרֵא",
           ],
           [
             "3ª mpl eles",
@@ -27377,7 +27377,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נְבֹרַא",
+            "נְבֹרֵא",
           ],
         ],
         "section": "Pu'al פֻּעַל",
@@ -27528,15 +27528,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "הַבְרַא",
+            "הַבְרֵא",
             "הַבְרִיאִי",
             "הַבְרִיאוּ",
-            "הַבְרַאְנָה",
+            "הַבְרֵאנָה",
           ],
           [
             "infinitivo",
             "לְהַבְרִיא",
-            "הַבְרַא",
+            "הַבְרֵא",
             "construto · absoluto",
             "",
           ],
@@ -27701,15 +27701,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "הִתְבָרַאְתָּ",
+            "הִתְבָרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "הִתְבָרַאְתְּ",
+            "הִתְבָרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "הִתְבָרַאְתִּי",
+            "הִתְבָרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -27721,15 +27721,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "הִתְבָרַאְתֶּם",
+            "הִתְבָרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "הִתְבָרַאְתֶּן",
+            "הִתְבָרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "הִתְבָרַאְנוּ",
+            "הִתְבָרֵאנוּ",
           ],
         ],
         "section": "Hitpa'el הִתְפַּעֵל",
@@ -27831,39 +27831,39 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "Pa'al",
-            "וַיִּבְרַא",
-            "וַתִּבְרַא",
+            "וַיִּבְרָא",
+            "וַתִּבְרָא",
             "וַתִּבְרְאִי",
-            "וָאֶבְרַא",
+            "וָאֶבְרָא",
             "וַיִּבְרְאוּ",
-            "וַנִּבְרַא",
+            "וַנִּבְרָא",
           ],
           [
             "Nif'al",
-            "וַיִּבָּרַא",
-            "וַתִּבָּרַא",
+            "וַיִּבָּרֵא",
+            "וַתִּבָּרֵא",
             "וַתִּבָּרְאִי",
-            "וָאֶבָּרַא",
+            "וָאֶבָּרֵא",
             "וַיִּבָּרְאוּ",
-            "וַנִּבָּרַא",
+            "וַנִּבָּרֵא",
           ],
           [
             "Pi'el",
-            "וַיְבָרַא",
-            "וַתְּבָרַא",
+            "וַיְבָרֵא",
+            "וַתְּבָרֵא",
             "וַתְּבָרְאִי",
-            "וָאֲבָרַא",
+            "וָאֲבָרֵא",
             "וַיְבָרְאוּ",
-            "וַנְבָרַא",
+            "וַנְבָרֵא",
           ],
           [
             "Pu'al",
-            "וַיְבֹרַא",
-            "וַתְּבֹרַא",
+            "וַיְבֹרֵא",
+            "וַתְּבֹרֵא",
             "וַתְּבֹרְאִי",
-            "וָאֲבֹרַא",
+            "וָאֲבֹרֵא",
             "וַיְבֹרְאוּ",
-            "וַנְבֹרַא",
+            "וַנְבֹרֵא",
           ],
           [
             "Hif'il",
@@ -33975,7 +33975,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "קָרַא",
+            "קָרָא",
           ],
           [
             "3ª fs ela",
@@ -33983,15 +33983,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "קָרַאְתָּ",
+            "קָרָאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "קָרַאְתְּ",
+            "קָרָאתְ",
           ],
           [
             "1ª sg eu",
-            "קָרַאְתִּי",
+            "קָרָאתִי",
           ],
           [
             "3ª mpl eles",
@@ -34003,15 +34003,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "קְרַאְתֶּם",
+            "קְרָאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "קְרַאְתֶּן",
+            "קְרָאתֶן",
           ],
           [
             "1ª pl nós",
-            "קָרַאְנוּ",
+            "קָרָאנוּ",
           ],
         ],
         "section": "Pa'al פָּעַל",
@@ -34026,11 +34026,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יִקְרַא",
+            "יִקְרָא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תִּקְרַא",
+            "תִּקְרָא",
           ],
           [
             "2ª fs tu (f)",
@@ -34038,7 +34038,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֶקְרַא",
+            "אֶקְרָא",
           ],
           [
             "3ª mpl eles",
@@ -34058,7 +34058,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נִקְרַא",
+            "נִקְרָא",
           ],
         ],
         "section": "Pa'al פָּעַל",
@@ -34076,14 +34076,14 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "קְרַא",
+            "קְרָא",
             "קִרְאִי",
             "קִרְאוּ",
-            "קְרַאְנָה",
+            "קְרָאנָה",
           ],
           [
             "infinitivo",
-            "לִקְרַא",
+            "לִקְרָא",
             "קָרֹא",
             "construto · absoluto",
             "",
@@ -34115,7 +34115,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "נִקְרַא",
+            "נִקְרָא",
           ],
           [
             "3ª fs ela",
@@ -34123,15 +34123,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "נִקְרַאְתָּ",
+            "נִקְרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "נִקְרַאְתְּ",
+            "נִקְרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "נִקְרַאְתִּי",
+            "נִקְרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -34143,15 +34143,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "נִקְרַאְתֶּם",
+            "נִקְרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "נִקְרַאְתֶּן",
+            "נִקְרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "נִקְרַאְנוּ",
+            "נִקְרֵאנוּ",
           ],
         ],
         "section": "Nif'al נִפְעַל",
@@ -34166,11 +34166,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יִקָּרַא",
+            "יִקָּרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תִּקָּרַא",
+            "תִּקָּרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -34178,7 +34178,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֶקָּרַא",
+            "אֶקָּרֵא",
           ],
           [
             "3ª mpl eles",
@@ -34198,7 +34198,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נִקָּרַא",
+            "נִקָּרֵא",
           ],
         ],
         "section": "Nif'al נִפְעַל",
@@ -34216,10 +34216,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "הִקָּרַא",
+            "הִקָּרֵא",
             "הִקָּרְאִי",
             "הִקָּרְאוּ",
-            "הִקָּרַאְנָה",
+            "הִקָּרֵאנָה",
           ],
           [
             "infinitivo",
@@ -34256,15 +34256,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "קֵרַאְתָּ",
+            "קֵרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "קֵרַאְתְּ",
+            "קֵרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "קֵרַאְתִּי",
+            "קֵרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -34276,15 +34276,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "קֵרַאְתֶּם",
+            "קֵרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "קֵרַאְתֶּן",
+            "קֵרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "קֵרַאְנוּ",
+            "קֵרֵאנוּ",
           ],
         ],
         "section": "Pi'el פִּעֵל",
@@ -34299,11 +34299,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יְקָרַא",
+            "יְקָרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תְּקָרַא",
+            "תְּקָרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -34311,7 +34311,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֲקָרַא",
+            "אֲקָרֵא",
           ],
           [
             "3ª mpl eles",
@@ -34331,7 +34331,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נְקָרַא",
+            "נְקָרֵא",
           ],
         ],
         "section": "Pi'el פִּעֵל",
@@ -34349,10 +34349,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "קָרַא",
+            "קָרֵא",
             "קָרְאִי",
             "קָרְאוּ",
-            "קָרַאְנָה",
+            "קָרֵאנָה",
           ],
           [
             "infinitivo",
@@ -34381,7 +34381,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "קֹרַא",
+            "קֹרֵא",
           ],
           [
             "3ª fs ela",
@@ -34389,15 +34389,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "קֹרַאְתָּ",
+            "קֹרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "קֹרַאְתְּ",
+            "קֹרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "קֹרַאְתִּי",
+            "קֹרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -34409,15 +34409,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "קֹרַאְתֶּם",
+            "קֹרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "קֹרַאְתֶּן",
+            "קֹרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "קֹרַאְנוּ",
+            "קֹרֵאנוּ",
           ],
         ],
         "section": "Pu'al פֻּעַל",
@@ -34432,11 +34432,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יְקֹרַא",
+            "יְקֹרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תְּקֹרַא",
+            "תְּקֹרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -34444,7 +34444,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֲקֹרַא",
+            "אֲקֹרֵא",
           ],
           [
             "3ª mpl eles",
@@ -34464,7 +34464,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נְקֹרַא",
+            "נְקֹרֵא",
           ],
         ],
         "section": "Pu'al פֻּעַל",
@@ -34615,15 +34615,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "הַקְרַא",
+            "הַקְרֵא",
             "הַקְרִיאִי",
             "הַקְרִיאוּ",
-            "הַקְרַאְנָה",
+            "הַקְרֵאנָה",
           ],
           [
             "infinitivo",
             "לְהַקְרִיא",
-            "הַקְרַא",
+            "הַקְרֵא",
             "construto · absoluto",
             "",
           ],
@@ -34788,15 +34788,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "הִתְקָרַאְתָּ",
+            "הִתְקָרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "הִתְקָרַאְתְּ",
+            "הִתְקָרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "הִתְקָרַאְתִּי",
+            "הִתְקָרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -34808,15 +34808,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "הִתְקָרַאְתֶּם",
+            "הִתְקָרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "הִתְקָרַאְתֶּן",
+            "הִתְקָרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "הִתְקָרַאְנוּ",
+            "הִתְקָרֵאנוּ",
           ],
         ],
         "section": "Hitpa'el הִתְפַּעֵל",
@@ -34918,39 +34918,39 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "Pa'al",
-            "וַיִּקְרַא",
-            "וַתִּקְרַא",
+            "וַיִּקְרָא",
+            "וַתִּקְרָא",
             "וַתִּקְרְאִי",
-            "וָאֶקְרַא",
+            "וָאֶקְרָא",
             "וַיִּקְרְאוּ",
-            "וַנִּקְרַא",
+            "וַנִּקְרָא",
           ],
           [
             "Nif'al",
-            "וַיִּקָּרַא",
-            "וַתִּקָּרַא",
+            "וַיִּקָּרֵא",
+            "וַתִּקָּרֵא",
             "וַתִּקָּרְאִי",
-            "וָאֶקָּרַא",
+            "וָאֶקָּרֵא",
             "וַיִּקָּרְאוּ",
-            "וַנִּקָּרַא",
+            "וַנִּקָּרֵא",
           ],
           [
             "Pi'el",
-            "וַיְקָרַא",
-            "וַתְּקָרַא",
+            "וַיְקָרֵא",
+            "וַתְּקָרֵא",
             "וַתְּקָרְאִי",
-            "וָאֲקָרַא",
+            "וָאֲקָרֵא",
             "וַיְקָרְאוּ",
-            "וַנְקָרַא",
+            "וַנְקָרֵא",
           ],
           [
             "Pu'al",
-            "וַיְקֹרַא",
-            "וַתְּקֹרַא",
+            "וַיְקֹרֵא",
+            "וַתְּקֹרֵא",
             "וַתְּקֹרְאִי",
-            "וָאֲקֹרַא",
+            "וָאֲקֹרֵא",
             "וַיְקֹרְאוּ",
-            "וַנְקֹרַא",
+            "וַנְקֹרֵא",
           ],
           [
             "Hif'il",
@@ -35007,7 +35007,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יָרַא",
+            "יָרָא",
           ],
           [
             "3ª fs ela",
@@ -35015,15 +35015,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "יָרַאְתָּ",
+            "יָרָאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "יָרַאְתְּ",
+            "יָרָאתְ",
           ],
           [
             "1ª sg eu",
-            "יָרַאְתִּי",
+            "יָרָאתִי",
           ],
           [
             "3ª mpl eles",
@@ -35035,15 +35035,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "יְרַאְתֶּם",
+            "יְרָאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "יְרַאְתֶּן",
+            "יְרָאתֶן",
           ],
           [
             "1ª pl nós",
-            "יָרַאְנוּ",
+            "יָרָאנוּ",
           ],
         ],
         "section": "Pa'al פָּעַל",
@@ -35058,11 +35058,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יִירַא",
+            "יִירָא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תִּירַא",
+            "תִּירָא",
           ],
           [
             "2ª fs tu (f)",
@@ -35070,7 +35070,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֶירַא",
+            "אֶירָא",
           ],
           [
             "3ª mpl eles",
@@ -35090,7 +35090,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נִירַא",
+            "נִירָא",
           ],
         ],
         "section": "Pa'al פָּעַל",
@@ -35108,14 +35108,14 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "יְרַא",
+            "יְרָא",
             "יִרְאִי",
             "יִרְאוּ",
-            "יְרַאְנָה",
+            "יְרָאנָה",
           ],
           [
             "infinitivo",
-            "לִיְרַא",
+            "לִיְרָא",
             "יָרֹא",
             "construto · absoluto",
             "",
@@ -35147,7 +35147,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "נוֹרַא",
+            "נוֹרָא",
           ],
           [
             "3ª fs ela",
@@ -35155,15 +35155,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "נוֹרַאְתָּ",
+            "נוֹרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "נוֹרַאְתְּ",
+            "נוֹרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "נוֹרַאְתִּי",
+            "נוֹרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -35175,15 +35175,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "נוֹרַאְתֶּם",
+            "נוֹרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "נוֹרַאְתֶּן",
+            "נוֹרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "נוֹרַאְנוּ",
+            "נוֹרֵאנוּ",
           ],
         ],
         "section": "Nif'al נִפְעַל",
@@ -35198,11 +35198,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יִוָּרַא",
+            "יִוָּרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תִּוָּרַא",
+            "תִּוָּרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -35210,7 +35210,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֶוָּרַא",
+            "אֶוָּרֵא",
           ],
           [
             "3ª mpl eles",
@@ -35230,7 +35230,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נִוָּרַא",
+            "נִוָּרֵא",
           ],
         ],
         "section": "Nif'al נִפְעַל",
@@ -35248,10 +35248,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "הִוָּרַא",
+            "הִוָּרֵא",
             "הִוָּרְאִי",
             "הִוָּרְאוּ",
-            "הִוָּרַאְנָה",
+            "הִוָּרֵאנָה",
           ],
           [
             "infinitivo",
@@ -35288,15 +35288,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "יֵרַאְתָּ",
+            "יֵרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "יֵרַאְתְּ",
+            "יֵרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "יֵרַאְתִּי",
+            "יֵרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -35308,15 +35308,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "יֵרַאְתֶּם",
+            "יֵרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "יֵרַאְתֶּן",
+            "יֵרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "יֵרַאְנוּ",
+            "יֵרֵאנוּ",
           ],
         ],
         "section": "Pi'el פִּעֵל",
@@ -35331,11 +35331,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יְיָרַא",
+            "יְיָרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תְּיָרַא",
+            "תְּיָרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -35343,7 +35343,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֲיָרַא",
+            "אֲיָרֵא",
           ],
           [
             "3ª mpl eles",
@@ -35363,7 +35363,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נְיָרַא",
+            "נְיָרֵא",
           ],
         ],
         "section": "Pi'el פִּעֵל",
@@ -35381,10 +35381,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "יָרַא",
+            "יָרֵא",
             "יָרְאִי",
             "יָרְאוּ",
-            "יָרַאְנָה",
+            "יָרֵאנָה",
           ],
           [
             "infinitivo",
@@ -35413,7 +35413,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יֹרַא",
+            "יֹרֵא",
           ],
           [
             "3ª fs ela",
@@ -35421,15 +35421,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "יֹרַאְתָּ",
+            "יֹרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "יֹרַאְתְּ",
+            "יֹרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "יֹרַאְתִּי",
+            "יֹרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -35441,15 +35441,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "יֹרַאְתֶּם",
+            "יֹרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "יֹרַאְתֶּן",
+            "יֹרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "יֹרַאְנוּ",
+            "יֹרֵאנוּ",
           ],
         ],
         "section": "Pu'al פֻּעַל",
@@ -35464,11 +35464,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יְיֹרַא",
+            "יְיֹרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תְּיֹרַא",
+            "תְּיֹרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -35476,7 +35476,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֲיֹרַא",
+            "אֲיֹרֵא",
           ],
           [
             "3ª mpl eles",
@@ -35496,7 +35496,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נְיֹרַא",
+            "נְיֹרֵא",
           ],
         ],
         "section": "Pu'al פֻּעַל",
@@ -35647,15 +35647,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "הוֹרַא",
+            "הוֹרֵא",
             "הוֹרִיאִי",
             "הוֹרִיאוּ",
-            "הוֹרַאְנָה",
+            "הוֹרֵאנָה",
           ],
           [
             "infinitivo",
             "לְהוֹרִיא",
-            "הוֹרַא",
+            "הוֹרֵא",
             "construto · absoluto",
             "",
           ],
@@ -35820,15 +35820,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "הִתְיָרַאְתָּ",
+            "הִתְיָרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "הִתְיָרַאְתְּ",
+            "הִתְיָרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "הִתְיָרַאְתִּי",
+            "הִתְיָרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -35840,15 +35840,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "הִתְיָרַאְתֶּם",
+            "הִתְיָרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "הִתְיָרַאְתֶּן",
+            "הִתְיָרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "הִתְיָרַאְנוּ",
+            "הִתְיָרֵאנוּ",
           ],
         ],
         "section": "Hitpa'el הִתְפַּעֵל",
@@ -35950,39 +35950,39 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "Pa'al",
-            "וַיִּיְרַא",
-            "וַתִּיְרַא",
+            "וַיִּיְרָא",
+            "וַתִּיְרָא",
             "וַתִּיְרְאִי",
-            "וָאֶיְרַא",
+            "וָאֶיְרָא",
             "וַיִּיְרְאוּ",
-            "וַנִּיְרַא",
+            "וַנִּיְרָא",
           ],
           [
             "Nif'al",
-            "וַיִּוָּרַא",
-            "וַתִּוָּרַא",
+            "וַיִּוָּרֵא",
+            "וַתִּוָּרֵא",
             "וַתִּוָּרְאִי",
-            "וָאֶוָּרַא",
+            "וָאֶוָּרֵא",
             "וַיִּוָּרְאוּ",
-            "וַנִּוָּרַא",
+            "וַנִּוָּרֵא",
           ],
           [
             "Pi'el",
-            "וַיְיָרַא",
-            "וַתְּיָרַא",
+            "וַיְיָרֵא",
+            "וַתְּיָרֵא",
             "וַתְּיָרְאִי",
-            "וָאֲיָרַא",
+            "וָאֲיָרֵא",
             "וַיְיָרְאוּ",
-            "וַנְיָרַא",
+            "וַנְיָרֵא",
           ],
           [
             "Pu'al",
-            "וַיְיֹרַא",
-            "וַתְּיֹרַא",
+            "וַיְיֹרֵא",
+            "וַתְּיֹרֵא",
             "וַתְּיֹרְאִי",
-            "וָאֲיֹרַא",
+            "וָאֲיֹרֵא",
             "וַיְיֹרְאוּ",
-            "וַנְיֹרַא",
+            "וַנְיֹרֵא",
           ],
           [
             "Hif'il",
@@ -42099,7 +42099,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "קָרַא",
+            "קָרָא",
           ],
           [
             "3ª fs ela",
@@ -42107,15 +42107,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "קָרַאְתָּ",
+            "קָרָאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "קָרַאְתְּ",
+            "קָרָאתְ",
           ],
           [
             "1ª sg eu",
-            "קָרַאְתִּי",
+            "קָרָאתִי",
           ],
           [
             "3ª mpl eles",
@@ -42127,15 +42127,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "קְרַאְתֶּם",
+            "קְרָאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "קְרַאְתֶּן",
+            "קְרָאתֶן",
           ],
           [
             "1ª pl nós",
-            "קָרַאְנוּ",
+            "קָרָאנוּ",
           ],
         ],
         "section": "Pa'al פָּעַל",
@@ -42150,11 +42150,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יִקְרַא",
+            "יִקְרָא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תִּקְרַא",
+            "תִּקְרָא",
           ],
           [
             "2ª fs tu (f)",
@@ -42162,7 +42162,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֶקְרַא",
+            "אֶקְרָא",
           ],
           [
             "3ª mpl eles",
@@ -42182,7 +42182,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נִקְרַא",
+            "נִקְרָא",
           ],
         ],
         "section": "Pa'al פָּעַל",
@@ -42200,14 +42200,14 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "קְרַא",
+            "קְרָא",
             "קִרְאִי",
             "קִרְאוּ",
-            "קְרַאְנָה",
+            "קְרָאנָה",
           ],
           [
             "infinitivo",
-            "לִקְרַא",
+            "לִקְרָא",
             "קָרֹא",
             "construto · absoluto",
             "",
@@ -42239,7 +42239,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "נִקְרַא",
+            "נִקְרָא",
           ],
           [
             "3ª fs ela",
@@ -42247,15 +42247,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "נִקְרַאְתָּ",
+            "נִקְרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "נִקְרַאְתְּ",
+            "נִקְרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "נִקְרַאְתִּי",
+            "נִקְרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -42267,15 +42267,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "נִקְרַאְתֶּם",
+            "נִקְרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "נִקְרַאְתֶּן",
+            "נִקְרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "נִקְרַאְנוּ",
+            "נִקְרֵאנוּ",
           ],
         ],
         "section": "Nif'al נִפְעַל",
@@ -42290,11 +42290,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יִקָּרַא",
+            "יִקָּרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תִּקָּרַא",
+            "תִּקָּרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -42302,7 +42302,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֶקָּרַא",
+            "אֶקָּרֵא",
           ],
           [
             "3ª mpl eles",
@@ -42322,7 +42322,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נִקָּרַא",
+            "נִקָּרֵא",
           ],
         ],
         "section": "Nif'al נִפְעַל",
@@ -42340,10 +42340,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "הִקָּרַא",
+            "הִקָּרֵא",
             "הִקָּרְאִי",
             "הִקָּרְאוּ",
-            "הִקָּרַאְנָה",
+            "הִקָּרֵאנָה",
           ],
           [
             "infinitivo",
@@ -42380,15 +42380,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "קֵרַאְתָּ",
+            "קֵרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "קֵרַאְתְּ",
+            "קֵרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "קֵרַאְתִּי",
+            "קֵרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -42400,15 +42400,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "קֵרַאְתֶּם",
+            "קֵרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "קֵרַאְתֶּן",
+            "קֵרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "קֵרַאְנוּ",
+            "קֵרֵאנוּ",
           ],
         ],
         "section": "Pi'el פִּעֵל",
@@ -42423,11 +42423,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יְקָרַא",
+            "יְקָרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תְּקָרַא",
+            "תְּקָרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -42435,7 +42435,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֲקָרַא",
+            "אֲקָרֵא",
           ],
           [
             "3ª mpl eles",
@@ -42455,7 +42455,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נְקָרַא",
+            "נְקָרֵא",
           ],
         ],
         "section": "Pi'el פִּעֵל",
@@ -42473,10 +42473,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "קָרַא",
+            "קָרֵא",
             "קָרְאִי",
             "קָרְאוּ",
-            "קָרַאְנָה",
+            "קָרֵאנָה",
           ],
           [
             "infinitivo",
@@ -42505,7 +42505,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "קֹרַא",
+            "קֹרֵא",
           ],
           [
             "3ª fs ela",
@@ -42513,15 +42513,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "קֹרַאְתָּ",
+            "קֹרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "קֹרַאְתְּ",
+            "קֹרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "קֹרַאְתִּי",
+            "קֹרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -42533,15 +42533,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "קֹרַאְתֶּם",
+            "קֹרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "קֹרַאְתֶּן",
+            "קֹרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "קֹרַאְנוּ",
+            "קֹרֵאנוּ",
           ],
         ],
         "section": "Pu'al פֻּעַל",
@@ -42556,11 +42556,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יְקֹרַא",
+            "יְקֹרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תְּקֹרַא",
+            "תְּקֹרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -42568,7 +42568,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֲקֹרַא",
+            "אֲקֹרֵא",
           ],
           [
             "3ª mpl eles",
@@ -42588,7 +42588,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נְקֹרַא",
+            "נְקֹרֵא",
           ],
         ],
         "section": "Pu'al פֻּעַל",
@@ -42739,15 +42739,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "הַקְרַא",
+            "הַקְרֵא",
             "הַקְרִיאִי",
             "הַקְרִיאוּ",
-            "הַקְרַאְנָה",
+            "הַקְרֵאנָה",
           ],
           [
             "infinitivo",
             "לְהַקְרִיא",
-            "הַקְרַא",
+            "הַקְרֵא",
             "construto · absoluto",
             "",
           ],
@@ -42912,15 +42912,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "הִתְקָרַאְתָּ",
+            "הִתְקָרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "הִתְקָרַאְתְּ",
+            "הִתְקָרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "הִתְקָרַאְתִּי",
+            "הִתְקָרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -42932,15 +42932,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "הִתְקָרַאְתֶּם",
+            "הִתְקָרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "הִתְקָרַאְתֶּן",
+            "הִתְקָרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "הִתְקָרַאְנוּ",
+            "הִתְקָרֵאנוּ",
           ],
         ],
         "section": "Hitpa'el הִתְפַּעֵל",
@@ -43042,39 +43042,39 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "Pa'al",
-            "וַיִּקְרַא",
-            "וַתִּקְרַא",
+            "וַיִּקְרָא",
+            "וַתִּקְרָא",
             "וַתִּקְרְאִי",
-            "וָאֶקְרַא",
+            "וָאֶקְרָא",
             "וַיִּקְרְאוּ",
-            "וַנִּקְרַא",
+            "וַנִּקְרָא",
           ],
           [
             "Nif'al",
-            "וַיִּקָּרַא",
-            "וַתִּקָּרַא",
+            "וַיִּקָּרֵא",
+            "וַתִּקָּרֵא",
             "וַתִּקָּרְאִי",
-            "וָאֶקָּרַא",
+            "וָאֶקָּרֵא",
             "וַיִּקָּרְאוּ",
-            "וַנִּקָּרַא",
+            "וַנִּקָּרֵא",
           ],
           [
             "Pi'el",
-            "וַיְקָרַא",
-            "וַתְּקָרַא",
+            "וַיְקָרֵא",
+            "וַתְּקָרֵא",
             "וַתְּקָרְאִי",
-            "וָאֲקָרַא",
+            "וָאֲקָרֵא",
             "וַיְקָרְאוּ",
-            "וַנְקָרַא",
+            "וַנְקָרֵא",
           ],
           [
             "Pu'al",
-            "וַיְקֹרַא",
-            "וַתְּקֹרַא",
+            "וַיְקֹרֵא",
+            "וַתְּקֹרֵא",
             "וַתְּקֹרְאִי",
-            "וָאֲקֹרַא",
+            "וָאֲקֹרֵא",
             "וַיְקֹרְאוּ",
-            "וַנְקֹרַא",
+            "וַנְקֹרֵא",
           ],
           [
             "Hif'il",
@@ -43132,7 +43132,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יָרַא",
+            "יָרָא",
           ],
           [
             "3ª fs ela",
@@ -43140,15 +43140,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "יָרַאְתָּ",
+            "יָרָאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "יָרַאְתְּ",
+            "יָרָאתְ",
           ],
           [
             "1ª sg eu",
-            "יָרַאְתִּי",
+            "יָרָאתִי",
           ],
           [
             "3ª mpl eles",
@@ -43160,15 +43160,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "יְרַאְתֶּם",
+            "יְרָאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "יְרַאְתֶּן",
+            "יְרָאתֶן",
           ],
           [
             "1ª pl nós",
-            "יָרַאְנוּ",
+            "יָרָאנוּ",
           ],
         ],
         "section": "Pa'al פָּעַל",
@@ -43183,11 +43183,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יִירַא",
+            "יִירָא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תִּירַא",
+            "תִּירָא",
           ],
           [
             "2ª fs tu (f)",
@@ -43195,7 +43195,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֶירַא",
+            "אֶירָא",
           ],
           [
             "3ª mpl eles",
@@ -43215,7 +43215,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נִירַא",
+            "נִירָא",
           ],
         ],
         "section": "Pa'al פָּעַל",
@@ -43233,14 +43233,14 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "יְרַא",
+            "יְרָא",
             "יִרְאִי",
             "יִרְאוּ",
-            "יְרַאְנָה",
+            "יְרָאנָה",
           ],
           [
             "infinitivo",
-            "לִיְרַא",
+            "לִיְרָא",
             "יָרֹא",
             "construto · absoluto",
             "",
@@ -43272,7 +43272,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "נוֹרַא",
+            "נוֹרָא",
           ],
           [
             "3ª fs ela",
@@ -43280,15 +43280,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "נוֹרַאְתָּ",
+            "נוֹרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "נוֹרַאְתְּ",
+            "נוֹרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "נוֹרַאְתִּי",
+            "נוֹרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -43300,15 +43300,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "נוֹרַאְתֶּם",
+            "נוֹרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "נוֹרַאְתֶּן",
+            "נוֹרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "נוֹרַאְנוּ",
+            "נוֹרֵאנוּ",
           ],
         ],
         "section": "Nif'al נִפְעַל",
@@ -43323,11 +43323,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יִוָּרַא",
+            "יִוָּרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תִּוָּרַא",
+            "תִּוָּרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -43335,7 +43335,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֶוָּרַא",
+            "אֶוָּרֵא",
           ],
           [
             "3ª mpl eles",
@@ -43355,7 +43355,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נִוָּרַא",
+            "נִוָּרֵא",
           ],
         ],
         "section": "Nif'al נִפְעַל",
@@ -43373,10 +43373,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "הִוָּרַא",
+            "הִוָּרֵא",
             "הִוָּרְאִי",
             "הִוָּרְאוּ",
-            "הִוָּרַאְנָה",
+            "הִוָּרֵאנָה",
           ],
           [
             "infinitivo",
@@ -43413,15 +43413,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "יֵרַאְתָּ",
+            "יֵרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "יֵרַאְתְּ",
+            "יֵרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "יֵרַאְתִּי",
+            "יֵרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -43433,15 +43433,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "יֵרַאְתֶּם",
+            "יֵרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "יֵרַאְתֶּן",
+            "יֵרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "יֵרַאְנוּ",
+            "יֵרֵאנוּ",
           ],
         ],
         "section": "Pi'el פִּעֵל",
@@ -43456,11 +43456,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יְיָרַא",
+            "יְיָרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תְּיָרַא",
+            "תְּיָרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -43468,7 +43468,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֲיָרַא",
+            "אֲיָרֵא",
           ],
           [
             "3ª mpl eles",
@@ -43488,7 +43488,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נְיָרַא",
+            "נְיָרֵא",
           ],
         ],
         "section": "Pi'el פִּעֵל",
@@ -43506,10 +43506,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "יָרַא",
+            "יָרֵא",
             "יָרְאִי",
             "יָרְאוּ",
-            "יָרַאְנָה",
+            "יָרֵאנָה",
           ],
           [
             "infinitivo",
@@ -43538,7 +43538,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יֹרַא",
+            "יֹרֵא",
           ],
           [
             "3ª fs ela",
@@ -43546,15 +43546,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "יֹרַאְתָּ",
+            "יֹרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "יֹרַאְתְּ",
+            "יֹרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "יֹרַאְתִּי",
+            "יֹרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -43566,15 +43566,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "יֹרַאְתֶּם",
+            "יֹרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "יֹרַאְתֶּן",
+            "יֹרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "יֹרַאְנוּ",
+            "יֹרֵאנוּ",
           ],
         ],
         "section": "Pu'al פֻּעַל",
@@ -43589,11 +43589,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יְיֹרַא",
+            "יְיֹרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תְּיֹרַא",
+            "תְּיֹרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -43601,7 +43601,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֲיֹרַא",
+            "אֲיֹרֵא",
           ],
           [
             "3ª mpl eles",
@@ -43621,7 +43621,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נְיֹרַא",
+            "נְיֹרֵא",
           ],
         ],
         "section": "Pu'al פֻּעַל",
@@ -43772,15 +43772,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "הוֹרַא",
+            "הוֹרֵא",
             "הוֹרִיאִי",
             "הוֹרִיאוּ",
-            "הוֹרַאְנָה",
+            "הוֹרֵאנָה",
           ],
           [
             "infinitivo",
             "לְהוֹרִיא",
-            "הוֹרַא",
+            "הוֹרֵא",
             "construto · absoluto",
             "",
           ],
@@ -43945,15 +43945,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "הִתְיָרַאְתָּ",
+            "הִתְיָרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "הִתְיָרַאְתְּ",
+            "הִתְיָרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "הִתְיָרַאְתִּי",
+            "הִתְיָרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -43965,15 +43965,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "הִתְיָרַאְתֶּם",
+            "הִתְיָרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "הִתְיָרַאְתֶּן",
+            "הִתְיָרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "הִתְיָרַאְנוּ",
+            "הִתְיָרֵאנוּ",
           ],
         ],
         "section": "Hitpa'el הִתְפַּעֵל",
@@ -44075,39 +44075,39 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "Pa'al",
-            "וַיִּיְרַא",
-            "וַתִּיְרַא",
+            "וַיִּיְרָא",
+            "וַתִּיְרָא",
             "וַתִּיְרְאִי",
-            "וָאֶיְרַא",
+            "וָאֶיְרָא",
             "וַיִּיְרְאוּ",
-            "וַנִּיְרַא",
+            "וַנִּיְרָא",
           ],
           [
             "Nif'al",
-            "וַיִּוָּרַא",
-            "וַתִּוָּרַא",
+            "וַיִּוָּרֵא",
+            "וַתִּוָּרֵא",
             "וַתִּוָּרְאִי",
-            "וָאֶוָּרַא",
+            "וָאֶוָּרֵא",
             "וַיִּוָּרְאוּ",
-            "וַנִּוָּרַא",
+            "וַנִּוָּרֵא",
           ],
           [
             "Pi'el",
-            "וַיְיָרַא",
-            "וַתְּיָרַא",
+            "וַיְיָרֵא",
+            "וַתְּיָרֵא",
             "וַתְּיָרְאִי",
-            "וָאֲיָרַא",
+            "וָאֲיָרֵא",
             "וַיְיָרְאוּ",
-            "וַנְיָרַא",
+            "וַנְיָרֵא",
           ],
           [
             "Pu'al",
-            "וַיְיֹרַא",
-            "וַתְּיֹרַא",
+            "וַיְיֹרֵא",
+            "וַתְּיֹרֵא",
             "וַתְּיֹרְאִי",
-            "וָאֲיֹרַא",
+            "וָאֲיֹרֵא",
             "וַיְיֹרְאוּ",
-            "וַנְיֹרַא",
+            "וַנְיֹרֵא",
           ],
           [
             "Hif'il",
@@ -49324,7 +49324,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "קָרַא",
+            "קָרָא",
           ],
           [
             "3ª fs ela",
@@ -49332,15 +49332,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "קָרַאְתָּ",
+            "קָרָאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "קָרַאְתְּ",
+            "קָרָאתְ",
           ],
           [
             "1ª sg eu",
-            "קָרַאְתִּי",
+            "קָרָאתִי",
           ],
           [
             "3ª mpl eles",
@@ -49352,15 +49352,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "קְרַאְתֶּם",
+            "קְרָאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "קְרַאְתֶּן",
+            "קְרָאתֶן",
           ],
           [
             "1ª pl nós",
-            "קָרַאְנוּ",
+            "קָרָאנוּ",
           ],
         ],
         "section": "Pa'al פָּעַל",
@@ -49375,11 +49375,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יִקְרַא",
+            "יִקְרָא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תִּקְרַא",
+            "תִּקְרָא",
           ],
           [
             "2ª fs tu (f)",
@@ -49387,7 +49387,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֶקְרַא",
+            "אֶקְרָא",
           ],
           [
             "3ª mpl eles",
@@ -49407,7 +49407,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נִקְרַא",
+            "נִקְרָא",
           ],
         ],
         "section": "Pa'al פָּעַל",
@@ -49425,14 +49425,14 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "קְרַא",
+            "קְרָא",
             "קִרְאִי",
             "קִרְאוּ",
-            "קְרַאְנָה",
+            "קְרָאנָה",
           ],
           [
             "infinitivo",
-            "לִקְרַא",
+            "לִקְרָא",
             "קָרֹא",
             "construto · absoluto",
             "",
@@ -49464,7 +49464,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "נִקְרַא",
+            "נִקְרָא",
           ],
           [
             "3ª fs ela",
@@ -49472,15 +49472,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "נִקְרַאְתָּ",
+            "נִקְרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "נִקְרַאְתְּ",
+            "נִקְרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "נִקְרַאְתִּי",
+            "נִקְרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -49492,15 +49492,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "נִקְרַאְתֶּם",
+            "נִקְרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "נִקְרַאְתֶּן",
+            "נִקְרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "נִקְרַאְנוּ",
+            "נִקְרֵאנוּ",
           ],
         ],
         "section": "Nif'al נִפְעַל",
@@ -49515,11 +49515,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יִקָּרַא",
+            "יִקָּרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תִּקָּרַא",
+            "תִּקָּרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -49527,7 +49527,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֶקָּרַא",
+            "אֶקָּרֵא",
           ],
           [
             "3ª mpl eles",
@@ -49547,7 +49547,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נִקָּרַא",
+            "נִקָּרֵא",
           ],
         ],
         "section": "Nif'al נִפְעַל",
@@ -49565,10 +49565,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "הִקָּרַא",
+            "הִקָּרֵא",
             "הִקָּרְאִי",
             "הִקָּרְאוּ",
-            "הִקָּרַאְנָה",
+            "הִקָּרֵאנָה",
           ],
           [
             "infinitivo",
@@ -49605,15 +49605,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "קֵרַאְתָּ",
+            "קֵרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "קֵרַאְתְּ",
+            "קֵרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "קֵרַאְתִּי",
+            "קֵרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -49625,15 +49625,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "קֵרַאְתֶּם",
+            "קֵרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "קֵרַאְתֶּן",
+            "קֵרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "קֵרַאְנוּ",
+            "קֵרֵאנוּ",
           ],
         ],
         "section": "Pi'el פִּעֵל",
@@ -49648,11 +49648,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יְקָרַא",
+            "יְקָרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תְּקָרַא",
+            "תְּקָרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -49660,7 +49660,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֲקָרַא",
+            "אֲקָרֵא",
           ],
           [
             "3ª mpl eles",
@@ -49680,7 +49680,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נְקָרַא",
+            "נְקָרֵא",
           ],
         ],
         "section": "Pi'el פִּעֵל",
@@ -49698,10 +49698,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "קָרַא",
+            "קָרֵא",
             "קָרְאִי",
             "קָרְאוּ",
-            "קָרַאְנָה",
+            "קָרֵאנָה",
           ],
           [
             "infinitivo",
@@ -49730,7 +49730,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "קֹרַא",
+            "קֹרֵא",
           ],
           [
             "3ª fs ela",
@@ -49738,15 +49738,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "קֹרַאְתָּ",
+            "קֹרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "קֹרַאְתְּ",
+            "קֹרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "קֹרַאְתִּי",
+            "קֹרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -49758,15 +49758,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "קֹרַאְתֶּם",
+            "קֹרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "קֹרַאְתֶּן",
+            "קֹרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "קֹרַאְנוּ",
+            "קֹרֵאנוּ",
           ],
         ],
         "section": "Pu'al פֻּעַל",
@@ -49781,11 +49781,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יְקֹרַא",
+            "יְקֹרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תְּקֹרַא",
+            "תְּקֹרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -49793,7 +49793,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֲקֹרַא",
+            "אֲקֹרֵא",
           ],
           [
             "3ª mpl eles",
@@ -49813,7 +49813,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נְקֹרַא",
+            "נְקֹרֵא",
           ],
         ],
         "section": "Pu'al פֻּעַל",
@@ -49964,15 +49964,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "הַקְרַא",
+            "הַקְרֵא",
             "הַקְרִיאִי",
             "הַקְרִיאוּ",
-            "הַקְרַאְנָה",
+            "הַקְרֵאנָה",
           ],
           [
             "infinitivo",
             "לְהַקְרִיא",
-            "הַקְרַא",
+            "הַקְרֵא",
             "construto · absoluto",
             "",
           ],
@@ -50137,15 +50137,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "הִתְקָרַאְתָּ",
+            "הִתְקָרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "הִתְקָרַאְתְּ",
+            "הִתְקָרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "הִתְקָרַאְתִּי",
+            "הִתְקָרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -50157,15 +50157,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "הִתְקָרַאְתֶּם",
+            "הִתְקָרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "הִתְקָרַאְתֶּן",
+            "הִתְקָרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "הִתְקָרַאְנוּ",
+            "הִתְקָרֵאנוּ",
           ],
         ],
         "section": "Hitpa'el הִתְפַּעֵל",
@@ -50267,39 +50267,39 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "Pa'al",
-            "וַיִּקְרַא",
-            "וַתִּקְרַא",
+            "וַיִּקְרָא",
+            "וַתִּקְרָא",
             "וַתִּקְרְאִי",
-            "וָאֶקְרַא",
+            "וָאֶקְרָא",
             "וַיִּקְרְאוּ",
-            "וַנִּקְרַא",
+            "וַנִּקְרָא",
           ],
           [
             "Nif'al",
-            "וַיִּקָּרַא",
-            "וַתִּקָּרַא",
+            "וַיִּקָּרֵא",
+            "וַתִּקָּרֵא",
             "וַתִּקָּרְאִי",
-            "וָאֶקָּרַא",
+            "וָאֶקָּרֵא",
             "וַיִּקָּרְאוּ",
-            "וַנִּקָּרַא",
+            "וַנִּקָּרֵא",
           ],
           [
             "Pi'el",
-            "וַיְקָרַא",
-            "וַתְּקָרַא",
+            "וַיְקָרֵא",
+            "וַתְּקָרֵא",
             "וַתְּקָרְאִי",
-            "וָאֲקָרַא",
+            "וָאֲקָרֵא",
             "וַיְקָרְאוּ",
-            "וַנְקָרַא",
+            "וַנְקָרֵא",
           ],
           [
             "Pu'al",
-            "וַיְקֹרַא",
-            "וַתְּקֹרַא",
+            "וַיְקֹרֵא",
+            "וַתְּקֹרֵא",
             "וַתְּקֹרְאִי",
-            "וָאֲקֹרַא",
+            "וָאֲקֹרֵא",
             "וַיְקֹרְאוּ",
-            "וַנְקֹרַא",
+            "וַנְקֹרֵא",
           ],
           [
             "Hif'il",
@@ -50356,7 +50356,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "קָרַא",
+            "קָרָא",
           ],
           [
             "3ª fs ela",
@@ -50364,15 +50364,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "קָרַאְתָּ",
+            "קָרָאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "קָרַאְתְּ",
+            "קָרָאתְ",
           ],
           [
             "1ª sg eu",
-            "קָרַאְתִּי",
+            "קָרָאתִי",
           ],
           [
             "3ª mpl eles",
@@ -50384,15 +50384,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "קְרַאְתֶּם",
+            "קְרָאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "קְרַאְתֶּן",
+            "קְרָאתֶן",
           ],
           [
             "1ª pl nós",
-            "קָרַאְנוּ",
+            "קָרָאנוּ",
           ],
         ],
         "section": "Pa'al פָּעַל",
@@ -50407,11 +50407,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יִקְרַא",
+            "יִקְרָא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תִּקְרַא",
+            "תִּקְרָא",
           ],
           [
             "2ª fs tu (f)",
@@ -50419,7 +50419,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֶקְרַא",
+            "אֶקְרָא",
           ],
           [
             "3ª mpl eles",
@@ -50439,7 +50439,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נִקְרַא",
+            "נִקְרָא",
           ],
         ],
         "section": "Pa'al פָּעַל",
@@ -50457,14 +50457,14 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "קְרַא",
+            "קְרָא",
             "קִרְאִי",
             "קִרְאוּ",
-            "קְרַאְנָה",
+            "קְרָאנָה",
           ],
           [
             "infinitivo",
-            "לִקְרַא",
+            "לִקְרָא",
             "קָרֹא",
             "construto · absoluto",
             "",
@@ -50496,7 +50496,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "נִקְרַא",
+            "נִקְרָא",
           ],
           [
             "3ª fs ela",
@@ -50504,15 +50504,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "נִקְרַאְתָּ",
+            "נִקְרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "נִקְרַאְתְּ",
+            "נִקְרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "נִקְרַאְתִּי",
+            "נִקְרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -50524,15 +50524,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "נִקְרַאְתֶּם",
+            "נִקְרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "נִקְרַאְתֶּן",
+            "נִקְרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "נִקְרַאְנוּ",
+            "נִקְרֵאנוּ",
           ],
         ],
         "section": "Nif'al נִפְעַל",
@@ -50547,11 +50547,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יִקָּרַא",
+            "יִקָּרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תִּקָּרַא",
+            "תִּקָּרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -50559,7 +50559,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֶקָּרַא",
+            "אֶקָּרֵא",
           ],
           [
             "3ª mpl eles",
@@ -50579,7 +50579,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נִקָּרַא",
+            "נִקָּרֵא",
           ],
         ],
         "section": "Nif'al נִפְעַל",
@@ -50597,10 +50597,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "הִקָּרַא",
+            "הִקָּרֵא",
             "הִקָּרְאִי",
             "הִקָּרְאוּ",
-            "הִקָּרַאְנָה",
+            "הִקָּרֵאנָה",
           ],
           [
             "infinitivo",
@@ -50637,15 +50637,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "קֵרַאְתָּ",
+            "קֵרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "קֵרַאְתְּ",
+            "קֵרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "קֵרַאְתִּי",
+            "קֵרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -50657,15 +50657,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "קֵרַאְתֶּם",
+            "קֵרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "קֵרַאְתֶּן",
+            "קֵרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "קֵרַאְנוּ",
+            "קֵרֵאנוּ",
           ],
         ],
         "section": "Pi'el פִּעֵל",
@@ -50680,11 +50680,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יְקָרַא",
+            "יְקָרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תְּקָרַא",
+            "תְּקָרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -50692,7 +50692,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֲקָרַא",
+            "אֲקָרֵא",
           ],
           [
             "3ª mpl eles",
@@ -50712,7 +50712,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נְקָרַא",
+            "נְקָרֵא",
           ],
         ],
         "section": "Pi'el פִּעֵל",
@@ -50730,10 +50730,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "קָרַא",
+            "קָרֵא",
             "קָרְאִי",
             "קָרְאוּ",
-            "קָרַאְנָה",
+            "קָרֵאנָה",
           ],
           [
             "infinitivo",
@@ -50762,7 +50762,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "קֹרַא",
+            "קֹרֵא",
           ],
           [
             "3ª fs ela",
@@ -50770,15 +50770,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "קֹרַאְתָּ",
+            "קֹרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "קֹרַאְתְּ",
+            "קֹרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "קֹרַאְתִּי",
+            "קֹרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -50790,15 +50790,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "קֹרַאְתֶּם",
+            "קֹרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "קֹרַאְתֶּן",
+            "קֹרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "קֹרַאְנוּ",
+            "קֹרֵאנוּ",
           ],
         ],
         "section": "Pu'al פֻּעַל",
@@ -50813,11 +50813,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "3ª ms ele",
-            "יְקֹרַא",
+            "יְקֹרֵא",
           ],
           [
             "3ª fs / 2ª ms ela·tu",
-            "תְּקֹרַא",
+            "תְּקֹרֵא",
           ],
           [
             "2ª fs tu (f)",
@@ -50825,7 +50825,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª sg eu",
-            "אֲקֹרַא",
+            "אֲקֹרֵא",
           ],
           [
             "3ª mpl eles",
@@ -50845,7 +50845,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "1ª pl nós",
-            "נְקֹרַא",
+            "נְקֹרֵא",
           ],
         ],
         "section": "Pu'al פֻּעַל",
@@ -50996,15 +50996,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "imperativo",
-            "הַקְרַא",
+            "הַקְרֵא",
             "הַקְרִיאִי",
             "הַקְרִיאוּ",
-            "הַקְרַאְנָה",
+            "הַקְרֵאנָה",
           ],
           [
             "infinitivo",
             "לְהַקְרִיא",
-            "הַקְרַא",
+            "הַקְרֵא",
             "construto · absoluto",
             "",
           ],
@@ -51169,15 +51169,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª ms tu (m)",
-            "הִתְקָרַאְתָּ",
+            "הִתְקָרֵאתָ",
           ],
           [
             "2ª fs tu (f)",
-            "הִתְקָרַאְתְּ",
+            "הִתְקָרֵאתְ",
           ],
           [
             "1ª sg eu",
-            "הִתְקָרַאְתִּי",
+            "הִתְקָרֵאתִי",
           ],
           [
             "3ª mpl eles",
@@ -51189,15 +51189,15 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "2ª mpl vós (m)",
-            "הִתְקָרַאְתֶּם",
+            "הִתְקָרֵאתֶם",
           ],
           [
             "2ª fpl vós (f)",
-            "הִתְקָרַאְתֶּן",
+            "הִתְקָרֵאתֶן",
           ],
           [
             "1ª pl nós",
-            "הִתְקָרַאְנוּ",
+            "הִתְקָרֵאנוּ",
           ],
         ],
         "section": "Hitpa'el הִתְפַּעֵל",
@@ -51299,39 +51299,39 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "Pa'al",
-            "וַיִּקְרַא",
-            "וַתִּקְרַא",
+            "וַיִּקְרָא",
+            "וַתִּקְרָא",
             "וַתִּקְרְאִי",
-            "וָאֶקְרַא",
+            "וָאֶקְרָא",
             "וַיִּקְרְאוּ",
-            "וַנִּקְרַא",
+            "וַנִּקְרָא",
           ],
           [
             "Nif'al",
-            "וַיִּקָּרַא",
-            "וַתִּקָּרַא",
+            "וַיִּקָּרֵא",
+            "וַתִּקָּרֵא",
             "וַתִּקָּרְאִי",
-            "וָאֶקָּרַא",
+            "וָאֶקָּרֵא",
             "וַיִּקָּרְאוּ",
-            "וַנִּקָּרַא",
+            "וַנִּקָּרֵא",
           ],
           [
             "Pi'el",
-            "וַיְקָרַא",
-            "וַתְּקָרַא",
+            "וַיְקָרֵא",
+            "וַתְּקָרֵא",
             "וַתְּקָרְאִי",
-            "וָאֲקָרַא",
+            "וָאֲקָרֵא",
             "וַיְקָרְאוּ",
-            "וַנְקָרַא",
+            "וַנְקָרֵא",
           ],
           [
             "Pu'al",
-            "וַיְקֹרַא",
-            "וַתְּקֹרַא",
+            "וַיְקֹרֵא",
+            "וַתְּקֹרֵא",
             "וַתְּקֹרְאִי",
-            "וָאֲקֹרַא",
+            "וָאֲקֹרֵא",
             "וַיְקֹרְאוּ",
-            "וַנְקֹרַא",
+            "וַנְקֹרֵא",
           ],
           [
             "Hif'il",
@@ -181131,6 +181131,26 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "nominalização",
             "봄",
           ],
+          [
+            "honorífico (presente)",
+            "보시다",
+          ],
+          [
+            "honorífico (passado)",
+            "보셨다",
+          ],
+          [
+            "honorífico conectivo (“pois…”)",
+            "보시니",
+          ],
+          [
+            "honorífico passado conectivo",
+            "보셨으니",
+          ],
+          [
+            "honorífico atributivo (“que…”)",
+            "보신",
+          ],
         ],
         "section": "Verbo",
       },
@@ -182030,6 +182050,26 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "nominalização",
             "운행함",
           ],
+          [
+            "honorífico (presente)",
+            "운행하시다",
+          ],
+          [
+            "honorífico (passado)",
+            "운행하셨다",
+          ],
+          [
+            "honorífico conectivo (“pois…”)",
+            "운행하시니",
+          ],
+          [
+            "honorífico passado conectivo",
+            "운행하셨으니",
+          ],
+          [
+            "honorífico atributivo (“que…”)",
+            "운행하신",
+          ],
         ],
         "section": "Verbo",
       },
@@ -182837,6 +182877,26 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "nominalização",
             "좋음",
           ],
+          [
+            "honorífico (presente)",
+            "좋으시다",
+          ],
+          [
+            "honorífico (passado)",
+            "좋으셨다",
+          ],
+          [
+            "honorífico conectivo (“pois…”)",
+            "좋으시니",
+          ],
+          [
+            "honorífico passado conectivo",
+            "좋으셨으니",
+          ],
+          [
+            "honorífico atributivo (“que…”)",
+            "좋으신",
+          ],
         ],
         "section": "Verbo",
         "wordClass": "adjective",
@@ -182974,6 +183034,26 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "nominalização",
             "창조함",
           ],
+          [
+            "honorífico (presente)",
+            "창조하시다",
+          ],
+          [
+            "honorífico (passado)",
+            "창조하셨다",
+          ],
+          [
+            "honorífico conectivo (“pois…”)",
+            "창조하시니",
+          ],
+          [
+            "honorífico passado conectivo",
+            "창조하셨으니",
+          ],
+          [
+            "honorífico atributivo (“que…”)",
+            "창조하신",
+          ],
         ],
         "section": "Verbo",
       },
@@ -183049,6 +183129,26 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "nominalização",
             "창조함",
+          ],
+          [
+            "honorífico (presente)",
+            "창조하시다",
+          ],
+          [
+            "honorífico (passado)",
+            "창조하셨다",
+          ],
+          [
+            "honorífico conectivo (“pois…”)",
+            "창조하시니",
+          ],
+          [
+            "honorífico passado conectivo",
+            "창조하셨으니",
+          ],
+          [
+            "honorífico atributivo (“que…”)",
+            "창조하신",
           ],
         ],
         "section": "Verbo",
@@ -183493,6 +183593,26 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "nominalização",
             "칭함",
           ],
+          [
+            "honorífico (presente)",
+            "칭하시다",
+          ],
+          [
+            "honorífico (passado)",
+            "칭하셨다",
+          ],
+          [
+            "honorífico conectivo (“pois…”)",
+            "칭하시니",
+          ],
+          [
+            "honorífico passado conectivo",
+            "칭하셨으니",
+          ],
+          [
+            "honorífico atributivo (“que…”)",
+            "칭하신",
+          ],
         ],
         "section": "Verbo",
       },
@@ -183595,6 +183715,26 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "nominalização",
             "칭함",
+          ],
+          [
+            "honorífico (presente)",
+            "칭하시다",
+          ],
+          [
+            "honorífico (passado)",
+            "칭하셨다",
+          ],
+          [
+            "honorífico conectivo (“pois…”)",
+            "칭하시니",
+          ],
+          [
+            "honorífico passado conectivo",
+            "칭하셨으니",
+          ],
+          [
+            "honorífico atributivo (“que…”)",
+            "칭하신",
           ],
         ],
         "section": "Verbo",
@@ -184178,6 +184318,26 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "nominalização",
             "함",
+          ],
+          [
+            "honorífico (presente)",
+            "하시다",
+          ],
+          [
+            "honorífico (passado)",
+            "하셨다",
+          ],
+          [
+            "honorífico conectivo (“pois…”)",
+            "하시니",
+          ],
+          [
+            "honorífico passado conectivo",
+            "하셨으니",
+          ],
+          [
+            "honorífico atributivo (“que…”)",
+            "하신",
           ],
         ],
         "section": "Verbo",

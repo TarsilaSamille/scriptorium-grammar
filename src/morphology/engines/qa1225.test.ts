@@ -65,3 +65,14 @@ describe('reteste QA 25/12', () => {
     expect(analyzeWithProperGate(loadMorphSync('ja'), '聖なる', { posHint: 'adjective' }, 'pt')!.kindId).toBe('adjective-na');
   });
 });
+
+describe('reteste QA 25/12 (madrugada)', () => {
+  it('ERR-297: qatal de בָּרָא e sufixos de אִשָּׁה', () => {
+    expect(cells(an('heb', 'בָּרָא'))).toEqual(expect.arrayContaining(['בָּרָא', 'בָּרָאתָ', 'בָּרָאתִי']));
+    expect(cells(an('heb', 'אִשָּׁה'))).toEqual(expect.arrayContaining(['אִשְׁתִּי', 'נָשַׁי']));
+  });
+  it('ERR-284: honorífico coreano no paradigma', () => {
+    expect(cells(an('ko', '주셨으니'))).toContain('주셨으니');
+    expect(cells(an('ko', '크신'))).toEqual(expect.arrayContaining(['크신', '커요']));
+  });
+});

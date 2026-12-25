@@ -944,6 +944,14 @@ function verbSetExt(): Set<string> {
   return verbSetExtCache.set;
 }
 
+/** Sufixos de substantivos irregulares, na ordem das linhas da tabela (1ª sg … 3ª fpl). */
+const SUFIXOS_IRREGULARES: Record<string, { sg: string[]; pl: string[] }> = {
+  [String('אִשָּׁה').normalize('NFC')]: {
+    sg: ['אִשְׁתִּי', 'אִשְׁתְּךָ', 'אִשְׁתֵּךְ', 'אִשְׁתּוֹ', 'אִשְׁתָּהּ', 'אִשְׁתֵּנוּ', 'אִשְׁתְּכֶם', 'אִשְׁתְּכֶן', 'אִשְׁתָּם', 'אִשְׁתָּן'],
+    pl: ['נָשַׁי', 'נָשֶׁיךָ', 'נָשַׁיִךְ', 'נָשָׁיו', 'נָשֶׁיהָ', 'נָשֵׁינוּ', 'נְשֵׁיכֶם', 'נְשֵׁיכֶן', 'נְשֵׁיהֶם', 'נְשֵׁיהֶן'],
+  },
+};
+
 function nounResult(eff: string, display?: string): HebrewAnalysis {
   const n = analyzeHebrewNoun(eff);
   if (!n) {
@@ -960,19 +968,33 @@ function nounResult(eff: string, display?: string): HebrewAnalysis {
   // Com proclítico (בְּרֵאשִׁית, לְעוֹלָם) a forma do texto continua como lema
   // (contrato Web × Mobile); a tabela "A palavra" já mostra לְ + עוֹלָם.
   const lexLemma = stripHebClitics(eff).clitics.length ? undefined : n.entry?.v;
+  const lemaFinal = lexLemma ?? display ?? eff;
+  let tabelas =
+    display && display !== eff
+      ? n.tables.map((t) =>
+          t.caption === 'A palavra'
+            ? { ...t, rows: t.rows.map((r) => (r[0] === 'forma no texto' ? [r[0], display] : r)) }
+            : t,
+        )
+      : n.tables;
+  // ERR-297 (reteste 25/12): אִשָּׁה é irregular: com sufixo o tema é אִשְׁתּ־
+  // (אִשְׁתִּי “minha mulher”) e o plural, נָשׁ־/נְשֵׁי־ (נָשַׁי “minhas mulheres”).
+  const irreg = SUFIXOS_IRREGULARES[lemaFinal.normalize('NFC')];
+  if (irreg) {
+    tabelas = tabelas.map((t) =>
+      /^Sufixos pronominais — singular/.test(t.caption)
+        ? { ...t, rows: t.rows.map((r, i) => (irreg.sg[i] ? [r[0], irreg.sg[i]] : r)) }
+        : /^Sufixos pronominais — plural/.test(t.caption)
+          ? { ...t, rows: t.rows.map((r, i) => (irreg.pl[i] ? [r[0], irreg.pl[i]] : r)) }
+          : t,
+    );
+  }
   return {
-    lemma: lexLemma ?? display ?? eff,
+    lemma: lemaFinal,
     root: '',
     kind: 'noun',
     // ERR-267: a ficha mostrava a forma já cortada (עינ) em "forma no texto".
-    tables:
-      display && display !== eff
-        ? n.tables.map((t) =>
-            t.caption === 'A palavra'
-              ? { ...t, rows: t.rows.map((r) => (r[0] === 'forma no texto' ? [r[0], display] : r)) }
-              : t,
-          )
-        : n.tables,
+    tables: tabelas,
     notes: n.notes,
     gloss: n.gloss,
     titleExtra: n.titleExtra,
@@ -1880,6 +1902,23 @@ function degeminateMiddle(form: string, c1: string, c2: string): string {
   );
 }
 
+/**
+ * ERR-297 (reteste 25/12): raiz ל״א (בָּרָא). O א final é quiescente: a vogal
+ * antes dele alonga (Pa'al בָּרָא, não בָּרַא) e, antes de sufixo, o א perde o
+ * shewa e o ת seguinte perde o dagesh (בָּרָאתָ, בָּרָאתִי). Fora do Pa'al a
+ * vogal é tsere (נִבְרֵאתָ, בֵּרֵאתָ); o 3ª ms do Nif'al é qamets (נִבְרָא).
+ */
+function lamedAleph(form: string, binyan: string, qatal3ms: boolean): string {
+  const qal = /pa'?al|פָּעַל/i.test(binyan);
+  const nifal = /nif'?al|נִפְעַל/i.test(binyan);
+  const vogalFinal = qal || (nifal && qatal3ms) ? '\u05B8' : '\u05B5';
+  const vogalSufixo = qal ? '\u05B8' : '\u05B5';
+  return form
+    .replace(/\u05B7\u05D0\u05B0?\u05EA([\u05B0-\u05BB]?)\u05BC?([\u05B0-\u05BB]?)/gu, `${vogalSufixo}\u05D0\u05EA$1$2`)
+    .replace(/\u05B7\u05D0\u05B0?(\u05E0)/gu, `${vogalSufixo}\u05D0$1`)
+    .replace(/\u05B7\u05D0$/u, `${vogalFinal}\u05D0`);
+}
+
 function finalForm(ch: string): string {
   return ({ כ: 'ך', מ: 'ם', נ: 'ן', פ: 'ף', צ: 'ץ' } as Record<string, string>)[ch] ?? ch;
 }
@@ -2074,6 +2113,21 @@ function verbResult(
     note: 'Wayyiqtol conta a história (“e foi, e disse, e fez”). O reverso (wəqatal = וְ + passado: וְכָתַבְתָּ “e escreverás”) projeta o futuro. Raízes fracas encurtam a forma (ל״ה perde o ה: וַיַּרְא ← ראה).',
     section: 'Vav-consecutivo',
   });
+
+  if (r3[2] === 'א') {
+    for (const t of tables) {
+      const binyan = `${t.section ?? ''} ${t.caption}`;
+      const passado = /qatal/i.test(t.caption);
+      const wayyiqtol = /wayyiqtol/i.test(t.caption);
+      t.rows = t.rows.map((row) =>
+        row.map((cell, i) => {
+          if (i === 0 || !/[\u05D0-\u05EA]/.test(cell)) return cell;
+          const b = wayyiqtol ? row[0] : binyan;
+          return lamedAleph(cell, b, passado && /3ª ms|ele/.test(row[0] ?? ''));
+        }),
+      );
+    }
+  }
 
   return {
     lemma: properAlso ? properAlso.display : input,

@@ -117,6 +117,9 @@ function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
     );
   };
   const appendFinalSsieut = (targetVowel: number) => replaceLastSyllable(targetVowel, 20);
+  const prevCode = raiz.length > 1 ? raiz.charCodeAt(raiz.length - 2) - 44032 : -1;
+  const prevVowel = prevCode >= 0 && prevCode <= 11171 ? Math.floor((prevCode % 588) / 28) : -1;
+  const vogalSemEu = prevVowel === 0 || prevVowel === 8 ? 0 : 4;
   let polido: string;
   if (h) {
     polido = `${base}해요`;
@@ -128,6 +131,9 @@ function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
     polido = `${replaceLastSyllable(9)}요`;
   } else if (vowel === 13) {
     polido = `${replaceLastSyllable(14)}요`;
+  } else if (vowel === 18) {
+    // ㅡ cai antes de -어/-아: 크다 → 커요, 아프다 → 아파요.
+    polido = `${replaceLastSyllable(vogalSemEu)}요`;
   } else {
     polido = `${raiz}${brightVowel ? '아요' : '어요'}`;
   }
@@ -135,7 +141,9 @@ function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
     ? `${base}했다`
     : hasCoda
       ? `${raiz}${brightVowel ? '았다' : '었다'}`
-      : vowel === 8
+      : vowel === 18
+        ? `${appendFinalSsieut(vogalSemEu)}다`
+        : vowel === 8
         ? `${appendFinalSsieut(9)}다`
         : vowel === 13
           ? `${appendFinalSsieut(14)}다`
@@ -150,6 +158,22 @@ function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
     : openSyl
       ? `${raiz.slice(0, -1)}${String.fromCharCode(0xac00 + lastCode + 16)}`
       : `${raiz}음`;
+  // ERR-284 (reteste 25/12): honorífico -시- (주시다, 주셨으니, 크신), comum
+  // na Bíblia coreana (KRV) quando o sujeito é Deus.
+  const temaHon = h
+    ? `${base}하`
+    : hasCoda && code % 28 === 8
+      ? raiz.slice(0, -1) + String.fromCharCode(44032 + Math.floor(code / 28) * 28)
+      : hasCoda
+        ? `${raiz}으`
+        : raiz;
+  const honorificas: string[][] = [
+    ['honorífico (presente)', `${temaHon}시다`],
+    ['honorífico (passado)', `${temaHon}셨다`],
+    ['honorífico conectivo (“pois…”)', `${temaHon}시니`],
+    ['honorífico passado conectivo', `${temaHon}셨으니`],
+    ['honorífico atributivo (“que…”)', `${temaHon}신`],
+  ];
   return table(
     `Conjugação — ${raiz}다`,
     ['tempo / modo', 'forma'],
@@ -162,6 +186,7 @@ function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
       ...(adjetivo
         ? ([['advérbio', h ? `${base}하게` : `${raiz}게`], ['nominalização', nominal]] as string[][])
         : ([['gerúndio', `${raiz}고`], ['nominalização', nominal]] as string[][])),
+      ...honorificas,
     ],
     h
       ? `Em -하다, o 하 se contrai com a desinência: 해요, 했다, 함. O gerúndio ${base}하고 é verbal, não nominal.`
