@@ -215,7 +215,7 @@ function verbTablesSound(
       `Presente (المضارع) — ${display}`,
       HEAD10,
       [['ativo', ...pres]],
-      `Prefixos أ/ت/ي/ن + tema ${VI === D ? 'يَفْعُلُ' : VI === I ? 'يَفْعِلُ' : 'يَفْعَلُ'}; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).`,
+      `Prefixos أ/ت/ي/ن + tema ${VI === D ? 'يَفْعُلُ' : VI === I ? 'يَفْعِلُ' : 'يَفْعَلُ'}; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).`,
       SEC_VERB,
     ),
     table(
@@ -813,11 +813,10 @@ function nounTables(display: string, letters: string): { tables: MorphTable[]; n
       ['padrão', 'exemplo', 'singular'],
       [
         ['فُعَلاء', 'أَنْبِيَاء (profetas)', 'نَبِيّ'],
-        ['فُعُل', 'كُتُب (livros)', 'كِتَاب'],
+        ['فُعُل', 'كُتُب (livros) · رُسُل (mensageiros)', 'كِتَاب · رَسُول'],
         ['أَفْعَال', 'أَبْوَاب (portas)', 'بَاب'],
         ['فُعُول', 'مُلُوك (reis)', 'مَلِك'],
         ['مَفَاعِل', 'مَسَاجِد (mesquitas)', 'مَسْجِد'],
-        ['فُعَل', 'رُسُل (mensageiros)', 'رَسُول'],
         ['فِعْلَان', 'إِخْوَان (irmãos)', 'أَخ'],
       ],
       'O plural quebrado muda o esqueleto (não é sufixo): decore o par singular↔plural. Abaixo, os frequentes bíblicos.',

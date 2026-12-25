@@ -574,7 +574,7 @@ function adjectiveTables(lemma: string): MorphTable[] {
         ['comparativo', `${s}er (stärker)`],
         ['superlativo', `am ${sup} (am stärksten)`],
       ],
-      'Umlaut em einsilbigen (groß → größer, stark → stärker).',
+      'Umlaut em monossílabos (groß → größer, stark → stärker).',
       'Adjetivo',
     ),
   ];

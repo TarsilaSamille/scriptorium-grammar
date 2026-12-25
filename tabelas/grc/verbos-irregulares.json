@@ -129,19 +129,14 @@
         "rows": [["ativo", "ἔστησα", "ἔστησας", "ἔστησε(ν)", "ἐστήσαμεν", "ἐστήσατε", "ἔστησαν"]]
       },
       {
-        "caption": "Aoristo 2º / perfeito (intransitivo) — estar de pé",
+        "caption": "Aoristo 2º (intransitivo) — pôr-se de pé",
         "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
-        "rows": [
-          [
-            "ativo",
-            "ἔστην · ἕστηκα",
-            "ἔστης · ἕστηκας",
-            "ἔστη · ἕστηκε(ν)",
-            "ἔστημεν · ἑστήκαμεν",
-            "ἔστητε · ἑστήκατε",
-            "ἔστησαν · ἑστᾶσι(ν)"
-          ]
-        ]
+        "rows": [["ativo", "ἔστην", "ἔστης", "ἔστη", "ἔστημεν", "ἔστητε", "ἔστησαν"]]
+      },
+      {
+        "caption": "Perfeito (intransitivo) — estar de pé",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "ἕστηκα", "ἕστηκας", "ἕστηκε(ν)", "ἑστήκαμεν", "ἑστήκατε", "ἑστᾶσι(ν)"]]
       }
     ],
     "notes": ["Aoristo 1º transitivo («pus de pé»); aoristo 2º/perfeito intransitivo («estou de pé»)."]

@@ -187,7 +187,7 @@ function linhasKjv(base: string, past: string): string[][] {
     ['2ª sg passado (KJV)', [...new Set(passados.map(kjvPastEstOf))].join(' / ')],
   ];
   const antigos = [...new Set([...(a.past ?? []), ...(a.part ?? []), ...(a.outras ?? [])])];
-  if (antigos.length) linhas.push(['outras formas (KJV)', antigos.join(' / ')]);
+  if (antigos.length) linhas.push(['passado / formas (KJV)', antigos.join(' / ')]);
   return linhas;
 }
 

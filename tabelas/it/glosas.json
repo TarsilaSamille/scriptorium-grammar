@@ -39,5 +39,9 @@
   "sangue": { "pt": "sangue", "en": "blood" },
   "amare": { "pt": "amar", "en": "love" },
   "essere": { "pt": "ser", "en": "be" },
-  "creare": { "pt": "criar", "en": "create" }
+  "creare": { "pt": "criar", "en": "create" },
+  "fanno": { "pt": "fazem", "en": "they do; they make" },
+  "facevo": { "pt": "fazia", "en": "I was doing; I used to make" },
+  "facevi": { "pt": "fazias", "en": "you were doing; you used to make" },
+  "faranno": { "pt": "farão", "en": "they will do; they will make" }
 }

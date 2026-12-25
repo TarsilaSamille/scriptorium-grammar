@@ -715,9 +715,13 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
   );
   if (terminado) {
     let raiz = word.slice(0, word.length - terminado.sufixo.length);
+    let sufixoExibido = terminado.sufixo;
     // 계시니라 = 계시다 + 니라: o "시" é parte do tema honorífico, não da
     // desinência. Remover "시니라" inteiro gerava o lema inexistente 계다.
-    if (terminado.sufixo === '시니라' && !raiz.endsWith('하')) raiz = `${raiz}시`;
+    if (terminado.sufixo === '시니라' && !raiz.endsWith('하')) {
+      raiz = `${raiz}시`;
+      sufixoExibido = '니라';
+    }
     // -ㄴ adjectival apaga a vogal do tema (푸르 + ㄴ → 푸른).
     if (terminado.sufixo === '른' && raiz.endsWith('푸')) raiz = `${raiz}르`;
     const lemmaFinal = `${raiz}다`;
@@ -731,22 +735,23 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
     // substantivos como 바다 virariam verbos com conjugação inexistente.
     const KO_VERBS_WITH_PARADIGM = new Set<string>(KO_VERBS_WITH_PARADIGM_JSON);
     const finalKind = opts?.posHint === 'adjective' ? 'adjective' : opts?.posHint === 'verb' ? 'verb' : (KO_ADJ.has(lemmaFinal) ? 'adjective' : 'verb');
+    const secLabel = finalKind === 'adjective' ? 'Adjetivo' : 'Verbo';
     return {
       lemma: lemmaFinal,
       kind: finalKind,
       tables: [
         table(
-          `Verbo — ${word}`,
+          `${secLabel} — ${word}`,
           ['parte', 'forma', 'papel'],
           [
             ['forma completa', word, 'ocorrência no texto'],
-            ['raiz', raiz, 'não flexiona'],
+            ['raiz', raiz, 'tema verbal/adjetival'],
           ],
           // A desinência era uma LINHA da tabela, e a coluna "forma" fazia o
           // motor extrair o sufixo nu (다) como palavra: achava o advérbio
           // homógrafo "tudo" e sujava contagem/glosa (M2-BUG-02).
-          `A raiz é ${raiz} (${transliterateKorean(raiz)}); -${terminado.sufixo} é desinência colada (${terminado.papel}), não uma palavra à parte.`,
-          'Verbo',
+          `A raiz é ${raiz} (${transliterateKorean(raiz)}); -${sufixoExibido} é desinência colada (${terminado.papel}), não uma palavra à parte.`,
+          secLabel,
         ),
         // Contrato Web×Mobile: só os lemas que o app usa com paradigma ganham
         // a tabela extra; os demais mantêm as 2 tabelas do contrato.

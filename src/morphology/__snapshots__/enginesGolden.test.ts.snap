@@ -55068,7 +55068,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Umlaut em einsilbigen (groß → größer, stark → stärker).",
+        "note": "Umlaut em monossílabos (groß → größer, stark → stärker).",
         "rows": [
           [
             "predicativo",
@@ -55416,7 +55416,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Umlaut em einsilbigen (groß → größer, stark → stärker).",
+        "note": "Umlaut em monossílabos (groß → größer, stark → stärker).",
         "rows": [
           [
             "predicativo",
@@ -57022,7 +57022,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Umlaut em einsilbigen (groß → größer, stark → stärker).",
+        "note": "Umlaut em monossílabos (groß → größer, stark → stärker).",
         "rows": [
           [
             "predicativo",
@@ -57185,7 +57185,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Umlaut em einsilbigen (groß → größer, stark → stärker).",
+        "note": "Umlaut em monossílabos (groß → größer, stark → stärker).",
         "rows": [
           [
             "predicativo",
@@ -60588,7 +60588,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Umlaut em einsilbigen (groß → größer, stark → stärker).",
+        "note": "Umlaut em monossílabos (groß → größer, stark → stärker).",
         "rows": [
           [
             "predicativo",
@@ -60751,7 +60751,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Umlaut em einsilbigen (groß → größer, stark → stärker).",
+        "note": "Umlaut em monossílabos (groß → größer, stark → stärker).",
         "rows": [
           [
             "predicativo",
@@ -61708,7 +61708,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Umlaut em einsilbigen (groß → größer, stark → stärker).",
+        "note": "Umlaut em monossílabos (groß → größer, stark → stärker).",
         "rows": [
           [
             "predicativo",
@@ -61917,7 +61917,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Umlaut em einsilbigen (groß → größer, stark → stärker).",
+        "note": "Umlaut em monossílabos (groß → größer, stark → stärker).",
         "rows": [
           [
             "predicativo",
@@ -62607,7 +62607,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Umlaut em einsilbigen (groß → größer, stark → stärker).",
+        "note": "Umlaut em monossílabos (groß → größer, stark → stärker).",
         "rows": [
           [
             "predicativo",
@@ -67188,7 +67188,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Umlaut em einsilbigen (groß → größer, stark → stärker).",
+        "note": "Umlaut em monossílabos (groß → größer, stark → stärker).",
         "rows": [
           [
             "predicativo",
@@ -134026,8 +134026,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "فُعُل",
-            "كُتُب (livros)",
-            "كِتَاب",
+            "كُتُب (livros) · رُسُل (mensageiros)",
+            "كِتَاب · رَسُول",
           ],
           [
             "أَفْعَال",
@@ -134043,11 +134043,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "مَفَاعِل",
             "مَسَاجِد (mesquitas)",
             "مَسْجِد",
-          ],
-          [
-            "فُعَل",
-            "رُسُل (mensageiros)",
-            "رَسُول",
           ],
           [
             "فِعْلَان",
@@ -134779,8 +134774,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "فُعُل",
-            "كُتُب (livros)",
-            "كِتَاب",
+            "كُتُب (livros) · رُسُل (mensageiros)",
+            "كِتَاب · رَسُول",
           ],
           [
             "أَفْعَال",
@@ -134796,11 +134791,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "مَفَاعِل",
             "مَسَاجِد (mesquitas)",
             "مَسْجِد",
-          ],
-          [
-            "فُعَل",
-            "رُسُل (mensageiros)",
-            "رَسُول",
           ],
           [
             "فِعْلَان",
@@ -135035,8 +135025,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "فُعُل",
-            "كُتُب (livros)",
-            "كِتَاب",
+            "كُتُب (livros) · رُسُل (mensageiros)",
+            "كِتَاب · رَسُول",
           ],
           [
             "أَفْعَال",
@@ -135052,11 +135042,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "مَفَاعِل",
             "مَسَاجِد (mesquitas)",
             "مَسْجِد",
-          ],
-          [
-            "فُعَل",
-            "رُسُل (mensageiros)",
-            "رَسُول",
           ],
           [
             "فِعْلَان",
@@ -135163,8 +135148,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "فُعُل",
-            "كُتُب (livros)",
-            "كِتَاب",
+            "كُتُب (livros) · رُسُل (mensageiros)",
+            "كِتَاب · رَسُول",
           ],
           [
             "أَفْعَال",
@@ -135180,11 +135165,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "مَفَاعِل",
             "مَسَاجِد (mesquitas)",
             "مَسْجِد",
-          ],
-          [
-            "فُعَل",
-            "رُسُل (mensageiros)",
-            "رَسُول",
           ],
           [
             "فِعْلَان",
@@ -135258,7 +135238,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -135836,7 +135816,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -136080,7 +136060,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -136202,8 +136182,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "فُعُل",
-            "كُتُب (livros)",
-            "كِتَاب",
+            "كُتُب (livros) · رُسُل (mensageiros)",
+            "كِتَاب · رَسُول",
           ],
           [
             "أَفْعَال",
@@ -136219,11 +136199,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "مَفَاعِل",
             "مَسَاجِد (mesquitas)",
             "مَسْجِد",
-          ],
-          [
-            "فُعَل",
-            "رُسُل (mensageiros)",
-            "رَسُول",
           ],
           [
             "فِعْلَان",
@@ -136297,8 +136272,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "فُعُل",
-            "كُتُب (livros)",
-            "كِتَاب",
+            "كُتُب (livros) · رُسُل (mensageiros)",
+            "كِتَاب · رَسُول",
           ],
           [
             "أَفْعَال",
@@ -136314,11 +136289,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "مَفَاعِل",
             "مَسَاجِد (mesquitas)",
             "مَسْجِد",
-          ],
-          [
-            "فُعَل",
-            "رُسُل (mensageiros)",
-            "رَسُول",
           ],
           [
             "فِعْلَان",
@@ -136540,8 +136510,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "فُعُل",
-            "كُتُب (livros)",
-            "كِتَاب",
+            "كُتُب (livros) · رُسُل (mensageiros)",
+            "كِتَاب · رَسُول",
           ],
           [
             "أَفْعَال",
@@ -136557,11 +136527,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "مَفَاعِل",
             "مَسَاجِد (mesquitas)",
             "مَسْجِد",
-          ],
-          [
-            "فُعَل",
-            "رُسُل (mensageiros)",
-            "رَسُول",
           ],
           [
             "فِعْلَان",
@@ -136635,7 +136600,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -136745,8 +136710,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "فُعُل",
-            "كُتُب (livros)",
-            "كِتَاب",
+            "كُتُب (livros) · رُسُل (mensageiros)",
+            "كِتَاب · رَسُول",
           ],
           [
             "أَفْعَال",
@@ -136762,11 +136727,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "مَفَاعِل",
             "مَسَاجِد (mesquitas)",
             "مَسْجِد",
-          ],
-          [
-            "فُعَل",
-            "رُسُل (mensageiros)",
-            "رَسُول",
           ],
           [
             "فِعْلَان",
@@ -136997,8 +136957,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "فُعُل",
-            "كُتُب (livros)",
-            "كِتَاب",
+            "كُتُب (livros) · رُسُل (mensageiros)",
+            "كِتَاب · رَسُول",
           ],
           [
             "أَفْعَال",
@@ -137014,11 +136974,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "مَفَاعِل",
             "مَسَاجِد (mesquitas)",
             "مَسْجِد",
-          ],
-          [
-            "فُعَل",
-            "رُسُل (mensageiros)",
-            "رَسُول",
           ],
           [
             "فِعْلَان",
@@ -137092,7 +137047,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -137328,7 +137283,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -137450,7 +137405,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -137821,8 +137776,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "فُعُل",
-            "كُتُب (livros)",
-            "كِتَاب",
+            "كُتُب (livros) · رُسُل (mensageiros)",
+            "كِتَاب · رَسُول",
           ],
           [
             "أَفْعَال",
@@ -137838,11 +137793,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "مَفَاعِل",
             "مَسَاجِد (mesquitas)",
             "مَسْجِد",
-          ],
-          [
-            "فُعَل",
-            "رُسُل (mensageiros)",
-            "رَسُول",
           ],
           [
             "فِعْلَان",
@@ -137917,7 +137867,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -138039,7 +137989,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -138149,8 +138099,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "فُعُل",
-            "كُتُب (livros)",
-            "كِتَاب",
+            "كُتُب (livros) · رُسُل (mensageiros)",
+            "كِتَاب · رَسُول",
           ],
           [
             "أَفْعَال",
@@ -138166,11 +138116,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "مَفَاعِل",
             "مَسَاجِد (mesquitas)",
             "مَسْجِد",
-          ],
-          [
-            "فُعَل",
-            "رُسُل (mensageiros)",
-            "رَسُول",
           ],
           [
             "فِعْلَان",
@@ -138244,7 +138189,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -138443,7 +138388,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -138565,7 +138510,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -138734,8 +138679,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "فُعُل",
-            "كُتُب (livros)",
-            "كِتَاب",
+            "كُتُب (livros) · رُسُل (mensageiros)",
+            "كِتَاب · رَسُول",
           ],
           [
             "أَفْعَال",
@@ -138751,11 +138696,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "مَفَاعِل",
             "مَسَاجِد (mesquitas)",
             "مَسْجِد",
-          ],
-          [
-            "فُعَل",
-            "رُسُل (mensageiros)",
-            "رَسُول",
           ],
           [
             "فِعْلَان",
@@ -138947,7 +138887,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -139070,8 +139010,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "فُعُل",
-            "كُتُب (livros)",
-            "كِتَاب",
+            "كُتُب (livros) · رُسُل (mensageiros)",
+            "كِتَاب · رَسُول",
           ],
           [
             "أَفْعَال",
@@ -139087,11 +139027,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "مَفَاعِل",
             "مَسَاجِد (mesquitas)",
             "مَسْجِد",
-          ],
-          [
-            "فُعَل",
-            "رُسُل (mensageiros)",
-            "رَسُول",
           ],
           [
             "فِعْلَان",
@@ -139671,7 +139606,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -139793,7 +139728,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -139971,7 +139906,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -140327,7 +140262,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -140449,7 +140384,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -141116,7 +141051,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -141238,7 +141173,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -141360,7 +141295,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -141482,7 +141417,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -141836,7 +141771,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -142191,8 +142126,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "فُعُل",
-            "كُتُب (livros)",
-            "كِتَاب",
+            "كُتُب (livros) · رُسُل (mensageiros)",
+            "كِتَاب · رَسُول",
           ],
           [
             "أَفْعَال",
@@ -142208,11 +142143,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "مَفَاعِل",
             "مَسَاجِد (mesquitas)",
             "مَسْجِد",
-          ],
-          [
-            "فُعَل",
-            "رُسُل (mensageiros)",
-            "رَسُول",
           ],
           [
             "فِعْلَان",
@@ -142286,7 +142216,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعَلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعَلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -142408,7 +142338,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -142821,7 +142751,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -143057,7 +142987,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -143166,8 +143096,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "فُعُل",
-            "كُتُب (livros)",
-            "كِتَاب",
+            "كُتُب (livros) · رُسُل (mensageiros)",
+            "كِتَاب · رَسُول",
           ],
           [
             "أَفْعَال",
@@ -143183,11 +143113,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "مَفَاعِل",
             "مَسَاجِد (mesquitas)",
             "مَسْجِد",
-          ],
-          [
-            "فُعَل",
-            "رُسُل (mensageiros)",
-            "رَسُول",
           ],
           [
             "فِعْلَان",
@@ -143326,8 +143251,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "فُعُل",
-            "كُتُب (livros)",
-            "كِتَاب",
+            "كُتُب (livros) · رُسُل (mensageiros)",
+            "كِتَاب · رَسُول",
           ],
           [
             "أَفْعَال",
@@ -143343,11 +143268,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "مَفَاعِل",
             "مَسَاجِد (mesquitas)",
             "مَسْجِد",
-          ],
-          [
-            "فُعَل",
-            "رُسُل (mensageiros)",
-            "رَسُول",
           ],
           [
             "فِعْلَان",
@@ -143647,7 +143567,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -143818,7 +143738,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -143940,7 +143860,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -144063,7 +143983,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -144442,8 +144362,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "فُعُل",
-            "كُتُب (livros)",
-            "كِتَاب",
+            "كُتُب (livros) · رُسُل (mensageiros)",
+            "كِتَاب · رَسُول",
           ],
           [
             "أَفْعَال",
@@ -144459,11 +144379,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "مَفَاعِل",
             "مَسَاجِد (mesquitas)",
             "مَسْجِد",
-          ],
-          [
-            "فُعَل",
-            "رُسُل (mensageiros)",
-            "رَسُول",
           ],
           [
             "فِعْلَان",
@@ -144837,7 +144752,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "3ª pl m",
           "3ª pl f",
         ],
-        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نَّرفع).",
+        "note": "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).",
         "rows": [
           [
             "ativo",
@@ -150090,7 +150005,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "litest / lightedst",
           ],
           [
-            "outras formas (KJV)",
+            "passado / formas (KJV)",
             "lighted",
           ],
         ],
@@ -150290,7 +150205,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "litest / lightedst",
           ],
           [
-            "outras formas (KJV)",
+            "passado / formas (KJV)",
             "lighted",
           ],
         ],
@@ -179641,7 +179556,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "raiz",
             "날이",
-            "não flexiona",
+            "tema verbal/adjetival",
           ],
         ],
         "section": "Verbo",
@@ -179837,7 +179752,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "raiz",
             "되",
-            "não flexiona",
+            "tema verbal/adjetival",
           ],
         ],
         "section": "Verbo",
@@ -180401,7 +180316,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "raiz",
             "모이",
-            "não flexiona",
+            "tema verbal/adjetival",
           ],
         ],
         "section": "Verbo",
@@ -181090,7 +181005,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "raiz",
             "보",
-            "não flexiona",
+            "tema verbal/adjetival",
           ],
         ],
         "section": "Verbo",
@@ -181988,7 +181903,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo (raiz + desinência)",
     "lemma": "운행하다",
     "notes": [
-      "Raiz: 운행하 — unhaengha. Desinência: 시니라 (honorífico + declarativo bíblico (창조하시니라)).",
+      "Raiz: 운행하 — unhaengha. Desinência: 시니라 (honorífico + declarativo bíblico).",
       "O verbo coreano conjuga colando: não muda a raiz, acresce-se a desinência.",
     ],
     "tables": [
@@ -181999,7 +181914,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "forma",
           "papel",
         ],
-        "note": "A raiz é 운행하 (unhaengha); -시니라 é desinência colada (honorífico + declarativo bíblico (창조하시니라)), não uma palavra à parte.",
+        "note": "A raiz é 운행하 (unhaengha); -시니라 é desinência colada (honorífico + declarativo bíblico), não uma palavra à parte.",
         "rows": [
           [
             "forma completa",
@@ -182009,7 +181924,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "raiz",
             "운행하",
-            "não flexiona",
+            "tema verbal/adjetival",
           ],
         ],
         "section": "Verbo",
@@ -182820,7 +182735,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Verbo — 좋았더라",
+        "caption": "Adjetivo — 좋았더라",
         "head": [
           "parte",
           "forma",
@@ -182836,10 +182751,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "raiz",
             "좋",
-            "não flexiona",
+            "tema verbal/adjetival",
           ],
         ],
-        "section": "Verbo",
+        "section": "Adjetivo",
       },
       {
         "caption": "Conjugação — 좋다",
@@ -183068,7 +182983,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo (raiz + desinência)",
     "lemma": "창조하다",
     "notes": [
-      "Raiz: 창조하 — changjoha. Desinência: 시니라 (honorífico + declarativo bíblico (창조하시니라)).",
+      "Raiz: 창조하 — changjoha. Desinência: 시니라 (honorífico + declarativo bíblico).",
       "O verbo coreano conjuga colando: não muda a raiz, acresce-se a desinência.",
     ],
     "tables": [
@@ -183079,7 +182994,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "forma",
           "papel",
         ],
-        "note": "A raiz é 창조하 (changjoha); -시니라 é desinência colada (honorífico + declarativo bíblico (창조하시니라)), não uma palavra à parte.",
+        "note": "A raiz é 창조하 (changjoha); -시니라 é desinência colada (honorífico + declarativo bíblico), não uma palavra à parte.",
         "rows": [
           [
             "forma completa",
@@ -183089,7 +183004,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "raiz",
             "창조하",
-            "não flexiona",
+            "tema verbal/adjetival",
           ],
         ],
         "section": "Verbo",
@@ -183552,7 +183467,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "raiz",
             "칭하",
-            "não flexiona",
+            "tema verbal/adjetival",
           ],
         ],
         "section": "Verbo",
@@ -183654,7 +183569,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo (raiz + desinência)",
     "lemma": "칭하다",
     "notes": [
-      "Raiz: 칭하 — chingha. Desinência: 시니라 (honorífico + declarativo bíblico (창조하시니라)).",
+      "Raiz: 칭하 — chingha. Desinência: 시니라 (honorífico + declarativo bíblico).",
       "O verbo coreano conjuga colando: não muda a raiz, acresce-se a desinência.",
     ],
     "tables": [
@@ -183665,7 +183580,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "forma",
           "papel",
         ],
-        "note": "A raiz é 칭하 (chingha); -시니라 é desinência colada (honorífico + declarativo bíblico (창조하시니라)), não uma palavra à parte.",
+        "note": "A raiz é 칭하 (chingha); -시니라 é desinência colada (honorífico + declarativo bíblico), não uma palavra à parte.",
         "rows": [
           [
             "forma completa",
@@ -183675,7 +183590,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "raiz",
             "칭하",
-            "não flexiona",
+            "tema verbal/adjetival",
           ],
         ],
         "section": "Verbo",
@@ -184278,7 +184193,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "raiz",
             "하",
-            "não flexiona",
+            "tema verbal/adjetival",
           ],
         ],
         "section": "Verbo",

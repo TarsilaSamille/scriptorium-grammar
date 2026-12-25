@@ -10,7 +10,7 @@
   { "sufixo": "도다", "papel": "declarativo bíblico (-도다)" },
   { "sufixo": "하시는도다", "papel": "honorífico + declarativo bíblico (인도하시는도다)" },
   { "sufixo": "느니라", "papel": "declarativo bíblico/arcaico (-느니라)" },
-  { "sufixo": "시니라", "papel": "honorífico + declarativo bíblico (창조하시니라)" },
+  { "sufixo": "시니라", "papel": "honorífico + declarativo bíblico" },
   { "sufixo": "시니", "papel": "honorífico + conclusivo (목자시니)" },
   { "sufixo": "었더라", "papel": "passado narrativo bíblico (있었더라)" },
   { "sufixo": "았더라", "papel": "passado narrativo bíblico (좋았더라)" },
