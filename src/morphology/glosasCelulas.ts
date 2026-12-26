@@ -45,13 +45,54 @@ export function glosaContextualDaCelula(
   secao: string,
   forma: string,
 ): GlosaCelula | null {
-  const porLema = GLOSAS_CELULAS[lang]?.[lemma];
-  if (!porLema) return null;
+  const porIdioma = GLOSAS_CELULAS[lang];
+  if (!porIdioma) return null;
   const f = forma.trim().normalize('NFC');
-  const exata = porLema[secao]?.[f];
-  if (exata) return exata;
-  for (const mapa of Object.values(porLema)) {
-    if (mapa[f]) return mapa[f];
+  const lem = lemma.trim().normalize('NFC');
+  const sec = secao.trim();
+
+  if (lem) {
+    const porLema = porIdioma[lem];
+    if (porLema) {
+      const exata = porLema[sec]?.[f];
+      if (exata) return exata;
+      for (const [k, mapa] of Object.entries(porLema)) {
+        if (sec && k !== '*' && sec.toLowerCase().includes(k.toLowerCase()) && mapa[f]) return mapa[f];
+      }
+      if (porLema['*']?.[f]) return porLema['*'][f];
+      for (const mapa of Object.values(porLema)) {
+        if (mapa[f]) return mapa[f];
+      }
+    }
   }
+
+  // Fallback wildcard por seção / global (`*`)
+  const coringa = porIdioma['*'];
+  if (coringa) {
+    if (sec && coringa[sec]?.[f]) return coringa[sec][f];
+    for (const [k, mapa] of Object.entries(coringa)) {
+      if (sec && k !== '*' && sec.toLowerCase().includes(k.toLowerCase()) && mapa[f]) return mapa[f];
+    }
+    if (coringa['*']?.[f]) return coringa['*'][f];
+    for (const mapa of Object.values(coringa)) {
+      if (mapa[f]) return mapa[f];
+    }
+  }
+
+  // Sem lema informado: procura correspondência exata NFC em qualquer lema do idioma
+  if (!lem) {
+    for (const porLema of Object.values(porIdioma)) {
+      if (sec && porLema[sec]?.[f]) return porLema[sec][f];
+      for (const [k, mapa] of Object.entries(porLema)) {
+        if (sec && k !== '*' && sec.toLowerCase().includes(k.toLowerCase()) && mapa[f]) return mapa[f];
+      }
+    }
+    for (const porLema of Object.values(porIdioma)) {
+      for (const mapa of Object.values(porLema)) {
+        if (mapa[f]) return mapa[f];
+      }
+    }
+  }
+
   return null;
 }

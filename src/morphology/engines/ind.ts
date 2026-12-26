@@ -15,6 +15,7 @@ import INDONESIAN_KIND_LABEL_JSON from '../../../tabelas/id/rotulos.json';
 import NON_ADJECTIVE_ROOTS_JSON from '../../../tabelas/id/raizes-nao-adjetivas.json';
 import ID_VERB_ROOTS_JSON from '../../../tabelas/id/raizes-verbais.json';
 import NOUN_ROOTS_JSON from '../../../tabelas/id/raizes-nominais.json';
+import { afixoBloqueadoId, derivacoesIncluidasId } from '../afixosId';
 import {
   table,
   nounNumberTable,
@@ -113,28 +114,46 @@ function verbTables(root: string): MorphTable[] {
   const A = menForm(R);
   const P = penForm(R);
   const endsI = R.endsWith('i');
-  const rows: string[][] = [
-    ['ativa', A],
-    ['ativa + -kan', `${A}kan`],
-    ...(endsI ? [] : [['ativa + -i', `${A}i`]]),
-    ['passiva', `di${R}`],
-    ['passiva + -kan', `di${R}kan`],
-    ...(endsI ? [] : [['passiva + -i', `di${R}i`]]),
-    ['acidental (ter-)', `ter${R}`],
-    ...(R === 'jadi' ? [] : [['intransitiva (ber-)', `ber${R}`]]),
-    ['forma com per-', `per${R}`],
-    ['causativa (memper-)', `memper${R}`],
-    ['imperativo', `${R}lah`],
-    ['proclítico ku- (eu)', `ku${R}`],
-    ['proclítico kau- (tu)', `kau${R}`],
-    ['ku- + -kan (eu)', `ku${R}kan`],
-    ['kau- + -kan (tu)', `kau${R}kan`],
+  const rawRows: Array<{ afixos: string[]; row: string[] }> = [
+    { afixos: ['meN-'], row: ['ativa', A] },
+    { afixos: ['meN-', '-kan'], row: ['ativa + -kan', `${A}kan`] },
+    ...(endsI ? [] : [{ afixos: ['meN-', '-i'], row: ['ativa + -i', `${A}i`] }]),
+    { afixos: ['di-'], row: ['passiva', `di${R}`] },
+    { afixos: ['di-', '-kan'], row: ['passiva + -kan', `di${R}kan`] },
+    ...(endsI ? [] : [{ afixos: ['di-', '-i'], row: ['passiva + -i', `di${R}i`] }]),
+    { afixos: ['ter-'], row: ['acidental (ter-)', `ter${R}`] },
+    ...(R === 'jadi' ? [] : [{ afixos: ['ber-'], row: ['intransitiva (ber-)', `ber${R}`] }]),
+    { afixos: ['per-'], row: ['forma com per-', `per${R}`] },
+    { afixos: ['memper-', 'per-'], row: ['causativa (memper-)', `memper${R}`] },
+    { afixos: ['-lah'], row: ['imperativo', `${R}lah`] },
+    { afixos: ['ku-'], row: ['proclítico ku- (eu)', `ku${R}`] },
+    { afixos: ['kau-'], row: ['proclítico kau- (tu)', `kau${R}`] },
+    { afixos: ['ku-', '-kan'], row: ['ku- + -kan (eu)', `ku${R}kan`] },
+    { afixos: ['kau-', '-kan'], row: ['kau- + -kan (tu)', `kau${R}kan`] },
     // ERR-275 (reteste 24/12): kukasihi / kaukasihi faltavam.
-    ...(endsI ? [] : [['ku- + -i (eu)', `ku${R}i`], ['kau- + -i (tu)', `kau${R}i`]]),
-    ['nominalização (peN-)', P],
-    ['nominalização + -an', `${P}an`],
-    ['abstrato (ke-…-an)', `ke${R}an`],
+    ...(endsI
+      ? []
+      : [
+          { afixos: ['ku-', '-i'], row: ['ku- + -i (eu)', `ku${R}i`] },
+          { afixos: ['kau-', '-i'], row: ['kau- + -i (tu)', `kau${R}i`] },
+        ]),
+    { afixos: ['peN-'], row: ['nominalização (peN-)', P] },
+    { afixos: ['peN-', '-an'], row: ['nominalização + -an', `${P}an`] },
+    { afixos: ['ke-...-an'], row: ['abstrato (ke-…-an)', `ke${R}an`] },
   ];
+  const rows: string[][] = rawRows
+    .filter(({ afixos }) => !afixos.some((a) => afixoBloqueadoId(R, a)))
+    .map(({ row }) => row);
+  const existingForms = new Set(rows.map((r) => r[1]));
+  for (const deriv of derivacoesIncluidasId(R)) {
+    if (!existingForms.has(deriv)) {
+      const label = deriv.startsWith('per') && deriv.endsWith('an')
+        ? 'derivação (per-…-an)'
+        : 'derivação atestada';
+      rows.push([label, deriv]);
+      existingForms.add(deriv);
+    }
+  }
   return [
     table(
       `Vozes e afixos — ${R}`,
