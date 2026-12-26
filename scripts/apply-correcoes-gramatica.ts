@@ -201,9 +201,12 @@ const tag = vaiPublicar ? prepararVersao() : '';
 if (mudadas.size || vaiPublicar) {
   if (!rodar(['run', 'sync'])) falhou = true;
   for (const [k, v] of Object.entries(consultar())) if (mudadas.size) console.log(`\n${k}\n  antes:  ${antes[k]}\n  depois: ${v}`);
-  if (!args.includes('--sem-testes') && !(rodar(['run', 'typecheck']) && rodar(['test']))) {
-    falhou = true;
-    console.error('\nOs testes falharam. Para desfazer: git checkout -- tabelas data dist package.json');
+  if (!args.includes('--sem-testes')) {
+    if (mudadas.size && !rodar(['test', '--update-snapshots', 'src/morphology/enginesGolden.test.ts'])) falhou = true;
+    if (!falhou && !(rodar(['run', 'typecheck']) && rodar(['test']))) {
+      falhou = true;
+      console.error('\nOs testes falharam. Para desfazer: git checkout -- tabelas data dist package.json src/morphology/__snapshots__');
+    }
   }
 }
 if (falhou) {

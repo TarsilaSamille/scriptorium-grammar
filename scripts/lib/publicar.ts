@@ -18,7 +18,7 @@ import { RAIZ } from './tabelas';
 
 const REPO = 'TarsilaSamille/scriptorium-grammar';
 /** O que um commit de correção pode levar. Código (src/, scripts/) nunca entra sozinho. */
-const PUBLICAVEL = ['tabelas', 'data', 'dist', 'package.json'];
+const PUBLICAVEL = ['tabelas', 'data', 'dist', 'package.json', 'src/morphology/__snapshots__'];
 
 function exec(cmd: string, args: string[], cwd: string, env?: Record<string, string>): string {
   const r = spawnSync(cmd, args, { cwd, encoding: 'utf8', env: { ...process.env, ...env }, maxBuffer: 1 << 28 });
