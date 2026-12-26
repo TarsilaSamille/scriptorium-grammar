@@ -989,6 +989,30 @@ function nounResult(eff: string, display?: string): HebrewAnalysis {
           : t,
     );
   }
+  // ERR-404: אֱלֹהִים é plural de majestade: construto אֱלֹהֵי e sufixos de
+  // plural (אֱלֹהַי, אֱלֹהֶיךָ, אֱלֹהָיו, אֱלֹהֵינוּ), não "singular tantum".
+  if (lemaFinal.normalize('NFC') === 'אֱלֹהִים'.normalize('NFC')) {
+    const PESSOAS = ['1ª sg (meu)', '2ª ms (teu)', '2ª fs (tua)', '3ª ms (dele)', '3ª fs (dela)', '1ª pl (nosso)', '2ª mpl (vosso)', '2ª fpl (vossa)', '3ª mpl (deles)', '3ª fpl (delas)'];
+    const FORMAS = ['אֱלֹהַי', 'אֱלֹהֶיךָ', 'אֱלֹהַיִךְ', 'אֱלֹהָיו', 'אֱלֹהֶיהָ', 'אֱלֹהֵינוּ', 'אֱלֹהֵיכֶם', 'אֱלֹהֵיכֶן', 'אֱלֹהֵיהֶם', 'אֱלֹהֵיהֶן'];
+    tabelas = [
+      ...tabelas
+        .filter((t) => !/^Sufixos pronominais/.test(t.caption))
+        .map((t) =>
+          t.caption === 'A palavra'
+            ? { ...t, rows: t.rows.map((r) => (r[0] === 'número' ? [r[0], 'plural de majestade (sentido singular)'] : r)) }
+            : /^Absoluto/.test(t.caption)
+              ? { ...t, rows: [['plural (majestade)', 'אֱלֹהִים', 'אֱלֹהֵי', 'הָאֱלֹהִים']] }
+              : t,
+        ),
+      {
+        caption: 'Sufixos pronominais — plural (“meu Deus”, “teu Deus”…)',
+        head: ['pessoa', 'forma'],
+        rows: PESSOAS.map((p, i) => [p, FORMAS[i]]),
+        note: 'Como é plural na forma, os sufixos são os do plural: אֱלֹהַי “meu Deus”, אֱלֹהֵינוּ “nosso Deus”.',
+        section: tabelas.find((t) => /^Sufixos pronominais/.test(t.caption))?.section ?? tabelas.find((t) => /^Absoluto/.test(t.caption))?.section,
+      },
+    ];
+  }
   return {
     lemma: lemaFinal,
     root: '',
@@ -1507,6 +1531,33 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
     const a = nounResult(nounByVow, input);
     if (a.kind === 'noun') return a;
   }
+  // ERR-329/392: Pi'el qatal (דִּבֵּר, דִּבֶּר, בִּקֵּשׁ) — hireq na 1ª radical e
+  // dagesh forte na 2ª — é verbo, mesmo quando o consonantal é também um
+  // substantivo do léxico (דָּבָר).
+  const sinPontos = pointedIn.replace(/[\u05C1\u05C2]/g, '');
+  const piel = sinPontos.match(/^([\u05D0-\u05EA])(?:\u05BC?\u05B4|\u05B4\u05BC?)([\u05D0-\u05EA])(?:\u05BC[\u05B5\u05B6\u05B7]|[\u05B5\u05B6\u05B7]\u05BC)([\u05D0-\u05EA])$/);
+  if (piel) {
+    const raiz = `${piel[1]}${piel[2]}${finalToMedial(piel[3])}`;
+    if (VERB_SET.has(raiz) || VERB_SET.has(`${piel[1]}${piel[2]}${piel[3]}`)) {
+      const v = verbResult(pointedIn, VERB_SET.has(raiz) ? raiz : `${piel[1]}${piel[2]}${piel[3]}`);
+      if (v.kind === 'verb') return { ...v, notes: [`${pointedIn}: Pi‘el, passado 3ª ms (dagesh forte na 2ª radical).`, ...v.notes] };
+    }
+  }
+  // ERR-329: aramaico no estado enfático (מַלְכָּא “o rei”): o -ָא final é o
+  // artigo posposto, não o aleph de uma raiz (não existe ל-כ-א).
+  if (/[\u05D0-\u05EA](?:\u05BC?\u05B8|\u05B8\u05BC)\u05D0$/.test(sinPontos)) {
+    const cons = consonants(sinPontos.replace(/(?:\u05BC?\u05B8|\u05B8\u05BC)\u05D0$/, ''));
+    const conhecido = analyzeHebrewNoun(cons);
+    if (cons.length >= 2 && conhecido?.entry) {
+      const n = nounResult(cons, pointedIn);
+      if (n.kind === 'noun') {
+        return {
+          ...n,
+          notes: [`${pointedIn}: aramaico, estado enfático de ${conhecido.entry.v ?? cons} — o -ָא final equivale ao artigo (“o/a”).`, ...n.notes],
+        };
+      }
+    }
+  }
   const punt = HEB_PUNCTUAL[input];
   if (punt) {
     const PUNT_LABEL: Record<string, string> = {
@@ -1964,7 +2015,7 @@ function verbResult(
       ...(properAlso.note ? [properAlso.note] : []),
     );
   }
-  if (gloss) notes.push(`Raiz ${root[0]}-${root[1]}-${root[2]} • “${gloss}”.`);
+  if (gloss) notes.push(`Raiz ${root[0]}-${root[1]}-${({ כ: 'ך', מ: 'ם', נ: 'ן', פ: 'ף', צ: 'ץ' } as Record<string, string>)[root[2]] ?? root[2]} • “${gloss}”.`);
   // Aviso de raiz fraca: o gerador é regular (raiz forte) — guturais, ocas,
   // lamed-he etc. mudam as formas. Antes esse aviso nem aparecia (isWeakRoot
   // existia mas nunca era chamado) e a tabela errada passava por certa.
@@ -2114,6 +2165,27 @@ function verbResult(
     section: 'Vav-consecutivo',
   });
 
+  // ERR-297: פ״נ assimila o נ quando ele fecha sílaba (נִנְתַּן → נִתַּן,
+  // הִנְגִּיד → הִגִּיד, יִנְפֹּל → יִפֹּל): o נ cai e a letra seguinte dobra.
+  if (r3[0] === 'נ') {
+    const assim = (c: string) =>
+      c.normalize('NFD').replace(/^([\u05D5]\u05B0?[\u05B0-\u05BB\u05BC]*)?([\u05D9\u05EA\u05D0\u05E0\u05D4\u05DE]\u05BC?[\u05B4\u05B7\u05B5\u05B8\u05B6]\u05BC?)\u05E0\u05B0([\u05D0-\u05EA])([\u05B0-\u05BC]*)/u, (_m, vav: string | undefined, pre: string, c2: string, marcas: string) =>
+        /[אהחער]/.test(c2) ? _m : `${vav ?? ''}${pre}${c2}${marcas.replace(/\u05BC/g, '')}\u05BC`,
+      ).normalize('NFC');
+    for (const t of tables) {
+      t.rows = t.rows.map((row) => row.map((cell, i) => (i === 0 || !/[\u05D0-\u05EA]/.test(cell) ? cell : assim(cell))));
+    }
+  }
+  // נתן: o 3º נ também assimila diante do ת do sufixo (נָתַתָּ, נָתַתִּי).
+  if (['נתנ', 'נתן'].includes(r3.join(''))) {
+    for (const t of tables) {
+      t.rows = t.rows.map((row) =>
+        row.map((cell, i) =>
+          i === 0 ? cell : cell.normalize('NFD').replace(/[\u05E0\u05DF]\u05B0\u05EA([\u05B0-\u05BC]*)/gu, (_m, mk: string) => `\u05EA${mk.replace(/\u05BC/g, '')}\u05BC`).normalize('NFC'),
+        ),
+      );
+    }
+  }
   if (r3[2] === 'א') {
     for (const t of tables) {
       const binyan = `${t.section ?? ''} ${t.caption}`;

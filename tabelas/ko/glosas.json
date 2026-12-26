@@ -83,5 +83,19 @@
   "스가랴": { "pt": "Zacarias", "en": "Zechariah" },
   "말라기": { "pt": "Malaquias", "en": "Malachi" },
   "하시매": { "pt": "dizendo; ao fazer", "en": "saying; when he did" },
-  "가다": { "pt": "ir", "en": "ir" }
+  "가다": { "pt": "ir", "en": "ir" },
+  "듣다": { "pt": "ouvir; escutar", "en": "hear; listen" },
+  "짓다": { "pt": "construir; fazer; compor", "en": "build; make; compose" },
+  "아름답다": { "pt": "belo; bonito", "en": "beautiful" },
+  "보다": { "pt": "ver; olhar", "en": "see; look" },
+  "깨닫다": { "pt": "compreender; perceber", "en": "realize; understand" },
+  "돕다": { "pt": "ajudar", "en": "help" },
+  "걷다": { "pt": "andar; caminhar", "en": "walk" },
+  "낫다": { "pt": "sarar; ser melhor", "en": "heal; be better" },
+  "가깝다": { "pt": "perto; próximo", "en": "near; close" },
+  "어렵다": { "pt": "difícil", "en": "difficult" },
+  "즐겁다": { "pt": "alegre; agradável", "en": "joyful; pleasant" },
+  "두렵다": { "pt": "temível; ter medo", "en": "fearful; be afraid" },
+  "새롭다": { "pt": "novo", "en": "new" },
+  "계시다": { "pt": "estar (honorífico)", "en": "be (honorific)" }
 }

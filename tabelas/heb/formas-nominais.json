@@ -9,5 +9,14 @@
   "תֹהוּ": ["תֹּהוּ", "sem dagesh após palavra terminada em vogal"],
   "וָבֹהוּ": ["בֹּהוּ", "וָ “e” + בֹהוּ (“e vazia”)"],
   "נָשִׁים": ["אִשָּׁה", "plural irregular (“mulheres”)"],
-  "נְשֵׁי": ["אִשָּׁה", "construto plural (“as mulheres de”)"]
+  "נְשֵׁי": ["אִשָּׁה", "construto plural (“as mulheres de”)"],
+  "אֱלֹהֵי": ["אֱלֹהִים", "estado construto (“o Deus de”)"],
+  "אֱלֹהַי": ["אֱלֹהִים", "sufixo 1ª sg (“meu Deus”)"],
+  "אֱלֹהֶיךָ": ["אֱלֹהִים", "sufixo 2ª ms (“teu Deus”)"],
+  "אֱלֹהַיִךְ": ["אֱלֹהִים", "sufixo 2ª fs (“teu Deus”)"],
+  "אֱלֹהָיו": ["אֱלֹהִים", "sufixo 3ª ms (“o Deus dele”)"],
+  "אֱלֹהֶיהָ": ["אֱלֹהִים", "sufixo 3ª fs (“o Deus dela”)"],
+  "אֱלֹהֵינוּ": ["אֱלֹהִים", "sufixo 1ª pl (“nosso Deus”)"],
+  "אֱלֹהֵיכֶם": ["אֱלֹהִים", "sufixo 2ª mpl (“vosso Deus”)"],
+  "אֱלֹהֵיהֶם": ["אֱלֹהִים", "sufixo 3ª mpl (“o Deus deles”)"]
 }

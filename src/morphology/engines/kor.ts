@@ -99,6 +99,83 @@ const KO_PROPER: Record<string, [string, string]> = semProto(KO_PROPER_JSON) as 
 const soParticula = (word: string): string | undefined => PARTICULAS[word];
 
 /** Conjugação regular colada na raiz (coreano não muda a raiz). */
+/** Raízes ㄷ e ㅅ que são irregulares (as demais com ㄷ/ㅅ conjugam regular: 받다, 웃다). */
+const KO_IRREG_D = new Set(['듣', '걷', '깨닫', '싣', '긷', '일컫']);
+const KO_IRREG_S = new Set(['짓', '낫', '붓', '잇', '긋', '젓']);
+/** Adjetivos com ㅂ regular; verbos com ㅂ irregular. */
+const KO_B_REGULAR_ADJ = new Set(['좁']);
+const KO_B_IRREG_VERB = new Set(['돕', '눕', '줍']);
+
+/**
+ * Formas da raiz irregular antes de vogal: polido (sem 요), passado (sem 다),
+ * nominalização e tema do honorífico (-시-). null quando a raiz é regular.
+ */
+export function irregularCoreano(
+  raiz: string,
+  adjetivo: boolean,
+): { polido: string; passado: string; nominal: string; temaHon: string } | null {
+  const last = Array.from(raiz).at(-1) ?? '';
+  const code = last.charCodeAt(0) - 44032;
+  if (code < 0 || code > 11171) return null;
+  const coda = code % 28;
+  const semCoda = raiz.slice(0, -1) + String.fromCharCode(44032 + code - coda);
+  const vogal = Math.floor((code % 588) / 28);
+  const clara = vogal === 0 || vogal === 8;
+  if (coda === 17) {
+    const irregular = adjetivo ? !KO_B_REGULAR_ADJ.has(raiz) : KO_B_IRREG_VERB.has(raiz);
+    if (!irregular) return null;
+    const wa = raiz === '돕' || raiz === '곱';
+    return {
+      polido: `${semCoda}${wa ? '와' : '워'}`,
+      passado: `${semCoda}${wa ? '왔' : '웠'}`,
+      nominal: `${semCoda}움`,
+      temaHon: `${semCoda}우`,
+    };
+  }
+  if (coda === 7 && KO_IRREG_D.has(raiz)) {
+    const comL = raiz.slice(0, -1) + String.fromCharCode(44032 + code - coda + 8);
+    return {
+      polido: `${comL}${clara ? '아' : '어'}`,
+      passado: `${comL}${clara ? '았' : '었'}`,
+      nominal: `${comL}음`,
+      temaHon: `${comL}으`,
+    };
+  }
+  if (coda === 19 && KO_IRREG_S.has(raiz)) {
+    return {
+      polido: `${semCoda}${clara ? '아' : '어'}`,
+      passado: `${semCoda}${clara ? '았' : '었'}`,
+      nominal: `${semCoda}음`,
+      temaHon: `${semCoda}으`,
+    };
+  }
+  return null;
+}
+
+let IRR_INDEX: Array<[string, string]> | null = null;
+/** Lema de uma forma flexionada de verbo/adjetivo irregular conhecido, ou null. */
+export function lemaIrregularCoreano(word: string): string | null {
+  if (!IRR_INDEX) {
+    const adjs = new Set<string>(KO_ADJ_JSON);
+    const lemas = new Set<string>([...KO_ADJ_JSON, ...KO_VERBS_WITH_PARADIGM_JSON]);
+    const idx: Array<[string, string]> = [];
+    for (const lema of lemas) {
+      const raiz = lema.slice(0, -1);
+      const irr = irregularCoreano(raiz, adjs.has(lema));
+      if (!irr) continue;
+      // temas que só existem na forma irregular: 들어/들었/들으, 아름다워/아름다웠/아름다우
+      for (const t of new Set([irr.polido, irr.passado, irr.temaHon, irr.nominal])) idx.push([t, lema]);
+      // adnominal: ㅂ → -운 (아름다운), ㄷ/ㅅ → -은 (들은, 지은)
+      const ultimo = irr.temaHon.at(-1)!;
+      if (ultimo === '우') idx.push([`${irr.temaHon.slice(0, -1)}운`, lema]);
+    }
+    idx.sort((a, b) => b[0].length - a[0].length);
+    IRR_INDEX = idx;
+  }
+  for (const [tema, lema] of IRR_INDEX) if (word.startsWith(tema)) return lema;
+  return null;
+}
+
 function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
   // Verbos/adjetivos em -하다 contraem 하 + desinência: 창조하+어요 → 창조해요,
   // 창조하+았다 → 창조했다, 창조하+음 → 창조함. A raiz "creativa" é 창조.
@@ -167,12 +244,21 @@ function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
       : hasCoda
         ? `${raiz}으`
         : raiz;
+  // ERR-318/379: irregulares ㅂ (아름답다 → 아름다워요), ㄷ (듣다 → 들어요) e
+  // ㅅ (짓다 → 지어요). A raiz muda só antes de desinência que começa por vogal.
+  const irr = irregularCoreano(raiz, adjetivo);
+  if (irr) {
+    polido = `${irr.polido}요`;
+  }
+  const passadoFinal = irr ? `${irr.passado}다` : passado;
+  const nominalFinal = irr ? irr.nominal : nominal;
+  const temaHonFinal = irr ? irr.temaHon : temaHon;
   const honorificas: string[][] = [
-    ['honorífico (presente)', `${temaHon}시다`],
-    ['honorífico (passado)', `${temaHon}셨다`],
-    ['honorífico conectivo (“pois…”)', `${temaHon}시니`],
-    ['honorífico passado conectivo', `${temaHon}셨으니`],
-    ['honorífico atributivo (“que…”)', `${temaHon}신`],
+    ['honorífico (presente)', `${temaHonFinal}시다`],
+    ['honorífico (passado)', `${temaHonFinal}셨다`],
+    ['honorífico conectivo (“pois…”)', `${temaHonFinal}시니`],
+    ['honorífico passado conectivo', `${temaHonFinal}셨으니`],
+    ['honorífico atributivo (“que…”)', `${temaHonFinal}신`],
   ];
   return table(
     `Conjugação — ${raiz}다`,
@@ -180,17 +266,19 @@ function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
     [
       ['presente (dicionário)', `${raiz}다`],
       ['presente polido', polido],
-      ['passado', passado],
+      ['passado', passadoFinal],
       ['futuro', `${raiz}겠다`],
       ['negativo', `${raiz}지 않다`],
       ...(adjetivo
-        ? ([['advérbio', h ? `${base}하게` : `${raiz}게`], ['nominalização', nominal]] as string[][])
-        : ([['gerúndio', `${raiz}고`], ['nominalização', nominal]] as string[][])),
+        ? ([['advérbio', h ? `${base}하게` : `${raiz}게`], ['nominalização', nominalFinal]] as string[][])
+        : ([['gerúndio', `${raiz}고`], ['nominalização', nominalFinal]] as string[][])),
       ...honorificas,
     ],
     h
       ? `Em -하다, o 하 se contrai com a desinência: 해요, 했다, 함. O gerúndio ${base}하고 é verbal, não nominal.`
-      : 'O coreano conjuga colando a desinência na raiz, sem alterar as sílabas.',
+      : irr
+        ? `Raiz irregular: antes de vogal, ${raiz} vira ${irr.temaHon.replace(/[으우]$/, '') || irr.temaHon} (${irr.polido}요, ${irr.passado}다); antes de consoante fica igual (${raiz}고, ${raiz}지).`
+        : 'O coreano conjuga colando a desinência na raiz, sem alterar as sílabas.',
     'Verbo',
   );
 }
@@ -393,6 +481,33 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
         'Coreano não flexiona: caso e papel vêm de partículas coladas.',
       ],
     };
+  }
+
+  // ERR-318/379: formas dos irregulares ㅂ/ㄷ/ㅅ (아름다운, 들으시니, 지어) → lema.
+  const irrLema = lemaIrregularCoreano(word);
+  if (irrLema && irrLema !== word) {
+    const adj = new Set<string>(KO_ADJ_JSON).has(irrLema);
+    const analise = analyzeKoreanWord(irrLema, { posHint: adj ? 'adjective' : 'verb' });
+    if (analise && analise.kind !== 'particle') {
+      return {
+        ...analise,
+        lemma: irrLema,
+        notes: [`${word} → ${irrLema} (raiz irregular: muda antes de desinência que começa por vogal).`, ...analise.notes],
+      };
+    }
+  }
+
+  // ERR-433: 보다 solto é o verbo “ver”; a partícula “do que” vem colada ao
+  // nome (하나님보다), então a palavra isolada fica com o verbo e a nota.
+  if (word === '보다' && !opts?.posHint) {
+    const verbo = analyzeKoreanWord(word, { posHint: 'verb' });
+    if (verbo && verbo.kind === 'verb') {
+      return {
+        ...verbo,
+        gloss: verbo.gloss ?? 'ver; olhar',
+        notes: [...verbo.notes, '보다 também é partícula comparativa (“do que”) quando vem colada a um nome: 하나님보다 “do que Deus”.'],
+      };
+    }
   }
 
   // Palavra solta que é partícula: mostrar a tabela toda, porque escolher a
@@ -718,9 +833,12 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
     let sufixoExibido = terminado.sufixo;
     // 계시니라 = 계시다 + 니라: o "시" é parte do tema honorífico, não da
     // desinência. Remover "시니라" inteiro gerava o lema inexistente 계다.
+    let papelExibido = terminado.papel;
     if (terminado.sufixo === '시니라' && !raiz.endsWith('하')) {
       raiz = `${raiz}시`;
       sufixoExibido = '니라';
+      // ERR-335: o 시 já é do tema (계시다); a desinência é só -니라.
+      papelExibido = 'declarativo bíblico';
     }
     // -ㄴ adjectival apaga a vogal do tema (푸르 + ㄴ → 푸른).
     if (terminado.sufixo === '른' && raiz.endsWith('푸')) raiz = `${raiz}르`;
@@ -750,7 +868,7 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
           // A desinência era uma LINHA da tabela, e a coluna "forma" fazia o
           // motor extrair o sufixo nu (다) como palavra: achava o advérbio
           // homógrafo "tudo" e sujava contagem/glosa (M2-BUG-02).
-          `A raiz é ${raiz} (${transliterateKorean(raiz)}); -${sufixoExibido} é desinência colada (${terminado.papel}), não uma palavra à parte.`,
+          `A raiz é ${raiz} (${transliterateKorean(raiz)}); -${sufixoExibido} é desinência colada (${papelExibido}), não uma palavra à parte.`,
           secLabel,
         ),
         // Contrato Web×Mobile: só os lemas que o app usa com paradigma ganham
@@ -772,8 +890,10 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
         ),
       ],
       notes: [
-        `Raiz: ${raiz} — ${transliterateKorean(raiz)}. Desinência: ${terminado.sufixo} (${terminado.papel}).`,
-        'O verbo coreano conjuga colando: não muda a raiz, acresce-se a desinência.',
+        `Raiz: ${raiz} — ${transliterateKorean(raiz)}. Desinência: ${sufixoExibido} (${papelExibido}).`,
+        irregularCoreano(raiz, KO_ADJ.has(lemmaFinal))
+          ? 'Raiz irregular: antes de desinência que começa por vogal, a última consoante muda ou cai (veja a conjugação).'
+          : 'O verbo coreano conjuga colando: não muda a raiz, acresce-se a desinência.',
       ],
     };
   }

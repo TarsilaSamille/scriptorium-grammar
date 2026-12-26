@@ -379,7 +379,7 @@ export const ADAPTER_FACTORIES = {
           m.HEB_KIND_LABEL[a.kind],
           a.tables,
           a.notes ?? [],
-          a.titleExtra ?? (a.root ? `raiz: ${Array.from(a.root).join('-')}` : ''),
+          a.titleExtra ?? (a.root ? `raiz: ${Array.from(a.root).map((c, i, arr) => (i === arr.length - 1 ? ({ כ: 'ך', מ: 'ם', נ: 'ן', פ: 'ף', צ: 'ץ' } as Record<string, string>)[c] ?? c : c)).join('-')}` : ''),
           m.wiktionaryUrlHeb(a.lemma),
           { gloss: a.gloss ?? null, action: a.rootAction ?? null },
         );

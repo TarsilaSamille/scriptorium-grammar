@@ -265,6 +265,9 @@ const RU_TONICOS = new Set<string>(RU_MASC_JSON.terminacaoTonica);
 const RU_TEMAS: Record<string, string> = semProto(RU_MASC_JSON.temas) as unknown as Record<string, string>;
 const RU_PLURAIS: Record<string, string[]> = semProto(RU_MASC_JSON.plurais) as unknown as Record<string, string[]>;
 
+/** Genitivo plural com vogal móvel em neutros (сердце → сердец). */
+const RU_NEUTRO_GEN_PL: Record<string, string> = { сердце: 'сердец', солнце: 'солнц', полотенце: 'полотенец', блюдце: 'блюдец', кольцо: 'колец', яйцо: 'яиц', окно: 'окон', письмо: 'писем', число: 'чисел', село: 'сёл', весло: 'вёсел', ребро: 'рёбер', зерно: 'зёрен', стекло: 'стёкол', дно: 'днищ' };
+
 function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gender: string } {
   const low = word.toLowerCase();
   const tables: MorphTable[] = [];
@@ -320,17 +323,20 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gend
   } else if (/[оёе]$/.test(low)) {
     gender = 'neutro, 2ª declinação';
     const st = word.slice(0, -1);
-    const soft = low.endsWith('е');
+    // ERR-370: -е depois de ц/ж/ш/щ/ч é ortografia, não tema mole:
+    // сердце → сердца, сердцу, сердцами (não сердця, сердцю).
+    const sibilante = /[цжшщч]е$/.test(low);
+    const soft = low.endsWith('е') && !sibilante;
     tables.push(
       table(
         `Substantivo neutro — ${word}`,
         ['caso', 'singular', 'plural'],
         [
           [CASES[0], word, st + (soft ? 'я' : 'а')],
-          [CASES[1], st + (soft ? 'я' : 'а'), st + (soft ? 'ей' : '')],
+          [CASES[1], st + (soft ? 'я' : 'а'), RU_NEUTRO_GEN_PL[low] ?? st + (soft ? 'ей' : '')],
           [CASES[2], st + (soft ? 'ю' : 'у'), st + (soft ? 'ям' : 'ам')],
           [CASES[3], word, st + (soft ? 'я' : 'а')],
-          [CASES[4], st + (soft ? 'ем' : 'ом'), st + (soft ? 'ями' : 'ами')],
+          [CASES[4], st + (soft || sibilante ? 'ем' : 'ом'), st + (soft ? 'ями' : 'ами')],
           [CASES[5], st + 'е', st + (soft ? 'ях' : 'ах')],
         ],
         undefined,
@@ -392,12 +398,18 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gend
   return { tables, notes, gender };
 }
 
+/** Adjetivos com -ой tônico no masculino (não viram -ый). */
+const RU_ADJ_OI = new Set(['святой', 'другой', 'золотой', 'молодой', 'живой', 'большой', 'дорогой', 'простой', 'слепой', 'немой', 'глухой', 'нагой', 'сухой', 'чужой', 'родной', 'злой', 'седой', 'худой', 'крутой', 'густой', 'пустой', 'святой', 'земной', 'иной', 'второй', 'мирской', 'людской', 'морской', 'мужской', 'лесной', 'полевой', 'дневной', 'ночной', 'боевой', 'роковой', 'голубой', 'прямой', 'тупой', 'косой', 'хромой']);
+
 function adjectiveTables(word: string): MorphTable[] {
   const low = word.toLowerCase();
   const m = low.match(/^(.*?)(ый|ой|ий)$/);
   const st = m ? word.slice(0, -2) : word;
+  // ой após г/к/х/ж/ш/ч/щ forma o plural em -ие (другие, большие).
   const soft = m ? m[2] === 'ий' : /[жчшщ]$/.test(st);
-  const end = (h: string, s: string) => st + (soft ? s : h);
+  const velarOuSib = m?.[2] === 'ой' && /[гкхжшчщ]$/.test(st);
+  const end = (h: string, s: string) =>
+    st + (soft ? s : velarOuSib && /^ы/.test(h) ? h.replace(/^ы/, 'и') : h);
   return [
     table(
       `Adjetivo — ${word}`,
@@ -463,6 +475,34 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
   const word = input.trim().toLowerCase();
   if (!word || !/^[а-яё\-]+$/i.test(word)) return null;
   const hint = opts?.posHint ?? null;
+
+  // ERR-321: Господь é masculino animado irregular, com vocativo Господи.
+  if (/^господ(ь|а|у|ом|е|и)$/.test(word) && hint !== 'verb') {
+    return {
+      lemma: 'господь',
+      kind: 'noun',
+      stem: word,
+      conj: '—',
+      tables: [
+        table(
+          'Substantivo masc. — Господь',
+          ['caso', 'singular'],
+          [
+            [CASES[0], 'Господь'],
+            [CASES[1], 'Господа'],
+            [CASES[2], 'Господу'],
+            [CASES[3], 'Господа'],
+            [CASES[4], 'Господом'],
+            [CASES[5], 'Господе'],
+            ['vocativo', 'Господи'],
+          ],
+          'Masculino animado e irregular: o tema perde o -ь (Господа, Господу) e guarda o vocativo antigo Господи.',
+          SEC_NOUN,
+        ),
+      ],
+      notes: [word === 'господи' ? 'Господи é o vocativo antigo de Господь («ó Senhor»).' : 'Господь «o Senhor»: masculino animado, só singular.', 'Gênero: masculino.'],
+    };
+  }
 
   // ERR-175: genitivo/acusativo animado "бога" nunca deve cair na declinação
   // feminina em -а/-я (бога/боги/боге). Resolve direto para "бог".
@@ -727,17 +767,39 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
       };
     }
   }
+  // ERR-383: neutros em -ние/-тие/-ствие (спасение, царствие, житие) são
+  // substantivos; antes caíam no adjetivo pelo final -ие.
+  if (hint !== 'adj' && hint !== 'adjective' && /(?:[аеяиё]ни|ти|ви)е$/.test(word.toLowerCase()) && word.length > 4) {
+    const n = nounTables(word);
+    return { lemma: word, kind: 'noun', stem: word, conj: '—', tables: n.tables, notes: [...n.notes, `Gênero: ${n.gender}.`] };
+  }
+  // Casos oblíquos de adjetivo tônico conhecido (святого, святым → святой).
+  const oblOi = word.toLowerCase().match(/^(.*?)(ого|ому|ыми|ими|ых|их|ым|им|ом)$/);
+  if (oblOi && RU_ADJ_OI.has(`${oblOi[1]}ой`) && hint !== 'noun') {
+    const lema = `${word.slice(0, oblOi[1].length)}ой`;
+    return {
+      lemma: lema,
+      kind: 'adjective',
+      stem: word,
+      conj: '—',
+      tables: adjectiveTables(lema),
+      notes: [`${word} → ${lema} (adjetivo com -ой tônico).`],
+    };
+  }
   const adjM = word.match(/^(.*?)(ый|ой|ий|ая|яя|ое|ее|ые|ие|ую)$/);
     if (adjM && word.length > 4) {
       const end = adjM[2];
-      const normEnd =
-        ['ый', 'ой', 'ые', 'ая', 'ое'].includes(end)
+      // ERR-370/439: adjetivo tônico em -ой (святой, другой) fica -ой no lema.
+      const tonico = ['ой', 'ые', 'ая', 'ое', 'ую', 'ие'].includes(end) && RU_ADJ_OI.has(`${adjM[1].toLowerCase()}ой`);
+      const normEnd = tonico
+        ? 'ой'
+        : ['ый', 'ой', 'ые', 'ая', 'ое'].includes(end)
           ? 'ый'
           : ['ий', 'ие', 'яя', 'ее'].includes(end)
             ? 'ий'
             : end;
       return {
-        lemma: word,
+        lemma: tonico ? `${adjM[1]}ой` : word,
         kind: 'adjective',
         stem: word,
         conj: '—',
