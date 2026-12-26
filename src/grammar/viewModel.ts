@@ -348,6 +348,7 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
     analysis?.kindId === 'proper' || activeClass === 'proper'
       ? lemaVocalizadoDoVerbete(tab, tab === 'heb' ? input.dictLemma : undefined, null) || initialLemma || analysis?.lemma || lemma
       : infinitivoLatino(tab, activeClass, rawTables) ??
+        passadoArabeVocalizado(tab, analysis, rawTables) ??
         lemaVocalizadoDoVerbete(tab, input.dictLemma, analysis) ??
         (isClosed
         ? lemaFechado(tab, lemma, input.initialForm, analysis?.lemma)
@@ -443,4 +444,23 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
     posChips,
     effectiveClassForForms,
   };
+}
+
+/**
+ * ERR-331: o verbo árabe derivado (II–X) tem lema nu (أرسل) e a tela mostrava
+ * "أرسل / arsl". O cabeçalho usa o passado 3sg m vocalizado da própria tabela.
+ */
+function passadoArabeVocalizado(
+  tab: string,
+  analysis: { lemma?: string; kind?: string } | null | undefined,
+  tables: { rows: string[][] }[],
+): string | undefined {
+  if (tab !== 'ar' || !analysis?.lemma || /[\u064B-\u0652]/.test(analysis.lemma)) return undefined;
+  if (analysis.kind !== 'verb-derived') return undefined;
+  for (const t of tables) {
+    for (const r of t.rows) {
+      if (/^passado 3sg m/.test(r[0] ?? '') && r[1] && /[\u064B-\u0652]/.test(r[1])) return r[1];
+    }
+  }
+  return undefined;
 }
