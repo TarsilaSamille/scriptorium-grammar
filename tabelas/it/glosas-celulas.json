@@ -3,5 +3,15 @@
   "essere": {
     "indicativo": { "sei": { "pt": "és; estás", "en": "you are" } },
     "congiuntivo": { "siamo": { "pt": "sejamos; estejamos", "en": "we be (subj.)" } }
+  },
+  "*": {
+    "*": {
+      "facevo": { "pt": "fazia" },
+      "facevi": { "pt": "fazias" },
+      "diciamo": { "pt": "dizemos; digamos" },
+      "dicevano": { "pt": "diziam" },
+      "diceste": { "pt": "dissestes" },
+      "venissi": { "pt": "viesse; viesses" }
+    }
   }
 }
