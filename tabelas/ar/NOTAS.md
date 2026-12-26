@@ -20,3 +20,7 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 ## glosas-prioritarias
 
 - `ذَهَبَ`: QA 2.1: paradigma vocalizado de ذهب ('ir') separado do substantivo ذَهَب ('ouro')
+
+## glosas-celulas
+
+- `*`: كِتَاب: Substantivo isolado كِتَاب exibia glosa de estado construto 'livro de' em vez de 'livro'.; مَلِك: Célula singular de مَلِك exibia 'rei de' em conflito com '= rei' no cabeçalho.; أَرْسِلْ: Imperativo Forma IV أَرْسِلْ repetia 'enviar; enviou' em vez de imperativo 'envia!'.; يُرْسِلُ: Presente Forma IV يُرْسِلُ estava sem glosa PT.; إِرْسَال: Masdar Forma IV إِرْسَال estava sem glosa PT.; مُرْسِل: Particípio ativo Forma IV مُرْسِل estava sem glosa PT.; أَنَا: Pronome pessoal 1ª sg estava sem glosa PT na tabela de pronomes.; أَنْتَ: Pronome pessoal 2ª sg m estava sem glosa PT na tabela de pronomes.; أَنْتِ: Pronome pessoal 2ª sg f estava sem glosa PT na tabela de pronomes.; أَنْتُمْ: Pronome pessoal 2ª pl m estava sem glosa PT na tabela de pronomes.; أَنْتُنَّ: Pronome pessoal 2ª pl f estava sem glosa PT na tabela de pronomes.; هُمْ: Pronome pessoal 3ª pl m estava sem glosa PT na tabela de pronomes.
