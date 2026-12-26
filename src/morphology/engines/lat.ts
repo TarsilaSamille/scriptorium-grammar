@@ -795,6 +795,15 @@ function nounDeclension(
   };
 }
 
+// ERR-429: graus irregulares (bonus → melior, optimus).
+const LA_GRAUS_IRREGULARES: Record<string, string> = {
+  bonus: 'Graus irregulares: comparativo melior, melius; superlativo optimus.',
+  malus: 'Graus irregulares: comparativo peior, peius; superlativo pessimus.',
+  magnus: 'Graus irregulares: comparativo maior, maius; superlativo maximus.',
+  parvus: 'Graus irregulares: comparativo minor, minus; superlativo minimus.',
+  multus: 'Graus irregulares: comparativo plus (pl. plures); superlativo plurimus.',
+};
+
 function adjectiveTables(word: string): MorphTable[] {
   const low = word.toLowerCase();
   if (low.endsWith('us')) {
@@ -809,8 +818,11 @@ function adjectiveTables(word: string): MorphTable[] {
           ['dativo', `${s}o`, `${s}ae`, `${s}o`, `${s}is`, `${s}is`, `${s}is`],
           ['acusativo', `${s}um`, `${s}am`, `${s}um`, `${s}os`, `${s}as`, `${s}a`],
           ['ablativo', `${s}o`, `${s}ā`, `${s}o`, `${s}is`, `${s}is`, `${s}is`],
+          // ERR-429: o vocativo masc. sg. de -us é -e (bone).
+          ['vocativo', `${s}e`, `${s}a`, `${s}um`, `${s}i`, `${s}ae`, `${s}a`],
         ],
-        'Comparativo em -ior (fortior); superlativo em -issimus (fortissimus).',
+        LA_GRAUS_IRREGULARES[low] ??
+          `Comparativo em -ior (${s}ior); superlativo em -issimus (${s}issimus).`,
         SEC_ADJ,
       ),
     ];

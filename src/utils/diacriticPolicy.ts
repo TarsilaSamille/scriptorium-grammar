@@ -41,12 +41,20 @@ export function foldGreekGrave(word: string): string {
  * - Línguas latinas (`es`, `pt`, `fr`, `it`, `de`, `la`, `en`, `id`): NFC + minúsculas (sento ≠ sentó, el ≠ él).
  * - Hebraico / árabe / demais: NFC + minúsculas.
  */
+/** Tira mácron e breve do latim (ā ĕ → a e), mantendo æ/œ. */
+export function foldLatinQuantity(word: string): string {
+  return word.normalize('NFD').replace(/[\u0304\u0306]/g, '').normalize('NFC');
+}
+
 export function canonicalSurfaceKey(lang: string, word: string): string {
   const cleaned = word.normalize('NFC').trim().replace(EDGE_PUNCT_RE, '').trim();
   if (!cleaned) return '';
   const low = cleaned.toLowerCase();
   if (lang === 'grc') return foldGreekGrave(low);
   if (lang === 'ar') return foldArabicCellToken(low);
+  // ERR-428: mácron e breve são só didáticos; a Vulgata não os escreve
+  // (terrā = terra, bonā = bona).
+  if (lang === 'la') return foldLatinQuantity(low);
   return low;
 }
 
@@ -64,6 +72,7 @@ export function hasDistinctiveMarks(lang: string, word: string): boolean {
   if (lang === 'grc') {
     return /[\u0300-\u036F]/.test(word.normalize('NFD'));
   }
+  if (lang === 'la') return DISTINCTIVE_MARKS_RE.test(foldLatinQuantity(word.normalize('NFC')));
   return DISTINCTIVE_MARKS_RE.test(word.normalize('NFC'));
 }
 

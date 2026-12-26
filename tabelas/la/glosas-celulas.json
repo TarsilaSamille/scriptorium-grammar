@@ -1,1 +1,14 @@
-{}
+{
+  "rex": {
+    "*": {
+      "rex": { "pt": "rei", "en": "king" },
+      "regis": { "pt": "do rei", "en": "of the king" },
+      "regi": { "pt": "ao rei", "en": "to the king" },
+      "regem": { "pt": "o rei (obj.)", "en": "the king (obj.)" },
+      "rege": { "pt": "pelo rei; com o rei", "en": "by / with the king" },
+      "reges": { "pt": "reis", "en": "kings" },
+      "regum": { "pt": "dos reis", "en": "of the kings" },
+      "regibus": { "pt": "aos reis; pelos reis", "en": "to / by the kings" }
+    }
+  }
+}

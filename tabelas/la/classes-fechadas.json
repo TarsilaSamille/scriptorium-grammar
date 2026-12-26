@@ -36,6 +36,17 @@
       ]
     },
     {
+      "caption": "Declinação de qui, quae, quod (relativo: que, o qual)",
+      "head": ["Caso", "Masc. sg.", "Fem. sg.", "Neutro sg.", "Plural (M/F/N)"],
+      "rows": [
+        ["Nominativo", "qui", "quae", "quod", "qui / quae / quae"],
+        ["Genitivo", "cuius", "cuius", "cuius", "quorum / quarum / quorum"],
+        ["Dativo", "cui", "cui", "cui", "quibus"],
+        ["Acusativo", "quem", "quam", "quod", "quos / quas / quae"],
+        ["Ablativo", "quo", "qua", "quo", "quibus"]
+      ]
+    },
+    {
       "caption": "Declinação de ipse, ipsa, ipsum (o mesmo, ele mesmo)",
       "head": ["Caso", "Masc. sg.", "Fem. sg.", "Neutro sg.", "Plural (M/F/N)"],
       "rows": [

@@ -283,7 +283,8 @@ function stemTables(display: string, stem: string, conj: string, spec: StemSpec)
       `Imperativo · formas nominais — ${display}`,
       ['categoria', 'forma'],
       [
-        ['imperativo', `${spec.pres[1].replace(/s$/, '')} / ${spec.pres[4].replace(/s$/, '')}`],
+        // ERR-coração/trazer: imperativo completo (tu, você, nós, vós, vocês).
+        ['imperativo', [spec.pres[1].replace(/s$/, ''), subj[2], subj[3], spec.pres[4].replace(/s$/, ''), subj[5]].join(' / ')],
         ['infinitivo', display],
         ['gerúndio', gerund],
         ['particípio', part],
@@ -458,7 +459,7 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
       `Imperativo · formas nominais — ${display}`,
       ['categoria', 'forma'],
       [
-        ['imperativo', `${pres[1].replace(/s$/, '')} / ${pres[4].replace(/s$/, '')}`],
+        ['imperativo', [pres[1].replace(/s$/, ''), subj[2], subj[3], pres[4].replace(/s$/, ''), subj[5]].join(' / ')],
         ['infinitivo', display],
         ['gerúndio', A(stem, conj === 'ar' ? 'ando' : conj === 'ir' ? 'indo' : 'endo')],
         ['particípio', participleDisplay(display, part)],
@@ -469,11 +470,19 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
   ];
 }
 
+const PT_MASC_EXCECOES = new Set([
+  'coração', 'dia', 'profeta', 'poeta', 'planeta', 'problema', 'sistema', 'tema', 'poema',
+  'idioma', 'clima', 'cometa', 'drama', 'mapa', 'programa', 'diadema', 'anátema', 'enigma',
+  'dogma', 'estigma', 'telefonema', 'papa', 'guia', 'pijama',
+]);
+
 function nounTables(word: string): { tables: MorphTable[]; notes: string[] } {
   const low = word.toLowerCase();
   let gender = 'masculino / feminino (ver dicionário)';
   if (/(o|or|ês|l|m|ão|éu|eu)$/.test(low)) gender = 'masculino (provável)';
   if (/(a|ade|ice|ção|são|gem|tude|ia)$/.test(low)) gender = 'feminino (provável)';
+  // ERR-coração: -ção/-a que são masculinos.
+  if (PT_MASC_EXCECOES.has(low)) gender = 'masculino';
   let plural = word + 's';
   const irregPl = Object.keys(PT_NOUN_PL).find((k) => PT_NOUN_PL[k] === low);
   if (irregPl) plural = irregPl;

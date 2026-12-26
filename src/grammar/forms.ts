@@ -181,6 +181,9 @@ export function generateFormsFromTables(
   const closed = Boolean(opts?.isClosed);
   const scriptRe = SCRIPT_RE[tab];
   for (const t of tables) {
+    // ERR-354: tabela de padrões com exemplos de OUTRAS palavras (بَاب nos
+    // plurais quebrados de قَلْب) não é flexão do lema: não entra na busca.
+    if (/\(padrões\)|padrão|exemplos?\b/i.test(t.caption) && t.head.some((h) => /exemplo|padrão/i.test(h))) continue;
     for (const row of t.rows) {
       for (let j = 0; j < row.length; j++) {
         if (!isFormColumn(t.head[j], j)) continue;

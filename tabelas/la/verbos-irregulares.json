@@ -100,13 +100,15 @@
         "section": "Indicativo · infectum (presente)"
       },
       {
-        "caption": "Imperfeito · futuro · perfeito — velle",
+        "caption": "Imperfeito · futuro — velle",
         "head": ["tempo", "eu", "ele", "eles"],
-        "rows": [
-          ["imperfeito", "volebam", "volebat", "volebant"],
-          ["futuro", "volam", "volet", "volent"],
-          ["perfeito", "volui", "voluit", "voluerunt"]
-        ],
+        "rows": [["imperfeito", "volebam", "volebat", "volebant"], ["futuro", "volam", "volet", "volent"]],
+        "section": "Indicativo · infectum (presente)"
+      },
+      {
+        "caption": "Perfeito — velle",
+        "head": ["tempo", "eu", "ele", "eles"],
+        "rows": [["perfeito", "volui", "voluit", "voluerunt"]],
         "section": "Indicativo · perfectum (passado)"
       },
       {
@@ -177,9 +179,15 @@
         "section": "Indicativo · infectum (presente)"
       },
       {
-        "caption": "Imperfeito · futuro · perfeito — ire",
+        "caption": "Imperfeito · futuro — ire",
         "head": ["tempo", "eu", "ele", "eles"],
-        "rows": [["imperfeito", "ibam", "ibat", "ibant"], ["futuro", "ibo", "ibit", "ibunt"], ["perfeito", "ii/ivi", "iit", "ierunt"]],
+        "rows": [["imperfeito", "ibam", "ibat", "ibant"], ["futuro", "ibo", "ibit", "ibunt"]],
+        "section": "Indicativo · infectum (presente)"
+      },
+      {
+        "caption": "Perfeito — ire",
+        "head": ["tempo", "eu", "ele", "eles"],
+        "rows": [["perfeito", "ii/ivi", "iit", "ierunt"]],
         "section": "Indicativo · perfectum (passado)"
       },
       {

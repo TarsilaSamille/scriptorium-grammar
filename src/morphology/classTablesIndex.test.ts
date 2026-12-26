@@ -41,7 +41,7 @@ const ABERTAS: WordClassId[] = ['noun', 'verb', 'adjective', 'adverb'];
 /** Quantos itens cada classe fechada mostra em cada língua. */
 const ITENS: Record<string, Partial<Record<WordClassId, number>>> = {
   grc: { article: 11, pronoun: 19, preposition: 13, conjunction: 10, numeral: 10, particle: 6 },
-  la: { article: 2, pronoun: 29, preposition: 12, conjunction: 12, numeral: 10 },
+  la: { article: 2, pronoun: 34, preposition: 12, conjunction: 12, numeral: 10 },
   pt: { article: 4, pronoun: 13, preposition: 6, conjunction: 9, numeral: 10 },
   en: { article: 3, pronoun: 8, preposition: 5, conjunction: 5, numeral: 10 },
   es: { article: 5, pronoun: 3, preposition: 4, conjunction: 7, numeral: 10 },
