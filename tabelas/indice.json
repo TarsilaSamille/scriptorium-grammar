@@ -428,6 +428,22 @@
       }
     }
   },
+  "ar/glosas-celulas": {
+    "descricao": "Glosa contextual por lema + tempo/modo + célula (evita vazamento de homógrafos em tabelas)",
+    "origem": "glosasCelulas.ts:GLOSAS_CELULAS",
+    "tipo": {
+      "mapa": {
+        "mapa": {
+          "mapa": {
+            "campos": {
+              "pt": "texto",
+              "en?": "texto"
+            }
+          }
+        }
+      }
+    }
+  },
   "ar/glosas-prioritarias": {
     "descricao": "Glosa que vence a do dicionário",
     "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
@@ -1105,6 +1121,22 @@
         "campos": {
           "pt": "texto",
           "en": "texto"
+        }
+      }
+    }
+  },
+  "de/glosas-celulas": {
+    "descricao": "Glosa contextual por lema + tempo/modo + célula (evita vazamento de homógrafos em tabelas)",
+    "origem": "glosasCelulas.ts:GLOSAS_CELULAS",
+    "tipo": {
+      "mapa": {
+        "mapa": {
+          "mapa": {
+            "campos": {
+              "pt": "texto",
+              "en?": "texto"
+            }
+          }
         }
       }
     }
@@ -1800,6 +1832,22 @@
         "campos": {
           "pt": "texto",
           "en": "texto"
+        }
+      }
+    }
+  },
+  "en/glosas-celulas": {
+    "descricao": "Glosa contextual por lema + tempo/modo + célula (evita vazamento de homógrafos em tabelas)",
+    "origem": "glosasCelulas.ts:GLOSAS_CELULAS",
+    "tipo": {
+      "mapa": {
+        "mapa": {
+          "mapa": {
+            "campos": {
+              "pt": "texto",
+              "en?": "texto"
+            }
+          }
         }
       }
     }
@@ -2545,6 +2593,22 @@
       }
     }
   },
+  "es/glosas-celulas": {
+    "descricao": "Glosa contextual por lema + tempo/modo + célula (evita vazamento de homógrafos em tabelas)",
+    "origem": "glosasCelulas.ts:GLOSAS_CELULAS",
+    "tipo": {
+      "mapa": {
+        "mapa": {
+          "mapa": {
+            "campos": {
+              "pt": "texto",
+              "en?": "texto"
+            }
+          }
+        }
+      }
+    }
+  },
   "es/glosas-prioritarias": {
     "descricao": "Glosa que vence a do dicionário",
     "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
@@ -3236,6 +3300,22 @@
         "campos": {
           "pt": "texto",
           "en": "texto"
+        }
+      }
+    }
+  },
+  "fr/glosas-celulas": {
+    "descricao": "Glosa contextual por lema + tempo/modo + célula (evita vazamento de homógrafos em tabelas)",
+    "origem": "glosasCelulas.ts:GLOSAS_CELULAS",
+    "tipo": {
+      "mapa": {
+        "mapa": {
+          "mapa": {
+            "campos": {
+              "pt": "texto",
+              "en?": "texto"
+            }
+          }
         }
       }
     }
@@ -5578,6 +5658,22 @@
       }
     }
   },
+  "id/glosas-celulas": {
+    "descricao": "Glosa contextual por lema + tempo/modo + célula (evita vazamento de homógrafos em tabelas)",
+    "origem": "glosasCelulas.ts:GLOSAS_CELULAS",
+    "tipo": {
+      "mapa": {
+        "mapa": {
+          "mapa": {
+            "campos": {
+              "pt": "texto",
+              "en?": "texto"
+            }
+          }
+        }
+      }
+    }
+  },
   "id/glosas-prioritarias": {
     "descricao": "Glosa que vence a do dicionário",
     "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
@@ -6803,6 +6899,22 @@
       }
     }
   },
+  "ja/glosas-celulas": {
+    "descricao": "Glosa contextual por lema + tempo/modo + célula (evita vazamento de homógrafos em tabelas)",
+    "origem": "glosasCelulas.ts:GLOSAS_CELULAS",
+    "tipo": {
+      "mapa": {
+        "mapa": {
+          "mapa": {
+            "campos": {
+              "pt": "texto",
+              "en?": "texto"
+            }
+          }
+        }
+      }
+    }
+  },
   "ja/glosas-prioritarias": {
     "descricao": "Glosa que vence a do dicionário",
     "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
@@ -7531,6 +7643,22 @@
       }
     }
   },
+  "ko/glosas-celulas": {
+    "descricao": "Glosa contextual por lema + tempo/modo + célula (evita vazamento de homógrafos em tabelas)",
+    "origem": "glosasCelulas.ts:GLOSAS_CELULAS",
+    "tipo": {
+      "mapa": {
+        "mapa": {
+          "mapa": {
+            "campos": {
+              "pt": "texto",
+              "en?": "texto"
+            }
+          }
+        }
+      }
+    }
+  },
   "ko/glosas-prioritarias": {
     "descricao": "Glosa que vence a do dicionário",
     "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
@@ -8114,6 +8242,22 @@
         "campos": {
           "pt": "texto",
           "en": "texto"
+        }
+      }
+    }
+  },
+  "la/glosas-celulas": {
+    "descricao": "Glosa contextual por lema + tempo/modo + célula (evita vazamento de homógrafos em tabelas)",
+    "origem": "glosasCelulas.ts:GLOSAS_CELULAS",
+    "tipo": {
+      "mapa": {
+        "mapa": {
+          "mapa": {
+            "campos": {
+              "pt": "texto",
+              "en?": "texto"
+            }
+          }
         }
       }
     }
@@ -8872,6 +9016,22 @@
       }
     }
   },
+  "pt/glosas-celulas": {
+    "descricao": "Glosa contextual por lema + tempo/modo + célula (evita vazamento de homógrafos em tabelas)",
+    "origem": "glosasCelulas.ts:GLOSAS_CELULAS",
+    "tipo": {
+      "mapa": {
+        "mapa": {
+          "mapa": {
+            "campos": {
+              "pt": "texto",
+              "en?": "texto"
+            }
+          }
+        }
+      }
+    }
+  },
   "pt/glosas-prioritarias": {
     "descricao": "Glosa que vence a do dicionário",
     "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
@@ -9586,6 +9746,22 @@
       }
     }
   },
+  "ru/glosas-celulas": {
+    "descricao": "Glosa contextual por lema + tempo/modo + célula (evita vazamento de homógrafos em tabelas)",
+    "origem": "glosasCelulas.ts:GLOSAS_CELULAS",
+    "tipo": {
+      "mapa": {
+        "mapa": {
+          "mapa": {
+            "campos": {
+              "pt": "texto",
+              "en?": "texto"
+            }
+          }
+        }
+      }
+    }
+  },
   "ru/glosas-motor": {
     "descricao": "Glosa em português do lema",
     "origem": "engines/rus.ts:RU_GLOSS",
@@ -10178,6 +10354,22 @@
         "campos": {
           "pt": "texto",
           "en": "texto"
+        }
+      }
+    }
+  },
+  "zh/glosas-celulas": {
+    "descricao": "Glosa contextual por lema + tempo/modo + célula (evita vazamento de homógrafos em tabelas)",
+    "origem": "glosasCelulas.ts:GLOSAS_CELULAS",
+    "tipo": {
+      "mapa": {
+        "mapa": {
+          "mapa": {
+            "campos": {
+              "pt": "texto",
+              "en?": "texto"
+            }
+          }
         }
       }
     }
