@@ -1,4 +1,8 @@
 {
   "doa": { "bloquear": ["per-", "memper-", "-i", "-kan", "ke-...-an"] },
-  "jalan": { "incluir": ["perjalanan"] }
+  "jalan": {
+    "incluir": ["perjalanan"],
+    "bloquear": ["menjalan", "dijalan", "terjalan", "perjalan", "memperjalan", "penjalan", "penjalanan", "kejalanan"]
+  },
+  "tulis": { "bloquear": ["pertulis", "mempertulis", "ketulisan"] }
 }

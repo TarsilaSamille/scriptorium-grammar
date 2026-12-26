@@ -33,3 +33,12 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 - Partículas enclíticas e classes fechadas.
 - Palavras com inicial maiúscula que NÃO são nomes próprios.
 - Advérbio de negação.
+
+## afixos-bloqueados
+
+- `tulis`: Overgeneration morfológica: formas não atestadas no indonésio padrão.
+- `jalan`: Overgeneration morfológica: formas não atestadas/artificiais geradas mecanicamente na tabela de jalan.
+
+## glosas-celulas
+
+- `*`: kita: Tabela de pronomes exibia sub-glosa 'nós (excl.)' em kami, mas omitia 'nós (incl.)' em kita.; kasih: Cabeçalho de dikasihi/kasih classifica como VERBO (VOZ ATIVA/PASSIVA) mas trazia glosa nominal 'amor' sem 'amar'.
