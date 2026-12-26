@@ -41,5 +41,6 @@
   "lieben": { "pt": "amar", "en": "love" },
   "gnade": { "pt": "graça", "en": "grace" },
   "er": { "pt": "ele", "en": "he" },
-  "ihm": { "pt": "a ele, lhe", "en": "to him" }
+  "ihm": { "pt": "a ele, lhe", "en": "to him" },
+  "aufstehen": { "pt": "levantar-se; erguer-se", "en": "levantar-se; erguer-se" }
 }

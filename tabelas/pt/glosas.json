@@ -45,5 +45,9 @@
   "ser": { "pt": "ser — verbo de ligação; existir", "en": "be — copula; exist" },
   "estar": { "pt": "encontrar-se; permanecer (estado)", "en": "be" },
   "ter": { "pt": "possuir; deter; conter", "en": "have" },
-  "segundo": { "pt": "conforme, de acordo com (prep.); 2º (num./adj.)", "en": "according to (prep.); second (num./adj.)" }
+  "segundo": { "pt": "conforme, de acordo com (prep.); 2º (num./adj.)", "en": "according to (prep.); second (num./adj.)" },
+  "trazer": { "pt": "conduzir para cá; levar consigo; apresentar", "en": "conduzir para cá; levar consigo; apresentar" },
+  "coração": { "pt": "órgão vital; centro dos afetos, mente e vontade", "en": "órgão vital; centro dos afetos, mente e vontade" },
+  "tu": { "pt": "pronome pessoal de 2ª pessoa do singular (você)", "en": "pronome pessoal de 2ª pessoa do singular (você)" },
+  "aquele": { "pt": "pronome demonstrativo (distância; aquele que)", "en": "pronome demonstrativo (distância; aquele que)" }
 }

@@ -45,3 +45,7 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 - O verbete guarda a raiz sem -다; a forma de dicionário tem de aparecer
 - na tabela, senão o painel mostra só "푸르" e o aluno não vê 푸르다.
 - ERR-142: 기도 (“oração”) é uma palavra só, não 기 + partícula 도.
+
+## glosas
+
+- `가다`: O cabeçalho de '가다' exibia '...' antes de 'REGE 에 / 으로 (ir para)' por ausência de glosa curta.

@@ -20,3 +20,8 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 ## leituras
 
 - `為甚麼`: ERR-75: polifônicos da CUV — leitura contextual, não a padrão do pinyin-pro.
+
+## glosas
+
+- `愛`: O cabeçalho de 愛 (VERBO) exibia apenas '= amor' (substantivo), divergindo da tabela Caracteres ('amar; amor').
+- `信`: O cabeçalho de 信 (VERBO) priorizava substantivos ('fé; confiança; crer; carta') antes do verbo 'crer', divergindo da tabela Caracteres.

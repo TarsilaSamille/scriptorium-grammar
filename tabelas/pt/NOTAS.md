@@ -29,3 +29,15 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 ## plurais
 
 - `procônsules`: ERR-203: plural de procônsul, como cônsul
+
+## glosas
+
+- `trazer`: O cabeçalho de 'trazer' exibia 'sem tradução encontrada — ver Wiktionary'.
+- `coração`: O cabeçalho de 'coração' exibia 'sem tradução encontrada — ver Wiktionary'.
+- `tu`: O cabeçalho de 'tu' exibia 'sem tradução encontrada — ver Wiktionary'.
+- `aquele`: O cabeçalho de 'aquele' exibia 'sem tradução encontrada — ver Wiktionary'.
+
+## classes-fechadas
+
+- `pronoun`: Faltavam 'essa' e 'aquele', impedindo destaque ao consultar 'aquele'.
+- `pronoun`: Faltavam 'essas' e 'aqueles' na linha Demonstrativo.

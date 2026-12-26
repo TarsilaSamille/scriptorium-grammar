@@ -29,3 +29,7 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 ## verbos-modais
 
 - `können`: inf → [sg3 presente, pretérito 3sg, part. II]
+
+## glosas
+
+- `aufstehen`: O cabeçalho de aufstehen exibia '= ficar de pé' (herdado da raiz stehen) em vez de 'levantar-se; erguer-se'.

@@ -38,7 +38,7 @@
         ["Possessivo (1ª)", "meu, minha", "meus, minhas"],
         ["Possessivo (2ª)", "teu, tua", "teus, tuas"],
         ["Possessivo (3ª)", "seu, sua", "seus, suas"],
-        ["Demonstrativo", "este, esta, esse, aquela", "estes, estas, esses, aquelas"]
+        ["Demonstrativo", "este, esta, esse, essa, aquele, aquela", "estes, estas, esses, essas, aqueles, aquelas"]
       ]
     }
   ],

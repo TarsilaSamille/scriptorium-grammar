@@ -17,3 +17,7 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 ## formas-de-luz
 
 - ERR-74/ERR-76: forma verbal e casos oblíquos que geravam lemas inexistentes.
+
+## glosas-celulas
+
+- `*`: молюсь: 1ª pessoa singular de молиться estava com glosa de 3ª pessoa ('ora; suplica'); молятся: 3ª pessoa plural de молиться estava contaminada por Lc 20:47 ('oram com fingimento'); молитесь: 2ª pessoa plural do presente de молиться mostrava apenas imperativo ('orai')
