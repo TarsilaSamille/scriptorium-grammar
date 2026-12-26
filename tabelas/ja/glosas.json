@@ -95,5 +95,15 @@
   "ゼパニヤ": { "pt": "Sofonias", "en": "Zephaniah" },
   "ハガイ": { "pt": "Ageu", "en": "Haggai" },
   "ゼカリヤ": { "pt": "Zacarias", "en": "Zechariah" },
-  "マラキ": { "pt": "Malaquias", "en": "Malachi" }
+  "マラキ": { "pt": "Malaquias", "en": "Malachi" },
+  "書く": { "pt": "escrever", "en": "write" },
+  "読む": { "pt": "ler", "en": "read" },
+  "話す": { "pt": "falar", "en": "speak" },
+  "聞く": { "pt": "ouvir", "en": "hear" },
+  "見る": { "pt": "ver", "en": "see" },
+  "行く": { "pt": "ir", "en": "go" },
+  "来る": { "pt": "vir", "en": "come" },
+  "よい": { "pt": "bom", "en": "good" },
+  "良い": { "pt": "bom", "en": "good" },
+  "善い": { "pt": "bom; virtuoso", "en": "good; virtuous" }
 }

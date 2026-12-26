@@ -403,6 +403,17 @@ function analyzeKjv(word: string): EnglishAnalysis | null {
     const st = kjvM[1];
     // rideth: ride antes de rid (que daria riddeth).
     for (const c of IRREG[st + 'e'] ? [st + 'e', st] : [st, st + 'e']) {
+      // ERR-340: greatest/highest são superlativos do adjetivo, não verbo -est.
+      if (kjvM[2] === 'est' && ADJECTIVES.has(c) && !IRREG[c] && !BASE_VERBS.has(c)) {
+        return {
+          lemma: c,
+          kind: 'adjective',
+          stem: c,
+          conj: '—',
+          tables: adjectiveTables(c),
+          notes: [`${word}: superlativo de ${c} (the ${word}).`],
+        };
+      }
       if (IRREG[c] || BASE_VERBS.has(c) || ADJECTIVES.has(c)) {
         const [past, part] = IRREG[c] ?? [pastOf(c), pastOf(c)];
         return {
@@ -596,14 +607,17 @@ function adjectiveTables(word: string): MorphTable[] {
     comp = word + 'er';
     sup = word + 'est';
   }
+  // ERR-340: monossílabo (great, high, small) só tem -er/-est; *more great não existe.
+  const silabas = (low.match(/[aeiouy]+/g) ?? []).length - (/[^aeiou]e$/.test(low) ? 1 : 0);
+  const soSintetico = irr[low] || silabas <= 1;
   return [
     table(
       `Adjetivo — ${word}`,
       ['grau', 'forma'],
       [
         ['positivo', word],
-        ['comparativo', irr[low] ? comp : `${comp} / more ${word}`],
-        ['superlativo', irr[low] ? `the ${sup}` : `the ${sup} / the most ${word}`],
+        ['comparativo', soSintetico ? comp : `${comp} / more ${word}`],
+        ['superlativo', soSintetico ? `the ${sup}` : `the ${sup} / the most ${word}`],
       ],
       irr[low]
         ? 'Comparativo e superlativo irregulares: memorizar as formas.'

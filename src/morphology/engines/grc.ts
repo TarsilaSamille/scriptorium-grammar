@@ -953,7 +953,9 @@ function regularVerbTablesRaw(
       rows: [
         [
           'pres. ativo',
-          R(P + ct.imperAct[0]),
+          // ERR-367: o acento sai da forma NÃO contraída (ἀγάπαε → ἀγάπα,
+          // τίμαε → τίμα, ποίεε → ποίει), não da contraída (*ἄγαπα).
+          imperativoContrato(R(`${withoutAccent(stem)}ε`), P + ct.imperAct[0]),
           P + ct.imperAct[1],
           P + ct.imperAct[2],
           P + ct.imperAct[3],
@@ -1915,7 +1917,8 @@ function analyzeGreekWordImpl(
     return {
       lemma,
       kind: 'verb-irregular',
-      stem: lemma === 'εἰμί' ? 'ἐσ' : lemma,
+      // ERR-373: o tema dos verbos em -μι alterna (δο-/δω-), não é o lema inteiro.
+      stem: ({ εἰμί: 'ἐσ', δίδωμι: 'δο-/δω', τίθημι: 'θε-/θη', ἵστημι: 'στα-/στη', ἵημι: 'ἑ-/ἡ', δείκνυμι: 'δεικ', ἀπόλλυμι: 'ὀλ', φημί: 'φα-/φη', εἶμι: 'ἰ-/εἰ', οἶδα: 'εἰδ-/οἰδ' } as Record<string, string>)[lemma] ?? lemma,
       tables: irr.tables,
       notes: [...irr.notes, `Significado base: ${irr.label}.`],
     };
@@ -2106,3 +2109,11 @@ export function greekLemmaOfForm(form: string): string[] {
 }
 
 export const GREEK_KIND_LABEL: Record<GreekKind, string> = semProto(GREEK_KIND_LABEL_JSON) as unknown as Record<GreekKind, string>;
+
+/** Contrai o -ε final do imperativo não contraído com acento já posto. */
+function imperativoContrato(naoContraido: string, fallback: string): string {
+  const m = naoContraido.normalize('NFD').match(/^(.*?)([αεο])(\u0301|\u0342)?ε$/);
+  if (!m || m[3]) return recessive(fallback);
+  const fim = m[2] === 'α' ? 'α' : m[2] === 'ε' ? 'ει' : 'ου';
+  return `${m[1]}${fim}`.normalize('NFC');
+}

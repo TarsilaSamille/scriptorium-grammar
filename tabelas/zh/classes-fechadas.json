@@ -15,7 +15,7 @@
         ["1ª", "我 wǒ", "我們 wǒmen"],
         ["2ª", "你 nǐ", "你們 nǐmen"],
         ["2ª (polido)", "您 nín", "—"],
-        ["2ª (incl.)", "咱 zán", "咱們 zánmen"],
+        ["1ª (incl.)", "咱 zán", "咱們 zánmen"],
         ["3ª", "他 tā / 她 tā / 它 tā", "他們 tāmen / 她們 / 它們"],
         ["Reflexivo", "自己 zìjǐ", "—"],
         ["Indefinido (outro)", "別人 biéren / 凡事 fánshì", "大家 dàjiā"]
@@ -34,7 +34,7 @@
         ["Interrogativo (modo)", "怎麼 / 怎樣 zěnme", "怎麼 / 怎樣 zěnme"],
         ["Interrogativo (quantidade)", "幾 jǐ / 多少 duōshao", "幾 jǐ / 多少 duōshao"]
       ],
-      "note": "O Mandarin não inverte a ordem para perguntar: 疑問代詞 fica no mesmo lugar do termo que substitui, e a interrogação é marcada por 嗎, 呢 ou pelo tom."
+      "note": "O mandarim não inverte a ordem para perguntar: 疑問代詞 fica no mesmo lugar do termo que substitui, e a interrogação é marcada por 嗎, 呢 ou pelo tom."
     }
   ],
   "preposition": [
@@ -42,7 +42,7 @@
       "caption": "介詞 (preposições)",
       "head": ["Preposição", "Uso", "Exemplo"],
       "rows": [
-        ["在 zài", "em, no lugar de", "在耶路撒冷 em Jerusalém"],
+        ["在 zài", "em, no/na (localização)", "在耶路撒冷 em Jerusalém"],
         ["從 cóng", "de, a partir de", "從…到… de…até"],
         ["到 dào", "até, para", "到城門 até o portão"],
         ["對 duì", "para, em relação a", "對神 para com Deus"],
@@ -54,7 +54,7 @@
         ["依 yī / 據 jù", "conforme, segundo", "據聖經 segundo a Escritura"],
         ["比 bǐ", "que (comparação)", "比…更大 maior que"],
         ["除 chú", "exceto, além de", "除了耶穌 além de Jesus"],
-        ["朝 cháo", "em direção a (pessoa)", "朝他 toque — em direção a ele"],
+        ["朝 cháo", "em direção a (pessoa)", "朝他走 — caminhar em direção a ele"],
         ["為 wèi", "por, em prol de", "為他捨己 — por ele"],
         ["關於 guānyú / 對於 duìyú", "acerca de, a respeito de", "關於律法 acerca da lei"]
       ],
@@ -89,7 +89,7 @@
         ["況且 kuàngqiě", "aliás, e ainda mais", "—"],
         ["甚至 shènzhì", "até mesmo", "—"]
       ],
-      "note": "As conjunções do Mandarin são quase todas DOIS itens: porque…portanto, embora…mas, se…então. A segunda metade (而且, 但是, 所以, 就) às vezes fica de fora, e é a omissão que dá a leveza da escrita."
+      "note": "As conjunções do mandarim são quase todas DOIS itens: porque…portanto, embora…mas, se…então. A segunda metade (而且, 但是, 所以, 就) às vezes fica de fora, e é a omissão que dá a leveza da escrita."
     },
     {
       "caption": "當 dāng: verbo ou conjunção?",
@@ -140,7 +140,7 @@
         ["地 de", "adverbial (marca o advérbio)", "慢慢地走 devagar"],
         ["得 de", "complemento (grau, resultado, direção)", "跑得快 corre rápido"],
         ["了 le", "aspecto: situação concluída / mudança", "吃了 comeu"],
-        ["著 zhe", "aspecto durativo / progressivo", "看著…看著 de longe em longe — enquanto se olha"],
+        ["著 zhe", "aspecto durativo / progressivo", "看著…看著 olhando continuamente — enquanto olhava"],
         ["過 guò", "aspecto: experiência anterior", "去過 já esteve"]
       ],
       "note": "O verbo mandarim não flexiona: o ASPECTO é inteiro feito de partícula. 著, 過 e 得 não são preposições nem advérbios — não têm forma própria."
@@ -149,19 +149,19 @@
       "caption": "語氣助詞 (partículas de atitude)",
       "head": ["Partícula", "Atitude", "Exemplo"],
       "rows": [
-        ["嗎 ma", "pergunta neutral", "你來嗎? você vem?"],
+        ["嗎 ma", "pergunta de sim ou não", "你來嗎? você vem?"],
         ["呢 ne", "pergunta retórica, antecipação", "你呢? e você?"],
         ["吧 ba", "sugestão, possibilidade, suposição", "走吧! vamos!"],
         ["啊 a", "emoção, ênfase na fala", "真好啊! que bom!"],
         ["嘛 ma", "certeza do que se sabe", "他是老師嘛 — ele é professor, claro"]
       ],
-      "note": "A pergunta do Mandarin não inverte nada: mantém a ordem da afirmação e acrescenta a partícula no fim (é a lição 21)."
+      "note": "A pergunta do mandarim não inverte nada: mantém a ordem da afirmação e acrescenta a partícula no fim (é a lição 21)."
     },
     {
       "caption": "其他助詞 (outras partículas)",
       "head": ["Partícula", "Função", "Exemplo"],
       "rows": [
-        ["們 men", "plural (só em pronomes)", "我們 nós"],
+        ["們 men", "plural de pronomes e de substantivos de pessoa", "我們 nós; 門徒們 os discípulos"],
         ["所 suǒ", "nominalizador", "所見 o que se vê"],
         ["之 zhī", "posse literária, objeto (clássico)", "神之國 o reino de Deus"],
         ["把 bǎ", "marcador: objeto vai para antes do verbo", "把書放下 — larga o livro"],

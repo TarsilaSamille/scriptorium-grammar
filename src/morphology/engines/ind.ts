@@ -548,6 +548,29 @@ export function analyzeIndonesianWord(
       notes: [`Demonstrativo: ${word === 'itu' ? 'isso / aquele / aquilo' : 'isto / este / esta'}.`],
     };
   }
+  // ERR-419: reduplicação verbal com afixo (berkata-kata, mengata-ngatai,
+  // berkata-katalah): o lema é o verbo da 1ª metade; a repetição dá ideia de
+  // ação continuada ou recíproca. A partícula -lah/-kah/-pun sai antes.
+  const semPart = word.replace(/(lah|kah|pun|tah)$/, '');
+  const redupV = semPart.match(/^([a-z]{4,})-([a-z]{3,})$/);
+  if (redupV && redupV[1] !== redupV[2]) {
+    const [, esq, dir] = redupV;
+    const nucleo = dir.replace(/(kan|i)$/, '');
+    const raizDir = [nucleo, nucleo.replace(/^ng/, 'k'), nucleo.replace(/^ny/, 's'), nucleo.replace(/^m/, 'p'), nucleo.replace(/^n/, 't')];
+    if (raizDir.some((r) => r.length >= 3 && esq.endsWith(r))) {
+      const base = analyzeIndonesianWord(esq, opts);
+      if (base && base.kind !== 'unknown') {
+        const part = word.slice(semPart.length);
+        return {
+          ...base,
+          notes: [
+            `Reduplicação: ${semPart} = ${esq} + ${dir} (ação repetida, continuada ou recíproca)${part ? `; -${part} é partícula de ênfase` : ''}.`,
+            ...base.notes,
+          ],
+        };
+      }
+    }
+  }
   // ERR-165: reduplicação nominal X-Xan (ex.: tumbuh-tumbuhan = plantas / vegetação).
   const redupAn = word.match(/^([a-z]+)-\1an$/);
   if (redupAn) {

@@ -23,5 +23,7 @@
   "白い": { "romaji": "shiroi", "gloss": "branco", "neg": "não é branco", "adv": "brancamente" },
   "黒い": { "romaji": "kuroi", "gloss": "preto; escuro", "neg": "não é preto", "adv": "escuramente" },
   "明るい": { "romaji": "akarui", "gloss": "claro; luminoso", "neg": "não é claro", "adv": "claramente" },
-  "暗い": { "romaji": "kurai", "gloss": "escuro; sombrio", "neg": "não é escuro", "adv": "escuramente" }
+  "暗い": { "romaji": "kurai", "gloss": "escuro; sombrio", "neg": "não é escuro", "adv": "escuramente" },
+  "よい": { "romaji": "yoi", "gloss": "bom; correto", "neg": "não é bom; não é correto", "adv": "bem; de forma correta" },
+  "善い": { "romaji": "yoi", "gloss": "bom; virtuoso", "neg": "não é bom; não é virtuoso", "adv": "bem; virtuosamente" }
 }

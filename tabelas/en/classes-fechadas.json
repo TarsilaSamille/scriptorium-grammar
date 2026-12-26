@@ -35,8 +35,8 @@
   ],
   "preposition": [
     {
-      "caption": "Common English prepositions",
-      "head": ["Preposition", "Meaning"],
+      "caption": "Preposições comuns do inglês",
+      "head": ["Preposição", "Exemplo"],
       "rows": [
         ["of / in / on / at", "of God / in a room / on the table / at the door"],
         ["to / unto / from", "to God / unto you / from God"],

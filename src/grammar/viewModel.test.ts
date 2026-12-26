@@ -102,7 +102,7 @@ describe('buildGrammarViewModel', () => {
     });
     expect(vm.activeClass).toBe('adjective');
     expect(vm.kindLabel).toBe('Adjetivo');
-    expect(vm.rawTables.flatMap((t) => t.rows.flat())).toContain('poorer / more poor');
+    expect(vm.rawTables.flatMap((t) => t.rows.flat())).toContain('poorer');
     expect(vm.notes.some((n) => /Sem classificação segura/i.test(n))).toBe(false);
   });
 

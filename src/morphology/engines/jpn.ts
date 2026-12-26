@@ -312,9 +312,14 @@ const SURU_TABLES = (display: string): MorphTable[] => {
         ['te-form', `${prefix}して`, r('shite'), `${gloss} (te-form)`],
         ['negativo', `${prefix}しない`, r('shinai'), negarGlosa(gloss)],
         ['polido', `${prefix}します`, r('shimasu'), `${gloss} (polido)`],
-        ['potencial', `${prefix}せる`, r('seru'), `poder ${gloss}`],
+        // ERR-364: composto de dois kanji faz o potencial com できる (創造できる).
+        Array.from(prefix).length >= 2
+          ? ['potencial', `${prefix}できる`, r('dekiru'), `poder ${gloss}`]
+          : ['potencial', `${prefix}せる`, r('seru'), `poder ${gloss}`],
       ],
-      `Composto de する: ${prefix} + する. A conjugação segue o する final (${prefix}した, ${prefix}して, ${prefix}しない). できる é só o auxiliar する, não o potencial do composto.`,
+      Array.from(prefix).length >= 2
+        ? `Composto de する: ${prefix} + する. A conjugação segue o する final (${prefix}した, ${prefix}して, ${prefix}しない). O potencial de composto de dois kanji é com できる: ${prefix}できる.`
+        : `Composto de する: ${prefix} + する. A conjugação segue o する final (${prefix}した, ${prefix}して, ${prefix}しない). Com um kanji, o potencial é ${prefix}せる; できる é só o auxiliar する, não o potencial do composto.`,
       SEC_VERB,
     ),
     suruOutras(display),
