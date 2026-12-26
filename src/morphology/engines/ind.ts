@@ -142,7 +142,7 @@ function verbTables(root: string): MorphTable[] {
     { afixos: ['ke-...-an'], row: ['abstrato (ke-…-an)', `ke${R}an`] },
   ];
   const rows: string[][] = rawRows
-    .filter(({ afixos }) => !afixos.some((a) => afixoBloqueadoId(R, a)))
+    .filter(({ afixos, row }) => !afixos.some((a) => afixoBloqueadoId(R, a)) && !afixoBloqueadoId(R, row[1]))
     .map(({ row }) => row);
   const existingForms = new Set(rows.map((r) => r[1]));
   for (const deriv of derivacoesIncluidasId(R)) {
