@@ -1,3 +1,16 @@
 {
-  "שמע": { "imperativo": { "שִׁמְעִי": { "pt": "ouve (f.)", "en": "hear (f.sg.)" } } }
+  "שמע": { "imperativo": { "שִׁמְעִי": { "pt": "ouve (f.)", "en": "hear (f.sg.)" } } },
+  "*": {
+    "*": {
+      "הִמְלִיךְ": { "pt": "fez reinar; coroou" },
+      "וַיַּמְלֵךְ": { "pt": "e fez reinar" },
+      "וַיַּמְלִיכוּ": { "pt": "e fizeram reinar" },
+      "נִשְׁמַר": { "pt": "guardou-se; foi guardado" },
+      "תִּשָּׁמֵר": { "pt": "te guardarás; serás guardado" },
+      "אֱלֹהַי": { "pt": "meu Deus" },
+      "אֱלֹהֶיהָ": { "pt": "seu Deus (dela)" },
+      "אֱלֹהֵיהֶם": { "pt": "seu Deus (deles)" },
+      "אֱלֹהֵיהֶן": { "pt": "seu Deus (delas)" }
+    }
+  }
 }

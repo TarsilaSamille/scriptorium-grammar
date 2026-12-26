@@ -24,6 +24,7 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 ## raizes
 
 - `יספ`: Raízes que dão sentido a nomes próprios (cartão do nome linka para elas). Chaves em forma MEDIAL (פ/מ/נ, sem finais ף/ם/ן), pois a busca normaliza.
+- `דבר`: Cabeçalho do verbo דבר exibia '= palavra' (glosa do substantivo דָּבָר) em vez de '= falar'.
 
 ## substantivos
 
@@ -44,3 +45,7 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 - ERR-126/GRAM-76/ERR-134 (QA): nome divino, pronome e formas com sufixo/wayyiqtol.
 - Conjunção aramaica.
 - ERR-151: demonstrativos aramaicos (Daniel, Esdras), não pronome pessoal.
+
+## glosas-celulas
+
+- `*`: הִמְלִיךְ: Hif'il 3ª ms de מלך (3× no corpus) estava sem glosa PT.; וַיַּמְלֵךְ: Vav-consecutivo Hif'il de מלך (5× no corpus) estava sem glosa PT.; וַיַּמְלִיכוּ: Vav-consecutivo Hif'il 3ª pl de מלך (11× no corpus) estava sem glosa PT.; נִשְׁמַר: Nif'al qatal 3ª ms de שמר (1× no corpus) estava sem glosa PT.; תִּשָּׁמֵר: Nif'al yiqtol 2ª ms de שמר exibia glosa ativa 'guardarás' em vez de reflexiva/passiva.; אֱלֹהַי: Sufixo 1ª sg de אֱלֹהִים (53× no corpus) estava sem glosa PT.; אֱלֹהֶיהָ: Sufixo 3ª fs de אֱלֹהִים (5× no corpus) estava sem glosa PT.; אֱלֹהֵיהֶם: Sufixo 3ª mpl de אֱלֹהִים (63× no corpus) estava sem glosa PT.; אֱלֹהֵיהֶן: Sufixo 3ª fpl de אֱלֹהִים (2× no corpus) estava sem glosa PT.
