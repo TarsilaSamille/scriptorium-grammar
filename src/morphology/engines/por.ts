@@ -918,6 +918,14 @@ function analyzePtClitic(word: string): PortugueseAnalysis | null {
       return { ...a, notes: [note, ...a.notes] };
     }
   }
+  // ERR-476: infinitivo pronominal (entregar-se, arrepender-se): a cabeça já é
+  // o infinitivo; não pode cair no substantivo com plural "entregar-ses".
+  if (parts.length === 2 && PT_CLIT.has(parts[1]) && /(ar|er|ir|or|ôr)$/.test(parts[0]) && parts[0].length >= 4) {
+    const a = analyzePortugueseWord(parts[0]);
+    if (a && (a.kind === 'verb' || a.kind === 'verb-irregular')) {
+      return { ...a, notes: [`Pronominal: ${word} = ${a.lemma} + pronome (${parts[1]}).`, ...a.notes] };
+    }
+  }
   return null;
 }
 

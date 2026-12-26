@@ -156,6 +156,8 @@ function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec)
     pres[0] = spec.subjPres[0].replace(/a$/, 'o');
   }
   if (display === 'saber') pres[0] = 'sé';
+  // ERR-344: oír/reír/freír acentuam o hiato na 1ª pl (oímos, reímos).
+  if (/^(oír|reír|freír|sonreír|desoír)$/.test(display)) pres[3] = pres[3].replace(/imos$/, 'ímos');
   if (display === 'dar') pres[0] = 'doy';
   const pretEnd =
     conj === 'ar'
@@ -282,7 +284,7 @@ function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec)
         ['futuro', ...fut],
         ['condicional', ...cond],
       ],
-      futStem === display
+      futStem === display || futStem === display.normalize('NFD').replace(/\u0301/g, '').normalize('NFC')
         ? `Futuro e condicional usam o tema do infinitivo (${futStem}-).`
         : `Futuro e condicional usam radical irregular (${futStem}-).`,
       SEC_IND,
@@ -496,6 +498,24 @@ const ES_IRREG_SURFACE: Record<string, string> = semProto(ES_IRREG_SURFACE_JSON)
 
 export function analyzeSpanishWord(input: string, opts?: MorphAnalyzeOptions): SpanishAnalysis | null {
   const _esClean = (input || '').trim().toLowerCase();
+  // ERR-479: imperativo irregular curto + enclítico (dime = di + me, hazlo =
+  // haz + lo, dímelo = di + me + lo): a nota guia o destaque da célula "di".
+  const _semAcento = _esClean.normalize('NFD').replace(/[\u0301]/g, '').normalize('NFC');
+  const _imp = (!opts?.posHint || opts.posHint === 'verb')
+    ? _semAcento.match(/^(di|haz|pon|sal|ten|ven|ve|se|oye|da)(me|te|se|nos|os|lo|la|le|los|las|les)(lo|la|le|los|las|les)?$/)
+    : null;
+  // Homógrafos de palavras comuns (Dios, vela, sala) e "se" sem acento ficam de fora.
+  if (_imp && (/^(dios|vela|velo|velas|velos|sala|salas|sale|sales|salle|dale?s?|venos|tenle)$/.test(_semAcento) && !/^(dale|dales)$/.test(_semAcento) || (_imp[1] === 'se' && !_esClean.startsWith('sé')))) _imp.length = 0;
+  if (_imp && _imp.length) {
+    const IMP: Record<string, string> = { di: 'decir', haz: 'hacer', pon: 'poner', sal: 'salir', ten: 'tener', ven: 'venir', ve: 'ir', se: 'ser', oye: 'oír', da: 'dar' };
+    const lema = IMP[_imp![1]];
+    const base = analyzeSpanishWordImpl(lema, { ...opts, posHint: 'verb' }, false);
+    if (base) {
+      const forma = _imp![1] === 'se' ? 'sé' : _imp![1];
+      const cliticos = [_imp![2], _imp![3]].filter(Boolean).join(' + ');
+      return { ...base, notes: [`Enclítico: ${_esClean} = ${forma} (imperativo de ${lema}) + ${cliticos}.`, ...base.notes] };
+    }
+  }
   if ((!opts?.posHint || opts.posHint === 'verb') && ES_IRREG_SURFACE[_esClean]) {
     const _base = analyzeSpanishWord(ES_IRREG_SURFACE[_esClean], opts);
     if (_base) return { ..._base, notes: [`Forma flexionada de ${ES_IRREG_SURFACE[_esClean]}.`, ..._base.notes] };

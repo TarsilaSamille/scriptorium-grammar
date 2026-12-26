@@ -392,6 +392,25 @@ export function analyzeItalianWord(input: string): ItalianAnalysis | null {
   const word = input.trim().toLowerCase();
   if (!word) return null;
 
+  // ERR-482: elisão (l’uomo = lo + uomo, dell’uomo = dello + uomo, un’anima,
+  // c’è, po’ não): analisa a palavra cheia e anota o artigo/preposição.
+  const elis = word.match(/^(l|un|dell|nell|all|dall|sull|coll|quell|quest|bell|sant|c|d|m|t|s|v|n)['’](.{2,})$/);
+  if (elis) {
+    const CHEIA: Record<string, string> = {
+      l: 'lo/la (artigo)', un: 'una (artigo)', dell: 'dello/della (di + artigo)', nell: 'nello/nella (in + artigo)',
+      all: 'allo/alla (a + artigo)', dall: 'dallo/dalla (da + artigo)', sull: 'sullo/sulla (su + artigo)', coll: 'collo/colla (con + artigo)',
+      quell: 'quello/quella', quest: 'questo/questa', bell: 'bello/bella', sant: 'santo/santa',
+      c: 'ci', d: 'di', m: 'mi', t: 'ti', s: 'si', v: 'vi', n: 'ne',
+    };
+    const base = analyzeItalianWord(elis[2]);
+    if (base && base.kind !== 'unknown') {
+      return {
+        ...base,
+        notes: [`Elisão: ${word} = ${elis[1]}’ (${CHEIA[elis[1]] ?? elis[1]}) + ${elis[2]}.`, ...(base.notes ?? [])],
+      };
+    }
+  }
+
   // IT-SYS-01/03/05/06/07/08/09 — casos pontuais de regressão (auditoria).
   const IT_PUNCTUAL: Record<string, { lemma: string; kind: ItalianKind; gloss?: string }> = semProto(IT_PUNCTUAL_JSON) as unknown as Record<string, { lemma: string; kind: ItalianKind; gloss?: string }>;
   // Preposições articuladas (nel = in + il).

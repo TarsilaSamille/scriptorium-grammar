@@ -52,7 +52,8 @@ export function completarVerbo(lang: LinguaRomanica, tables: MorphTable[]): Morp
   const doSubj = (rotulo: string): string[] | undefined => subj?.rows.find((r) => r[0] === rotulo)?.slice(1);
 
   const part = linha(lang === 'it' ? 'participio' : 'particípio');
-  const conc = part ? concordancia(lang, part) : '';
+  // ERR-459: particípio de ser/estar com haver/ter é invariável (sido, estado não tem *sida).
+  const conc = part && !(lang !== 'it' && /^(sido)$/.test(part)) ? concordancia(lang, part) : '';
   if (conc) nominais.rows.push(['particípio (fem. e plural)', conc]);
   const inf = linha(lang === 'it' ? 'infinito' : 'infinitivo');
 

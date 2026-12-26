@@ -1,1 +1,20 @@
-{}
+{
+  "venir": {
+    "*": {
+      "venir": { "pt": "vir", "en": "to come" },
+      "vengan": { "pt": "venham", "en": "they may come" },
+      "ven": { "pt": "vem (tu)", "en": "come!" }
+    }
+  },
+  "tener": {
+    "*": {
+      "ten": { "pt": "tem (tu)", "en": "have!" },
+      "tuvo": { "pt": "teve", "en": "had" },
+      "tenían": { "pt": "tinham", "en": "they had" },
+      "tengas": { "pt": "tenhas", "en": "you may have" }
+    }
+  },
+  "saber": { "*": { "sabía": { "pt": "sabia", "en": "knew" }, "sepan": { "pt": "saibam", "en": "they may know" } } },
+  "hacer": { "*": { "hagas": { "pt": "faças", "en": "you may do" } } },
+  "oír": { "*": { "oiga": { "pt": "ouça", "en": "may hear" }, "oímos": { "pt": "ouvimos", "en": "we hear" } } }
+}

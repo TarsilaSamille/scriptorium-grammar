@@ -1219,7 +1219,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
   if (low.length > 4 && low.endsWith('que') && !/^(quisque|quidque|utrumque|quandoque|utique|denique|itaque|undique|quoque|neque|atque|absque|usque|namque|plerumque|ubique|uterque)$/.test(low)) {
     const base = low.slice(0, -3);
     const got = analyzeLatinWord(base, genOverride);
-    if (got && got.tables.length && /verb/.test(got.kind)) {
+    if (got && got.tables.length && got.kind !== 'unknown') {
       return {
         ...got,
         notes: [`Enclítico: -que (“e”) separado de ${base}.`, ...got.notes],

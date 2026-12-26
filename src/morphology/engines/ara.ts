@@ -111,6 +111,55 @@ function detectWeakType(letters: string): WeakType {
   return 'sound';
 }
 
+/** Vogal média do passado e do presente da I forma, por raiz (عَلِمَ يَعْلَمُ). */
+const VOGAIS_FORMA_I: Record<string, [string, string]> = {
+  'علم': ['ِ', 'َ'],
+  'سمع': ['ِ', 'َ'],
+  'عمل': ['ِ', 'َ'],
+  'شرب': ['ِ', 'َ'],
+  'فرح': ['ِ', 'َ'],
+  'رحم': ['ِ', 'َ'],
+  'حمد': ['ِ', 'َ'],
+  'ركب': ['ِ', 'َ'],
+  'لبس': ['ِ', 'َ'],
+  'فهم': ['ِ', 'َ'],
+  'حزن': ['ِ', 'َ'],
+  'شهد': ['ِ', 'َ'],
+  'حفظ': ['ِ', 'َ'],
+  'فتح': ['َ', 'َ'],
+  'جعل': ['َ', 'َ'],
+  'منع': ['َ', 'َ'],
+  'خلق': ['َ', 'ُ'],
+  'كتب': ['َ', 'ُ'],
+  'نصر': ['َ', 'ُ'],
+  'حكم': ['َ', 'ُ'],
+  'دخل': ['َ', 'ُ'],
+  'خرج': ['َ', 'ُ'],
+  'قتل': ['َ', 'ُ'],
+  'عبد': ['َ', 'ُ'],
+  'ذكر': ['َ', 'ُ'],
+  'شكر': ['َ', 'ُ'],
+  'سجد': ['َ', 'ُ'],
+  'كفر': ['َ', 'ُ'],
+  'صدق': ['َ', 'ُ'],
+  'غفر': ['َ', 'ِ'],
+  'ضرب': ['َ', 'ِ'],
+  'جلس': ['َ', 'ِ'],
+  'عرف': ['َ', 'ِ'],
+  'رجع': ['َ', 'ِ'],
+  'نزل': ['َ', 'ِ'],
+  'صبر': ['َ', 'ِ'],
+  'كذب': ['َ', 'ِ'],
+  'قدر': ['َ', 'ِ'],
+  'ملك': ['َ', 'ِ'],
+  'ظلم': ['َ', 'ِ'],
+  'حمل': ['َ', 'ِ'],
+  'كبر': ['ُ', 'ُ'],
+  'قرب': ['ُ', 'ُ'],
+  'حسن': ['ُ', 'ُ'],
+  'بعد': ['ُ', 'ُ'],
+};
+
 function verbTables(
   display: string,
   r1: string,
@@ -147,9 +196,14 @@ function verbTables(
       }));
     }
     case 'lafeef': // dois fracos
-    default:
-      // Verbo regular (são)
-      return verbTablesSound(display, r1, r2, r3, weak);
+    default: {
+      // Verbo regular (são). ERR-299/375: a classe vocálica da I forma é do
+      // verbo (عَلِمَ يَعْلَمُ, ضَرَبَ يَضْرِبُ, كَتَبَ يَكْتُبُ), não sempre a/u.
+      const vogais = VOGAIS_FORMA_I[`${r1}${r2}${r3}`];
+      return vogais
+        ? verbTablesSound(display, r1, r2, r3, weak, [vogais[0], vogais[1]])
+        : verbTablesSound(display, r1, r2, r3, weak);
+    }
   }
 }
 
@@ -1462,6 +1516,18 @@ export function analyzeArabicWord(
 ): ArabicAnalysis | null {
   const word = input.trim();
   if (!word || !/[ء-غف-ي]/.test(word)) return null;
+  // ERR-375/407: com vogais, فَعِل (مَلِك) e فِعْل/فُعْل/فَعْل (عِلْم, حُكْم,
+  // قَلْب) não são verbo: o passado da I forma nunca tem sukun na 2ª radical
+  // e فَعِلَ termina em fatha. Sem isso, a tela abria o verbo da raiz.
+  if (!opts?.posHint) {
+    const L = '[\u0621-\u063A\u0641-\u064A]';
+    const fim = '[\u064B\u064C\u064D\u064F\u0650]?';
+    const nominal = new RegExp(`^${L}\u064E${L}\u0650${L}${fim}$|^${L}[\u064E\u064F\u0650]${L}\u0652${L}${fim}$`);
+    if (nominal.test(word.normalize('NFC'))) {
+      const n = analyzeArabicWord(word, { ...opts, posHint: 'noun' });
+      if (n && n.kind !== 'verb') return n;
+    }
+  }
   // Exceção nominal: ' Allah' (com al- prefix) deve ser classificado como nome,
   // não verbo, antes das heurísticas verbais subsequentes.
   const normalized = word.replace(/^ال/, '');
@@ -2291,7 +2357,14 @@ export function analyzeArabicWord(
       tables: verbTables(display, r[0], r[1] || r[0], r[2] || r[1] || r[0], weak, wt),
       notes: weak
         ? ['Raiz fraca/geminada: formas reais alternam (قال/يقول، مدّ/يمدّ) — acima o esquema são.']
-        : ['Verbo I forma, raiz sã (فَعَلَ / يَفْعُلُ).'],
+        : [
+            (() => {
+              const v = VOGAIS_FORMA_I[`${r[0]}${r[1] ?? ''}${r[2] ?? ''}`];
+              const p = v?.[0] === '\u0650' ? 'فَعِلَ' : v?.[0] === '\u064F' ? 'فَعُلَ' : 'فَعَلَ';
+              const i = !v || v[1] === '\u064F' ? 'يَفْعُلُ' : v[1] === '\u0650' ? 'يَفْعِلُ' : 'يَفْعَلُ';
+              return `Verbo I forma, raiz sã (${p} / ${i}).`;
+            })(),
+          ],
     };
   }
   const n = nounTables(word, letters);
