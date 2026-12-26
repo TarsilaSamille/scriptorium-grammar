@@ -16,14 +16,22 @@
         ["2ª masc.", "أَنْتَ", "ـكَ"],
         ["2ª fem.", "أَنْتِ", "ـكِ"],
         ["3ª masc.", "هُوَ", "ـهُ"],
-        ["3ª fem.", "هِيَ", "ـهَا"]
+        ["3ª fem.", "هِيَ", "ـهَا"],
+        ["1ª pl.", "نَحْنُ", "ـنَا"],
+        ["2ª masc. pl.", "أَنْتُمْ", "ـكُمْ"],
+        ["3ª masc. pl.", "هُمْ", "ـهُمْ"]
       ],
       "note": "O possessivo é sufixo: كتابي (meu livro) = كتاب + ي."
     },
     {
       "caption": "أسماء الإشارة (demonstrativos)",
       "head": ["Tipo", "Masculino", "Feminino"],
-      "rows": [["Perto (este, esta)", "هَذَا", "هَذِهِ"], ["Longe (aquele, aquela)", "ذَلِكَ", "تِلْكَ"]]
+      "rows": [
+        ["Perto (este, esta)", "هَذَا", "هَذِهِ"],
+        ["Longe (aquele, aquela)", "ذَلِكَ", "تِلْكَ"],
+        ["Plural perto (estes, estas)", "هَؤُلَاءِ", "هَؤُلَاءِ"],
+        ["Plural longe (aqueles, aquelas)", "أُولَئِكَ", "أُولَئِكَ"]
+      ]
     }
   ],
   "preposition": [
@@ -31,7 +39,7 @@
       "caption": "حروف الجر (preposições)",
       "head": ["Preposição", "Significado"],
       "rows": [
-        ["مِن", "de, a partir de"],
+        ["مِنْ", "de, a partir de"],
         ["إِلَى", "a, até"],
         ["فِي", "em, dentro de"],
         ["عَلَى", "sobre, em cima de"],
@@ -40,6 +48,20 @@
         ["عَنْ", "sobre, acerca de"],
         ["حَتَّى", "até, até que"]
       ]
+    },
+    {
+      "caption": "فِي com sufixos (em mim, em ti…)",
+      "head": ["Pessoa", "Forma", "Significado"],
+      "rows": [
+        ["1ª sing.", "فِيَّ", "em mim"],
+        ["2ª masc. sing.", "فِيكَ", "em ti"],
+        ["3ª masc. sing.", "فِيهِ", "nele"],
+        ["3ª fem. sing.", "فِيهَا", "nela"],
+        ["1ª pl.", "فِينَا", "em nós"],
+        ["2ª masc. pl.", "فِيكُمْ", "em vós"],
+        ["3ª masc. pl.", "فِيهِمْ", "neles"]
+      ],
+      "note": "Com sufixo, a preposição se escreve junto: فِي + ـهِ = فِيهِ. Depois de ي, o sufixo da 3ª pessoa toma i (ـهِ, ـهِمْ)."
     }
   ],
   "conjunction": [
