@@ -181402,14 +181402,71 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "word",
-    "kindLabel": "Palavra (por bloco)",
+    "kindId": "noun",
+    "kindLabel": "Substantivo",
     "lemma": "땅",
     "notes": [
       "Leitura: ttang.",
       "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
     ],
     "tables": [
+      {
+        "caption": "Partículas — 땅",
+        "head": [
+          "papel",
+          "forma",
+          "sentido",
+        ],
+        "note": "O substantivo não muda: a partícula se cola nele. Depois de consoante final usa-se 이, 은, 을, 과, 으로; depois de vogal, 가, 는, 를, 와, 로.",
+        "rows": [
+          [
+            "sujeito",
+            "땅이",
+            "quem faz (이/가)",
+          ],
+          [
+            "tópico",
+            "땅은",
+            "quanto a… (은/는)",
+          ],
+          [
+            "objeto",
+            "땅을",
+            "o que recebe a ação (을/를)",
+          ],
+          [
+            "posse",
+            "땅의",
+            "de… (의)",
+          ],
+          [
+            "lugar / alvo",
+            "땅에",
+            "em, a (에)",
+          ],
+          [
+            "pessoa alvo",
+            "땅에게",
+            "para alguém (에게)",
+          ],
+          [
+            "meio",
+            "땅으로",
+            "por meio de (으로/로)",
+          ],
+          [
+            "companhia",
+            "땅과",
+            "e, com (와/과)",
+          ],
+          [
+            "também",
+            "땅도",
+            "também (도)",
+          ],
+        ],
+        "section": "Partículas",
+      },
       {
         "caption": "Blocos — 땅",
         "head": [
@@ -182562,14 +182619,71 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "word",
-    "kindLabel": "Palavra (por bloco)",
+    "kindId": "noun",
+    "kindLabel": "Substantivo",
     "lemma": "빛",
     "notes": [
       "Leitura: bit.",
       "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
     ],
     "tables": [
+      {
+        "caption": "Partículas — 빛",
+        "head": [
+          "papel",
+          "forma",
+          "sentido",
+        ],
+        "note": "O substantivo não muda: a partícula se cola nele. Depois de consoante final usa-se 이, 은, 을, 과, 으로; depois de vogal, 가, 는, 를, 와, 로.",
+        "rows": [
+          [
+            "sujeito",
+            "빛이",
+            "quem faz (이/가)",
+          ],
+          [
+            "tópico",
+            "빛은",
+            "quanto a… (은/는)",
+          ],
+          [
+            "objeto",
+            "빛을",
+            "o que recebe a ação (을/를)",
+          ],
+          [
+            "posse",
+            "빛의",
+            "de… (의)",
+          ],
+          [
+            "lugar / alvo",
+            "빛에",
+            "em, a (에)",
+          ],
+          [
+            "pessoa alvo",
+            "빛에게",
+            "para alguém (에게)",
+          ],
+          [
+            "meio",
+            "빛으로",
+            "por meio de (으로/로)",
+          ],
+          [
+            "companhia",
+            "빛과",
+            "e, com (와/과)",
+          ],
+          [
+            "também",
+            "빛도",
+            "também (도)",
+          ],
+        ],
+        "section": "Partículas",
+      },
       {
         "caption": "Blocos — 빛",
         "head": [

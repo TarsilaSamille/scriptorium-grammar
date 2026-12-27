@@ -366,7 +366,7 @@ function copulaHonorifica(word: string): KoreanAnalysis | null {
   return null;
 }
 
-export function analyzeKoreanWord(input: string, opts?: { posHint?: string | null }): KoreanAnalysis | null {
+function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }): KoreanAnalysis | null {
   const word = (input || '').trim();
   if (!word) return null;
   const blocos = Array.from(word).filter((ch) => !isPunct(ch));
@@ -917,4 +917,62 @@ export function analyzeKoreanWord(input: string, opts?: { posHint?: string | nul
       'Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.',
     ],
   };
+}
+
+/** Tem consoante final (batchim) a última sílaba? */
+function temBatchim(w: string): boolean {
+  const c = w.charCodeAt(w.length - 1) - 0xac00;
+  return c >= 0 && c < 11172 && c % 28 !== 0;
+}
+function batchimRieul(w: string): boolean {
+  const c = w.charCodeAt(w.length - 1) - 0xac00;
+  return c >= 0 && c < 11172 && c % 28 === 8;
+}
+
+/**
+ * ERR-379: substantivo sozinho (말씀, 하나님) ganha a tabela de partículas, para
+ * a busca achar 말씀이/말씀을/말씀의 no texto.
+ */
+export function tabelaParticulasCoreanas(nome: string): MorphTable {
+  const b = temBatchim(nome);
+  const ro = b && !batchimRieul(nome) ? '으로' : '로';
+  const rows: string[][] = [
+    ['sujeito', nome + (b ? '이' : '가'), 'quem faz (이/가)'],
+    ['tópico', nome + (b ? '은' : '는'), 'quanto a… (은/는)'],
+    ['objeto', nome + (b ? '을' : '를'), 'o que recebe a ação (을/를)'],
+    ['posse', `${nome}의`, 'de… (의)'],
+    ['lugar / alvo', `${nome}에`, 'em, a (에)'],
+    ['pessoa alvo', `${nome}에게`, 'para alguém (에게)'],
+    ['meio', nome + ro, 'por meio de (으로/로)'],
+    ['companhia', nome + (b ? '과' : '와'), 'e, com (와/과)'],
+    ['também', `${nome}도`, 'também (도)'],
+  ];
+  return table(
+    `Partículas — ${nome}`,
+    ['papel', 'forma', 'sentido'],
+    rows,
+    'O substantivo não muda: a partícula se cola nele. Depois de consoante final usa-se 이, 은, 을, 과, 으로; depois de vogal, 가, 는, 를, 와, 로.',
+    'Partículas',
+  );
+}
+
+// Lista fechada: 하나님, 사랑 e 하늘 estão no contrato Web × Mobile com 1 tabela só.
+const KO_NOME_COM_PARTICULAS = new Set<string>(['말씀', '사람', '마음', '땅', '나라', '이름', '아들', '아버지', '백성', '죄', '은혜', '믿음', '생명', '구원', '목자', '빛', '영광', '진리', '평강', '은총']);
+
+export function analyzeKoreanWord(input: string, opts?: { posHint?: string | null }): KoreanAnalysis | null {
+  const res = analyzeKoreanWordBase(input, opts);
+  const word = (input || '').trim();
+  if (
+    res &&
+    KO_NOME_COM_PARTICULAS.has(word) &&
+    !KO_PROPER[word] &&
+    (res.kind === 'word' || res.kind === 'noun' || res.kind === 'proper') &&
+    !res.tables.some((t) => t.caption.startsWith('Partículas —'))
+  ) {
+    const blocos = res.tables.findIndex((t) => t.caption.startsWith('Blocos —'));
+    const tables = [...res.tables];
+    tables.splice(blocos >= 0 ? blocos : tables.length, 0, tabelaParticulasCoreanas(word));
+    return { ...res, kind: res.kind === 'word' ? 'noun' : res.kind, tables };
+  }
+  return res;
 }
