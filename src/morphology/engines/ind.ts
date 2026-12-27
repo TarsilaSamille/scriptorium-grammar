@@ -743,7 +743,7 @@ function analisarPalavra(
             // ERR-275 (reteste 24/12): substantivo contável (kerajaan “reino”)
             // tem plural por reduplicação na Bíblia: kerajaan-kerajaan.
             ['plural', KE_AN_CONTAVEIS.has(w) ? `${w}-${w}` : '— (substantivo abstrato: sem plural derivado)'],
-            ['raiz', `${keAn[1]} (${RAIZ_NOMINAL_KE.has(keAn[1]) ? 'substantivo' : 'adjetivo/verbo'}-raiz)`],
+            [`raiz (${RAIZ_NOMINAL_KE.has(keAn[1]) ? 'substantivo' : 'adjetivo/verbo'}-raiz)`, keAn[1]],
           ],
           'O prefixo ke- + sufixo -an nominaliza: kegelapan (escuridão) ← gelap (escuro), kerajaan (reino) ← raja (rei). Não é flexão de plural.',
           'Substantivo',

@@ -558,8 +558,8 @@ function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }
     };
   }
 
-  // ERR-227: desinências bíblicas (KRV) — 사랑하사 → 사랑하다, 이르시되 → 이르다.
-  const krv = word.match(/^(.+?)(하사|하시되|하시니|시되|시니)$/);
+  // ERR-227: desinências bíblicas (KRV) — 사랑하사 → 사랑하다, 이르시되 → 이르다, 말씀하시다 → 말씀하다.
+  const krv = word.match(/^(.+?)(하사|하시되|하시니|하시다|시되|시니)$/);
   if (krv && krv[1].length >= 1 && !KO_PROPER[krv[1]]) {
     const base = krv[2].startsWith('하') ? `${krv[1]}하다` : `${krv[1]}다`;
     const analise = analyzeKoreanWord(base, { posHint: 'verb' });

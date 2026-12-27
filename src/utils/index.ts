@@ -391,9 +391,10 @@ export const transliterateKorean = (text: string): string => {
     if (prev && prev.t) {
       if (c.f === 11 && prev.t !== 21) ini = ''; // ligação: a final anterior já virou a inicial
       else if (prev.t === 27 || prev.t === 6 || prev.t === 15) {
-        // ㅎ final aspira ㄱ/ㄷ/ㅈ seguinte
+        // ㅎ/ㄶ/ㅀ final aspira ㄱ/ㄷ/ㅂ/ㅈ seguinte (않다 → anta, 좋다 → jota)
         if (c.f === 0) ini = 'k';
         else if (c.f === 3) ini = 't';
+        else if (c.f === 7) ini = 'p';
         else if (c.f === 12) ini = 'ch';
       }
       if (c.f === 5 && (NEUTRAL[prev.t] === 'l' || NEUTRAL[prev.t] === 'n')) ini = 'l';
@@ -401,8 +402,8 @@ export const transliterateKorean = (text: string): string => {
     let fin = '';
     if (c.t) {
       if (next && next.f === 11 && c.t !== 21) fin = LIAISON[c.t];
-      else if (next && (c.t === 27) && (next.f === 0 || next.f === 3 || next.f === 12)) fin = '';
-      else if (next && (c.t === 6 || c.t === 15) && (next.f === 0 || next.f === 3 || next.f === 12)) fin = NEUTRAL[c.t];
+      else if (next && (c.t === 27) && (next.f === 0 || next.f === 3 || next.f === 7 || next.f === 12)) fin = '';
+      else if (next && (c.t === 6 || c.t === 15) && (next.f === 0 || next.f === 3 || next.f === 7 || next.f === 12)) fin = NEUTRAL[c.t];
       else if (next && (next.f === 2 || next.f === 6)) {
         // nasalização antes de ㄴ/ㅁ: k→ng, t→n, p→m
         const n = NEUTRAL[c.t];

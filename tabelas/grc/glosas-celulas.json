@@ -4,5 +4,8 @@
     "imperativo": { "βλεπόντων": { "pt": "vejam eles", "en": "let them see" } }
   },
   "δίδωμι": { "imperfeito": { "ἐδίδουν": { "pt": "eu dava", "en": "I was giving" } } },
-  "ἀγαπάω": { "imperfeito": { "ἠγαπᾶτε": { "pt": "vós amáveis", "en": "you (pl.) were loving" } } }
+  "ἀγαπάω": {
+    "imperfeito": { "ἠγαπᾶτε": { "pt": "vós amáveis", "en": "you (pl.) were loving" } },
+    "perfeito": { "ἠγαπήκαμεν": { "pt": "amamos", "en": "we have loved" } }
+  }
 }

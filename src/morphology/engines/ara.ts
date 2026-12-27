@@ -1416,8 +1416,10 @@ function analiseDerivada(
       : formas;
   const DERIVED_GLOSS: Record<string, string> = {
     أرسل: 'enviar; enviou',
+    استغفر: 'pedir perdão',
+    تكلم: 'falar; conversar',
   };
-  const gloss = DERIVED_GLOSS[lemma];
+  const gloss = info.n === 'II' && r1 + r2 + r3 === 'علم' ? 'ensinar' : DERIVED_GLOSS[lemma];
   return {
     lemma,
     kind: 'verb-derived',
