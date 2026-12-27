@@ -24,7 +24,11 @@ describe('kor · existência e cópula', () => {
         'presente polido',
         'passado',
         'futuro / conjectura',
+        'formal (합쇼체)',
+        'passado formal',
         'negação analítica',
+        'honorífico (estar, pessoa)',
+        'honorífico formal',
       ]);
     }
 

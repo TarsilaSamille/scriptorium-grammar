@@ -228,7 +228,8 @@ function ichidanTables(display: string, stem: string): MorphTable[] {
           rd('masendeshita'),
           r ? `${negarGlosa(r.gloss)} (passado polido)` : '—',
         ],
-        ['potencial', potential, rd('rareru'), r ? `poder ${r.gloss}` : '—'],
+        // ERR-544: 見れる (forma coloquial) também tem leitura.
+        ['potencial', potential, display === '見る' && r ? `${rd('rareru')} / ${rd('reru')}` : rd('rareru'), r ? `poder ${r.gloss}` : '—'],
       ],
       'Ichidan: tira o る e cola a terminação (食べる→食べた/食べない).',
       SEC_VERB,
@@ -370,19 +371,22 @@ function naAdjTables(stem: string, display: string): MorphTable[] {
       ),
     ];
   }
+  // ERR-544: coluna de significado, como no adjetivo-i (大きい).
+  const g = NA_ADJ[stem]?.[1].split(';')[0].trim() ?? '';
+  const sg = (f: (x: string) => string) => (g ? f(g) : '—');
   return [
     table(
       `Adjetivo-na — ${stem}`,
-      ['categoria', 'forma', 'leitura'],
+      ['categoria', 'forma', 'leitura', 'significado'],
       [
-        ['forma de dicionário', stem, r],
-        ['predicado (だ)', `${stem}だ`, rd(' da')],
-        ['atributivo (な)', `${stem}な`, rd(' na')],
-        ['negativo', `${stem}ではない`, rd(' de wa nai')],
-        ['passado', `${stem}だった`, rd(' datta')],
-        ['passado negativo', `${stem}ではなかった`, rd(' de wa nakatta')],
-        ['advérbio (に)', `${stem}に`, rd(' ni')],
-        ['polido', `${stem}です`, rd(' desu')],
+        ['forma de dicionário', stem, r, sg((x) => x)],
+        ['predicado (だ)', `${stem}だ`, rd(' da'), sg((x) => `é ${x}`)],
+        ['atributivo (な)', `${stem}な`, rd(' na'), sg((x) => `${x} (antes do nome)`)],
+        ['negativo', `${stem}ではない`, rd(' de wa nai'), sg((x) => `não é ${x}`)],
+        ['passado', `${stem}だった`, rd(' datta'), sg((x) => `era ${x}`)],
+        ['passado negativo', `${stem}ではなかった`, rd(' de wa nakatta'), sg((x) => `não era ${x}`)],
+        ['advérbio (に)', `${stem}に`, rd(' ni'), sg((x) => `de modo ${x}`)],
+        ['polido', `${stem}です`, rd(' desu'), sg((x) => `é ${x} (polido)`)],
       ],
       'Adjetivo-na: o radical (静か) recebe な antes do nome (静かな夜) e だ/です no predicado.',
       SEC_ADJ,

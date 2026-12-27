@@ -1,6 +1,7 @@
 {
   "있는": { "lemma": "있다", "kind": "verb", "gloss": "existir; estar; ter" },
   "가요": { "lemma": "가다", "kind": "verb", "gloss": "vai; vou (polido)" },
+  "하시다": { "lemma": "하다", "kind": "verb", "gloss": "fazer (honorífico)" },
   "가지": { "lemma": "가지", "kind": "noun", "gloss": "ramo; galho" },
   "올라가": { "lemma": "올라가다", "kind": "verb" },
   "맺는": { "lemma": "맺다", "kind": "verb", "gloss": "dar (fruto); atar" },

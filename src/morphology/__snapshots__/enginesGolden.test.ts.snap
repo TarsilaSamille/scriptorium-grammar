@@ -179833,7 +179833,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "potencial",
             "見られる / 見れる",
-            "mirareru",
+            "mirareru / mireru",
             "poder ver",
           ],
         ],
@@ -182590,6 +182590,18 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "봐요",
           ],
           [
+            "formal (합쇼체)",
+            "봅니다",
+          ],
+          [
+            "passado formal",
+            "봤습니다",
+          ],
+          [
+            "honorífico formal",
+            "보십니다",
+          ],
+          [
             "passado",
             "봤다",
           ],
@@ -183566,6 +183578,18 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "운행해요",
           ],
           [
+            "formal (합쇼체)",
+            "운행합니다",
+          ],
+          [
+            "passado formal",
+            "운행했습니다",
+          ],
+          [
+            "honorífico formal",
+            "운행하십니다",
+          ],
+          [
             "passado",
             "운행했다",
           ],
@@ -183942,7 +183966,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "negativo",
           "leitura",
         ],
-        "note": "있다 e 없다 formam o par lexical existir/não existir. Para negar 있다, 없다 é a forma usual; 있다 + 지 않다 também é possível. A tabela reúne as formas uma só vez.",
+        "note": "있다 e 없다 formam o par lexical existir/não existir. Para negar 있다, 없다 é a forma usual; 있다 + 지 않다 também é possível. Quando o sujeito é uma pessoa respeitada (Deus), “estar” vira 계시다 (supletivo honorífico); “ter” continua 있으시다.",
         "rows": [
           [
             "forma de dicionário",
@@ -183973,11 +183997,39 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "eopgetda",
           ],
           [
+            "formal (합쇼체)",
+            "있습니다",
+            "itseumnida",
+            "없습니다",
+            "eopseumnida",
+          ],
+          [
+            "passado formal",
+            "있었습니다",
+            "isseotseumnida",
+            "없었습니다",
+            "eopseotseumnida",
+          ],
+          [
             "negação analítica",
             "있지 않다",
             "itji anta",
             "—",
             "—",
+          ],
+          [
+            "honorífico (estar, pessoa)",
+            "계시다",
+            "gyesida",
+            "안 계시다",
+            "an gyesida",
+          ],
+          [
+            "honorífico formal",
+            "계십니다",
+            "gyesimnida",
+            "안 계십니다",
+            "an gyesimnida",
           ],
         ],
         "section": "Verbo",
@@ -184040,7 +184092,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "negativo",
           "leitura",
         ],
-        "note": "있다 e 없다 formam o par lexical existir/não existir. Para negar 있다, 없다 é a forma usual; 있다 + 지 않다 também é possível. A tabela reúne as formas uma só vez.",
+        "note": "있다 e 없다 formam o par lexical existir/não existir. Para negar 있다, 없다 é a forma usual; 있다 + 지 않다 também é possível. Quando o sujeito é uma pessoa respeitada (Deus), “estar” vira 계시다 (supletivo honorífico); “ter” continua 있으시다.",
         "rows": [
           [
             "forma de dicionário",
@@ -184071,11 +184123,39 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "eopgetda",
           ],
           [
+            "formal (합쇼체)",
+            "있습니다",
+            "itseumnida",
+            "없습니다",
+            "eopseumnida",
+          ],
+          [
+            "passado formal",
+            "있었습니다",
+            "isseotseumnida",
+            "없었습니다",
+            "eopseotseumnida",
+          ],
+          [
             "negação analítica",
             "있지 않다",
             "itji anta",
             "—",
             "—",
+          ],
+          [
+            "honorífico (estar, pessoa)",
+            "계시다",
+            "gyesida",
+            "안 계시다",
+            "an gyesida",
+          ],
+          [
+            "honorífico formal",
+            "계십니다",
+            "gyesimnida",
+            "안 계십니다",
+            "an gyesimnida",
           ],
         ],
         "section": "Verbo",
@@ -184104,7 +184184,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "negativo",
           "leitura",
         ],
-        "note": "있다 e 없다 formam o par lexical existir/não existir. Para negar 있다, 없다 é a forma usual; 있다 + 지 않다 também é possível. A tabela reúne as formas uma só vez.",
+        "note": "있다 e 없다 formam o par lexical existir/não existir. Para negar 있다, 없다 é a forma usual; 있다 + 지 않다 também é possível. Quando o sujeito é uma pessoa respeitada (Deus), “estar” vira 계시다 (supletivo honorífico); “ter” continua 있으시다.",
         "rows": [
           [
             "forma de dicionário",
@@ -184135,11 +184215,39 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "eopgetda",
           ],
           [
+            "formal (합쇼체)",
+            "있습니다",
+            "itseumnida",
+            "없습니다",
+            "eopseumnida",
+          ],
+          [
+            "passado formal",
+            "있었습니다",
+            "isseotseumnida",
+            "없었습니다",
+            "eopseotseumnida",
+          ],
+          [
             "negação analítica",
             "있지 않다",
             "itji anta",
             "—",
             "—",
+          ],
+          [
+            "honorífico (estar, pessoa)",
+            "계시다",
+            "gyesida",
+            "안 계시다",
+            "an gyesida",
+          ],
+          [
+            "honorífico formal",
+            "계십니다",
+            "gyesimnida",
+            "안 계십니다",
+            "an gyesimnida",
           ],
         ],
         "section": "Verbo",
@@ -184393,6 +184501,18 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "좋아요",
           ],
           [
+            "formal (합쇼체)",
+            "좋습니다",
+          ],
+          [
+            "passado formal",
+            "좋았습니다",
+          ],
+          [
+            "honorífico formal",
+            "좋으십니다",
+          ],
+          [
             "passado",
             "좋았다",
           ],
@@ -184550,6 +184670,18 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "창조해요",
           ],
           [
+            "formal (합쇼체)",
+            "창조합니다",
+          ],
+          [
+            "passado formal",
+            "창조했습니다",
+          ],
+          [
+            "honorífico formal",
+            "창조하십니다",
+          ],
+          [
             "passado",
             "창조했다",
           ],
@@ -184644,6 +184776,18 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "presente polido",
             "창조해요",
+          ],
+          [
+            "formal (합쇼체)",
+            "창조합니다",
+          ],
+          [
+            "passado formal",
+            "창조했습니다",
+          ],
+          [
+            "honorífico formal",
+            "창조하십니다",
           ],
           [
             "passado",
@@ -185109,6 +185253,18 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "칭해요",
           ],
           [
+            "formal (합쇼체)",
+            "칭합니다",
+          ],
+          [
+            "passado formal",
+            "칭했습니다",
+          ],
+          [
+            "honorífico formal",
+            "칭하십니다",
+          ],
+          [
             "passado",
             "칭했다",
           ],
@@ -185230,6 +185386,18 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "presente polido",
             "칭해요",
+          ],
+          [
+            "formal (합쇼체)",
+            "칭합니다",
+          ],
+          [
+            "passado formal",
+            "칭했습니다",
+          ],
+          [
+            "honorífico formal",
+            "칭하십니다",
           ],
           [
             "passado",
@@ -185833,6 +186001,18 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "presente polido",
             "해요",
+          ],
+          [
+            "formal (합쇼체)",
+            "합니다",
+          ],
+          [
+            "passado formal",
+            "했습니다",
+          ],
+          [
+            "honorífico formal",
+            "하십니다",
           ],
           [
             "passado",

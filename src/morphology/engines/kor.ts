@@ -266,12 +266,27 @@ function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
     ['honorífico passado conectivo', `${temaHonFinal}셨으니`],
     ['honorífico atributivo (“que…”)', `${temaHonFinal}신`],
   ];
+  // ERR-434: nível formal 합쇼체 (-ㅂ니다/-습니다), o da Bíblia coreana.
+  const ultimo = raiz.charCodeAt(raiz.length - 1) - 0xac00;
+  const formal = h
+    ? `${base}합니다`
+    : ultimo % 28 === 0
+      ? `${raiz.slice(0, -1)}${String.fromCharCode(0xac00 + ultimo + 17)}니다`
+      : ultimo % 28 === 8
+        ? `${raiz.slice(0, -1)}${String.fromCharCode(0xac00 + ultimo - 8 + 17)}니다`
+        : `${raiz}습니다`;
+  const formais: string[][] = [
+    ['formal (합쇼체)', formal],
+    ['passado formal', `${passadoFinal.replace(/다$/, '')}습니다`],
+    ['honorífico formal', `${temaHonFinal}십니다`],
+  ];
   return table(
     `Conjugação — ${raiz}다`,
     ['tempo / modo', 'forma'],
     [
       ['presente (dicionário)', `${raiz}다`],
       ['presente polido', polido],
+      ...formais,
       ['passado', passadoFinal],
       ['futuro', `${raiz}겠다`],
       ['negativo', `${raiz}지 않다`],
@@ -308,9 +323,13 @@ function existencialAnalysis(word: string, lemma: '있다' | '없다'): KoreanAn
           ['presente polido', '있어요', 'isseoyo', '없어요', 'eopseoyo'],
           ['passado', '있었다', 'isseotda', '없었다', 'eopseotda'],
           ['futuro / conjectura', '있겠다', 'itgetda', '없겠다', 'eopgetda'],
+          ['formal (합쇼체)', '있습니다', 'itseumnida', '없습니다', 'eopseumnida'],
+          ['passado formal', '있었습니다', 'isseotseumnida', '없었습니다', 'eopseotseumnida'],
           ['negação analítica', '있지 않다', 'itji anta', '—', '—'],
+          ['honorífico (estar, pessoa)', '계시다', 'gyesida', '안 계시다', 'an gyesida'],
+          ['honorífico formal', '계십니다', 'gyesimnida', '안 계십니다', 'an gyesimnida'],
         ],
-        '있다 e 없다 formam o par lexical existir/não existir. Para negar 있다, 없다 é a forma usual; 있다 + 지 않다 também é possível. A tabela reúne as formas uma só vez.',
+        '있다 e 없다 formam o par lexical existir/não existir. Para negar 있다, 없다 é a forma usual; 있다 + 지 않다 também é possível. Quando o sujeito é uma pessoa respeitada (Deus), “estar” vira 계시다 (supletivo honorífico); “ter” continua 있으시다.',
         'Verbo',
       ),
     ],
@@ -576,7 +595,7 @@ function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }
         ...analise,
         lemma: base,
         kind: 'verb',
-        notes: [`${word} = ${base.slice(0, -1)} + -${krv[2].replace(/^하/, '')} (desinência bíblica, honorífica/conectiva) → ${base}.`, ...analise.notes],
+        notes: [`${word} = ${base.slice(0, -1)} + -${krv[2].replace(/^하/, '')} (${/[시셔셨]/.test(krv[2]) ? 'com o -시- honorífico, usado quando o sujeito é Deus ou alguém respeitado' : 'desinência bíblica'}) → ${base}.`, ...analise.notes],
       };
     }
   }
