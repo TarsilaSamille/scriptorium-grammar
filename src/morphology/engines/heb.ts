@@ -1691,15 +1691,12 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
   const hasAdjVowel = /[\u05B0-\u05BB\u05C7]/.test(inputNfc);
   // Também as formas flexionadas (קְדוֹשִׁים → קָדוֹשׁ), sem sequestrar o
   // verbo estativo homógrafo (גדל sem niqqud / גָּדַל vs adjetivo גָּדוֹל).
-  const adjKey =
-    opts?.posHint === 'verb'
-      ? undefined
-      : Object.keys(HEB_ADJ).find((k) => {
-          const entry = HEB_ADJ[k];
-          if (hasAdjVowel) return entry.forms.some((f) => f[1].normalize('NFC') === inputNfc);
-          if (entry.root && entry.root === adjCons && opts?.posHint !== 'adjective') return false;
-          return k === adjCons || entry.forms.some((f) => hebConsOf(f[1]) === adjCons);
-        });
+  const adjKey = Object.keys(HEB_ADJ).find((k) => {
+    const entry = HEB_ADJ[k];
+    if (hasAdjVowel) return entry.forms.some((f) => f[1].normalize('NFC') === inputNfc);
+    if (entry.root && entry.root === adjCons) return false;
+    return k === adjCons || entry.forms.some((f) => hebConsOf(f[1]) === adjCons);
+  });
   if (adjKey && HEB_ADJ[adjKey]) {
     const { forms, gloss } = HEB_ADJ[adjKey];
     return {
