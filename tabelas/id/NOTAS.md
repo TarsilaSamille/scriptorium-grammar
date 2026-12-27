@@ -38,7 +38,12 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 
 - `tulis`: Overgeneration morfológica: formas não atestadas no indonésio padrão.
 - `jalan`: Overgeneration morfológica: formas não atestadas/artificiais geradas mecanicamente na tabela de jalan.
+- `bukan`: Bloquear remoção de sufixo '-an' em 'bukan' (ERR-556).
 
 ## glosas-celulas
 
 - `*`: kita: Tabela de pronomes exibia sub-glosa 'nós (excl.)' em kami, mas omitia 'nós (incl.)' em kita.; kasih: Cabeçalho de dikasihi/kasih classifica como VERBO (VOZ ATIVA/PASSIVA) mas trazia glosa nominal 'amor' sem 'amar'.
+
+## negacoes
+
+- `bukan`: ERR-556: impedir que a partícula de negação 'bukan' caia em stemming '-an' gerando raiz fictícia 'buk' e paradigma inexistente 'mengebuk/dibuk'.

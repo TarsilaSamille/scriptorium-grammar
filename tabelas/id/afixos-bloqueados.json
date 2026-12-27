@@ -7,5 +7,6 @@
   "tulis": { "bloquear": ["pertulis", "mempertulis", "ketulisan"] },
   "kasih": { "bloquear": ["per-", "memper-", "ke-...-an"] },
   "berkat": { "bloquear": ["ber-", "per-", "memper-", "ke-...-an"] },
-  "cipta": { "bloquear": ["per-", "memper-", "-i", "ke-...-an"] }
+  "cipta": { "bloquear": ["per-", "memper-", "-i", "ke-...-an"] },
+  "bukan": { "bloquear": ["-an"] }
 }
