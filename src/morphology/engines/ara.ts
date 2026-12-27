@@ -1510,12 +1510,61 @@ function fa3ilAdjective(word: string, letters: string, lexOnly: boolean): Arabic
   };
 }
 
+/** ERR-408: preposição + sufixo pronominal (عَلَيْهِ, إِلَيْهِمْ, لَهُمْ, مِنْهُ,
+ * بِهِ, عَنْكَ, عَلَيَّ) não é verbo nem substantivo. */
+function arPrepWithSuffix(word: string, hint: string | null | undefined): ArabicAnalysis | null {
+  if (hint === 'verb' || hint === 'noun') return null;
+  const nfc = word.normalize('NFC');
+  const bare = nfc.replace(/[\u0640\u064B-\u065F\u0670]/g, '');
+  // عَلَيَّ / إِلَيَّ / فِيَّ: ي com shadda = sufixo da 1ª pessoa.
+  const pm =
+    /^[وف]?(في|[إاأ]لي|علي|ب|ل|من|عن)(ي|ه|ها|هم|هن|هما|ك|كم|كن|نا|ني)$/.exec(bare) ??
+    (/\u064A\u064E?\u0651/.test(nfc) ? /^[وف]?(في|[إاأ]لي|علي)()$/.exec(bare) : null);
+  // له/لي têm análise própria mais abaixo; لكن é “mas”, não لِـ + كُنَّ.
+  if (!pm || /^[وف]?(له|لي|لكن|لكنه|لكنها)$/.test(bare)) return null;
+  const PREP: Record<string, [string, string]> = {
+    في: ['فِي', 'em'], ألي: ['إِلَى', 'a, até'], إلي: ['إِلَى', 'a, até'], الي: ['إِلَى', 'a, até'], علي: ['عَلَى', 'sobre'],
+    ب: ['بِـ', 'com, por meio de'], ل: ['لِـ', 'para; de (posse)'], من: ['مِنْ', 'de'], عن: ['عَنْ', 'acerca de'],
+  };
+  const SUF: Record<string, string> = {
+    '': 'mim', ي: 'mim', ني: 'mim', ه: 'ele', ها: 'ela', هم: 'eles', هن: 'elas', هما: 'os dois',
+    ك: 'ti', كم: 'vós', كن: 'vós (fem.)', نا: 'nós',
+  };
+  const [lema, sentido] = PREP[pm[1]];
+  const quem = SUF[pm[2]] ?? pm[2];
+  return {
+    lemma: lema,
+    kind: 'preposition',
+    stem: word,
+    root: '—',
+    tables: [
+      table(
+        `Preposição + sufixo — ${word}`,
+        ['componente', 'valor'],
+        [
+          ['preposição', `${lema} (${sentido})`],
+          ['sufixo pronominal', quem],
+        ],
+        'A preposição recebe o pronome sufixo escrito junto.',
+        'Preposição',
+      ),
+      ...(AR_CLOSED.preposition ?? []),
+    ],
+    notes: [`${word} = ${lema} + sufixo pronominal (${quem}).`],
+    gloss: `${sentido} + ${quem}`,
+  };
+}
+
 export function analyzeArabicWord(
   input: string,
   opts?: { posHint?: string | null; afterArticle?: boolean; /** `input` é o lema do dicionário: não tem proclítico colado. */ verbete?: boolean },
 ): ArabicAnalysis | null {
   const word = input.trim();
   if (!word || !/[ء-غف-ي]/.test(word)) return null;
+  {
+    const prep = arPrepWithSuffix(word, opts?.posHint);
+    if (prep) return prep;
+  }
   // ERR-375/407: com vogais, فَعِل (مَلِك) e فِعْل/فُعْل/فَعْل (عِلْم, حُكْم,
   // قَلْب) não são verbo: o passado da I forma nunca tem sukun na 2ª radical
   // e فَعِلَ termina em fatha. Sem isso, a tela abria o verbo da raiz.

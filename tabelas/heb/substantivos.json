@@ -123,7 +123,7 @@
   "צדקה": { "v": "צְדָקָה", "g": "f", "gloss": "justiça" },
   "חסד": { "v": "חֶסֶד", "g": "m", "gloss": "bondade fiel, amor de aliança" },
   "אמת": { "v": "אֱמֶת", "g": "f", "gloss": "verdade" },
-  "שלום": { "v": "שָׁלוֹם", "g": "m", "gloss": "paz, bem-estar" },
+  "שלום": { "v": "שָׁלוֹם", "g": "m", "gloss": "paz, bem-estar", "csg": "שְׁלוֹם" },
   "מלחמה": { "v": "מִלְחָמָה", "g": "f", "gloss": "guerra", "pl": "מִלְחָמוֹת" },
   "חרב": { "v": "חֶרֶב", "g": "f", "gloss": "espada", "pl": "חֲרָבוֹת" },
   "קול": { "v": "קוֹל", "g": "m", "gloss": "voz, som", "pl": "קֹלוֹת", "csg": "קוֹל" },

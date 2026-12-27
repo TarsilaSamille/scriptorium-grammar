@@ -504,6 +504,11 @@ export function analyzeHebrewNoun(rawInput: string): NounAnalysis | null {
   } else if (cls === 'fem-et' || cls === 'fem-it') {
     sA = baseVow;
     sB = `${baseVow}ְ`;
+  } else if (cls === 'other' && entry?.csg && /\u05D5\u05B9|\u05D5\u05BC/.test(entry.csg.normalize('NFD'))) {
+    // ERR-495: שָׁלוֹם → construto שְׁלוֹם, sufixos sobre ele (שְׁלוֹמִי, שְׁלוֹמְךָ).
+    const fixed = entry.csg.normalize('NFC').replace(/[ךםןףץ]([\u0591-\u05C7]*)$/, (m, marks) => medial(m[0]) + marks.replace(/\u05B0/g, ''));
+    sA = fixed;
+    sB = `${fixed}ְ`;
   } else if (entry?.g === 'm' && cons.endsWith('ה') && cons.length >= 3) {
     // Lamed-he masculino (רֹעֶה): tema = base sem a vogal final + ה.
     const stem = baseVow.replace(/ֶה$/, '');
