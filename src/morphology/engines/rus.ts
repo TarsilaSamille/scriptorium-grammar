@@ -290,8 +290,8 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gend
           [CASES[0], word, pl(st)],
           [CASES[1], st + (hard ? yi(st) : 'и'), genPl],
           [CASES[2], st + 'е', st + (hard ? 'ам' : 'ям')],
-          [CASES[3], st + (hard ? 'у' : 'ю'), `${pl(st)} (inan.)`],
-          [CASES[4], `${st}${hard ? 'ой' : 'ей'} (arc. ${st}${hard ? 'ою' : 'ею'})`, st + (hard ? 'ами' : 'ями')],
+          [CASES[3], st + (hard ? 'у' : 'ю'), `${pl(st)} / ${genPl}`],
+          [CASES[4], `${st}${hard ? 'ой' : 'ей'} / ${st}${hard ? 'ою' : 'ею'}`, st + (hard ? 'ами' : 'ями')],
           [CASES[5], st + (low.endsWith('ия') ? 'и' : 'е'), st + (hard ? 'ах' : 'ях')],
         ],
         'Acusativo sg. em -у/-ю; no plural = nominativo (inanimado) ou genitivo (animado). Instrumental arcaico -ою/-ею (водою).',
@@ -374,7 +374,8 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gend
     const atono = /[цжчшщ]$/.test(st) && !RU_TONICOS.has(low);
     const genPl = st + (/[жчшщ]$/.test(st) ? 'ей' : atono ? 'ев' : 'ов');
     const pl = RU_PLURAIS[low] ?? [nomPl, genPl, `${st}ам`, animado ? genPl : nomPl, `${st}ами`, `${st}ах`];
-    const acSg = animado ? `${st}а` : conhecido ? word : `${word} (inan.) / ${st}а (anim.)`;
+    // ERR-420: sem rótulos colados na forma (quebravam busca e glosa); a nota explica.
+    const acSg = animado ? `${st}а` : word;
     tables.push(
       table(
         `Substantivo masc. — ${word}`,
@@ -383,13 +384,13 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gend
           [CASES[0], word, pl[0]],
           [CASES[1], `${st}а`, pl[1]],
           [CASES[2], `${st}у`, pl[2]],
-          [CASES[3], acSg, conhecido ? pl[3] : `${pl[0]} (inan.) / ${pl[1]} (anim.)`],
+          [CASES[3], acSg, conhecido ? pl[3] : pl[0]],
           [CASES[4], st + (atono ? 'ем' : 'ом'), pl[4]],
           [CASES[5], `${st}е`, pl[5]],
         ],
         animado
           ? 'Substantivo animado: o acusativo é igual ao genitivo.'
-          : 'Acusativo = nominativo (inanimado) ou genitivo (animado).',
+          : 'Acusativo = nominativo (inanimado); com ser animado, = genitivo.',
         SEC_NOUN,
       ),
     );
@@ -418,11 +419,11 @@ function adjectiveTables(word: string): MorphTable[] {
         [CASES[0], word, end('ая', 'яя'), end('ое', 'ее'), end('ые', 'ие')],
         [CASES[1], end('ого', 'его'), end('ой', 'ей'), end('ого', 'его'), end('ых', 'их')],
         [CASES[2], end('ому', 'ему'), end('ой', 'ей'), end('ому', 'ему'), end('ым', 'им')],
-        [CASES[3], `${word} (inan.)`, end('ую', 'юю'), end('ое', 'ее'), end('ые', 'ие')],
+        [CASES[3], `${word} / ${end('ого', 'его')}`, end('ую', 'юю'), end('ое', 'ее'), end('ые', 'ие')],
         [CASES[4], end('ым', 'им'), end('ой', 'ей'), end('ым', 'им'), end('ыми', 'ими')],
         [CASES[5], end('ом', 'ем'), end('ой', 'ей'), end('ом', 'ем'), end('ых', 'их')],
       ],
-      'Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.',
+      'Acusativo masc.: igual ao nominativo (inanimado) ou ao genitivo (animado). Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.',
       SEC_ADJ,
     ),
     ...shortAdjectiveTable(word),

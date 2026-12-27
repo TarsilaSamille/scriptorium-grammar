@@ -125754,11 +125754,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "acusativo",
             "безвидну",
-            "безвидны (inan.)",
+            "безвидны / безвидн",
           ],
           [
             "instrumental",
-            "безвидной (arc. безвидною)",
+            "безвидной / безвидною",
             "безвиднами",
           ],
           [
@@ -125793,7 +125793,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "neutro",
           "plural",
         ],
-        "note": "Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
+        "note": "Acusativo masc.: igual ao nominativo (inanimado) ou ao genitivo (animado). Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
         "rows": [
           [
             "nominativo",
@@ -125818,7 +125818,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "безвидный (inan.)",
+            "безвидный / безвидного",
             "безвидную",
             "безвидное",
             "безвидные",
@@ -125883,11 +125883,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "acusativo",
             "бездну",
-            "бездны (inan.)",
+            "бездны / бездн",
           ],
           [
             "instrumental",
-            "бездной (arc. бездною)",
+            "бездной / бездною",
             "безднами",
           ],
           [
@@ -125921,7 +125921,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Acusativo = nominativo (inanimado) ou genitivo (animado).",
+        "note": "Acusativo = nominativo (inanimado); com ser animado, = genitivo.",
         "rows": [
           [
             "nominativo",
@@ -125940,8 +125940,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "бездною (inan.) / бездноюа (anim.)",
-            "бездноюы (inan.) / бездноюов (anim.)",
+            "бездною",
+            "бездноюы",
           ],
           [
             "instrumental",
@@ -126038,7 +126038,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "neutro",
           "plural",
         ],
-        "note": "Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
+        "note": "Acusativo masc.: igual ao nominativo (inanimado) ou ao genitivo (animado). Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
         "rows": [
           [
             "nominativo",
@@ -126063,7 +126063,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "божий (inan.)",
+            "божий / божего",
             "божюю",
             "божее",
             "божие",
@@ -126737,7 +126737,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Acusativo = nominativo (inanimado) ou genitivo (animado).",
+        "note": "Acusativo = nominativo (inanimado); com ser animado, = genitivo.",
         "rows": [
           [
             "nominativo",
@@ -126756,8 +126756,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "вечер (inan.) / вечера (anim.)",
-            "вечеры (inan.) / вечеров (anim.)",
+            "вечер",
+            "вечеры",
           ],
           [
             "instrumental",
@@ -126795,7 +126795,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Acusativo = nominativo (inanimado) ou genitivo (animado).",
+        "note": "Acusativo = nominativo (inanimado); com ser animado, = genitivo.",
         "rows": [
           [
             "nominativo",
@@ -126814,8 +126814,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "вод (inan.) / вода (anim.)",
-            "воды (inan.) / водов (anim.)",
+            "вод",
+            "воды",
           ],
           [
             "instrumental",
@@ -126873,11 +126873,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "acusativo",
             "воду",
-            "воды (inan.)",
+            "воды / вод",
           ],
           [
             "instrumental",
-            "водой (arc. водою)",
+            "водой / водою",
             "водами",
           ],
           [
@@ -126932,11 +126932,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "acusativo",
             "воду",
-            "воды (inan.)",
+            "воды / вод",
           ],
           [
             "instrumental",
-            "водой (arc. водою)",
+            "водой / водою",
             "водами",
           ],
           [
@@ -126970,7 +126970,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Acusativo = nominativo (inanimado) ou genitivo (animado).",
+        "note": "Acusativo = nominativo (inanimado); com ser animado, = genitivo.",
         "rows": [
           [
             "nominativo",
@@ -126989,8 +126989,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "воду (inan.) / водуа (anim.)",
-            "водуы (inan.) / водуов (anim.)",
+            "воду",
+            "водуы",
           ],
           [
             "instrumental",
@@ -127028,7 +127028,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Acusativo = nominativo (inanimado) ou genitivo (animado).",
+        "note": "Acusativo = nominativo (inanimado); com ser animado, = genitivo.",
         "rows": [
           [
             "nominativo",
@@ -127047,8 +127047,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "воды (inan.) / водыа (anim.)",
-            "водыы (inan.) / водыов (anim.)",
+            "воды",
+            "водыы",
           ],
           [
             "instrumental",
@@ -127087,7 +127087,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "neutro",
           "plural",
         ],
-        "note": "Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
+        "note": "Acusativo masc.: igual ao nominativo (inanimado) ou ao genitivo (animado). Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
         "rows": [
           [
             "nominativo",
@@ -127112,7 +127112,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "второй (inan.)",
+            "второй / второго",
             "вторую",
             "второе",
             "вторые",
@@ -127374,7 +127374,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Acusativo = nominativo (inanimado) ou genitivo (animado).",
+        "note": "Acusativo = nominativo (inanimado); com ser animado, = genitivo.",
         "rows": [
           [
             "nominativo",
@@ -127393,8 +127393,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "днем (inan.) / днема (anim.)",
-            "днемы (inan.) / днемов (anim.)",
+            "днем",
+            "днемы",
           ],
           [
             "instrumental",
@@ -127432,7 +127432,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Acusativo = nominativo (inanimado) ou genitivo (animado).",
+        "note": "Acusativo = nominativo (inanimado); com ser animado, = genitivo.",
         "rows": [
           [
             "nominativo",
@@ -127451,8 +127451,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "дух (inan.) / духа (anim.)",
-            "духи (inan.) / духов (anim.)",
+            "дух",
+            "духи",
           ],
           [
             "instrumental",
@@ -127861,7 +127861,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Acusativo = nominativo (inanimado) ou genitivo (animado).",
+        "note": "Acusativo = nominativo (inanimado); com ser animado, = genitivo.",
         "rows": [
           [
             "nominativo",
@@ -127880,8 +127880,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "землею (inan.) / землеюа (anim.)",
-            "землеюы (inan.) / землеюов (anim.)",
+            "землею",
+            "землеюы",
           ],
           [
             "instrumental",
@@ -127940,11 +127940,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "acusativo",
             "землю",
-            "земли (inan.)",
+            "земли / земель",
           ],
           [
             "instrumental",
-            "землей (arc. землею)",
+            "землей / землею",
             "землями",
           ],
           [
@@ -127998,11 +127998,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "acusativo",
             "землю",
-            "земли (inan.)",
+            "земли / земель",
           ],
           [
             "instrumental",
-            "землей (arc. землею)",
+            "землей / землею",
             "землями",
           ],
           [
@@ -128084,7 +128084,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "neutro",
           "plural",
         ],
-        "note": "Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
+        "note": "Acusativo masc.: igual ao nominativo (inanimado) ou ao genitivo (animado). Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
         "rows": [
           [
             "nominativo",
@@ -128109,7 +128109,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "который (inan.)",
+            "который / которого",
             "которую",
             "которое",
             "которые",
@@ -128154,7 +128154,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Acusativo = nominativo (inanimado) ou genitivo (animado).",
+        "note": "Acusativo = nominativo (inanimado); com ser animado, = genitivo.",
         "rows": [
           [
             "nominativo",
@@ -128173,8 +128173,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "котором (inan.) / которома (anim.)",
-            "которомы (inan.) / которомов (anim.)",
+            "котором",
+            "которомы",
           ],
           [
             "instrumental",
@@ -128213,7 +128213,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "neutro",
           "plural",
         ],
-        "note": "Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
+        "note": "Acusativo masc.: igual ao nominativo (inanimado) ou ao genitivo (animado). Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
         "rows": [
           [
             "nominativo",
@@ -128238,7 +128238,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "который (inan.)",
+            "который / которого",
             "которую",
             "которое",
             "которые",
@@ -128399,7 +128399,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Acusativo = nominativo (inanimado) ou genitivo (animado).",
+        "note": "Acusativo = nominativo (inanimado); com ser animado, = genitivo.",
         "rows": [
           [
             "nominativo",
@@ -128418,8 +128418,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "морями (inan.) / морямиа (anim.)",
-            "морямиы (inan.) / морямиов (anim.)",
+            "морями",
+            "морямиы",
           ],
           [
             "instrumental",
@@ -128885,7 +128885,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "neutro",
           "plural",
         ],
-        "note": "Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
+        "note": "Acusativo masc.: igual ao nominativo (inanimado) ou ao genitivo (animado). Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
         "rows": [
           [
             "nominativo",
@@ -128910,7 +128910,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "небесный (inan.)",
+            "небесный / небесного",
             "небесную",
             "небесное",
             "небесные",
@@ -128956,7 +128956,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "neutro",
           "plural",
         ],
-        "note": "Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
+        "note": "Acusativo masc.: igual ao nominativo (inanimado) ou ao genitivo (animado). Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
         "rows": [
           [
             "nominativo",
@@ -128981,7 +128981,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "небесный (inan.)",
+            "небесный / небесного",
             "небесную",
             "небесное",
             "небесные",
@@ -129432,7 +129432,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Acusativo = nominativo (inanimado) ou genitivo (animado).",
+        "note": "Acusativo = nominativo (inanimado); com ser animado, = genitivo.",
         "rows": [
           [
             "nominativo",
@@ -129451,8 +129451,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "ночью (inan.) / ночьюа (anim.)",
-            "ночьюы (inan.) / ночьюов (anim.)",
+            "ночью",
+            "ночьюы",
           ],
           [
             "instrumental",
@@ -130205,7 +130205,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Acusativo = nominativo (inanimado) ou genitivo (animado).",
+        "note": "Acusativo = nominativo (inanimado); com ser animado, = genitivo.",
         "rows": [
           [
             "nominativo",
@@ -130224,8 +130224,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "плод (inan.) / плода (anim.)",
-            "плоды (inan.) / плодов (anim.)",
+            "плод",
+            "плоды",
           ],
           [
             "instrumental",
@@ -130264,7 +130264,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "neutro",
           "plural",
         ],
-        "note": "Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
+        "note": "Acusativo masc.: igual ao nominativo (inanimado) ou ao genitivo (animado). Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
         "rows": [
           [
             "nominativo",
@@ -130289,7 +130289,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "плодовитый (inan.)",
+            "плодовитый / плодовитого",
             "плодовитую",
             "плодовитое",
             "плодовитые",
@@ -130335,7 +130335,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "neutro",
           "plural",
         ],
-        "note": "Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
+        "note": "Acusativo masc.: igual ao nominativo (inanimado) ou ao genitivo (animado). Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
         "rows": [
           [
             "nominativo",
@@ -130360,7 +130360,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "плодовитый (inan.)",
+            "плодовитый / плодовитого",
             "плодовитую",
             "плодовитое",
             "плодовитые",
@@ -130513,7 +130513,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Acusativo = nominativo (inanimado) ou genitivo (animado).",
+        "note": "Acusativo = nominativo (inanimado); com ser animado, = genitivo.",
         "rows": [
           [
             "nominativo",
@@ -130532,8 +130532,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "посреди (inan.) / посредиа (anim.)",
-            "посредиы (inan.) / посредиов (anim.)",
+            "посреди",
+            "посредиы",
           ],
           [
             "instrumental",
@@ -130572,7 +130572,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "neutro",
           "plural",
         ],
-        "note": "Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
+        "note": "Acusativo masc.: igual ao nominativo (inanimado) ou ao genitivo (animado). Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
         "rows": [
           [
             "nominativo",
@@ -130597,7 +130597,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "приносящий (inan.)",
+            "приносящий / приносящего",
             "приносящюю",
             "приносящее",
             "приносящие",
@@ -131012,11 +131012,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "acusativo",
             "пусту",
-            "пусты (inan.)",
+            "пусты / пуст",
           ],
           [
             "instrumental",
-            "пустой (arc. пустою)",
+            "пустой / пустою",
             "пустами",
           ],
           [
@@ -131051,7 +131051,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "neutro",
           "plural",
         ],
-        "note": "Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
+        "note": "Acusativo masc.: igual ao nominativo (inanimado) ou ao genitivo (animado). Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
         "rows": [
           [
             "nominativo",
@@ -131076,7 +131076,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "пустой (inan.)",
+            "пустой / пустого",
             "пустую",
             "пустое",
             "пустые",
@@ -131121,7 +131121,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Acusativo = nominativo (inanimado) ou genitivo (animado).",
+        "note": "Acusativo = nominativo (inanimado); com ser animado, = genitivo.",
         "rows": [
           [
             "nominativo",
@@ -131140,8 +131140,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "род (inan.) / рода (anim.)",
-            "роды (inan.) / родов (anim.)",
+            "род",
+            "роды",
           ],
           [
             "instrumental",
@@ -131179,7 +131179,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Acusativo = nominativo (inanimado) ou genitivo (animado).",
+        "note": "Acusativo = nominativo (inanimado); com ser animado, = genitivo.",
         "rows": [
           [
             "nominativo",
@@ -131198,8 +131198,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "роду (inan.) / родуа (anim.)",
-            "родуы (inan.) / родуов (anim.)",
+            "роду",
+            "родуы",
           ],
           [
             "instrumental",
@@ -131237,7 +131237,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Acusativo = nominativo (inanimado) ou genitivo (animado).",
+        "note": "Acusativo = nominativo (inanimado); com ser animado, = genitivo.",
         "rows": [
           [
             "nominativo",
@@ -131256,8 +131256,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "свет (inan.) / света (anim.)",
-            "светы (inan.) / светов (anim.)",
+            "свет",
+            "светы",
           ],
           [
             "instrumental",
@@ -131786,11 +131786,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "acusativo",
             "семю",
-            "семи (inan.)",
+            "семи / семь",
           ],
           [
             "instrumental",
-            "семей (arc. семею)",
+            "семей / семею",
             "семями",
           ],
           [
@@ -131825,7 +131825,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "neutro",
           "plural",
         ],
-        "note": "Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
+        "note": "Acusativo masc.: igual ao nominativo (inanimado) ou ao genitivo (animado). Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
         "rows": [
           [
             "nominativo",
@@ -131850,7 +131850,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "сеющую (inan.)",
+            "сеющую / сеющуюого",
             "сеющуюую",
             "сеющуюое",
             "сеющуюые",
@@ -132903,11 +132903,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "acusativo",
             "сушу",
-            "суши (inan.)",
+            "суши / суш",
           ],
           [
             "instrumental",
-            "сушой (arc. сушою)",
+            "сушой / сушою",
             "сушами",
           ],
           [
@@ -132941,7 +132941,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Acusativo = nominativo (inanimado) ou genitivo (animado).",
+        "note": "Acusativo = nominativo (inanimado); com ser animado, = genitivo.",
         "rows": [
           [
             "nominativo",
@@ -132960,8 +132960,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "сушу (inan.) / сушуа (anim.)",
-            "сушуы (inan.) / сушуов (anim.)",
+            "сушу",
+            "сушуы",
           ],
           [
             "instrumental",
@@ -132999,7 +132999,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Acusativo = nominativo (inanimado) ou genitivo (animado).",
+        "note": "Acusativo = nominativo (inanimado); com ser animado, = genitivo.",
         "rows": [
           [
             "nominativo",
@@ -133018,8 +133018,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "так (inan.) / така (anim.)",
-            "таки (inan.) / таков (anim.)",
+            "так",
+            "таки",
           ],
           [
             "instrumental",
@@ -133057,7 +133057,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Acusativo = nominativo (inanimado) ou genitivo (animado).",
+        "note": "Acusativo = nominativo (inanimado); com ser animado, = genitivo.",
         "rows": [
           [
             "nominativo",
@@ -133076,8 +133076,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "тверди (inan.) / твердиа (anim.)",
-            "твердиы (inan.) / твердиов (anim.)",
+            "тверди",
+            "твердиы",
           ],
           [
             "instrumental",
@@ -133173,7 +133173,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Acusativo = nominativo (inanimado) ou genitivo (animado).",
+        "note": "Acusativo = nominativo (inanimado); com ser animado, = genitivo.",
         "rows": [
           [
             "nominativo",
@@ -133192,8 +133192,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "твердью (inan.) / твердьюа (anim.)",
-            "твердьюы (inan.) / твердьюов (anim.)",
+            "твердью",
+            "твердьюы",
           ],
           [
             "instrumental",
@@ -133251,11 +133251,11 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "acusativo",
             "траву",
-            "травы (inan.)",
+            "травы / трав",
           ],
           [
             "instrumental",
-            "травой (arc. травою)",
+            "травой / травою",
             "травами",
           ],
           [
@@ -133289,7 +133289,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Acusativo = nominativo (inanimado) ou genitivo (animado).",
+        "note": "Acusativo = nominativo (inanimado); com ser animado, = genitivo.",
         "rows": [
           [
             "nominativo",
@@ -133308,8 +133308,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "траву (inan.) / травуа (anim.)",
-            "травуы (inan.) / травуов (anim.)",
+            "траву",
+            "травуы",
           ],
           [
             "instrumental",
@@ -133348,7 +133348,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "neutro",
           "plural",
         ],
-        "note": "Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
+        "note": "Acusativo masc.: igual ao nominativo (inanimado) ou ao genitivo (animado). Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
         "rows": [
           [
             "nominativo",
@@ -133373,7 +133373,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "третий (inan.)",
+            "третий / третего",
             "третюю",
             "третее",
             "третие",
@@ -133824,7 +133824,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Acusativo = nominativo (inanimado) ou genitivo (animado).",
+        "note": "Acusativo = nominativo (inanimado); com ser animado, = genitivo.",
         "rows": [
           [
             "nominativo",
@@ -133843,8 +133843,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "хорош (inan.) / хороша (anim.)",
-            "хороши (inan.) / хорошей (anim.)",
+            "хорош",
+            "хороши",
           ],
           [
             "instrumental",
@@ -133883,7 +133883,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "neutro",
           "plural",
         ],
-        "note": "Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
+        "note": "Acusativo masc.: igual ao nominativo (inanimado) ou ao genitivo (animado). Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
         "rows": [
           [
             "nominativo",
@@ -133908,7 +133908,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "acusativo",
-            "хороший (inan.)",
+            "хороший / хорошего",
             "хорошюю",
             "хорошее",
             "хорошие",

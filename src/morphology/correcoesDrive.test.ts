@@ -133,7 +133,7 @@ describe('correções de gramática do Drive', () => {
     expect(es).not.toContain('"esto"');
     for (const [lema, ac, pl] of [['бог', 'бога', 'богов'], ['отец', 'отца', 'отцов'], ['закон', '', '']]) {
       const linha = loadMorphSync('ru').analyze(lema, { posHint: 'noun' })?.tables[0].rows[3].slice(1);
-      expect(linha).toEqual(ac ? [ac, pl] : ['закон (inan.) / закона (anim.)', 'законы (inan.) / законов (anim.)']);
+      expect(linha).toEqual(ac ? [ac, pl] : ['закон', 'законы']);
     }
     expect(txt('ja', '名づける', 'verb')).toContain('nazuke');
   });
