@@ -18,6 +18,10 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 ## leituras-godan
 
 - `呼ぶ`: ERR-124/142 (QA): verbos do texto que abriam a tabela sem leitura.
+- `書く`: ERR-577: adicionar leituras romaji e glosas PT para 書く
+- `救う`: ERR-577: adicionar leituras romaji e glosas PT para 救う
+- `待つ`: ERR-578: adicionar leituras romaji e glosas PT para 待つ
+- `飲む`: ERR-578: adicionar leituras romaji e glosas PT para 飲む
 
 ## palavras-fixas
 

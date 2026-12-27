@@ -36,3 +36,7 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 ## glosas-celulas
 
 - `*`: regere: Cabeçalho verbal de 'regere' exibia glosa truncada '...'.
+
+## graus-irregulares
+
+- `melior`: ERR-589: vincular forma comparativa melior aos graus irregulares de bonus
