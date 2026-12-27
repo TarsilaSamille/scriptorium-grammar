@@ -94,7 +94,7 @@ describe('correções de gramática do Drive', () => {
   it('árabe: raiz separada por espaços não é o lema do nome; أرض é feminina', () => {
     const ar = loadMorphSync('ar');
     expect(ar.analyze('ب د أ', { posHint: 'noun', surface: 'الْبَدْءِ' })?.lemma).toBe('بَدْء');
-    expect(ar.analyze('خ ل ق', { posHint: 'verb', surface: 'فَخَلَقَ' })?.lemma).toBe('خلق');
+    expect(ar.analyze('خ ل ق', { posHint: 'verb', surface: 'فَخَلَقَ' })?.lemma).toBe('خَلَقَ');
     for (const f of ['فيها', 'إليها', 'اليها', 'بها']) expect(ar.lemmaOfForm?.(f)).toEqual([]);
     const formas = (raiz: string, surface: string) => {
       const r = ar.analyze(raiz, { posHint: 'verb', surface });

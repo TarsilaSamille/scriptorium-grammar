@@ -251,7 +251,7 @@ export function buildLemmaOptions(
     : opts1;
   const opts =
     lang === 'grc' ? dropGrcParticipleNoun(q0.trim(), dropGrcStemVariants(opts0))
-    : lang === 'ar' ? arVocalizedNounFirst(analyze, q0.trim(), opts0)
+    : lang === 'ar' ? arFormaDerivadaVocalizada(q0.trim(), arVocalizedNounFirst(analyze, q0.trim(), opts0))
     : opts0;
   // Indonésio: a forma afixada (berfirman, mengasihi) já foi lida como verbo;
   // a classe segue para o lema, senão firman/kasih abriam como substantivo.
@@ -286,6 +286,21 @@ export function buildLemmaOptions(
 }
 
 /**
+ * ERR-550: عَلَّمَ (II forma, “ensinar”) devolvia o lema nu علم, e a tela o
+ * reanalisava como عَلِمَ (I forma, “saber”). Com a shadda digitada, a opção do
+ * verbo derivado leva a própria forma vocalizada como lema.
+ */
+function arFormaDerivadaVocalizada(q: string, opts: ReverseOption[]): ReverseOption[] {
+  if (!/\u0651/.test(q)) return opts;
+  const nu = (s: string) => s.normalize('NFC').replace(/[\u064B-\u065F\u0670\u0640]/g, '');
+  return opts.map((o) =>
+    /derivado/i.test(o.kindLabel) && nu(o.lemma) === nu(q) && o.lemma !== q
+      ? { ...o, lemma: q, wordClass: 'verb' as WordClassId }
+      : o,
+  );
+}
+
+/**
  * ERR-241 (reteste 24/12): em "dixitque" a opção apontava a forma "dixitque",
  * que não existe na tabela, e a célula dixit ficava sem destaque. Sem -que/-ve/
  * -ne, a forma volta a casar com a célula do paradigma.
@@ -313,7 +328,13 @@ function latinEncliticForm(analyze: AnalyzeFn, q: string, opts: ReverseOption[])
  */
 function idDirectLemmaFirst(q: string, opts: ReverseOption[]): ReverseOption[] {
   // Só substantivo derivado (ke-…-an, peN-…-an): belajar continua → ajar.
-  const i = opts.findIndex((o) => o.lemma.toLowerCase() === q.toLowerCase() && /^Substantivo/i.test(o.kindLabel));
+  // ERR-556: classe fechada (bukan, tetapi, dengan) vence o corte de sufixo
+  // (bukan → *buk + -an).
+  const i = opts.findIndex(
+    (o) =>
+      o.lemma.toLowerCase() === q.toLowerCase() &&
+      /^(Substantivo|Partícula|Negação|Conjunção|Preposição|Pronome|Advérbio)/i.test(o.kindLabel),
+  );
   if (i < 0) return opts;
   return [opts[i]];
 }

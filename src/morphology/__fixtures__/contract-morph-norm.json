@@ -641,7 +641,7 @@
         "input": "bon",
         "expected": {
           "lemma": "bon",
-          "kindLabel": "Substantivo",
+          "kindLabel": "Adjetivo",
           "tablesCount": 1,
           "notesCount": 1,
           "extra": ""
@@ -930,7 +930,7 @@
       {
         "input": "كتب",
         "expected": {
-          "lemma": "كتب",
+          "lemma": "كَتَبَ",
           "kindLabel": "Verbo I forma (são)",
           "tablesCount": 3,
           "notesCount": 1,

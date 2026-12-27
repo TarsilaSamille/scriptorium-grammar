@@ -19,6 +19,7 @@
   "목마른": { "lemma": "목마른", "kind": "noun", "gloss": "sedento" },
   "혼돈하고": { "lemma": "혼돈하다", "kind": "adjective", "gloss": "caótico; confuso" },
   "이러므로": { "lemma": "이러므로", "kind": "adverb", "gloss": "portanto; por isso" },
+  "진실로": { "lemma": "진실로", "kind": "adverb", "gloss": "em verdade; verdadeiramente" },
   "그대로": { "lemma": "그대로", "kind": "adverb", "gloss": "assim mesmo; conforme; tal qual" },
   "어찌하여": { "lemma": "어찌하여", "kind": "adverb", "gloss": "por quê; por qual razão" },
   "땅위": { "lemma": "땅위", "kind": "noun", "gloss": "terra" },

@@ -97043,31 +97043,34 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo",
+    "kindId": "adjective",
+    "kindLabel": "Adjetivo",
     "lemma": "bon",
     "notes": [
-      "Plural: +s; -eau→-eaux, -al→-aux (journal→journaux); -s/-x/-z invariáveis.",
+      "Adjetivo irregular: dobra o «n» no feminino; comparativo irregular «meilleur».",
     ],
     "tables": [
       {
-        "caption": "Substantivo — bon",
+        "caption": "Adjetivo — bon",
         "head": [
-          "número",
-          "forma",
+          "",
+          "masculino",
+          "feminino",
         ],
-        "note": "Gênero: masculino / feminino (ver dicionário).",
+        "note": "Adjetivo irregular: dobra o «n» no feminino; comparativo irregular «meilleur».",
         "rows": [
           [
             "singular",
             "bon",
+            "bonne",
           ],
           [
             "plural",
             "bons",
+            "bonnes",
           ],
         ],
-        "section": "Substantivo",
+        "section": "Adjetivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/bon#French",
@@ -97076,33 +97079,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo",
-    "lemma": "bonne",
+    "kindId": "adjective",
+    "kindLabel": "Adjetivo",
+    "lemma": "bon",
     "notes": [
-      "Plural: +s; -eau→-eaux, -al→-aux (journal→journaux); -s/-x/-z invariáveis.",
-      "Forma pode ser substantivo ou adjetivo.",
+      "Adjetivo irregular: dobra o «n» no feminino; comparativo irregular «meilleur».",
     ],
     "tables": [
-      {
-        "caption": "Substantivo — bonne",
-        "head": [
-          "número",
-          "forma",
-        ],
-        "note": "Gênero: masculino / feminino (ver dicionário).",
-        "rows": [
-          [
-            "singular",
-            "bonne",
-          ],
-          [
-            "plural",
-            "bonnes",
-          ],
-        ],
-        "section": "Substantivo",
-      },
       {
         "caption": "Adjetivo — bonne",
         "head": [
@@ -97110,23 +97093,23 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "masculino",
           "feminino",
         ],
-        "note": "Grau: plus/moins + adjetivo; superlativo le/la/les plus…; meilleur (melhor), pire (pior).",
+        "note": "Adjetivo irregular: dobra o «n» no feminino; comparativo irregular «meilleur».",
         "rows": [
           [
             "singular",
-            "bonne",
+            "bon",
             "bonne",
           ],
           [
             "plural",
-            "bonnes",
+            "bons",
             "bonnes",
           ],
         ],
         "section": "Adjetivo",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/bonne#French",
+    "wikiUrl": "https://en.wiktionary.org/wiki/bon#French",
   },
   "cela": {
     "action": null,
@@ -136983,7 +136966,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَاْجُلُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -137561,7 +137544,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَاْرُضُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -137652,69 +137635,35 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindId": "pronoun",
     "kindLabel": "Pronome",
     "lemma": "التي",
-    "notes": [],
+    "notes": [
+      "Pronome relativo (الاسم الموصول): concorda em gênero e número com o antecedente definido.",
+    ],
     "tables": [
       {
-        "caption": "Pronomes pessoais (الضَّمَائِر)",
+        "caption": "الأسماء الموصولة (pronomes relativos)",
         "head": [
-          "pessoa",
-          "independente",
-          "sufixo (-i/-ka…)",
+          "Número",
+          "Masculino",
+          "Feminino",
         ],
-        "note": "Sufixos indicam posse/objeto (كِتَابِي meu livro).",
+        "note": "Concordam em gênero e número com o antecedente definido (ex.: الرَّجُلُ الَّذِي — o homem que).",
         "rows": [
           [
-            "1ª sg",
-            "أَنَا",
-            "ـِي / ـنِي",
+            "Singular",
+            "الَّذِي",
+            "الَّتِي",
           ],
           [
-            "2ª sg m",
-            "أَنْتَ",
-            "ـكَ",
+            "Dual",
+            "اللَّذَانِ",
+            "اللَّتَانِ",
           ],
           [
-            "2ª sg f",
-            "أَنْتِ",
-            "ـكِ",
-          ],
-          [
-            "3ª sg m",
-            "هُوَ",
-            "ـهُ",
-          ],
-          [
-            "3ª sg f",
-            "هِيَ",
-            "ـهَا",
-          ],
-          [
-            "1ª pl",
-            "نَحْنُ",
-            "ـنَا",
-          ],
-          [
-            "2ª pl m",
-            "أَنْتُمْ",
-            "ـكُمْ",
-          ],
-          [
-            "2ª pl f",
-            "أَنْتُنَّ",
-            "ـكُنَّ",
-          ],
-          [
-            "3ª pl m",
-            "هُمْ",
-            "ـهُمْ",
-          ],
-          [
-            "3ª pl f",
-            "هُنَّ",
-            "ـهُنَّ",
+            "Plural",
+            "الَّذِينَ",
+            "اللَّاتِي / اللَّوَاتِي",
           ],
         ],
-        "section": "Pronome",
         "wordClass": "pronoun",
       },
     ],
@@ -137805,7 +137754,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَاْلُجُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -138345,7 +138294,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَاْلُمُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -139004,7 +138953,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَاْمُرُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -139240,7 +139189,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَاْنُتُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -139362,7 +139311,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَاْنُكُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -139824,7 +139773,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَبْعُلُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -139946,7 +139895,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَبْسُلُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -140146,7 +140095,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَبْعُلُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -140345,7 +140294,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَتْقُتُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -140467,7 +140416,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَتْقُتُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -140844,7 +140793,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَحْلُمُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -141484,13 +141433,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "gloss": null,
     "kindId": "verb",
     "kindLabel": "Verbo I forma (são)",
-    "lemma": "علم",
+    "lemma": "عَلِمَ",
     "notes": [
       "Verbo I forma, raiz sã (فَعِلَ / يَفْعَلُ).",
     ],
     "tables": [
       {
-        "caption": "Passado (الماضي) — علم",
+        "caption": "Passado (الماضي) — عَلِمَ",
         "head": [
           "",
           "1ª sg",
@@ -141524,7 +141473,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "verb",
       },
       {
-        "caption": "Presente (المضارع) — علم",
+        "caption": "Presente (المضارع) — عَلِمَ",
         "head": [
           "",
           "1ª sg",
@@ -141558,12 +141507,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "verb",
       },
       {
-        "caption": "Imperativo · masdar — علم",
+        "caption": "Imperativo · masdar — عَلِمَ",
         "head": [
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَعْلَمُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -141598,7 +141547,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "verb",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%D8%B9%D9%84%D9%85#Arabic",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%D8%B9%D9%8E%D9%84%D9%90%D9%85%D9%8E#Arabic",
   },
   "علمت": {
     "action": null,
@@ -141685,7 +141634,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَعْلَمُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -141987,7 +141936,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَاْرُسُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -142343,7 +142292,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَفْعُلُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -142465,7 +142414,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَعْلُتُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -143384,7 +143333,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَقْدُشُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -143427,13 +143376,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "gloss": null,
     "kindId": "verb",
     "kindLabel": "Verbo I forma (são)",
-    "lemma": "قرب",
+    "lemma": "قَرُبَ",
     "notes": [
       "Verbo I forma, raiz sã (فَعُلَ / يَفْعُلُ).",
     ],
     "tables": [
       {
-        "caption": "Passado (الماضي) — قرب",
+        "caption": "Passado (الماضي) — قَرُبَ",
         "head": [
           "",
           "1ª sg",
@@ -143467,7 +143416,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "verb",
       },
       {
-        "caption": "Presente (المضارع) — قرب",
+        "caption": "Presente (المضارع) — قَرُبَ",
         "head": [
           "",
           "1ª sg",
@@ -143501,12 +143450,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "verb",
       },
       {
-        "caption": "Imperativo · masdar — قرب",
+        "caption": "Imperativo · masdar — قَرُبَ",
         "head": [
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَقْرُبُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -143541,7 +143490,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "verb",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%D9%82%D8%B1%D8%A8#Arabic",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%D9%82%D9%8E%D8%B1%D9%8F%D8%A8%D9%8E#Arabic",
   },
   "قلب": {
     "action": null,
@@ -143628,7 +143577,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَقْلُبُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -143750,7 +143699,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَقْلُبُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -144504,7 +144453,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَمْرَأُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -144547,13 +144496,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "gloss": null,
     "kindId": "verb",
     "kindLabel": "Verbo I forma (são)",
-    "lemma": "ملك",
+    "lemma": "مَلَكَ",
     "notes": [
       "Verbo I forma, raiz sã (فَعَلَ / يَفْعِلُ).",
     ],
     "tables": [
       {
-        "caption": "Passado (الماضي) — ملك",
+        "caption": "Passado (الماضي) — مَلَكَ",
         "head": [
           "",
           "1ª sg",
@@ -144587,7 +144536,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "verb",
       },
       {
-        "caption": "Presente (المضارع) — ملك",
+        "caption": "Presente (المضارع) — مَلَكَ",
         "head": [
           "",
           "1ª sg",
@@ -144621,12 +144570,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "verb",
       },
       {
-        "caption": "Imperativo · masdar — ملك",
+        "caption": "Imperativo · masdar — مَلَكَ",
         "head": [
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَمْلِكُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -144661,7 +144610,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "verb",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%D9%85%D9%84%D9%83#Arabic",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%D9%85%D9%8E%D9%84%D9%8E%D9%83%D9%8E#Arabic",
   },
   "من": {
     "action": null,
@@ -145163,7 +145112,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَنْفُسُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -145399,7 +145348,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَنْقُلُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -145989,7 +145938,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَاْخُذُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -146160,7 +146109,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَتْغُرُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -146282,7 +146231,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَوْسُكُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -146405,7 +146354,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَسْكُنُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -147174,7 +147123,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "categoria",
           "forma",
         ],
-        "note": "Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.",
+        "note": "Futuro: سَـ ou سوف + presente (سَيَيْقُلُ). Negação do passado: لَمْ + presente jussivo.",
         "rows": [
           [
             "imperativo 2ª m",
@@ -169683,7 +169632,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Palavra (por caractere)",
     "lemma": "們",
     "notes": [
-      "Leitura: mén.",
+      "Leitura: men.",
       "Chinês não flexiona: tempo/aspecto vão em partículas (了, 過, 在) e o sentido, nos caracteres.",
     ],
     "tables": [
@@ -169697,7 +169646,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "們",
-            "mén",
+            "men",
           ],
         ],
         "section": "Caracteres",
@@ -171793,7 +171742,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Palavra (por caractere)",
     "lemma": "為",
     "notes": [
-      "Leitura: wéi.",
+      "Leitura: wèi.",
       "Chinês não flexiona: tempo/aspecto vão em partículas (了, 過, 在) e o sentido, nos caracteres.",
     ],
     "tables": [
@@ -171807,7 +171756,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "為",
-            "wéi",
+            "wèi",
           ],
         ],
         "section": "Caracteres",

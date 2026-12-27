@@ -32,7 +32,7 @@ describe('reteste QA 24/12 (22h)', () => {
     expect(cells(an('heb', 'הָיָה'))).toContain('יְהִי');
   });
   it('ERR-272/273/283: moldes árabes', () => {
-    expect(an('ar', 'يَغْفِرُ').lemma).toBe('غفر');
+    expect(an('ar', 'يَغْفِرُ').lemma).toBe('غَفَرَ');
     expect(an('ar', 'تَعْلِيم').extra).toContain('علم');
     expect(opts('ar', 'مَالِك')[0].kindLabel).toBe('Substantivo');
     expect(cells(an('ar', 'مَلَكُوت')).join(' ')).not.toContain('ملكوتون');
