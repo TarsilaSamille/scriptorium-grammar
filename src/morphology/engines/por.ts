@@ -476,6 +476,18 @@ const PT_MASC_EXCECOES = new Set([
   'dogma', 'estigma', 'telefonema', 'papa', 'guia', 'pijama',
 ]);
 
+function reversePtNounPl(low: string): string | undefined {
+  if (!ptNounPlReverse) {
+    ptNounPlReverse = new Map();
+    for (const k of Object.keys(PT_NOUN_PL)) {
+      const v = PT_NOUN_PL[k];
+      if (!ptNounPlReverse.has(v)) ptNounPlReverse.set(v, k);
+    }
+  }
+  return ptNounPlReverse.get(low);
+}
+let ptNounPlReverse: Map<string, string> | null = null;
+
 function nounTables(word: string): { tables: MorphTable[]; notes: string[] } {
   const low = word.toLowerCase();
   let gender = 'masculino / feminino (ver dicionário)';
@@ -484,7 +496,7 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[] } {
   // ERR-coração: -ção/-a que são masculinos.
   if (PT_MASC_EXCECOES.has(low)) gender = 'masculino';
   let plural = word + 's';
-  const irregPl = Object.keys(PT_NOUN_PL).find((k) => PT_NOUN_PL[k] === low);
+  const irregPl = reversePtNounPl(low);
   if (irregPl) plural = irregPl;
   else if (/[aeiou]s$/.test(low)) plural = word;
   // -ção/-são já são sufixos de formação de substantivo: o plural é só -ões

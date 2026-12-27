@@ -316,6 +316,8 @@ function regularTables(display: string, stem: string, conj: string): MorphTable[
   ];
 }
 
+let frPlIrregReverse: Map<string, string> | null = null;
+
 function nounTables(word: string): { tables: MorphTable[]; notes: string[] } {
   const low = word.toLowerCase();
   let gender = 'masculino / feminino (ver dicionário)';
@@ -323,7 +325,14 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[] } {
   else if (/(age|ment|eau|isme|al|er|oir|teur)$/.test(low)) gender = 'masculino (provável)';
   else if (/(tion|sion|té|ance|ence|ure|ette|elle|aison|ade)$/.test(low)) gender = 'feminino (provável)';
   let plural = word + 's';
-  const irregPl = Object.keys(FR_PL_IRREG).find((k) => FR_PL_IRREG[k] === low);
+  if (!frPlIrregReverse) {
+    frPlIrregReverse = new Map();
+    for (const k of Object.keys(FR_PL_IRREG)) {
+      const v = FR_PL_IRREG[k];
+      if (!frPlIrregReverse.has(v)) frPlIrregReverse.set(v, k);
+    }
+  }
+  const irregPl = frPlIrregReverse.get(low);
   if (irregPl) plural = irregPl;
   else if (/[sxz]$/.test(low)) plural = word;
   else if (low.endsWith('eau')) plural = word.slice(0, -3) + 'eaux';

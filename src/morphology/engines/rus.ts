@@ -164,11 +164,20 @@ const RU_GLOSS: Record<string, string> = semProto(RU_GLOSS_JSON) as unknown as R
 // Verbos de movimento: unidirecional × multidirecional.
 const MOTION_NOTES: Record<string, string> = semProto(MOTION_NOTES_JSON) as unknown as Record<string, string>;
 
+let aspectPairsReverse: Map<string, string> | null = null;
+
 /** Nota de par aspectual/movimento para o cartão do verbo. */
 export function russianPairNote(lemma: string): string | null {
   if (ASPECT_PAIRS[lemma])
     return `Par aspectual: ${lemma} (imperf.) ↔ ${ASPECT_PAIRS[lemma]} (perf.).`;
-  const pf = Object.keys(ASPECT_PAIRS).find((k) => ASPECT_PAIRS[k] === lemma);
+  if (!aspectPairsReverse) {
+    aspectPairsReverse = new Map();
+    for (const k of Object.keys(ASPECT_PAIRS)) {
+      const v = ASPECT_PAIRS[k];
+      if (!aspectPairsReverse.has(v)) aspectPairsReverse.set(v, k);
+    }
+  }
+  const pf = aspectPairsReverse.get(lemma);
   if (pf) return `Par aspectual: ${pf} (imperf.) ↔ ${lemma} (perf.).`;
   if (MOTION_NOTES[lemma]) return MOTION_NOTES[lemma];
   return null;

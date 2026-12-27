@@ -54,15 +54,21 @@ function lemaDeRaizArabe(lemma: string, opts: MorphAnalyzeOptions, ehIya: (raiz:
     return junta.replace(/^([ء-ي])[وي](?=[^وي]$)/, '$1ا').replace(/^(..)و$/, '$1ا').replace(/^(..)ي$/, '$1ى');
   }
   if (!opts.surface) return junta;
-  const V = '[\u064B-\u0652\u0670]*';
   return opts.surface
     .normalize('NFC')
-    .replace(new RegExp(`^(?:[وف]${V})?(?:[بك]${V})?ا${V}ل${V}(?=[ء-ي])`), '')
-    .replace(new RegExp(`^(?:[وف]${V})?ل${V}ل${V}(?=[ء-ي]${V}[ء-ي])`), '')
-    .replace(/^([ء-ي])\u0651/, '$1')
-    .replace(/\u064B?ا\u064B?$/, (fim) => (fim.includes('\u064B') ? '' : fim))
-    .replace(/[\u064B-\u0650]$/, '');
+    .replace(AR_DEF_PREFIX_RE, '')
+    .replace(AR_LILL_PREFIX_RE, '')
+    .replace(AR_INIT_SHADDA_RE, '$1')
+    .replace(AR_TANWIN_ALIF_RE, (fim) => (fim.includes('\u064B') ? '' : fim))
+    .replace(AR_CASE_END_RE, '');
 }
+
+const AR_V = '[\u064B-\u0652\u0670]*';
+const AR_DEF_PREFIX_RE = new RegExp(`^(?:[وف]${AR_V})?(?:[بك]${AR_V})?ا${AR_V}ل${AR_V}(?=[ء-ي])`);
+const AR_LILL_PREFIX_RE = new RegExp(`^(?:[وف]${AR_V})?ل${AR_V}ل${AR_V}(?=[ء-ي]${AR_V}[ء-ي])`);
+const AR_INIT_SHADDA_RE = /^([ء-ي])\u0651/;
+const AR_TANWIN_ALIF_RE = /\u064B?ا\u064B?$/;
+const AR_CASE_END_RE = /[\u064B-\u0650]$/;
 
 export interface MorphAdapter {
   analyze: (lemma: string, stemOrOpts?: string | MorphAnalyzeOptions) => NormAnalysis | null;
@@ -80,7 +86,11 @@ function ehVerboDoDicionario(lang: string, lemma: string): boolean | null {
   if (!mapa) return null;
   let c = verbosConhecidos.get(lang);
   if (!c || c.versao !== verbLemmaVersion()) {
-    c = { versao: verbLemmaVersion(), lemas: new Set(Object.values(mapa).map((l) => l.toLowerCase())) };
+    const lemas = new Set<string>();
+    for (const v of Object.values(mapa)) {
+      lemas.add(v.toLowerCase());
+    }
+    c = { versao: verbLemmaVersion(), lemas };
     verbosConhecidos.set(lang, c);
   }
   return c.lemas.has(lemma.toLowerCase());

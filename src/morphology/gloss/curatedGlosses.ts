@@ -15,6 +15,68 @@ const STATIC_GLOSS: StaticGlossMap = nullProtoObject();
 const STATIC_TRANSLIT: StaticTranslitMap = nullProtoObject();
 const PRIORITY = new Set<string>();
 
+const HEBREW_CANTILLATION = /[\u0591-\u05AF\u05BD\u05C0\u05C3\u05C6]/g;
+const HEBREW_MARKS = /[\u0591-\u05C7]/g;
+const HEB_NIQQUD = /[\u05B0-\u05C7]/;
+const HEBREW_FINALS: Record<string, string> = {
+  ך: 'כ',
+  ם: 'מ',
+  ן: 'נ',
+  ף: 'פ',
+  ץ: 'צ',
+};
+
+function normalizeHebrew(s: string): string {
+  return s
+    .normalize('NFC')
+    .replace(HEBREW_MARKS, '')
+    .replace(/[ךםןףץ]/g, (ch) => HEBREW_FINALS[ch] ?? ch)
+    .replace(/\u05E9/g, 'ש');
+}
+
+// Índices pré-computados para heb: evitam duas varreduras completas de Object.keys() por consulta.
+let HEB_POINTED_INDEX = new Map<string, string[]>();
+let HEB_FOLDED_ALL_INDEX = new Map<string, string[]>();
+let HEB_FOLDED_BARE_INDEX = new Map<string, string[]>();
+
+function rebuildHebrewIndexes(): void {
+  const table = STATIC_GLOSS.heb;
+  const pointedIdx = new Map<string, string[]>();
+  const foldedAllIdx = new Map<string, string[]>();
+  const foldedBareIdx = new Map<string, string[]>();
+  if (table) {
+    for (const key of Object.keys(table)) {
+      const pKey = key.normalize('NFC').replace(HEBREW_CANTILLATION, '');
+      let pList = pointedIdx.get(pKey);
+      if (!pList) {
+        pList = [];
+        pointedIdx.set(pKey, pList);
+      }
+      pList.push(key);
+
+      const fKey = normalizeHebrew(key);
+      let aList = foldedAllIdx.get(fKey);
+      if (!aList) {
+        aList = [];
+        foldedAllIdx.set(fKey, aList);
+      }
+      aList.push(key);
+
+      if (!HEB_NIQQUD.test(key)) {
+        let bList = foldedBareIdx.get(fKey);
+        if (!bList) {
+          bList = [];
+          foldedBareIdx.set(fKey, bList);
+        }
+        bList.push(key);
+      }
+    }
+  }
+  HEB_POINTED_INDEX = pointedIdx;
+  HEB_FOLDED_ALL_INDEX = foldedAllIdx;
+  HEB_FOLDED_BARE_INDEX = foldedBareIdx;
+}
+
 function loadInitial(): void {
   const data = curatedJson as {
     staticGloss?: StaticGlossMap;
@@ -45,6 +107,7 @@ function loadInitial(): void {
       flat[k] = v;
     }
   }
+  rebuildHebrewIndexes();
 }
 
 loadInitial();
@@ -54,6 +117,7 @@ export function applyCuratedGlossesOverlay(overlay: {
   priorityKeys?: string[];
   staticTranslit?: StaticTranslitMap;
 }): void {
+  let hebChanged = false;
   for (const [lang, entries] of Object.entries(overlay.staticGloss ?? {})) {
     if (!isSafeKey(lang) || !entries || typeof entries !== 'object' || Array.isArray(entries)) {
       continue;
@@ -62,6 +126,7 @@ export function applyCuratedGlossesOverlay(overlay: {
     const target = existing ?? nullProtoObject<Record<string, CuratedGlossEntry>>();
     if (!existing) STATIC_GLOSS[lang] = target;
     safeCopyInto(target as Record<string, unknown>, entries as Record<string, unknown>);
+    if (lang === 'heb') hebChanged = true;
   }
   for (const pk of overlay.priorityKeys ?? []) {
     if (typeof pk === 'string') PRIORITY.add(pk.normalize('NFC'));
@@ -75,28 +140,10 @@ export function applyCuratedGlossesOverlay(overlay: {
     if (!existing) STATIC_TRANSLIT[lang] = target;
     safeCopyInto(target as Record<string, unknown>, entries as Record<string, unknown>);
   }
-}
-
-const HEBREW_CANTILLATION = /[\u0591-\u05AF\u05BD\u05C0\u05C3\u05C6]/g;
-const HEBREW_MARKS = /[\u0591-\u05C7]/g;
-const HEBREW_FINALS: Record<string, string> = {
-  ך: 'כ',
-  ם: 'מ',
-  ן: 'נ',
-  ף: 'פ',
-  ץ: 'צ',
-};
-
-function normalizeHebrew(s: string): string {
-  return s
-    .normalize('NFC')
-    .replace(HEBREW_MARKS, '')
-    .replace(/[ךםןףץ]/g, (ch) => HEBREW_FINALS[ch] ?? ch)
-    .replace(/\u05E9/g, 'ש');
+  if (hebChanged) rebuildHebrewIndexes();
 }
 
 const EDGE_PUNCT = /^[\s.,;:!?…"'()\[\]«»·—–-]+|[\s.,;:!?…"'()\[\]«»·—–-]+$/g;
-const HEB_NIQQUD = /[\u05B0-\u05C7]/;
 
 function lookupForms(lang: string, word: string): string[] {
   const trimmed = word.trim();
@@ -106,20 +153,15 @@ function lookupForms(lang: string, word: string): string[] {
     const rawNfc = trimmed.normalize('NFC');
     return rawNfc && rawNfc !== nfc ? [rawNfc, nfc] : [nfc];
   }
-  const table = STATIC_GLOSS.heb ?? {};
   const pointed = nfc.replace(HEBREW_CANTILLATION, '');
-  const pointedKeys = Object.keys(table).filter(
-    (key) => key.normalize('NFC').replace(HEBREW_CANTILLATION, '') === pointed,
-  );
+  const pointedKeys = HEB_POINTED_INDEX.get(pointed) ?? [];
   const canonical = normalizeHebrew(nfc);
   const inputHasNiqqud = HEB_NIQQUD.test(pointed);
   // Se a entrada hebraica está vocalizada (ex.: יִכָּתֵב Nif'al ou כִּתְבוּ Imperativo),
   // só aceita fallback em chaves SEM niqqud — nunca cruza com outra forma vocalizada.
-  const foldedKeys = Object.keys(table).filter(
-    (key) =>
-      normalizeHebrew(key) === canonical &&
-      (!inputHasNiqqud || !HEB_NIQQUD.test(key)),
-  );
+  const foldedKeys =
+    (inputHasNiqqud ? HEB_FOLDED_BARE_INDEX.get(canonical) : HEB_FOLDED_ALL_INDEX.get(canonical)) ??
+    [];
   return [...pointedKeys, pointed, ...foldedKeys, canonical, nfc];
 }
 

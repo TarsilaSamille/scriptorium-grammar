@@ -33,6 +33,10 @@ function splitCellForms(cell: string): string[] {
     .filter((s) => s.length > 0 && s !== '—' && s !== '-');
 }
 
+const PAREN_CONTENT_RE = /\(([^)]+)\)/g;
+const PAREN_STRIP_RE = /\([^)]+\)/g;
+const GENERIC_COL_RE = /^(forma|form|valor|value|uso|use)$/i;
+
 function matchSurfaceInCell(surface: string, surfaceBare: string, cell: string): 'exact' | 'bare' | null {
   const trimmed = cell.trim();
   if (!trimmed || trimmed === '—') return null;
@@ -40,18 +44,24 @@ function matchSurfaceInCell(surface: string, surfaceBare: string, cell: string):
   const parts = splitCellForms(trimmed);
   for (const p of parts) {
     if (p === surface) return 'exact';
-    // Trata ν móvel grego: λύουσι(ν) casa com λύουσι e λύουσιν
-    const expanded = p.replace(/\(([^)]+)\)/g, '$1');
-    const stripped = p.replace(/\([^)]+\)/g, '');
-    if (expanded === surface || stripped === surface) return 'exact';
+    if (p.includes('(')) {
+      // Trata ν móvel grego: λύουσι(ν) casa com λύουσι e λύουσιν
+      if (p.replace(PAREN_CONTENT_RE, '$1') === surface || p.replace(PAREN_STRIP_RE, '') === surface) {
+        return 'exact';
+      }
+    }
   }
-  if (surfaceBare && bareKey(trimmed) === surfaceBare) return 'bare';
+  if (!surfaceBare) return null;
+  if (bareKey(trimmed) === surfaceBare) return 'bare';
   for (const p of parts) {
-    if (surfaceBare && bareKey(p) === surfaceBare) return 'bare';
-    const expanded = p.replace(/\(([^)]+)\)/g, '$1');
-    const stripped = p.replace(/\([^)]+\)/g, '');
-    if (surfaceBare && (bareKey(expanded) === surfaceBare || bareKey(stripped) === surfaceBare)) {
-      return 'bare';
+    if (bareKey(p) === surfaceBare) return 'bare';
+    if (p.includes('(')) {
+      if (
+        bareKey(p.replace(PAREN_CONTENT_RE, '$1')) === surfaceBare ||
+        bareKey(p.replace(PAREN_STRIP_RE, '')) === surfaceBare
+      ) {
+        return 'bare';
+      }
     }
   }
   return null;
@@ -114,25 +124,36 @@ export function parseMorphOccurrence(
   // Deduplica matches idênticos (section + caption + rowLabel + colLabel)
   const seen = new Set<string>();
   const matches: OccurrenceMatch[] = [];
-  for (const m of [...exactMatches, ...bareMatches]) {
-    const k = `${m.section}|${m.caption}|${m.rowLabel}|${m.colLabel}`;
-    if (seen.has(k)) continue;
-    seen.add(k);
-    matches.push(m);
+  for (const list of [exactMatches, bareMatches]) {
+    for (const m of list) {
+      const k = `${m.section}|${m.caption}|${m.rowLabel}|${m.colLabel}`;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      matches.push(m);
+    }
   }
 
   const kindLabel = trText(resolved.kindLabel, uiLang);
   const primary = matches[0];
   const parts: string[] = [kindLabel];
+  const partSet = new Set<string>([kindLabel.toLowerCase()]);
   if (primary) {
-    if (primary.section && primary.section.toLowerCase() !== kindLabel.toLowerCase()) {
-      parts.push(primary.section);
+    if (primary.section) {
+      const secLow = primary.section.toLowerCase();
+      if (!partSet.has(secLow)) {
+        parts.push(primary.section);
+        partSet.add(secLow);
+      }
     }
-    if (primary.caption && !parts.some((p) => p.toLowerCase() === primary.caption.toLowerCase())) {
-      parts.push(primary.caption);
+    if (primary.caption) {
+      const capLow = primary.caption.toLowerCase();
+      if (!partSet.has(capLow)) {
+        parts.push(primary.caption);
+        partSet.add(capLow);
+      }
     }
     if (primary.rowLabel) parts.push(primary.rowLabel);
-    if (primary.colLabel && !/^(forma|form|valor|value|uso|use)$/i.test(primary.colLabel)) {
+    if (primary.colLabel && !GENERIC_COL_RE.test(primary.colLabel)) {
       parts.push(primary.colLabel);
     }
   }

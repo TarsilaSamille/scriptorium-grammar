@@ -130,7 +130,17 @@ function lemaVocalizadoDoVerbete(
   if (tab !== 'heb' || !lema || !/^[\u0591-\u05F4]+$/.test(lema)) return undefined;
   if (/[\u05B0-\u05BC\u05C7]/.test(lema)) return lema;
   const consoantes = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '');
-  const base = analysis?.tables.flatMap((t) => t.rows).find((r) => r[0] === 'base')?.[1];
+  let base: string | undefined;
+  if (analysis) {
+    outer: for (const t of analysis.tables) {
+      for (const r of t.rows) {
+        if (r[0] === 'base') {
+          base = r[1];
+          break outer;
+        }
+      }
+    }
+  }
   return base && consoantes(base) === consoantes(lema) ? base : undefined;
 }
 

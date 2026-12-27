@@ -62,7 +62,36 @@ interface GrammarResolveInput {
   properLabel?: string;
 }
 
+const RESOLVE_CACHE_MAX = 128;
+const PARSE_CACHE_MAX = 256;
+const resolveCache = new Map<string, string>();
+const parseCache = new Map<string, string>();
+
+function lruGet(cache: Map<string, string>, key: string): string | undefined {
+  const hit = cache.get(key);
+  if (hit === undefined) return undefined;
+  cache.delete(key);
+  cache.set(key, hit);
+  return hit;
+}
+
+function lruSet(cache: Map<string, string>, max: number, key: string, value: string): void {
+  if (cache.has(key)) cache.delete(key);
+  else if (cache.size >= max) {
+    const oldest = cache.keys().next().value;
+    if (oldest !== undefined) cache.delete(oldest);
+  }
+  cache.set(key, value);
+}
+
+function clearBundleCaches(): void {
+  resolveCache.clear();
+  parseCache.clear();
+}
+
 function resolveGrammar(inputJson: string): string {
+  const cached = lruGet(resolveCache, inputJson);
+  if (cached !== undefined) return cached;
   const input = JSON.parse(inputJson) as GrammarResolveInput;
   const tab: LangTab = toTab(input.lang);
   // O app manda a etiqueta crua do dicionário (DET, NOUN+AUX) ou a classe já pronta.
@@ -141,12 +170,14 @@ function resolveGrammar(inputJson: string): string {
           action: analysis?.action ?? null,
         }
       : null;
-  return JSON.stringify({
+  const serialized = JSON.stringify({
     paradigm,
     ...vm,
     isProper: vm.activeClass === 'proper',
     formsForOccurrences,
   });
+  lruSet(resolveCache, RESOLVE_CACHE_MAX, inputJson, serialized);
+  return serialized;
 }
 
 function reverseLemmas(lang: string, query: string): string {
@@ -370,18 +401,29 @@ const api = {
   stripHebrewProclitics: (word: string): string => JSON.stringify(stripHebrewProclitics(word)),
   isArabicNominalWithBareRoot: (word: string, rawRoot?: string): boolean =>
     isArabicNominalWithBareRoot(word, rawRoot),
-  applyDataOverlay: (overlayJson: string): string[] => applyDataOverlay(overlayJson),
+  applyDataOverlay: (overlayJson: string): string[] => {
+    clearBundleCaches();
+    return applyDataOverlay(overlayJson);
+  },
   /**
    * Injeta os mapas forma → lema verbal por língua. JSON de entrada:
    *   {"en":{"born":"bear"},"es":{...}}   (uma ou mais línguas)
    * ou {"lang":"en","lemmas":{"born":"bear"}} (envelope de uma língua).
    * Devolve as línguas instaladas. Substitui cada mapa por padrão.
    */
-  installVerbLemmas: (json: string): string[] => installVerbLemmasStore(json),
+  installVerbLemmas: (json: string): string[] => {
+    clearBundleCaches();
+    return installVerbLemmasStore(json);
+  },
   parseOccurrence: (lang: string, surface: string, appLanguage?: string): string => {
     const code = appLangCode(appLanguage);
     const ui: 'pt' | 'en' | 'es' = code === 'es' ? 'es' : code === 'en' ? 'en' : 'pt';
-    return JSON.stringify(parseMorphOccurrence(toTab(lang), surface, undefined, ui));
+    const key = `${lang}\0${ui}\0${surface}`;
+    const cached = lruGet(parseCache, key);
+    if (cached !== undefined) return cached;
+    const serialized = JSON.stringify(parseMorphOccurrence(toTab(lang), surface, undefined, ui));
+    lruSet(parseCache, PARSE_CACHE_MAX, key, serialized);
+    return serialized;
   },
   disambiguatePosInContext: (lang: string, tokensJson: string, index: number): string => {
     const tokens = JSON.parse(tokensJson) as string[];

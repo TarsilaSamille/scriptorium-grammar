@@ -389,27 +389,45 @@ function penultCirc(form: string, longUI = false): string {
  */
 type StopClass = 'dental' | 'velar' | 'labial';
 const M = '([\\u0300-\\u036f]*)';
+const DENTAL_DROP_RE = new RegExp(`[ζδθ]${M}(σ|κ)`, 'g');
+const DENTAL_SIGMA_RE = new RegExp(`[ζδθ]${M}(μ|τ|θ)`, 'g');
+const VELAR_STH_RE = new RegExp(`[κγχ]${M}σθ`, 'g');
+const VELAR_S_RE = new RegExp(`[κγχ]${M}σ`, 'g');
+const VELAR_K_RE = new RegExp(`[κγχ]${M}κ`, 'g');
+const VELAR_TH_RE = new RegExp(`[κγχ]${M}θ`, 'g');
+const VELAR_M_RE = new RegExp(`[κγχ]${M}μ`, 'g');
+const VELAR_T_RE = new RegExp(`[κγχ]${M}τ`, 'g');
+const LABIAL_STH_RE = new RegExp(`[πβφ]${M}σθ`, 'g');
+const LABIAL_S_RE = new RegExp(`[πβφ]${M}σ`, 'g');
+const LABIAL_K_RE = new RegExp(`[πβφ]${M}κ`, 'g');
+const LABIAL_TH_RE = new RegExp(`[πβφ]${M}θ`, 'g');
+const LABIAL_M_RE = new RegExp(`[πβφ]${M}μ`, 'g');
+const LABIAL_T_RE = new RegExp(`[πβφ]${M}τ`, 'g');
+const LABIAL_MMM_RE = /μ([\u0300-\u036f]*)μμ/g; // πέμπ + μαι → πέπεμμαι
+const GRC_PREFS = ['παρα', 'κατα', 'μετα', 'περι', 'προς', 'ανα', 'απο', 'δια', 'επι', 'υπο', 'εισ', 'συν', 'προ', 'εξ', 'εκ', 'εν', 'αν', 'απ', 'δι', 'επ', 'κατ', 'μετ', 'παρ', 'υπ'];
+const GRC_PERFEITOS: Record<string, string> = semProto(GRC_PERFEITOS_JSON) as unknown as Record<string, string>;
+
 function stopSandhi(form: string, cls: StopClass): string {
   let f = form.normalize('NFD');
   if (cls === 'dental') {
-    f = f.replace(new RegExp(`[ζδθ]${M}(σ|κ)`, 'g'), '$1$2').replace(new RegExp(`[ζδθ]${M}(μ|τ|θ)`, 'g'), 'σ$1$2');
+    f = f.replace(DENTAL_DROP_RE, '$1$2').replace(DENTAL_SIGMA_RE, 'σ$1$2');
   } else if (cls === 'velar') {
     f = f
-      .replace(new RegExp(`[κγχ]${M}σθ`, 'g'), 'χ$1θ')
-      .replace(new RegExp(`[κγχ]${M}σ`, 'g'), 'ξ$1')
-      .replace(new RegExp(`[κγχ]${M}κ`, 'g'), 'χ$1')
-      .replace(new RegExp(`[κγχ]${M}θ`, 'g'), 'χ$1θ')
-      .replace(new RegExp(`[κγχ]${M}μ`, 'g'), 'γ$1μ')
-      .replace(new RegExp(`[κγχ]${M}τ`, 'g'), 'κ$1τ');
+      .replace(VELAR_STH_RE, 'χ$1θ')
+      .replace(VELAR_S_RE, 'ξ$1')
+      .replace(VELAR_K_RE, 'χ$1')
+      .replace(VELAR_TH_RE, 'χ$1θ')
+      .replace(VELAR_M_RE, 'γ$1μ')
+      .replace(VELAR_T_RE, 'κ$1τ');
   } else {
     f = f
-      .replace(new RegExp(`[πβφ]${M}σθ`, 'g'), 'φ$1θ')
-      .replace(new RegExp(`[πβφ]${M}σ`, 'g'), 'ψ$1')
-      .replace(new RegExp(`[πβφ]${M}κ`, 'g'), 'φ$1')
-      .replace(new RegExp(`[πβφ]${M}θ`, 'g'), 'φ$1θ')
-      .replace(new RegExp(`[πβφ]${M}μ`, 'g'), 'μ$1μ')
-      .replace(new RegExp(`[πβφ]${M}τ`, 'g'), 'π$1τ')
-      .replace(/μ([\u0300-\u036f]*)μμ/g, 'μ$1μ'); // πέμπ + μαι → πέπεμμαι
+      .replace(LABIAL_STH_RE, 'φ$1θ')
+      .replace(LABIAL_S_RE, 'ψ$1')
+      .replace(LABIAL_K_RE, 'φ$1')
+      .replace(LABIAL_TH_RE, 'φ$1θ')
+      .replace(LABIAL_M_RE, 'μ$1μ')
+      .replace(LABIAL_T_RE, 'π$1τ')
+      .replace(LABIAL_MMM_RE, 'μ$1μ');
   }
   return f.normalize('NFC');
 }
@@ -1955,7 +1973,6 @@ function analyzeGreekWordImpl(
     const surfaceLemma = GRC_SURFACE_LEMMA[bareGrc];
     if (!surfaceLemma) {
       // Prefixos preposicionais sobre formas verbais conhecidas (ex.: ἐξῆλθεν -> ἐξ + ἦλθεν -> ἔρχομαι)
-      const GRC_PREFS = ['παρα', 'κατα', 'μετα', 'περι', 'προς', 'ανα', 'απο', 'δια', 'επι', 'υπο', 'εισ', 'συν', 'προ', 'εξ', 'εκ', 'εν', 'αν', 'απ', 'δι', 'επ', 'κατ', 'μετ', 'παρ', 'υπ'];
       for (const pref of GRC_PREFS) {
         // ἀπαρχή é palavra própria, não ἀπ- + ἀρχή: nome com classe do verbete não se parte.
         if (opts?.posHint === 'noun') break;
@@ -1971,11 +1988,10 @@ function analyzeGreekWordImpl(
         }
       }
       // Perfeito médio-passivo reduplicado (ex.: τετέλεσται -> τελέω, γέγραπται -> γράφω, πεπλήρωται -> πληρόω)
-      const perfMap: Record<string, string> = semProto(GRC_PERFEITOS_JSON) as unknown as Record<string, string>;
-      if (perfMap[bareGrc]) {
-        const base = analyzeGreekWordImpl(perfMap[bareGrc], stemOverride, opts, false);
+      if (GRC_PERFEITOS[bareGrc]) {
+        const base = analyzeGreekWordImpl(GRC_PERFEITOS[bareGrc], stemOverride, opts, false);
         if (base && base.tables.length) {
-          return { ...base, notes: [`Forma verbal flexionada de ${perfMap[bareGrc]}.`, ...base.notes] };
+          return { ...base, notes: [`Forma verbal flexionada de ${GRC_PERFEITOS[bareGrc]}.`, ...base.notes] };
         }
       }
       if (/^([βγδζθκλμνπρστφχψ])ε\1/.test(bareGrc) && /(σται|πται|κται|ται)$/.test(bareGrc) && bareGrc.length >= 7) {

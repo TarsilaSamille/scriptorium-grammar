@@ -117,7 +117,7 @@ export function tagToClass(lang: string, tag?: string, word?: string): WordClass
   if (isProper(lang, word ?? '', t)) return null;
   // ERR-149: latim, russo e chinês não têm artigo, e a gramática deles põe
   // meus/todo/cada entre os pronomes (la=86, ru=77, zh=26 falsos "Artigo" na auditoria).
-  if (['la', 'ru', 'zh'].includes(lang) && /^DET$/i.test(t)) return 'pronoun';
+  if ((lang === 'la' || lang === 'ru' || lang === 'zh') && /^DET$/i.test(t)) return 'pronoun';
   if (/^DET$/i.test(t)) return classeDoDet(lang, word);
   if (lang === 'en' && /^(PART|PARTICLE)$/i.test(t)) {
     return /^(not|never|always|often|again|thus|thence|whence)$/i.test(word ?? '') ? 'adverb' : null;
@@ -167,13 +167,24 @@ export function dominantPos(
   counts?: Record<string, number> | null,
   fallback?: string,
 ): string | undefined {
-  if (counts && Object.keys(counts).length) {
-    const entries = Object.entries(counts).filter(([, n]) => n > 0);
-    if (entries.length) {
-      const maxCount = Math.max(...entries.map(([, n]) => n));
-      const tied = entries.filter(([, n]) => n === maxCount).map(([tag]) => tag);
-      if (fallback && tied.includes(fallback)) return fallback;
-      return tied[0];
+  if (counts) {
+    let maxCount = 0;
+    let firstBest: string | undefined;
+    let fallbackTied = false;
+    for (const tag in counts) {
+      if (!Object.prototype.hasOwnProperty.call(counts, tag)) continue;
+      const n = counts[tag];
+      if (n <= 0) continue;
+      if (n > maxCount) {
+        maxCount = n;
+        firstBest = tag;
+        fallbackTied = fallback === tag;
+      } else if (n === maxCount && fallback === tag) {
+        fallbackTied = true;
+      }
+    }
+    if (firstBest !== undefined) {
+      return fallbackTied ? fallback : firstBest;
     }
   }
   return fallback || undefined;

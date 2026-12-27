@@ -85,13 +85,14 @@ export const EXTRA_VERB_ROOTS = new Set<string>(EXTRA_VERB_ROOTS_JSON);
 
 const NIQQUD_RE = /[ְֱֲֳִֵֶַָֹֺֻּֽֿׁׂ֑-֮׀]/g;
 const HEB_RE = '[אבגדהוזחטיכךלמםנןסעפףצץקרשת]';
+const HEB_CHAR_RE = new RegExp(HEB_RE);
 
 function stripVowels(s: string): string {
   return s.replace(NIQQUD_RE, '');
 }
 export function consOf(s: string): string {
   return Array.from(stripVowels(s))
-    .filter((ch) => new RegExp(HEB_RE).test(ch))
+    .filter((ch) => HEB_CHAR_RE.test(ch))
     .join('');
 }
 export function medial(s: string): string {

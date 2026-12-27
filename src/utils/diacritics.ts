@@ -24,6 +24,8 @@ const MARKS = /[̀-ͯ᪰-᫿᷀-᷿⃐-⃿֑-ׇـً-ٰٟ]/g;
 // O mesmo, SEM o intervalo árabe.
 const MARKS_NO_ARABIC = /[̀-ͯ᪰-᫿᷀-᷿⃐-⃿֑-ׇ]/g;
 
+const NON_ASCII = /[^\x00-\x7F]/;
+
 /**
  * NFD → tira as marcas → NFC → minúsculas.
  *
@@ -31,7 +33,7 @@ const MARKS_NO_ARABIC = /[̀-ͯ᪰-᫿᷀-᷿⃐-⃿֑-ׇ]/g;
  * normalizam a partir da forma já decomposta.
  */
 export const normWithoutMarks = (s: string): string =>
-  s.normalize('NFD').replace(MARKS, '').normalize('NFC').toLowerCase();
+  NON_ASCII.test(s) ? s.normalize('NFD').replace(MARKS, '').normalize('NFC').toLowerCase() : s.toLowerCase();
 
 /**
  * NFC → NFD → tira as marcas → NFC → minúsculas.
@@ -42,7 +44,9 @@ export const normWithoutMarks = (s: string): string =>
  * resultado recombina igual ao original.
  */
 export const bareKey = (s: string): string =>
-  s.normalize('NFC').normalize('NFD').replace(MARKS, '').normalize('NFC').toLowerCase();
+  NON_ASCII.test(s)
+    ? s.normalize('NFC').normalize('NFD').replace(MARKS, '').normalize('NFC').toLowerCase()
+    : s.toLowerCase();
 
 /**
  * NFD → tira as marcas (sem o árabe) → NFC.
@@ -51,7 +55,7 @@ export const bareKey = (s: string): string =>
  * forma do texto, e as duas diferem também pela caixa.
  */
 export const normWithoutMarksNoArabic = (s: string): string =>
-  s.normalize('NFD').replace(MARKS_NO_ARABIC, '').normalize('NFC');
+  NON_ASCII.test(s) ? s.normalize('NFD').replace(MARKS_NO_ARABIC, '').normalize('NFC') : s;
 
 /**
  * NFC → NFD → tira as marcas (sem o árabe) → NFC → minúsculas.
@@ -60,4 +64,6 @@ export const normWithoutMarksNoArabic = (s: string): string =>
  * que está na tabela.
  */
 export const bareKeyNoArabic = (s: string): string =>
-  s.normalize('NFC').normalize('NFD').replace(MARKS_NO_ARABIC, '').normalize('NFC').toLowerCase();
+  NON_ASCII.test(s)
+    ? s.normalize('NFC').normalize('NFD').replace(MARKS_NO_ARABIC, '').normalize('NFC').toLowerCase()
+    : s.toLowerCase();

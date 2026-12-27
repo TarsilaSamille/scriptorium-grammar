@@ -390,6 +390,8 @@ function fullIrregTables(display: string, s: (typeof FULL_IRREG)['ser']): MorphT
   });
 }
 
+let esNounPlReverse: Map<string, string> | null = null;
+
 function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gender: string } {
   const low = word.toLowerCase();
   const genderOverrides: Record<string, string> = {
@@ -403,7 +405,14 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gend
     if (low.endsWith('ista')) gender = 'comum de dois gêneros';
   }
   let plural = word + 's';
-  const irregPl = Object.keys(ES_NOUN_PL).find((k) => ES_NOUN_PL[k] === low);
+  if (!esNounPlReverse) {
+    esNounPlReverse = new Map();
+    for (const k of Object.keys(ES_NOUN_PL)) {
+      const v = ES_NOUN_PL[k];
+      if (!esNounPlReverse.has(v)) esNounPlReverse.set(v, k);
+    }
+  }
+  const irregPl = esNounPlReverse.get(low);
   if (irregPl) plural = irregPl;
   else if (/[aeiouáéíóú]s$/.test(low)) plural = word;
   else if (/[áéíóú][ns]$/.test(low)) {

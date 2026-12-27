@@ -23,6 +23,17 @@ const FR_KNOWN_IRREGULAR_RE = new Set([
   'boire', 'vivre', 'suivre', 'naître', 'connaître',
 ]);
 
+const sortedEndingsCache = new WeakMap<string[], string[]>();
+
+function getSortedEndings(endings: string[]): string[] {
+  let cached = sortedEndingsCache.get(endings);
+  if (!cached) {
+    cached = [...new Set(endings)].sort((a, b) => b.length - a.length);
+    sortedEndingsCache.set(endings, cached);
+  }
+  return cached;
+}
+
 function candidatesFromEndings(
   form: string,
   endings: string[],
@@ -34,7 +45,7 @@ function candidatesFromEndings(
   const low = form.toLowerCase();
   const out: string[] = [];
   const seen = new Set<string>([low]);
-  const sorted = [...new Set(endings)].sort((a, b) => b.length - a.length);
+  const sorted = getSortedEndings(endings);
   for (const e of sorted) {
     if (!e || !low.endsWith(e) || low.length - e.length < minStem) continue;
     const stem = form.slice(0, form.length - e.length);

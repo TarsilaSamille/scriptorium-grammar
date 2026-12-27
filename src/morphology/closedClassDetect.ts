@@ -34,28 +34,25 @@ import type { WordClassId } from './wordClasses';
 import { DETERMINER_LANGS, isClosedClass, ORDINAL_ADJETIVO } from './wordClasses';
 import { canonicalSurfaceKey, hasDistinctiveMarks } from '../utils/diacriticPolicy';
 
-type Membros = Partial<Record<WordClassId, string>>;
+type Membros = Partial<Record<WordClassId, string[]>>;
 
 // As listas ficam em `tabelas/<idioma>/classes-fechadas-membros.json`.
-const juntar = (membros: Partial<Record<string, string[]>>): Membros =>
-  Object.fromEntries(Object.entries(membros).map(([classe, formas]) => [classe, formas!.join(' ')]));
-
 const MEMBROS: Partial<Record<LangTab, Membros>> = {
-  grc: juntar(MEMBROS_JSON_grc),
-  la: juntar(MEMBROS_JSON_la),
-  heb: juntar(MEMBROS_JSON_heb),
-  ar: juntar(MEMBROS_JSON_ar),
-  de: juntar(MEMBROS_JSON_de),
-  en: juntar(MEMBROS_JSON_en),
-  es: juntar(MEMBROS_JSON_es),
-  fr: juntar(MEMBROS_JSON_fr),
-  it: juntar(MEMBROS_JSON_it),
-  id: juntar(MEMBROS_JSON_id),
-  pt: juntar(MEMBROS_JSON_pt),
-  ru: juntar(MEMBROS_JSON_ru),
-  zh: juntar(MEMBROS_JSON_zh),
-  ja: juntar(MEMBROS_JSON_ja),
-  ko: juntar(MEMBROS_JSON_ko),
+  grc: MEMBROS_JSON_grc as Membros,
+  la: MEMBROS_JSON_la as Membros,
+  heb: MEMBROS_JSON_heb as Membros,
+  ar: MEMBROS_JSON_ar as Membros,
+  de: MEMBROS_JSON_de as Membros,
+  en: MEMBROS_JSON_en as Membros,
+  es: MEMBROS_JSON_es as Membros,
+  fr: MEMBROS_JSON_fr as Membros,
+  it: MEMBROS_JSON_it as Membros,
+  id: MEMBROS_JSON_id as Membros,
+  pt: MEMBROS_JSON_pt as Membros,
+  ru: MEMBROS_JSON_ru as Membros,
+  zh: MEMBROS_JSON_zh as Membros,
+  ja: MEMBROS_JSON_ja as Membros,
+  ko: MEMBROS_JSON_ko as Membros,
 };
 
 const LATIN_ACCENT_SENSITIVE = new Set<LangTab>([
@@ -89,11 +86,14 @@ const tabela = (lang: LangTab, klass: WordClassId): Set<string> => {
   const chave = `${lang}/${klass}`;
   let set = cache.get(chave);
   if (!set) {
-    set = new Set(
-      normalizar(MEMBROS[lang]?.[klass] ?? '', lang)
-        .split(/\s+/)
-        .filter(Boolean),
-    );
+    set = new Set();
+    const list = MEMBROS[lang]?.[klass];
+    if (list) {
+      for (const item of list) {
+        const norm = normalizar(item, lang);
+        if (norm) set.add(norm);
+      }
+    }
     cache.set(chave, set);
   }
   return set;
@@ -102,12 +102,14 @@ const tabela = (lang: LangTab, klass: WordClassId): Set<string> => {
 const tabelaGrcExact = (klass: WordClassId): Set<string> => {
   let set = grcExactCache.get(klass);
   if (!set) {
-    set = new Set(
-      (MEMBROS.grc?.[klass] ?? '')
-        .split(/\s+/)
-        .map((t) => canonicalSurfaceKey('grc', t))
-        .filter(Boolean),
-    );
+    set = new Set();
+    const list = MEMBROS.grc?.[klass];
+    if (list) {
+      for (const item of list) {
+        const key = canonicalSurfaceKey('grc', item);
+        if (key) set.add(key);
+      }
+    }
     grcExactCache.set(klass, set);
   }
   return set;

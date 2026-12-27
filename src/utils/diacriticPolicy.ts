@@ -31,8 +31,12 @@ const LATIN_ACCENT_SENSITIVE_LANGS = new Set([
  * comparação de superfície, preservando integralmente espíritos (`\u0313`/`\u0314`),
  * circunflexo (`\u0342`), posição do acento e iota subscrito (`\u0345`).
  */
+const NON_ASCII_RE = /[^\x00-\x7F]/;
+
 export function foldGreekGrave(word: string): string {
-  return word.normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC');
+  return NON_ASCII_RE.test(word)
+    ? word.normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC')
+    : word;
 }
 
 /**
@@ -43,7 +47,9 @@ export function foldGreekGrave(word: string): string {
  */
 /** Tira mácron e breve do latim (ā ĕ → a e), mantendo æ/œ. */
 export function foldLatinQuantity(word: string): string {
-  return word.normalize('NFD').replace(/[\u0304\u0306]/g, '').normalize('NFC');
+  return NON_ASCII_RE.test(word)
+    ? word.normalize('NFD').replace(/[\u0304\u0306]/g, '').normalize('NFC')
+    : word;
 }
 
 export function canonicalSurfaceKey(lang: string, word: string): string {
@@ -69,6 +75,7 @@ export function surfaceOccurrenceKey(lang: string, word: string): string {
  * (incluindo grego monotônico como `ί` em `βασιλεία` ou politônico em `εἷς`).
  */
 export function hasDistinctiveMarks(lang: string, word: string): boolean {
+  if (!NON_ASCII_RE.test(word)) return false;
   if (lang === 'grc') {
     return /[\u0300-\u036F]/.test(word.normalize('NFD'));
   }

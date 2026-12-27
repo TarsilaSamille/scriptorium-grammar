@@ -284,8 +284,10 @@ export function generateForms(
   }
 }
 
+const ALL_TABS_SET = new Set<string>(ALL_TABS);
+
 export function toTab(lang: string | undefined): LangTab {
-  return lang && (ALL_TABS as string[]).includes(lang) ? (lang as LangTab) : 'grc';
+  return lang && ALL_TABS_SET.has(lang) ? (lang as LangTab) : 'grc';
 }
 
 export interface HomographDictEntry {
