@@ -798,8 +798,25 @@ function nounDeclension(
   };
 }
 
-// ERR-429: graus irregulares (bonus → melior, optimus).
+// ERR-429 / ERR-589: graus irregulares (bonus → melior, optimus).
 const LA_GRAUS_IRREGULARES: Record<string, string> = semProto(LA_GRAUS_IRREGULARES_JSON) as unknown as Record<string, string>;
+const LA_GRAU_PARA_POSITIVO: Record<string, { positivo: string; grau: string }> = {
+  melior: { positivo: 'bonus', grau: 'comparativo (m./f.)' },
+  melius: { positivo: 'bonus', grau: 'comparativo (n.)' },
+  optimus: { positivo: 'bonus', grau: 'superlativo' },
+  peior: { positivo: 'malus', grau: 'comparativo (m./f.)' },
+  peius: { positivo: 'malus', grau: 'comparativo (n.)' },
+  pessimus: { positivo: 'malus', grau: 'superlativo' },
+  maior: { positivo: 'magnus', grau: 'comparativo (m./f.)' },
+  maius: { positivo: 'magnus', grau: 'comparativo (n.)' },
+  maximus: { positivo: 'magnus', grau: 'superlativo' },
+  minor: { positivo: 'parvus', grau: 'comparativo (m./f.)' },
+  minus: { positivo: 'parvus', grau: 'comparativo (n.)' },
+  minimus: { positivo: 'parvus', grau: 'superlativo' },
+  plus: { positivo: 'multus', grau: 'comparativo (n.)' },
+  plures: { positivo: 'multus', grau: 'comparativo (pl.)' },
+  plurimus: { positivo: 'multus', grau: 'superlativo' },
+};
 
 function adjectiveTables(word: string): MorphTable[] {
   const low = word.toLowerCase();
@@ -875,6 +892,22 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
         return { ...base, notes: [`${_laLow}: ${caso[q[2]]} de ${lema} (5ª declinação).`, ...(base.notes ?? [])] };
       }
     }
+  }
+  // ERR-589: graus comparativos/superlativos irregulares (melior → bonus).
+  const grauIrreg = LA_GRAU_PARA_POSITIVO[_laLow];
+  if (grauIrreg) {
+    const notaGrau = LA_GRAUS_IRREGULARES[grauIrreg.positivo];
+    return {
+      lemma: grauIrreg.positivo,
+      kind: 'adjective',
+      stem: grauIrreg.positivo.replace(/us$/, ''),
+      tables: adjectiveTables(grauIrreg.positivo),
+      notes: [
+        `${_laLow}: ${grauIrreg.grau} irregular de ${grauIrreg.positivo}.`,
+        ...(notaGrau ? [notaGrau] : []),
+      ],
+      gloss: LA_GLOSS[grauIrreg.positivo],
+    };
   }
   const punt = LA_PUNCTUAL[_laLow];
   if (punt) {
