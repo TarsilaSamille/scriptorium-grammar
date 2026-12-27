@@ -862,11 +862,27 @@ function nounTables(display: string, letters: string): { tables: MorphTable[]; n
         // As alternativas nom./obl. viram linhas distintas: o QA confirmou
         // que agrupá-las numa só célula impedia a contagem e o destaque
         // individual de كثيرون e كثيرين.
-        ['masculino (nom.)', base, dual(base).join(' / '), `${base}ون`],
-        ['masculino (obl.)', base, dual(base).join(' / '), `${base}ين`],
-        base === 'كلمة' || letters === 'كلم'
-          ? ['feminino', 'كَلِمَةٌ', 'كَلِمَتَانِ / كَلِمَتَيْنِ', 'كَلِمَاتٌ']
-          : ['feminino', `${base}ة`, `${base}تان / ${base}تين`, `${base}ات`],
+        ...(() => {
+          // ERR-508: com o lema vocalizado (رَحِيم), as formas saem com vogais
+          // (رَحِيمُونَ, رَحِيمَةٌ); sem vogais no lema, ficam sem.
+          const v = singularVocalizado(display, base);
+          if (v !== base) {
+            return [
+              ['masculino (nom.)', v, `${v}َانِ / ${v}َيْنِ`, `${v}ُونَ`],
+              ['masculino (obl.)', v, `${v}َانِ / ${v}َيْنِ`, `${v}ِينَ`],
+              base === 'كلمة' || letters === 'كلم'
+                ? ['feminino', 'كَلِمَةٌ', 'كَلِمَتَانِ / كَلِمَتَيْنِ', 'كَلِمَاتٌ']
+                : ['feminino', `${v}َة`, `${v}َتَانِ / ${v}َتَيْنِ`, `${v}َات`],
+            ];
+          }
+          return [
+            ['masculino (nom.)', base, dual(base).join(' / '), `${base}ون`],
+            ['masculino (obl.)', base, dual(base).join(' / '), `${base}ين`],
+            base === 'كلمة' || letters === 'كلم'
+              ? ['feminino', 'كَلِمَةٌ', 'كَلِمَتَانِ / كَلِمَتَيْنِ', 'كَلِمَاتٌ']
+              : ['feminino', `${base}ة`, `${base}تان / ${base}تين`, `${base}ات`],
+          ];
+        })(),
       ];
   const tables = [
     table(
