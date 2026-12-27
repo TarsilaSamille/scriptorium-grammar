@@ -55033,7 +55033,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des Anfangs/es",
+            "des Anfangs / Anfanges",
             "der Anfänge",
           ],
           [
@@ -55079,7 +55079,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des Arts/es",
+            "des Arts / Artes",
             "der Arte",
           ],
           [
@@ -55116,7 +55116,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Masculinos fracos (Herr, Mensch, Name) fazem acus./gen./dat. sg. em -(e)n.",
+        "note": "Feminino: o singular não muda de forma nos quatro casos.",
         "rows": [
           [
             "nominativo",
@@ -55162,7 +55162,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Masculinos fracos (Herr, Mensch, Name) fazem acus./gen./dat. sg. em -(e)n.",
+        "note": "Feminino: o singular não muda de forma nos quatro casos.",
         "rows": [
           [
             "nominativo",
@@ -55217,7 +55217,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des Fruchts/es",
+            "des Fruchts / Fruchtes",
             "der Fruchte",
           ],
           [
@@ -55263,7 +55263,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des Gotts/es",
+            "des Gotts / Gottes",
             "der Götter",
           ],
           [
@@ -55510,7 +55510,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Masculinos fracos (Herr, Mensch, Name) fazem acus./gen./dat. sg. em -(e)n.",
+        "note": "Feminino: o singular não muda de forma nos quatro casos.",
         "rows": [
           [
             "nominativo",
@@ -55565,7 +55565,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des Orts/es",
+            "des Orts / Ortes",
             "der Orte",
           ],
           [
@@ -55602,7 +55602,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Masculinos fracos (Herr, Mensch, Name) fazem acus./gen./dat. sg. em -(e)n.",
+        "note": "Feminino: o singular não muda de forma nos quatro casos.",
         "rows": [
           [
             "nominativo",
@@ -58269,7 +58269,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des Krauts/es",
+            "des Krauts / Krautes",
             "der Kraute",
           ],
           [
@@ -58306,7 +58306,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Masculinos fracos (Herr, Mensch, Name) fazem acus./gen./dat. sg. em -(e)n.",
+        "note": "Neutro: genitivo singular em -(e)s; acusativo igual ao nominativo.",
         "rows": [
           [
             "nominativo",
@@ -58315,7 +58315,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des Lichts/es",
+            "des Lichts / Lichtes",
             "der Lichter",
           ],
           [
@@ -58352,7 +58352,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Masculinos fracos (Herr, Mensch, Name) fazem acus./gen./dat. sg. em -(e)n.",
+        "note": "Neutro: genitivo singular em -(e)s; acusativo igual ao nominativo.",
         "rows": [
           [
             "nominativo",
@@ -58398,7 +58398,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Masculinos fracos (Herr, Mensch, Name) fazem acus./gen./dat. sg. em -(e)n.",
+        "note": "Neutro: genitivo singular em -(e)s; acusativo igual ao nominativo.",
         "rows": [
           [
             "nominativo",
@@ -58793,7 +58793,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des Abends/es",
+            "des Abends / Abendes",
             "der Abende",
           ],
           [
@@ -58839,7 +58839,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des Anfangs/es",
+            "des Anfangs / Anfanges",
             "der Anfänge",
           ],
           [
@@ -58876,7 +58876,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Masculinos fracos (Herr, Mensch, Name) fazem acus./gen./dat. sg. em -(e)n.",
+        "note": "Neutro: genitivo singular em -(e)s; acusativo igual ao nominativo.",
         "rows": [
           [
             "nominativo",
@@ -58885,7 +58885,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des Baums/es",
+            "des Baums / Baumes",
             "der Baume",
           ],
           [
@@ -58931,7 +58931,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des Geists/es",
+            "des Geists / Geistes",
             "der Geister",
           ],
           [
@@ -59023,7 +59023,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des Tags/es",
+            "des Tags / Tages",
             "der Tage",
           ],
           [
@@ -59347,7 +59347,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Masculinos fracos (Herr, Mensch, Name) fazem acus./gen./dat. sg. em -(e)n.",
+        "note": "Feminino: o singular não muda de forma nos quatro casos.",
         "rows": [
           [
             "nominativo",
@@ -59678,7 +59678,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Masculinos fracos (Herr, Mensch, Name) fazem acus./gen./dat. sg. em -(e)n.",
+        "note": "Feminino: o singular não muda de forma nos quatro casos.",
         "rows": [
           [
             "nominativo",
@@ -60599,7 +60599,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Masculinos fracos (Herr, Mensch, Name) fazem acus./gen./dat. sg. em -(e)n.",
+        "note": "Feminino: o singular não muda de forma nos quatro casos.",
         "rows": [
           [
             "nominativo",
@@ -61155,7 +61155,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des geists/es",
+            "des geists / geistes",
             "der geister",
           ],
           [
@@ -61553,7 +61553,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des gotts/es",
+            "des gotts / gottes",
             "der Götter",
           ],
           [
@@ -63002,7 +63002,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Masculinos fracos (Herr, Mensch, Name) fazem acus./gen./dat. sg. em -(e)n.",
+        "note": "Neutro: genitivo singular em -(e)s; acusativo igual ao nominativo.",
         "rows": [
           [
             "nominativo",
@@ -63011,7 +63011,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des lichts/es",
+            "des lichts / lichtes",
             "der Lichter",
           ],
           [
@@ -63836,7 +63836,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Masculinos fracos (Herr, Mensch, Name) fazem acus./gen./dat. sg. em -(e)n.",
+        "note": "Feminino: o singular não muda de forma nos quatro casos.",
         "rows": [
           [
             "nominativo",
@@ -67383,7 +67383,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "genitivo",
-            "des tags/es",
+            "des tags / tages",
             "der tage",
           ],
           [
@@ -68699,7 +68699,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Masculinos fracos (Herr, Mensch, Name) fazem acus./gen./dat. sg. em -(e)n.",
+        "note": "Neutro: genitivo singular em -(e)s; acusativo igual ao nominativo.",
         "rows": [
           [
             "nominativo",
@@ -68746,7 +68746,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "singular",
           "plural",
         ],
-        "note": "Masculinos fracos (Herr, Mensch, Name) fazem acus./gen./dat. sg. em -(e)n.",
+        "note": "Neutro: genitivo singular em -(e)s; acusativo igual ao nominativo.",
         "rows": [
           [
             "nominativo",
