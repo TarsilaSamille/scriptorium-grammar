@@ -865,6 +865,18 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
   // Resolvidos diretamente antes das heurísticas gerais, para não depender da
   // ordem dos blocos de substantivo/adjetivo/verbo.
   const LA_PUNCTUAL: Record<string, { lemma: string; kind: LatinKind; gloss?: string; tables?: 'pronoun' | 'verb' | 'noun' }> = semProto(LA_PUNCTUAL_JSON) as unknown as Record<string, { lemma: string; kind: LatinKind; gloss?: string; tables?: 'pronoun' | 'verb' | 'noun' }>;
+  // ERR-457: formas da 5ª declinação (fidei, diei, rem, rebus) → nominativo.
+  {
+    const q = /^(di|r|fid|sp|aci|faci|speci)(ei|em|e|erum|ebus)$/.exec(_laLow);
+    if (q && !LA_PUNCTUAL[_laLow] && !(q[1] === 'r' && q[2] === 'e')) {
+      const lema = `${q[1]}es`;
+      const base = analyzeLatinWord(lema, genOverride, posHint);
+      if (base && base.kind !== 'unknown') {
+        const caso: Record<string, string> = { ei: 'genitivo/dativo singular', em: 'acusativo singular', e: 'ablativo singular', erum: 'genitivo plural', ebus: 'dativo/ablativo plural' };
+        return { ...base, notes: [`${_laLow}: ${caso[q[2]]} de ${lema} (5ª declinação).`, ...(base.notes ?? [])] };
+      }
+    }
+  }
   const punt = LA_PUNCTUAL[_laLow];
   if (punt) {
     if (_laLow === 'factumque' || _laLow === 'benedixitque') {
