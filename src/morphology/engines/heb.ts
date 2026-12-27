@@ -1643,7 +1643,7 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
 
   // Adjetivos frequentemente tratados como substantivo "fora do léxico": טוֹב
   // tem flexão regular de gênero/número e não pode cair na tabela genérica.
-  const HEB_ADJ: Record<string, { forms: string[][]; gloss: string }> = {
+  const HEB_ADJ: Record<string, { forms: string[][]; gloss: string; root?: string }> = {
     טוב: {
       gloss: 'bom; bondade',
       forms: [
@@ -1653,17 +1653,32 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
         ['feminino plural', 'טוֹבוֹת'],
       ],
     },
+    // ERR-357: קָדוֹשׁ “santo” é adjetivo (antes caía em substantivo inferido).
+    קדוש: {
+      gloss: 'santo; sagrado',
+      root: 'קדש',
+      forms: [
+        ['masculino singular', 'קָדוֹשׁ'],
+        ['feminino singular', 'קְדוֹשָׁה'],
+        ['masculino plural', 'קְדוֹשִׁים'],
+        ['feminino plural', 'קְדוֹשׁוֹת'],
+      ],
+    },
   };
-  const adjKey = hebConsOf(input);
-  if (HEB_ADJ[adjKey]) {
+  const adjCons = hebConsOf(input);
+  // Também as formas flexionadas (קְדוֹשִׁים → קָדוֹשׁ).
+  const adjKey = HEB_ADJ[adjCons]
+    ? adjCons
+    : Object.keys(HEB_ADJ).find((k) => HEB_ADJ[k].forms.some((f) => hebConsOf(f[1]) === adjCons));
+  if (adjKey && HEB_ADJ[adjKey]) {
     const { forms, gloss } = HEB_ADJ[adjKey];
     return {
       lemma: forms[0][1],
-      root: adjKey,
+      root: HEB_ADJ[adjKey].root ?? adjKey,
       kind: 'adjective',
       tables: [
         {
-          caption: `Adjetivo — ${forms[0][1]} (bom)`,
+          caption: `Adjetivo — ${forms[0][1]} (${gloss.split(';')[0]})`,
           section: 'Adjetivo',
           wordClass: 'adjective',
           head: ['gênero / número', 'forma'],

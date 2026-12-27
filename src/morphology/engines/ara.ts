@@ -207,6 +207,14 @@ function verbTables(
   }
 }
 
+/** Masdar conhecido da I forma, quando foge de فَعْل. */
+const MASDAR_I: Record<string, string> = {
+  علم: 'عِلْم', عمل: 'عَمَل', حكم: 'حُكْم', دخل: 'دُخُول', خرج: 'خُرُوج', كتب: 'كِتَابَة', ذهب: 'ذَهَاب',
+  جلس: 'جُلُوس', شكر: 'شُكْر', غفر: 'مَغْفِرَة', عرف: 'مَعْرِفَة', رحم: 'رَحْمَة', كفر: 'كُفْر', ملك: 'مُلْك',
+  عبد: 'عِبَادَة', سجد: 'سُجُود', ركع: 'رُكُوع', نزل: 'نُزُول', صعد: 'صُعُود', سكن: 'سُكْنَى', حفظ: 'حِفْظ',
+  ذكر: 'ذِكْر', فرح: 'فَرَح', حزن: 'حُزْن', غضب: 'غَضَب', عدل: 'عَدْل', ظلم: 'ظُلْم', صدق: 'صِدْق', كذب: 'كَذِب',
+};
+
 function verbTablesSound(
   display: string,
   r1: string,
@@ -256,7 +264,8 @@ function verbTablesSound(
     `${impBase}${D}وا`,
     `${impBase}${S}ن${F}`,
   ];
-  const masdar = `${r1}${F}${r2}${S}${r3}`;
+  // ERR-501: o masdar da I forma não tem molde único (عِلْم, عَمَل, خُرُوج).
+  const masdar = MASDAR_I[`${r1}${r2}${r3}`] ?? `${r1}${F}${r2}${S}${r3}`;
   return [
     table(
       `Passado (الماضي) — ${display}`,
