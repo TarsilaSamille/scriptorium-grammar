@@ -23720,7 +23720,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Preposições de uma letra",
+        "caption": "Preposições frequentes",
         "head": [
           "Preposição",
           "Significado",
@@ -24929,7 +24929,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "infinitivo",
-            "לִבְרָא",
+            "לִבְרֹא",
             "בָרֹא",
             "construto · absoluto",
             "",
@@ -26992,7 +26992,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Preposições de uma letra",
+        "caption": "Preposições frequentes",
         "head": [
           "Preposição",
           "Significado",
@@ -27052,7 +27052,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Preposições de uma letra",
+        "caption": "Preposições frequentes",
         "head": [
           "Preposição",
           "Significado",
@@ -27353,7 +27353,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "infinitivo",
-            "לִבְרָא",
+            "לִבְרֹא",
             "בָרֹא",
             "construto · absoluto",
             "",
@@ -34440,7 +34440,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "infinitivo",
-            "לִקְרָא",
+            "לִקְרֹא",
             "קָרֹא",
             "construto · absoluto",
             "",
@@ -35472,7 +35472,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "infinitivo",
-            "לִיְרָא",
+            "לִיְרֹא",
             "יָרֹא",
             "construto · absoluto",
             "",
@@ -39603,7 +39603,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Preposições de uma letra",
+        "caption": "Preposições frequentes",
         "head": [
           "Preposição",
           "Significado",
@@ -39903,7 +39903,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Preposições de uma letra",
+        "caption": "Preposições frequentes",
         "head": [
           "Preposição",
           "Significado",
@@ -42564,7 +42564,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "infinitivo",
-            "לִקְרָא",
+            "לִקְרֹא",
             "קָרֹא",
             "construto · absoluto",
             "",
@@ -43597,7 +43597,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "infinitivo",
-            "לִיְרָא",
+            "לִיְרֹא",
             "יָרֹא",
             "construto · absoluto",
             "",
@@ -49031,50 +49031,66 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Preposições de uma letra",
+        "caption": "Preposição com sufixo — עַל",
         "head": [
-          "Preposição",
-          "Significado",
+          "pessoa",
+          "forma",
+          "significado",
         ],
-        "note": "As preposições hebraicas mais frequentes têm uma letra só: por isso uma classe fechada em hebraico cabe numa linha.",
+        "note": undefined,
         "rows": [
           [
-            "בְּ",
-            "em, dentro de, com",
+            "1ª sg",
+            "עָלַי",
+            "sobre mim",
           ],
           [
-            "לְ",
-            "para, a",
+            "2ª ms",
+            "עָלֶיךָ",
+            "sobre ti (m)",
           ],
           [
-            "מִן",
-            "de, a partir de",
+            "2ª fs",
+            "עָלַיִךְ",
+            "sobre ti (f)",
           ],
           [
-            "בְּ + לְ",
-            "de (deslocamento)",
+            "3ª ms",
+            "עָלָיו",
+            "sobre ele",
           ],
           [
-            "עַל",
-            "sobre",
+            "3ª fs",
+            "עָלֶיהָ",
+            "sobre ela",
           ],
           [
-            "אֶל",
-            "a, até",
+            "1ª pl",
+            "עָלֵינוּ",
+            "sobre nós",
           ],
           [
-            "עִם",
-            "com",
+            "2ª mpl",
+            "עֲלֵיכֶם",
+            "sobre vós",
           ],
           [
-            "כְּ",
-            "como, conforme",
+            "2ª fpl",
+            "עֲלֵיכֶן",
+            "sobre vós (f)",
           ],
           [
-            "אֵת",
-            "com; a — marcador de objeto direto (não é o pronome אַתְּ)",
+            "3ª mpl",
+            "עֲלֵיהֶם",
+            "sobre eles",
+          ],
+          [
+            "3ª fpl",
+            "עֲלֵיהֶן",
+            "sobre elas",
           ],
         ],
+        "section": "Preposição com sufixo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%D7%A2%D6%B7%D7%9C#Hebrew",
@@ -49091,50 +49107,66 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Preposições de uma letra",
+        "caption": "Preposição com sufixo — עַל",
         "head": [
-          "Preposição",
-          "Significado",
+          "pessoa",
+          "forma",
+          "significado",
         ],
-        "note": "As preposições hebraicas mais frequentes têm uma letra só: por isso uma classe fechada em hebraico cabe numa linha.",
+        "note": undefined,
         "rows": [
           [
-            "בְּ",
-            "em, dentro de, com",
+            "1ª sg",
+            "עָלַי",
+            "sobre mim",
           ],
           [
-            "לְ",
-            "para, a",
+            "2ª ms",
+            "עָלֶיךָ",
+            "sobre ti (m)",
           ],
           [
-            "מִן",
-            "de, a partir de",
+            "2ª fs",
+            "עָלַיִךְ",
+            "sobre ti (f)",
           ],
           [
-            "בְּ + לְ",
-            "de (deslocamento)",
+            "3ª ms",
+            "עָלָיו",
+            "sobre ele",
           ],
           [
-            "עַל",
-            "sobre",
+            "3ª fs",
+            "עָלֶיהָ",
+            "sobre ela",
           ],
           [
-            "אֶל",
-            "a, até",
+            "1ª pl",
+            "עָלֵינוּ",
+            "sobre nós",
           ],
           [
-            "עִם",
-            "com",
+            "2ª mpl",
+            "עֲלֵיכֶם",
+            "sobre vós",
           ],
           [
-            "כְּ",
-            "como, conforme",
+            "2ª fpl",
+            "עֲלֵיכֶן",
+            "sobre vós (f)",
           ],
           [
-            "אֵת",
-            "com; a — marcador de objeto direto (não é o pronome אַתְּ)",
+            "3ª mpl",
+            "עֲלֵיהֶם",
+            "sobre eles",
+          ],
+          [
+            "3ª fpl",
+            "עֲלֵיהֶן",
+            "sobre elas",
           ],
         ],
+        "section": "Preposição com sufixo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%D7%A2%D7%9C#Hebrew",
@@ -49789,7 +49821,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "infinitivo",
-            "לִקְרָא",
+            "לִקְרֹא",
             "קָרֹא",
             "construto · absoluto",
             "",
@@ -50821,7 +50853,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "infinitivo",
-            "לִקְרָא",
+            "לִקְרֹא",
             "קָרֹא",
             "construto · absoluto",
             "",
@@ -87674,7 +87706,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "míos/as, tuyos/as, suyos/as, nuestros/as, vuestros/as",
           ],
           [
-            "Demonstrativos",
+            "Demostrativos",
             "este, ese, aquel",
             "estos, esos, aquellos",
           ],
@@ -87805,7 +87837,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "míos/as, tuyos/as, suyos/as, nuestros/as, vuestros/as",
           ],
           [
-            "Demonstrativos",
+            "Demostrativos",
             "este, ese, aquel",
             "estos, esos, aquellos",
           ],
@@ -94578,7 +94610,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "míos/as, tuyos/as, suyos/as, nuestros/as, vuestros/as",
           ],
           [
-            "Demonstrativos",
+            "Demostrativos",
             "este, ese, aquel",
             "estos, esos, aquellos",
           ],

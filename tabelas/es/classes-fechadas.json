@@ -20,7 +20,7 @@
       "rows": [
         ["Personales", "yo, tú, él/ella", "nosotros, vosotros, ellos/ellas"],
         ["Posesivos", "mío, tuyo, suyo, nuestro, vuestro", "míos/as, tuyos/as, suyos/as, nuestros/as, vuestros/as"],
-        ["Demonstrativos", "este, ese, aquel", "estos, esos, aquellos"]
+        ["Demostrativos", "este, ese, aquel", "estos, esos, aquellos"]
       ]
     }
   ],

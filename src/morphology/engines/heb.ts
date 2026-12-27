@@ -824,8 +824,21 @@ function infinitives(b: string, [a, c2, c3]: R3): [string, string] {
     if (cons[b]) return cons[b];
   }
   switch (b) {
-    case 'paal':
-      return [lh ? `לִ${a}ְ${c2}ֶ` : lg ? `לִ${a}ְ${c2}ַ${c3}` : `לִ${a}ְ${c2}ֹ${c3}`, lh ? `${a}ָ${c2}ֶה` : `${a}ָ${c2}ֹ${c3}`];
+    case 'paal': {
+      const furtive = c3 === 'ע' || c3 === 'ח';
+      return [
+        lh
+          ? `לִ${a}ְ${c2}ֶ`
+          : furtive
+            ? `לִ${a}ְ${c2}ֹ${c3}ַ`
+            : c3 === 'א'
+              ? `לִ${a}ְ${c2}ֹ${c3}`
+              : lg
+                ? `לִ${a}ְ${c2}ַ${c3}`
+                : `לִ${a}ְ${c2}ֹ${c3}`,
+        lh ? `${a}ָ${c2}ֶה` : furtive ? `${a}ָ${c2}ֹ${c3}ַ` : `${a}ָ${c2}ֹ${c3}`,
+      ];
+    }
     case 'nifal':
       return [`לְהִ${a}ָּ${c2}ֵ${c3}`, lh ? `הִ${a}ָּ${c2}ֶה` : `הִ${a}ָּ${c2}ֹ${c3}`];
     case 'piel':
@@ -873,21 +886,23 @@ function participles(b: string, [a, c2, c3]: R3): string[][] {
     return [[`מַ${c2}ִּי${c3}`, `מַ${c2}ִּי${c3}ָה`, `מַ${c2}ִּי${c3}ִים`, `מַ${c2}ִּי${c3}וֹת`]];
   }
   switch (b) {
-    case 'paal':
+    case 'paal': {
+      const furt = c3 === 'ע' || c3 === 'ח' ? 'ַ' : '';
       return [
         [
-          `${a}${qalMark}וֹ${c2}ֵ${c3}`,
+          `${a}${qalMark}וֹ${c2}ֵ${c3}${furt}`,
           `${a}${qalMark}וֹ${c2}ֶ${c3}ֶת`,
           `${a}${qalMark}וֹ${c2}ְ${c3}ִים`,
           `${a}${qalMark}וֹ${c2}ְ${c3}וֹת`,
         ],
         [
-          `${a}ָ${qalMark}${c2}וּ${c3}`,
+          `${a}ָ${qalMark}${c2}וּ${c3}${furt}`,
           `${a}ְ${qalMark}${c2}וּ${c3}ָה`,
           `${a}ְ${qalMark}${c2}וּ${c3}ִים`,
           `${a}ְ${qalMark}${c2}וּ${c3}וֹת`,
         ],
       ];
+    }
     case 'nifal':
       return [[
         `נִ${a}ְ${c2}ָ${nifalMark}${c3}`,
@@ -1818,6 +1833,7 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
     };
   }
   const part = lookupParticle(bare);
+  const prepMap = PREP_SUFFIX_JSON as Record<string, string[][]>;
   if (part) {
     const pKind: HebrewKind =
       bare === 'על' || bare === 'בינ' || bare === 'אל' || bare === 'מנ' || bare === 'עמ'
@@ -1825,13 +1841,51 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
         : bare === 'כי' || bare === 'אמ'
           ? 'conjunction'
           : 'particle';
+    const prepKey =
+      pKind === 'preposition'
+        ? Object.keys(prepMap).find((k) => k === pointedIn || k === input || hebMedial(hebConsOf(k)) === bare)
+        : undefined;
     return {
       lemma: input,
       root: '',
       kind: pKind,
-      tables: [],
+      tables: prepKey
+        ? [
+            table(
+              `Preposição com sufixo — ${prepKey}`,
+              ['pessoa', 'forma', 'significado'],
+              prepMap[prepKey],
+              undefined,
+              'Preposição com sufixo',
+            ),
+          ]
+        : [],
       notes: [`${input} = ${part}. Palavra invariável: não flexiona.`],
     };
+  }
+  const inputHasNiqqud = /[\u05B0-\u05BB]/.test(pointedIn);
+  for (const [prepKey, rows] of Object.entries(prepMap)) {
+    const hit = rows.find(
+      ([, form]) => form === pointedIn || (!inputHasNiqqud && hebConsOf(form) === hebConsOf(pointedIn)),
+    );
+    if (hit) {
+      return {
+        lemma: prepKey,
+        root: '',
+        kind: 'preposition',
+        tables: [
+          table(
+            `Preposição com sufixo — ${prepKey}`,
+            ['pessoa', 'forma', 'significado'],
+            rows,
+            undefined,
+            'Preposição com sufixo',
+          ),
+        ],
+        notes: [`${input} = ${prepKey} + sufixo pronominal (${hit[0]}: “${hit[2]}”).`],
+        gloss: hit[2],
+      };
+    }
   }
   // Sufixo pronominal 1ª sg colado (רֹעִי ← רֹעֶה + י). Vem ANTES da decisão
   // verbal: com as raízes do dicionário em VERB_SET, רע passou a "parecer" verbo.
