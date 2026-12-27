@@ -32,6 +32,12 @@
         ["Plural perto (estes, estas)", "هَؤُلَاءِ", "هَؤُلَاءِ"],
         ["Plural longe (aqueles, aquelas)", "أُولَئِكَ", "أُولَئِكَ"]
       ]
+    },
+    {
+      "caption": "الأسماء الموصولة (pronomes relativos)",
+      "head": ["Número", "Masculino", "Feminino"],
+      "rows": [["Singular", "الَّذِي", "الَّتِي"], ["Dual", "اللَّذَانِ", "اللَّتَانِ"], ["Plural", "الَّذِينَ", "اللَّاتِي / اللَّوَاتِي"]],
+      "note": "Concordam em gênero e número com o antecedente definido (ex.: الرَّجُلُ الَّذِي — o homem que)."
     }
   ],
   "preposition": [

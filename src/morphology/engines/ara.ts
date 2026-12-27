@@ -294,7 +294,7 @@ function verbTablesSound(
       ],
       weak
         ? 'Raiz fraca/geminada: formas reais alternam (قال/يقول، مدّ/يمدّ) — acima o esquema são.'
-        : 'Futuro: سَـ ou سوف + presente (سيكتب). Negação do passado: لَمْ + presente jussivo.',
+        : `Futuro: سَـ ou سوف + presente (سَ${pres[3]}). Negação do passado: لَمْ + presente jussivo.`,
       SEC_VERB,
     ),
   ];
@@ -2095,7 +2095,18 @@ export function analyzeArabicWord(
       notes: ['Partícula invariável (preposição, conjunção ou partícula de negação/futuro).'],
     };
   }
-  if (/^(أنا|أنت|هو|هي|نحن|أنتم|هم|هذا|هذه|ذلك|الذي|التي)$/.test(letters)) {
+  if (/^(الذي|التي|الذين|اللاتي|اللذان|اللتان|اللواتي)$/.test(letters)) {
+    const relTables = (AR_CLOSED.pronoun ?? []).filter((t) => /الموصولة/.test(t.caption ?? ''));
+    return {
+      lemma: word,
+      kind: 'pronoun',
+      stem: word,
+      root: '—',
+      tables: relTables.length ? relTables : pronounTables(),
+      notes: ['Pronome relativo (الاسم الموصول): concorda em gênero e número com o antecedente definido.'],
+    };
+  }
+  if (/^(أنا|أنت|هو|هي|نحن|أنتم|هم|هذا|هذه|ذلك)$/.test(letters)) {
     return {
       lemma: word,
       kind: 'pronoun',
@@ -2452,17 +2463,23 @@ export function analyzeArabicWord(
       wt === 'ajwaf' && r[1] === 'ا'
         ? `${r[0]}${AJWAF_YA.has(`${r[0]}${r3n}`) ? 'ي' : 'و'}${r3n}`
         : r.filter(Boolean).join('');
+    const rootKey = `${r[0]}${r[1] ?? ''}${r[2] ?? ''}`;
+    const vInfo = !weak && r.length >= 3 ? VOGAIS_FORMA_I[rootKey] : undefined;
+    const vocalizedLemma =
+      vInfo && r.length >= 3 && display === rootKey
+        ? `${r[0]}\u064E${r[1]}${vInfo[0]}${r[2]}\u064E`
+        : display;
     return {
-      lemma: display,
+      lemma: vocalizedLemma,
       kind: weak ? 'verb-weak' : 'verb',
       stem: display,
       root: rootStr,
-      tables: verbTables(display, r[0], r[1] || r[0], r[2] || r[1] || r[0], weak, wt),
+      tables: verbTables(vocalizedLemma, r[0], r[1] || r[0], r[2] || r[1] || r[0], weak, wt),
       notes: weak
         ? ['Raiz fraca/geminada: formas reais alternam (قال/يقول، مدّ/يمدّ) — acima o esquema são.']
         : [
             (() => {
-              const v = VOGAIS_FORMA_I[`${r[0]}${r[1] ?? ''}${r[2] ?? ''}`];
+              const v = VOGAIS_FORMA_I[rootKey];
               const p = v?.[0] === '\u0650' ? 'فَعِلَ' : v?.[0] === '\u064F' ? 'فَعُلَ' : 'فَعَلَ';
               const i = !v || v[1] === '\u064F' ? 'يَفْعُلُ' : v[1] === '\u0650' ? 'يَفْعِلُ' : 'يَفْعَلُ';
               return `Verbo I forma, raiz sã (${p} / ${i}).`;

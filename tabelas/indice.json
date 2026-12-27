@@ -2873,6 +2873,24 @@
       "conjunto": "texto"
     }
   },
+  "fr/adjetivos-irregulares": {
+    "descricao": "Adjetivos irregulares com flexão completa de gênero/número e formas ante-vocálicas (beau/bel/beaux/belle/belles)",
+    "origem": "engines/fra.ts:FR_ADJ_IRREG",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "masc": "texto",
+          "fem": "texto",
+          "mpl": "texto",
+          "fpl": "texto",
+          "formas": {
+            "lista": "texto"
+          },
+          "nota?": "texto"
+        }
+      }
+    }
+  },
   "fr/antes-de-adjetivo": {
     "descricao": "Palavras que anunciam um adjetivo",
     "origem": "contextDisambiguate.ts:ADJ_TRIGGERS",

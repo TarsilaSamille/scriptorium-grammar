@@ -18,6 +18,7 @@ import STEM_JSON from '../../../tabelas/fr/verbos-radicais.json';
 import FR_DOUBLE_ER_JSON from '../../../tabelas/fr/verbos-dobram-consoante.json';
 import FR_IRREG_SURFACE_JSON from '../../../tabelas/fr/formas-verbais.json';
 import FR_PL_IRREG_JSON from '../../../tabelas/fr/plurais.json';
+import FR_ADJ_IRREG_JSON from '../../../tabelas/fr/adjetivos-irregulares.json';
 import FR_SG_S_JSON from '../../../tabelas/fr/singulares-em-s.json';
 import FR_CLIT_JSON from '../../../tabelas/fr/cliticos.json';
 import ETRE_VERBS_JSON from '../../../tabelas/fr/verbos-com-etre.json';
@@ -390,6 +391,16 @@ function adjectiveTables(word: string): MorphTable[] {
 const FR_IRREG_SURFACE: Record<string, string> = semProto(FR_IRREG_SURFACE_JSON) as unknown as Record<string, string>;
 
 const FR_PL_IRREG: Record<string, string> = semProto(FR_PL_IRREG_JSON) as unknown as Record<string, string>;
+type FrIrregAdjEntry = { masc: string; fem: string; mpl: string; fpl: string; formas: string[]; nota?: string };
+const FR_ADJ_IRREG = semProto(FR_ADJ_IRREG_JSON) as unknown as Record<string, FrIrregAdjEntry>;
+const FR_ADJ_IRREG_BY_FORM: Map<string, { lemma: string; entry: FrIrregAdjEntry }> = (() => {
+  const m = new Map<string, { lemma: string; entry: FrIrregAdjEntry }>();
+  for (const [lemma, entry] of Object.entries(FR_ADJ_IRREG)) {
+    m.set(lemma.toLowerCase(), { lemma, entry });
+    for (const f of entry.formas) m.set(f.toLowerCase(), { lemma, entry });
+  }
+  return m;
+})();
 // Singulares terminados em -s/-x/-z (não são plurais).
 const FR_SG_S = new Set<string>(FR_SG_S_JSON);
 
@@ -683,6 +694,30 @@ export function analyzeFrenchWord(input: string, posHint?: string | null): Frenc
       conj: '—',
       tables: adjectiveTables('patient'),
       notes: ['Adjetivo: concorda em gênero e número (patient, patiente, patients, patientes).'],
+    };
+  }
+  const irregAdj = FR_ADJ_IRREG_BY_FORM.get(word);
+  if (irregAdj) {
+    const { lemma, entry } = irregAdj;
+    return {
+      lemma,
+      kind: 'adjective',
+      stem: lemma,
+      conj: '—',
+      tables: [
+        adjectiveGenderTable({
+          word,
+          masc: entry.masc,
+          fem: entry.fem,
+          mpl: entry.mpl,
+          fpl: entry.fpl,
+          note:
+            entry.nota ??
+            'Grau: plus/moins + adjetivo; superlativo le/la/les plus…; meilleur (melhor), pire (pior).',
+          section: SEC_ADJ,
+        }),
+      ],
+      notes: entry.nota ? [entry.nota] : [`Adjetivo irregular — ${lemma}.`],
     };
   }
   // ERR-130/GRAM-76: plural nominal → singular (hommes→homme, yeux→œil).

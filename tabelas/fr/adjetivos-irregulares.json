@@ -1,0 +1,50 @@
+{
+  "beau": {
+    "masc": "beau / bel",
+    "fem": "belle",
+    "mpl": "beaux",
+    "fpl": "belles",
+    "formas": ["beau", "bel", "beaux", "belle", "belles"],
+    "nota": "Adjetivo irregular: «bel» antes de vogal ou h mudo (un bel homme); plural masc. «beaux»."
+  },
+  "nouveau": {
+    "masc": "nouveau / nouvel",
+    "fem": "nouvelle",
+    "mpl": "nouveaux",
+    "fpl": "nouvelles",
+    "formas": ["nouveau", "nouvel", "nouveaux", "nouvelle", "nouvelles"],
+    "nota": "Adjetivo irregular: «nouvel» antes de vogal ou h mudo (un nouvel homme); plural masc. «nouveaux»."
+  },
+  "vieux": {
+    "masc": "vieux / vieil",
+    "fem": "vieille",
+    "mpl": "vieux",
+    "fpl": "vieilles",
+    "formas": ["vieux", "vieil", "vieille", "vieilles"],
+    "nota": "Adjetivo irregular: «vieil» antes de vogal ou h mudo (un vieil homme)."
+  },
+  "bon": {
+    "masc": "bon",
+    "fem": "bonne",
+    "mpl": "bons",
+    "fpl": "bonnes",
+    "formas": ["bon", "bonne", "bons", "bonnes"],
+    "nota": "Adjetivo irregular: dobra o «n» no feminino; comparativo irregular «meilleur»."
+  },
+  "fou": {
+    "masc": "fou / fol",
+    "fem": "folle",
+    "mpl": "fous",
+    "fpl": "folles",
+    "formas": ["fou", "fol", "fous", "folle", "folles"],
+    "nota": "Adjetivo irregular: «fol» antes de vogal ou h mudo."
+  },
+  "mou": {
+    "masc": "mou / mol",
+    "fem": "molle",
+    "mpl": "mous",
+    "fpl": "molles",
+    "formas": ["mou", "mol", "mous", "molle", "molles"],
+    "nota": "Adjetivo irregular: «mol» antes de vogal ou h mudo."
+  }
+}

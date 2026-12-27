@@ -134,6 +134,11 @@ export function extractRoot(input: string): string {
   const finals: Array<[number, string]> = [];
   const lamedCandidates: Array<[number, string]> = [];
   for (const [core, cost] of cands) {
+    // Hif'il/Huf'al de verbos pe-nun (פ״נ): הִגִּיד → הגיד → נגד (assimilação do נ).
+    if (core.length === 4 && /^[הימתא]/.test(core[0]) && core[2] === 'י') {
+      const peNunCand = `נ${core[1]}${core[3]}`;
+      if (VERB_SET.has(peNunCand)) finals.push([cost, peNunCand]);
+    }
     // Mater י/ו interno no Hifil/Qal (הֶאֱמִין → אמינ → אמן) antes de cortar sufixo ן/נ
     if (core.length === 4 && /[יו]/.test(core.slice(1, 3))) {
       const noMaterCore = `${core[0]}${core.slice(1, 3).replace(/[יו]/g, '')}${core[3]}`;
@@ -1906,6 +1911,23 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
       if (lookupNoun(cand)) {
         const a = nounResult(cand, input);
         a.notes.unshift(`“${input}” = ${cand} + sufixo pronominal 1ª sg (“meu”).`);
+        return withChain(a);
+      }
+    }
+  }
+  // ERR-608: sufixos pronominais nominais 3ª ms (-וֹ, ex. דְּבָרוֹ → דָּבָר),
+  // 3ª fs (-ָהּ), 1ª pl (-ֵנוּ) quando o radical é substantivo conhecido.
+  const nomSufs: Array<[string, string]> = [
+    ['נו', '1ª pl (“nosso”)'],
+    ['ו', '3ª ms (“dele”)'],
+    ['ה', '3ª fs (“dela”)'],
+  ];
+  for (const [suf, label] of nomSufs) {
+    if (bare.endsWith(suf) && bare.length >= suf.length + 3) {
+      const stem = bare.slice(0, -suf.length);
+      if (lookupNoun(stem) && !CORE_HEB_VERBS_JSON.includes(bare)) {
+        const a = nounResult(stem, input);
+        a.notes.unshift(`“${input}” = ${stem} + sufixo pronominal ${label}.`);
         return withChain(a);
       }
     }

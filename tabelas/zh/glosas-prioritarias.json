@@ -2,5 +2,14 @@
   "沒有": { "pt": "não ter; não haver", "en": "not have; there is not" },
   "没有": { "pt": "não ter; não haver", "en": "not have; there is not" },
   "算不得": { "pt": "nada valer; não contar como", "en": "be nothing; count for nothing" },
-  "凡事": { "pt": "todas as coisas; tudo", "en": "all things" }
+  "凡事": { "pt": "todas as coisas; tudo", "en": "all things" },
+  "自己": { "pt": "si mesmo; próprio", "en": "oneself; own" },
+  "從前": { "pt": "outrora; anteriormente", "en": "formerly; once" },
+  "从前": { "pt": "outrora; anteriormente", "en": "formerly; once" },
+  "你們": { "pt": "vocês; vós", "en": "you (plural)" },
+  "你们": { "pt": "vocês; vós", "en": "you (plural)" },
+  "隨從": { "pt": "seguir; ir após", "en": "to follow; go after" },
+  "随从": { "pt": "seguir; ir após", "en": "to follow; go after" },
+  "滅絕": { "pt": "destruir; exterminar", "en": "to destroy; wipe out" },
+  "灭绝": { "pt": "destruir; exterminar", "en": "to destroy; wipe out" }
 }
