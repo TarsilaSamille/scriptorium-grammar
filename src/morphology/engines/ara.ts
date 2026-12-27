@@ -830,6 +830,12 @@ function dualVocalizado(display: string, base: string): string {
   return `${tema}َانِ / ${tema}َيْنِ`;
 }
 
+/** ERR-407: singular com as vogais do lema (كِتَاب, não كتاب), sem caso nem artigo. */
+function singularVocalizado(display: string, base: string): string {
+  const semCaso = display.replace(/ًا$/, '').replace(/[ًٌٍَُِ]+$/, '').trim().replace(/^ال/, '');
+  return /[َُِْ]/.test(semCaso) ? semCaso : base;
+}
+
 function nounTables(display: string, letters: string): { tables: MorphTable[]; notes: string[] } {
   // ERR-76: o tanwin alif (ـًا) é uma só marca de caso — remover só o
   // fathatan deixava um alif órfão e gerava dual *نهاراان / *نهاراين.
@@ -842,7 +848,7 @@ function nounTables(display: string, letters: string): { tables: MorphTable[]; n
   // أرض, نفس, نار: femininos sem ة e com plural próprio (*أرضون não existe).
   const real = NOMES_COM_PLURAL[base];
   const rows: string[][] = real
-    ? [[real[0] === 'f' ? 'feminino' : 'masculino', base, dualVocalizado(display, base), real[1]]]
+    ? [[real[0] === 'f' ? 'feminino' : 'masculino', singularVocalizado(display, base), dualVocalizado(display, base), real[1]]]
     : endsTaMarbuta
     ? (() => {
         if (base === 'كلمة' || letters === 'كلم') {

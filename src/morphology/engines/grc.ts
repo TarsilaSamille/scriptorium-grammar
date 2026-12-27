@@ -1090,6 +1090,8 @@ function declinacaoDoLema(lemma: string): string {
   if (/(ης|ας)$/.test(b)) return '1ª declinação · masc.';
   if (/(η|α)$/.test(b)) return '1ª declinação · fem.';
   if (/ευς$/.test(b)) return '3ª declinação · masc.';
+  // ERR-340: -ις (πίστις, πόλις, χάρις, δύναμις) é feminino; ὄφις é exceção.
+  if (/ις$/.test(b) && !/^(οφις|ορνις)$/.test(b)) return '3ª declinação · fem.';
   if (/(ις|ξ|ψ|ς|ρ|ν)$/.test(b)) return '3ª declinação';
   return '';
 }

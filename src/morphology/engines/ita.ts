@@ -429,6 +429,20 @@ export function analyzeItalianWord(input: string): ItalianAnalysis | null {
           'Preposição articulada (preposição + artigo definido).',
           'Preposição',
         ),
+        // ERR-482: o paradigma inteiro (nel/nello/nella… del/dello/della…).
+        table(
+          'Preposições articuladas',
+          ['preposição', 'il', 'lo', 'la', "l'", 'i', 'gli', 'le'],
+          [
+            ['di', 'del', 'dello', 'della', "dell'", 'dei', 'degli', 'delle'],
+            ['a', 'al', 'allo', 'alla', "all'", 'ai', 'agli', 'alle'],
+            ['da', 'dal', 'dallo', 'dalla', "dall'", 'dai', 'dagli', 'dalle'],
+            ['in', 'nel', 'nello', 'nella', "nell'", 'nei', 'negli', 'nelle'],
+            ['su', 'sul', 'sullo', 'sulla', "sull'", 'sui', 'sugli', 'sulle'],
+          ],
+          'A preposição se junta ao artigo definido: in + lo = nello, di + la = della.',
+          'Preposição',
+        ),
       ],
       notes: [`Contração: ${word} = ${parts}.`],
       gloss: gl,

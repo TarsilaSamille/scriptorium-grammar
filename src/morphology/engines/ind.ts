@@ -759,6 +759,38 @@ function analisarPalavra(
   if (hint === 'pronoun') {
     return { lemma: w, kind: 'pronoun', stem: w, tables: pronounTables(), notes: [] };
   }
+  // ERR-419: as negações têm usos diferentes; a tela mostrava só um texto
+  // genérico com "particle" em inglês.
+  const NEGACOES: Record<string, string> = {
+    tidak: 'não (nega verbo e adjetivo)',
+    tak: 'não (forma curta de tidak)',
+    bukan: 'não (nega substantivo; “não é”)',
+    belum: 'ainda não',
+    jangan: 'não (proibição: “não faças”)',
+  };
+  if (NEGACOES[w]) {
+    return {
+      lemma: w,
+      kind: 'particle',
+      stem: w,
+      gloss: NEGACOES[w],
+      tables: [
+        table(
+          'Negação — tidak, bukan, belum, jangan',
+          ['palavra', 'uso', 'exemplo'],
+          [
+            ['tidak', 'nega verbo e adjetivo', 'Ia tidak datang (ele não veio)'],
+            ['bukan', 'nega substantivo e pronome', 'Itu bukan rumah (isso não é casa)'],
+            ['belum', 'ainda não', 'Ia belum datang (ainda não veio)'],
+            ['jangan', 'proibição', 'Jangan takut (não temas)'],
+          ],
+          'Palavra invariável. A escolha da negação depende do que se nega.',
+          'Partícula',
+        ),
+      ],
+      notes: [`${w}: ${NEGACOES[w]}.`],
+    };
+  }
   if (
     hint === 'preposition' ||
     hint === 'conjunction' ||

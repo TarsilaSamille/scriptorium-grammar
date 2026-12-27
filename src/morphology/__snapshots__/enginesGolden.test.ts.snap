@@ -4680,7 +4680,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Declinação — αἰχμαλωτίς (3ª declinação)",
+        "caption": "Declinação — αἰχμαλωτίς (3ª declinação · fem.)",
         "head": [
           "",
           "singular",
@@ -6462,7 +6462,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Declinação — αἴσθησις (3ª declinação)",
+        "caption": "Declinação — αἴσθησις (3ª declinação · fem.)",
         "head": [
           "",
           "singular",
@@ -6513,7 +6513,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Declinação — αἵρεσις (3ª declinação)",
+        "caption": "Declinação — αἵρεσις (3ª declinação · fem.)",
         "head": [
           "",
           "singular",
@@ -12970,7 +12970,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     ],
     "tables": [
       {
-        "caption": "Declinação — ἀκρίς (3ª declinação)",
+        "caption": "Declinação — ἀκρίς (3ª declinação · fem.)",
         "head": [
           "",
           "singular",
@@ -135412,13 +135412,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "dual (nom./obl.)",
           "plural",
         ],
-        "note": "Palavra feminina; o plural é próprio dela: أمم.",
+        "note": "Palavra feminina; o plural é próprio dela: أُمَم.",
         "rows": [
           [
             "feminino",
-            "أمة",
+            "أُمَّة",
             "أُمَّتَانِ / أُمَّتَيْنِ",
-            "أمم",
+            "أُمَم",
           ],
         ],
         "section": "Substantivo (الأسماء)",
@@ -137272,13 +137272,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "dual (nom./obl.)",
           "plural",
         ],
-        "note": "Palavra masculina; o plural é próprio dela: ليالٍ.",
+        "note": "Palavra masculina; o plural é próprio dela: لَيَالٍ.",
         "rows": [
           [
             "masculino",
             "ليل",
             "ليلان / ليلين",
-            "ليالٍ",
+            "لَيَالٍ",
           ],
         ],
         "section": "Substantivo (الأسماء)",
@@ -143108,13 +143108,13 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "dual (nom./obl.)",
           "plural",
         ],
-        "note": "Palavra masculina; o plural é próprio dela: قلوب.",
+        "note": "Palavra masculina; o plural é próprio dela: قُلُوب.",
         "rows": [
           [
             "masculino",
-            "قلب",
+            "قَلْب",
             "قَلْبَانِ / قَلْبَيْنِ",
-            "قلوب",
+            "قُلُوب",
           ],
         ],
         "section": "Substantivo (الأسماء)",
@@ -157346,24 +157346,40 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Partícula",
     "lemma": "belum",
     "notes": [
-      "Palavra invariável (preposição, conjunção, pronome relativo, advérbio ou auxiliar).",
+      "belum: ainda não.",
     ],
     "tables": [
       {
-        "caption": "Partícula — belum",
+        "caption": "Negação — tidak, bukan, belum, jangan",
         "head": [
-          "forma",
-          "função",
+          "palavra",
+          "uso",
+          "exemplo",
         ],
-        "note": "Palavra invariável (preposição, conjunção, pronome relativo, advérbio ou auxiliar).",
+        "note": "Palavra invariável. A escolha da negação depende do que se nega.",
         "rows": [
           [
+            "tidak",
+            "nega verbo e adjetivo",
+            "Ia tidak datang (ele não veio)",
+          ],
+          [
+            "bukan",
+            "nega substantivo e pronome",
+            "Itu bukan rumah (isso não é casa)",
+          ],
+          [
             "belum",
-            "Palavra invariável (preposição, conjunção, pronome relativo, advérbio ou auxiliar).",
+            "ainda não",
+            "Ia belum datang (ainda não veio)",
+          ],
+          [
+            "jangan",
+            "proibição",
+            "Jangan takut (não temas)",
           ],
         ],
         "section": "Partícula",
-        "wordClass": "particle",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/belum#Indonesian",

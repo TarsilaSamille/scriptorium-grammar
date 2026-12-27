@@ -64,7 +64,7 @@
     "cond": ["direi", "diresti", "direbbe", "diremmo", "direste", "direbbero"],
     "subj": ["dica", "dica", "dica", "diciamo", "diciate", "dicano"],
     "impSubj": ["dicessi", "dicessi", "dicesse", "dicessimo", "diceste", "dicessero"],
-    "imperative": ["di’", "dite"],
+    "imperative": ["dì", "dite"],
     "ger": "dicendo",
     "part": "detto",
     "notes": []
