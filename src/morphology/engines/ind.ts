@@ -134,7 +134,7 @@ function verbTables(root: string): MorphTable[] {
     { afixos: ['di-'], row: ['passiva', `di${R}`] },
     { afixos: ['di-', '-kan'], row: ['passiva + -kan', `di${R}kan`] },
     ...(endsI ? [] : [{ afixos: ['di-', '-i'], row: ['passiva + -i', `di${R}i`] }]),
-    { afixos: ['ter-'], row: ['acidental (ter-)', `ter${R}`] },
+    { afixos: ['ter-'], row: ['estativa / acidental (ter-)', `ter${R}`] },
     ...(berForm(R) ? [{ afixos: ['ber-'], row: ['intransitiva (ber-)', berForm(R)!] }] : []),
     { afixos: ['per-'], row: ['forma com per-', `per${R}`] },
     { afixos: ['memper-', 'per-'], row: ['causativa (memper-)', `memper${R}`] },
@@ -172,7 +172,7 @@ function verbTables(root: string): MorphTable[] {
       `Vozes e afixos — ${R}`,
       ['voz', 'forma'],
       rows,
-      'meN- = voz ativa; di- = passiva; ter- = acidental/passiva sem agente; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.',
+      'meN- = voz ativa; di- = passiva; ter- = estado resultante (tertulis “está escrito”) ou ação acidental; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.',
       SEC_VERB,
     ),
   ];
@@ -460,7 +460,7 @@ function describeAffixes(affixes: string[], possessive: boolean): string {
       const p = a.slice(0, -1);
       if (p.startsWith('me')) parts.push(`prefixo ${p}- (voz ativa)`);
       else if (p === 'di') parts.push('prefixo di- (voz passiva)');
-      else if (p.startsWith('ter')) parts.push(`prefixo ${p}- (acidental/passiva)`);
+      else if (p.startsWith('ter')) parts.push(`prefixo ${p}- (estativa/acidental)`);
       else if (p.startsWith('ber') || p === 'bel' || p === 'be')
         parts.push(`prefixo ${p}- (estado/intransitiva)`);
       else if (p.startsWith('per') || p.startsWith('pe'))
