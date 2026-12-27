@@ -1,9 +1,19 @@
 {
   "βλέπω": {
-    "imperfeito": { "ἔβλεπον": { "pt": "eu via; olhava", "en": "I was seeing" } },
+    "imperfeito": {
+      "ἔβλεπον|1ª sg": { "pt": "eu via; olhava", "en": "I was seeing" },
+      "ἔβλεπον|3ª pl": { "pt": "eles viam; olhavam", "en": "they were seeing" },
+      "ἔβλεπον": { "pt": "eu via; olhava", "en": "I was seeing" }
+    },
     "imperativo": { "βλεπόντων": { "pt": "vejam eles", "en": "let them see" } }
   },
-  "δίδωμι": { "imperfeito": { "ἐδίδουν": { "pt": "eu dava", "en": "I was giving" } } },
+  "δίδωμι": {
+    "imperfeito": {
+      "ἐδίδουν": { "pt": "eu dava", "en": "I was giving" },
+      "ἐδίδουν|1ª sg": { "pt": "eu dava", "en": "I was giving" },
+      "ἐδίδουν|3ª pl": { "pt": "eles davam", "en": "they were giving" }
+    }
+  },
   "ἀγαπάω": {
     "imperfeito": { "ἠγαπᾶτε": { "pt": "vós amáveis", "en": "you (pl.) were loving" } },
     "perfeito": { "ἠγαπήκαμεν": { "pt": "amamos", "en": "we have loved" } }

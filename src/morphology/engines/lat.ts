@@ -28,6 +28,7 @@ import IRREG_VERBS_JSON from '../../../tabelas/la/verbos-irregulares.json';
 import LA_3RD_DECL_JSON from '../../../tabelas/la/terceira-declinacao.json';
 import LA_VULG_SURFACE_JSON from '../../../tabelas/la/formas-lemas.json';
 import LA_VULG_PROPER_JSON from '../../../tabelas/la/nomes-proprios.json';
+import LA_GRAUS_IRREGULARES_JSON from '../../../tabelas/la/graus-irregulares.json';
 import LA_VULG_INVARIANT_JSON from '../../../tabelas/la/invariaveis.json';
 import LA_PURE_US_NOUNS_JSON from '../../../tabelas/la/substantivos-us.json';
 import LA_4TH_DECL_JSON from '../../../tabelas/la/quarta-declinacao.json';
@@ -796,13 +797,7 @@ function nounDeclension(
 }
 
 // ERR-429: graus irregulares (bonus → melior, optimus).
-const LA_GRAUS_IRREGULARES: Record<string, string> = {
-  bonus: 'Graus irregulares: comparativo melior, melius; superlativo optimus.',
-  malus: 'Graus irregulares: comparativo peior, peius; superlativo pessimus.',
-  magnus: 'Graus irregulares: comparativo maior, maius; superlativo maximus.',
-  parvus: 'Graus irregulares: comparativo minor, minus; superlativo minimus.',
-  multus: 'Graus irregulares: comparativo plus (pl. plures); superlativo plurimus.',
-};
+const LA_GRAUS_IRREGULARES: Record<string, string> = semProto(LA_GRAUS_IRREGULARES_JSON) as unknown as Record<string, string>;
 
 function adjectiveTables(word: string): MorphTable[] {
   const low = word.toLowerCase();

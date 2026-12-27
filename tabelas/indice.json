@@ -4121,8 +4121,12 @@
           },
           "aorPart": "texto",
           "aorInf?": "texto",
-          "aorSubj?": { "lista": "texto" },
-          "aorImp?": { "lista": "texto" },
+          "aorSubj?": {
+            "lista": "texto"
+          },
+          "aorImp?": {
+            "lista": "texto"
+          },
           "perf?": "texto",
           "perfMp?": "booleano",
           "aorPass?": "texto",
@@ -10446,6 +10450,106 @@
     "origem": "../utils/diacriticPolicy.ts:ZH_TRAD_TO_SIMP",
     "tipo": {
       "mapa": "texto"
+    }
+  },
+  "ko/irregulares-raizes": {
+    "descricao": "Raízes coreanas irregulares em ㄷ/ㅅ e exceções ㅂ (regulares em adjetivo, irregulares em verbo)",
+    "origem": "engines/kor.ts:KO_IRREG_RAIZES",
+    "tipo": {
+      "campos": {
+        "d": {
+          "conjunto": "texto"
+        },
+        "s": {
+          "conjunto": "texto"
+        },
+        "bRegularAdj": {
+          "conjunto": "texto"
+        },
+        "bIrregVerb": {
+          "conjunto": "texto"
+        }
+      }
+    }
+  },
+  "ko/adverbios": {
+    "descricao": "Advérbios coreanos invariáveis -> glosa PT",
+    "origem": "engines/kor.ts:KO_ADVERBS",
+    "tipo": {
+      "mapa": "texto"
+    }
+  },
+  "ko/lemas-dicionario": {
+    "descricao": "Raiz de verbete coreano -> forma de citação (-다)",
+    "origem": "engines/kor.ts:KO_DICT_LEMMA",
+    "tipo": {
+      "mapa": "texto"
+    }
+  },
+  "ko/desinencias-krv": {
+    "descricao": "Desinências bíblicas KRV (honoríficas/conectivas) para lematização",
+    "origem": "engines/kor.ts:KO_DESINENCIAS_KRV",
+    "tipo": {
+      "lista": "texto"
+    }
+  },
+  "heb/adjetivos": {
+    "descricao": "Adjetivos hebraicos com paradigma de gênero/número explícito",
+    "origem": "engines/heb.ts:HEB_ADJ",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "gloss": "texto",
+          "root?": "texto",
+          "forms": {
+            "lista": {
+              "lista": "texto"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ar/glosas-derivados": {
+    "descricao": "Glosas PT de verbos árabes derivados (chave \"Forma:raiz\" ou lema)",
+    "origem": "engines/ara.ts:DERIVED_GLOSS",
+    "tipo": {
+      "mapa": "texto"
+    }
+  },
+  "id/ke-an-regras": {
+    "descricao": "Regras de substantivos ke-…-an contáveis e raízes nominais de ke-…-an",
+    "origem": "engines/ind.ts:KE_AN_REGRAS",
+    "tipo": {
+      "campos": {
+        "contaveis": {
+          "conjunto": "texto"
+        },
+        "raizNominal": {
+          "conjunto": "texto"
+        }
+      }
+    }
+  },
+  "id/negacoes": {
+    "descricao": "Palavras de negação indonésias -> glosa e nota de uso PT",
+    "origem": "engines/ind.ts:NEGACOES",
+    "tipo": {
+      "mapa": "texto"
+    }
+  },
+  "la/graus-irregulares": {
+    "descricao": "Adjetivos latinos com comparativo/superlativo irregular -> nota PT",
+    "origem": "engines/lat.ts:LA_GRAUS_IRREGULARES",
+    "tipo": {
+      "mapa": "texto"
+    }
+  },
+  "zh/compostos": {
+    "descricao": "Compostos chineses bíblicos (CUV) usados na segmentação determinística",
+    "origem": "engines/zho.ts:ZH_COMPOSTOS",
+    "tipo": {
+      "conjunto": "texto"
     }
   }
 }

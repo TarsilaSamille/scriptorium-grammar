@@ -15,6 +15,8 @@ import INDONESIAN_KIND_LABEL_JSON from '../../../tabelas/id/rotulos.json';
 import NON_ADJECTIVE_ROOTS_JSON from '../../../tabelas/id/raizes-nao-adjetivas.json';
 import ID_VERB_ROOTS_JSON from '../../../tabelas/id/raizes-verbais.json';
 import NOUN_ROOTS_JSON from '../../../tabelas/id/raizes-nominais.json';
+import KE_AN_REGRAS_JSON from '../../../tabelas/id/ke-an-regras.json';
+import NEGACOES_JSON from '../../../tabelas/id/negacoes.json';
 import { afixoBloqueadoId, derivacoesIncluidasId } from '../afixosId';
 import {
   table,
@@ -176,8 +178,9 @@ function verbTables(root: string): MorphTable[] {
   ];
 }
 
-const KE_AN_CONTAVEIS = new Set(['kerajaan', 'kebenaran', 'kekuatan', 'kediaman']);
-const RAIZ_NOMINAL_KE = new Set(['raja', 'diam', 'bangsa']);
+const KE_AN_REGRAS = semProto(KE_AN_REGRAS_JSON);
+const KE_AN_CONTAVEIS = new Set<string>(KE_AN_REGRAS.contaveis);
+const RAIZ_NOMINAL_KE = new Set<string>(KE_AN_REGRAS.raizNominal);
 
 function nounTables(word: string): MorphTable[] {
   const R = word.toLowerCase();
@@ -761,13 +764,7 @@ function analisarPalavra(
   }
   // ERR-419: as negações têm usos diferentes; a tela mostrava só um texto
   // genérico com "particle" em inglês.
-  const NEGACOES: Record<string, string> = {
-    tidak: 'não (nega verbo e adjetivo)',
-    tak: 'não (forma curta de tidak)',
-    bukan: 'não (nega substantivo; “não é”)',
-    belum: 'ainda não',
-    jangan: 'não (proibição: “não faças”)',
-  };
+  const NEGACOES: Record<string, string> = semProto(NEGACOES_JSON) as unknown as Record<string, string>;
   if (NEGACOES[w]) {
     return {
       lemma: w,

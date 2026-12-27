@@ -26,6 +26,7 @@ import PE_WAW_JSON from '../../../tabelas/heb/verbos-pe-waw.json';
 import PE_WAW_WAYY_JSON from '../../../tabelas/heb/verbos-pe-waw-wayyiqtol.json';
 import PE_ALEPH_QUIESCENT_JSON from '../../../tabelas/heb/verbos-pe-alef.json';
 import SIN_ROOTS_JSON from '../../../tabelas/heb/raizes-com-sin.json';
+import HEB_ADJ_JSON from '../../../tabelas/heb/adjetivos.json';
 export type HebrewKind = 'verb' | 'noun' | 'adjective' | 'adverb' | 'pronoun' | 'preposition' | 'conjunction' | 'particle' | 'proper' | 'unknown';
 
 export interface HebrewAnalysis {
@@ -1677,28 +1678,9 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
 
   // Adjetivos frequentemente tratados como substantivo "fora do léxico": טוֹב
   // tem flexão regular de gênero/número e não pode cair na tabela genérica.
-  const HEB_ADJ: Record<string, { forms: string[][]; gloss: string; root?: string }> = {
-    טוב: {
-      gloss: 'bom; bondade',
-      forms: [
-        ['masculino singular', 'טוֹב'],
-        ['feminino singular', 'טוֹבָה'],
-        ['masculino plural', 'טוֹבִים'],
-        ['feminino plural', 'טוֹבוֹת'],
-      ],
-    },
-    // ERR-357: קָדוֹשׁ “santo” é adjetivo (antes caía em substantivo inferido).
-    קדוש: {
-      gloss: 'santo; sagrado',
-      root: 'קדש',
-      forms: [
-        ['masculino singular', 'קָדוֹשׁ'],
-        ['feminino singular', 'קְדוֹשָׁה'],
-        ['masculino plural', 'קְדוֹשִׁים'],
-        ['feminino plural', 'קְדוֹשׁוֹת'],
-      ],
-    },
-  };
+  const HEB_ADJ: Record<string, { forms: string[][]; gloss: string; root?: string }> = semProto(
+    HEB_ADJ_JSON,
+  ) as unknown as Record<string, { forms: string[][]; gloss: string; root?: string }>;
   const adjCons = hebConsOf(input);
   // Também as formas flexionadas (קְדוֹשִׁים → קָדוֹשׁ).
   const adjKey = HEB_ADJ[adjCons]

@@ -22,6 +22,10 @@ import IRREGULARES_JSON from '../../../tabelas/ko/formas-verbais.json';
 import PARTICULAS_JSON from '../../../tabelas/ko/particulas.json';
 import KO_PROPER_JSON from '../../../tabelas/ko/nomes-proprios.json';
 import KO_EXISTENTIAL_SURFACES_JSON from '../../../tabelas/ko/formas-existenciais.json';
+import KO_IRREG_RAIZES_JSON from '../../../tabelas/ko/irregulares-raizes.json';
+import KO_ADVERBS_JSON from '../../../tabelas/ko/adverbios.json';
+import KO_DICT_LEMMA_JSON from '../../../tabelas/ko/lemas-dicionario.json';
+import KO_DESINENCIAS_KRV_JSON from '../../../tabelas/ko/desinencias-krv.json';
 import { transliterateKorean } from '../../utils';
 import { table, type MorphTable } from '../morph-common';
 import { wiktionaryUrl } from '../wiktionaryUrl';
@@ -99,12 +103,13 @@ const KO_PROPER: Record<string, [string, string]> = semProto(KO_PROPER_JSON) as 
 const soParticula = (word: string): string | undefined => PARTICULAS[word];
 
 /** Conjugação regular colada na raiz (coreano não muda a raiz). */
+const KO_IRREG_RAIZES = semProto(KO_IRREG_RAIZES_JSON);
 /** Raízes ㄷ e ㅅ que são irregulares (as demais com ㄷ/ㅅ conjugam regular: 받다, 웃다). */
-const KO_IRREG_D = new Set(['듣', '걷', '깨닫', '싣', '긷', '일컫']);
-const KO_IRREG_S = new Set(['짓', '낫', '붓', '잇', '긋', '젓']);
+const KO_IRREG_D = new Set<string>(KO_IRREG_RAIZES.d);
+const KO_IRREG_S = new Set<string>(KO_IRREG_RAIZES.s);
 /** Adjetivos com ㅂ regular; verbos com ㅂ irregular. */
-const KO_B_REGULAR_ADJ = new Set(['좁']);
-const KO_B_IRREG_VERB = new Set(['돕', '눕', '줍']);
+const KO_B_REGULAR_ADJ = new Set<string>(KO_IRREG_RAIZES.bRegularAdj);
+const KO_B_IRREG_VERB = new Set<string>(KO_IRREG_RAIZES.bIrregVerb);
 
 /**
  * Formas da raiz irregular antes de vogal: polido (sem 요), passado (sem 다),
@@ -537,9 +542,7 @@ function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }
       ],
     };
   }
-  const KO_ADVERBS: Record<string, string> = {
-    능히: 'capazmente; bem; com poder (advérbio)',
-  };
+  const KO_ADVERBS: Record<string, string> = semProto(KO_ADVERBS_JSON) as unknown as Record<string, string>;
   if (KO_ADVERBS[word]) {
     return {
       lemma: word,
@@ -559,7 +562,9 @@ function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }
   }
 
   // ERR-227: desinências bíblicas (KRV) — 사랑하사 → 사랑하다, 이르시되 → 이르다, 말씀하시다 → 말씀하다.
-  const krv = word.match(/^(.+?)(하사|하시되|하시니|하시다|시되|시니)$/);
+  const KO_DESINENCIAS_KRV = [...(KO_DESINENCIAS_KRV_JSON as string[])].sort((a, b) => b.length - a.length);
+  const krvPattern = KO_DESINENCIAS_KRV.map((e) => e.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  const krv = krvPattern ? word.match(new RegExp(`^(.+?)(${krvPattern})$`)) : null;
   if (krv && krv[1].length >= 1 && !KO_PROPER[krv[1]]) {
     const base = krv[2].startsWith('하') ? `${krv[1]}하다` : `${krv[1]}다`;
     const analise = analyzeKoreanWord(base, { posHint: 'verb' });
@@ -612,7 +617,7 @@ function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }
   const KO_LEXICON = new Set<string>(KO_LEXICON_JSON);
   const KO_SURFACE_FORMS: Record<string, string[]> = semProto(KO_SURFACE_FORMS_JSON) as unknown as Record<string, string[]>;
   // Raízes do verbete que são só o tema: o lema exibido é a forma -다.
-  const KO_DICT_LEMMA: Record<string, string> = { 푸르: '푸르다', 인도: '인도하다' };
+  const KO_DICT_LEMMA: Record<string, string> = semProto(KO_DICT_LEMMA_JSON) as unknown as Record<string, string>;
   if (KO_LEXICON.has(word)) {
     const forms = KO_SURFACE_FORMS[word] ?? [word];
     const lemma = KO_DICT_LEMMA[word] ?? word;

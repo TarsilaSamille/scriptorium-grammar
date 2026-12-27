@@ -40,29 +40,43 @@ const GLOSAS_CELULAS: Record<string, MapaGlosasCelulas> = semProtoDeep({
   zh: GLOSAS_zh,
 });
 
+function lookupInMap(mapa: Record<string, GlosaCelula> | undefined, f: string, col: string): GlosaCelula | null {
+  if (!mapa) return null;
+  if (col && mapa[`${f}|${col}`]) return mapa[`${f}|${col}`];
+  if (mapa[f]) return mapa[f];
+  return null;
+}
+
 export function glosaContextualDaCelula(
   lang: string,
   lemma: string,
   secao: string,
   forma: string,
+  colHeader?: string,
 ): GlosaCelula | null {
   const porIdioma = GLOSAS_CELULAS[lang];
   if (!porIdioma) return null;
   const f = forma.trim().normalize('NFC');
   const lem = lemma.trim().normalize('NFC');
   const sec = secao.trim();
+  const col = (colHeader ?? '').trim();
 
   if (lem) {
     const porLema = porIdioma[lem];
     if (porLema) {
-      const exata = porLema[sec]?.[f];
+      const exata = lookupInMap(porLema[sec], f, col);
       if (exata) return exata;
       for (const [k, mapa] of Object.entries(porLema)) {
-        if (sec && k !== '*' && sec.toLowerCase().includes(k.toLowerCase()) && mapa[f]) return mapa[f];
+        if (sec && k !== '*' && sec.toLowerCase().includes(k.toLowerCase())) {
+          const hit = lookupInMap(mapa, f, col);
+          if (hit) return hit;
+        }
       }
-      if (porLema['*']?.[f]) return porLema['*'][f];
+      const wildSec = lookupInMap(porLema['*'], f, col);
+      if (wildSec) return wildSec;
       for (const mapa of Object.values(porLema)) {
-        if (mapa[f]) return mapa[f];
+        const hit = lookupInMap(mapa, f, col);
+        if (hit) return hit;
       }
     }
   }
@@ -70,27 +84,42 @@ export function glosaContextualDaCelula(
   // Fallback wildcard por seção / global (`*`)
   const coringa = porIdioma['*'];
   if (coringa) {
-    if (sec && coringa[sec]?.[f]) return coringa[sec][f];
-    for (const [k, mapa] of Object.entries(coringa)) {
-      if (sec && k !== '*' && sec.toLowerCase().includes(k.toLowerCase()) && mapa[f]) return mapa[f];
+    if (sec) {
+      const hit = lookupInMap(coringa[sec], f, col);
+      if (hit) return hit;
     }
-    if (coringa['*']?.[f]) return coringa['*'][f];
+    for (const [k, mapa] of Object.entries(coringa)) {
+      if (sec && k !== '*' && sec.toLowerCase().includes(k.toLowerCase())) {
+        const hit = lookupInMap(mapa, f, col);
+        if (hit) return hit;
+      }
+    }
+    const wildSec = lookupInMap(coringa['*'], f, col);
+    if (wildSec) return wildSec;
     for (const mapa of Object.values(coringa)) {
-      if (mapa[f]) return mapa[f];
+      const hit = lookupInMap(mapa, f, col);
+      if (hit) return hit;
     }
   }
 
   // Sem lema informado: procura correspondência exata NFC em qualquer lema do idioma
   if (!lem) {
     for (const porLema of Object.values(porIdioma)) {
-      if (sec && porLema[sec]?.[f]) return porLema[sec][f];
+      if (sec) {
+        const hit = lookupInMap(porLema[sec], f, col);
+        if (hit) return hit;
+      }
       for (const [k, mapa] of Object.entries(porLema)) {
-        if (sec && k !== '*' && sec.toLowerCase().includes(k.toLowerCase()) && mapa[f]) return mapa[f];
+        if (sec && k !== '*' && sec.toLowerCase().includes(k.toLowerCase())) {
+          const hit = lookupInMap(mapa, f, col);
+          if (hit) return hit;
+        }
       }
     }
     for (const porLema of Object.values(porIdioma)) {
       for (const mapa of Object.values(porLema)) {
-        if (mapa[f]) return mapa[f];
+        const hit = lookupInMap(mapa, f, col);
+        if (hit) return hit;
       }
     }
   }

@@ -5,6 +5,7 @@
 // Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
 import { semProto } from '../semProto';
+import DERIVED_GLOSS_JSON from '../../../tabelas/ar/glosas-derivados.json';
 import NOMES_COM_PLURAL_JSON from '../../../tabelas/ar/nomes-com-plural.json';
 import AR_BILITERAL_JSON from '../../../tabelas/ar/palavras-fixas.json';
 import AR_ADVERB_JSON from '../../../tabelas/ar/adverbios.json';
@@ -1414,12 +1415,8 @@ function analiseDerivada(
     r1 === 'و' && info.n === 'IV'
       ? formas.map((f) => f.replace('ُوْ', 'ُو').replace('إِوْ', 'إِي'))
       : formas;
-  const DERIVED_GLOSS: Record<string, string> = {
-    أرسل: 'enviar; enviou',
-    استغفر: 'pedir perdão',
-    تكلم: 'falar; conversar',
-  };
-  const gloss = info.n === 'II' && r1 + r2 + r3 === 'علم' ? 'ensinar' : DERIVED_GLOSS[lemma];
+  const DERIVED_GLOSS: Record<string, string> = semProto(DERIVED_GLOSS_JSON) as unknown as Record<string, string>;
+  const gloss = DERIVED_GLOSS[`${info.n}:${r1}${r2}${r3}`] ?? DERIVED_GLOSS[lemma];
   return {
     lemma,
     kind: 'verb-derived',

@@ -1,0 +1,16 @@
+{
+  "טוב": {
+    "gloss": "bom; bondade",
+    "forms": [["masculino singular", "טוֹב"], ["feminino singular", "טוֹבָה"], ["masculino plural", "טוֹבִים"], ["feminino plural", "טוֹבוֹת"]]
+  },
+  "קדוש": {
+    "gloss": "santo; sagrado",
+    "root": "קדש",
+    "forms": [
+      ["masculino singular", "קָדוֹשׁ"],
+      ["feminino singular", "קְדוֹשָׁה"],
+      ["masculino plural", "קְדוֹשִׁים"],
+      ["feminino plural", "קְדוֹשׁוֹת"]
+    ]
+  }
+}

@@ -47,5 +47,7 @@
   "knelt": { "lemma": "kneel", "note": "Passado/particípio irregular de kneel (“ajoelhou-se”)." },
   "leapt": { "lemma": "leap", "note": "Passado/particípio irregular de leap (“saltou”)." },
   "clad": { "lemma": "clothe", "note": "Passado/particípio arcaico de clothe (“vestido”)." },
-  "shod": { "lemma": "shoe", "note": "Passado/particípio irregular de shoe (“calçado”)." }
+  "shod": { "lemma": "shoe", "note": "Passado/particípio irregular de shoe (“calçado”)." },
+  "spokest": { "lemma": "speak", "note": "Passado arcaico 2ª sg. (KJV, thou spokest) de speak (“falaste”)." },
+  "spakest": { "lemma": "speak", "note": "Passado arcaico 2ª sg. (KJV, thou spakest) de speak (“falaste”)." }
 }

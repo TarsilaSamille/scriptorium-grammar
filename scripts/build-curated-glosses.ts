@@ -393,10 +393,31 @@ async function main(): Promise<void> {
     );
   } else {
     data = JSON.parse(await readFile(CANONICAL, 'utf8')) as CuratedData;
+    const compostosPath = path.join(ROOT, 'tabelas/zh/compostos.json');
+    if (fsSync.existsSync(compostosPath)) {
+      const compostos = JSON.parse(await readFile(compostosPath, 'utf8')) as string[];
+      const seen = new Set(data.zhCompounds);
+      let added = 0;
+      for (const w of compostos) {
+        if (w && !seen.has(w)) {
+          seen.add(w);
+          data.zhCompounds.push(w);
+          added++;
+        }
+      }
+      if (added > 0) {
+        await writeFile(CANONICAL, `${JSON.stringify(data, null, 2)}\n`);
+        console.log(`curated-glosses.json: +${added} composto(s) de tabelas/zh/compostos.json`);
+      }
+    }
   }
   validate(data);
-  await writeFile(WEB_GENERATED, `${JSON.stringify(webCopy(data), null, 2)}\n`);
-  console.log(`web copy: ${WEB_GENERATED}`);
+  if (fsSync.existsSync(path.dirname(WEB_GENERATED))) {
+    await writeFile(WEB_GENERATED, `${JSON.stringify(webCopy(data), null, 2)}\n`);
+    console.log(`web copy: ${WEB_GENERATED}`);
+  } else {
+    console.log(`web copy skipped (diretório ausente): ${WEB_GENERATED}`);
+  }
   if (mergeNotes.length) {
     console.log(`mesclagens determinísticas (${mergeNotes.length}):`);
     for (const line of mergeNotes) console.log(`  ${line}`);
