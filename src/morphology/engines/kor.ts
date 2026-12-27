@@ -108,6 +108,7 @@ const KO_IRREG_RAIZES = semProto(KO_IRREG_RAIZES_JSON);
 /** Raízes ㄷ e ㅅ que são irregulares (as demais com ㄷ/ㅅ conjugam regular: 받다, 웃다). */
 const KO_IRREG_D = new Set<string>(KO_IRREG_RAIZES.d);
 const KO_IRREG_S = new Set<string>(KO_IRREG_RAIZES.s);
+const KO_IRREG_REU = new Set<string>(KO_IRREG_RAIZES.reu ?? []);
 /** Adjetivos com ㅂ regular; verbos com ㅂ irregular. */
 const KO_B_REGULAR_ADJ = new Set<string>(KO_IRREG_RAIZES.bRegularAdj);
 const KO_B_IRREG_VERB = new Set<string>(KO_IRREG_RAIZES.bIrregVerb);
@@ -155,6 +156,21 @@ export function irregularCoreano(
       temaHon: `${semCoda}으`,
     };
   }
+  if (last === '르' && raiz.length >= 2 && KO_IRREG_REU.has(raiz)) {
+    const prev = raiz.charAt(raiz.length - 2);
+    const prevCode = prev.charCodeAt(0) - 44032;
+    if (prevCode >= 0 && prevCode <= 11171 && prevCode % 28 === 0) {
+      const prevVowel = Math.floor((prevCode % 588) / 28);
+      const prevClara = prevVowel === 0 || prevVowel === 8;
+      const prevComL = raiz.slice(0, -2) + String.fromCharCode(44032 + prevCode + 8);
+      return {
+        polido: `${prevComL}${prevClara ? '라' : '러'}`,
+        passado: `${prevComL}${prevClara ? '랐' : '렀'}`,
+        nominal: `${raiz.slice(0, -1)}름`,
+        temaHon: raiz,
+      };
+    }
+  }
   return null;
 }
 
@@ -169,8 +185,11 @@ export function lemaIrregularCoreano(word: string): string | null {
       const raiz = lema.slice(0, -1);
       const irr = irregularCoreano(raiz, adjs.has(lema));
       if (!irr) continue;
-      // temas que só existem na forma irregular: 들어/들었/들으, 아름다워/아름다웠/아름다우
-      for (const t of new Set([irr.polido, irr.passado, irr.temaHon, irr.nominal])) idx.push([t, lema]);
+      // temas que só existem na forma irregular: 들어/들었/들으, 아름다워/아름다웠/아름다우, 불러/불렀
+      const temas = raiz.endsWith('르')
+        ? [irr.polido, irr.passado]
+        : [irr.polido, irr.passado, irr.temaHon, irr.nominal];
+      for (const t of new Set(temas)) idx.push([t, lema]);
       // adnominal: ㅂ → -운 (아름다운), ㄷ/ㅅ → -은 (들은, 지은)
       const ultimo = irr.temaHon.at(-1)!;
       if (ultimo === '우') idx.push([`${irr.temaHon.slice(0, -1)}운`, lema]);
@@ -298,7 +317,11 @@ function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
     h
       ? `Em -하다, o 하 se contrai com a desinência: 해요, 했다, 함. O gerúndio ${base}하고 é verbal, não nominal.`
       : irr
-        ? `Raiz irregular: antes de vogal, ${raiz} vira ${irr.temaHon.replace(/[으우]$/, '') || irr.temaHon} (${irr.polido}요, ${irr.passado}다); antes de consoante fica igual (${raiz}고, ${raiz}지).`
+        ? (Array.from(raiz).at(-1)!.charCodeAt(0) - 44032) % 28 === 17
+          ? `Raiz irregular em ㅂ (ㅂ→우/오): antes de vogal, o ㅂ muda para 우 (ou 오 em 돕다/곱다): ${raiz}다 → ${irr.polido}요, ${irr.passado}다; antes de consoante fica igual (${raiz}고, ${raiz}지).`
+          : raiz.endsWith('르')
+            ? `Raiz irregular em 르 (르→ㄹㄹ): antes de -아/-어, o ㅡ cai e um ㄹ se dobra na sílaba anterior (${raiz}다 → ${irr.polido}요, ${irr.passado}다); antes de consoante fica igual (${raiz}고, ${raiz}지).`
+            : `Raiz irregular: antes de vogal, ${raiz} vira ${irr.temaHon.replace(/[으우]$/, '') || irr.temaHon} (${irr.polido}요, ${irr.passado}다); antes de consoante fica igual (${raiz}고, ${raiz}지).`
         : (raiz.charCodeAt(raiz.length - 1) - 0xac00) % 28 === 0
           ? `Quando a raiz termina em vogal, essa vogal se funde com a da desinência (${raiz} + 아요/어요 vira uma sílaba só no polido e no passado); antes de consoante, fica igual (${raiz}고, ${raiz}지).`
           : 'O coreano conjuga colando a desinência na raiz: depois de consoante final, a desinência começa por 아/어 (먹어요) ou 으 (먹으니).',
@@ -490,6 +513,13 @@ function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }
   >;
   const exc = KO_PUNCTUAL[word];
   if (exc) {
+    const extraNotes: string[] = [];
+    if (word === '가지' && exc.kind === 'noun') {
+      extraNotes.push('Homônimo verbal: 가지 também pode ser 가다 (“ir”) + -지 (conector negativo/enfático).');
+    }
+    if (word === '하시다') {
+      extraNotes.push('Segmentação: 하- (raiz de 하다) + -시- (honorífico) + -다 (dicionário).');
+    }
     return {
       lemma: exc.lemma,
       kind: exc.kind,
@@ -498,28 +528,54 @@ function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }
         table(
           `${exc.kind === 'proper' ? 'Nome próprio' : exc.kind === 'adverb' ? 'Advérbio' : exc.kind === 'particle' ? 'Partícula' : exc.kind === 'verb' ? 'Verbo' : 'Substantivo'} — ${word}`,
           ['forma', 'lema', 'papel'],
-          [[word, exc.lemma, exc.papel ?? (exc.kind === 'proper' ? 'Nome próprio' : 'não flexiona')]],
+          word === '하시다'
+            ? [
+                ['하-', '하다', 'raiz verbal'],
+                ['-시-', '-시-', 'marcador honorífico'],
+                ['-다', '-다', 'desinência de dicionário'],
+              ]
+            : [[word, exc.lemma, exc.papel ?? (exc.kind === 'proper' ? 'Nome próprio' : 'não flexiona')]],
           exc.papel ?? 'Forma conferida à mão.',
           exc.kind,
         ),
       ],
       notes: [
         `${word} → lema ${exc.lemma} (${exc.kind}); ${exc.gloss ?? ''}`,
+        ...extraNotes,
         'Coreano não flexiona: caso e papel vêm de partículas coladas.',
       ],
     };
   }
 
-  // ERR-318/379: formas dos irregulares ㅂ/ㄷ/ㅅ (아름다운, 들으시니, 지어) → lema.
+  // ERR-318/379: formas dos irregulares ㅂ/ㄷ/ㅅ/르 (아름다운, 들으시니, 지어, 불러) → lema.
   const irrLema = lemaIrregularCoreano(word);
   if (irrLema && irrLema !== word) {
     const adj = new Set<string>(KO_ADJ_JSON).has(irrLema);
     const analise = analyzeKoreanWord(irrLema, { posHint: adj ? 'adjective' : 'verb' });
     if (analise && analise.kind !== 'particle') {
+      const raizIrr = irrLema.slice(0, -1);
+      const lastCode = (Array.from(raizIrr).at(-1) ?? '').charCodeAt(0) - 44032;
+      const regra =
+        lastCode >= 0 && lastCode % 28 === 17
+          ? 'ㅂ→우/오'
+          : lastCode >= 0 && lastCode % 28 === 7
+            ? 'ㄷ→ㄹ'
+            : lastCode >= 0 && lastCode % 28 === 19
+              ? 'ㅅ cai'
+              : raizIrr.endsWith('르')
+                ? '르→ㄹㄹ'
+                : 'raiz irregular';
+      const desinenciaNota = word.endsWith('운')
+        ? ` (${regra} + adnominal -운: “que é …”)`
+        : word.endsWith('은')
+          ? ` (${regra} + adnominal -은: “que …”)`
+          : word.endsWith('으라')
+            ? ` (${regra} + imperativo -으라)`
+            : ` (${regra}: muda antes de desinência que começa por vogal)`;
       return {
         ...analise,
         lemma: irrLema,
-        notes: [`${word} → ${irrLema} (raiz irregular: muda antes de desinência que começa por vogal).`, ...analise.notes],
+        notes: [`${word} → ${irrLema}${desinenciaNota}.`, ...analise.notes],
       };
     }
   }
@@ -595,7 +651,7 @@ function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }
         ...analise,
         lemma: base,
         kind: 'verb',
-        notes: [`${word} = ${base.slice(0, -1)} + -${krv[2].replace(/^하/, '')} (${/[시셔셨]/.test(krv[2]) ? 'com o -시- honorífico, usado quando o sujeito é Deus ou alguém respeitado' : 'desinência bíblica'}) → ${base}.`, ...analise.notes],
+        notes: [`${word} = ${base.slice(0, -1)} + -${krv[2].replace(/^하/, '')} (${/[시십셔셨]/.test(krv[2]) ? 'com o -시- honorífico, usado quando o sujeito é Deus ou alguém respeitado' : 'desinência bíblica'}) → ${base}.`, ...analise.notes],
       };
     }
   }

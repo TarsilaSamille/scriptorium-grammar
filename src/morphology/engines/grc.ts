@@ -1545,6 +1545,27 @@ function autosPronounTable(): MorphTable {
   };
 }
 
+const HOUTOS_BARE_FORMS = new Set([
+  'ουτος', 'αυτη', 'τουτο', 'τουτου', 'ταυτης', 'τουτω', 'ταυτη', 'τουτον', 'ταυτην',
+  'ουτοι', 'αυται', 'ταυτα', 'τουτων', 'τουτοις', 'ταυταις', 'τουτους', 'ταυτας',
+]);
+
+function houtosPronounTable(): MorphTable {
+  return {
+    caption: 'Declinação — οὗτος, αὕτη, τοῦτο',
+    section: 'Pronome',
+    wordClass: 'pronoun',
+    head: ['', 'masc. sg.', 'fem. sg.', 'neut. sg.', 'masc. pl.', 'fem. pl.', 'neut. pl.'],
+    rows: [
+      ['nominativo', 'οὗτος', 'αὕτη', 'τοῦτο', 'οὗτοι', 'αὗται', 'ταῦτα'],
+      ['genitivo', 'τούτου', 'ταύτης', 'τούτου', 'τούτων', 'τούτων', 'τούτων'],
+      ['dativo', 'τούτῳ', 'ταύτῃ', 'τούτῳ', 'τούτοις', 'ταύταις', 'τούτοις'],
+      ['acusativo', 'τοῦτον', 'ταύτην', 'τοῦτο', 'τούτους', 'ταύτας', 'ταῦτα'],
+    ],
+    note: 'Pronome demonstrativo próximo (“este, esta, isto”). Não tem vocativo.',
+  };
+}
+
 const GRC_EXTRA_LEX: Record<string, { kind: GreekKind; lemma: string; note: string; gloss: string }> = semProto(GRC_EXTRA_LEX_JSON) as unknown as Record<string, { kind: GreekKind; lemma: string; note: string; gloss: string }>;
 
 export function analyzeGreekWord(
@@ -1827,6 +1848,17 @@ function analyzeGreekWordImpl(
     if (base && base.tables.length) {
       return { ...base, notes: [`Forma flexionada de ${surfaceNoun}.`, ...base.notes] };
     }
+  }
+  // ERR-554: demonstrativo οὗτος, αὕτη, τοῦτο com paradigma completo (m/f/n, sg/pl).
+  const hasRoughBreathing = lemma.normalize('NFD').includes('\u0314');
+  if (HOUTOS_BARE_FORMS.has(bareGrc) && (bareGrc !== 'αυτη' || hasRoughBreathing)) {
+    return {
+      lemma: 'οὗτος',
+      kind: 'pronoun',
+      stem: 'τουτ-',
+      tables: [houtosPronounTable()],
+      notes: ['Pronome demonstrativo οὗτος, αὕτη, τοῦτο (“este, esta, isto”) — declinação completa.'],
+    };
   }
   // Pronome αὐτός: a superfície αὐτοῦ chega com o artigo/pronome já marcado
   // como classe fechada, então o reverso nunca era alcançado e a tela mostrava

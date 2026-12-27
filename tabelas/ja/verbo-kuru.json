@@ -1,34 +1,34 @@
 [
   {
     "caption": "来る (くる)",
-    "head": ["categoria", "forma", "leitura"],
+    "head": ["categoria", "forma", "leitura", "significado"],
     "rows": [
-      ["presente", "来る／くる", "kuru"],
-      ["passado", "来た／きた", "kita"],
-      ["te-form", "来て／きて", "kite"],
-      ["negativo", "来ない／こない", "konai"],
-      ["polido", "来ます／きます", "kimasu"],
-      ["potencial", "来られる／こられる", "korareru"]
+      ["presente", "来る／くる", "kuru", "vir"],
+      ["passado", "来た／きた", "kita", "veio"],
+      ["te-form", "来て／きて", "kite", "vindo (forma -te)"],
+      ["negativo", "来ない／こない", "konai", "não vir"],
+      ["polido", "来ます／きます", "kimasu", "vir (polido)"],
+      ["potencial", "来られる／こられる", "korareru", "poder vir"]
     ],
     "note": "来る é irregular: a leitura do kanji muda (く, き, こ) conforme a forma.",
     "section": "Verbo"
   },
   {
     "caption": "Outras formas — 来る",
-    "head": ["categoria", "forma", "leitura"],
+    "head": ["categoria", "forma", "leitura", "significado"],
     "rows": [
-      ["forma de ligação (連用形)", "来／き", "ki"],
-      ["passado polido", "来ました／きました", "kimashita"],
-      ["negativo polido", "来ません／きません", "kimasen"],
-      ["passado negativo", "来なかった／こなかった", "konakatta"],
-      ["negativo literário", "来ず／こず", "kozu"],
-      ["imperativo", "来い／こい", "koi"],
-      ["volitivo", "来よう／こよう", "koyou"],
-      ["condicional -ば", "来れば／くれば", "kureba"],
-      ["condicional -たら", "来たら／きたら", "kitara"],
-      ["passivo", "来られる／こられる", "korareru"],
-      ["causativo", "来させる／こさせる", "kosaseru"],
-      ["desiderativo", "来たい／きたい", "kitai"]
+      ["forma de ligação (連用形)", "来／き", "ki", "vir (ligação)"],
+      ["passado polido", "来ました／きました", "kimashita", "veio (polido)"],
+      ["negativo polido", "来ません／きません", "kimasen", "não vir (polido)"],
+      ["passado negativo", "来なかった／こなかった", "konakatta", "não veio"],
+      ["negativo literário", "来ず／こず", "kozu", "sem vir (literário)"],
+      ["imperativo", "来い／こい", "koi", "vem! / venha!"],
+      ["volitivo", "来よう／こよう", "koyou", "vamos vir"],
+      ["condicional -ば", "来れば／くれば", "kureba", "se vier"],
+      ["condicional -たら", "来たら／きたら", "kitara", "quando/se vier"],
+      ["passivo", "来られる／こられる", "korareru", "ser vindo / honorífico"],
+      ["causativo", "来させる／こさせる", "kosaseru", "fazer vir"],
+      ["desiderativo", "来たい／きたい", "kitai", "querer vir"]
     ],
     "note": "A escrita com kanji esconde a mudança de leitura; confira a forma em hiragana.",
     "section": "Verbo"

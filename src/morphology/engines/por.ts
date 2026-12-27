@@ -707,6 +707,29 @@ export function analyzePortugueseWord(
   }
   const contraction = portugueseContraction(word);
   if (contraction) return contraction;
+  // ERR-588: pronome relativo cujo / cuja / cujos / cujas.
+  if (/^cuj[oa]s?$/.test(word)) {
+    return {
+      lemma: 'cujo',
+      kind: 'pronoun',
+      stem: 'cuj-',
+      conj: '—',
+      tables: [
+        table(
+          'Pronome relativo — cujo',
+          ['gênero', 'singular', 'plural'],
+          [
+            ['masculino', 'cujo', 'cujos'],
+            ['feminino', 'cuja', 'cujas'],
+          ],
+          'Concorda em gênero e número com o substantivo possuído (não com o possuidor): “o livro cujo autor”, “a casa cuja porta”.',
+          'Pronome',
+        ),
+      ],
+      notes: ['Pronome relativo possessivo: cujo / cuja / cujos / cujas (“de que, do qual”).'],
+      gloss: 'de que; do qual; da qual',
+    };
+  }
   if (FULL[word]) {
     return {
       lemma: word,
@@ -934,7 +957,7 @@ function analyzePtClitic(word: string): PortugueseAnalysis | null {
     const a = analyzePortugueseWord(lemma);
     if (a && (a.kind === 'verb' || a.kind === 'verb-irregular')) {
       const note = isMeso
-        ? `Enclítico: ${word} = ${parts[0] + parts[2]} + pronome (${parts[1]}) [mesóclise].`
+        ? `Mesóclise: ${word} = ${parts[0] + parts[2]} + pronome (${parts[1]}).`
         : `Enclítico: ${word} = ${a.lemma} + pronome (${clitics}).`;
       return { ...a, notes: [note, ...a.notes] };
     }

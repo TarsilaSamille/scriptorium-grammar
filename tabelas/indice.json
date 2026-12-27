@@ -7805,7 +7805,7 @@
     }
   },
   "ko/irregulares-raizes": {
-    "descricao": "Raízes coreanas irregulares em ㄷ/ㅅ e exceções ㅂ (regulares em adjetivo, irregulares em verbo)",
+    "descricao": "Raízes coreanas irregulares em ㄷ/ㅅ/르 e exceções ㅂ (regulares em adjetivo, irregulares em verbo)",
     "origem": "engines/kor.ts:KO_IRREG_RAIZES",
     "tipo": {
       "campos": {
@@ -7813,6 +7813,9 @@
           "conjunto": "texto"
         },
         "s": {
+          "conjunto": "texto"
+        },
+        "reu": {
           "conjunto": "texto"
         },
         "bRegularAdj": {

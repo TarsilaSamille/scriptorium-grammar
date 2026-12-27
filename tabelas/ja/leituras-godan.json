@@ -22,5 +22,21 @@
   "言う": {
     "readings": ["iu", "itta", "itte", "iwanai", "iimasu", "ieru"],
     "glosses": ["dizer", "disse; dizia", "dizendo", "não dizer", "dizer (polido)", "poder dizer"]
+  },
+  "書く": {
+    "readings": ["kaku", "kaita", "kaite", "kakanai", "kakimasu", "kakeru"],
+    "glosses": ["escrever", "escreveu", "escrevendo", "não escrever", "escrever (polido)", "poder escrever"]
+  },
+  "救う": {
+    "readings": ["sukuu", "sukutta", "sukutte", "sukuwanai", "sukuimasu", "sukueru"],
+    "glosses": ["salvar; resgatar", "salvou", "salvando", "não salvar", "salvar (polido)", "poder salvar"]
+  },
+  "待つ": {
+    "readings": ["matsu", "matta", "matte", "matanai", "machimasu", "materu"],
+    "glosses": ["esperar; aguardar", "esperou", "esperando", "não esperar", "esperar (polido)", "poder esperar"]
+  },
+  "飲む": {
+    "readings": ["nomu", "nonda", "nonde", "nomanai", "nomimasu", "nomeru"],
+    "glosses": ["beber", "bebeu", "bebendo", "não beber", "beber (polido)", "poder beber"]
   }
 }

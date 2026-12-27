@@ -446,6 +446,18 @@ export function analyzeItalianWord(input: string): ItalianAnalysis | null {
   }
   const punt = IT_PUNCTUAL[word];
   if (punt) {
+    // ERR-347: quando o verbete curado aponta para um verbo irregular (ex.: sia -> essere),
+    // delegar ao paradigma completo para manter a forma destacável (ex.: Congiuntivo).
+    if ((punt.kind === 'verb' || punt.kind === 'verb-irregular') && punt.lemma !== word && FULL[punt.lemma]) {
+      const base = analyzeItalianWord(punt.lemma);
+      if (base && base.tables.length) {
+        return {
+          ...base,
+          gloss: punt.gloss ?? base.gloss,
+          notes: [`${word} → lema ${punt.lemma} (${punt.kind}); ${punt.gloss ?? ''}`, ...base.notes],
+        };
+      }
+    }
     return {
       lemma: punt.lemma,
       kind: punt.kind,

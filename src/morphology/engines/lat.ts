@@ -1560,6 +1560,22 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
       gloss: LA_GLOSS[lema.toLowerCase()],
     };
   }
+  // ERR-590: 2ª declinação neutra no genitivo -i (regni -> regnum).
+  if (!genOverride && LA_GLOSS[low] === undefined && low.endsWith('i') && low.length >= 3) {
+    const neutCand = `${low.slice(0, -1)}um`;
+    if (LA_GLOSS[neutCand] !== undefined) {
+      const lema = `${clean.slice(0, -1)}um`;
+      const { tables, notes } = nounDeclension(lema, genOverride);
+      return {
+        lemma: lema,
+        kind: 'noun',
+        stem: clean.slice(0, -1),
+        tables,
+        notes: [`${clean} → ${lema} (2ª declinação neutra, genitivo singular em -i).`, ...notes],
+        gloss: LA_GLOSS[neutCand],
+      };
+    }
+  }
   // Substantivo / adjetivo
   if (
     (LA_GLOSS[low] !== undefined ||

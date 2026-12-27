@@ -182,6 +182,7 @@ function godanTables(display: string, stem: string, last: string): MorphTable[] 
         ? []
         : ([
             ['passivo', `${stem}${a}れる`],
+            ['passivo passado', `${stem}${a}れた`],
             ['causativo', `${stem}${a}せる`],
             ['desiderativo', `${stem}${i}たい`],
           ] as Array<[string, string]>)),
@@ -559,6 +560,20 @@ export function analyzeJapaneseWord(input: string, opts?: { posHint?: string | n
     if (naStem) {
       const gloss = NA_ADJ[naStem]?.[1];
       return { lemma: word, kind: 'adjective-na', tables: naAdjTables(naStem, word), notes: [], ...(gloss ? { gloss } : {}) };
+    }
+  }
+  // ERR-544: adjetivos-na conhecidos (静か, 静かな, 静かだ...) mesmo sem posHint.
+  if (hint !== 'verb' && hint !== 'noun') {
+    const naCand = word.replace(/[なだ]$/, '');
+    if (NA_ADJ[naCand]) {
+      const gloss = NA_ADJ[naCand][1];
+      return {
+        lemma: naCand,
+        kind: 'adjective-na',
+        tables: naAdjTables(naCand, word),
+        notes: [`Adjetivo-na (${naCand}): usa な antes do substantivo e だ/です no predicado.`],
+        gloss,
+      };
     }
   }
   // Formas bíblicas fora de João 1 (Mateus 5) que a desflexão geral não alcança.

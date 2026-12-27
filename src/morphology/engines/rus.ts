@@ -464,11 +464,11 @@ function adjectiveTables(word: string): MorphTable[] {
         [CASES[0], word, end('ая', 'яя'), end('ое', 'ее'), end('ые', 'ие')],
         [CASES[1], end('ого', 'его'), end('ой', 'ей'), end('ого', 'его'), end('ых', 'их')],
         [CASES[2], end('ому', 'ему'), end('ой', 'ей'), end('ому', 'ему'), end('ым', 'им')],
-        [CASES[3], `${word} / ${end('ого', 'его')}`, end('ую', 'юю'), end('ое', 'ее'), end('ые', 'ие')],
+        [CASES[3], `${word} / ${end('ого', 'его')}`, end('ую', 'юю'), end('ое', 'ее'), `${end('ые', 'ие')} / ${end('ых', 'их')}`],
         [CASES[4], end('ым', 'им'), end('ой', 'ей'), end('ым', 'им'), end('ыми', 'ими')],
         [CASES[5], end('ом', 'ем'), end('ой', 'ей'), end('ом', 'ем'), end('ых', 'их')],
       ],
-      'Acusativo masc.: igual ao nominativo (inanimado) ou ao genitivo (animado). Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.',
+      'Acusativo masc. e plural: igual ao nominativo (inanimado) ou ao genitivo (animado). Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.',
       SEC_ADJ,
     ),
     ...shortAdjectiveTable(word),
@@ -754,7 +754,7 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
   // Nomes comuns que caíam como verbos (ERR-51: falsos positivos verbais).
   // Deve ficar ANTES da detecção de infinitivo em -ать, senão "мать" e
   // "дочь" (substantivos) são classificados como verbos pelo sufixo -ать.
-  const RU_NOMINAL_EXCEPTIONS = new Set(['мать', 'дочь']);
+  const RU_NOMINAL_EXCEPTIONS = new Set(['мать', 'дочь', 'благодать', 'смерть', 'радость', 'власть', 'страсть', 'часть', 'честь', 'милость', 'мудрость', 'крепость', 'святость']);
   if (RU_NOMINAL_EXCEPTIONS.has(word)) {
     const n = nounTables(word);
     return {
@@ -764,6 +764,27 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
       conj: '—',
       tables: n.tables,
       notes: ['Substantivo comum — exceção nominal para evitar classificação verbal incorreta.', ...n.notes],
+    };
+  }
+  // ERR-537: preposicional singular neutro em -е → -о (Слове → слово).
+  const RU_NEUTER_PREP_E: Record<string, string> = {
+    слове: 'слово',
+    деле: 'дело',
+    теле: 'тело',
+    небе: 'небо',
+    царстве: 'царство',
+    начале: 'начало',
+  };
+  if (hint !== 'verb' && RU_NEUTER_PREP_E[word]) {
+    const lema = RU_NEUTER_PREP_E[word];
+    const n = nounTables(lema);
+    return {
+      lemma: lema,
+      kind: 'noun',
+      stem: lema.slice(0, -1),
+      conj: '—',
+      tables: n.tables,
+      notes: [`${word} → ${lema} (preposicional singular, 2ª declinação neutra).`, ...n.notes, `Gênero: ${n.gender}.`],
     };
   }
   if (COMPOUND[word] && !temRaizRu(word)) {
@@ -857,13 +878,17 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
           : ['ий', 'ие', 'яя', 'ее'].includes(end)
             ? 'ий'
             : end;
+      const extraAdjNotes =
+        word === 'верующий'
+          ? ['Particípio presente ativo do verbo веровать (“crer”), usado como adjetivo ou substantivo (“crente; o que crê”).']
+          : [];
       return {
         lemma: tonico ? `${adjM[1]}ой` : word,
         kind: 'adjective',
         stem: word,
         conj: '—',
         tables: adjectiveTables(adjM[1] + normEnd),
-        notes: ['Adjetivo longo (declinável); curto é predicativo (нов, Нова).'],
+        notes: [...extraAdjNotes, 'Adjetivo longo (declinável); curto é predicativo (нов, Нова).'],
       };
     }
     // RU-SYS-07: com posHint='noun', não sequestrar substantivos como verbos pelo

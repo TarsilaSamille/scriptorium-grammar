@@ -517,11 +517,13 @@ function nounTables(word: string): {
           ['dativo', `${art[2]} ${datSg}`, `den ${plural}${/[ns]$/.test(plural) ? '' : 'n'}`],
           ['acusativo', `${art[3]} ${accSg}`, `die ${plural}`],
         ],
-        gender.startsWith('der')
-          ? 'Masculinos fracos (Herr, Mensch, Name) fazem acus./gen./dat. sg. em -(e)n.'
-          : gender.startsWith('die')
-            ? 'Feminino: o singular não muda de forma nos quatro casos.'
-            : 'Neutro: genitivo singular em -(e)s; acusativo igual ao nominativo.',
+        low === 'herz'
+          ? 'Neutro irregular: gen. des Herzens, dat. dem Herzen, ac. das Herz.'
+          : gender.startsWith('der')
+            ? 'Masculinos fracos (Herr, Mensch, Name) fazem acus./gen./dat. sg. em -(e)n.'
+            : gender.startsWith('die')
+              ? 'Feminino: o singular não muda de forma nos quatro casos.'
+              : 'Neutro: genitivo singular em -(e)s; acusativo igual ao nominativo.',
         'Substantivo',
       ),
     ],

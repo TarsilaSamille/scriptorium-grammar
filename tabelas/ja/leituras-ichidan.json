@@ -18,5 +18,6 @@
   "経る": { "romaji": "heru", "gloss": "passar; decorrer" },
   "射る": { "romaji": "iru", "gloss": "atirar (flecha)" },
   "煮る": { "romaji": "niru", "gloss": "cozinhar" },
-  "鋳る": { "romaji": "iru", "gloss": "fundir (metal)" }
+  "鋳る": { "romaji": "iru", "gloss": "fundir (metal)" },
+  "話せる": { "romaji": "hanaseru", "gloss": "poder falar" }
 }
