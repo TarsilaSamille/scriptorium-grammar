@@ -1,3 +1,12 @@
 {
-  "*": { "*": { "молюсь": { "pt": "oro; suplico" }, "молятся": { "pt": "oram; suplicam" }, "молитесь": { "pt": "orais; orai" } } }
+  "*": {
+    "*": {
+      "молюсь": { "pt": "oro; suplico" },
+      "молятся": { "pt": "oram; suplicam" },
+      "молитесь": { "pt": "orais; orai" },
+      "любим": { "pt": "amamos" },
+      "любите": { "pt": "amais; amam" },
+      "сказав": { "pt": "tendo dito" }
+    }
+  }
 }
