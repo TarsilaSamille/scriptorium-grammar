@@ -1,3 +1,10 @@
 {
-  "*": { "*": { "kita": { "pt": "nós (incl.)" }, "kasih": { "pt": "amar; amor" } } }
+  "*": {
+    "*": {
+      "kita": { "pt": "nós (incl.)" },
+      "kasih": { "pt": "amar; amor" },
+      "ampun": { "pt": "perdoar; perdão; misericórdia" },
+      "doa": { "pt": "oração" }
+    }
+  }
 }

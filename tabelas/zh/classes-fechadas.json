@@ -138,12 +138,19 @@
       "rows": [
         ["的 de", "atributo, posse, nominalização", "我的書 o meu livro"],
         ["地 de", "adverbial (marca o advérbio)", "慢慢地走 devagar"],
-        ["得 de", "complemento (grau, resultado, direção)", "跑得快 corre rápido"],
+        ["得 de", "complemento (grau, resultado, direção)", "跑得快 corre rápido"]
+      ],
+      "note": "As partículas estruturais ligam modificadores ao núcleo (的, 地) ou introduzem o complemento do verbo (得); não marcam aspecto."
+    },
+    {
+      "caption": "動態助詞 (partículas aspectuais)",
+      "head": ["Partícula", "Aspecto", "Exemplo"],
+      "rows": [
         ["了 le", "aspecto: situação concluída / mudança", "吃了 comeu"],
         ["著 zhe", "aspecto durativo / progressivo", "看著…看著 olhando continuamente — enquanto olhava"],
         ["過 guò", "aspecto: experiência anterior", "去過 já esteve"]
       ],
-      "note": "O verbo mandarim não flexiona: o ASPECTO é inteiro feito de partícula. 著, 過 e 得 não são preposições nem advérbios — não têm forma própria."
+      "note": "O verbo mandarim não flexiona: o ASPECTO é inteiro feito de partícula. 了, 著 e 過 não são preposições nem advérbios — não têm forma própria."
     },
     {
       "caption": "語氣助詞 (partículas de atitude)",

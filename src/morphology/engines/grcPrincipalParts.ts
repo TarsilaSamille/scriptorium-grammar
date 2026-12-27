@@ -150,6 +150,12 @@ export interface PrincipalPartSpec {
   aorKind: '1st' | '2nd' | 'root-eta' | 'root-omega' | 'deponent-2nd';
   /** Particípio aoristo ativo/médio nom. sg. masc. (ex.: `ἰδών`, `ἐλθών`, `βάς`). */
   aorPart: string;
+  /** Infinitivo aoristo ativo opcional (ex.: `λαβεῖν`). */
+  aorInf?: string;
+  /** Subjuntivo aoristo ativo (1ª sg .. 3ª pl) opcional (ex.: `λάβω`, ...). */
+  aorSubj?: string[];
+  /** Imperativo aoristo ativo (2ª sg, 3ª sg, 2ª pl, 3ª pl) opcional (ex.: `λάβε`, ...). */
+  aorImp?: string[];
   /** Perfeito ativo (ou médio se depoente) 1ª sg (ex.: `ἑώρακα`, `βέβηκα`, `γέγονα`). */
   perf?: string;
   perfMp?: boolean;
@@ -383,6 +389,15 @@ export function buildPrincipalPartTables(
   }
   tables.push(tbl(`Aoristo do indicativo — ${lemma}`, aorRows));
 
+  // Subjuntivo do aoristo (quando fornecido, ex.: λαμβάνω → λάβω)
+  if (spec.aorSubj?.length) {
+    tables.push(
+      tbl(`Subjuntivo — aoristo — ${lemma}`, [
+        ['ativo', ...spec.aorSubj.map((f) => prefixForm(f, split, false, recessiveFn))],
+      ]),
+    );
+  }
+
   // Perfeito
   if (spec.perf) {
     const perf1 = prefixForm(spec.perf, split, false, recessiveFn);
@@ -400,7 +415,10 @@ export function buildPrincipalPartTables(
     // Depoente (ἔρχομαι, γίνομαι…): só existe o imperativo médio-passivo (ἔρχου), nunca *ἔρχε.
     const impRows = spec.presDeponent
       ? presImp.rows.filter((r) => r[0] !== 'pres. ativo').slice(0, 1)
-      : presImp.rows.slice(0, 2);
+      : [...presImp.rows.slice(0, 2)];
+    if (spec.aorImp?.length) {
+      impRows.push(['aor. ativo', ...spec.aorImp.map((f) => prefixForm(f, split, false, recessiveFn))]);
+    }
     tables.push({ ...presImp, rows: impRows, wordClass: 'verb' });
   }
   const aorPartForm = prefixForm(spec.aorPart, split, false, recessiveFn);
@@ -420,7 +438,7 @@ export function buildPrincipalPartTables(
     rows: [
       ['presente', presInf, presPart],
       ['futuro', spec.futDeponent ? `${prefixForm(spec.fut.replace(/ομαι$/, 'εσθαι'), split, false, recessiveFn)}` : `${prefixForm(spec.fut.replace(/ῶ$/, 'εῖν').replace(/ω$/, 'ειν'), split, false, recessiveFn)}`, '—'],
-      ['aoristo', '—', aorPartForm],
+      ['aoristo', spec.aorInf ? prefixForm(spec.aorInf, split, false, recessiveFn) : '—', aorPartForm],
     ],
     wordClass: 'verb',
   });

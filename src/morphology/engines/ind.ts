@@ -92,6 +92,17 @@ export function penForm(root: string): string {
 // ---- tabelas ----
 const SO_BER: ReadonlySet<string> = new Set(SO_BER_JSON as unknown as string[]);
 
+/** Regra morfofonêmica de ber-: evita *berberkat (raiz já inicia com ber-),
+ *  e elide o r diante de r- ou sílaba inicial com er (kerja → bekerja,
+ *  serta → beserta, terbang → beterbangan, cermin → becermin). */
+function berForm(root: string): string | null {
+  if (root === 'jadi' || root.startsWith('ber')) return null;
+  if (root.startsWith('r') || /^[bcdfghjklmnpqrstvwxyz]+er/.test(root)) {
+    return `be${root}`;
+  }
+  return `ber${root}`;
+}
+
 function verbTables(root: string): MorphTable[] {
   const R = root.toLowerCase();
   // berfirman, berdosa: a raiz só vira verbo com ber-; *memfirman não existe.
@@ -122,7 +133,7 @@ function verbTables(root: string): MorphTable[] {
     { afixos: ['di-', '-kan'], row: ['passiva + -kan', `di${R}kan`] },
     ...(endsI ? [] : [{ afixos: ['di-', '-i'], row: ['passiva + -i', `di${R}i`] }]),
     { afixos: ['ter-'], row: ['acidental (ter-)', `ter${R}`] },
-    ...(R === 'jadi' ? [] : [{ afixos: ['ber-'], row: ['intransitiva (ber-)', `ber${R}`] }]),
+    ...(berForm(R) ? [{ afixos: ['ber-'], row: ['intransitiva (ber-)', berForm(R)!] }] : []),
     { afixos: ['per-'], row: ['forma com per-', `per${R}`] },
     { afixos: ['memper-', 'per-'], row: ['causativa (memper-)', `memper${R}`] },
     { afixos: ['-lah'], row: ['imperativo', `${R}lah`] },

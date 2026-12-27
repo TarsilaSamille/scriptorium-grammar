@@ -157009,6 +157009,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "em (tempo), sobre",
           ],
           [
+            "kepada",
+            "a; para (pessoas)",
+          ],
+          [
             "untuk, bagi",
             "para",
           ],
@@ -157300,6 +157304,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "pada",
             "em (tempo), sobre",
+          ],
+          [
+            "kepada",
+            "a; para (pessoas)",
           ],
           [
             "untuk, bagi",
@@ -159209,6 +159217,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "pada",
             "em (tempo), sobre",
+          ],
+          [
+            "kepada",
+            "a; para (pessoas)",
           ],
           [
             "untuk, bagi",
@@ -163139,10 +163151,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "menciptakan",
           ],
           [
-            "ativa + -i",
-            "menciptai",
-          ],
-          [
             "passiva",
             "dicipta",
           ],
@@ -163151,24 +163159,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "diciptakan",
           ],
           [
-            "passiva + -i",
-            "diciptai",
-          ],
-          [
             "acidental (ter-)",
             "tercipta",
           ],
           [
             "intransitiva (ber-)",
             "bercipta",
-          ],
-          [
-            "forma com per-",
-            "percipta",
-          ],
-          [
-            "causativa (memper-)",
-            "mempercipta",
           ],
           [
             "imperativo",
@@ -163191,24 +163187,12 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "kauciptakan",
           ],
           [
-            "ku- + -i (eu)",
-            "kuciptai",
-          ],
-          [
-            "kau- + -i (tu)",
-            "kauciptai",
-          ],
-          [
             "nominalização (peN-)",
             "pencipta",
           ],
           [
             "nominalização + -an",
             "penciptaan",
-          ],
-          [
-            "abstrato (ke-…-an)",
-            "keciptaan",
           ],
         ],
         "section": "Verbo",
@@ -163307,7 +163291,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "intransitiva (ber-)",
-            "berterang",
+            "beterang",
           ],
           [
             "forma com per-",
@@ -164981,6 +164965,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "em (tempo), sobre",
           ],
           [
+            "kepada",
+            "a; para (pessoas)",
+          ],
+          [
             "untuk, bagi",
             "para",
           ],
@@ -165305,7 +165293,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           ],
           [
             "intransitiva (ber-)",
-            "berpertama",
+            "bepertama",
           ],
           [
             "forma com per-",
@@ -168132,6 +168120,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "pada",
             "em (tempo), sobre",
+          ],
+          [
+            "kepada",
+            "a; para (pessoas)",
           ],
           [
             "untuk, bagi",

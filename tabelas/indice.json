@@ -4120,6 +4120,9 @@
             ]
           },
           "aorPart": "texto",
+          "aorInf?": "texto",
+          "aorSubj?": { "lista": "texto" },
+          "aorImp?": { "lista": "texto" },
           "perf?": "texto",
           "perfMp?": "booleano",
           "aorPass?": "texto",

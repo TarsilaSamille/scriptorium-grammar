@@ -2,5 +2,7 @@
   "βλέπω": {
     "imperfeito": { "ἔβλεπον": { "pt": "eu via; olhava", "en": "I was seeing" } },
     "imperativo": { "βλεπόντων": { "pt": "vejam eles", "en": "let them see" } }
-  }
+  },
+  "δίδωμι": { "imperfeito": { "ἐδίδουν": { "pt": "eu dava", "en": "I was giving" } } },
+  "ἀγαπάω": { "imperfeito": { "ἠγαπᾶτε": { "pt": "vós amáveis", "en": "you (pl.) were loving" } } }
 }

@@ -1116,7 +1116,7 @@
         "input": "爱",
         "expected": {
           "lemma": "爱",
-          "kindLabel": "Palavra (por caractere)",
+          "kindLabel": "Verbo",
           "tablesCount": 1,
           "notesCount": 2,
           "extra": ""
