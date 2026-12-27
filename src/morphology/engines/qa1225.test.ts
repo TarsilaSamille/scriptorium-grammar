@@ -71,6 +71,12 @@ describe('reteste QA 25/12 (madrugada)', () => {
     expect(cells(an('heb', 'בָּרָא'))).toEqual(expect.arrayContaining(['בָּרָא', 'בָּרָאתָ', 'בָּרָאתִי']));
     expect(cells(an('heb', 'אִשָּׁה'))).toEqual(expect.arrayContaining(['אִשְׁתִּי', 'נָשַׁי']));
   });
+  it('ERR-297 (27/12): נָתַן e פ״נ sem formas truncadas', () => {
+    const c = cells(an('heb', 'נָתַן'));
+    expect(c).toEqual(expect.arrayContaining(['נְתַתֶּם', 'נְתַתֶּן', 'נְתוּנָה', 'נְתוּנִים', 'לְהַתִּין', 'הֻתַּן']));
+    for (const errada of ['תַּתֶּם', 'תּוּנָה', 'לְהַתִּן', 'הָתַּן']) expect(c).not.toContain(errada);
+    expect(cells(an('heb', 'נָפַל'))).toEqual(expect.arrayContaining(['לְהַפִּיל', 'הֻפַּל']));
+  });
   it('ERR-284: honorífico coreano no paradigma', () => {
     expect(cells(an('ko', '주셨으니'))).toContain('주셨으니');
     expect(cells(an('ko', '크신'))).toEqual(expect.arrayContaining(['크신', '커요']));

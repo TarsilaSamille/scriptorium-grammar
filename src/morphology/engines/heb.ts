@@ -847,7 +847,7 @@ function infinitives(b: string, [a, c2, c3]: R3): [string, string] {
     case 'pual':
       return ['— (passivo sem infinitivo próprio)', '—'];
     case 'hifil':
-      return [`לְהַ${a}ְ${c2}ִּ${c3}`, lh ? `הַ${a}ְ${c2}ֶ` : lg ? `הַ${a}ְ${c2}ַ${c3}` : `הַ${a}ְ${c2}ֵ${c3}`];
+      return [lh ? `לְהַ${a}ְ${c2}ִּ${c3}` : `לְהַ${a}ְ${c2}ִּי${c3}`, lh ? `הַ${a}ְ${c2}ֶ` : lg ? `הַ${a}ְ${c2}ַ${c3}` : `הַ${a}ְ${c2}ֵ${c3}`];
     case 'hufal':
       return ['— (passivo sem infinitivo próprio)', '—'];
     default:
@@ -2244,11 +2244,21 @@ function verbResult(
   // הִנְגִּיד → הִגִּיד, יִנְפֹּל → יִפֹּל): o נ cai e a letra seguinte dobra.
   if (r3[0] === 'נ') {
     const assim = (c: string) =>
-      c.normalize('NFD').replace(/^([\u05D5]\u05B0?[\u05B0-\u05BB\u05BC]*)?([\u05D9\u05EA\u05D0\u05E0\u05D4\u05DE]\u05BC?[\u05B4\u05B7\u05B5\u05B8\u05B6]\u05BC?)\u05E0\u05B0([\u05D0-\u05EA])([\u05B0-\u05BC]*)/u, (_m, vav: string | undefined, pre: string, c2: string, marcas: string) =>
+      c.normalize('NFD').replace(/^([\u05D5\u05DC]\u05B0?[\u05B0-\u05BB\u05BC]*)?([\u05D9\u05EA\u05D0\u05E0\u05D4\u05DE]\u05BC?[\u05B4\u05B7\u05B5\u05B8\u05B6]\u05BC?)\u05E0\u05B0([\u05D0-\u05EA])([\u05B0-\u05BC]*)/u, (_m, vav: string | undefined, pre: string, c2: string, marcas: string) =>
         /[אהחער]/.test(c2) ? _m : `${vav ?? ''}${pre}${c2}${marcas.replace(/\u05BC/g, '')}\u05BC`,
       ).normalize('NFC');
+    // Huf'al de פ״נ usa qubbuts depois da assimilação (הֻגַּד, הֻתַּן), não qamats.
+    const hufal = (c: string) =>
+      c.normalize('NFD').replace(/([\u05D9\u05EA\u05D0\u05E0\u05D4\u05DE])\u05B8(\u05BC?)(?=[\u05D0-\u05EA][\u05B0-\u05BB]*\u05BC)/u, '$1\u05BB$2').normalize('NFC');
     for (const t of tables) {
-      t.rows = t.rows.map((row) => row.map((cell, i) => (i === 0 || !/[\u05D0-\u05EA]/.test(cell) ? cell : assim(cell))));
+      const tHuf = /Huf'al/.test(`${t.caption} ${t.section ?? ''}`);
+      t.rows = t.rows.map((row) =>
+        row.map((cell, i) => {
+          if (i === 0 || !/[\u05D0-\u05EA]/.test(cell)) return cell;
+          const f = assim(cell);
+          return tHuf || row[0] === "Huf'al" ? hufal(f) : f;
+        }),
+      );
     }
   }
   // נתן: o 3º נ também assimila diante do ת do sufixo (נָתַתָּ, נָתַתִּי).
@@ -2256,7 +2266,7 @@ function verbResult(
     for (const t of tables) {
       t.rows = t.rows.map((row) =>
         row.map((cell, i) =>
-          i === 0 ? cell : cell.normalize('NFD').replace(/[\u05E0\u05DF]\u05B0\u05EA([\u05B0-\u05BC]*)/gu, (_m, mk: string) => `\u05EA${mk.replace(/\u05BC/g, '')}\u05BC`).normalize('NFC'),
+          i === 0 ? cell : cell.normalize('NFD').replace(/(?<=[\u05D0-\u05EA][\u05B1-\u05BC]+)[\u05E0\u05DF]\u05B0\u05EA([\u05B0-\u05BC]*)/gu, (_m, mk: string) => `\u05EA${mk.replace(/\u05BC/g, '')}\u05BC`).normalize('NFC'),
         ),
       );
     }
