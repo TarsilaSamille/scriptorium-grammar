@@ -1,6 +1,8 @@
 // Código extraído de Bible Reader Web (utils/asianText.ts), sem dependências de UI.
 // Mantido idêntico para preservar o comportamento dos motores.
 
+import { semProto } from '../morphology/semProto';
+
 /**
  * Bases possíveis de um tema em -った/-って, a mais provável primeiro:
  * 行った → 行く, 言った → 言う, 立った → 立つ, 立ち上がった → 立ち上がる.
@@ -16,37 +18,39 @@ const basesDeTta = (stem: string): string[] => {
   return ordem.map((b) => stem + b);
 };
 
+// Kana solto: forma direta (あった → ある; して → する).
+const JP_STANDALONE: Record<string, string[]> = semProto({
+  あった: ['ある'],
+  いった: ['いく', 'いう'],
+  した: ['する'],
+  して: ['する'],
+  しない: ['する'],
+  しなかった: ['する'],
+  しよう: ['する'],
+  すれば: ['する'],
+  された: ['する'],
+  される: ['する'],
+  している: ['する'],
+  していた: ['する'],
+  きて: ['くる'],
+  きた: ['くる'],
+  こられた: ['くる'],
+  おられた: ['おる', 'いる'],
+  おられる: ['おる', 'いる'],
+  おられ: ['おる', 'いる'],
+  来た: ['来る'],
+  照す: ['照らす'],
+  生れた: ['生まれる'],
+});
+
 export const deinflectJapaneseVerb = (c: string): string[] => {
   const out: string[] = [];
   const push = (s: string) => {
     if (s && s !== c && !out.includes(s)) out.push(s);
   };
   if (/^[\s、。！？「」『』（）,.!?;:-]*$/.test(c)) return out;
-  // Kana solto: forma direta (あった → ある; して → する).
-  const STANDALONE: Record<string, string[]> = {
-    あった: ['ある'],
-    いった: ['いく', 'いう'],
-    した: ['する'],
-    して: ['する'],
-    しない: ['する'],
-    しなかった: ['する'],
-    しよう: ['する'],
-    すれば: ['する'],
-    された: ['する'],
-    される: ['する'],
-    している: ['する'],
-    していた: ['する'],
-    きて: ['くる'],
-    きた: ['くる'],
-    こられた: ['くる'],
-    おられた: ['おる', 'いる'],
-    おられる: ['おる', 'いる'],
-    おられ: ['おる', 'いる'],
-    来た: ['来る'],
-    照す: ['照らす'],
-    生れた: ['生まれる'],
-  };
-  if (STANDALONE[c]) for (const s of STANDALONE[c]) push(s);
+  const standalone = JP_STANDALONE[c];
+  if (standalone) for (const s of standalone) push(s);
   // する-compostos (創造された → 創造する).
   for (const [suf, rep] of [
     ['された', 'する'],

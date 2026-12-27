@@ -17,10 +17,11 @@ import RAW_GOVERNMENT_JSON_ja from '../../tabelas/ja/regencia.json';
 import RAW_GOVERNMENT_JSON_ko from '../../tabelas/ko/regencia.json';
 import RAW_GOVERNMENT_JSON_zh from '../../tabelas/zh/regencia.json';
 import { normWithoutMarks } from '../utils/diacritics';
+import { nullProtoObject, semProtoDeep } from './semProto';
 
 type Gov = { pt: string; en: string };
 
-export const RAW_GOVERNMENT: Record<string, Record<string, Gov>> = {
+export const RAW_GOVERNMENT: Record<string, Record<string, Gov>> = semProtoDeep({
   grc: RAW_GOVERNMENT_JSON_grc,
   la: RAW_GOVERNMENT_JSON_la,
   de: RAW_GOVERNMENT_JSON_de,
@@ -36,13 +37,13 @@ export const RAW_GOVERNMENT: Record<string, Record<string, Gov>> = {
   ja: RAW_GOVERNMENT_JSON_ja,
   ko: RAW_GOVERNMENT_JSON_ko,
   zh: RAW_GOVERNMENT_JSON_zh,
-} as unknown as Record<string, Record<string, Gov>>;
+} as unknown as Record<string, Record<string, Gov>>);
 
 function normKey(s: string): string {
   return normWithoutMarks(s);
 }
 
-const NORMED: Record<string, Map<string, Gov>> = {};
+const NORMED: Record<string, Map<string, Gov>> = nullProtoObject();
 
 export function rebuildGovernmentIndex(): void {
   for (const key of Object.keys(NORMED)) delete NORMED[key];

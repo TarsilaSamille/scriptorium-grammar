@@ -18,9 +18,10 @@ import RAW_JSON_id from '../../../tabelas/id/glosas.json';
 import RAW_JSON_ja from '../../../tabelas/ja/glosas.json';
 import RAW_JSON_ko from '../../../tabelas/ko/glosas.json';
 import RAW_JSON_zh from '../../../tabelas/zh/glosas.json';
+import { semProtoDeep } from '../semProto';
 export type Gloss = { pt: string; en: string };
 
-export const RAW: Record<string, Record<string, Gloss>> = {
+export const RAW: Record<string, Record<string, Gloss>> = semProtoDeep({
   es: RAW_JSON_es,
   fr: RAW_JSON_fr,
   it: RAW_JSON_it,
@@ -36,4 +37,4 @@ export const RAW: Record<string, Record<string, Gloss>> = {
   ja: RAW_JSON_ja,
   ko: RAW_JSON_ko,
   zh: RAW_JSON_zh,
-} as unknown as Record<string, Record<string, Gloss>>;
+} as unknown as Record<string, Record<string, Gloss>>);

@@ -30,14 +30,14 @@ function normKey(s: string): string {
   );
 }
 
-const NORMED: Record<string, Map<string, Gloss>> = {};
+const NORMED: Record<string, Map<string, Gloss>> = Object.create(null);
 // Chave sem vogais (apenas entradas originalmente sem niqqud/harakat):
 // impede que uma forma vocalizada (ex.: יִכָּתֵב Nif'al ou כִּתְבוּ Imperativo)
 // caia por fallback em outra forma vocalizada distinta (יִכְתֹב / כָּתְבוּ).
-const BARE_UNVOCALIZED: Record<string, Map<string, Gloss>> = {};
+const BARE_UNVOCALIZED: Record<string, Map<string, Gloss>> = Object.create(null);
 // Índice exato (sem remover acentos) é consultado PRIMEIRO: él ≠ el, אֵת ≠ את.
 // O índice normalizado continua como fallback para LUMIÈRE/ΘΕΟΣ etc.
-const EXACT: Record<string, Map<string, Gloss>> = {};
+const EXACT: Record<string, Map<string, Gloss>> = Object.create(null);
 
 // Só a cantilação (te'amim) sai da chave exata hebraica: os pontos de
 // shin/sin (U+05C1/U+05C2) e as vogais ficam, para que שָׂמִים ("pondo") não

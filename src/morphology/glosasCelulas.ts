@@ -17,11 +17,12 @@ import GLOSAS_la from '../../tabelas/la/glosas-celulas.json';
 import GLOSAS_pt from '../../tabelas/pt/glosas-celulas.json';
 import GLOSAS_ru from '../../tabelas/ru/glosas-celulas.json';
 import GLOSAS_zh from '../../tabelas/zh/glosas-celulas.json';
+import { semProtoDeep } from './semProto';
 
 export type GlosaCelula = { pt: string; en?: string };
 export type MapaGlosasCelulas = Record<string, Record<string, Record<string, GlosaCelula>>>;
 
-const GLOSAS_CELULAS: Record<string, MapaGlosasCelulas> = {
+const GLOSAS_CELULAS: Record<string, MapaGlosasCelulas> = semProtoDeep({
   ar: GLOSAS_ar,
   de: GLOSAS_de,
   en: GLOSAS_en,
@@ -37,7 +38,7 @@ const GLOSAS_CELULAS: Record<string, MapaGlosasCelulas> = {
   pt: GLOSAS_pt,
   ru: GLOSAS_ru,
   zh: GLOSAS_zh,
-};
+});
 
 export function glosaContextualDaCelula(
   lang: string,

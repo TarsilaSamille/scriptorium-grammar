@@ -28,7 +28,7 @@ export interface OccurrenceParse {
 
 function splitCellForms(cell: string): string[] {
   return cell
-    .split(/[\/,;·()]/)
+    .split(/[\/,;·]/)
     .map((s) => s.trim())
     .filter((s) => s.length > 0 && s !== '—' && s !== '-');
 }

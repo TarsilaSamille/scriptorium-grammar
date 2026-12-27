@@ -452,11 +452,11 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
  */
 function passadoArabeVocalizado(
   tab: string,
-  analysis: { lemma?: string; kind?: string } | null | undefined,
+  analysis: { lemma?: string; kindId?: string } | null | undefined,
   tables: { rows: string[][] }[],
 ): string | undefined {
   if (tab !== 'ar' || !analysis?.lemma || /[\u064B-\u0652]/.test(analysis.lemma)) return undefined;
-  if (analysis.kind !== 'verb-derived') return undefined;
+  if (analysis.kindId !== 'verb-derived') return undefined;
   for (const t of tables) {
     for (const r of t.rows) {
       if (/^passado 3sg m/.test(r[0] ?? '') && r[1] && /[\u064B-\u0652]/.test(r[1])) return r[1];

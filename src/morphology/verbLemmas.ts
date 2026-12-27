@@ -8,6 +8,8 @@
 // (IRREG_SURFACE do inglês, VERB_SET_EXT do hebraico) possam ser memoizados
 // com segurança mesmo quando a injeção acontece depois do bundle ser avaliado.
 
+import { isSafeKey, nullProtoObject } from './semProto';
+
 export type VerbLemmaMap = Record<string, string>;
 export type VerbLemmaStore = Record<string, VerbLemmaMap>;
 
@@ -16,7 +18,7 @@ export interface InstallVerbLemmasOptions {
   merge?: boolean;
 }
 
-let store: VerbLemmaStore = Object.create(null) as VerbLemmaStore;
+let store: VerbLemmaStore = nullProtoObject<VerbLemmaStore>();
 let version = 0;
 let source: ((lang: string) => VerbLemmaMap | undefined) | undefined;
 
@@ -24,9 +26,12 @@ function asMap(raw: unknown, lang: string): VerbLemmaMap {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
     throw new Error(`verb-lemmas: mapa de "${lang}" deve ser um objeto`);
   }
-  const out: VerbLemmaMap = {};
+  const out: VerbLemmaMap = nullProtoObject<VerbLemmaMap>();
   for (const [surface, lemma] of Object.entries(raw as Record<string, unknown>)) {
-    if (typeof lemma === 'string' && lemma) out[surface] = lemma;
+    if (typeof lemma !== 'string' || !lemma) continue;
+    const key = surface.normalize('NFC');
+    if (!isSafeKey(key)) continue;
+    out[key] = lemma.normalize('NFC');
   }
   return out;
 }
@@ -52,11 +57,15 @@ function parseInput(input: string | object): VerbLemmaStore {
   }
   const obj = value as Record<string, unknown>;
   if (typeof obj.lang === 'string' && obj.lang && obj.lemmas) {
-    return { [obj.lang]: asMap(obj.lemmas, obj.lang) };
+    const out: VerbLemmaStore = nullProtoObject<VerbLemmaStore>();
+    if (isSafeKey(obj.lang)) {
+      out[obj.lang] = asMap(obj.lemmas, obj.lang);
+    }
+    return out;
   }
-  const out: VerbLemmaStore = Object.create(null) as VerbLemmaStore;
+  const out: VerbLemmaStore = nullProtoObject<VerbLemmaStore>();
   for (const [lang, map] of Object.entries(obj)) {
-    if (!lang) continue;
+    if (!lang || !isSafeKey(lang)) continue;
     out[lang] = asMap(map, lang);
   }
   return out;
@@ -70,7 +79,10 @@ export function installVerbLemmas(
   const incoming = parseInput(input);
   const merge = opts.merge === true;
   for (const [lang, map] of Object.entries(incoming)) {
-    store[lang] = merge ? { ...(store[lang] ?? {}), ...map } : map;
+    if (!isSafeKey(lang)) continue;
+    store[lang] = merge
+      ? Object.assign(nullProtoObject<VerbLemmaMap>(), store[lang], map)
+      : map;
   }
   version += 1;
   return Object.keys(incoming).sort();

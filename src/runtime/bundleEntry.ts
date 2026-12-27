@@ -333,7 +333,7 @@ function filterVerbHomographFormsBridge(json: string): string {
       input.forms ?? [],
       input.lemma ?? '',
       Boolean(input.isVerb),
-      (f) => entries[f] ?? null,
+      (f) => (Object.prototype.hasOwnProperty.call(entries, f) ? entries[f] : null),
     ),
   );
 }
@@ -379,11 +379,8 @@ const api = {
    */
   installVerbLemmas: (json: string): string[] => installVerbLemmasStore(json),
   parseOccurrence: (lang: string, surface: string, appLanguage?: string): string => {
-    const ui = appLanguage?.toLowerCase().startsWith('es')
-      ? 'es'
-      : appLanguage?.toLowerCase().startsWith('en')
-        ? 'en'
-        : 'pt';
+    const code = appLangCode(appLanguage);
+    const ui: 'pt' | 'en' | 'es' = code === 'es' ? 'es' : code === 'en' ? 'en' : 'pt';
     return JSON.stringify(parseMorphOccurrence(toTab(lang), surface, undefined, ui));
   },
   disambiguatePosInContext: (lang: string, tokensJson: string, index: number): string => {

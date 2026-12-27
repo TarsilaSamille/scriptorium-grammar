@@ -2737,7 +2737,7 @@
         "pt": "vós fostes (m)",
         "en": "you went (m. pl.)"
       },
-      "ذَهَبْتُنَّ": {
+      "ذَهَبْتُنَّ": {
         "pt": "vós fostes (f)",
         "en": "you went (f. pl.)"
       },
@@ -4883,12 +4883,6 @@
         "es": "cielos",
         "id": "langit; langit-langit"
       },
-      "שָׂמִים": {
-        "pt": "céus",
-        "en": "heavens; skies",
-        "es": "cielos",
-        "id": "langit; langit-langit"
-      },
       "שָׁמַיִם": {
         "pt": "céus",
         "en": "heavens; skies",
@@ -4941,12 +4935,6 @@
         "es": "Leví; levita"
       },
       "הַדָּבָר": {
-        "pt": "a palavra; o assunto; a coisa",
-        "en": "the word; the matter; the thing",
-        "es": "la palabra; el asunto; la cosa",
-        "id": "firman itu; perkataan itu; hal itu"
-      },
-      "הַדָּבָר": {
         "pt": "a palavra; o assunto; a coisa",
         "en": "the word; the matter; the thing",
         "es": "la palabra; el asunto; la cosa",
@@ -5787,7 +5775,6 @@
     "heb/לָתֵת",
     "heb/לָתֶת",
     "heb/שָׂמִים",
-    "heb/שָׂמִים",
     "heb/שָׁמַיִם",
     "heb/שָׁמָיִם",
     "heb/אֵינְכֶם",
@@ -5918,7 +5905,6 @@
     "grc/ὁ",
     "grc/ὅς",
     "heb/הַדָּבָר",
-    "heb/הַדָּבָר",
     "heb/היו",
     "heb/סֵפֶר",
     "heb/ספר",
@@ -5964,7 +5950,7 @@
     "ar/ذَهَبْتُ",
     "ar/ذَهَبْنَا",
     "ar/ذَهَبْتُمْ",
-    "ar/ذَهَبْتُنَّ",
+    "ar/ذَهَبْتُنَّ",
     "ar/ذَهَبُوا",
     "ar/ذَهَبْنَ",
     "ar/أَذْهَبُ",

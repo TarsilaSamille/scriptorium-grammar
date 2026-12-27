@@ -15,21 +15,23 @@ import PRIORITY_GLOSS_JSON_id from '../../../tabelas/id/glosas-prioritarias.json
 import PRIORITY_GLOSS_JSON_heb from '../../../tabelas/heb/glosas-prioritarias.json';
 import PRIORITY_GLOSS_JSON_zh from '../../../tabelas/zh/glosas-prioritarias.json';
 import type { Gloss } from './glossTable';
+import { nullProtoObject, semProtoDeep } from '../semProto';
 
-export const PRIORITY_GLOSS: Record<string, Record<string, Gloss & { es?: string; id?: string }>> = {
-  pt: PRIORITY_GLOSS_JSON_pt,
-  es: PRIORITY_GLOSS_JSON_es,
-  en: PRIORITY_GLOSS_JSON_en,
-  fr: PRIORITY_GLOSS_JSON_fr,
-  grc: PRIORITY_GLOSS_JSON_grc,
-  ru: PRIORITY_GLOSS_JSON_ru,
-  ja: PRIORITY_GLOSS_JSON_ja,
-  ar: PRIORITY_GLOSS_JSON_ar,
-  ko: PRIORITY_GLOSS_JSON_ko,
-  id: PRIORITY_GLOSS_JSON_id,
-  heb: PRIORITY_GLOSS_JSON_heb,
-  zh: PRIORITY_GLOSS_JSON_zh,
-} as unknown as Record<string, Record<string, Gloss & { es?: string; id?: string }>>;
+export const PRIORITY_GLOSS: Record<string, Record<string, Gloss & { es?: string; id?: string }>> =
+  semProtoDeep({
+    pt: PRIORITY_GLOSS_JSON_pt,
+    es: PRIORITY_GLOSS_JSON_es,
+    en: PRIORITY_GLOSS_JSON_en,
+    fr: PRIORITY_GLOSS_JSON_fr,
+    grc: PRIORITY_GLOSS_JSON_grc,
+    ru: PRIORITY_GLOSS_JSON_ru,
+    ja: PRIORITY_GLOSS_JSON_ja,
+    ar: PRIORITY_GLOSS_JSON_ar,
+    ko: PRIORITY_GLOSS_JSON_ko,
+    id: PRIORITY_GLOSS_JSON_id,
+    heb: PRIORITY_GLOSS_JSON_heb,
+    zh: PRIORITY_GLOSS_JSON_zh,
+  } as unknown as Record<string, Record<string, Gloss & { es?: string; id?: string }>>);
 
 const EDGE_PUNCT = /^[\s.,;:!?…"'()\[\]«»·—–-]+|[\s.,;:!?…"'()\[\]«»·—–-]+$/g;
 const HEB_NIQQUD = /[\u05B0-\u05C7]/;
@@ -56,11 +58,11 @@ function normKey(s: string): string {
 
 type PriorityGlossEntry = Gloss & { es?: string; id?: string };
 
-const NORMED: Record<string, Map<string, PriorityGlossEntry>> = {};
+const NORMED: Record<string, Map<string, PriorityGlossEntry>> = nullProtoObject();
 // Apenas entradas originalmente SEM niqqud/harakat: impede que uma forma
 // vocalizada hebraica/árabe (ex.: יִכָּתֵב Nif'al) caia em outra forma
 // vocalizada distinta (ex.: יִכְתֹב Pa'al) por remoção de vogais.
-const BARE_UNVOCALIZED: Record<string, Map<string, PriorityGlossEntry>> = {};
+const BARE_UNVOCALIZED: Record<string, Map<string, PriorityGlossEntry>> = nullProtoObject();
 
 // Mesma regra do glossLookup: em hebraico a forma apontada exata vence a
 // chave dobrada. Sem isto שָׂמִים e שָׁמַיִם colidiriam em `שמימ`.
@@ -69,7 +71,7 @@ function exactKey(lang: string, s: string): string {
   const n = stripEdgePunct(s).normalize('NFC').toLowerCase();
   return lang === 'heb' ? n.replace(HEBREW_CANTILLATION, '') : n;
 }
-const EXACT: Record<string, Map<string, PriorityGlossEntry>> = {};
+const EXACT: Record<string, Map<string, PriorityGlossEntry>> = nullProtoObject();
 
 export function rebuildPriorityGlossIndex(): void {
   for (const key of Object.keys(NORMED)) delete NORMED[key];

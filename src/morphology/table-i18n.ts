@@ -5,15 +5,16 @@
 import EXACT_JSON from '../../tabelas/comum/traducao-en.json';
 import FRAG_JSON from '../../tabelas/comum/traducao-en-trechos.json';
 import ES_EXACT_JSON from '../../tabelas/comum/traducao-es.json';
-const EXACT: Record<string, string> = EXACT_JSON as unknown as Record<string, string>;
+import { semProto } from './semProto';
+const EXACT: Record<string, string> = semProto(EXACT_JSON as unknown as Record<string, string>);
 
 // caption heads (antes do " — lema"), longest-first aplicado em runtime
-const FRAG: Record<string, string> = FRAG_JSON as unknown as Record<string, string>;
+const FRAG: Record<string, string> = semProto(FRAG_JSON as unknown as Record<string, string>);
 
 const FRAG_KEYS = Object.keys(FRAG).sort((a, b) => b.length - a.length);
 
 /** Traduz texto estrutural exato (seção, head, rótulo, kind, nota integral). */
-const ES_EXACT: Record<string, string> = ES_EXACT_JSON as unknown as Record<string, string>;
+const ES_EXACT: Record<string, string> = semProto(ES_EXACT_JSON as unknown as Record<string, string>);
 
 function trCaptionTailEs(tail: string): string {
   return tail

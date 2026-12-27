@@ -62,11 +62,17 @@ const GRC_PURE_NOUNS = new Set<string>(GRC_PURE_NOUNS_JSON);
 // Correções de POS para casos onde o tagger do dicionário errou.
 // Chave: "${lang}/${word.lowerCase()}" -> POS correto.
 // Mantido à mão enquanto o tagger não é retreinado para essas línguas.
-export const POS_CORRECTIONS: Record<string, string> = Object.fromEntries(
-  Object.entries({ grc: POS_grc, pt: POS_pt, es: POS_es, de: POS_de, ja: POS_ja, zh: POS_zh, id: POS_id, it: POS_it, ko: POS_ko, ar: POS_ar, en: POS_en, fr: POS_fr, heb: POS_heb, la: POS_la, ru: POS_ru } as Record<string, Record<string, string>>).flatMap(
-    ([lang, formas]) => Object.entries(formas).map(([forma, pos]) => [`${lang}/${forma}`, pos]),
-  ),
-);
+export const POS_CORRECTIONS: Record<string, string> = (() => {
+  const out = Object.create(null) as Record<string, string>;
+  const fontes = { grc: POS_grc, pt: POS_pt, es: POS_es, de: POS_de, ja: POS_ja, zh: POS_zh, id: POS_id, it: POS_it, ko: POS_ko, ar: POS_ar, en: POS_en, fr: POS_fr, heb: POS_heb, la: POS_la, ru: POS_ru } as Record<string, Record<string, string>>;
+  for (const [lang, formas] of Object.entries(fontes)) {
+    for (const [forma, pos] of Object.entries(formas)) {
+      const k = `${lang}/${forma}`;
+      if (k !== '__proto__' && k !== 'constructor' && k !== 'prototype') out[k] = pos;
+    }
+  }
+  return out;
+})();
 
 /** Chave exata em NFC, com apóstrofos tipográficos unificados — sem remover
  *  diacríticos. Remover niqqud fazia אֵת cair em אַתְּ e οὐ em οὗ. */

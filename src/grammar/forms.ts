@@ -17,7 +17,27 @@ import {
 import { closedClassFor } from '../morphology/closedClassDetect';
 import { closedTables } from '../morphology/classTables';
 import { dominantPos } from '../morphology/resolve';
+import { semProto } from '../morphology/semProto';
 import type { WordClassId } from '../morphology/wordClasses';
+
+const JA_VARIANTS: Record<string, string[]> = semProto({
+  さいわい: ['幸い'],
+  幸い: ['さいわい'],
+  乏しい: ['乏い', '乏し'],
+  창조하다: ['창조하시니라', '창조하고', '창조해요', '창조했다'],
+});
+
+// Coreano: o sufixo nu da linha "desinência" (다) virava forma pesquisável e o advérbio
+// homógrafo roubava a contagem de 믿다 (M2-BUG-02). Para o verbo, só as
+// formas verbais atestadas entram — 믿음 "fé" é outro lema. Para a cópula
+// 이다, o dicionário não tem a forma nua; as afixadas aparecem em João 1:1.
+const KO_VARIANTS: Record<string, string[]> = semProto({
+  믿다: [
+    '믿지', '믿는', '믿고', '믿어', '믿게', '믿으니', '믿으며', '믿을',
+    '믿으라', '믿나이다', '믿느냐', '믿으므로', '믿던', '믿은',
+  ],
+  이다: ['이라', '이리라', '이시니라', '이심을', '이로소이다'],
+});
 
 export function sectionHue(section: string): number {
   let h = 0;
@@ -146,25 +166,7 @@ export function generateFormsFromTables(
   if (cleanLemma && !(hasPointedArabicForms && !hasDistinctiveMarks('ar', cleanLemma))) {
     addForm(cleanLemma);
   }
-  const JA_VARIANTS: Record<string, string[]> = {
-    さいわい: ['幸い'],
-    幸い: ['さいわい'],
-    乏しい: ['乏い', '乏し'],
-    창조하다: ['창조하시니라', '창조하고', '창조해요', '창조했다'],
-  };
   for (const v of JA_VARIANTS[cleanLemma] ?? []) addForm(v);
-
-  // Coreano: o sufixo nu da linha "desinência" (다) virava forma pesquisável e o advérbio
-  // homógrafo roubava a contagem de 믿다 (M2-BUG-02). Para o verbo, só as
-  // formas verbais atestadas entram — 믿음 "fé" é outro lema. Para a cópula
-  // 이다, o dicionário não tem a forma nua; as afixadas aparecem em João 1:1.
-  const KO_VARIANTS: Record<string, string[]> = {
-    믿다: [
-      '믿지', '믿는', '믿고', '믿어', '믿게', '믿으니', '믿으며', '믿을',
-      '믿으라', '믿나이다', '믿느냐', '믿으므로', '믿던', '믿은',
-    ],
-    이다: ['이라', '이리라', '이시니라', '이심을', '이로소이다'],
-  };
   for (const v of KO_VARIANTS[cleanLemma] ?? []) addForm(v);
 
   // ERR-287 (reteste 24/12): no russo o nome próprio declina (Бога, Богу,

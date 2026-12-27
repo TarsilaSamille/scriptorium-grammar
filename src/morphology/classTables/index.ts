@@ -48,6 +48,7 @@ import { TABLES as id } from './id';
 import { TABLES as zh } from './zh';
 import { TABLES as ja } from './ja';
 import { TABLES as ko } from './ko';
+import { semProtoDeep } from '../semProto';
 
 /** Tabelas de uma classe fechada na língua pedida; [] se ainda não houver. */
 export const closedTables = (lang: LangTab, klass: WordClassId): FlatTable[] =>
@@ -63,7 +64,7 @@ export const hasClosedTables = (lang: LangTab): boolean => !!CLOSED_TABLES[lang]
  * a tela mostra é o critério da classe mais um exemplo concreto, e um botão que
  * leva ao paradigma desse exemplo no motor de morfologia já existente.
  */
-const OPEN_EXAMPLES: Partial<Record<LangTab, Partial<Record<WordClassId, string>>>> = {
+const OPEN_EXAMPLES: Partial<Record<LangTab, Partial<Record<WordClassId, string>>>> = semProtoDeep({
   grc: OPEN_EXAMPLES_JSON_grc,
   la: OPEN_EXAMPLES_JSON_la,
   heb: OPEN_EXAMPLES_JSON_heb,
@@ -79,7 +80,7 @@ const OPEN_EXAMPLES: Partial<Record<LangTab, Partial<Record<WordClassId, string>
   zh: OPEN_EXAMPLES_JSON_zh,
   ja: OPEN_EXAMPLES_JSON_ja,
   ko: OPEN_EXAMPLES_JSON_ko,
-} as unknown as Partial<Record<LangTab, Partial<Record<WordClassId, string>>>>;
+} as unknown as Partial<Record<LangTab, Partial<Record<WordClassId, string>>>>);
 
 /** Lema de exemplo de uma classe aberta nesta língua (se houver). */
 export const openExample = (lang: LangTab, klass: WordClassId): string | undefined =>
@@ -96,20 +97,21 @@ export const closedItemCount = (lang: LangTab, klass: WordClassId): number =>
   closedTables(lang, klass).reduce((n, tbl) => n + tbl.rows.length, 0);
 
 /** Tabelas de classe fechada por língua. */
-export const CLOSED_TABLES: Partial<Record<LangTab, Partial<Record<WordClassId, FlatTable[]>>>> = {
-  grc,
-  la,
-  pt,
-  en,
-  es,
-  fr,
-  it,
-  de,
-  ru,
-  heb,
-  ar,
-  id,
-  zh,
-  ja,
-  ko,
-};
+export const CLOSED_TABLES: Partial<Record<LangTab, Partial<Record<WordClassId, FlatTable[]>>>> =
+  semProtoDeep({
+    grc,
+    la,
+    pt,
+    en,
+    es,
+    fr,
+    it,
+    de,
+    ru,
+    heb,
+    ar,
+    id,
+    zh,
+    ja,
+    ko,
+  });

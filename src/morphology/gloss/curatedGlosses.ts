@@ -1,4 +1,5 @@
 import curatedJson from '../../../data/curated-glosses.json';
+import { isSafeKey, nullProtoObject, safeCopyInto } from '../semProto';
 
 export interface CuratedGlossEntry {
   pt: string;
@@ -10,8 +11,8 @@ export interface CuratedGlossEntry {
 type StaticGlossMap = Record<string, Record<string, CuratedGlossEntry>>;
 type StaticTranslitMap = Record<string, Record<string, string>>;
 
-const STATIC_GLOSS: StaticGlossMap = {};
-const STATIC_TRANSLIT: StaticTranslitMap = {};
+const STATIC_GLOSS: StaticGlossMap = nullProtoObject();
+const STATIC_TRANSLIT: StaticTranslitMap = nullProtoObject();
 const PRIORITY = new Set<string>();
 
 function loadInitial(): void {
@@ -21,17 +22,27 @@ function loadInitial(): void {
     staticTranslit?: StaticTranslitMap | Record<string, string>;
   };
   for (const [lang, entries] of Object.entries(data.staticGloss ?? {})) {
-    STATIC_GLOSS[lang] = { ...entries };
+    if (!isSafeKey(lang) || !entries || typeof entries !== 'object' || Array.isArray(entries)) {
+      continue;
+    }
+    const target = nullProtoObject<Record<string, CuratedGlossEntry>>();
+    safeCopyInto(target as Record<string, unknown>, entries as Record<string, unknown>);
+    STATIC_GLOSS[lang] = target;
   }
   for (const pk of data.priorityKeys ?? []) {
-    PRIORITY.add(pk);
+    if (typeof pk === 'string') PRIORITY.add(pk.normalize('NFC'));
   }
   const rawTranslit = data.staticTranslit ?? {};
   for (const [k, v] of Object.entries(rawTranslit)) {
-    if (v && typeof v === 'object') {
-      STATIC_TRANSLIT[k] = { ...(v as Record<string, string>) };
+    if (!isSafeKey(k)) continue;
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      const target = nullProtoObject<Record<string, string>>();
+      safeCopyInto(target as Record<string, unknown>, v as Record<string, unknown>);
+      STATIC_TRANSLIT[k] = target;
     } else if (typeof v === 'string') {
-      (STATIC_TRANSLIT.__flat ??= {})[k] = v;
+      const flat = STATIC_TRANSLIT.__flat ?? nullProtoObject<Record<string, string>>();
+      if (!STATIC_TRANSLIT.__flat) STATIC_TRANSLIT.__flat = flat;
+      flat[k] = v;
     }
   }
 }
@@ -44,15 +55,25 @@ export function applyCuratedGlossesOverlay(overlay: {
   staticTranslit?: StaticTranslitMap;
 }): void {
   for (const [lang, entries] of Object.entries(overlay.staticGloss ?? {})) {
-    STATIC_GLOSS[lang] = { ...(STATIC_GLOSS[lang] ?? {}), ...entries };
+    if (!isSafeKey(lang) || !entries || typeof entries !== 'object' || Array.isArray(entries)) {
+      continue;
+    }
+    const existing = STATIC_GLOSS[lang];
+    const target = existing ?? nullProtoObject<Record<string, CuratedGlossEntry>>();
+    if (!existing) STATIC_GLOSS[lang] = target;
+    safeCopyInto(target as Record<string, unknown>, entries as Record<string, unknown>);
   }
   for (const pk of overlay.priorityKeys ?? []) {
-    PRIORITY.add(pk);
+    if (typeof pk === 'string') PRIORITY.add(pk.normalize('NFC'));
   }
   for (const [lang, entries] of Object.entries(overlay.staticTranslit ?? {})) {
-    if (entries && typeof entries === 'object') {
-      STATIC_TRANSLIT[lang] = { ...(STATIC_TRANSLIT[lang] ?? {}), ...entries };
+    if (!isSafeKey(lang) || !entries || typeof entries !== 'object' || Array.isArray(entries)) {
+      continue;
     }
+    const existing = STATIC_TRANSLIT[lang];
+    const target = existing ?? nullProtoObject<Record<string, string>>();
+    if (!existing) STATIC_TRANSLIT[lang] = target;
+    safeCopyInto(target as Record<string, unknown>, entries as Record<string, unknown>);
   }
 }
 
