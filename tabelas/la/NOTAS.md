@@ -28,3 +28,11 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 - Classes fechadas.
 - Advérbio.
 - Composto com cum (pronome + preposição).
+
+## homografos-classe
+
+- `regis`: Colisão de homógrafo: 'regis' resolvia para o verbo 'regere' (cabeçalho '...') e exibia a glosa nominal 'do rei' dentro da célula verbal de 2ª sg. (tu regis), omitindo a 3ª declinação de 'rex'.
+
+## glosas-celulas
+
+- `*`: regere: Cabeçalho verbal de 'regere' exibia glosa truncada '...'.

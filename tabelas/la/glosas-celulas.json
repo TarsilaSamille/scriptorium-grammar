@@ -10,5 +10,6 @@
       "regum": { "pt": "dos reis", "en": "of the kings" },
       "regibus": { "pt": "aos reis; pelos reis", "en": "to / by the kings" }
     }
-  }
+  },
+  "*": { "*": { "regere": { "pt": "reger; governar; guiar" } } }
 }
