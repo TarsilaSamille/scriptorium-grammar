@@ -17,6 +17,8 @@ import NAQIS_JSON from '../../../tabelas/ar/verbos-final-fraco.json';
 import BROKEN_SINGULAR_JSON from '../../../tabelas/ar/plurais.json';
 import PARTICLES_JSON from '../../../tabelas/ar/particulas.json';
 import PROCLITICS_JSON from '../../../tabelas/ar/procliticos.json';
+import MASDAR_I_JSON from '../../../tabelas/ar/masdar-forma-1.json';
+import AR_PREP_SUFIXO_JSON from '../../../tabelas/ar/preposicoes-com-sufixo.json';
 import { detectProperNoun } from '../properNouns';
 import { directSurfaceLemmas } from '../fullIndex';
 import { table, properNounTable, NOTE_PROPER, type MorphTable } from '../morph-common';
@@ -209,12 +211,8 @@ function verbTables(
 }
 
 /** Masdar conhecido da I forma, quando foge de فَعْل. */
-const MASDAR_I: Record<string, string> = {
-  علم: 'عِلْم', عمل: 'عَمَل', حكم: 'حُكْم', دخل: 'دُخُول', خرج: 'خُرُوج', كتب: 'كِتَابَة', ذهب: 'ذَهَاب',
-  جلس: 'جُلُوس', شكر: 'شُكْر', غفر: 'مَغْفِرَة', عرف: 'مَعْرِفَة', رحم: 'رَحْمَة', كفر: 'كُفْر', ملك: 'مُلْك',
-  عبد: 'عِبَادَة', سجد: 'سُجُود', ركع: 'رُكُوع', نزل: 'نُزُول', صعد: 'صُعُود', سكن: 'سُكْنَى', حفظ: 'حِفْظ',
-  ذكر: 'ذِكْر', فرح: 'فَرَح', حزن: 'حُزْن', غضب: 'غَضَب', عدل: 'عَدْل', ظلم: 'ظُلْم', صدق: 'صِدْق', كذب: 'كَذِب',
-};
+const MASDAR_I: Record<string, string> = semProto(MASDAR_I_JSON) as unknown as Record<string, string>;
+const AR_PREP_SUFIXO: Record<string, [string, string]> = semProto(AR_PREP_SUFIXO_JSON) as unknown as Record<string, [string, string]>;
 
 function verbTablesSound(
   display: string,
@@ -854,6 +852,12 @@ function nounTables(display: string, letters: string): { tables: MorphTable[]; n
     ? (() => {
         if (base === 'كلمة' || letters === 'كلم') {
           return [['feminino', 'كَلِمَةٌ', 'كَلِمَتَانِ / كَلِمَتَيْنِ', 'كَلِمَاتٌ']];
+        }
+        // ERR-508: com o lema vocalizado (نَقَاوَة), dual e plural com vogais.
+        const v = singularVocalizado(display, base);
+        if (v !== base && v.endsWith('ة')) {
+          const t = v.slice(0, -1).replace(/\u064E$/, '');
+          return [['feminino', v, `${t}َتَانِ / ${t}َتَيْنِ`, `${t}َاتٌ`]];
         }
         const stem = base.slice(0, -1);
         return [['feminino', base, `${stem}تان / ${stem}تين`, `${stem}ات`]];
@@ -1547,15 +1551,14 @@ function arPrepWithSuffix(word: string, hint: string | null | undefined): Arabic
   const nfc = word.normalize('NFC');
   const bare = nfc.replace(/[\u0640\u064B-\u065F\u0670]/g, '');
   // عَلَيَّ / إِلَيَّ / فِيَّ: ي com shadda = sufixo da 1ª pessoa.
+  // As preposições vêm de tabelas/ar/preposicoes-com-sufixo.json (mais longas antes).
+  const preps = Object.keys(AR_PREP_SUFIXO).sort((x, y) => y.length - x.length).join('|');
   const pm =
-    /^[وف]?(في|[إاأ]لي|علي|ب|ل|من|عن)(ي|ه|ها|هم|هن|هما|ك|كم|كن|نا|ني)$/.exec(bare) ??
+    new RegExp(`^[وف]?(${preps})(ي|ه|ها|هم|هن|هما|ك|كم|كن|نا|ني)$`).exec(bare) ??
     (/\u064A\u064E?\u0651/.test(nfc) ? /^[وف]?(في|[إاأ]لي|علي)()$/.exec(bare) : null);
   // له/لي têm análise própria mais abaixo; لكن é “mas”, não لِـ + كُنَّ.
   if (!pm || /^[وف]?(له|لي|لكن|لكنه|لكنها)$/.test(bare)) return null;
-  const PREP: Record<string, [string, string]> = {
-    في: ['فِي', 'em'], ألي: ['إِلَى', 'a, até'], إلي: ['إِلَى', 'a, até'], الي: ['إِلَى', 'a, até'], علي: ['عَلَى', 'sobre'],
-    ب: ['بِـ', 'com, por meio de'], ل: ['لِـ', 'para; de (posse)'], من: ['مِنْ', 'de'], عن: ['عَنْ', 'acerca de'],
-  };
+  const PREP = AR_PREP_SUFIXO;
   const SUF: Record<string, string> = {
     '': 'mim', ي: 'mim', ني: 'mim', ه: 'ele', ها: 'ela', هم: 'eles', هن: 'elas', هما: 'os dois',
     ك: 'ti', كم: 'vós', كن: 'vós (fem.)', نا: 'nós',

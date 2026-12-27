@@ -22,6 +22,8 @@ import MOTION_NOTES_JSON from '../../../tabelas/ru/verbos-movimento.json';
 import RU_IRREG_NOUNS_JSON from '../../../tabelas/ru/substantivos-irregulares.json';
 import RU_MASC_JSON from '../../../tabelas/ru/substantivos-masculinos.json';
 import RU_SHORT_ADJ_JSON from '../../../tabelas/ru/adjetivos-forma-curta.json';
+import RU_MASC_MOLE_JSON from '../../../tabelas/ru/masculinos-em-mole.json';
+const RU_MASC_MOLE = new Set<string>(RU_MASC_MOLE_JSON as string[]);
 import { verbLemma } from '../verbLemmas';
 import { detectProperNoun } from '../properNouns';
 import { lazyLemmaIndex, lemmaOfForm } from '../fullIndex';
@@ -344,7 +346,7 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gend
       ),
     );
     notes.push('Neutros em -о/-е (слово, поле).');
-  } else if (/(?:сть|ть|дь|чь|шь|жь|щь)$/.test(low) && !/^(путь|гость|тесть|зять|день|огонь|конь|царь)$/.test(low)) {
+  } else if (/(?:сть|ть|дь|чь|шь|жь|щь)$/.test(low) && !RU_MASC_MOLE.has(low)) {
     // ERR-537: -сть/-ть/-чь/-шь são femininos (благодать, радость, ночь):
     // tabela com singular e plural, em vez das colunas “masc. / fem.”.
     gender = 'feminino, 3ª declinação';

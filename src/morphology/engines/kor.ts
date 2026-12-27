@@ -26,6 +26,7 @@ import KO_IRREG_RAIZES_JSON from '../../../tabelas/ko/irregulares-raizes.json';
 import KO_ADVERBS_JSON from '../../../tabelas/ko/adverbios.json';
 import KO_DICT_LEMMA_JSON from '../../../tabelas/ko/lemas-dicionario.json';
 import KO_DESINENCIAS_KRV_JSON from '../../../tabelas/ko/desinencias-krv.json';
+import KO_NOMES_PARTICULAS_JSON from '../../../tabelas/ko/nomes-com-particulas.json';
 import { transliterateKorean } from '../../utils';
 import { table, type MorphTable } from '../morph-common';
 import { wiktionaryUrl } from '../wiktionaryUrl';
@@ -964,7 +965,7 @@ export function tabelaParticulasCoreanas(nome: string): MorphTable {
 }
 
 // Lista fechada: 하나님, 사랑 e 하늘 estão no contrato Web × Mobile com 1 tabela só.
-const KO_NOME_COM_PARTICULAS = new Set<string>(['말씀', '사람', '마음', '땅', '나라', '이름', '아들', '아버지', '백성', '죄', '은혜', '믿음', '생명', '구원', '목자', '빛', '영광', '진리', '평강', '은총']);
+const KO_NOME_COM_PARTICULAS = new Set<string>(KO_NOMES_PARTICULAS_JSON as string[]);
 
 export function analyzeKoreanWord(input: string, opts?: { posHint?: string | null }): KoreanAnalysis | null {
   const res = analyzeKoreanWordBase(input, opts);

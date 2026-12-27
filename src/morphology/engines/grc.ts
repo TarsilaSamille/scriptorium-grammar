@@ -20,6 +20,8 @@ import NEUTER_PL_PROPER_JSON from '../../../tabelas/grc/nomes-neutros-plurais.js
 import GRC_EXTRA_LEX_JSON from '../../../tabelas/grc/lexico-extra.json';
 import GRC_INDEXED_VERBS_JSON from '../../../tabelas/grc/verbos-indexados.json';
 import GREEK_KIND_LABEL_JSON from '../../../tabelas/grc/rotulos.json';
+import GRC_IS_MASC_JSON from '../../../tabelas/grc/terceira-is-masculinos.json';
+const GRC_IS_MASC = new Set<string>(GRC_IS_MASC_JSON as string[]);
 import type { MorphTable } from '../morph-common';
 import type { MorphAnalyzeOptions } from '../adapters';
 import { closedClassOf } from '../closedClassDetect';
@@ -1091,7 +1093,7 @@ function declinacaoDoLema(lemma: string): string {
   if (/(η|α)$/.test(b)) return '1ª declinação · fem.';
   if (/ευς$/.test(b)) return '3ª declinação · masc.';
   // ERR-340: -ις (πίστις, πόλις, χάρις, δύναμις) é feminino; ὄφις é exceção.
-  if (/ις$/.test(b) && !/^(οφις|ορνις)$/.test(b)) return '3ª declinação · fem.';
+  if (/ις$/.test(b) && !GRC_IS_MASC.has(b)) return '3ª declinação · fem.';
   if (/(ις|ξ|ψ|ς|ρ|ν)$/.test(b)) return '3ª declinação';
   return '';
 }

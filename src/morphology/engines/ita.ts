@@ -20,6 +20,7 @@ import IT_PLURALE_TANTUM_JSON from '../../../tabelas/it/so-plural.json';
 import IT_SG_OF_PL_JSON from '../../../tabelas/it/plurais.json';
 import IT_ADJ_PL_JSON from '../../../tabelas/it/adjetivos-flexionados.json';
 import IT_CLIT_JSON from '../../../tabelas/it/cliticos.json';
+import IT_PREP_ARTICOLATE_JSON from '../../../tabelas/it/preposicoes-articuladas.json';
 import { lazyLemmaIndex, lemmaOfForm } from '../fullIndex';
 import { buildFullVerbTables } from '../fullVerbTables';
 import { stripTrailingClitics } from '../decliticize';
@@ -433,13 +434,7 @@ export function analyzeItalianWord(input: string): ItalianAnalysis | null {
         table(
           'Preposições articuladas',
           ['preposição', 'il', 'lo', 'la', "l'", 'i', 'gli', 'le'],
-          [
-            ['di', 'del', 'dello', 'della', "dell'", 'dei', 'degli', 'delle'],
-            ['a', 'al', 'allo', 'alla', "all'", 'ai', 'agli', 'alle'],
-            ['da', 'dal', 'dallo', 'dalla', "dall'", 'dai', 'dagli', 'dalle'],
-            ['in', 'nel', 'nello', 'nella', "nell'", 'nei', 'negli', 'nelle'],
-            ['su', 'sul', 'sullo', 'sulla', "sull'", 'sui', 'sugli', 'sulle'],
-          ],
+          IT_PREP_ARTICOLATE_JSON as string[][],
           'A preposição se junta ao artigo definido: in + lo = nello, di + la = della.',
           'Preposição',
         ),

@@ -444,6 +444,13 @@
       }
     }
   },
+  "ar/glosas-derivados": {
+    "descricao": "Glosas PT de verbos árabes derivados (chave \"Forma:raiz\" ou lema)",
+    "origem": "engines/ara.ts:DERIVED_GLOSS",
+    "tipo": {
+      "mapa": "texto"
+    }
+  },
   "ar/glosas-prioritarias": {
     "descricao": "Glosa que vence a do dicionário",
     "origem": "gloss/priorityGloss.ts:PRIORITY_GLOSS",
@@ -482,6 +489,13 @@
   "ar/imperativos-concavos": {
     "descricao": "Imperativo de verbo côncavo → verbo",
     "origem": "engines/ara.ts:HOLLOW_IMP_MAP",
+    "tipo": {
+      "mapa": "texto"
+    }
+  },
+  "ar/masdar-forma-1": {
+    "descricao": "Masdar (nome verbal) da I forma quando foge de فَعْل: raiz sem vogais → masdar vocalizado",
+    "origem": "engines/ara.ts:MASDAR_I",
     "tipo": {
       "mapa": "texto"
     }
@@ -544,6 +558,18 @@
     "origem": "dictCandidates.ts:ARABIC_PREFIXES",
     "tipo": {
       "lista": "texto"
+    }
+  },
+  "ar/preposicoes-com-sufixo": {
+    "descricao": "Preposições que recebem sufixo pronominal: grafia sem vogais → [preposição, sentido]",
+    "origem": "engines/ara.ts:AR_PREP_SUFIXO",
+    "tipo": {
+      "mapa": {
+        "tupla": [
+          "texto",
+          "texto"
+        ]
+      }
     }
   },
   "ar/procliticos": {
@@ -4251,6 +4277,13 @@
       }
     }
   },
+  "grc/terceira-is-masculinos": {
+    "descricao": "Exceções masculinas da 3ª declinação em -ις (sem acento); as demais são femininas",
+    "origem": "engines/grc.ts:GRC_IS_MASC",
+    "tipo": {
+      "conjunto": "texto"
+    }
+  },
   "grc/verbos-contratos": {
     "descricao": "Terminações dos verbos contratos em α/ε/ο",
     "origem": "engines/grc.ts:CONTRACT_TABLES",
@@ -4458,6 +4491,23 @@
           },
           "notes": {
             "lista": "texto"
+          }
+        }
+      }
+    }
+  },
+  "heb/adjetivos": {
+    "descricao": "Adjetivos hebraicos com paradigma de gênero/número explícito",
+    "origem": "engines/heb.ts:HEB_ADJ",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "gloss": "texto",
+          "root?": "texto",
+          "forms": {
+            "lista": {
+              "lista": "texto"
+            }
           }
         }
       }
@@ -5021,6 +5071,15 @@
         "lista": {
           "lista": "texto"
         }
+      }
+    }
+  },
+  "heb/pronomes-pessoais": {
+    "descricao": "Tabela dos pronomes pessoais independentes: [pessoa, forma, sentido]",
+    "origem": "engines/heb.ts:PRON_PESSOAIS",
+    "tipo": {
+      "lista": {
+        "lista": "texto"
       }
     }
   },
@@ -5695,6 +5754,27 @@
       }
     }
   },
+  "id/ke-an-regras": {
+    "descricao": "Regras de substantivos ke-…-an contáveis e raízes nominais de ke-…-an",
+    "origem": "engines/ind.ts:KE_AN_REGRAS",
+    "tipo": {
+      "campos": {
+        "contaveis": {
+          "conjunto": "texto"
+        },
+        "raizNominal": {
+          "conjunto": "texto"
+        }
+      }
+    }
+  },
+  "id/negacoes": {
+    "descricao": "Palavras de negação indonésias -> glosa e nota de uso PT",
+    "origem": "engines/ind.ts:NEGACOES",
+    "tipo": {
+      "mapa": "texto"
+    }
+  },
   "id/nomes-proprios": {
     "descricao": "Nomes próprios",
     "origem": "engines/ind.tables.ts:PROPER",
@@ -6342,6 +6422,15 @@
     "origem": "engines/ita.ts:IT_IRREG_PL",
     "tipo": {
       "mapa": "texto"
+    }
+  },
+  "it/preposicoes-articuladas": {
+    "descricao": "Paradigma das preposições articuladas: [preposição, il, lo, la, l', i, gli, le]",
+    "origem": "engines/ita.ts:IT_PREP_ARTICOLATE",
+    "tipo": {
+      "lista": {
+        "lista": "texto"
+      }
     }
   },
   "it/regencia": {
@@ -7159,6 +7248,13 @@
       "conjunto": "texto"
     }
   },
+  "ko/adverbios": {
+    "descricao": "Advérbios coreanos invariáveis -> glosa PT",
+    "origem": "engines/kor.ts:KO_ADVERBS",
+    "tipo": {
+      "mapa": "texto"
+    }
+  },
   "ko/classes-corrigidas": {
     "descricao": "Classe (UD) que vence a do dicionário. POS novo vai para o dicionário",
     "origem": "resolve.ts:POS_CORRECTIONS",
@@ -7585,6 +7681,13 @@
       }
     }
   },
+  "ko/desinencias-krv": {
+    "descricao": "Desinências bíblicas KRV (honoríficas/conectivas) para lematização",
+    "origem": "engines/kor.ts:KO_DESINENCIAS_KRV",
+    "tipo": {
+      "lista": "texto"
+    }
+  },
   "ko/exemplos": {
     "descricao": "Lema de exemplo de cada classe aberta",
     "origem": "classTables/index.ts:OPEN_EXAMPLES",
@@ -7699,6 +7802,40 @@
           "interjection"
         ]
       }
+    }
+  },
+  "ko/irregulares-raizes": {
+    "descricao": "Raízes coreanas irregulares em ㄷ/ㅅ e exceções ㅂ (regulares em adjetivo, irregulares em verbo)",
+    "origem": "engines/kor.ts:KO_IRREG_RAIZES",
+    "tipo": {
+      "campos": {
+        "d": {
+          "conjunto": "texto"
+        },
+        "s": {
+          "conjunto": "texto"
+        },
+        "bRegularAdj": {
+          "conjunto": "texto"
+        },
+        "bIrregVerb": {
+          "conjunto": "texto"
+        }
+      }
+    }
+  },
+  "ko/lemas-dicionario": {
+    "descricao": "Raiz de verbete coreano -> forma de citação (-다)",
+    "origem": "engines/kor.ts:KO_DICT_LEMMA",
+    "tipo": {
+      "mapa": "texto"
+    }
+  },
+  "ko/nomes-com-particulas": {
+    "descricao": "Substantivos que ganham a tabela de partículas (이/가, 은/는, 을/를…)",
+    "origem": "engines/kor.ts:KO_NOME_COM_PARTICULAS",
+    "tipo": {
+      "conjunto": "texto"
     }
   },
   "ko/nomes-proprios": {
@@ -8276,6 +8413,13 @@
       "mapa": "texto"
     }
   },
+  "la/graus-irregulares": {
+    "descricao": "Adjetivos latinos com comparativo/superlativo irregular -> nota PT",
+    "origem": "engines/lat.ts:LA_GRAUS_IRREGULARES",
+    "tipo": {
+      "mapa": "texto"
+    }
+  },
   "la/homografos-classe": {
     "descricao": "Forma exata do texto → classe, quando a grafia confunde substantivo/adjetivo com verbo",
     "origem": "homografos.ts:HOMOGRAFOS",
@@ -8377,6 +8521,13 @@
           "ubus?": "booleano"
         }
       }
+    }
+  },
+  "la/quinta-declinacao": {
+    "descricao": "Substantivos da 5ª declinação (dies, res, fides)",
+    "origem": "engines/lat.ts:LA_QUINTA",
+    "tipo": {
+      "conjunto": "texto"
     }
   },
   "la/regencia": {
@@ -9790,6 +9941,13 @@
       }
     }
   },
+  "ru/masculinos-em-mole": {
+    "descricao": "Substantivos em -ь que são masculinos (путь, день); os demais em -сть/-ть/-чь são femininos",
+    "origem": "engines/rus.ts:RU_MASC_MOLE",
+    "tipo": {
+      "conjunto": "texto"
+    }
+  },
   "ru/pares-aspecto": {
     "descricao": "Imperfectivo -> perfectivo",
     "origem": "engines/rus.ts:ASPECT_PAIRS",
@@ -10335,6 +10493,13 @@
       }
     }
   },
+  "zh/compostos": {
+    "descricao": "Compostos chineses bíblicos (CUV) usados na segmentação determinística",
+    "origem": "engines/zho.ts:ZH_COMPOSTOS",
+    "tipo": {
+      "conjunto": "texto"
+    }
+  },
   "zh/exemplos": {
     "descricao": "Lema de exemplo de cada classe aberta",
     "origem": "classTables/index.ts:OPEN_EXAMPLES",
@@ -10450,106 +10615,6 @@
     "origem": "../utils/diacriticPolicy.ts:ZH_TRAD_TO_SIMP",
     "tipo": {
       "mapa": "texto"
-    }
-  },
-  "ko/irregulares-raizes": {
-    "descricao": "Raízes coreanas irregulares em ㄷ/ㅅ e exceções ㅂ (regulares em adjetivo, irregulares em verbo)",
-    "origem": "engines/kor.ts:KO_IRREG_RAIZES",
-    "tipo": {
-      "campos": {
-        "d": {
-          "conjunto": "texto"
-        },
-        "s": {
-          "conjunto": "texto"
-        },
-        "bRegularAdj": {
-          "conjunto": "texto"
-        },
-        "bIrregVerb": {
-          "conjunto": "texto"
-        }
-      }
-    }
-  },
-  "ko/adverbios": {
-    "descricao": "Advérbios coreanos invariáveis -> glosa PT",
-    "origem": "engines/kor.ts:KO_ADVERBS",
-    "tipo": {
-      "mapa": "texto"
-    }
-  },
-  "ko/lemas-dicionario": {
-    "descricao": "Raiz de verbete coreano -> forma de citação (-다)",
-    "origem": "engines/kor.ts:KO_DICT_LEMMA",
-    "tipo": {
-      "mapa": "texto"
-    }
-  },
-  "ko/desinencias-krv": {
-    "descricao": "Desinências bíblicas KRV (honoríficas/conectivas) para lematização",
-    "origem": "engines/kor.ts:KO_DESINENCIAS_KRV",
-    "tipo": {
-      "lista": "texto"
-    }
-  },
-  "heb/adjetivos": {
-    "descricao": "Adjetivos hebraicos com paradigma de gênero/número explícito",
-    "origem": "engines/heb.ts:HEB_ADJ",
-    "tipo": {
-      "mapa": {
-        "campos": {
-          "gloss": "texto",
-          "root?": "texto",
-          "forms": {
-            "lista": {
-              "lista": "texto"
-            }
-          }
-        }
-      }
-    }
-  },
-  "ar/glosas-derivados": {
-    "descricao": "Glosas PT de verbos árabes derivados (chave \"Forma:raiz\" ou lema)",
-    "origem": "engines/ara.ts:DERIVED_GLOSS",
-    "tipo": {
-      "mapa": "texto"
-    }
-  },
-  "id/ke-an-regras": {
-    "descricao": "Regras de substantivos ke-…-an contáveis e raízes nominais de ke-…-an",
-    "origem": "engines/ind.ts:KE_AN_REGRAS",
-    "tipo": {
-      "campos": {
-        "contaveis": {
-          "conjunto": "texto"
-        },
-        "raizNominal": {
-          "conjunto": "texto"
-        }
-      }
-    }
-  },
-  "id/negacoes": {
-    "descricao": "Palavras de negação indonésias -> glosa e nota de uso PT",
-    "origem": "engines/ind.ts:NEGACOES",
-    "tipo": {
-      "mapa": "texto"
-    }
-  },
-  "la/graus-irregulares": {
-    "descricao": "Adjetivos latinos com comparativo/superlativo irregular -> nota PT",
-    "origem": "engines/lat.ts:LA_GRAUS_IRREGULARES",
-    "tipo": {
-      "mapa": "texto"
-    }
-  },
-  "zh/compostos": {
-    "descricao": "Compostos chineses bíblicos (CUV) usados na segmentação determinística",
-    "origem": "engines/zho.ts:ZH_COMPOSTOS",
-    "tipo": {
-      "conjunto": "texto"
     }
   }
 }

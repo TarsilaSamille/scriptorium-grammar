@@ -25,6 +25,29 @@ Nome: `correcoes-gramatica-<idioma>.json`. Um idioma por arquivo.
 | Tradução, glosa, transliteração | dicionário |
 | Regra que erra em muitas palavras (ex.: todo verbo em -ger) | código do motor: anote em `revisar` |
 
+## Onde fica cada erro frequente
+
+Antes de anotar em `revisar`, procure aqui: estes erros já se corrigem por JSON.
+
+| Erro que o QA vê | Tabela (`op`) | Exemplo de correção |
+|---|---|---|
+| Palavra pontual com lema ou classe errados (sia → essere, 가요 → 가다) | `<idioma>/palavras-fixas` | `{ "op": "palavras-fixas", "chave": "sia", "valor": { "lemma": "essere", "kind": "verb-irregular", "gloss": "seja" } }` |
+| Forma flexionada que não leva ao lema (봤다, 들어요) | `ko/formas-verbais`, `es/formas-verbais`… | `{ "op": "formas-verbais", "chave": "봤다", "valor": "보다" }` |
+| Preposição ou conjunção lida como substantivo | `<idioma>/classes-fechadas-membros` | `{ "op": "classes-fechadas-membros", "campo": "preposition", "adicionar": ["del"] }` |
+| Árabe: masdar da I forma (عِلْم, مُلْك) | `ar/masdar-forma-1` | `{ "op": "masdar-forma-1", "chave": "علم", "valor": "عِلْم" }` |
+| Árabe: preposição com sufixo (عَلَيْهِ, لَهُمْ) | `ar/preposicoes-com-sufixo` | `{ "op": "preposicoes-com-sufixo", "chave": "مع", "valor": ["مَعَ", "com"] }` |
+| Árabe: plural próprio e gênero (كِتَاب → كُتُب) | `ar/nomes-com-plural` | `{ "op": "nomes-com-plural", "chave": "كتاب", "valor": ["m", "كُتُب"] }` |
+| Hebraico: adjetivo com gênero e número (קָדוֹשׁ) | `heb/adjetivos` | ver o tipo em `indice.json` |
+| Hebraico: construto ou plural de substantivo | `heb/substantivos` | `{ "op": "substantivos", "chave": "שלום", "campo": "csg", "valor": "שְׁלוֹם" }` |
+| Hebraico: tabela dos pronomes pessoais | `heb/pronomes-pessoais` | linha `[pessoa, forma, sentido]` |
+| Italiano: preposições articuladas (nello, della) | `it/preposicoes-articuladas` | linha `[preposição, il, lo, la, l', i, gli, le]` |
+| Coreano: substantivo sem tabela de partículas (말씀) | `ko/nomes-com-particulas` | `{ "op": "nomes-com-particulas", "adicionar": ["하늘"] }` |
+| Latim: palavra da 5ª declinação (fides, dies) | `la/quinta-declinacao` | `{ "op": "quinta-declinacao", "adicionar": ["meridies"] }` |
+| Grego: -ις masculino (ὄφις) | `grc/terceira-is-masculinos` | `{ "op": "terceira-is-masculinos", "adicionar": ["οφις"] }` (sem acento) |
+| Russo: substantivo em -ь masculino (путь, день) | `ru/masculinos-em-mole` | `{ "op": "masculinos-em-mole", "adicionar": ["камень"] }` |
+| Indonésio: negação e o uso dela | `id/negacoes` | `{ "op": "negacoes", "chave": "tidak", "valor": "não (nega verbo e adjetivo)" }` |
+| Glosa de uma célula da tabela | `<idioma>/glosas-celulas` | ver o tipo em `indice.json` |
+
 ## Tipos de correção
 
 | Tipo | Campos |

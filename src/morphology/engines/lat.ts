@@ -32,6 +32,8 @@ import LA_GRAUS_IRREGULARES_JSON from '../../../tabelas/la/graus-irregulares.jso
 import LA_VULG_INVARIANT_JSON from '../../../tabelas/la/invariaveis.json';
 import LA_PURE_US_NOUNS_JSON from '../../../tabelas/la/substantivos-us.json';
 import LA_4TH_DECL_JSON from '../../../tabelas/la/quarta-declinacao.json';
+import LA_QUINTA_JSON from '../../../tabelas/la/quinta-declinacao.json';
+const LA_QUINTA = new Set<string>(LA_QUINTA_JSON as string[]);
 import { detectProperNoun } from '../properNouns';
 import { lazyLemmaIndex, lemmaOfForm } from '../fullIndex';
 import {
@@ -737,7 +739,7 @@ function nounDeclension(
       notes: [],
     };
   }
-  if (['dies', 'res', 'fides', 'spes', 'acies', 'facies', 'species'].includes(low) && !gen) {
+  if (LA_QUINTA.has(low) && !gen) {
     const s = word.slice(0, -2);
     return {
       label: '5ª decl. (f.)',
@@ -864,7 +866,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
   const LA_PUNCTUAL: Record<string, { lemma: string; kind: LatinKind; gloss?: string; tables?: 'pronoun' | 'verb' | 'noun' }> = semProto(LA_PUNCTUAL_JSON) as unknown as Record<string, { lemma: string; kind: LatinKind; gloss?: string; tables?: 'pronoun' | 'verb' | 'noun' }>;
   // ERR-457: formas da 5ª declinação (fidei, diei, rem, rebus) → nominativo.
   {
-    const q = /^(di|r|fid|sp|aci|faci|speci)(ei|em|e|erum|ebus)$/.exec(_laLow);
+    const q = new RegExp(`^(${[...LA_QUINTA].map((w) => w.slice(0, -2)).join('|')})(ei|em|e|erum|ebus)$`).exec(_laLow);
     if (q && !LA_PUNCTUAL[_laLow] && !(q[1] === 'r' && q[2] === 'e')) {
       const lema = `${q[1]}es`;
       const base = analyzeLatinWord(lema, genOverride, posHint);

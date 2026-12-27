@@ -515,11 +515,16 @@ export function analyzeHebrewNoun(rawInput: string): NounAnalysis | null {
     sA = stem;
     sB = `${stem}ְ`;
   }
+  // Pataḥ furtivo (רוּחַ, יָדוּעַ) só existe no fim da palavra: com sufixo some
+  // (רוּחִי, não *רוּחִַי com duas vogais na mesma letra).
+  const semFurtivo = (x: string) => x.normalize('NFC').replace(/([חעה]\u05BC?)\u05B7$/, '$1');
+  sA = sA && semFurtivo(sA);
+  sB = sB && sB.normalize('NFC').replace(/([חעה]\u05BC?)\u05B7(\u05B0)$/, '$1$2');
   if (sA) {
     tables.push({
       caption: 'Sufixos pronominais — singular (“minha terra”, “tua palavra”…) ',
       head: ['pessoa', 'forma'],
-      rows: SUF_PERSONS.map((p, i) => [p, sgSuffixes(sA, sB)[i]]),
+      rows: SUF_PERSONS.map((p, i) => [p, sgSuffixes(sA, sB)[i].normalize('NFC').replace(/([חעה]\u05BC?)(?:\u05B7([\u05B0-\u05B6\u05B8-\u05BB])|([\u05B0-\u05B6\u05B8-\u05BB])\u05B7)/g, '$1$2$3')]),
       note: 'Ex.: אַרְצִי “minha terra”, דְּבָרְךָ “tua palavra”, תּוֹרָתוֹ “a lei dele”.',
       section: sec,
     });

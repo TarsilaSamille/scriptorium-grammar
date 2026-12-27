@@ -27,6 +27,7 @@ import PE_WAW_WAYY_JSON from '../../../tabelas/heb/verbos-pe-waw-wayyiqtol.json'
 import PE_ALEPH_QUIESCENT_JSON from '../../../tabelas/heb/verbos-pe-alef.json';
 import SIN_ROOTS_JSON from '../../../tabelas/heb/raizes-com-sin.json';
 import HEB_ADJ_JSON from '../../../tabelas/heb/adjetivos.json';
+import HEB_PRON_PESSOAIS_JSON from '../../../tabelas/heb/pronomes-pessoais.json';
 export type HebrewKind = 'verb' | 'noun' | 'adjective' | 'adverb' | 'pronoun' | 'preposition' | 'conjunction' | 'particle' | 'proper' | 'unknown';
 
 export interface HebrewAnalysis {
@@ -1619,18 +1620,7 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
     }
     // ERR-450: pronome pessoal abre a tabela dos pronomes (sem a “raiz” אני,
     // que contava as mesmas ocorrências duas vezes e saía transliterada “ny”).
-    const PRON_PESSOAIS: string[][] = [
-      ['1ª sg', 'אֲנִי / אָנֹכִי', 'eu'],
-      ['2ª ms', 'אַתָּה', 'tu (m.)'],
-      ['2ª fs', 'אַתְּ', 'tu (f.)'],
-      ['3ª ms', 'הוּא', 'ele'],
-      ['3ª fs', 'הִיא', 'ela'],
-      ['1ª pl', 'אֲנַחְנוּ', 'nós'],
-      ['2ª mpl', 'אַתֶּם', 'vós (m.)'],
-      ['2ª fpl', 'אַתֵּן', 'vós (f.)'],
-      ['3ª mpl', 'הֵם / הֵמָּה', 'eles'],
-      ['3ª fpl', 'הֵן / הֵנָּה', 'elas'],
-    ];
+    const PRON_PESSOAIS: string[][] = HEB_PRON_PESSOAIS_JSON as string[][];
     const ehPessoal = punt.kind === 'pronoun' && PRON_PESSOAIS.some((r) => r[1].split(' / ').some((f) => hebConsOf(f) === hebConsOf(punt.lemma)));
     if (ehPessoal) {
       return {
