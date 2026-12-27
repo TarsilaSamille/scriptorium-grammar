@@ -235,6 +235,26 @@ export function wrapWithLruCache(adapter: MorphAdapter, lang?: LangTab, maxEntri
       }
       const isStubOnly = (tabs: NormAnalysis['tables']) =>
         tabs.length === 0 || tabs.every((t) => t.caption === 'Forma não analisada');
+      // ERR-479/347: palavra da lista de classes fechadas (del, al, a, degli) que
+      // o motor leu como substantivo pela terminação: a classe fechada vence,
+      // salvo quando o verbete mandou outra classe.
+      if (lang && res && (res.kindId === 'noun' || res.kindId === 'adjective')) {
+        const closed = closedClassOf(lang, lemma);
+        const hint = stemOrOpts && typeof stemOrOpts !== 'string' ? stemOrOpts.posHint : undefined;
+        if (
+          closed &&
+          ['preposition', 'article', 'conjunction'].includes(closed) &&
+          (!hint || hint === closed)
+        ) {
+          const ct = closedTables(lang, closed);
+          if (ct.length) {
+            res = norm(res.lemma || lemma, closed, classLabel(closed, 'pt'), ct, [], res.extra, res.wikiUrl, {
+              gloss: res.gloss,
+              action: res.action,
+            });
+          }
+        }
+      }
       if (lang && res && res.kindId === 'unknown') {
         const closed = closedClassOf(lang, lemma);
         if (closed) {

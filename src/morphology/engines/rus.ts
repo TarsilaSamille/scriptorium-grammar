@@ -344,6 +344,28 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gend
       ),
     );
     notes.push('Neutros em -о/-е (слово, поле).');
+  } else if (/(?:сть|ть|дь|чь|шь|жь|щь)$/.test(low) && !/^(путь|гость|тесть|зять|день|огонь|конь|царь)$/.test(low)) {
+    // ERR-537: -сть/-ть/-чь/-шь são femininos (благодать, радость, ночь):
+    // tabela com singular e plural, em vez das colunas “masc. / fem.”.
+    gender = 'feminino, 3ª declinação';
+    const st = word.slice(0, -1);
+    const sib = /[чшжщ]$/.test(st);
+    tables.push(
+      table(
+        `Substantivo fem. em -ь — ${word}`,
+        ['caso', 'singular', 'plural'],
+        [
+          [CASES[0], word, st + 'и'],
+          [CASES[1], st + 'и', st + 'ей'],
+          [CASES[2], st + 'и', st + (sib ? 'ам' : 'ям')],
+          [CASES[3], word, st + 'и'],
+          [CASES[4], st + 'ью', st + (sib ? 'ами' : 'ями')],
+          [CASES[5], st + 'и', st + (sib ? 'ах' : 'ях')],
+        ],
+        'Feminino da 3ª declinação (como ночь): genitivo, dativo e preposicional singular em -и; instrumental em -ью.',
+        SEC_NOUN,
+      ),
+    );
   } else if (low.endsWith('ь')) {
     gender = 'masc./fem. em -ь (ver dicionário)';
     const st = word.slice(0, -1);
@@ -407,10 +429,22 @@ function adjectiveTables(word: string): MorphTable[] {
   const m = low.match(/^(.*?)(ый|ой|ий)$/);
   const st = m ? word.slice(0, -2) : word;
   // ой após г/к/х/ж/ш/ч/щ forma o plural em -ие (другие, большие).
-  const soft = m ? m[2] === 'ий' : /[жчшщ]$/.test(st);
-  const velarOuSib = m?.[2] === 'ой' && /[гкхжшчщ]$/.test(st);
+  // -кий/-гий/-хий (великий) declina como duro, só com ы → и.
+  const velarIi = m?.[2] === 'ий' && /[гкх]$/.test(st);
+  const soft = velarIi ? false : m ? m[2] === 'ий' : /[жчшщ]$/.test(st);
+  const velarOuSib = velarIi || (m?.[2] === 'ой' && /[гкхжшчщ]$/.test(st));
+  // Depois de ж/ш/ч/щ e г/к/х o -ий não é mole de verdade: o feminino é -ая/-ую
+  // (сеющая, сеющую, великая), não *сеющяя / *сеющюю.
+  const sibOuVelar = soft && /[жчшщ]$/.test(st);
   const end = (h: string, s: string) =>
-    st + (soft ? s : velarOuSib && /^ы/.test(h) ? h.replace(/^ы/, 'и') : h);
+    st +
+    (soft
+      ? sibOuVelar && (s === 'яя' || s === 'юю')
+        ? h
+        : s
+      : velarOuSib && /^ы/.test(h)
+        ? h.replace(/^ы/, 'и')
+        : h);
   return [
     table(
       `Adjetivo — ${word}`,
@@ -476,6 +510,19 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
   const word = input.trim().toLowerCase();
   if (!word || !/^[а-яё\-]+$/i.test(word)) return null;
   const hint = opts?.posHint ?? null;
+
+  // ERR-537: particípio substantivado (верующих “dos que creem”) declina como
+  // adjetivo: volta ao masculino singular (верующий), não vira substantivo.
+  {
+    const pm = /^(.+(?:ующ|ющ|ащ|ящ|вш|ш))(их|ими|им|ему|его|ей|ая|ую|ое|ые|ой|ом)$/.exec(word);
+    if (pm && hint !== 'verb' && pm[1].length >= 4 && /(?:ующ|ющ|ащ|ящ|вш)$/.test(pm[1])) {
+      const lema = `${pm[1]}ий`;
+      const base = analyzeRussianWord(lema, { posHint: 'adjective' });
+      if (base && base.kind === 'adjective') {
+        return { ...base, notes: [`${word}: particípio usado como adjetivo ou substantivo (“os que…”), declinado como ${lema}.`, ...(base.notes ?? [])] };
+      }
+    }
+  }
 
   // ERR-321: Господь é masculino animado irregular, com vocativo Господи.
   if (/^господ(ь|а|у|ом|е|и)$/.test(word) && hint !== 'verb') {

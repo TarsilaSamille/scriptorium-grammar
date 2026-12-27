@@ -23645,65 +23645,56 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "בְּתֹ֣וךְ · substantivo ",
     "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo (declinação)",
+    "kindId": "preposition",
+    "kindLabel": "Preposição",
     "lemma": "בְּתֹ֣וךְ",
-    "notes": [
-      "Fora do léxico: classe e formas INFERIDAS pela regra — confira no dicionário da aba Leitura.",
-    ],
+    "notes": [],
     "tables": [
       {
-        "caption": "A palavra",
+        "caption": "Preposições frequentes",
         "head": [
-          "campo",
-          "valor",
+          "Preposição",
+          "Significado",
         ],
+        "note": "As preposições hebraicas mais frequentes têm uma letra só: por isso uma classe fechada em hebraico cabe numa linha.",
         "rows": [
           [
-            "forma no texto",
-            "בְּתֹ֣וךְ",
+            "בְּ",
+            "em, dentro de, com",
           ],
           [
-            "clíticos",
-            "—",
+            "לְ",
+            "para, a",
           ],
           [
-            "base",
-            "בְּתֹ֣וךְ",
+            "מִן",
+            "de, a partir de",
           ],
           [
-            "classe",
-            "padrão (inferida — confira)",
+            "בְּ + לְ",
+            "de (deslocamento)",
           ],
           [
-            "gênero",
-            "incerto (fora do léxico)",
+            "עַל",
+            "sobre",
           ],
           [
-            "significado",
-            "—",
+            "אֶל",
+            "a, até",
+          ],
+          [
+            "עִם",
+            "com",
+          ],
+          [
+            "כְּ",
+            "como, conforme",
+          ],
+          [
+            "אֵת",
+            "com; a — marcador de objeto direto (não é o pronome אַתְּ)",
           ],
         ],
-        "section": "בְּתֹ֣וךְ",
-      },
-      {
-        "caption": "Absoluto · construto · com artigo",
-        "head": [
-          "",
-          "absoluto",
-          "construto (“X de…”)",
-          "com artigo",
-        ],
-        "note": "O construto liga duas palavras (דְּבַר־יְהוָה “a palavra do SENHOR”); o artigo some no construto e reaparece no 2º termo.",
-        "rows": [
-          [
-            "singular",
-            "בְּתֹ֣וךְ",
-            "בְּתֹ֣וךְ",
-            "הַבְּתֹ֣וךְ",
-          ],
-        ],
-        "section": "בְּתֹ֣וךְ",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%D7%91%D6%BC%D6%B0%D7%AA%D6%B9%D6%A3%D7%95%D7%9A%D6%B0#Hebrew",
@@ -82854,32 +82845,35 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo",
+    "kindId": "preposition",
+    "kindLabel": "Preposição",
     "lemma": "a",
-    "notes": [
-      "Plural regular: -s após vogal átona, -es após consoante (árbol→árboles), -z→-ces (luz→luces).",
-    ],
+    "notes": [],
     "tables": [
       {
-        "caption": "Substantivo — a",
+        "caption": "Preposiciones",
         "head": [
-          "número",
-          "forma",
+          "Preposición",
+          "Ejemplo",
         ],
-        "note": "Gênero: feminino (provável).",
         "rows": [
           [
-            "singular",
-            "a",
+            "a, de, en, para, por, con, sin",
+            "a Dios / de amor / en el mundo / para siempre / por la fe / con amor / sin duda",
           ],
           [
-            "plural",
-            "as",
+            "al (a + el), del (de + el)",
+            "al monte / del cielo (contracciones obligatorias)",
+          ],
+          [
+            "sobre, bajo, entre, hasta, desde",
+            "sobre la mesa / bajo tierra / entre ellos / hasta el fin / desde hoy",
+          ],
+          [
+            "hacia, ante, tras, contra",
+            "hacia Él / ante el juez / tras la puerta / contra el mundo",
           ],
         ],
-        "section": "Substantivo",
-        "wordClass": "noun",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/a#Spanish",
@@ -83097,32 +83091,35 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo",
+    "kindId": "preposition",
+    "kindLabel": "Preposição",
     "lemma": "al",
-    "notes": [
-      "Plural regular: -s após vogal átona, -es após consoante (árbol→árboles), -z→-ces (luz→luces).",
-    ],
+    "notes": [],
     "tables": [
       {
-        "caption": "Substantivo — al",
+        "caption": "Preposiciones",
         "head": [
-          "número",
-          "forma",
+          "Preposición",
+          "Ejemplo",
         ],
-        "note": "Gênero: masculino / feminino (indefinido).",
         "rows": [
           [
-            "singular",
-            "al",
+            "a, de, en, para, por, con, sin",
+            "a Dios / de amor / en el mundo / para siempre / por la fe / con amor / sin duda",
           ],
           [
-            "plural",
-            "ales",
+            "al (a + el), del (de + el)",
+            "al monte / del cielo (contracciones obligatorias)",
+          ],
+          [
+            "sobre, bajo, entre, hasta, desde",
+            "sobre la mesa / bajo tierra / entre ellos / hasta el fin / desde hoy",
+          ],
+          [
+            "hacia, ante, tras, contra",
+            "hacia Él / ante el juez / tras la puerta / contra el mundo",
           ],
         ],
-        "section": "Substantivo",
-        "wordClass": "noun",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/al#Spanish",
@@ -86756,32 +86753,35 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo",
+    "kindId": "preposition",
+    "kindLabel": "Preposição",
     "lemma": "del",
-    "notes": [
-      "Plural regular: -s após vogal átona, -es após consoante (árbol→árboles), -z→-ces (luz→luces).",
-    ],
+    "notes": [],
     "tables": [
       {
-        "caption": "Substantivo — del",
+        "caption": "Preposiciones",
         "head": [
-          "número",
-          "forma",
+          "Preposición",
+          "Ejemplo",
         ],
-        "note": "Gênero: masculino / feminino (indefinido).",
         "rows": [
           [
-            "singular",
-            "del",
+            "a, de, en, para, por, con, sin",
+            "a Dios / de amor / en el mundo / para siempre / por la fe / con amor / sin duda",
           ],
           [
-            "plural",
-            "deles",
+            "al (a + el), del (de + el)",
+            "al monte / del cielo (contracciones obligatorias)",
+          ],
+          [
+            "sobre, bajo, entre, hasta, desde",
+            "sobre la mesa / bajo tierra / entre ellos / hasta el fin / desde hoy",
+          ],
+          [
+            "hacia, ante, tras, contra",
+            "hacia Él / ante el juez / tras la puerta / contra el mundo",
           ],
         ],
-        "section": "Substantivo",
-        "wordClass": "noun",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/del#Spanish",
@@ -91512,32 +91512,46 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo",
+    "kindId": "article",
+    "kindLabel": "Artigo",
     "lemma": "lo",
-    "notes": [
-      "Plural regular: -s após vogal átona, -es após consoante (árbol→árboles), -z→-ces (luz→luces).",
-    ],
+    "notes": [],
     "tables": [
       {
-        "caption": "Substantivo — lo",
+        "caption": "Artículos definidos e indefinidos",
         "head": [
-          "número",
-          "forma",
+          "Gênero / número",
+          "Definido",
+          "Indefinido",
         ],
-        "note": "Gênero: masculino (provável).",
+        "note": "El español tiene 8 formas, igual que el portugués: la diferencia está en el timbre, no en la estructura (más el artículo neutro lo).",
         "rows": [
           [
-            "singular",
-            "lo",
+            "Masculino singular",
+            "el",
+            "un",
           ],
           [
-            "plural",
+            "Feminino singular",
+            "la",
+            "una",
+          ],
+          [
+            "Neutro",
+            "lo",
+            "—",
+          ],
+          [
+            "Masculino plural",
             "los",
+            "unos",
+          ],
+          [
+            "Feminino plural",
+            "las",
+            "unas",
           ],
         ],
-        "section": "Substantivo",
-        "wordClass": "noun",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/lo#Spanish",
@@ -95859,32 +95873,47 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo",
+    "kindId": "conjunction",
+    "kindLabel": "Conjunção",
     "lemma": "y",
-    "notes": [
-      "Plural regular: -s após vogal átona, -es após consoante (árbol→árboles), -z→-ces (luz→luces).",
-    ],
+    "notes": [],
     "tables": [
       {
-        "caption": "Substantivo — y",
+        "caption": "Conjunciones",
         "head": [
-          "número",
-          "forma",
+          "Conjunción",
+          "Función",
         ],
-        "note": "Gênero: masculino / feminino (indefinido).",
         "rows": [
           [
-            "singular",
-            "y",
+            "y, o, pero",
+            "adición, elección, oposición",
           ],
           [
-            "plural",
-            "yes",
+            "como, según",
+            "comparación / modo",
+          ],
+          [
+            "porque, pues, ya que",
+            "causa",
+          ],
+          [
+            "cuando, mientras",
+            "tiempo",
+          ],
+          [
+            "si, aunque, salvo que",
+            "condición, concesión",
+          ],
+          [
+            "para que, a fin de que",
+            "finalidad",
+          ],
+          [
+            "por lo tanto, luego",
+            "conclusión",
           ],
         ],
-        "section": "Substantivo",
-        "wordClass": "noun",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/y#Spanish",
@@ -98767,31 +98796,43 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo",
+    "kindId": "preposition",
+    "kindLabel": "Preposição",
     "lemma": "en",
-    "notes": [
-      "Plural: +s; -eau→-eaux, -al→-aux (journal→journaux); -s/-x/-z invariáveis.",
-    ],
+    "notes": [],
     "tables": [
       {
-        "caption": "Substantivo — en",
+        "caption": "Prépositions",
         "head": [
-          "número",
-          "forma",
+          "Préposition",
+          "Exemple",
         ],
-        "note": "Gênero: masculino / feminino (ver dicionário).",
         "rows": [
           [
-            "singular",
-            "en",
+            "à, de, en",
+            "à Dieu / de la foi / en grec",
           ],
           [
-            "plural",
-            "ens",
+            "dans, sur, sous",
+            "dans le temple / sur la table / sous terre",
+          ],
+          [
+            "avec, sans, pour",
+            "avec amour / sans peur / pour toi",
+          ],
+          [
+            "par, chez",
+            "par la foi / chez lui",
+          ],
+          [
+            "entre, jusqu’à, depuis",
+            "entre eux / jusqu’à demain / depuis ce jour",
+          ],
+          [
+            "vers, durant",
+            "vers Dieu / durant la crise",
           ],
         ],
-        "section": "Substantivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/en#French",
@@ -103124,31 +103165,43 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo",
+    "kindId": "preposition",
+    "kindLabel": "Preposição",
     "lemma": "selon",
-    "notes": [
-      "Plural: +s; -eau→-eaux, -al→-aux (journal→journaux); -s/-x/-z invariáveis.",
-    ],
+    "notes": [],
     "tables": [
       {
-        "caption": "Substantivo — selon",
+        "caption": "Prépositions",
         "head": [
-          "número",
-          "forma",
+          "Préposition",
+          "Exemple",
         ],
-        "note": "Gênero: masculino / feminino (ver dicionário).",
         "rows": [
           [
-            "singular",
-            "selon",
+            "à, de, en",
+            "à Dieu / de la foi / en grec",
           ],
           [
-            "plural",
-            "selons",
+            "dans, sur, sous",
+            "dans le temple / sur la table / sous terre",
+          ],
+          [
+            "avec, sans, pour",
+            "avec amour / sans peur / pour toi",
+          ],
+          [
+            "par, chez",
+            "par la foi / chez lui",
+          ],
+          [
+            "entre, jusqu’à, depuis",
+            "entre eux / jusqu’à demain / depuis ce jour",
+          ],
+          [
+            "vers, durant",
+            "vers Dieu / durant la crise",
           ],
         ],
-        "section": "Substantivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/selon#French",
@@ -110701,58 +110754,31 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   "fosse": {
     "action": null,
     "extra": "",
-    "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo",
-    "lemma": "fosse",
+    "gloss": "fosse; estivesse",
+    "kindId": "verb-irregular",
+    "kindLabel": "Verbo irregular",
+    "lemma": "essere",
     "notes": [
-      "Plural: -o→-i (libro→libri), -a→-e (casa→case), -e→-i (cane→cani).",
-      "Forma pode ser adjetivo ou substantivo.",
+      "fosse → lema essere (verb-irregular); fosse; estivesse",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — fosse",
+        "caption": "Verbo — fosse",
         "head": [
-          "",
-          "masculino",
-          "feminino",
-        ],
-        "note": "Grau: più/meno + adjetivo; superlativo il più…; migliore (melhor), peggiore (pior).",
-        "rows": [
-          [
-            "singular",
-            "fosse",
-            "fosse",
-          ],
-          [
-            "plural",
-            "fossi",
-            "fossi",
-          ],
-        ],
-        "section": "Adjetivo",
-      },
-      {
-        "caption": "Substantivo — fosse",
-        "head": [
-          "número",
           "forma",
+          "lema",
         ],
-        "note": "Gênero: masculino / feminino (ver dicionário).",
+        "note": "Análise direta do verbete curado (auditoria de gramática).",
         "rows": [
           [
-            "singular",
             "fosse",
-          ],
-          [
-            "plural",
-            "fossi",
+            "essere",
           ],
         ],
-        "section": "Substantivo",
+        "section": undefined,
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/fosse#Italian",
+    "wikiUrl": "https://en.wiktionary.org/wiki/essere#Italian",
   },
   "fossero": {
     "action": null,
@@ -113107,35 +113133,31 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   "sia": {
     "action": null,
     "extra": "",
-    "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo",
-    "lemma": "sia",
+    "gloss": "seja; esteja",
+    "kindId": "verb-irregular",
+    "kindLabel": "Verbo irregular",
+    "lemma": "essere",
     "notes": [
-      "Plural: -o→-i (libro→libri), -a→-e (casa→case), -e→-i (cane→cani).",
+      "sia → lema essere (verb-irregular); seja; esteja",
     ],
     "tables": [
       {
-        "caption": "Substantivo — sia",
+        "caption": "Verbo — sia",
         "head": [
-          "número",
           "forma",
+          "lema",
         ],
-        "note": "Gênero: feminino (provável).",
+        "note": "Análise direta do verbete curado (auditoria de gramática).",
         "rows": [
           [
-            "singular",
             "sia",
-          ],
-          [
-            "plural",
-            "sie",
+            "essere",
           ],
         ],
-        "section": "Substantivo",
+        "section": undefined,
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/sia#Italian",
+    "wikiUrl": "https://en.wiktionary.org/wiki/essere#Italian",
   },
   "siamo": {
     "action": null,
@@ -113196,114 +113218,60 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   "siano": {
     "action": null,
     "extra": "",
-    "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo",
-    "lemma": "siano",
+    "gloss": "sejam; estejam",
+    "kindId": "verb-irregular",
+    "kindLabel": "Verbo irregular",
+    "lemma": "essere",
     "notes": [
-      "Plural: -o→-i (libro→libri), -a→-e (casa→case), -e→-i (cane→cani).",
-      "Forma pode ser adjetivo ou substantivo.",
+      "siano → lema essere (verb-irregular); sejam; estejam",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — siano",
+        "caption": "Verbo — siano",
         "head": [
-          "",
-          "masculino",
-          "feminino",
-        ],
-        "note": "Grau: più/meno + adjetivo; superlativo il più…; migliore (melhor), peggiore (pior).",
-        "rows": [
-          [
-            "singular",
-            "siano",
-            "siana",
-          ],
-          [
-            "plural",
-            "siani",
-            "siane",
-          ],
-        ],
-        "section": "Adjetivo",
-      },
-      {
-        "caption": "Substantivo — siano",
-        "head": [
-          "número",
           "forma",
+          "lema",
         ],
-        "note": "Gênero: masculino (provável).",
+        "note": "Análise direta do verbete curado (auditoria de gramática).",
         "rows": [
           [
-            "singular",
             "siano",
-          ],
-          [
-            "plural",
-            "siani",
+            "essere",
           ],
         ],
-        "section": "Substantivo",
+        "section": undefined,
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/siano#Italian",
+    "wikiUrl": "https://en.wiktionary.org/wiki/essere#Italian",
   },
   "siate": {
     "action": null,
     "extra": "",
-    "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo",
-    "lemma": "siate",
+    "gloss": "sejais; sede",
+    "kindId": "verb-irregular",
+    "kindLabel": "Verbo irregular",
+    "lemma": "essere",
     "notes": [
-      "Plural: -o→-i (libro→libri), -a→-e (casa→case), -e→-i (cane→cani).",
-      "Forma pode ser adjetivo ou substantivo.",
+      "siate → lema essere (verb-irregular); sejais; sede",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — siate",
+        "caption": "Verbo — siate",
         "head": [
-          "",
-          "masculino",
-          "feminino",
-        ],
-        "note": "Grau: più/meno + adjetivo; superlativo il più…; migliore (melhor), peggiore (pior).",
-        "rows": [
-          [
-            "singular",
-            "siate",
-            "siate",
-          ],
-          [
-            "plural",
-            "siati",
-            "siati",
-          ],
-        ],
-        "section": "Adjetivo",
-      },
-      {
-        "caption": "Substantivo — siate",
-        "head": [
-          "número",
           "forma",
+          "lema",
         ],
-        "note": "Gênero: masculino / feminino (ver dicionário).",
+        "note": "Análise direta do verbete curado (auditoria de gramática).",
         "rows": [
           [
-            "singular",
             "siate",
-          ],
-          [
-            "plural",
-            "siati",
+            "essere",
           ],
         ],
-        "section": "Substantivo",
+        "section": undefined,
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/siate#Italian",
+    "wikiUrl": "https://en.wiktionary.org/wiki/essere#Italian",
   },
   "siete": {
     "action": null,
@@ -121905,31 +121873,65 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "action": null,
     "extra": "",
     "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo",
+    "kindId": "conjunction",
+    "kindLabel": "Conjunção",
     "lemma": "pois",
-    "notes": [
-      "Plural: -s; -m→-ns, -l→-is, -r/-z→-es; -ão→-ãos/-ães/-ões.",
-    ],
+    "notes": [],
     "tables": [
       {
-        "caption": "Substantivo — pois",
+        "caption": "Conjunções",
         "head": [
-          "número",
-          "forma",
+          "Conjunção",
+          "Exemplo",
+          "Função",
         ],
-        "note": "Gênero: masculino / feminino (ver dicionário).",
         "rows": [
           [
-            "singular",
-            "pois",
+            "e, nem",
+            "vim e vi",
+            "adição / oposição",
           ],
           [
-            "plural",
+            "ou",
+            "gosto ou não?",
+            "alternância",
+          ],
+          [
+            "mas",
+            "pequeno, mas forte",
+            "oposição",
+          ],
+          [
             "pois",
+            "não foi, pois faltou",
+            "explicação",
+          ],
+          [
+            "porque",
+            "vim porque chorei",
+            "causa",
+          ],
+          [
+            "quando, como, se",
+            "quando cheguei / como sei / se vier",
+            "tempo / comparação / condição",
+          ],
+          [
+            "embora, ainda que",
+            "embora cansado",
+            "concessão",
+          ],
+          [
+            "para que, a fim de que",
+            "para que veja",
+            "finalidade",
+          ],
+          [
+            "Portanto, pois, logo",
+            "portanto, vou",
+            "conclusão",
           ],
         ],
-        "section": "Substantivo",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/pois#Portuguese",
@@ -126075,7 +126077,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "nominativo",
             "божий",
-            "божяя",
+            "божая",
             "божее",
             "божие",
           ],
@@ -126096,7 +126098,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "acusativo",
             "божий / божего",
-            "божюю",
+            "божую",
             "божее",
             "божие",
           ],
@@ -129395,48 +129397,47 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Substantivo (declinação)",
     "lemma": "ночь",
     "notes": [
-      "-ь pode ser masculino (день) ou feminino (ночь) — ver dicionário.",
-      "Gênero: masc./fem. em -ь (ver dicionário).",
+      "Gênero: feminino, 3ª declinação.",
     ],
     "tables": [
       {
-        "caption": "Substantivo em -ь — ночь",
+        "caption": "Substantivo fem. em -ь — ночь",
         "head": [
           "caso",
-          "masc. (день)",
-          "fem. (ночь)",
+          "singular",
+          "plural",
         ],
-        "note": "Masc. segue день; fem. segue ночь.",
+        "note": "Feminino da 3ª declinação (como ночь): genitivo, dativo e preposicional singular em -и; instrumental em -ью.",
         "rows": [
           [
             "nominativo",
             "ночь",
-            "ночь",
+            "ночи",
           ],
           [
             "genitivo",
-            "ночя",
             "ночи",
+            "ночей",
           ],
           [
             "dativo",
-            "ночю",
             "ночи",
+            "ночам",
           ],
           [
             "acusativo",
             "ночь",
-            "ночь",
+            "ночи",
           ],
           [
             "instrumental",
-            "ночем",
             "ночью",
+            "ночами",
           ],
           [
             "preposicional",
-            "ноче",
             "ночи",
+            "ночах",
           ],
         ],
         "section": "Substantivo",
@@ -130609,7 +130610,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "nominativo",
             "приносящий",
-            "приносящяя",
+            "приносящая",
             "приносящее",
             "приносящие",
           ],
@@ -130630,7 +130631,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "acusativo",
             "приносящий / приносящего",
-            "приносящюю",
+            "приносящую",
             "приносящее",
             "приносящие",
           ],
@@ -131843,13 +131844,14 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "gloss": null,
     "kindId": "adjective",
     "kindLabel": "Adjetivo",
-    "lemma": "сеющую",
+    "lemma": "сеющий",
     "notes": [
+      "сеющую: particípio usado como adjetivo ou substantivo (“os que…”), declinado como сеющий.",
       "Adjetivo longo (declinável); curto é predicativo (нов, Нова).",
     ],
     "tables": [
       {
-        "caption": "Adjetivo — сеющую",
+        "caption": "Adjetivo — сеющий",
         "head": [
           "caso",
           "masc.",
@@ -131861,52 +131863,52 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "rows": [
           [
             "nominativo",
-            "сеющую",
-            "сеющуюая",
-            "сеющуюое",
-            "сеющуюые",
+            "сеющий",
+            "сеющая",
+            "сеющее",
+            "сеющие",
           ],
           [
             "genitivo",
-            "сеющуюого",
-            "сеющуюой",
-            "сеющуюого",
-            "сеющуюых",
+            "сеющего",
+            "сеющей",
+            "сеющего",
+            "сеющих",
           ],
           [
             "dativo",
-            "сеющуюому",
-            "сеющуюой",
-            "сеющуюому",
-            "сеющуюым",
+            "сеющему",
+            "сеющей",
+            "сеющему",
+            "сеющим",
           ],
           [
             "acusativo",
-            "сеющую / сеющуюого",
-            "сеющуюую",
-            "сеющуюое",
-            "сеющуюые",
+            "сеющий / сеющего",
+            "сеющую",
+            "сеющее",
+            "сеющие",
           ],
           [
             "instrumental",
-            "сеющуюым",
-            "сеющуюой",
-            "сеющуюым",
-            "сеющуюыми",
+            "сеющим",
+            "сеющей",
+            "сеющим",
+            "сеющими",
           ],
           [
             "preposicional",
-            "сеющуюом",
-            "сеющуюой",
-            "сеющуюом",
-            "сеющуюых",
+            "сеющем",
+            "сеющей",
+            "сеющем",
+            "сеющих",
           ],
         ],
         "section": "Adjetivo",
         "wordClass": "adjective",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%D1%81%D0%B5%D1%8E%D1%89%D1%83%D1%8E#Russian",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%D1%81%D0%B5%D1%8E%D1%89%D0%B8%D0%B9#Russian",
   },
   "сказал": {
     "action": null,
@@ -133136,48 +133138,47 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Substantivo (declinação)",
     "lemma": "твердь",
     "notes": [
-      "-ь pode ser masculino (день) ou feminino (ночь) — ver dicionário.",
-      "Gênero: masc./fem. em -ь (ver dicionário).",
+      "Gênero: feminino, 3ª declinação.",
     ],
     "tables": [
       {
-        "caption": "Substantivo em -ь — твердь",
+        "caption": "Substantivo fem. em -ь — твердь",
         "head": [
           "caso",
-          "masc. (день)",
-          "fem. (ночь)",
+          "singular",
+          "plural",
         ],
-        "note": "Masc. segue день; fem. segue ночь.",
+        "note": "Feminino da 3ª declinação (como ночь): genitivo, dativo e preposicional singular em -и; instrumental em -ью.",
         "rows": [
           [
             "nominativo",
             "твердь",
-            "твердь",
+            "тверди",
           ],
           [
             "genitivo",
-            "твердя",
             "тверди",
+            "твердей",
           ],
           [
             "dativo",
-            "твердю",
             "тверди",
+            "твердям",
           ],
           [
             "acusativo",
             "твердь",
-            "твердь",
+            "тверди",
           ],
           [
             "instrumental",
-            "твердем",
             "твердью",
+            "твердями",
           ],
           [
             "preposicional",
-            "тверде",
             "тверди",
+            "твердях",
           ],
         ],
         "section": "Substantivo",
@@ -133920,7 +133921,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "nominativo",
             "хороший",
-            "хорошяя",
+            "хорошая",
             "хорошее",
             "хорошие",
           ],
@@ -133941,7 +133942,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "acusativo",
             "хороший / хорошего",
-            "хорошюю",
+            "хорошую",
             "хорошее",
             "хорошие",
           ],
@@ -180361,33 +180362,31 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   "가지": {
     "action": null,
     "extra": "",
-    "gloss": null,
-    "kindId": "word",
-    "kindLabel": "Palavra (por bloco)",
+    "gloss": "ramo; galho",
+    "kindId": "noun",
+    "kindLabel": "Substantivo",
     "lemma": "가지",
     "notes": [
-      "Leitura: gaji.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "가지 → lema 가지 (noun); ramo; galho",
+      "Coreano não flexiona: caso e papel vêm de partículas coladas.",
     ],
     "tables": [
       {
-        "caption": "Blocos — 가지",
+        "caption": "Substantivo — 가지",
         "head": [
-          "bloco",
-          "romanização",
+          "forma",
+          "lema",
+          "papel",
         ],
-        "note": "Toque num bloco para ver o dicionário (definição por forma).",
+        "note": "Forma conferida à mão.",
         "rows": [
           [
-            "가",
-            "ga",
-          ],
-          [
-            "지",
-            "ji",
+            "가지",
+            "가지",
+            "não flexiona",
           ],
         ],
-        "section": "Blocos",
+        "section": "noun",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%EA%B0%80%EC%A7%80#Korean",
@@ -181043,7 +181042,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "날이다",
     "notes": [
       "Raiz: 날이 — nari. Desinência: 니라 (declarativo bíblico/arcaico).",
-      "O verbo coreano conjuga colando: não muda a raiz, acresce-se a desinência.",
+      "O verbo coreano conjuga colando a desinência na raiz.",
     ],
     "tables": [
       {
@@ -181239,7 +181238,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "되다",
     "notes": [
       "Raiz: 되 — doe. Desinência: 니라 (declarativo bíblico/arcaico).",
-      "O verbo coreano conjuga colando: não muda a raiz, acresce-se a desinência.",
+      "O verbo coreano conjuga colando a desinência na raiz.",
     ],
     "tables": [
       {
@@ -181860,7 +181859,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "모이다",
     "notes": [
       "Raiz: 모이 — moi. Desinência: 고 (conjunção "e então").",
-      "O verbo coreano conjuga colando: não muda a raiz, acresce-se a desinência.",
+      "O verbo coreano conjuga colando a desinência na raiz.",
     ],
     "tables": [
       {
@@ -182549,7 +182548,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "notes": [
       "보시기에 = 보 + 시기에 (honorífico -시- + -기에 “ao/porque”) → 보다.",
       "Raiz: 보 — bo. Desinência: 다 (forma de dicionário, plain form).",
-      "O verbo coreano conjuga colando: não muda a raiz, acresce-se a desinência.",
+      "O verbo coreano conjuga colando a desinência na raiz.",
     ],
     "tables": [
       {
@@ -182580,7 +182579,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "tempo / modo",
           "forma",
         ],
-        "note": "O coreano conjuga colando a desinência na raiz, sem alterar as sílabas.",
+        "note": "Quando a raiz termina em vogal, essa vogal se funde com a da desinência (보 + 아요/어요 vira uma sílaba só no polido e no passado); antes de consoante, fica igual (보고, 보지).",
         "rows": [
           [
             "presente (dicionário)",
@@ -183525,7 +183524,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "운행하다",
     "notes": [
       "Raiz: 운행하 — unhaengha. Desinência: 시니라 (honorífico + declarativo bíblico).",
-      "O verbo coreano conjuga colando: não muda a raiz, acresce-se a desinência.",
+      "O verbo coreano conjuga colando a desinência na raiz.",
     ],
     "tables": [
       {
@@ -184352,7 +184351,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "좋다",
     "notes": [
       "Raiz: 좋 — jot. Desinência: 았더라 (passado narrativo bíblico (좋았더라)).",
-      "O verbo coreano conjuga colando: não muda a raiz, acresce-se a desinência.",
+      "O verbo coreano conjuga colando a desinência na raiz.",
     ],
     "tables": [
       {
@@ -184383,7 +184382,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "tempo / modo",
           "forma",
         ],
-        "note": "O coreano conjuga colando a desinência na raiz, sem alterar as sílabas.",
+        "note": "O coreano conjuga colando a desinência na raiz: depois de consoante final, a desinência começa por 아/어 (먹어요) ou 으 (먹으니).",
         "rows": [
           [
             "presente (dicionário)",
@@ -184605,7 +184604,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "창조하다",
     "notes": [
       "Raiz: 창조하 — changjoha. Desinência: 시니라 (honorífico + declarativo bíblico).",
-      "O verbo coreano conjuga colando: não muda a raiz, acresce-se a desinência.",
+      "O verbo coreano conjuga colando a desinência na raiz.",
     ],
     "tables": [
       {
@@ -185068,7 +185067,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "칭하다",
     "notes": [
       "Raiz: 칭하 — chingha. Desinência: 시고 (honorífico + conjunção (-시고)).",
-      "O verbo coreano conjuga colando: não muda a raiz, acresce-se a desinência.",
+      "O verbo coreano conjuga colando a desinência na raiz.",
     ],
     "tables": [
       {
@@ -185191,7 +185190,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "칭하다",
     "notes": [
       "Raiz: 칭하 — chingha. Desinência: 시니라 (honorífico + declarativo bíblico).",
-      "O verbo coreano conjuga colando: não muda a raiz, acresce-se a desinência.",
+      "O verbo coreano conjuga colando a desinência na raiz.",
     ],
     "tables": [
       {
@@ -185794,7 +185793,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "하다",
     "notes": [
       "Raiz: 하 — ha. Desinência: 시고 (honorífico + conjunção (-시고)).",
-      "O verbo coreano conjuga colando: não muda a raiz, acresce-se a desinência.",
+      "O verbo coreano conjuga colando a desinência na raiz.",
     ],
     "tables": [
       {

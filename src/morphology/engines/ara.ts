@@ -1595,6 +1595,27 @@ export function analyzeArabicWord(
     const prep = arPrepWithSuffix(word, opts?.posHint);
     if (prep) return prep;
   }
+  // ERR-331: particípio ativo da IV forma مُفْعِل (مُؤْمِن “crente”, مُرْسِل) e
+  // da II مُفَعِّل (مُعَلِّم): substantivo/adjetivo, não verbo da raiz *موم.
+  if (!opts?.posHint) {
+    const L = '([\u0621-\u063A\u0641-\u064A])';
+    const fim = '[\u064B-\u0650]?';
+    const v = word.normalize('NFC').replace(/\u0640/g, '');
+    const iv = new RegExp(`^م\u064F${L}\u0652${L}\u0650${L}${fim}$`).exec(v);
+    const ii = new RegExp(`^م\u064F${L}\u064E${L}\u0651\u0650${L}${fim}$|^م\u064F${L}\u064E${L}\u0650\u0651${L}${fim}$`).exec(v);
+    const m = iv ?? ii;
+    if (m) {
+      const rad = (m.slice(1).filter(Boolean) as string[]).map((c) => (/[ؤئإآ]/.test(c) ? 'أ' : c));
+      const base = analyzeArabicWord(word, { ...opts, posHint: 'noun' });
+      if (base && base.kind !== 'verb' && base.kind !== 'verb-weak' && base.kind !== 'verb-derived') {
+        return {
+          ...base,
+          root: rad.join(''),
+          notes: [`Particípio ativo da ${iv ? 'IV forma (مُفْعِل)' : 'II forma (مُفَعِّل)'} — raiz ${rad.join('-')}.`, ...(base.notes ?? [])],
+        };
+      }
+    }
+  }
   // ERR-375/407: com vogais, فَعِل (مَلِك) e فِعْل/فُعْل/فَعْل (عِلْم, حُكْم,
   // قَلْب) não são verbo: o passado da I forma nunca tem sukun na 2ª radical
   // e فَعِلَ termina em fatha. Sem isso, a tela abria o verbo da raiz.

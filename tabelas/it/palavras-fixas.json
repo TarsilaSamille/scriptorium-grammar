@@ -1,6 +1,10 @@
 {
   "è": { "lemma": "essere", "kind": "verb-irregular", "gloss": "ser" },
   "sei": { "lemma": "essere", "kind": "verb-irregular", "gloss": "ser" },
+  "sia": { "lemma": "essere", "kind": "verb-irregular", "gloss": "seja; esteja" },
+  "siano": { "lemma": "essere", "kind": "verb-irregular", "gloss": "sejam; estejam" },
+  "siate": { "lemma": "essere", "kind": "verb-irregular", "gloss": "sejais; sede" },
+  "fosse": { "lemma": "essere", "kind": "verb-irregular", "gloss": "fosse; estivesse" },
   "moltiplicatevi": { "lemma": "moltiplicarsi", "kind": "verb-irregular", "gloss": "multiplicar-se" },
   "rendetevela": { "lemma": "rendere", "kind": "verb-irregular", "gloss": "dar" },
   "piacerci": { "lemma": "piacere", "kind": "verb-irregular", "gloss": "agradar" },

@@ -854,6 +854,8 @@ const LA_VULG_INVARIANT: Record<string, { kind: LatinKind; gloss: string }> = se
 const LA_PURE_US_NOUNS = new Set<string>(LA_PURE_US_NOUNS_JSON);
 
 export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: string): LatinAnalysis {
+  // ERR-428: mácron e breve (terrā, bonā) não mudam a palavra: tira na entrada.
+  raw = (raw || '').normalize('NFD').replace(/[\u0304\u0306]/g, '').normalize('NFC');
   const _laLow = (raw || '').trim().replace(/Æ/g, 'Ae').replace(/Œ/g, 'Oe').replace(/æ/g, 'ae').replace(/œ/g, 'oe').toLowerCase();
 
   // LA-SYS-01/02/03/05/07/08 — casos pontuais de regressão (auditoria de gramática).

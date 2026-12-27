@@ -283,7 +283,9 @@ function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
       ? `Em -하다, o 하 se contrai com a desinência: 해요, 했다, 함. O gerúndio ${base}하고 é verbal, não nominal.`
       : irr
         ? `Raiz irregular: antes de vogal, ${raiz} vira ${irr.temaHon.replace(/[으우]$/, '') || irr.temaHon} (${irr.polido}요, ${irr.passado}다); antes de consoante fica igual (${raiz}고, ${raiz}지).`
-        : 'O coreano conjuga colando a desinência na raiz, sem alterar as sílabas.',
+        : (raiz.charCodeAt(raiz.length - 1) - 0xac00) % 28 === 0
+          ? `Quando a raiz termina em vogal, essa vogal se funde com a da desinência (${raiz} + 아요/어요 vira uma sílaba só no polido e no passado); antes de consoante, fica igual (${raiz}고, ${raiz}지).`
+          : 'O coreano conjuga colando a desinência na raiz: depois de consoante final, a desinência começa por 아/어 (먹어요) ou 으 (먹으니).',
     'Verbo',
   );
 }
@@ -898,7 +900,7 @@ function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }
         `Raiz: ${raiz} — ${transliterateKorean(raiz)}. Desinência: ${sufixoExibido} (${papelExibido}).`,
         irregularCoreano(raiz, KO_ADJ.has(lemmaFinal))
           ? 'Raiz irregular: antes de desinência que começa por vogal, a última consoante muda ou cai (veja a conjugação).'
-          : 'O verbo coreano conjuga colando: não muda a raiz, acresce-se a desinência.',
+          : 'O verbo coreano conjuga colando a desinência na raiz.',
       ],
     };
   }
