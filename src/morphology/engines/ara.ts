@@ -1526,6 +1526,34 @@ function fa3ilAdjective(word: string, letters: string, lexOnly: boolean): Arabic
       notes: [`Substantivo no padrão فَعِيل (raiz ${derivedRoot.split('').join('-')}).`, ...n.notes],
     };
   }
+  if (letters === 'كبير') {
+    return {
+      lemma: 'كَبِير',
+      kind: 'adjective',
+      stem: 'كَبِير',
+      root: 'كبر',
+      tables: [
+        table(
+          'Adjetivo — كَبِير',
+          ['categoria', 'masculino', 'feminino'],
+          [
+            ['singular', 'كَبِير (kabīr)', 'كَبِيرَة (kabīra)'],
+            ['dual (nom./obl.)', 'كَبِيرَان / كَبِيرَيْن', 'كَبِيرَتَان / كَبِيرَتَيْن'],
+            ['plural quebrado (فِعَال)', 'كِبَار (kibār)', 'كِبَار / كَبِيرَات'],
+            ['elativo (أَفْعَل)', 'أَكْبَر (akbar)', 'كُبْرَى (kubrā)'],
+          ],
+          'Adjetivo no padrão فَعِيل (raiz ك-ب-ر): plural quebrado كِبَار (padrão فِعَال) e elativo/comparativo أَكْبَر (“maior; o maior”).',
+          'Adjetivo',
+        ),
+        ...n.tables.slice(1),
+      ],
+      notes: [
+        'Adjetivo no padrão فَعِيل (raiz ك-ب-ر): qualidade permanente; declina como substantivo.',
+        'Plural quebrado: كِبَار (kibār); elativo/comparativo: أَكْبَر (akbar, “maior; o maior”).',
+        ...n.notes,
+      ],
+    };
+  }
   return {
     lemma: word,
     kind: 'adjective',

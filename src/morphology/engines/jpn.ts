@@ -257,25 +257,37 @@ const SURU_PREFIX_ROMAJI: Record<string, string> = semProto(SURU_PREFIX_ROMAJI_J
 const SURU_COMPOUND_GLOSS: Record<string, string> = semProto(SURU_COMPOUND_GLOSS_JSON) as unknown as Record<string, string>;
 
 const suruOutras = (display: string): MorphTable => {
-  const p = display.slice(0, -2);
-  return outrasFormas(display, [
-    ['forma de ligação (連用形)', `${p}し`],
-    ['passado polido', `${p}しました`],
-    ['negativo polido', `${p}しません`],
-    ['passado negativo', `${p}しなかった`],
-    ['negativo literário', `${p}せず`],
-    // ERR-641: o romaji não entra na célula da forma (a busca casava ∅).
-    ['imperativo', `${p}しろ / ${p}せよ`],
-    ['volitivo', `${p}しよう`],
-    ['condicional -ば', `${p}すれば`],
-    ['condicional -たら', `${p}したら`],
-    // ERR-248 (reteste 24/12): 創造された (Gn 1) é passivo/honorífico
-    // passado; a linha faltava e a forma do texto ficava sem destaque.
-    ['passivo / honorífico (-される)', `${p}される`],
-    ['passivo / honorífico passado (-された)', `${p}された`],
-    ['causativo', `${p}させる`],
-    ['desiderativo', `${p}したい`],
-  ]);
+  const isBase = display === 'する';
+  const p = isBase ? '' : display.slice(0, -2);
+  const romaji = isBase ? '' : (SURU_PREFIX_ROMAJI[p] ?? '');
+  const hasReading = isBase || (p.length > 0 && p in SURU_PREFIX_ROMAJI && display in SURU_COMPOUND_GLOSS);
+  const r = (tail: string) => (isBase ? tail : romaji ? `${romaji}${tail}` : '—');
+  const g = isBase ? 'fazer' : (SURU_COMPOUND_GLOSS[display] ?? '—');
+  const gs = (f: (x: string) => string) => (hasReading ? f(g) : '—');
+  return table(
+    `Outras formas — ${display}`,
+    ['categoria', 'forma', 'leitura', 'significado'],
+    [
+      ['forma de ligação (連用形)', `${p}し`, r('shi'), gs((x) => `${x} (ligação)`)],
+      ['passado polido', `${p}しました`, r('shimashita'), gs((x) => `${x} (passado polido)`)],
+      ['negativo polido', `${p}しません`, r('shimasen'), gs((x) => negarGlosa(x) + ' (polido)')],
+      ['passado negativo', `${p}しなかった`, r('shinakatta'), gs((x) => `não ${x} (passado)`)],
+      ['negativo literário', `${p}せず`, r('sezu'), gs((x) => `sem ${x} (literário)`)],
+      // ERR-641: o romaji não entra na célula da forma (a busca casava ∅).
+      ['imperativo', `${p}しろ / ${p}せよ`, hasReading ? `${r('shiro')} / ${r('seyo')}` : '—', gs((x) => `${x}! (imperativo)`)],
+      ['volitivo', `${p}しよう`, r('shiyou'), gs((x) => `vamos ${x}`)],
+      ['condicional -ば', `${p}すれば`, r('sureba'), gs((x) => `se ${x}`)],
+      ['condicional -たら', `${p}したら`, r('shitara'), gs((x) => `quando/se ${x}`)],
+      // ERR-248 (reteste 24/12): 創造された (Gn 1) é passivo/honorífico
+      // passado; a linha faltava e a forma do texto ficava sem destaque.
+      ['passivo / honorífico (-される)', `${p}される`, r('sareru'), gs((x) => `ser ${x} / honorífico`)],
+      ['passivo / honorífico passado (-された)', `${p}された`, r('sareta'), gs((x) => `foi ${x} / honorífico (passado)`)],
+      ['causativo', `${p}させる`, r('saseru'), gs((x) => `fazer ${x}`)],
+      ['desiderativo', `${p}したい`, r('shitai'), gs((x) => `querer ${x}`)],
+    ],
+    'Outras formas frequentes no texto — o destaque marca a que aparece no versículo.',
+    SEC_VERB,
+  );
 };
 
 const SURU_TABLES = (display: string): MorphTable[] => {

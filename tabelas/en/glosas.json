@@ -122,5 +122,6 @@
   "kneel": { "pt": "ajoelhar-se", "en": "to drop to one’s knees; bow" },
   "leap": { "pt": "saltar; pular", "en": "to leap; jump" },
   "clothe": { "pt": "vestir; cobrir", "en": "to clothe; dress" },
-  "shoe": { "pt": "calçar", "en": "to shoe; put shoes on" }
+  "shoe": { "pt": "calçar", "en": "to shoe; put shoes on" },
+  "the best": { "pt": "o melhor", "en": "the best — superlative of good" }
 }

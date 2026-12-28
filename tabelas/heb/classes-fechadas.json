@@ -13,15 +13,20 @@
   "pronoun": [
     {
       "caption": "Pronomes pessoais",
-      "head": ["Pessoa", "Sufixo (posse)", "Pronome (poss./sufixo)"],
+      "head": ["Pessoa", "Pronome independente", "Sufixo (posse/objeto)"],
       "rows": [
-        ["1ª", "ִי", "אֲנִי / אֲנֹכִי (aní/anokhi)"],
-        ["2ª masc.", "ךָ", "אַתָּה (atá)"],
-        ["2ª fem.", "ךְ", "אַתְּ (at)"],
-        ["3ª masc.", "וֹ", "הוּא (hú)"],
-        ["3ª fem.", "הּ", "הִיא (hí)"]
+        ["1ª sg.", "אֲנִי / אָנֹכִי (aní / anokhí)", "־ִי"],
+        ["2ª m.sg.", "אַתָּה (atá)", "־ְךָ"],
+        ["2ª f.sg.", "אַתְּ (at)", "־ֵךְ"],
+        ["3ª m.sg.", "הוּא (hú)", "־וֹ"],
+        ["3ª f.sg.", "הִיא (hí)", "־ָהּ"],
+        ["1ª pl.", "אֲנַחְנוּ (anakhnu)", "־ֵנוּ"],
+        ["2ª m.pl.", "אַתֶּם (atem)", "־ְכֶם"],
+        ["2ª f.pl.", "אַתֵּן (aten)", "־ְכֶן"],
+        ["3ª m.pl.", "הֵם / הֵמָּה (hem / hemá)", "־ָם"],
+        ["3ª f.pl.", "הֵן / הֵנָּה (hen / hená)", "־ָן"]
       ],
-      "note": "O pronome possessivo é um sufixo: בֵּיתִי (minha casa) = בֵּית + י."
+      "note": "O pronome independente funciona como sujeito; para posse ou objeto, usa-se o sufixo ligado ao substantivo ou à preposição: בֵּיתִי (minha casa) = בֵּית + ִי; לָנוּ (para nós) = לְ + נוּ."
     }
   ],
   "preposition": [

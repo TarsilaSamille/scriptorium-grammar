@@ -2127,6 +2127,11 @@ function verbResult(
     );
   }
   if (gloss) notes.push(`Raiz ${root[0]}-${root[1]}-${({ כ: 'ך', מ: 'ם', נ: 'ן', פ: 'ף', צ: 'ץ' } as Record<string, string>)[root[2]] ?? root[2]} • “${gloss}”.`);
+  if (root === 'שמר') {
+    notes.push(
+      "Atenção às formas: Pa'al/Qal imperativo mpl שִׁמְרוּ (shimru, sem dagesh no מ) ≠ Pi'el qatal 3ª pl שִׁמְּרוּ (shimmeru, com dagesh forte no מ). Wayyiqtol 3ª ms וַיִּשְׁמֹר translitera-se vayyishmor (holam defectivo no מ).",
+    );
+  }
   // Aviso de raiz fraca: o gerador é regular (raiz forte) — guturais, ocas,
   // lamed-he etc. mudam as formas. Antes esse aviso nem aparecia (isWeakRoot
   // existia mas nunca era chamado) e a tabela errada passava por certa.

@@ -237,6 +237,13 @@ function verbTables(display: string, inf: string): { tables: MorphTable[]; notes
       'Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.',
     );
   else notes.push('Imperfectivo: presente + futuro composto (буду читать) + passado.');
+  const partPresAtivo = (() => {
+    if (perfective || !pres[5]) return '';
+    const refl = /(ся|сь)$/.test(inf);
+    const base = refl ? pres[5].replace(/(ся|сь)$/, '') : pres[5];
+    if (!base.endsWith('т')) return '';
+    return `${base.slice(0, -1)}щий${refl ? 'ся' : ''}`;
+  })();
   return {
     tables: [
       table(
@@ -260,6 +267,7 @@ function verbTables(display: string, inf: string): { tables: MorphTable[]; notes
           ['imperativo', imperative.join(' / ')],
           ['infinitivo', display],
           ...linhaGerundio(v.gerundio),
+          ...(partPresAtivo ? [['particípio pres. ativo', partPresAtivo]] : []),
         ],
         undefined,
         SEC_VERB,
@@ -892,12 +900,14 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
         word === 'верующий'
           ? ['Particípio presente ativo do verbo веровать (“crer”), usado como adjetivo ou substantivo (“crente; o que crê”).']
           : [];
+      const extraAdjTables =
+        word === 'верующий' ? verbTables('веровать', 'веровать').tables : [];
       return {
         lemma: tonico ? `${adjM[1]}ой` : word,
         kind: 'adjective',
         stem: word,
         conj: '—',
-        tables: adjectiveTables(adjM[1] + normEnd),
+        tables: [...extraAdjTables, ...adjectiveTables(adjM[1] + normEnd)],
         notes: [...extraAdjNotes, 'Adjetivo longo (declinável); curto é predicativo (нов, Нова).'],
       };
     }

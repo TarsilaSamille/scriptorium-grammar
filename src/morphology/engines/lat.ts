@@ -849,7 +849,9 @@ function adjectiveTables(word: string): MorphTable[] {
   const low = word.toLowerCase();
   if (low.endsWith('us')) {
     const s = word.slice(0, -2);
+    const graus = grausIrregularesTable(low);
     return [
+      ...(graus ? [graus] : []),
       table(
         `Adjetivo 1ª classe — ${word} (bonus, -a, -um)`,
         ['caso', 'masc sg', 'fem sg', 'neutro sg', 'masc pl', 'fem pl', 'neutro pl'],
@@ -928,7 +930,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
       lemma: grauIrreg.positivo,
       kind: 'adjective',
       stem: grauIrreg.positivo.replace(/us$/, ''),
-      tables: [...(grausIrregularesTable(grauIrreg.positivo) ? [grausIrregularesTable(grauIrreg.positivo)!] : []), ...adjectiveTables(grauIrreg.positivo)],
+      tables: adjectiveTables(grauIrreg.positivo),
       notes: [
         `${_laLow}: ${grauIrreg.grau} irregular de ${grauIrreg.positivo}.`,
         ...(notaGrau ? [notaGrau] : []),
