@@ -17,7 +17,7 @@
       {
         "caption": "Perfeito / futuro — sein",
         "head": ["tempo", "forma"],
-        "rows": [["perfeito", "bin / ist … gewesen"], ["futuro I", "werde / wird … sein"]],
+        "rows": [["perfeito", "bin … gewesen / ist … gewesen"], ["futuro I", "werde … sein / wird … sein"]],
         "section": "Indicativo"
       },
       {
@@ -53,7 +53,7 @@
       {
         "caption": "Perfeito / futuro — haben",
         "head": ["tempo", "forma"],
-        "rows": [["perfeito", "habe / hat … gehabt"], ["futuro I", "werde / wird … haben"]],
+        "rows": [["perfeito", "habe … gehabt / hat … gehabt"], ["futuro I", "werde … haben / wird … haben"]],
         "section": "Indicativo"
       },
       {
@@ -92,7 +92,7 @@
       {
         "caption": "Perfeito / futuro — werden",
         "head": ["tempo", "forma"],
-        "rows": [["perfeito", "bin / ist … geworden"], ["futuro I", "werde / wird … werden"]],
+        "rows": [["perfeito", "bin … geworden / ist … geworden"], ["futuro I", "werde … werden / wird … werden"]],
         "section": "Indicativo"
       },
       {
@@ -135,7 +135,7 @@
       {
         "caption": "Perfeito / futuro — tun",
         "head": ["tempo", "forma"],
-        "rows": [["perfeito", "habe / hat … getan"], ["futuro I", "werde / wird … tun"]],
+        "rows": [["perfeito", "habe … getan / hat … getan"], ["futuro I", "werde … tun / wird … tun"]],
         "section": "Indicativo"
       },
       {

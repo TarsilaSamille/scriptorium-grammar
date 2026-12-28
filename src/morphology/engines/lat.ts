@@ -818,6 +818,33 @@ const LA_GRAU_PARA_POSITIVO: Record<string, { positivo: string; grau: string }> 
   plurimus: { positivo: 'multus', grau: 'superlativo' },
 };
 
+// ERR-623: tabela dos graus irregulares, para a forma pesquisada (melior,
+// optimus) ter célula e destaque, não só a nota.
+const LA_GRAUS_TABELA: Record<string, [string, string, string]> = {
+  bonus: ['melior', 'melius', 'optimus'],
+  malus: ['peior', 'peius', 'pessimus'],
+  magnus: ['maior', 'maius', 'maximus'],
+  parvus: ['minor', 'minus', 'minimus'],
+  multus: ['plures', 'plus', 'plurimus'],
+};
+function grausIrregularesTable(pos: string): MorphTable | null {
+  const g = LA_GRAUS_TABELA[pos];
+  if (!g) return null;
+  const s = pos.slice(0, -2);
+  const sup = g[2].slice(0, -2);
+  return table(
+    `Graus — ${pos} (comparativo e superlativo irregulares)`,
+    ['grau', 'masc.', 'fem.', 'neutro'],
+    [
+      ['positivo', pos, `${s}a`, `${s}um`],
+      ['comparativo', g[0], g[0], g[1]],
+      ['superlativo', g[2], `${sup}a`, `${sup}um`],
+    ],
+    'O comparativo declina como a 3ª declinação (melior, melioris); o superlativo, como bonus, -a, -um.',
+    'Adjetivo',
+  );
+}
+
 function adjectiveTables(word: string): MorphTable[] {
   const low = word.toLowerCase();
   if (low.endsWith('us')) {
@@ -901,7 +928,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
       lemma: grauIrreg.positivo,
       kind: 'adjective',
       stem: grauIrreg.positivo.replace(/us$/, ''),
-      tables: adjectiveTables(grauIrreg.positivo),
+      tables: [...(grausIrregularesTable(grauIrreg.positivo) ? [grausIrregularesTable(grauIrreg.positivo)!] : []), ...adjectiveTables(grauIrreg.positivo)],
       notes: [
         `${_laLow}: ${grauIrreg.grau} irregular de ${grauIrreg.positivo}.`,
         ...(notaGrau ? [notaGrau] : []),
@@ -1650,6 +1677,13 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
     };
   }
 
+  // ERR-623: forma oblíqua de 3ª declinação conhecida (pacem → pax, regem → rex)
+  // que nenhuma regra acima reconheceu.
+  const terc = LA_3RD_FORM_OF()[low];
+  if (terc && posHint !== 'verb') {
+    const base = analyzeLatinWord(terc, genOverride, posHint);
+    if (base.tables.length) return { ...base, notes: [`Forma flexionada de ${terc}.`, ...base.notes] };
+  }
   return {
     lemma: clean,
     kind: 'unknown',
@@ -1659,6 +1693,21 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
       'Classe não identificada. Tente o infinitivo (-are/-ere/-ire) ou o nominativo do substantivo.',
     ],
   };
+}
+
+let laTercIdx: Record<string, string> | null = null;
+function LA_3RD_FORM_OF(): Record<string, string> {
+  if (laTercIdx) return laTercIdx;
+  const idx: Record<string, string> = semProto({});
+  for (const [lemma, info] of Object.entries(LA_3RD_DECL)) {
+    const ends = info.neuter ? ['is', 'i', 'e', 'a', 'um', 'ibus'] : ['is', 'i', 'em', 'e', 'es', 'um', 'ibus'];
+    for (const e of ends) {
+      const f = `${info.stem}${e}`;
+      if (f !== lemma && f.length >= 4 && !idx[f]) idx[f] = lemma;
+    }
+  }
+  laTercIdx = idx;
+  return idx;
 }
 
 const isLaVerb = (k: string) =>

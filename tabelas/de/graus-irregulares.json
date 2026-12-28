@@ -1,0 +1,23 @@
+{
+  "gut": { "comp": "besser", "sup": "best" },
+  "viel": { "comp": "mehr", "sup": "meist" },
+  "hoch": { "comp": "höher", "sup": "höchst" },
+  "nah": { "comp": "näher", "sup": "nächst" },
+  "gern": { "comp": "lieber", "sup": "liebst" },
+  "groß": { "comp": "größer", "sup": "größt" },
+  "alt": { "comp": "älter", "sup": "ältest" },
+  "jung": { "comp": "jünger", "sup": "jüngst" },
+  "lang": { "comp": "länger", "sup": "längst" },
+  "stark": { "comp": "stärker", "sup": "stärkst" },
+  "arm": { "comp": "ärmer", "sup": "ärmst" },
+  "kurz": { "comp": "kürzer", "sup": "kürzest" },
+  "warm": { "comp": "wärmer", "sup": "wärmst" },
+  "kalt": { "comp": "kälter", "sup": "kältest" },
+  "hart": { "comp": "härter", "sup": "härtest" },
+  "klug": { "comp": "klüger", "sup": "klügst" },
+  "schwach": { "comp": "schwächer", "sup": "schwächst" },
+  "scharf": { "comp": "schärfer", "sup": "schärfst" },
+  "stolz": { "comp": "stolzer", "sup": "stolzest" },
+  "klein": { "comp": "kleiner", "sup": "kleinst" },
+  "weise": { "comp": "weiser", "sup": "weisest" }
+}

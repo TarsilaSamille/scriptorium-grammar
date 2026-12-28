@@ -28,6 +28,7 @@ import DE_NIS_FEM_JSON from '../../../tabelas/de/femininos-nis.json';
 import DE_WEAK_MASC_JSON from '../../../tabelas/de/masculinos-fracos.json';
 import DE_SG_OF_PL_JSON from '../../../tabelas/de/plurais.json';
 import DE_ADJ_COMMON_JSON from '../../../tabelas/de/adjetivos.json';
+import DE_GRAUS_JSON from '../../../tabelas/de/graus-irregulares.json';
 import DE_NOUN_ISCH_JSON from '../../../tabelas/de/substantivos-isch.json';
 import DE_SURFACE_LEMMA_JSON from '../../../tabelas/de/formas-verbais.json';
 import DE_CLOSED_JSON from '../../../tabelas/de/classe-por-palavra.json';
@@ -250,7 +251,9 @@ function fullTables(
       `Perfeito / mais-que-perfeito — ${display}`,
       ['tempo', 'forma'],
       [
-        ['perfeito', `${aux === 'sein' ? 'bin / ist …' : 'habe / hat …'} ${part2}`],
+        // ERR-635: cada alternativa leva o particípio ("bin … gewesen"), senão "bin" sozinho
+        // contava todas as ocorrências do auxiliar.
+        ['perfeito', aux === 'sein' ? `bin … ${part2} / ist … ${part2}` : `habe … ${part2} / hat … ${part2}`],
         ['ex.: 1ª sg', aux === 'sein' ? `ich bin ${part2}` : `ich habe ${part2}`],
         ['m-q-perfeito', `${aux === 'sein' ? 'war …' : 'hatte …'} ${part2}`],
       ],
@@ -261,7 +264,7 @@ function fullTables(
       `Futuro I / II — ${display}`,
       ['tempo', 'forma'],
       [
-        ['futuro I', `werde / wird … ${display}`],
+        ['futuro I', `werde … ${display} / wird … ${display}`],
         ['futuro II', `werde … ${part2} ${aux === 'sein' ? 'sein' : 'haben'}`],
       ],
       'Futuro I = werden + infinitivo; futuro II = werden + particípio II + sein/haben.',
@@ -535,9 +538,25 @@ function nounTables(word: string): {
 
 // Declinação completa do adjetivo: fraca (após der/die/das), mista (após
 // ein/mein), forte (sem artigo). 4 casos × 3 gêneros + plural + graus.
+// ERR-635: graus irregulares (gut → besser → best) e com umlaut (groß → größer).
+const DE_GRAUS: Record<string, { comp: string; sup: string }> = semProto(DE_GRAUS_JSON) as unknown as Record<string, { comp: string; sup: string }>;
+const DE_GRAU_OF: Record<string, string> = (() => {
+  const idx: Record<string, string> = semProto({});
+  for (const [lemma, g] of Object.entries(DE_GRAUS)) {
+    for (const base of [g.comp, g.sup]) {
+      for (const end of base === g.comp ? ['', 'e', 'er', 'en', 'em', 'es'] : ['e', 'er', 'en', 'em', 'es']) {
+        const f = base + end;
+        if (f !== lemma && !idx[f]) idx[f] = lemma;
+      }
+    }
+  }
+  return idx;
+})();
+
 function adjectiveTables(lemma: string): MorphTable[] {
   const s = lemma.endsWith('e') ? lemma.slice(0, -1) : lemma;
-  const sup = `${s}${/[dtzsßx]$/.test(s) ? 'e' : ''}sten`;
+  const grau = DE_GRAUS[lemma.toLowerCase()];
+  const sup = grau ? `${grau.sup}en` : `${s}${/[dtzsßx]$/.test(s) ? 'e' : ''}sten`;
   const mk = (caption: string, m: string[], f: string[], n: string[], p: string[]): MorphTable =>
     table(
       caption,
@@ -578,10 +597,21 @@ function adjectiveTables(lemma: string): MorphTable[] {
       ['categoria', 'forma'],
       [
         ['predicativo', `${lemma} (er ist ${lemma})`],
-        ['comparativo', `${s}er (stärker)`],
-        ['superlativo', `am ${sup} (am stärksten)`],
+        ...(grau
+          ? [
+              ['comparativo', grau.comp],
+              ['superlativo', `am ${sup}`],
+              ['comparativo atributivo', grau.comp === 'mehr' ? 'mehr (não declina)' : `der ${grau.comp}e / ein ${grau.comp}er`],
+              ['superlativo atributivo', `der ${grau.sup}e`],
+            ]
+          : [
+              ['comparativo', `${s}er (stärker)`],
+              ['superlativo', `am ${sup} (am stärksten)`],
+            ]),
       ],
-      'Umlaut em monossílabos (groß → größer, stark → stärker).',
+      grau
+        ? `Graus irregulares: ${lemma} → ${grau.comp} → am ${sup}.`
+        : 'Umlaut em monossílabos (groß → größer, stark → stärker).',
       'Adjetivo',
     ),
   ];
@@ -679,10 +709,10 @@ function separar(tables: MorphTable[], prefix: string, base: string, part2: stri
     for (const row of tables[n].rows)
       for (let i = 1; i < row.length; i++) row[i] = `${row[i]} ${prefix}`;
   const [perf, fut, nom] = [tables[2].rows, tables[3].rows, tables[5].rows];
-  perf[0][1] = `${sein ? 'bin / ist …' : 'habe / hat …'} ${p2}`;
+  perf[0][1] = sein ? `bin … ${p2} / ist … ${p2}` : `habe … ${p2} / hat … ${p2}`;
   perf[1][1] = `ich ${sein ? 'bin' : 'habe'} ${p2}`;
   perf[2][1] = `${sein ? 'war …' : 'hatte …'} ${p2}`;
-  fut[0][1] = `werde / wird … ${inf}`;
+  fut[0][1] = `werde … ${inf} / wird … ${inf}`;
   fut[1][1] = `werde … ${p2} ${sein ? 'sein' : 'haben'}`;
   nom[0][1] = `${nom[0][1]} ${prefix}`;
   nom[1][1] = `${nom[1][1]} ${prefix}`;
@@ -722,6 +752,22 @@ export function analyzeGermanWord(
       kind,
       prefix: '',
     });
+  }
+  // ERR-635: besser/beste/besten/mehr/höchste → o adjetivo base (gut, viel, hoch).
+  if (!/^[A-ZÄÖÜ]/.test(clean) && DE_GRAU_OF[lemma] && opts?.posHint !== 'verb' && opts?.posHint !== 'noun') {
+    const base = DE_GRAU_OF[lemma];
+    const g = DE_GRAUS[base];
+    const grau = lemma.startsWith(g.comp) ? 'Comparativo' : 'Superlativo';
+    const glossBase = DE_GLOSS[base];
+    return {
+      lemma: base,
+      kind: 'adjective',
+      stem: base,
+      prefix: '',
+      tables: adjectiveTables(base),
+      notes: [`${grau} de ${base}.`, ...(glossBase ? [`Significado base: ${glossBase}.`] : [])],
+      ...(glossBase ? { gloss: glossBase } : {}),
+    };
   }
   // DE-SYS-03: inicial maiúscula em início de frase não é automaticamente
   // substantivo. Quando o verbete declara outra classe (pronoun, verb…),

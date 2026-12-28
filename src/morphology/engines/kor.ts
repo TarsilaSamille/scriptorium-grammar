@@ -201,6 +201,27 @@ export function lemaIrregularCoreano(word: string): string | null {
   return null;
 }
 
+// ERR-563: formas adnominais e o imperativo bíblico, para a forma pesquisada
+// (믿는, 아름다운, 들으라) ter célula e destaque na tabela.
+function comBatchim(silaba: string, jong: number): string {
+  const c = silaba.charCodeAt(0) - 0xac00;
+  return String.fromCharCode(0xac00 + c - (c % 28) + jong);
+}
+function atributivoVerbo(raiz: string): string {
+  const ult = raiz.at(-1)!;
+  const c = ult.charCodeAt(0) - 0xac00;
+  if (c % 28 === 8) return `${raiz.slice(0, -1)}${comBatchim(ult, 0)}는`; // 살다 → 사는
+  return `${raiz}는`;
+}
+function atributivoAdjetivo(raiz: string, temaHon: string): string {
+  if (temaHon.endsWith('으')) return `${temaHon.slice(0, -1)}은`; // 작다 → 작은
+  const ult = raiz.at(-1)!;
+  const c = ult.charCodeAt(0) - 0xac00;
+  if (c % 28 === 8) return `${raiz.slice(0, -1)}${comBatchim(ult, 4)}`; // 길다 → 긴
+  const t = temaHon || raiz;
+  return `${t.slice(0, -1)}${comBatchim(t.at(-1)!, 4)}`; // 크다 → 큰, 아름다우 → 아름다운
+}
+
 function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
   // Verbos/adjetivos em -하다 contraem 하 + desinência: 창조하+어요 → 창조해요,
   // 창조하+았다 → 창조했다, 창조하+음 → 창조함. A raiz "creativa" é 창조.
@@ -305,13 +326,15 @@ function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
     [
       ['presente (dicionário)', `${raiz}다`],
       ['presente polido', polido],
+      // ERR-625: forma conectiva -아/-어 (불러, 걸어, 써), muito comum no texto.
+      ['conectivo (-아/-어)', polido.replace(/요$/, '')],
       ...formais,
       ['passado', passadoFinal],
       ['futuro', `${raiz}겠다`],
       ['negativo', `${raiz}지 않다`],
       ...(adjetivo
-        ? ([['advérbio', h ? `${base}하게` : `${raiz}게`], ['nominalização', nominalFinal]] as string[][])
-        : ([['gerúndio', `${raiz}고`], ['nominalização', nominalFinal]] as string[][])),
+        ? ([['advérbio', h ? `${base}하게` : `${raiz}게`], ['nominalização', nominalFinal], ['atributivo (-ㄴ/-은: “que é …”)', atributivoAdjetivo(raiz, temaHonFinal)]] as string[][])
+        : ([['gerúndio', `${raiz}고`], ['nominalização', nominalFinal], ['atributivo presente (-는: “que …”)', atributivoVerbo(raiz)], ['imperativo bíblico (-라/-으라)', (raiz.charCodeAt(raiz.length - 1) - 0xac00) % 28 === 8 ? `${raiz}라` : `${temaHonFinal}라`]] as string[][])),
       ...honorificas,
     ],
     h
@@ -322,7 +345,9 @@ function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
           : raiz.endsWith('르')
             ? `Raiz irregular em 르 (르→ㄹㄹ): antes de -아/-어, o ㅡ cai e um ㄹ se dobra na sílaba anterior (${raiz}다 → ${irr.polido}요, ${irr.passado}다); antes de consoante fica igual (${raiz}고, ${raiz}지).`
             : `Raiz irregular: antes de vogal, ${raiz} vira ${irr.temaHon.replace(/[으우]$/, '') || irr.temaHon} (${irr.polido}요, ${irr.passado}다); antes de consoante fica igual (${raiz}고, ${raiz}지).`
-        : (raiz.charCodeAt(raiz.length - 1) - 0xac00) % 28 === 0
+        : (raiz.charCodeAt(raiz.length - 1) - 0xac00) % 28 === 0 && Math.floor((raiz.charCodeAt(raiz.length - 1) - 0xac00) / 28) % 21 === 18
+          ? `Irregular em ㅡ: antes de -아/-어, o ㅡ da raiz cai (${raiz}다 → ${polido}, ${passadoFinal}); antes de consoante fica igual (${raiz}고, ${raiz}지).`
+          : (raiz.charCodeAt(raiz.length - 1) - 0xac00) % 28 === 0
           ? `Quando a raiz termina em vogal, essa vogal se funde com a da desinência (${raiz} + 아요/어요 vira uma sílaba só no polido e no passado); antes de consoante, fica igual (${raiz}고, ${raiz}지).`
           : 'O coreano conjuga colando a desinência na raiz: depois de consoante final, a desinência começa por 아/어 (먹어요) ou 으 (먹으니).',
     'Verbo',

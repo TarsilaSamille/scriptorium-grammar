@@ -791,6 +791,16 @@ function sanitizeAnalysisTables(a: NormAnalysis | null): NormAnalysis | null {
  *  `proper` (pt/heb/grc/ind, com raiz etc.), mantém; senão, o gazetteer
  *  multilíngue ou a dica lexical `posHint === 'proper'` assume — vale para
  *  qualquer das 15 abas, mesmo sem o nome estar no gazetteer. */
+function formaFlexionadaNaTabela(a: NormAnalysis, surface: string): boolean {
+  const norm = (x: string) => x.normalize('NFC').toLowerCase().trim();
+  const w = norm(surface);
+  if (!w || w === norm(a.lemma)) return false;
+  return a.tables.some((t) =>
+    (t.rows ?? []).length > 1 &&
+    (t.rows ?? []).some((row) => row.slice(1).some((c) => typeof c === 'string' && c.split(/\s*[/,;]\s*/).some((p) => norm(p) === w))),
+  );
+}
+
 export function analyzeWithProperGate(
   adapter: MorphAdapter,
   lemma: string,
@@ -864,6 +874,12 @@ export function analyzeWithProperGate(
     return out;
   }
   const proper = detectProperNoun(resolvedLemma);
+  // ERR-632: o dicionário marca Господи como nome próprio, mas é o vocativo de
+  // Господь. Forma flexionada que o motor achou dentro de uma declinação de
+  // substantivo fica com a tabela (e o destaque), não vira "invariável".
+  if (!proper && opts.posHint === 'proper' && a && a.kindId === 'noun' && formaFlexionadaNaTabela(a, opts.surface || lemma)) {
+    return a;
+  }
   if (proper || opts.posHint === 'proper') {
     const displayName = opts.surface || resolvedLemma;
     const gloss = proper

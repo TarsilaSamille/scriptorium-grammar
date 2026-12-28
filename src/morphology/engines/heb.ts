@@ -2127,7 +2127,9 @@ function verbResult(
     notes.unshift(
       /lamed-aleph/.test(weak)
         ? `Raiz ${weak}: o aleph final é quiescente — בָּרָא / בָּרְאָה (não *בָּרָה). Confira o Wiktionary para as vogais completas.`
-        : `Raiz ${weak}: as formas abaixo seguem o modelo REGULAR — confira o Wiktionary, porque essa classe altera vogais e consoantes.`,
+        : root[0] === 'נ' && /pe-nun/.test(weak)
+          ? `Raiz pe-nun (פ״נ): o נ inicial se assimila à consoante seguinte, que ganha dagesh (הִגִּיד, יַגִּיד, não *הִנְגִּיד). Confira o Wiktionary para as vogais completas.`
+          : `Raiz ${weak}: as formas abaixo seguem o modelo REGULAR — confira o Wiktionary, porque essa classe altera vogais e consoantes.`,
     );
   }
 

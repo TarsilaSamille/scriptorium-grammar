@@ -1174,6 +1174,18 @@
       "mapa": "texto"
     }
   },
+  "de/graus-irregulares": {
+    "descricao": "Comparativo e superlativo irregulares ou com umlaut (gut → besser → best)",
+    "origem": "engines/deu.ts:DE_GRAUS",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "comp": "texto",
+          "sup": "texto"
+        }
+      }
+    }
+  },
   "de/konjunktiv2-radicais": {
     "descricao": "Radical do pretérito -> radical do Konjunktiv II",
     "origem": "engines/deu.ts:KONJ2_STEM_FIX",
