@@ -100,5 +100,12 @@
   "את": { "pt": "(marcador de objeto direto)", "en": "(direct object marker)" },
   "אֵת": { "pt": "(marcador de objeto direto)", "en": "(direct object marker)" },
   "אֶת": { "pt": "(marcador de objeto direto)", "en": "(direct object marker)" },
-  "דִּבֶּר": { "pt": "falar; dizer", "en": "falar; dizer" }
+  "דִּבֶּר": { "pt": "falar; dizer", "en": "falar; dizer" },
+  "בני": { "pt": "filhos de; meu filho", "en": "sons of; my son" },
+  "בְּנֵי": { "pt": "filhos de", "en": "sons of" },
+  "בְּנִי": { "pt": "meu filho", "en": "my son" },
+  "בָּנַי": { "pt": "meus filhos", "en": "my sons" },
+  "וּבְנֵי": { "pt": "e os filhos de", "en": "and the sons of" },
+  "לִבְנֵי": { "pt": "aos filhos de; para os filhos de", "en": "to the sons of" },
+  "מִבְּנֵי": { "pt": "dos filhos de", "en": "from the sons of" }
 }
