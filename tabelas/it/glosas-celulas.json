@@ -4,6 +4,8 @@
     "indicativo": { "sei": { "pt": "és; estás", "en": "you are" } },
     "congiuntivo": { "siamo": { "pt": "sejamos; estejamos", "en": "we be (subj.)" } }
   },
+  "potere": { "congiuntivo": { "possiamo": { "pt": "possamos", "en": "we may/can (subj.)" } } },
+  "dire": { "congiuntivo": { "diceste": { "pt": "dissésseis", "en": "you said (subj.)" } } },
   "*": {
     "*": {
       "facevo": { "pt": "fazia" },
