@@ -9,5 +9,13 @@
       "сказав": { "pt": "tendo dito" },
       "возлюбите": { "pt": "amareis; amai" }
     }
+  },
+  "святой": {
+    "*": {
+      "святую": { "pt": "santa (obj.); a santa", "en": "holy (f. acc.)" },
+      "святая": { "pt": "santa", "en": "holy (f.)" },
+      "святое": { "pt": "santo (neutro)", "en": "holy (n.)" },
+      "святые": { "pt": "santos", "en": "holy (pl.)" }
+    }
   }
 }

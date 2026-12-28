@@ -279,6 +279,14 @@ const RU_PLURAIS: Record<string, string[]> = semProto(RU_MASC_JSON.plurais) as u
 /** Genitivo plural com vogal móvel em neutros (сердце → сердец). */
 const RU_NEUTRO_GEN_PL: Record<string, string> = { сердце: 'сердец', солнце: 'солнц', полотенце: 'полотенец', блюдце: 'блюдец', кольцо: 'колец', яйцо: 'яиц', окно: 'окон', письмо: 'писем', число: 'чисел', село: 'сёл', весло: 'вёсел', ребро: 'рёбер', зерно: 'зёрен', стекло: 'стёкол', дно: 'днищ' };
 
+const RU_FEM_ANIMADOS = new Set([
+  'жена', 'женщина', 'дева', 'девица', 'девушка', 'сестра', 'рабыня', 'раба', 'вдова', 'блудница', 'служанка',
+  'царица', 'госпожа', 'пророчица', 'невеста', 'невестка', 'свекровь', 'тёща', 'бабушка', 'мама', 'тётя',
+  'овца', 'птица', 'рыба', 'змея', 'собака', 'свинья', 'корова', 'лошадь', 'ослица', 'голубица', 'горлица',
+  'саранча', 'пчела', 'муха', 'лисица', 'львица', 'телица', 'юница', 'кобылица', 'верблюдица', 'сирота',
+  'судья', 'слуга', 'старейшина', 'юноша', 'мужчина', 'пророк', 'левит',
+]);
+
 function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gender: string } {
   const low = word.toLowerCase();
   const tables: MorphTable[] = [];
@@ -301,7 +309,9 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gend
           [CASES[0], word, pl(st)],
           [CASES[1], st + (hard ? yi(st) : 'и'), genPl],
           [CASES[2], st + 'е', st + (hard ? 'ам' : 'ям')],
-          [CASES[3], st + (hard ? 'у' : 'ю'), `${pl(st)} / ${genPl}`],
+          // ERR-667: no plural, acusativo = nominativo (inanimado: земли) ou
+          // genitivo (animado: жён, рабынь); só os animados levam as duas.
+          [CASES[3], st + (hard ? 'у' : 'ю'), RU_FEM_ANIMADOS.has(low) || RU_ANIMADOS.has(low) ? genPl : pl(st)],
           [CASES[4], `${st}${hard ? 'ой' : 'ей'} / ${st}${hard ? 'ою' : 'ею'}`, st + (hard ? 'ами' : 'ями')],
           [CASES[5], st + (low.endsWith('ия') ? 'и' : 'е'), st + (hard ? 'ах' : 'ях')],
         ],

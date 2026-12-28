@@ -83,7 +83,7 @@ describe('jpn · 愛する — paradigma do composto, não do auxiliar', () => {
 
   it('mantém o paradigma nu para する sozinho', () => {
     const suru = analyzeJapaneseWord('する')!;
-    expect(suru.tables[0].head).toEqual(['categoria', 'forma']);
+    expect(suru.tables[0].head).toEqual(['categoria', 'forma', 'leitura', 'significado']); // ERR-641
     expect(suru.tables[0].rows.map((r) => r[1])).toContain('できる');
   });
 });

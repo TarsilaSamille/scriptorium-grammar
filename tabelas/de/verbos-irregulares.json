@@ -86,7 +86,10 @@
       {
         "caption": "Pretérito (Präteritum) — werden",
         "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
-        "rows": [["forma", "wurde", "wurdest", "wurde", "wurden", "wurdet", "wurden"]],
+        "rows": [
+          ["forma", "wurde", "wurdest", "wurde", "wurden", "wurdet", "wurden"],
+          ["arcaico (Lutero)", "ward", "wardst", "ward", "—", "—", "—"]
+        ],
         "section": "Indicativo"
       },
       {

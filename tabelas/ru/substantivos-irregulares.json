@@ -50,7 +50,7 @@
   "любовь": {
     "sg": ["любовь", "любви", "любви", "любовь", "любовью", "любви"],
     "pl": ["любви", "любвей", "любвям", "любви", "любвями", "любвях"],
-    "note": "Feminino em -овь com vogal móvel: o -о- cai nos outros casos (любви, любовью). O plural quase não se usa.",
+    "note": "Feminino em -овь com vogal móvel: o -о- cai nos casos oblíquos (любви), mas fica no instrumental (любовью). O plural quase não se usa.",
     "gloss": "amor"
   },
   "церковь": {

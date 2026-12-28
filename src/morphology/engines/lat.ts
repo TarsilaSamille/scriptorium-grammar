@@ -1281,7 +1281,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
           `3ª declinação — ${_laLow} (tema ${s}-)`,
           ['caso', 'singular', 'plural'],
           rows,
-          `Substantivo da 3ª declinação (${info.neuter ? 'neutro' : 'masc./fem.'}): genitivo ${s}is.`,
+          `Substantivo da 3ª declinação (${info.neuter ? 'neutro' : /(tas|tudo|tio|sio|xio)$/.test(_laLow) ? 'fem.' : 'masc./fem.'}): genitivo ${s}is.`,
           SEC_NOUN,
         ),
       ],

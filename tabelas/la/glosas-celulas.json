@@ -19,5 +19,52 @@
   "regere": {
     "Presente": { "regis": { "pt": "governas; reges", "en": "you rule" } },
     "Futuro": { "reges": { "pt": "governarás; regerás", "en": "you will rule" } }
+  },
+  "esse": {
+    "Presente": {
+      "sum": { "pt": "sou; estou", "en": "I am" },
+      "es": { "pt": "és; estás", "en": "you are" },
+      "est": { "pt": "é; está", "en": "he/she/it is" },
+      "sumus": { "pt": "somos; estamos", "en": "we are" },
+      "estis": { "pt": "sois; estais", "en": "you (pl.) are" },
+      "sunt": { "pt": "são; estão", "en": "they are" }
+    }
+  },
+  "loqui": {
+    "Presente": {
+      "loquor": { "pt": "falo", "en": "I speak" },
+      "loqueris": { "pt": "falas", "en": "you speak" },
+      "loquitur": { "pt": "fala", "en": "he/she speaks" },
+      "loquimur": { "pt": "falamos", "en": "we speak" },
+      "loquimini": { "pt": "falais", "en": "you (pl.) speak" },
+      "loquuntur": { "pt": "falam", "en": "they speak" }
+    }
+  },
+  "loquor": {
+    "Presente": {
+      "loquor": { "pt": "falo", "en": "I speak" },
+      "loqueris": { "pt": "falas", "en": "you speak" },
+      "loquitur": { "pt": "fala", "en": "he/she speaks" },
+      "loquimur": { "pt": "falamos", "en": "we speak" },
+      "loquimini": { "pt": "falais", "en": "you (pl.) speak" },
+      "loquuntur": { "pt": "falam", "en": "they speak" }
+    }
+  },
+  "gratia": {
+    "*": {
+      "gratia": { "pt": "graça", "en": "grace" },
+      "gratiae": { "pt": "da graça; à graça; graças", "en": "of grace; to grace; graces" },
+      "gratiam": { "pt": "a graça (obj.)", "en": "grace (obj.)" },
+      "gratiā": { "pt": "pela graça", "en": "by grace" },
+      "gratiarum": { "pt": "das graças", "en": "of graces" },
+      "gratiis": { "pt": "às graças; pelas graças", "en": "to / by graces" },
+      "gratias": { "pt": "graças (obj.)", "en": "thanks; graces (obj.)" }
+    }
+  },
+  "bonus": {
+    "*": {
+      "bonae": { "pt": "da boa; à boa; boas", "en": "of / to the good (f.); good (f. pl.)" },
+      "bonā": { "pt": "pela boa; com a boa", "en": "by / with the good (f.)" }
+    }
   }
 }

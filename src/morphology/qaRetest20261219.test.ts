@@ -21,7 +21,8 @@ const table = (lang: string, lemma: string, caption: string) =>
 describe('reteste QA 19/12/2026 — grego', () => {
   it('ERR-140: ἔρχομαι (depoente) sem imperativo/infinitivo/particípio ativos', () => {
     const imp = table('grc', 'ἔρχομαι', 'Imperativo');
-    expect(imp?.rows.map((r) => r[0])).toEqual(['pres. m/p']);
+    // ERR-651: o aoristo ἦλθον é ativo (ἐλθέ, ἐλθέτω…); o presente segue só m/p.
+    expect(imp?.rows.map((r) => r[0])).toEqual(['pres. m/p', 'aor. ativo']);
     const part = table('grc', 'ἔρχομαι', 'Particípios e infinitivos');
     expect(part?.rows[0]).toEqual(['presente', 'ἔρχεσθαι', 'ἐρχόμενος']);
   });

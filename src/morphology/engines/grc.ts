@@ -1508,7 +1508,7 @@ function adjectiveTables(lemma: string): { tables: MorphTable[]; stem: string } 
         head: ['', 'masc sg', 'fem sg', 'neutro sg', 'masc pl', 'fem pl', 'neutro pl'],
         rows: [
           ['nominativo', nomSg, femSg[0], A(`${b}ον`), A(`${b}οι`), A(`${b}αι`), A(`${b}α`)],
-          ['genitivo', A(`${b}ου`, true), femSg[1], A(`${b}ου`, true), A(`${b}ων`, true), `${bareCleanStem}ῶν`, A(`${b}ων`, true)],
+          ['genitivo', A(`${b}ου`, true), femSg[1], A(`${b}ου`, true), A(`${b}ων`, true), A(`${b}ων`, true), A(`${b}ων`, true)], // ERR-651: no adjetivo 2-1-2 o gen. fem. pl. acompanha o masculino (ἁγίων, não ἁγιῶν)
           ['dativo', A(`${b}ῳ`, true), femSg[2], A(`${b}ῳ`, true), A(`${b}οις`, true), A(`${b}αις`, true), A(`${b}οις`, true)],
           ['acusativo', A(`${b}ον`), femSg[3], A(`${b}ον`), A(`${b}ους`), A(`${b}ας`, false, true), A(`${b}α`)],
           ['vocativo', A(`${b}ε`), femSg[4], A(`${b}ον`), A(`${b}οι`), A(`${b}αι`), A(`${b}α`)],

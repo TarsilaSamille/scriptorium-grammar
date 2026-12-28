@@ -1910,7 +1910,15 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
     for (const cand of [stem, `${stem}ה`]) {
       if (lookupNoun(cand)) {
         const a = nounResult(cand, input);
-        a.notes.unshift(`“${input}” = ${cand} + sufixo pronominal 1ª sg (“meu”).`);
+        // -ֵי (tsere + yod) é o plural construto (בְּנֵי “filhos de”), não “meu”
+        // (בְּנִי, com hireq).
+        const nfd = input.normalize('NFD').replace(/[\u0591-\u05AF]/g, '');
+        const construto = /\u05B5\u05D9$/.test(nfd) || /\u05B5[\u05BC]?\u05D9$/.test(nfd);
+        a.notes.unshift(
+          construto
+            ? `“${input}” = plural construto de ${a.lemma} (“os … de”).`
+            : `“${input}” = ${cand} + sufixo pronominal 1ª sg (“meu”).`,
+        );
         return withChain(a);
       }
     }

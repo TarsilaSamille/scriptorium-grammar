@@ -121,6 +121,8 @@ export function expandGreekParticipleCell(citationForm: string): string[] {
   return [...new Set(out)];
 }
 
+const DE_SEPARAVEL_FINAL = /\s(auf|aus|an|ab|ein|mit|nach|vor|zu|zurück|weg|her|hin|fort|dar|nieder|um|los|heim|empor|herab|heraus|hinab|hinaus|hinauf|herauf|herein|hinein|davon|vorüber|wieder)$/i;
+
 export function generateFormsFromTables(
   tables: FlatTable[],
   lemma: string,
@@ -171,7 +173,10 @@ export function generateFormsFromTables(
 
   // ERR-287 (reteste 24/12): no russo o nome próprio declina (Бога, Богу,
   // Иисуса): a tabela de casos também conta, senão só o nominativo tinha número.
-  const properDeclines = tab === 'ru' && tables.some((t) => t.rows.length > 1);
+  // ERR-674: no alemão, latim e grego o mesmo vale (Gott → Gottes, Götter).
+  const properDeclines =
+    ['ru', 'de', 'la', 'grc'].includes(tab) &&
+    tables.some((t) => t.rows.length > 1 && !/^Nome próprio/i.test(t.caption ?? ''));
   if (opts?.isProper && !properDeclines) {
     if (shouldEmitBareProperVariant(tab) && cleanLemma) {
       const bare = normWithoutMarksNoArabic(cleanLemma);
@@ -195,7 +200,7 @@ export function generateFormsFromTables(
         }
         // Alternativas em uma mesma célula (des Anfangs/es) não são uma forma
         // só: separar evita contar 3982 ocorrências da raiz inteira.
-        const parts = raw.split(/[,/]/).flatMap((part) => {
+        const parts = raw.split(/[,/／]/).flatMap((part) => {
           const optionalSuffix = part.match(/\(([^()]*)\)$/);
           if (optionalSuffix && optionalSuffix[1] && !/\s/.test(optionalSuffix[1])) {
             const base = part.slice(0, optionalSuffix.index);
@@ -205,7 +210,14 @@ export function generateFormsFromTables(
         });
         for (const p of parts) {
           let tok = p.trim();
-          if (!closed && parts.length > 1 && tok.length < 3) continue;
+          if (!closed && parts.length > 1 && tok.length < (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(tok) ? 2 : 3)) continue;
+          // ERR-674: no alemão, tempo composto ("bin … gewesen") e verbo
+          // separável ("stehe auf") contam pela frase inteira (todas as
+          // palavras no mesmo versículo), não só pela última palavra.
+          if (!closed && tab === 'de' && /\s/.test(tok) && (/…/.test(tok) || DE_SEPARAVEL_FINAL.test(tok))) {
+            addForm(tok);
+            continue;
+          }
           if (!closed && /\s/.test(tok)) {
             const words = tok
               .split(/\s+/)

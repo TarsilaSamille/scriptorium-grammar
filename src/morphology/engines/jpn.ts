@@ -264,7 +264,8 @@ const suruOutras = (display: string): MorphTable => {
     ['negativo polido', `${p}しません`],
     ['passado negativo', `${p}しなかった`],
     ['negativo literário', `${p}せず`],
-    ['imperativo', `${p}しろ / ${p}せよ${p ? '' : ' (shiro / seyo)'}`],
+    // ERR-641: o romaji não entra na célula da forma (a busca casava ∅).
+    ['imperativo', `${p}しろ / ${p}せよ`],
     ['volitivo', `${p}しよう`],
     ['condicional -ば', `${p}すれば`],
     ['condicional -たら', `${p}したら`],
@@ -286,14 +287,15 @@ const SURU_TABLES = (display: string): MorphTable[] => {
     return [
       table(
         display === 'する' ? 'する' : `する — ${display}`,
-        ['categoria', 'forma'],
+        // ERR-641: leitura e significado em colunas, como nos outros verbos.
+        ['categoria', 'forma', 'leitura', 'significado'],
         [
-          ['presente', 'する'],
-          ['passado', 'した'],
-          ['te-form', 'して'],
-          ['negativo', 'しない'],
-          ['polido', 'します'],
-          ['potencial', 'できる'],
+          ['presente', 'する', 'suru', 'fazer'],
+          ['passado', 'した', 'shita', 'fez'],
+          ['te-form', 'して', 'shite', 'fazendo (forma -te)'],
+          ['negativo', 'しない', 'shinai', 'não fazer'],
+          ['polido', 'します', 'shimasu', 'fazer (polido)'],
+          ['potencial', 'できる', 'dekiru', 'poder fazer'],
         ],
         'する faz compostos (創造する “criar”): a conjugação é sempre do する final.',
         SEC_VERB,
