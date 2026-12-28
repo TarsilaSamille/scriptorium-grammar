@@ -6,18 +6,72 @@ import { stripProclitics as stripHebProcliticsImpl } from './engines/heb-noun';
 
 const HEBREW_PREFIXES = HEBREW_PREFIXES_JSON as unknown as string[];
 
+const HEBREW_PREFIX_CHARS = 'והבכלמש';
+const HEBREW_SHORT_OK_PREFIXES = new Set(['הַ', 'וְ', 'וַ', 'וּ', 'הָ']);
+const HEBREW_VOGAL_PREFIXO: Record<string, RegExp> = {
+  ב: /^[\u05BC]?[\u05B0\u05B4\u05B7\u05B8]/u,
+  כ: /^[\u05BC]?[\u05B0\u05B4\u05B7\u05B8]/u,
+  ל: /^[\u05B0\u05B4\u05B7\u05B8\u05B5\u05B2]/u,
+  מ: /^[\u05B4\u05B5]/u,
+  ש: /^[\u05C1]?[\u05B6\u05B7]/u,
+  ה: /^[\u05B7\u05B8\u05B6\u05B2]/u,
+  ו: /^[\u05B0\u05BC\u05B7\u05B8\u05B4]/u,
+};
+
+function countHebrewConsonants(s: string): number {
+  return Array.from(s).filter((ch) => /[א-ת]/.test(ch)).length;
+}
+
+function leadingHebrewMarks(s: string): string {
+  return (
+    s
+      .normalize('NFD')
+      .slice(1)
+      .match(/^[\u0591-\u05C7]*/u)?.[0]
+      ?.replace(/[\u0591-\u05AF\u05BD]/gu, '') ?? ''
+  );
+}
+
 export function hebrewRootCandidates(word: string): string[] {
   const out: string[] = [word];
-  const stripped = stripHebProcliticsImpl(word).base;
-  if (stripped && stripped !== word) out.push(stripped);
-  for (const p of HEBREW_PREFIXES) {
-    if (word.startsWith(p) && word.length > p.length + 1) {
-      const rest = word.slice(p.length).replace(/^[\u0591-\u05C7]+/, '');
-      if (rest.length >= 2) out.push(rest);
-    }
+  const { base: stripped, clitics } = stripHebProcliticsImpl(word);
+  if (
+    stripped &&
+    stripped !== word &&
+    countHebrewConsonants(stripped) >= 2 &&
+    clitics.every((c) => HEBREW_PREFIX_CHARS.includes(c))
+  ) {
+    out.push(stripped);
   }
   const cons = Array.from(word).filter((ch) => /[א-ת]/.test(ch));
-  for (let i = 1; i <= 2 && cons.length - i >= 2; i++) {
+  const wn = word.normalize('NFC');
+  const semNiqqud = !/[\u05B0-\u05BC\u05C1\u05C2]/u.test(wn);
+  const firstMarks = leadingHebrewMarks(wn);
+  for (const p of [...HEBREW_PREFIXES, 'וּ', 'הָ']) {
+    if (!wn.startsWith(p) || wn.length <= p.length + 1) continue;
+    if (
+      p.length === 1 &&
+      !semNiqqud &&
+      HEBREW_VOGAL_PREFIXO[p] &&
+      !HEBREW_VOGAL_PREFIXO[p].test(firstMarks)
+    ) {
+      continue;
+    }
+    const rest = wn.slice(p.length).replace(/^[\u0591-\u05C7]+/, '');
+    const curto = HEBREW_SHORT_OK_PREFIXES.has(p) || (semNiqqud && (p === 'ו' || p === 'ה'));
+    const restCons = countHebrewConsonants(rest);
+    if (restCons >= 3 || (curto && restCons >= 2)) out.push(rest);
+  }
+  for (let i = 1; i <= 2 && cons.length - i >= 3; i++) {
+    if (!cons.slice(0, i).every((c) => HEBREW_PREFIX_CHARS.includes(c))) break;
+    if (
+      i === 1 &&
+      !semNiqqud &&
+      HEBREW_VOGAL_PREFIXO[cons[0]] &&
+      !HEBREW_VOGAL_PREFIXO[cons[0]].test(firstMarks)
+    ) {
+      break;
+    }
     out.push(cons.slice(i).join(''));
   }
   return [...new Set(out)];
