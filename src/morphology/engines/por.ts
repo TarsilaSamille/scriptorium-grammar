@@ -17,6 +17,8 @@ import FULL_JSON from '../../../tabelas/pt/verbos-irregulares.json';
 import STEM_JSON from '../../../tabelas/pt/verbos-radicais.json';
 import PT_SURFACE_LEMMA_JSON from '../../../tabelas/pt/formas-lemas.json';
 import PT_ADJ_SURFACE_JSON from '../../../tabelas/pt/adjetivos-flexionados.json';
+import PT_ADJ_IRREG_JSON from '../../../tabelas/pt/adjetivos-irregulares.json';
+import PT_CLOSED_JSON from '../../../tabelas/pt/classes-fechadas.json';
 import PT_NOUN_PL_JSON from '../../../tabelas/pt/plurais.json';
 import PT_PL_TANTUM_JSON from '../../../tabelas/pt/so-plural.json';
 import PT_SG_S_JSON from '../../../tabelas/pt/singulares-em-s.json';
@@ -571,6 +573,19 @@ const PT_SURFACE_LEMMA: Record<string, string> = semProto(PT_SURFACE_LEMMA_JSON)
 // Plurais de adjetivo em -e terminados em -es (verdejantes → verdejante).
 // Sem isto o motor inventava o substantivo *verdejantes → *verdejantess.
 const PT_ADJ_SURFACE: Record<string, string> = semProto(PT_ADJ_SURFACE_JSON) as unknown as Record<string, string>;
+type PtIrregAdjEntry = { masc: string; fem: string; mpl: string; fpl: string; formas: string[]; nota?: string };
+const PT_ADJ_IRREG = semProto(PT_ADJ_IRREG_JSON) as unknown as Record<string, PtIrregAdjEntry>;
+const PT_ADJ_IRREG_BY_FORM: Map<string, { lemma: string; entry: PtIrregAdjEntry }> = (() => {
+  const m = new Map<string, { lemma: string; entry: PtIrregAdjEntry }>();
+  for (const [lemma, entry] of Object.entries(PT_ADJ_IRREG)) {
+    m.set(lemma.toLowerCase(), { lemma, entry });
+    for (const f of entry.formas) m.set(f.toLowerCase(), { lemma, entry });
+  }
+  return m;
+})();
+const PT_OBLIQUOS_TABLE: MorphTable | undefined = (
+  PT_CLOSED_JSON as { pronoun?: MorphTable[] }
+).pronoun?.find((t) => /oblíquos átonos/i.test(t.caption ?? ''));
 
 // ERR-130/138/GRAM-76: plurais nominais irregulares ou com acento.
 const PT_NOUN_PL: Record<string, string> = semProto(PT_NOUN_PL_JSON) as unknown as Record<string, string>;
@@ -813,6 +828,38 @@ export function analyzePortugueseWord(
       kind: 'adverb',
     });
   }
+  if (/^(me|te|se|lhe|lhes|nos|vos)$/.test(word) && PT_OBLIQUOS_TABLE) {
+    return {
+      lemma: word,
+      kind: 'pronoun',
+      stem: word,
+      conj: '—',
+      tables: [PT_OBLIQUOS_TABLE],
+      notes: ['Pronome oblíquo átono (complemento verbal: próclise, ênclise ou mesóclise).'],
+    };
+  }
+  const irregAdj = PT_ADJ_IRREG_BY_FORM.get(word);
+  if (irregAdj) {
+    const { lemma, entry } = irregAdj;
+    return {
+      lemma,
+      kind: 'adjective',
+      stem: lemma,
+      conj: '—',
+      tables: [
+        adjectiveGenderTable({
+          word,
+          masc: entry.masc,
+          fem: entry.fem,
+          mpl: entry.mpl,
+          fpl: entry.fpl,
+          note: entry.nota ?? 'Grau: mais/menos + adjetivo; superlativo o/a mais…',
+          section: SEC_ADJ,
+        }),
+      ],
+      notes: entry.nota ? [entry.nota] : [`Adjetivo irregular — ${lemma}.`],
+    };
+  }
   if (
     /^(o|a|os|as|um|uma|uns|umas|eu|tu|ele|ela|eles|elas|nós|vós|me|te|se|lhe|lhes|nos|vos|este|esta|estes|estas|esse|essa|esses|essas|aquele|aquela|aqueles|aquelas|meu|teu|seu|nosso|vosso|quem|muito|mais|menos|bem|mal|sim|não|também|e|ou|mas|porque|se|que|de|em|com|por|para|sem|sobre|sob|entre|até|desde|contra|perante|após|pelo|pela|pelos|pelas|mim|comigo|ti|contigo|conosco|convosco|consigo|sempre|nunca|agora|hoje|ontem|aqui|ali|onde|quando|como)$/.test(
       word,
@@ -882,7 +929,12 @@ export function decliticizePt(form: string): string[] {
   const parts = low.split('-').filter(Boolean);
   const head = parts[0];
   const out: string[] = [];
-  // Imperativo 2ª pl / finito com enclítico (fortalecei-vos → fortalecer, louvai-o → louvar, servi-lo → servir)
+  // Imperativo 2ª pl / finito com enclítico (fortalecei-vos → fortalecer, louvai-o → louvar, servi-lo → servir, inclinam-se → inclinar)
+  if (/aram$/.test(head) && head.length >= 6) out.push(`${head.slice(0, -4)}ar`);
+  if (/eram$/.test(head) && head.length >= 6) out.push(`${head.slice(0, -4)}er`);
+  if (/iram$/.test(head) && head.length >= 6) out.push(`${head.slice(0, -4)}ir`);
+  if (/am$/.test(head) && head.length >= 4) out.push(`${head.slice(0, -2)}ar`);
+  if (/em$/.test(head) && head.length >= 4) out.push(`${head.slice(0, -2)}er`, `${head.slice(0, -2)}ir`);
   if (/ai$/.test(head) && head.length >= 4) out.push(`${head.slice(0, -2)}ar`);
   if (/ei$/.test(head) && head.length >= 4) out.push(`${head.slice(0, -2)}er`);
   if (/i$/.test(head) && !/[aeo]i$/.test(head) && head.length >= 3) out.push(`${head.slice(0, -1)}ir`);

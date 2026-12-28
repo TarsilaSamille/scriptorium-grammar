@@ -469,6 +469,19 @@ function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }
           'Nome próprio romanizado: sem gênero, número ou caso.',
           'Nome próprio',
         ),
+        table(
+          `Partículas — ${word}`,
+          ['função', 'forma'],
+          [
+            ['sujeito (이/가)', `${word}이`],
+            ['tópico (은/는)', `${word}은`],
+            ['objeto (을/를)', `${word}을`],
+            ['dativo honorífico (께)', `${word}께`],
+            ['posse (의)', `${word}의`],
+          ],
+          'Em coreano, nomes próprios não flexionam: as funções sintáticas vêm das partículas pospostas.',
+          'Partículas',
+        ),
       ],
       notes: ['O coreano não flexiona — o que muda é a partícula que vem depois.'],
     };

@@ -8743,6 +8743,24 @@
       "mapa": "texto"
     }
   },
+  "pt/adjetivos-irregulares": {
+    "descricao": "Adjetivos irregulares e uniformes com flexão de gênero/número (melhor/melhores, bom/boa/bons/boas)",
+    "origem": "engines/por.ts:PT_ADJ_IRREG",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "masc": "texto",
+          "fem": "texto",
+          "mpl": "texto",
+          "fpl": "texto",
+          "formas": {
+            "lista": "texto"
+          },
+          "nota?": "texto"
+        }
+      }
+    }
+  },
   "pt/antes-de-adjetivo": {
     "descricao": "Palavras que anunciam um adjetivo",
     "origem": "contextDisambiguate.ts:ADJ_TRIGGERS",

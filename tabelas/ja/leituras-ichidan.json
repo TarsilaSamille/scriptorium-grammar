@@ -19,5 +19,6 @@
   "射る": { "romaji": "iru", "gloss": "atirar (flecha)" },
   "煮る": { "romaji": "niru", "gloss": "cozinhar" },
   "鋳る": { "romaji": "iru", "gloss": "fundir (metal)" },
-  "話せる": { "romaji": "hanaseru", "gloss": "poder falar" }
+  "話せる": { "romaji": "hanaseru", "gloss": "poder falar" },
+  "言える": { "romaji": "ieru", "gloss": "poder dizer" }
 }

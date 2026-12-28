@@ -349,7 +349,7 @@ function kjvPronounTables(): MorphTable[] {
         ['2ª pl', 'you', 'you', 'your / yours', 'ye'],
         ['3ª pl', 'they', 'them', 'their / theirs', ''],
       ],
-      'Na KJV, thou é sujeito, thee objeto, thy possesivo antes do nome, thine predicativo; ye é o sujeito do plural.',
+      'Na KJV, thou é sujeito, thee objeto, thy possessivo antes de consoante, thine antes de vogal/h ou predicativo; ye é o sujeito do plural.',
       'Pronome',
     ),
   ];

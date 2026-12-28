@@ -40,6 +40,19 @@
         ["Possessivo (3ª)", "seu, sua", "seus, suas"],
         ["Demonstrativo", "este, esta, esse, essa, aquele, aquela", "estes, estas, esses, essas, aqueles, aquelas"]
       ]
+    },
+    {
+      "caption": "Pronomes oblíquos átonos",
+      "head": ["Pessoa", "Objeto direto", "Objeto indireto"],
+      "rows": [
+        ["1ª sg.", "me", "me"],
+        ["2ª sg.", "te", "te"],
+        ["3ª sg.", "o, a, se", "lhe, se"],
+        ["1ª pl.", "nos", "nos"],
+        ["2ª pl.", "vos", "vos"],
+        ["3ª pl.", "os, as, se", "lhes, se"]
+      ],
+      "note": "Pronomes átonos ligam-se ao verbo (próclise, ênclise ou mesóclise): «disse-lhes», «dar-vos-ei»."
     }
   ],
   "preposition": [

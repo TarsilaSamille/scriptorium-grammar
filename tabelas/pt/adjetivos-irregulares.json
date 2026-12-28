@@ -1,0 +1,50 @@
+{
+  "melhor": {
+    "masc": "melhor",
+    "fem": "melhor",
+    "mpl": "melhores",
+    "fpl": "melhores",
+    "formas": ["melhor", "melhores"],
+    "nota": "Adjetivo uniforme e comparativo irregular de «bom» (melhor / melhores)."
+  },
+  "pior": {
+    "masc": "pior",
+    "fem": "pior",
+    "mpl": "piores",
+    "fpl": "piores",
+    "formas": ["pior", "piores"],
+    "nota": "Adjetivo uniforme e comparativo irregular de «mau» (pior / piores)."
+  },
+  "maior": {
+    "masc": "maior",
+    "fem": "maior",
+    "mpl": "maiores",
+    "fpl": "maiores",
+    "formas": ["maior", "maiores"],
+    "nota": "Adjetivo uniforme e comparativo irregular de «grande» (maior / maiores)."
+  },
+  "menor": {
+    "masc": "menor",
+    "fem": "menor",
+    "mpl": "menores",
+    "fpl": "menores",
+    "formas": ["menor", "menores"],
+    "nota": "Adjetivo uniforme e comparativo irregular de «pequeno» (menor / menores)."
+  },
+  "bom": {
+    "masc": "bom",
+    "fem": "boa",
+    "mpl": "bons",
+    "fpl": "boas",
+    "formas": ["bom", "boa", "bons", "boas"],
+    "nota": "Adjetivo irregular: comparativo «melhor», superlativo «ótimo»."
+  },
+  "mau": {
+    "masc": "mau",
+    "fem": "má",
+    "mpl": "maus",
+    "fpl": "más",
+    "formas": ["mau", "má", "maus", "más"],
+    "nota": "Adjetivo irregular: comparativo «pior», superlativo «péssimo»."
+  }
+}
