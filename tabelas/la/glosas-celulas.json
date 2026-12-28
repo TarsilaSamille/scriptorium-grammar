@@ -11,5 +11,13 @@
       "regibus": { "pt": "aos reis; pelos reis", "en": "to / by the kings" }
     }
   },
-  "*": { "*": { "regere": { "pt": "reger; governar; guiar" } } }
+  "*": { "*": { "regere": { "pt": "reger; governar; guiar" } } },
+  "rego": {
+    "Presente": { "regis": { "pt": "governas; reges", "en": "you rule" } },
+    "Futuro": { "reges": { "pt": "governarás; regerás", "en": "you will rule" } }
+  },
+  "regere": {
+    "Presente": { "regis": { "pt": "governas; reges", "en": "you rule" } },
+    "Futuro": { "reges": { "pt": "governarás; regerás", "en": "you will rule" } }
+  }
 }

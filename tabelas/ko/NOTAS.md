@@ -49,3 +49,7 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 ## glosas
 
 - `가다`: O cabeçalho de '가다' exibia '...' antes de 'REGE 에 / 으로 (ir para)' por ausência de glosa curta.
+
+## lemas-dicionario
+
+- `사랑하`: ERR-602: mapear raiz 사랑하 para forma de citação 사랑하다 (adverbios, irregulares-raizes/reu e desinencias-krv já presentes em main)

@@ -19,5 +19,6 @@
   "a": { "lemma": "ab", "kind": "preposition", "gloss": "de; de perto de" },
   "quis": { "lemma": "quis", "kind": "pronoun", "gloss": "quem? qual?" },
   "vere": { "lemma": "vere", "kind": "adverb", "gloss": "verdadeiramente" },
-  "mecum": { "lemma": "ego", "kind": "pronoun", "gloss": "eu" }
+  "mecum": { "lemma": "ego", "kind": "pronoun", "gloss": "eu" },
+  "reges": { "lemma": "rex", "kind": "noun", "gloss": "reis" }
 }
