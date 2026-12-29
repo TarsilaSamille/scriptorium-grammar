@@ -46,5 +46,13 @@
     "fpl": "molles",
     "formas": ["mou", "mol", "mous", "molle", "molles"],
     "nota": "Adjetivo irregular: «mol» antes de vogal ou h mudo."
+  },
+  "meilleur": {
+    "masc": "meilleur",
+    "fem": "meilleure",
+    "mpl": "meilleurs",
+    "fpl": "meilleures",
+    "formas": ["meilleur", "meilleure", "meilleurs", "meilleures"],
+    "nota": "Comparativo irregular de «bon» (melhor / melhores)."
   }
 }

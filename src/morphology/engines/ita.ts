@@ -630,6 +630,30 @@ export function analyzeItalianWord(input: string): ItalianAnalysis | null {
       ],
     };
   }
+  if (word === 'gli') {
+    return {
+      lemma: 'gli',
+      kind: 'pronoun',
+      stem: 'gli',
+      conj: '—',
+      tables: [
+        table(
+          'Artigo e pronome clítico — gli',
+          ['função', 'forma / uso', 'tradução'],
+          [
+            ['artigo masc. pl.', 'antes de vogal, s+consoante, z, gn, ps, y', 'os'],
+            ['pronome clítico dativo', 'objeto indireto 3ª sg. masc. (antes de verbo)', 'lhe; a ele'],
+          ],
+          '«gli» é o artigo definido masculino plural antes de vogal, s impuro, z, gn, ps ou y (gli uomini, gli occhi) e também o pronome clítico dativo de 3ª pessoa singular masculina («gli disse» = disse-lhe).',
+          'Pronome / Artigo',
+        ),
+      ],
+      notes: [
+        'Artigo masc. pl. antes de vogal, s+consoante, z, gn, ps, y («os»).',
+        'Pronome clítico dativo 3ª sg. masc. («lhe; a ele»): gli disse = disse-lhe.',
+      ],
+    };
+  }
   if (
     /^(il|lo|la|i|gli|le|un|uno|una|io|tu|lui|lei|esso|essa|noi|voi|loro|essi|esse|questo|quello|mio|tuo|suo|nostro|vostro|molto|tutto|ogni|alcuni|più|meno|bene|male|sì|si|no|e|o|ma|perché|se|che|chi|dove|quando|come|di|a|da|in|con|su|per|tra|fra|senza|non|mai|sempre|oggi|ieri|qui|qua|lì|là|davanti|indietro|sopra|sotto|dentro|fuori|subito|insieme)$/.test(
       word,

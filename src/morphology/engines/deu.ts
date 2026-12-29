@@ -753,11 +753,12 @@ export function analyzeGermanWord(
       prefix: '',
     });
   }
-  // ERR-635: besser/beste/besten/mehr/höchste → o adjetivo base (gut, viel, hoch).
-  if (!/^[A-ZÄÖÜ]/.test(clean) && DE_GRAU_OF[lemma] && opts?.posHint !== 'verb' && opts?.posHint !== 'noun') {
-    const base = DE_GRAU_OF[lemma];
+  // ERR-635/743: besser/beste/besten/mehr/höchste/am größten → o adjetivo base (gut, viel, hoch, groß).
+  const grauKey = lemma.replace(/^am\s+/, '');
+  if (!/^[A-ZÄÖÜ]/.test(clean) && DE_GRAU_OF[grauKey] && opts?.posHint !== 'verb' && opts?.posHint !== 'noun') {
+    const base = DE_GRAU_OF[grauKey];
     const g = DE_GRAUS[base];
-    const grau = lemma.startsWith(g.comp) ? 'Comparativo' : 'Superlativo';
+    const grau = grauKey.startsWith(g.comp) ? 'Comparativo' : 'Superlativo';
     const glossBase = DE_GLOSS[base];
     return {
       lemma: base,
@@ -851,6 +852,15 @@ export function analyzeGermanWord(
         },
       ],
       notes: ['Pronome demonstrativo de identidade — declinação própria.'],
+    };
+  }
+  // ERR-743: futuro composto "werde können" → analisa o verbo principal ("können")
+  const futModal = lemma.match(/^(?:werde|wirst|wird|werden|werdet)\s+(.+)$/);
+  if (futModal && (MODALS[futModal[1]] || IRREGULARS[futModal[1]])) {
+    const main = analyzeGermanWord(futModal[1], opts);
+    return {
+      ...main,
+      notes: [`Futuro I (werden + infinitivo): ${clean} → ${main.lemma}.`, ...main.notes],
     };
   }
   const stripZu = lemma.startsWith('zu ') ? lemma.slice(3) : lemma;
