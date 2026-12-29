@@ -33,7 +33,15 @@ import {
   isArabicNominalWithBareRoot,
   cleanCrossLangGloss,
 } from '../morphology/dictCandidates';
-import { correctedPos, isLikelyFalseProperVerb, tagToClass } from '../morphology/resolve';
+import {
+  appendUniqueNotes,
+  correctedPos,
+  isLikelyFalseProperVerb,
+  lookupHomographNotes,
+  lookupLemmaAlias,
+  prependUniqueNote,
+  tagToClass,
+} from '../morphology/resolve';
 import { buildGrammarViewModel } from '../grammar/viewModel';
 import {
   filterVerbHomographForms,
@@ -94,9 +102,14 @@ function resolveGrammar(inputJson: string): string {
   if (cached !== undefined) return cached;
   const input = JSON.parse(inputJson) as GrammarResolveInput;
   const tab: LangTab = toTab(input.lang);
+  // Alias declarativo de lema (tabelas/<lang>/aliases-lema.json):
+  // redireciona forma de superfície/expressão ao lema canônico com classe/nota opcionais.
+  const alias = lookupLemmaAlias(tab, input.query) ?? lookupLemmaAlias(tab, input.initialForm);
+  const effectiveQuery = alias?.lema ?? input.query;
+  const effectiveInitialForm = input.initialForm ?? (alias ? input.query : undefined);
   // O app manda a etiqueta crua do dicionário (DET, NOUN+AUX) ou a classe já pronta.
   if (input.initialWordClass && !WORD_CLASSES.some((c) => c.id === input.initialWordClass)) {
-    input.initialWordClass = tagToClass(tab, input.initialWordClass, input.initialForm || input.query);
+    input.initialWordClass = tagToClass(tab, input.initialWordClass, effectiveInitialForm || effectiveQuery);
   }
   const appLang = appLangCode(input.appLanguage);
   const adapter = loadMorphSync(tab);
@@ -105,17 +118,28 @@ function resolveGrammar(inputJson: string): string {
     posHint: (input.initialWordClass ?? input.manualWordClass ?? undefined) as
       | MorphAnalyzeOptions['posHint']
       | undefined,
-    surface: input.initialForm,
+    surface: effectiveInitialForm,
   };
   // O tagger erra em alguns lemas conhecidos (ex.: "Gozaos" marcado PROPN).
   // A correção vem antes da seleção da classe, como no antigo port Kotlin.
   const correction =
-    correctedPos(tab, input.query) ??
-    (input.initialForm ? correctedPos(tab, input.initialForm) : undefined);
+    correctedPos(tab, effectiveQuery) ??
+    (effectiveInitialForm ? correctedPos(tab, effectiveInitialForm) : undefined);
   let selectedPos = input.selectedPosTag ?? null;
   let initialProper = input.initialProper ?? false;
-  if (correction) {
-    const correctedClass = tagToClass(tab, correction, input.query);
+  let initialWordClass = (input.initialWordClass ?? null) as WordClassId | null;
+  if (alias?.pos) {
+    const aliasClass = WORD_CLASSES.some((c) => c.id === alias.pos)
+      ? (alias.pos as WordClassId)
+      : tagToClass(tab, alias.pos, effectiveQuery);
+    if (aliasClass) {
+      opts.posHint = aliasClass;
+      initialWordClass = aliasClass;
+      selectedPos = null;
+      initialProper = false;
+    }
+  } else if (correction) {
+    const correctedClass = tagToClass(tab, correction, effectiveQuery);
     if (correctedClass) {
       opts.posHint = correctedClass;
       selectedPos = null;
@@ -123,15 +147,15 @@ function resolveGrammar(inputJson: string): string {
     }
   }
 
-  const analysis = analyzeWithProperGate(adapter, input.query, opts, appLang);
+  const analysis = analyzeWithProperGate(adapter, effectiveQuery, opts, appLang);
   const vm = buildGrammarViewModel({
     tab,
-    lemma: input.query,
-    initialLemma: input.initialLemma,
-    initialForm: input.initialForm,
+    lemma: effectiveQuery,
+    initialLemma: alias ? alias.lema : input.initialLemma,
+    initialForm: effectiveInitialForm,
     dictLemma: input.dictLemma,
     analysis,
-    initialWordClass: (input.initialWordClass ?? null) as WordClassId | null,
+    initialWordClass,
     initialProper,
     initialPosCounts: input.posCounts,
     selectedPos,
@@ -148,7 +172,19 @@ function resolveGrammar(inputJson: string): string {
             : 'Nome próprio'),
     trText,
   });
-  const formsForOccurrences = generateFormsFromTables(vm.rawTables, input.query, tab, {
+  const homographNotes = lookupHomographNotes(
+    tab,
+    input.query,
+    input.initialForm,
+    effectiveQuery,
+    vm.displayLemma,
+    analysis?.lemma,
+  );
+  const mergedNotes = appendUniqueNotes(
+    prependUniqueNote(vm.notes, alias?.nota),
+    homographNotes,
+  );
+  const formsForOccurrences = generateFormsFromTables(vm.rawTables, effectiveQuery, tab, {
     isProper: vm.activeClass === 'proper',
     isClosed: vm.isClosed,
   });
@@ -161,9 +197,9 @@ function resolveGrammar(inputJson: string): string {
       ? {
           kindId: analysis?.kindId ?? vm.activeClass ?? '',
           kindLabel: vm.kindLabel || analysis?.kindLabel || '',
-          lemma: vm.displayLemma ?? analysis?.lemma ?? input.query,
+          lemma: vm.displayLemma ?? analysis?.lemma ?? effectiveQuery,
           tables: vm.rawTables,
-          notes: vm.notes,
+          notes: mergedNotes,
           extra: analysis?.extra ?? '',
           wikiUrl: analysis?.wikiUrl ?? '',
           gloss: analysis?.gloss ?? null,
@@ -173,6 +209,7 @@ function resolveGrammar(inputJson: string): string {
   const serialized = JSON.stringify({
     paradigm,
     ...vm,
+    notes: mergedNotes,
     isProper: vm.activeClass === 'proper',
     formsForOccurrences,
   });

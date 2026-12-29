@@ -13,6 +13,19 @@
       "mapa": "texto"
     }
   },
+  "ar/aliases-lema": {
+    "descricao": "Forma de superfície ou expressão -> lema canônico alvo (com classe e nota opcionais)",
+    "origem": "jsonOverrides.ts:ALIASES_LEMA",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lema": "texto",
+          "pos?": "texto",
+          "nota?": "texto"
+        }
+      }
+    }
+  },
   "ar/antes-de-verbo": {
     "descricao": "Palavras que anunciam um verbo",
     "origem": "contextDisambiguate.ts:VERB_TRIGGERS",
@@ -512,6 +525,15 @@
       }
     }
   },
+  "ar/notas-homografos": {
+    "descricao": "Lema ou forma -> notas de desambiguação de homógrafos anexadas sem duplicação",
+    "origem": "jsonOverrides.ts:NOTAS_HOMOGRAFOS",
+    "tipo": {
+      "mapa": {
+        "lista": "texto"
+      }
+    }
+  },
   "ar/palavras-fixas": {
     "descricao": "Palavras com análise escrita à mão (lema, classe, glosa)",
     "origem": "engines/ara.ts:AR_BILITERAL",
@@ -682,6 +704,19 @@
     "origem": "engines/deu.ts:DE_ADJ_COMMON",
     "tipo": {
       "conjunto": "texto"
+    }
+  },
+  "de/aliases-lema": {
+    "descricao": "Forma de superfície ou expressão -> lema canônico alvo (com classe e nota opcionais)",
+    "origem": "jsonOverrides.ts:ALIASES_LEMA",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lema": "texto",
+          "pos?": "texto",
+          "nota?": "texto"
+        }
+      }
     }
   },
   "de/antes-de-adjetivo": {
@@ -1218,6 +1253,15 @@
       }
     }
   },
+  "de/notas-homografos": {
+    "descricao": "Lema ou forma -> notas de desambiguação de homógrafos anexadas sem duplicação",
+    "origem": "jsonOverrides.ts:NOTAS_HOMOGRAFOS",
+    "tipo": {
+      "mapa": {
+        "lista": "texto"
+      }
+    }
+  },
   "de/plurais": {
     "descricao": "Plural -> singular",
     "origem": "engines/deu.ts:DE_SG_OF_PL",
@@ -1415,6 +1459,19 @@
     "origem": "engines/eng.ts:ADVERBS",
     "tipo": {
       "conjunto": "texto"
+    }
+  },
+  "en/aliases-lema": {
+    "descricao": "Forma de superfície ou expressão -> lema canônico alvo (com classe e nota opcionais)",
+    "origem": "jsonOverrides.ts:ALIASES_LEMA",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lema": "texto",
+          "pos?": "texto",
+          "nota?": "texto"
+        }
+      }
     }
   },
   "en/antes-de-adjetivo": {
@@ -1980,6 +2037,15 @@
       "conjunto": "texto"
     }
   },
+  "en/notas-homografos": {
+    "descricao": "Lema ou forma -> notas de desambiguação de homógrafos anexadas sem duplicação",
+    "origem": "jsonOverrides.ts:NOTAS_HOMOGRAFOS",
+    "tipo": {
+      "mapa": {
+        "lista": "texto"
+      }
+    }
+  },
   "en/palavras-fixas": {
     "descricao": "Palavras com análise escrita à mão (classe, plural, glosa)",
     "origem": "engines/eng.ts:EN_CORE_EXTRA",
@@ -2186,6 +2252,19 @@
     "origem": "engines/eng.ts:MODALS",
     "tipo": {
       "conjunto": "texto"
+    }
+  },
+  "es/aliases-lema": {
+    "descricao": "Forma de superfície ou expressão -> lema canônico alvo (com classe e nota opcionais)",
+    "origem": "jsonOverrides.ts:ALIASES_LEMA",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lema": "texto",
+          "pos?": "texto",
+          "nota?": "texto"
+        }
+      }
     }
   },
   "es/antes-de-adjetivo": {
@@ -2702,6 +2781,15 @@
       "conjunto": "texto"
     }
   },
+  "es/notas-homografos": {
+    "descricao": "Lema ou forma -> notas de desambiguação de homógrafos anexadas sem duplicação",
+    "origem": "jsonOverrides.ts:NOTAS_HOMOGRAFOS",
+    "tipo": {
+      "mapa": {
+        "lista": "texto"
+      }
+    }
+  },
   "es/participios-irregulares": {
     "descricao": "Infinitivo -> particípio irregular",
     "origem": "engines/spa.ts:PART_IRREG",
@@ -2905,6 +2993,19 @@
           "formas": {
             "lista": "texto"
           },
+          "nota?": "texto"
+        }
+      }
+    }
+  },
+  "fr/aliases-lema": {
+    "descricao": "Forma de superfície ou expressão -> lema canônico alvo (com classe e nota opcionais)",
+    "origem": "jsonOverrides.ts:ALIASES_LEMA",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lema": "texto",
+          "pos?": "texto",
           "nota?": "texto"
         }
       }
@@ -3424,6 +3525,15 @@
       }
     }
   },
+  "fr/notas-homografos": {
+    "descricao": "Lema ou forma -> notas de desambiguação de homógrafos anexadas sem duplicação",
+    "origem": "jsonOverrides.ts:NOTAS_HOMOGRAFOS",
+    "tipo": {
+      "mapa": {
+        "lista": "texto"
+      }
+    }
+  },
   "fr/palavras-fixas": {
     "descricao": "Palavras com análise escrita à mão (lema, classe, glosa)",
     "origem": "engines/fra.ts:FR_PUNCTUAL",
@@ -3587,6 +3697,19 @@
           "imperative?": {
             "lista": "texto"
           }
+        }
+      }
+    }
+  },
+  "grc/aliases-lema": {
+    "descricao": "Forma de superfície ou expressão -> lema canônico alvo (com classe e nota opcionais)",
+    "origem": "jsonOverrides.ts:ALIASES_LEMA",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lema": "texto",
+          "pos?": "texto",
+          "nota?": "texto"
         }
       }
     }
@@ -4135,6 +4258,15 @@
       }
     }
   },
+  "grc/notas-homografos": {
+    "descricao": "Lema ou forma -> notas de desambiguação de homógrafos anexadas sem duplicação",
+    "origem": "jsonOverrides.ts:NOTAS_HOMOGRAFOS",
+    "tipo": {
+      "mapa": {
+        "lista": "texto"
+      }
+    }
+  },
   "grc/palavras-fixas": {
     "descricao": "Palavras com análise escrita à mão (lema, classe, glosa)",
     "origem": "engines/grc.ts:GRC_PUNCTUAL",
@@ -4546,6 +4678,19 @@
               "lista": "texto"
             }
           }
+        }
+      }
+    }
+  },
+  "heb/aliases-lema": {
+    "descricao": "Forma de superfície ou expressão -> lema canônico alvo (com classe e nota opcionais)",
+    "origem": "jsonOverrides.ts:ALIASES_LEMA",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lema": "texto",
+          "pos?": "texto",
+          "nota?": "texto"
         }
       }
     }
@@ -5052,6 +5197,15 @@
       }
     }
   },
+  "heb/notas-homografos": {
+    "descricao": "Lema ou forma -> notas de desambiguação de homógrafos anexadas sem duplicação",
+    "origem": "jsonOverrides.ts:NOTAS_HOMOGRAFOS",
+    "tipo": {
+      "mapa": {
+        "lista": "texto"
+      }
+    }
+  },
   "heb/palavras-fixas": {
     "descricao": "Palavras com análise escrita à mão (lema, classe, glosa, raiz)",
     "origem": "engines/heb.ts:HEB_PUNCTUAL",
@@ -5285,6 +5439,19 @@
           "incluir?": {
             "lista": "texto"
           }
+        }
+      }
+    }
+  },
+  "id/aliases-lema": {
+    "descricao": "Forma de superfície ou expressão -> lema canônico alvo (com classe e nota opcionais)",
+    "origem": "jsonOverrides.ts:ALIASES_LEMA",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lema": "texto",
+          "pos?": "texto",
+          "nota?": "texto"
         }
       }
     }
@@ -5819,6 +5986,15 @@
       "conjunto": "texto"
     }
   },
+  "id/notas-homografos": {
+    "descricao": "Lema ou forma -> notas de desambiguação de homógrafos anexadas sem duplicação",
+    "origem": "jsonOverrides.ts:NOTAS_HOMOGRAFOS",
+    "tipo": {
+      "mapa": {
+        "lista": "texto"
+      }
+    }
+  },
   "id/palavras-fixas": {
     "descricao": "Palavras com análise escrita à mão (lema, classe, glosa)",
     "origem": "engines/ind.ts:ID_PUNCTUAL",
@@ -5945,6 +6121,19 @@
     "origem": "engines/ita.ts:IT_ADJ_PL",
     "tipo": {
       "mapa": "texto"
+    }
+  },
+  "it/aliases-lema": {
+    "descricao": "Forma de superfície ou expressão -> lema canônico alvo (com classe e nota opcionais)",
+    "origem": "jsonOverrides.ts:ALIASES_LEMA",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lema": "texto",
+          "pos?": "texto",
+          "nota?": "texto"
+        }
+      }
     }
   },
   "it/antes-de-adjetivo": {
@@ -6422,6 +6611,15 @@
       }
     }
   },
+  "it/notas-homografos": {
+    "descricao": "Lema ou forma -> notas de desambiguação de homógrafos anexadas sem duplicação",
+    "origem": "jsonOverrides.ts:NOTAS_HOMOGRAFOS",
+    "tipo": {
+      "mapa": {
+        "lista": "texto"
+      }
+    }
+  },
   "it/palavras-fixas": {
     "descricao": "Palavras com análise escrita à mão (lema, classe, glosa)",
     "origem": "engines/ita.ts:IT_PUNCTUAL",
@@ -6577,6 +6775,19 @@
           "part": "texto",
           "ger?": "texto",
           "futAlt?": "texto"
+        }
+      }
+    }
+  },
+  "ja/aliases-lema": {
+    "descricao": "Forma de superfície ou expressão -> lema canônico alvo (com classe e nota opcionais)",
+    "origem": "jsonOverrides.ts:ALIASES_LEMA",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lema": "texto",
+          "pos?": "texto",
+          "nota?": "texto"
         }
       }
     }
@@ -7125,6 +7336,15 @@
       }
     }
   },
+  "ja/notas-homografos": {
+    "descricao": "Lema ou forma -> notas de desambiguação de homógrafos anexadas sem duplicação",
+    "origem": "jsonOverrides.ts:NOTAS_HOMOGRAFOS",
+    "tipo": {
+      "mapa": {
+        "lista": "texto"
+      }
+    }
+  },
   "ja/palavras-extra": {
     "descricao": "Palavras e auxiliares com nota própria",
     "origem": "engines/jpn.ts:JP_EXTRA_LEX",
@@ -7290,6 +7510,19 @@
     "origem": "engines/kor.ts:KO_ADVERBS",
     "tipo": {
       "mapa": "texto"
+    }
+  },
+  "ko/aliases-lema": {
+    "descricao": "Forma de superfície ou expressão -> lema canônico alvo (com classe e nota opcionais)",
+    "origem": "jsonOverrides.ts:ALIASES_LEMA",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lema": "texto",
+          "pos?": "texto",
+          "nota?": "texto"
+        }
+      }
     }
   },
   "ko/classes-corrigidas": {
@@ -7890,6 +8123,15 @@
       }
     }
   },
+  "ko/notas-homografos": {
+    "descricao": "Lema ou forma -> notas de desambiguação de homógrafos anexadas sem duplicação",
+    "origem": "jsonOverrides.ts:NOTAS_HOMOGRAFOS",
+    "tipo": {
+      "mapa": {
+        "lista": "texto"
+      }
+    }
+  },
   "ko/palavras-fixas": {
     "descricao": "Palavras com análise escrita à mão (lema, classe, glosa, papel)",
     "origem": "engines/kor.ts:KO_PUNCTUAL",
@@ -7971,6 +8213,19 @@
     "origem": "engines/lat.ts:ADJ_IS",
     "tipo": {
       "conjunto": "texto"
+    }
+  },
+  "la/aliases-lema": {
+    "descricao": "Forma de superfície ou expressão -> lema canônico alvo (com classe e nota opcionais)",
+    "origem": "jsonOverrides.ts:ALIASES_LEMA",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lema": "texto",
+          "pos?": "texto",
+          "nota?": "texto"
+        }
+      }
     }
   },
   "la/antes-de-substantivo": {
@@ -8519,6 +8774,15 @@
       "mapa": "texto"
     }
   },
+  "la/notas-homografos": {
+    "descricao": "Lema ou forma -> notas de desambiguação de homógrafos anexadas sem duplicação",
+    "origem": "jsonOverrides.ts:NOTAS_HOMOGRAFOS",
+    "tipo": {
+      "mapa": {
+        "lista": "texto"
+      }
+    }
+  },
   "la/palavras-fixas": {
     "descricao": "Palavras com análise escrita à mão (lema, classe, glosa)",
     "origem": "engines/lat.ts:LA_PUNCTUAL",
@@ -8763,6 +9027,19 @@
           "formas": {
             "lista": "texto"
           },
+          "nota?": "texto"
+        }
+      }
+    }
+  },
+  "pt/aliases-lema": {
+    "descricao": "Forma de superfície ou expressão -> lema canônico alvo (com classe e nota opcionais)",
+    "origem": "jsonOverrides.ts:ALIASES_LEMA",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lema": "texto",
+          "pos?": "texto",
           "nota?": "texto"
         }
       }
@@ -9296,6 +9573,15 @@
       "conjunto": "texto"
     }
   },
+  "pt/notas-homografos": {
+    "descricao": "Lema ou forma -> notas de desambiguação de homógrafos anexadas sem duplicação",
+    "origem": "jsonOverrides.ts:NOTAS_HOMOGRAFOS",
+    "tipo": {
+      "mapa": {
+        "lista": "texto"
+      }
+    }
+  },
   "pt/palavras-fixas": {
     "descricao": "Palavras com análise escrita à mão (lema, classe, glosa)",
     "origem": "engines/por.ts:PT_PUNCTUAL",
@@ -9487,6 +9773,19 @@
     "origem": "engines/rus.ts:RU_SHORT_ADJ",
     "tipo": {
       "conjunto": "texto"
+    }
+  },
+  "ru/aliases-lema": {
+    "descricao": "Forma de superfície ou expressão -> lema canônico alvo (com classe e nota opcionais)",
+    "origem": "jsonOverrides.ts:ALIASES_LEMA",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lema": "texto",
+          "pos?": "texto",
+          "nota?": "texto"
+        }
+      }
     }
   },
   "ru/antes-de-adjetivo": {
@@ -10006,6 +10305,15 @@
       "conjunto": "texto"
     }
   },
+  "ru/notas-homografos": {
+    "descricao": "Lema ou forma -> notas de desambiguação de homógrafos anexadas sem duplicação",
+    "origem": "jsonOverrides.ts:NOTAS_HOMOGRAFOS",
+    "tipo": {
+      "mapa": {
+        "lista": "texto"
+      }
+    }
+  },
   "ru/pares-aspecto": {
     "descricao": "Imperfectivo -> perfectivo",
     "origem": "engines/rus.ts:ASPECT_PAIRS",
@@ -10143,6 +10451,19 @@
           "texto",
           "texto"
         ]
+      }
+    }
+  },
+  "zh/aliases-lema": {
+    "descricao": "Forma de superfície ou expressão -> lema canônico alvo (com classe e nota opcionais)",
+    "origem": "jsonOverrides.ts:ALIASES_LEMA",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lema": "texto",
+          "pos?": "texto",
+          "nota?": "texto"
+        }
       }
     }
   },
@@ -10641,6 +10962,15 @@
           "texto",
           "texto"
         ]
+      }
+    }
+  },
+  "zh/notas-homografos": {
+    "descricao": "Lema ou forma -> notas de desambiguação de homógrafos anexadas sem duplicação",
+    "origem": "jsonOverrides.ts:NOTAS_HOMOGRAFOS",
+    "tipo": {
+      "mapa": {
+        "lista": "texto"
       }
     }
   },

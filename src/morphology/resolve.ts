@@ -34,6 +34,15 @@ import POS_heb from '../../tabelas/heb/classes-corrigidas.json';
 import POS_la from '../../tabelas/la/classes-corrigidas.json';
 import POS_ru from '../../tabelas/ru/classes-corrigidas.json';
 import { closedClassOf } from './closedClassDetect';
+import {
+  ALIASES_LEMA,
+  NOTAS_HOMOGRAFOS,
+  appendUniqueNotes,
+  lookupHomographNotes,
+  lookupLemmaAlias,
+  prependUniqueNote,
+  type AliasLema,
+} from './jsonOverrides';
 import { detectProperNoun } from './properNouns';
 import { classFromTag, DETERMINER_LANGS, isClosedClass, isProperTag, ORDINAL_ADJETIVO, type WordClassId } from './wordClasses';
 import { NO_ARTICLE_LANGS, normalizePos } from '../dictionary/pos';
@@ -73,6 +82,16 @@ export const POS_CORRECTIONS: Record<string, string> = (() => {
   }
   return out;
 })();
+
+export {
+  ALIASES_LEMA,
+  NOTAS_HOMOGRAFOS,
+  appendUniqueNotes,
+  lookupHomographNotes,
+  lookupLemmaAlias,
+  prependUniqueNote,
+  type AliasLema,
+};
 
 /** Chave exata em NFC, com apóstrofos tipográficos unificados — sem remover
  *  diacríticos. Remover niqqud fazia אֵת cair em אַתְּ e οὐ em οὗ. */

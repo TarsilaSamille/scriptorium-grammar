@@ -1,0 +1,6 @@
+{
+  "Gottes": { "lema": "Gott", "pos": "NOUN", "nota": "Genitivo singular de Gott." },
+  "Götter": { "lema": "Gott", "pos": "NOUN", "nota": "Plural de Gott (com trema)." },
+  "Göttern": { "lema": "Gott", "pos": "NOUN", "nota": "Dativo plural de Gott." },
+  "bin gewesen": { "lema": "sein", "pos": "VERB", "nota": "Perfekt 1ª pessoa singular de sein." }
+}
