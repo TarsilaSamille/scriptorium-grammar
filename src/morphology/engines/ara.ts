@@ -1723,10 +1723,13 @@ export function analyzeArabicWord(
     const perf = new RegExp(`^${L}\u064E${L}[\u064E\u064F\u0650]${L}(?:\u0652(ت[\u064E\u064F\u0650]|نَا|تُمْ|تُنَّ)|\u064Fوا)$`, 'u').exec(v);
     if (perf && (!opts?.posHint || opts.posHint === 'verb')) {
       const raiz = `${perf[1]}${perf[2]}${perf[3]}`;
-      const base = analyzeArabicWord(raiz, { posHint: 'verb', verbete: true });
-      if (base && /verb/.test(base.kind)) {
-        const suf = perf[4] ? `-${perf[4]}` : '-ُوا';
-        return { ...base, notes: [`Passado (الماضي): ${word} = raiz ${raiz.split('').join('-')} + sufixo ${suf}.`, ...(base.notes ?? [])] };
+      // Weak 3rd-radical verbs (e.g. رَأَيْتُ → رأى) have dedicated handlers below
+      if (!/[يوىا]$/.test(raiz)) {
+        const base = analyzeArabicWord(raiz, { posHint: 'verb', verbete: true });
+        if (base && /verb/.test(base.kind)) {
+          const suf = perf[4] ? `-${perf[4]}` : '-ُوا';
+          return { ...base, notes: [`Passado (الماضي): ${word} = raiz ${raiz.split('').join('-')} + sufixo ${suf}.`, ...(base.notes ?? [])] };
+        }
       }
     }
     // ERR-273: maṣdar da forma II تَفْعِيل (تَعْلِيم → raiz ع-ل-م): substantivo.
