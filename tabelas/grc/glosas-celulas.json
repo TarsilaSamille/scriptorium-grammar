@@ -16,6 +16,11 @@
   },
   "ἀγαπάω": {
     "imperfeito": { "ἠγαπᾶτε": { "pt": "vós amáveis", "en": "you (pl.) were loving" } },
-    "perfeito": { "ἠγαπήκαμεν": { "pt": "amamos", "en": "we have loved" } }
+    "perfeito": { "ἠγαπήκαμεν": { "pt": "amamos", "en": "we have loved" } },
+    "imperativo": {
+      "ἀγαπῶ": { "pt": "ama tu (médio/passivo)", "en": "love! (imp. pres. mid-pass 2sg)" },
+      "ἀγαπῶντων": { "pt": "amem eles", "en": "let them love (imp. pres. act 3pl)" }
+    },
+    "subjuntivo": { "ἀγαπήσω": { "pt": "que eu ame", "en": "that I may love (subj. aor 1sg)" } }
   }
 }

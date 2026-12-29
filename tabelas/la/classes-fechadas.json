@@ -73,9 +73,9 @@
       "caption": "Pronomes possessivos",
       "head": ["Pessoa", "Singular", "Plural"],
       "rows": [
-        ["1ª", "meus, mea, meum", "nostri, nostra, nostrum"],
-        ["2ª", "tuus, tua, tuum", "vestri, vestra, vestrum"],
-        ["3ª", "suus, sua, suum", "sui, sua, suum"]
+        ["1ª", "meus, mea, meum", "noster, nostra, nostrum"],
+        ["2ª", "tuus, tua, tuum", "vester, vestra, vestrum"],
+        ["3ª", "suus, sua, suum", "suus, sua, suum"]
       ]
     },
     {

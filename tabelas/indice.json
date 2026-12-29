@@ -670,6 +670,13 @@
       "mapa": "texto"
     }
   },
+  "comum/traducao-pt": {
+    "descricao": "Texto de tabela estrangeiro -> português",
+    "origem": "table-i18n.ts:PT_EXACT",
+    "tipo": {
+      "mapa": "texto"
+    }
+  },
   "de/adjetivos": {
     "descricao": "Adjetivos conhecidos",
     "origem": "engines/deu.ts:DE_ADJ_COMMON",

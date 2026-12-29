@@ -1266,15 +1266,17 @@ function nounTablesBase(
     // formas "peladas" fazia o leitor destacar nominativo e dativo ao mesmo
     // tempo (ἀρχη = ἀρχῇ após remoção de diacríticos).
     const acuteFinal = /ή$/.test(lemma);
-    const sg = acuteFinal
+    const artSg = ['ἡ ', 'τῆς ', 'τῇ ', 'τήν ', ''];
+    const artPl = ['αἱ ', 'τῶν ', 'ταῖς ', 'τάς ', ''];
+    const sg = (acuteFinal
       ? [`${s}ή`, `${s}ῆς`, `${s}ῇ`, `${s}ήν`, `${s}ή`]
-      : [`${s}η`, `${s}ης`, `${s}ῃ`, `${s}ην`, `${s}η`];
-    const pl = acuteFinal
+      : [`${s}η`, `${s}ης`, `${s}ῃ`, `${s}ην`, `${s}η`]).map((f, i) => `${artSg[i]}${f}`);
+    const pl = (acuteFinal
       ? [`${s}αί`, `${s}ῶν`, `${s}αῖς`, `${s}άς`, `${s}αί`]
-      : [`${s}αι`, `${sBare}ῶν`, `${s}αις`, `${s}ας`, `${s}αι`];
+      : [`${s}αι`, `${sBare}ῶν`, `${s}αις`, `${s}ας`, `${s}αι`]).map((f, i) => `${artPl[i]}${f}`);
     return {
       stem: s,
-      notes: ['Feminino da 1ª declinação.', ...notes],
+      notes: ['Feminino da 1ª declinação (artigo: ἡ / αἱ).', ...notes],
       tables: [nc(sg, pl)],
     };
   }

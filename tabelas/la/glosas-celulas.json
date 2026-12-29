@@ -64,7 +64,16 @@
   "bonus": {
     "*": {
       "bonae": { "pt": "da boa; à boa; boas", "en": "of / to the good (f.); good (f. pl.)" },
-      "bonā": { "pt": "pela boa; com a boa", "en": "by / with the good (f.)" }
+      "bonā": { "pt": "pela boa; com a boa", "en": "by / with the good (f.)" },
+      "optimum": { "pt": "ótimo; o melhor", "en": "best; optimal" }
     }
-  }
+  },
+  "magnus": {
+    "*": {
+      "maior": { "pt": "maior", "en": "greater; larger" },
+      "maius": { "pt": "maior", "en": "greater; larger" },
+      "major": { "pt": "maior", "en": "greater; larger" }
+    }
+  },
+  "ego": { "*": { "mei": { "pt": "de mim", "en": "of me" } } }
 }

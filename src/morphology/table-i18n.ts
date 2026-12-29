@@ -5,6 +5,7 @@
 import EXACT_JSON from '../../tabelas/comum/traducao-en.json';
 import FRAG_JSON from '../../tabelas/comum/traducao-en-trechos.json';
 import ES_EXACT_JSON from '../../tabelas/comum/traducao-es.json';
+import PT_EXACT_JSON from '../../tabelas/comum/traducao-pt.json';
 import { semProto } from './semProto';
 const EXACT: Record<string, string> = semProto(EXACT_JSON as unknown as Record<string, string>);
 
@@ -15,6 +16,7 @@ const FRAG_KEYS = Object.keys(FRAG).sort((a, b) => b.length - a.length);
 
 /** Traduz texto estrutural exato (seção, head, rótulo, kind, nota integral). */
 const ES_EXACT: Record<string, string> = semProto(ES_EXACT_JSON as unknown as Record<string, string>);
+const PT_EXACT: Record<string, string> = semProto(PT_EXACT_JSON as unknown as Record<string, string>);
 
 function trCaptionTailEs(tail: string): string {
   return tail
@@ -40,6 +42,7 @@ export function trText(s: string, lang: string): string {
     if (flexM) return `Forma flexionada de ${flexM[1]}.`;
     return ES_EXACT[s] ?? s;
   }
+  if (lang === 'pt') return PT_EXACT[s] ?? s;
   if (lang !== 'en') return s;
   if (s.startsWith('Gênero: ')) {
     const rest = s.slice('Gênero: '.length).replace(/\.$/, '');
@@ -81,6 +84,13 @@ export function trCaption(cap: string, lang: string): string {
     const tail = sep === -1 ? '' : trCaptionTailEs(cap.slice(sep));
     if (ES_EXACT[head]) return ES_EXACT[head] + tail;
     return head.replace(/^Verbo ([IVX]+) forma/, 'Verbo forma $1') + tail;
+  }
+  if (lang === 'pt') {
+    const sep = cap.indexOf(' — ');
+    const head = sep === -1 ? cap : cap.slice(0, sep);
+    const tail = sep === -1 ? '' : cap.slice(sep);
+    if (PT_EXACT[head]) return PT_EXACT[head] + tail;
+    return cap;
   }
   if (lang !== 'en') return cap;
   const sep = cap.indexOf(' — ');

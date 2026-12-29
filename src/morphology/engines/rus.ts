@@ -593,6 +593,36 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
     }
   }
 
+  // ERR-738: pronome pessoal de 1ª pessoa (я) com declinação completa nos 6 casos.
+  if (/^(я|меня|мне|мной|мною)$/.test(word) && (!hint || hint === 'pronoun')) {
+    return {
+      lemma: 'я',
+      kind: 'pronoun',
+      stem: 'я',
+      conj: '—',
+      gloss: 'eu',
+      tables: [
+        {
+          ...table(
+            'Declinação — я (eu)',
+            ['Caso', 'Singular'],
+            [
+              ['Nominativo', 'я'],
+              ['Genitivo', 'меня'],
+              ['Dativo', 'мне'],
+              ['Acusativo', 'меня'],
+              ['Instrumental', 'мной / мною'],
+              ['Preposicional', '(обо) мне'],
+            ],
+            'Pronome pessoal de 1ª pessoa do singular. Antes de мне no preposicional usa-se обо (обо мне).',
+          ),
+          wordClass: 'pronoun' as const,
+        },
+      ],
+      notes: ['Pronome pessoal de 1ª pessoa do singular (declinação nos 6 casos).'],
+    };
+  }
+
   // RU-SYS-03 / RU-SYS-06: classes fechadas com kind específico (não unknown).
   const RU_FECHADO: Record<string, RussianKind> = semProto(RU_FECHADO_JSON) as unknown as Record<string, RussianKind>;
   if (RU_FECHADO[word] && (!hint || RU_FECHADO[word] === hint)) {

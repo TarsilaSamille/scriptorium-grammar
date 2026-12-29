@@ -17,5 +17,20 @@
       "святое": { "pt": "santo (neutro)", "en": "holy (n.)" },
       "святые": { "pt": "santos", "en": "holy (pl.)" }
     }
+  },
+  "любить": { "*": { "любите": { "pt": "amais; amai", "en": "you love; love!" } } },
+  "быть": {
+    "*": {
+      "суть": { "pt": "são; existem", "en": "are; exist" },
+      "будешь": { "pt": "serás; estarás", "en": "you will be" },
+      "будете": { "pt": "sereis; estareis", "en": "you (pl.) will be" }
+    }
+  },
+  "добрый": {
+    "*": {
+      "добрыми": { "pt": "bons; com bons", "en": "good (instr. pl.)" },
+      "добрая": { "pt": "boa", "en": "good (f.)" },
+      "добром": { "pt": "no bom; em bom", "en": "in the good (prep.)" }
+    }
   }
 }

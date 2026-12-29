@@ -115,5 +115,10 @@
   "mando": { "pt": "mandar; ordenar", "en": "command" },
   "nascor": { "pt": "nascer", "en": "be born" },
   "trado": { "pt": "entregar", "en": "hand over" },
-  "reddo": { "pt": "devolver; dar", "en": "give back" }
+  "reddo": { "pt": "devolver; dar", "en": "give back" },
+  "mei": { "pt": "de mim", "en": "of me" },
+  "optimum": { "pt": "ótimo; o melhor", "en": "best; optimal" },
+  "maior": { "pt": "maior", "en": "greater; larger" },
+  "maius": { "pt": "maior", "en": "greater; larger" },
+  "major": { "pt": "maior", "en": "greater; larger" }
 }
