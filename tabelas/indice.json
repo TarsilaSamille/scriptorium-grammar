@@ -2944,6 +2944,9 @@
           "impSubj": {
             "lista": "texto"
           },
+          "impSubjSe?": {
+            "lista": "texto"
+          },
           "impTu": "texto",
           "impVos": "texto",
           "ger": "texto",

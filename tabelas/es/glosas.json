@@ -72,5 +72,7 @@
   "uno": { "pt": "um — numeral / pronome", "en": "one — numeral / pronoun" },
   "ellos": { "pt": "eles — pronome pessoal", "en": "they — personal pronoun" },
   "más": { "pt": "mais — advérbio", "en": "more — adverb" },
+  "mejor": { "pt": "melhor", "en": "better" },
+  "mejores": { "pt": "melhores", "en": "better (pl.)" },
   "porque": { "pt": "porque — conjunção", "en": "because — conjunction" }
 }

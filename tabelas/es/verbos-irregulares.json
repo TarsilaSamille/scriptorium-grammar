@@ -8,6 +8,7 @@
     "cond": ["sería", "serías", "sería", "seríamos", "seríais", "serían"],
     "subj": ["sea", "seas", "sea", "seamos", "seáis", "sean"],
     "impSubj": ["fuera", "fueras", "fuera", "fuéramos", "fuerais", "fueran"],
+    "impSubjSe": ["fuese", "fueses", "fuese", "fuésemos", "fueseis", "fuesen"],
     "impTu": "sé",
     "impVos": "sed",
     "ger": "siendo",

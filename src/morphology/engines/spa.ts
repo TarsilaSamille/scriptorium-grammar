@@ -312,7 +312,7 @@ function conjVerb(display: string, stem: string, conj: string, spec?: IrregSpec)
         ['gerúndio', gerund],
         ['particípio', part],
       ],
-      'Perfeitos com haber + particípio (he amado); progressivo com estar + gerúndio.',
+      `Perfeitos com haber + particípio (he ${part}); progressivo com estar + gerúndio.`,
       SEC_IMP,
     ),
   ];
@@ -329,6 +329,7 @@ const FULL_IRREG: Record<
     cond: string[];
     subj: string[];
     impSubj: string[];
+    impSubjSe?: string[];
     impTu: string;
     impVos: string;
     ger: string;
@@ -346,6 +347,7 @@ const FULL_IRREG: Record<
     cond: string[];
     subj: string[];
     impSubj: string[];
+    impSubjSe?: string[];
     impTu: string;
     impVos: string;
     ger: string;
@@ -355,7 +357,7 @@ const FULL_IRREG: Record<
 >;
 
 function fullIrregTables(display: string, s: (typeof FULL_IRREG)['ser']): MorphTable[] {
-  return buildFullVerbTables({
+  const tables = buildFullVerbTables({
     display,
     persons: HEAD6.slice(1),
     labels: {
@@ -388,6 +390,13 @@ function fullIrregTables(display: string, s: (typeof FULL_IRREG)['ser']): MorphT
       ['particípio', s.part],
     ],
   });
+  if (s.impSubjSe?.length === 6) {
+    const subjTable = tables.find((t) => t.caption.startsWith('Subjuntivo —'));
+    if (subjTable) {
+      subjTable.rows.push(['imperfecto (-se)', ...s.impSubjSe]);
+    }
+  }
+  return tables;
 }
 
 let esNounPlReverse: Map<string, string> | null = null;
@@ -439,6 +448,19 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gend
 
 function adjectiveTables(word: string): MorphTable[] {
   const low = word.toLowerCase();
+  if (low === 'mejor' || low === 'mejores') {
+    return [
+      adjectiveGenderTable({
+        word: 'mejor',
+        masc: 'mejor',
+        fem: 'mejor',
+        mpl: 'mejores',
+        fpl: 'mejores',
+        note: 'Comparativo irregular invariável em gênero de bueno (no lugar de *más bueno); plural: mejores.',
+        section: SEC_ADJ,
+      }),
+    ];
+  }
   let masc = word,
     fem = word,
     mpl = word,
