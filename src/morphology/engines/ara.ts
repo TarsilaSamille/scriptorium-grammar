@@ -1726,7 +1726,7 @@ export function analyzeArabicWord(
       const base = analyzeArabicWord(raiz, { posHint: 'verb', verbete: true });
       if (base && /verb/.test(base.kind)) {
         const suf = perf[4] ? `-${perf[4]}` : '-ُوا';
-        return { ...base, lemma: raiz, notes: [`Passado (الماضي): ${word} = raiz ${raiz.split('').join('-')} + sufixo ${suf}.`, ...(base.notes ?? [])] };
+        return { ...base, notes: [`Passado (الماضي): ${word} = raiz ${raiz.split('').join('-')} + sufixo ${suf}.`, ...(base.notes ?? [])] };
       }
     }
     // ERR-273: maṣdar da forma II تَفْعِيل (تَعْلِيم → raiz ع-ل-م): substantivo.
