@@ -434,7 +434,9 @@ function adjTables(display: string, stem: string): MorphTable[] {
         ['polido', `${display}です`, polite, g(' (polido)')],
         ['passado polido', `${flexStem}かったです`, politePast, g(' (passado polido)')],
       ],
-      'Adjetivo-i flexiona como verbo (美しい→美しかった). Adjetivo-na usa な + だ (静かな).',
+      display === '良い'
+        ? 'Adjetivo-i irregular: também ocorre na variante coloquial いい (ii), com as mesmas formas flexionadas no radical よ (よかった, よくない, よく).'
+        : 'Adjetivo-i flexiona como verbo (美しい→美しかった). Adjetivo-na usa な + だ (静かな).',
       SEC_ADJ,
     ),
   ];
@@ -566,7 +568,12 @@ export function analyzeJapaneseWord(input: string, opts?: { posHint?: string | n
   if (hint === 'adjective') {
     if (word.endsWith('い') && word.length >= 2 && isKanaEnd(word)) {
       const stem = word.slice(0, -1);
-      return { lemma: word, kind: 'adjective-i', tables: adjTables(word, stem), notes: [] };
+      return {
+      lemma: word,
+      kind: 'adjective-i',
+      tables: adjTables(word, stem),
+      notes: word === '良い' ? ['Variante coloquial: いい (ii) — usa as mesmas formas flexionadas com radical よ (よかった, よくない, よく).'] : [],
+    };
     }
     // ERR-294 (reteste 25/12): adjetivo-na (静か) e o atributivo literário em
     // なる (聖なる) não são verbos nem palavras sem flexão.
@@ -717,7 +724,12 @@ export function analyzeJapaneseWord(input: string, opts?: { posHint?: string | n
   // 2) adjetivo-i (termina em い, não é verbo)
   if (word.endsWith('い') && word.length >= 2 && isKanaEnd(word)) {
     const stem = word.slice(0, -1);
-    return { lemma: word, kind: 'adjective-i', tables: adjTables(word, stem), notes: [] };
+    return {
+      lemma: word,
+      kind: 'adjective-i',
+      tables: adjTables(word, stem),
+      notes: word === '良い' ? ['Variante coloquial: いい (ii) — usa as mesmas formas flexionadas com radical よ (よかった, よくない, よく).'] : [],
+    };
   }
   // 得た, 出なかった, 着よ: ichidan de um kanji só (o tema é o próprio kanji).
   const curto = word.match(/^([\u4E00-\u9FAF])(?:た|て|ない|なかった|ます|ました|ません|ず|よ|ろ|よう|れば|たら|られる|させる|たい)$/);

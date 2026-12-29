@@ -85,7 +85,9 @@ export function analyzeChineseWord(
             ['significado', gloss],
             ['flexão', 'invariável (chinês não flexiona)'],
           ],
-          'Nome próprio transliterado: sem gênero, número ou caso.',
+          word === '上帝'
+            ? 'Termo chinês nativo para Deus: sem gênero, número ou caso.'
+            : 'Nome próprio transliterado: sem gênero, número ou caso.',
           'Nome próprio',
         ),
       ],
@@ -112,7 +114,9 @@ export function analyzeChineseWord(
             ['leitura', r],
             ['flexão', 'invariável (chinês não flexiona)'],
           ],
-          'Nome próprio transliterado: sem gênero, número ou caso.',
+          word === '上帝'
+            ? 'Termo chinês nativo para Deus: sem gênero, número ou caso.'
+            : 'Nome próprio transliterado: sem gênero, número ou caso.',
           'Nome próprio',
         ),
       ],

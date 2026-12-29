@@ -145,5 +145,10 @@
   "رَحْمَة": { "pt": "misericórdia; compaixão", "en": "mercy; compassion" },
   "رحمة": { "pt": "misericórdia; compaixão", "en": "mercy; compassion" },
   "حُكْم": { "pt": "juízo; governo; sentença", "en": "judgment; rule; verdict" },
-  "اِجْتَمَعَ": { "pt": "reunir-se; reuniu-se", "en": "reunir-se; reuniu-se" }
+  "اِجْتَمَعَ": { "pt": "reunir-se; reuniu-se", "en": "reunir-se; reuniu-se" },
+  "كَتَبْتُمْ": { "pt": "vós escrevestes", "en": "you (m. pl.) wrote" },
+  "أَمْلِكُ": { "pt": "eu reino", "en": "I reign; I possess" },
+  "كبير": { "pt": "grande", "en": "great; big" },
+  "مَلَكَ": { "pt": "reinar; possuir", "en": "to reign; to possess" },
+  "مُلُوك": { "pt": "reis", "en": "kings" }
 }

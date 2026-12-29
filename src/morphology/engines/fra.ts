@@ -504,7 +504,7 @@ export function analyzeFrenchWord(input: string, posHint?: string | null): Frenc
         ),
       ],
       notes: [`Contração: ${word} = ${parts}.`],
-      gloss: word === 'au' || word === 'aux' ? 'a + o(s); ao(s); à(s)' : 'de + o(s); do(s); da(s)',
+      gloss: word === 'aux' ? 'aos; às' : word === 'au' ? 'a + o(s); ao(s); à(s)' : 'de + o(s); do(s); da(s)',
       conj: '—',
     };
   }

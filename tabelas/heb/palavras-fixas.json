@@ -22,6 +22,7 @@
   "יְהוִה": { "lemma": "יְהוָה", "kind": "proper", "gloss": "YHWH; o SENHOR (nome divino)", "root": "הוה" },
   "אָנֹכִי": { "lemma": "אָנֹכִי", "kind": "pronoun", "gloss": "eu", "root": "אנכי" },
   "אֲנִי": { "lemma": "אֲנִי", "kind": "pronoun", "gloss": "eu", "root": "אני" },
+  "אני": { "lemma": "אֲנִי", "kind": "pronoun", "gloss": "eu", "root": "" },
   "אַתָּה": { "lemma": "אַתָּה", "kind": "pronoun", "gloss": "tu (m.)", "root": "" },
   "אַתְּ": { "lemma": "אַתְּ", "kind": "pronoun", "gloss": "tu (f.)", "root": "" },
   "הוּא": { "lemma": "הוּא", "kind": "pronoun", "gloss": "ele", "root": "" },

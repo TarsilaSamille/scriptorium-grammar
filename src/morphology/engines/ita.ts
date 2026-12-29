@@ -444,7 +444,7 @@ export function analyzeItalianWord(input: string): ItalianAnalysis | null {
       conj: '—',
     };
   }
-  const punt = IT_PUNCTUAL[word];
+  const punt = IT_PUNCTUAL[word] ?? IT_PUNCTUAL[word.replace(/’/g, "'")];
   if (punt) {
     // ERR-347: quando o verbete curado aponta para um verbo irregular (ex.: sia -> essere),
     // delegar ao paradigma completo para manter a forma destacável (ex.: Congiuntivo).

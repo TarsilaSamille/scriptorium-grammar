@@ -1,1 +1,8 @@
-{}
+{
+  "aller": { "imperfeito": { "allions": { "pt": "íamos", "en": "we were going" } } },
+  "venir": {
+    "imperfeito": { "veniez": { "pt": "vínheis; vinham", "en": "you (pl.) were coming" }, "venions": { "pt": "vínhamos", "en": "we were coming" } },
+    "presente": { "viennent": { "pt": "vêm", "en": "they come" } }
+  },
+  "meilleur": { "*": { "meilleures": { "pt": "melhores (f.)", "en": "better; best (f. pl.)" } } }
+}

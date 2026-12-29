@@ -5,7 +5,7 @@
       "молятся": { "pt": "oram; suplicam" },
       "молитесь": { "pt": "orais; orai" },
       "любим": { "pt": "amamos" },
-      "любите": { "pt": "amais; amam" },
+      "любите": { "pt": "amais; amai", "en": "you love; love!" },
       "сказав": { "pt": "tendo dito" },
       "возлюбите": { "pt": "amareis; amai" }
     }

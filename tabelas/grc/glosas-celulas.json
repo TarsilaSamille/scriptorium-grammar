@@ -22,5 +22,6 @@
       "ἀγαπῶντων": { "pt": "amem eles", "en": "let them love (imp. pres. act 3pl)" }
     },
     "subjuntivo": { "ἀγαπήσω": { "pt": "que eu ame", "en": "that I may love (subj. aor 1sg)" } }
-  }
+  },
+  "αὐτός": { "*": { "αὐτή": { "pt": "ela; esta", "en": "she; this (fem.)" } } }
 }

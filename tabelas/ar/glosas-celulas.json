@@ -12,7 +12,12 @@
       "أَنْتِ": { "pt": "tu (f.)" },
       "أَنْتُمْ": { "pt": "vós (m.)" },
       "أَنْتُنَّ": { "pt": "vós (f.)" },
-      "هُمْ": { "pt": "eles" }
+      "هُمْ": { "pt": "eles" },
+      "كَتَبْتُمْ": { "pt": "vós escrevestes", "en": "you (m. pl.) wrote" },
+      "أَمْلِكُ": { "pt": "eu reino", "en": "I reign; I possess" },
+      "كبير": { "pt": "grande", "en": "great; big" },
+      "مَلَكَ": { "pt": "reinar; possuir", "en": "to reign; to possess" },
+      "مُلُوك": { "pt": "reis", "en": "kings" }
     }
   }
 }
