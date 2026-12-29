@@ -42,7 +42,8 @@ export interface HebrewAnalysis {
   rootAction?: { label: string; lemma: string } | null;
 }
 
-export const wiktionaryUrlHeb = (lemma: string): string => wiktionaryUrl(lemma, 'Hebrew');
+export const wiktionaryUrlHeb = (lemma: string): string =>
+  wiktionaryUrl(lemma.replace(/[\u0591-\u05C7]/g, ''), 'Hebrew');
 
 export const HEB_KIND_LABEL: Record<HebrewKind, string> = semProto(HEB_KIND_LABEL_JSON) as unknown as Record<HebrewKind, string>;
 

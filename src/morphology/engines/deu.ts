@@ -795,8 +795,9 @@ export function analyzeGermanWord(
       });
     }
   }
+  const isCapitalizedNoun = /^[A-ZÄÖÜ]/.test(clean) && opts?.posHint !== 'verb';
   const DE_PRETERITE: Record<string, string> = semProto(DE_PRETERITE_JSON) as unknown as Record<string, string>;
-  if (!opts?.posHint && DE_PRETERITE[lemma]) {
+  if (!opts?.posHint && !isCapitalizedNoun && DE_PRETERITE[lemma]) {
     const _base = analyzeGermanWord(DE_PRETERITE[lemma]);
     return { ..._base, notes: [`Pretérito forte de ${DE_PRETERITE[lemma]}.`, ..._base.notes] };
   }
@@ -805,7 +806,7 @@ export function analyzeGermanWord(
     const _base = analyzeGermanWord(DE_UMLAUT_PL[lemma]);
     return { ..._base, notes: [`“${clean}” é o plural de ${DE_UMLAUT_PL[lemma]}.`, ..._base.notes] };
   }
-  if (DE_SURFACE_LEMMA[lemma]) {
+  if (!isCapitalizedNoun && DE_SURFACE_LEMMA[lemma]) {
     const base = analyzeGermanWord(DE_SURFACE_LEMMA[lemma], opts);
     if (base.tables.length) {
       return {
@@ -896,6 +897,39 @@ export function analyzeGermanWord(
       notes: [`Futuro I (werden + infinitivo): ${clean} → ${main.lemma}.`, ...main.notes],
     };
   }
+  // ERR-674: verbo separável em ordem flexionada ("stehe auf", "stand auf" → "aufstehen")
+  const sepMatch = lemma.match(/^([a-zäöüß]+)\s+([a-zäöüß]+)$/);
+  if (sepMatch && SEPARABLE.includes(sepMatch[2])) {
+    const [, verbForm, sepPref] = sepMatch;
+    const baseInf =
+      DE_PRETERITE[verbForm] ??
+      DE_SURFACE_LEMMA[verbForm] ??
+      (verbForm.endsWith('e') ? `${verbForm.slice(0, -1)}en` : null) ??
+      (verbForm.endsWith('t') ? `${verbForm.slice(0, -1)}en` : null) ??
+      (verbForm.endsWith('st') ? `${verbForm.slice(0, -2)}en` : null);
+    if (baseInf) {
+      const combined = `${sepPref}${baseInf}`;
+      const { base: combBase } = splitPrefix(combined);
+      if (STRONG[combBase] || IRREGULARS[combBase] || STRONG[baseInf] || IRREGULARS[baseInf]) {
+        const main = analyzeGermanWord(combined, opts);
+        return {
+          ...main,
+          notes: [`Verbo separável: ${clean} → ${combined}.`, ...main.notes],
+        };
+      }
+    }
+  }
+  // ERR-743: homógrafo "liebe" (minúsculo) pode ser verbo lieben (1ª sg./imp.), adjetivo lieb ou substantivo Liebe.
+  if (lemma === 'liebe' && !isCapitalizedNoun && opts?.posHint !== 'noun' && opts?.posHint !== 'adjective') {
+    const main = analyzeGermanWord('lieben', { posHint: 'verb' });
+    return {
+      ...main,
+      notes: [
+        'Homógrafo: em minúsculo, «liebe» pode ser verbo (1ª sg. / imp. de lieben, “amo; ama!”) ou adjetivo (lieb, “querido; amado”). Em maiúsculo («Liebe»), é o substantivo feminino (“amor”).',
+        ...main.notes,
+      ],
+    };
+  }
   const stripZu = lemma.startsWith('zu ') ? lemma.slice(3) : lemma;
   const { prefix, base } = splitPrefix(stripZu);
   const gloss = DE_GLOSS[stripZu] ?? DE_GLOSS[base] ?? DE_GLOSS[lemma];
@@ -967,7 +1001,7 @@ export function analyzeGermanWord(
     };
   }
   // Forma verbal arcaica em -et (Lutherbibel: ziehet → ziehen) antes do fallback de substantivo.
-  if (base.endsWith('et') && base.length >= 4) {
+  if (!isCapitalizedNoun && base.endsWith('et') && base.length >= 4) {
     const infCand = `${base.slice(0, -2)}en`;
     if (STRONG[infCand] || IRREGULARS[infCand] || MODALS[infCand]) {
       const target = analyzeGermanWord((prefix ? prefix : '') + infCand);

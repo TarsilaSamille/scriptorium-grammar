@@ -6,9 +6,9 @@
   "donner": { "pt": "à (donner qc à qn)", "en": "à" },
   "aller": { "pt": "à / en", "en": "à / en" },
   "se souvenir": { "pt": "de (lembrar-se de)", "en": "de" },
-  "faire": { "pt": "+ infinitif", "en": "+ infinitive" },
-  "pouvoir": { "pt": "+ infinitif", "en": "+ infinitive" },
-  "savoir": { "pt": "+ infinitif", "en": "+ infinitive" },
+  "faire": { "pt": "+ infinitivo", "en": "+ infinitive" },
+  "pouvoir": { "pt": "+ infinitivo", "en": "+ infinitive" },
+  "savoir": { "pt": "+ infinitivo", "en": "+ infinitive" },
   "parler": { "pt": "de / à", "en": "de / à" },
-  "vouloir": { "pt": "+ infinitif", "en": "+ infinitive" }
+  "vouloir": { "pt": "+ infinitivo", "en": "+ infinitive" }
 }

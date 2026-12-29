@@ -44,5 +44,7 @@
   "créa": { "pt": "criou (passado de créer)", "en": "created (past of créer)" },
   "meilleur": { "pt": "melhor", "en": "better; best" },
   "alliez": { "pt": "íeis; vão (subj. de aller)", "en": "you (pl.) were going; go (subj.)" },
+  "aux": { "pt": "aos; às", "en": "to the (pl.)" },
+  "celui": { "pt": "aquele; este; o que", "en": "that one; the one" },
   "car": { "pt": "pois; porque", "en": "for; because" }
 }

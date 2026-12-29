@@ -1284,27 +1284,26 @@ function nounTablesBase(
   // Deve vir ANTES da regra de 1ª declinação em -α (*πνεῦμας/*πνεῦμαν).
   if (bareLemma.endsWith('μα') && bareLemma.length >= 3) {
     const stemNoAccent = lemma;
+    const artSg = ['τὸ ', 'τοῦ ', 'τῷ ', 'τὸ ', ''];
+    const artPl = ['τὰ ', 'τῶν ', 'τοῖς ', 'τὰ ', ''];
+    const sg = [
+      lemma,
+      recessive(`${stemNoAccent}τος`),
+      recessive(`${stemNoAccent}τι`),
+      lemma,
+      lemma,
+    ].map((f, i) => `${artSg[i]}${f}`);
+    const pl = [
+      recessive(`${stemNoAccent}τα`),
+      recessive(`${stemNoAccent}των`),
+      `${recessive(`${stemNoAccent}σι`)}(ν)`,
+      recessive(`${stemNoAccent}τα`),
+      recessive(`${stemNoAccent}τα`),
+    ].map((f, i) => `${artPl[i]}${f}`);
     return {
       stem: `${stemNoAccent}τ`,
-      notes: ['Neutro da 3ª declinação em -μα: tema em -ματ- (gen. -ματος, dat. -ματι).'],
-      tables: [
-        nc(
-          [
-            lemma,
-            recessive(`${stemNoAccent}τος`),
-            recessive(`${stemNoAccent}τι`),
-            lemma,
-            lemma,
-          ],
-          [
-            recessive(`${stemNoAccent}τα`),
-            recessive(`${stemNoAccent}των`),
-            `${recessive(`${stemNoAccent}σι`)}(ν)`,
-            recessive(`${stemNoAccent}τα`),
-            recessive(`${stemNoAccent}τα`),
-          ],
-        ),
-      ],
+      notes: ['Neutro da 3ª declinação em -μα: tema em -ματ- (gen. -ματος, dat. -ματι; artigo: τὸ / τὰ).'],
+      tables: [nc(sg, pl)],
     };
   }
   if (bareLemma.endsWith('α')) {

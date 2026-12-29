@@ -3,7 +3,7 @@
     "*": {
       "молюсь": { "pt": "oro; suplico" },
       "молятся": { "pt": "oram; suplicam" },
-      "молитесь": { "pt": "orais; orai" },
+      "молитесь": { "pt": "ora; orai", "en": "pray! (sg./pl.)" },
       "любим": { "pt": "amamos" },
       "любите": { "pt": "amais; amai", "en": "you love; love!" },
       "сказав": { "pt": "tendo dito" }

@@ -1,1 +1,4 @@
-{}
+{
+  "say": { "*": { "saith": { "pt": "diz (forma arcaica KJV)", "en": "says (archaic KJV 3rd sg.)" } } },
+  "good": { "*": { "best": { "pt": "o melhor; melhor", "en": "best" }, "the best": { "pt": "o melhor", "en": "the best" } } }
+}

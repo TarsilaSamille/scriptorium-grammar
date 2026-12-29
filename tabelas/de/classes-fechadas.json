@@ -36,17 +36,6 @@
         ["2ª pl.", "ihr", "euch", "euch", "euer"],
         ["3ª pl.", "sie", "sie", "ihnen", "ihrer"]
       ]
-    },
-    {
-      "caption": "Demonstrativpronomen — derselbe/dieselbe/dasselbe",
-      "head": ["Caso", "Masculino", "Feminino", "Neutro", "Plural"],
-      "rows": [
-        ["Nominativ", "derselbe", "dieselbe", "dasselbe", "dieselben"],
-        ["Akkusativ", "denselben", "dieselbe", "dasselbe", "dieselben"],
-        ["Dativ", "demselben", "derselben", "demselben", "denselben"],
-        ["Genitiv", "desselben", "derselben", "desselben", "derselben"]
-      ],
-      "note": "Pronome demonstrativo de identidade: derselbe, dieselbe, dasselbe (“o mesmo”). Não é verbo fraco."
     }
   ],
   "preposition": [
@@ -65,11 +54,23 @@
       "caption": "Conjunções alemãs",
       "head": ["Conjunção", "Significado", "Função"],
       "rows": [
-        ["und, oder, aber, denn", "e, ou, mas, pois", "adição, alternativa, oposição, explicação"],
-        ["weil, da, deshalb, also", "porque, já que, por isso, portanto", "causa, consequência"],
-        ["wenn, während, bis, bevor", "quando/se, enquanto, até, antes de", "tempo, condição"],
-        ["obwohl, obgleich, falls", "embora, ainda que, caso", "concessão, condição"],
-        ["damit, um … zu", "para que, para", "finalidade"],
+        ["und", "e", "adição"],
+        ["oder", "ou", "alternativa"],
+        ["aber", "mas", "oposição"],
+        ["denn", "pois", "explicação"],
+        ["weil", "porque", "causa"],
+        ["da", "já que; visto que", "causa"],
+        ["deshalb", "por isso", "consequência"],
+        ["also", "portanto", "consequência"],
+        ["wenn", "quando; se", "tempo; condição"],
+        ["während", "enquanto", "tempo"],
+        ["bis", "até", "tempo"],
+        ["bevor", "antes de", "tempo"],
+        ["obwohl", "embora", "concessão"],
+        ["obgleich", "ainda que", "concessão"],
+        ["falls", "caso", "condição"],
+        ["damit", "para que", "finalidade"],
+        ["um … zu", "para", "finalidade"],
         ["sondern", "mas sim", "substituição"]
       ]
     }

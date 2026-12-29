@@ -774,13 +774,13 @@ function analisarPalavra(
       tables: [
         table(
           'Negação — tidak, bukan, belum, jangan',
-          ['palavra', 'uso', 'exemplo'],
+          ['forma', 'uso', 'exemplo'],
           [
             ['tidak', 'nega verbo e adjetivo', 'Ia tidak datang (ele não veio)'],
             ['bukan', 'nega substantivo e pronome', 'Itu bukan rumah (isso não é casa)'],
             ['belum', 'ainda não', 'Ia belum datang (ainda não veio)'],
             ['jangan', 'proibição', 'Jangan takut (não temas)'],
-          ].map((row) => (row[0] === w ? [`★ ${row[0]}`, row[1], row[2]] : row)),
+          ],
           `Palavra em foco: ${w} — ${NEGACOES[w]}. A escolha da negação depende do que se nega.`,
           'Partícula',
         ),

@@ -1,11 +1,12 @@
 {
   "aller": {
     "imperfeito": { "allions": { "pt": "íamos", "en": "we were going" }, "alliez": { "pt": "íeis", "en": "you (pl.) were going" } },
-    "presente": { "alliez": { "pt": "vades; vão (subj.)", "en": "you (pl.) go (subj.)" } }
+    "subjuntivo": { "allions": { "pt": "vamos", "en": "we go (subj.)" }, "alliez": { "pt": "vades; vão", "en": "you (pl.) go (subj.)" } }
   },
   "venir": {
     "imperfeito": { "veniez": { "pt": "vínheis; vinham", "en": "you (pl.) were coming" }, "venions": { "pt": "vínhamos", "en": "we were coming" } },
-    "presente": { "viennent": { "pt": "vêm", "en": "they come" } }
+    "presente": { "viennent": { "pt": "vêm", "en": "they come" } },
+    "subjuntivo": { "venions": { "pt": "venhamos", "en": "we come (subj.)" }, "viennent": { "pt": "venham", "en": "they come (subj.)" } }
   },
   "meilleur": {
     "*": {
@@ -13,6 +14,43 @@
       "meilleure": { "pt": "melhor (f.)", "en": "better; best (f. sg.)" },
       "meilleurs": { "pt": "melhores (m.)", "en": "better; best (m. pl.)" },
       "meilleures": { "pt": "melhores (f.)", "en": "better; best (f. pl.)" }
+    }
+  },
+  "savoir": {
+    "subjuntivo": { "sache": { "pt": "saiba", "en": "know (subj.)" } },
+    "imperativo": { "sache": { "pt": "sabe; saiba", "en": "know!" } },
+    "condicional": { "saurions": { "pt": "saberíamos", "en": "we would know" } },
+    "*": { "su": { "pt": "sabido", "en": "known" } }
+  },
+  "devoir": {
+    "passado simples": { "durent": { "pt": "deveram", "en": "they owed; they had to" } },
+    "subjuntivo": {
+      "devions": { "pt": "devamos", "en": "we owe (subj.)" },
+      "deviez": { "pt": "devais; devam", "en": "you owe (subj.)" },
+      "doivent": { "pt": "devam", "en": "they owe (subj.)" }
+    },
+    "imperativo": { "dois": { "pt": "deve", "en": "owe!" } }
+  },
+  "prendre": {
+    "presente": { "prends": { "pt": "tomo; tomas", "en": "I/you take" } },
+    "imperativo": { "prends": { "pt": "toma", "en": "take!" } },
+    "passado simples": { "pris": { "pt": "tomei; tomaste", "en": "I/you took" } },
+    "imperfeito": { "prenions": { "pt": "tomávamos", "en": "we were taking" }, "preniez": { "pt": "tomáveis", "en": "you were taking" } },
+    "subjuntivo": {
+      "prenions": { "pt": "tomemos", "en": "we take (subj.)" },
+      "preniez": { "pt": "tomeis; tomem", "en": "you take (subj.)" },
+      "prennent": { "pt": "tomem", "en": "they take (subj.)" }
+    }
+  },
+  "connaître": {
+    "presente": { "connais": { "pt": "conheço; conheces", "en": "I/you know" } },
+    "imperativo": { "connais": { "pt": "conhece", "en": "know!" } },
+    "passado simples": { "connus": { "pt": "conheci; conheceste", "en": "I/you knew" } },
+    "imperfeito": { "connaissions": { "pt": "conhecíamos", "en": "we knew" }, "connaissiez": { "pt": "conhecíeis", "en": "you knew" } },
+    "subjuntivo": {
+      "connaissions": { "pt": "conheçamos", "en": "we know (subj.)" },
+      "connaissiez": { "pt": "conheçais; conheçam", "en": "you know (subj.)" },
+      "connaissent": { "pt": "conheçam", "en": "they know (subj.)" }
     }
   }
 }

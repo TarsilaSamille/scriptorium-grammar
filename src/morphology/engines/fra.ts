@@ -680,6 +680,30 @@ export function analyzeFrenchWord(input: string, posHint?: string | null): Frenc
       notes: ['Verbo regular.', ...(aux ? [aux] : [])],
     };
   }
+  if (/^(celui|celle|ceux|celles|ceci|cela)$/.test(word)) {
+    const isNeutral = word === 'ceci' || word === 'cela';
+    return {
+      lemma: isNeutral ? word : 'celui',
+      kind: 'pronoun',
+      stem: isNeutral ? word : 'celui',
+      conj: '—',
+      gloss: isNeutral ? (word === 'ceci' ? 'isto' : 'isso; aquilo') : 'aquele; este; o que',
+      tables: [
+        table(
+          'Pronomes demonstrativos — celui',
+          ['gênero', 'singular', 'plural'],
+          [
+            ['masculino', 'celui', 'ceux'],
+            ['feminino', 'celle', 'celles'],
+            ['neutro', 'ceci / cela', '—'],
+          ],
+          'Pronomes demonstrativos invariáveis em caso (não confundir com os determinantes ce/cet/cette/ces).',
+          'Pronome',
+        ),
+      ],
+      notes: ['Pronome demonstrativo (celui, celle, ceux, celles).'],
+    };
+  }
   if (
     /^(le|la|les|un|une|des|du|de|je|tu|il|elle|on|nous|vous|ils|elles|ce|cette|mon|ton|son|rien|personne|aucun|aucune|quelqu'un|quelqu’un|chacun|chacune|très|plus|moins|bien|mal|oui|non|et|ou|mais|donc|car|ni|que|qui|dont|où|quand|comme|tout|tous|chaque|quelques|sans|avec|pour|par|dans|sur|sous|entre|vers|chez|avant|après|pendant|maintenant|à présent|désormais|dorénavant|toujours|jamais|souvent|déjà|encore|ici|là|hier|aujourd|demain)$/.test(
       word,

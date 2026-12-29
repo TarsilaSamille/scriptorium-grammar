@@ -1,1 +1,101 @@
-{}
+{
+  "sein": {
+    "presente": {
+      "bin": { "pt": "sou; estou", "en": "I am" },
+      "bist": { "pt": "és; estás", "en": "you are" },
+      "ist": { "pt": "é; está", "en": "is" },
+      "sind": { "pt": "somos; estamos; são; estão", "en": "are" },
+      "sind|wir": { "pt": "somos; estamos", "en": "we are" },
+      "sind|sie": { "pt": "são; estão", "en": "they are" },
+      "seid": { "pt": "sois; estais", "en": "you (pl.) are" }
+    },
+    "pretérito": {
+      "war": { "pt": "era; estava; fui; estive", "en": "was" },
+      "war|ich": { "pt": "era; estava; fui", "en": "I was" },
+      "war|er/sie/es": { "pt": "era; estava; foi", "en": "he/she/it was" },
+      "warst": { "pt": "eras; estavas; foste", "en": "you were" },
+      "waren": { "pt": "éramos; estavam; foram", "en": "were" },
+      "waren|wir": { "pt": "éramos; estávamos; fomos", "en": "we were" },
+      "waren|sie": { "pt": "eram; estavam; foram", "en": "they were" },
+      "wart": { "pt": "éreis; estáveis; fostes", "en": "you (pl.) were" }
+    },
+    "conjuntivo": {
+      "sei": { "pt": "seja; esteja", "en": "be (subj. I)" },
+      "seist": { "pt": "sejas; estejas", "en": "you be (subj. I)" },
+      "seien": { "pt": "sejamos; sejam", "en": "be (subj. I)" },
+      "seiet": { "pt": "sejais", "en": "you (pl.) be (subj. I)" },
+      "wäre": { "pt": "fosse; estivesse; seria", "en": "were (subj. II)" },
+      "wärest": { "pt": "fosses; estivesses", "en": "you were (subj. II)" },
+      "wären": { "pt": "fôssemos; fossem", "en": "were (subj. II)" },
+      "wäret": { "pt": "fôsseis; estivésseis", "en": "you (pl.) were (subj. II)" }
+    },
+    "*": {
+      "sein": { "pt": "ser; estar", "en": "to be" },
+      "gewesen": { "pt": "sido; estado", "en": "been" },
+      "sei": { "pt": "sê; está (imperativo)", "en": "be!" },
+      "seid": { "pt": "sede; estai (imperativo)", "en": "be! (pl.)" },
+      "seiend": { "pt": "sendo; estando", "en": "being" }
+    }
+  },
+  "sprechen": {
+    "pretérito": {
+      "sprach": { "pt": "falei; falou", "en": "spoke" },
+      "sprach|ich": { "pt": "falei; falava", "en": "I spoke" },
+      "sprach|er/sie/es": { "pt": "falou; falava", "en": "he/she/it spoke" }
+    },
+    "presente": { "sprechen|wir": { "pt": "falamos", "en": "we speak" }, "sprechen|sie": { "pt": "falam", "en": "they speak" } },
+    "*": { "sprechen": { "pt": "falar", "en": "to speak" }, "gesprochen": { "pt": "falado", "en": "spoken" } }
+  },
+  "geben": {
+    "pretérito": {
+      "gab": { "pt": "dei; deu", "en": "gave" },
+      "gab|ich": { "pt": "dei; dava", "en": "I gave" },
+      "gab|er/sie/es": { "pt": "deu; dava", "en": "he/she/it gave" }
+    },
+    "presente": { "geben|wir": { "pt": "damos", "en": "we give" }, "geben|sie": { "pt": "dão", "en": "they give" } },
+    "*": { "geben": { "pt": "dar", "en": "to give" }, "gegeben": { "pt": "dado", "en": "given" } }
+  },
+  "aufstehen": {
+    "presente": {
+      "stehe auf": { "pt": "levanto-me; levanto", "en": "I rise / stand up" },
+      "aufstehen|wir": { "pt": "levantamo-nos; levantamos", "en": "we rise / stand up" },
+      "aufstehen|sie": { "pt": "levantam-se; levantam", "en": "they rise / stand up" }
+    },
+    "pretérito": {
+      "stand auf": { "pt": "levantei-me; levantou-se", "en": "I/he/she rose" },
+      "stand auf|ich": { "pt": "levantei-me; levantei", "en": "I rose" },
+      "stand auf|er/sie/es": { "pt": "levantou-se; levantou", "en": "he/she/it rose" }
+    },
+    "*": {
+      "aufstehen": { "pt": "levantar-se; erguer-se", "en": "to rise; stand up" },
+      "aufgestanden": { "pt": "levantado; erguido", "en": "risen; stood up" }
+    }
+  },
+  "gehen": {
+    "conjuntivo": {
+      "ginge": { "pt": "fosse; iria", "en": "would go; went (subj. II)" },
+      "ginge|ich": { "pt": "fosse; iria", "en": "I would go (subj. II)" },
+      "ginge|er/sie/es": { "pt": "fosse; iria", "en": "he/she/it would go (subj. II)" },
+      "gingest": { "pt": "fosses; irias", "en": "you would go (subj. II)" },
+      "gingen": { "pt": "fôssemos; fossem; iriam", "en": "would go (subj. II)" },
+      "gingen|wir": { "pt": "fôssemos; iríamos", "en": "we would go (subj. II)" },
+      "gingen|sie": { "pt": "fossem; iriam", "en": "they would go (subj. II)" },
+      "ginget": { "pt": "fôsseis; iríeis", "en": "you (pl.) would go (subj. II)" }
+    },
+    "*": { "gehen": { "pt": "ir; andar", "en": "to go" } }
+  },
+  "lieben": {
+    "presente": { "liebe": { "pt": "amo", "en": "I love" } },
+    "conjuntivo": {
+      "liebte": { "pt": "amasse; amaria", "en": "would love (subj. II)" },
+      "liebte|ich": { "pt": "amasse; amaria", "en": "I would love (subj. II)" },
+      "liebte|er/sie/es": { "pt": "amasse; amaria", "en": "he/she/it would love (subj. II)" },
+      "liebtest": { "pt": "amasses; amarias", "en": "you would love (subj. II)" },
+      "liebten": { "pt": "amássemos; amassem; amariam", "en": "would love (subj. II)" },
+      "liebten|wir": { "pt": "amássemos; amaríamos", "en": "we would love (subj. II)" },
+      "liebten|sie": { "pt": "amassem; amariam", "en": "they would love (subj. II)" },
+      "liebtet": { "pt": "amásseis; amaríeis", "en": "you (pl.) would love (subj. II)" }
+    },
+    "*": { "lieben": { "pt": "amar", "en": "to love" } }
+  }
+}

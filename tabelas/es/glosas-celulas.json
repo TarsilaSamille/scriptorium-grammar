@@ -39,6 +39,7 @@
   "hacer": {
     "*": {
       "hagas": { "pt": "faças", "en": "you may do" },
+      "hecho": { "pt": "feito", "en": "done; made" },
       "hecha": { "pt": "feita", "en": "done / made (fem.)" },
       "hechos": { "pt": "feitos", "en": "done / made (masc. pl.)" }
     }

@@ -714,6 +714,17 @@ export function analyzeEnglishWord(input: string, opts?: MorphAnalyzeOptions): E
     const first = word.split(';')[0]?.trim();
     if (first) return analyzeEnglishWord(first, opts);
   }
+  const theSup = word.match(/^the\s+([a-z]+)$/);
+  if (theSup && (Object.hasOwn(EN_IRREG_DEGREE, theSup[1]) || theSup[1].endsWith('est'))) {
+    const sup = analyzeEnglishWord(theSup[1], opts);
+    if (sup && sup.kind !== 'unknown') {
+      return {
+        ...sup,
+        gloss: sup.lemma === 'good' ? 'o melhor' : sup.gloss,
+        notes: [`Superlativo com artigo definido (“${word}” → ${sup.lemma}).`, ...sup.notes],
+      };
+    }
+  }
   if (word === 'cannot' || word === "can't" || word === 'can’t') {
     return {
       lemma: 'can',

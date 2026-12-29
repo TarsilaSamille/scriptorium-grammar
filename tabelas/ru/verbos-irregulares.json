@@ -44,7 +44,7 @@
     "past": ["ел", "ела", "ело", "ели", "ели", "ели"],
     "imperative": ["ешь", "ешьте"],
     "inf": "есть",
-    "notes": []
+    "notes": ["Atenção à homonímia: «есть» é tanto o infinitivo de «comer» quanto a forma de presente de «быть» («ser; estar; há; existe»)."]
   },
   "дать": {
     "label": "dar (perfectivo)",

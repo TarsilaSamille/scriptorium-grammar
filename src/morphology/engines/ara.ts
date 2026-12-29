@@ -711,6 +711,7 @@ function verbTablesNaqis(display: string, r1: string, r2: string): MorphTable[] 
   ].map((f) => f.replace(`أ${F}أ${S}`, 'آ'));
   const semAlif = k1 === 'و' && !emA;
   const imp = `${semAlif ? '' : `ا${waw ? D : I}`}${tema.replace('أ', 'ئ')}`;
+  const masdarNaqis = MASDAR_I[`${k1}${r2}${waw ? 'و' : 'ي'}`];
   return [
     table(
       `Passado (الماضي) — ${display}`,
@@ -733,6 +734,7 @@ function verbTablesNaqis(display: string, r1: string, r2: string): MorphTable[] 
         ['imperativo 2ª m', `${imp}${emA ? F : waw ? D : I}`],
         ['imperativo 2ª f', emA ? `${imp}${F}ي${S}` : `${imp}${I}ي`],
         ['imperativo 2ª pl m', emA ? `${imp}${F}و${S}ا` : `${imp}${D}وا`],
+        ...(masdarNaqis ? [['masdar (nome verbal)', masdarNaqis] as [string, string]] : []),
         ['particípio ativo', `${k1}${F}ا${r2}ٍ`.replace(`أ${F}ا`, 'آ')],
         ['particípio passivo', `م${F}${k1}${S}${r2}${waw ? `${D}و` : `${I}ي`}${Sh}`],
       ],
@@ -2514,13 +2516,19 @@ export function analyzeArabicWord(
     const rootStr =
       wt === 'ajwaf' && r[1] === 'ا'
         ? `${r[0]}${AJWAF_YA.has(`${r[0]}${r3n}`) ? 'ي' : 'و'}${r3n}`
-        : r.filter(Boolean).join('');
+        : wt === 'naqis' && /[اى]$/.test(r[2] ?? '')
+          ? `${r[0]}${r[1]}${r[2] === 'ا' && !NAQIS_IYA.has(`${r[0]}${r[1]}`) ? 'و' : 'ي'}`
+          : r.filter(Boolean).join('');
     const rootKey = `${r[0]}${r[1] ?? ''}${r[2] ?? ''}`;
     const vInfo = !weak && r.length >= 3 ? VOGAIS_FORMA_I[rootKey] : undefined;
     const vocalizedLemma =
       vInfo && r.length >= 3 && display === rootKey
         ? `${r[0]}\u064E${r[1]}${vInfo[0]}${r[2]}\u064E`
-        : display;
+        : wt === 'ajwaf' && r[1] === 'ا' && display === rootKey
+          ? `${r[0]}\u064Eا${r[2]}\u064E`
+          : wt === 'naqis' && r.length >= 3 && display === rootKey && !NAQIS_IYA.has(`${r[0]}${r[1]}`)
+            ? `${r[0]}\u064E${r[1]}\u064E${r[2]}`
+            : display;
     return {
       lemma: vocalizedLemma,
       kind: weak ? 'verb-weak' : 'verb',

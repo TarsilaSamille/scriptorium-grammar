@@ -8,7 +8,13 @@
     "indicativo": { "possiamo": { "pt": "podemos", "en": "we can" } },
     "congiuntivo": { "possiamo": { "pt": "possamos", "en": "we may/can (subj.)" }, "poteste": { "pt": "pudésseis", "en": "you could/might (subj.)" } }
   },
-  "dire": { "congiuntivo": { "diceste": { "pt": "dissésseis", "en": "you said (subj.)" } } },
+  "dire": {
+    "congiuntivo": { "diceste": { "pt": "dissésseis", "en": "you said (subj.)" } },
+    "cong": { "diceste": { "pt": "dissésseis", "en": "you said (subj.)" } },
+    "imperfetto": { "diceste": { "pt": "dissésseis", "en": "you said (subj.)" } },
+    "passato remoto": { "diceste": { "pt": "dissestes", "en": "you said (past)" } },
+    "imperativo": { "di'": { "pt": "diz!; dize!", "en": "say! (imp.)" } }
+  },
   "*": {
     "*": {
       "facevo": { "pt": "fazia" },
@@ -16,6 +22,7 @@
       "diciamo": { "pt": "dizemos; digamos" },
       "dicevano": { "pt": "diziam" },
       "diceste": { "pt": "dissestes" },
+      "di'": { "pt": "diz!; dize!", "en": "say! (imp.)" },
       "venissi": { "pt": "viesse; viesses" }
     }
   }
