@@ -20,5 +20,6 @@
   "煮る": { "romaji": "niru", "gloss": "cozinhar" },
   "鋳る": { "romaji": "iru", "gloss": "fundir (metal)" },
   "話せる": { "romaji": "hanaseru", "gloss": "poder falar" },
-  "言える": { "romaji": "ieru", "gloss": "poder dizer" }
+  "言える": { "romaji": "ieru", "gloss": "poder dizer" },
+  "見させる": { "romaji": "misaseru", "gloss": "fazer ver (causativo de 見る)" }
 }

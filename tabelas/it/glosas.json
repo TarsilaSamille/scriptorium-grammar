@@ -43,5 +43,7 @@
   "fanno": { "pt": "fazem", "en": "they do; they make" },
   "facevo": { "pt": "fazia", "en": "I was doing; I used to make" },
   "facevi": { "pt": "fazias", "en": "you were doing; you used to make" },
-  "faranno": { "pt": "farão", "en": "they will do; they will make" }
+  "faranno": { "pt": "farão", "en": "they will do; they will make" },
+  "dì": { "pt": "dia (substantivo; cf. di' = imperativo de dire)", "en": "day (noun; cf. di' = imperative of dire)" },
+  "perché": { "pt": "porque; pois; para que", "en": "because; why; so that" }
 }

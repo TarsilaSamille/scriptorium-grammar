@@ -10,7 +10,14 @@
       "אֱלֹהַי": { "pt": "meu Deus" },
       "אֱלֹהֶיהָ": { "pt": "seu Deus (dela)" },
       "אֱלֹהֵיהֶם": { "pt": "seu Deus (deles)" },
-      "אֱלֹהֵיהֶן": { "pt": "seu Deus (delas)" }
+      "אֱלֹהֵיהֶן": { "pt": "seu Deus (delas)" },
+      "דְּבָרֵנוּ": { "pt": "nossa palavra", "en": "our word" },
+      "דְּבָרֶיהָ": { "pt": "suas palavras (dela)", "en": "her words" },
+      "גְּדוֹלוֹת": { "pt": "grandes (fem. pl.)", "en": "great (f.pl.)" },
+      "מַלְכֵי": { "pt": "reis de", "en": "kings of" },
+      "מְלָכֵינוּ": { "pt": "nossos reis", "en": "our kings" },
+      "שִׁמְרוּ": { "pt": "guardai! (Qal imp. mpl)", "en": "keep! (Qal imp. m.pl.)" },
+      "שִׁמְּרוּ": { "pt": "guardaram (Pi'el qatal 3pl)", "en": "they kept (Pi'el qatal 3pl)" }
     }
   }
 }

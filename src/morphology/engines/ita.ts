@@ -425,7 +425,7 @@ export function analyzeItalianWord(input: string): ItalianAnalysis | null {
       tables: [
         table(
           `Contração — ${word}`,
-          ['forma', 'decomposição'],
+          ['forma', 'nota'],
           [[word, parts]],
           'Preposição articulada (preposição + artigo definido).',
           'Preposição',
@@ -476,6 +476,28 @@ export function analyzeItalianWord(input: string): ItalianAnalysis | null {
     };
   }
 
+  // ERR-708: dì (com acento grave) = dia (substantivo invariável) × di' (com apóstrofo) = imperativo de dire.
+  if (word === 'dì') {
+    return {
+      lemma: 'dì',
+      kind: 'noun',
+      stem: 'dì',
+      conj: '—',
+      gloss: 'dia',
+      tables: [
+        nounNumberTable({
+          word: 'dì',
+          plural: 'dì',
+          note: "Substantivo masculino invariável («dia»). Não confundir com «di'» (com apóstrofo), imperativo 2ª sg de «dire» (diz!/dize!).",
+          section: SEC_NOUN,
+        }),
+      ],
+      notes: [
+        "«dì» (com acento grave) = «dia» (substantivo masculino invariável).",
+        "Referência cruzada: não confundir com «di'» (com apóstrofo), imperativo 2ª pessoa do singular de «dire» («diz!; dize!»).",
+      ],
+    };
+  }
   // ERR-76: `si` é pronome (reflexivo), não substantivo nem clítico de verbo.
   if (word === 'si') {
     return invariantResult({

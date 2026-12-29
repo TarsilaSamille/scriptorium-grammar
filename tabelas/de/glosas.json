@@ -41,6 +41,19 @@
   "lieben": { "pt": "amar", "en": "love" },
   "gnade": { "pt": "graça", "en": "grace" },
   "er": { "pt": "ele", "en": "he" },
+  "ich": { "pt": "eu", "en": "I" },
+  "du": { "pt": "tu; você", "en": "you (sg.)" },
+  "sie": { "pt": "ela; eles/elas; o(a) senhor(a)", "en": "she; they; you (formal)" },
+  "es": { "pt": "ele/ela (neutro); isso", "en": "it" },
+  "wir": { "pt": "nós", "en": "we" },
+  "ihr": { "pt": "vós; vocês; a ela; seu/sua", "en": "you (pl.); to her; her/their" },
+  "meiner": { "pt": "de mim (gen. de ich)", "en": "of me (gen. of ich)" },
+  "mich": { "pt": "me (acus. de ich)", "en": "me (acc. of ich)" },
+  "mir": { "pt": "a mim, me (dat. de ich)", "en": "to me (dat. of ich)" },
+  "dich": { "pt": "te (acus. de du)", "en": "you (acc. sg.)" },
+  "dir": { "pt": "a ti, te (dat. de du)", "en": "to you (dat. sg.)" },
+  "ihn": { "pt": "o, ele (acus. de er)", "en": "him (acc. of er)" },
   "ihm": { "pt": "a ele, lhe", "en": "to him" },
-  "aufstehen": { "pt": "levantar-se; erguer-se", "en": "levantar-se; erguer-se" }
+  "groß": { "pt": "grande", "en": "great; large; tall" },
+  "aufstehen": { "pt": "levantar-se; erguer-se", "en": "to stand up; rise" }
 }

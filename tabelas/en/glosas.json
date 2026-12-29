@@ -123,5 +123,7 @@
   "leap": { "pt": "saltar; pular", "en": "to leap; jump" },
   "clothe": { "pt": "vestir; cobrir", "en": "to clothe; dress" },
   "shoe": { "pt": "calçar", "en": "to shoe; put shoes on" },
+  "saith": { "pt": "diz (forma arcaica KJV de say)", "en": "says (archaic KJV 3rd sg. of say)" },
+  "best": { "pt": "o melhor; melhor (superlativo de good)", "en": "best — superlative of good" },
   "the best": { "pt": "o melhor", "en": "the best — superlative of good" }
 }

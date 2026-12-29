@@ -922,8 +922,9 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
       }
     }
   }
-  // ERR-589: graus comparativos/superlativos irregulares (melior → bonus).
-  const grauIrreg = LA_GRAU_PARA_POSITIVO[_laLow];
+  // ERR-589/732: graus comparativos/superlativos irregulares (melior → bonus, major/maior → magnus).
+  const _laLowI = _laLow.replace(/j/g, 'i');
+  const grauIrreg = LA_GRAU_PARA_POSITIVO[_laLow] ?? LA_GRAU_PARA_POSITIVO[_laLowI];
   if (grauIrreg) {
     const notaGrau = LA_GRAUS_IRREGULARES[grauIrreg.positivo];
     return {
@@ -932,10 +933,35 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
       stem: grauIrreg.positivo.replace(/us$/, ''),
       tables: adjectiveTables(grauIrreg.positivo),
       notes: [
-        `${_laLow}: ${grauIrreg.grau} irregular de ${grauIrreg.positivo}.`,
+        `${_laLow}: ${grauIrreg.grau} irregular de ${grauIrreg.positivo}.${_laLow !== _laLowI ? ` (grafia com j equivalente a ${_laLowI})` : ''}`,
         ...(notaGrau ? [notaGrau] : []),
       ],
       gloss: LA_GLOSS[grauIrreg.positivo],
+    };
+  }
+  // ERR-732: tabela dedicada para ego (evita agregar 85 formas da lista genérica de pronomes).
+  if (_laLow === 'ego') {
+    return {
+      lemma: 'ego',
+      kind: 'pronoun',
+      stem: 'e',
+      tables: [
+        table(
+          'Pronome pessoal — ego',
+          ['Caso', '1ª sg.', '1ª pl. (nos)'],
+          [
+            ['Nominativo', 'ego', 'nos'],
+            ['Genitivo', 'mei', 'nostrum / nostri'],
+            ['Dativo', 'mihi', 'nobis'],
+            ['Acusativo', 'me', 'nos'],
+            ['Ablativo', 'me (mecum)', 'nobis (nobiscum)'],
+          ],
+          'Pronome pessoal de 1ª pessoa. mecum = ego + cum (comigo).',
+          'Pronome',
+        ),
+      ],
+      notes: ['Pronome pessoal de 1ª pessoa do singular (ego). mecum = ego + cum (comigo).'],
+      gloss: 'eu',
     };
   }
   const punt = LA_PUNCTUAL[_laLow];
@@ -1735,8 +1761,12 @@ export function latinLemmaOfForm(form: string): string[] {
     .toLowerCase()
     .replace(/æ/g, 'ae')
     .replace(/œ/g, 'oe');
+  const lowI = low.replace(/j/g, 'i');
+  const grau = LA_GRAU_PARA_POSITIVO[low] ?? LA_GRAU_PARA_POSITIVO[lowI];
+  if (grau) return [grau.positivo];
   const surfaces = [low];
+  if (lowI !== low) surfaces.push(lowI);
   // Enclítica -que: "dixitque" aponta para dicere, não para um lema dixitque.
   if (low.endsWith('que') && low.length > 4) surfaces.push(low.slice(0, -3));
-  return lemmaOfForm(latinIdx(), analyzeLatinWord, isLaVerb, surfaces);
+  return [...new Set(lemmaOfForm(latinIdx(), analyzeLatinWord, isLaVerb, surfaces))];
 }

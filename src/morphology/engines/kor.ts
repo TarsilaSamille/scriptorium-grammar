@@ -303,6 +303,7 @@ function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
     ['honorífico (presente)', `${temaHonFinal}시다`],
     ['honorífico (passado)', `${temaHonFinal}셨다`],
     ['honorífico conectivo (“pois…”)', `${temaHonFinal}시니`],
+    ['honorífico conectivo bíblico (-시사)', `${temaHonFinal}시사`],
     ['honorífico passado conectivo', `${temaHonFinal}셨으니`],
     ['honorífico atributivo (“que…”)', `${temaHonFinal}신`],
   ];
@@ -350,7 +351,7 @@ function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
           : (raiz.charCodeAt(raiz.length - 1) - 0xac00) % 28 === 0
           ? `Quando a raiz termina em vogal, essa vogal se funde com a da desinência (${raiz} + 아요/어요 vira uma sílaba só no polido e no passado); antes de consoante, fica igual (${raiz}고, ${raiz}지).`
           : 'O coreano conjuga colando a desinência na raiz: depois de consoante final, a desinência começa por 아/어 (먹어요) ou 으 (먹으니).',
-    'Verbo',
+    adjetivo ? 'Adjetivo' : 'Verbo',
   );
 }
 
@@ -558,13 +559,22 @@ function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }
     if (word === '하시다') {
       extraNotes.push('Segmentação: 하- (raiz de 하다) + -시- (honorífico) + -다 (dicionário).');
     }
+    const kindLabelPt: Record<string, string> = {
+      proper: 'Nome próprio',
+      adverb: 'Advérbio',
+      particle: 'Partícula',
+      verb: 'Verbo',
+      adjective: 'Adjetivo',
+      noun: 'Substantivo',
+    };
+    const labelPt = kindLabelPt[exc.kind] ?? 'Substantivo';
     return {
       lemma: exc.lemma,
       kind: exc.kind,
       gloss: exc.gloss,
       tables: [
         table(
-          `${exc.kind === 'proper' ? 'Nome próprio' : exc.kind === 'adverb' ? 'Advérbio' : exc.kind === 'particle' ? 'Partícula' : exc.kind === 'verb' ? 'Verbo' : 'Substantivo'} — ${word}`,
+          `${labelPt} — ${word}`,
           ['forma', 'lema', 'papel'],
           word === '하시다'
             ? [
@@ -574,11 +584,11 @@ function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }
               ]
             : [[word, exc.lemma, exc.papel ?? (exc.kind === 'proper' ? 'Nome próprio' : 'não flexiona')]],
           exc.papel ?? 'Forma conferida à mão.',
-          exc.kind,
+          labelPt,
         ),
       ],
       notes: [
-        `${word} → lema ${exc.lemma} (${exc.kind}); ${exc.gloss ?? ''}`,
+        `${word} → lema ${exc.lemma} (${labelPt}); ${exc.gloss ?? ''}`,
         ...extraNotes,
         'Coreano não flexiona: caso e papel vêm de partículas coladas.',
       ],
@@ -613,7 +623,13 @@ function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }
       return {
         ...analise,
         lemma: irrLema,
-        notes: [`${word} → ${irrLema}${desinenciaNota}.`, ...analise.notes],
+        notes: [
+          `${word} → ${irrLema}${desinenciaNota}.`,
+          ...(irrLema === '듣다' && (word === '들었다' || word === '들어')
+            ? ['Homônimo: 들다 (“entrar; levantar; segurar”) também gera 들었다/들어 no passado/conectivo — confira o contexto.']
+            : []),
+          ...analise.notes,
+        ],
       };
     }
   }
@@ -685,11 +701,24 @@ function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }
     const base = krv[2].startsWith('하') ? `${krv[1]}하다` : `${krv[1]}다`;
     const analise = analyzeKoreanWord(base, { posHint: 'verb' });
     if (analise && analise.kind !== 'particle') {
+      const suf = krv[2].replace(/^하/, '');
+      const isHon = /[시십셔셨]/.test(krv[2]);
+      const segTable = table(
+        `Blocos — ${word}`,
+        ['parte', 'função'],
+        [
+          [base.slice(0, -1), `radical de ${base}`],
+          [`-${suf}`, isHon ? 'desinência bíblica honorífica (-시-)' : 'desinência bíblica KRV'],
+        ],
+        'Segmentação da forma bíblica encontrada no texto.',
+        'Blocos',
+      );
       return {
         ...analise,
         lemma: base,
         kind: 'verb',
-        notes: [`${word} = ${base.slice(0, -1)} + -${krv[2].replace(/^하/, '')} (${/[시십셔셨]/.test(krv[2]) ? 'com o -시- honorífico, usado quando o sujeito é Deus ou alguém respeitado' : 'desinência bíblica'}) → ${base}.`, ...analise.notes],
+        tables: [...analise.tables, segTable],
+        notes: [`${word} = ${base.slice(0, -1)} + -${suf} (${isHon ? 'com o -시- honorífico, usado quando o sujeito é Deus ou alguém respeitado' : 'desinência bíblica'}) → ${base}.`, ...analise.notes],
       };
     }
   }
@@ -1035,6 +1064,9 @@ function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }
     ],
     notes: [
       `Leitura: ${romanizacao}.`,
+      ...(word === '부르'
+        ? ['Nota: “부르” pode ser um nome próprio/empréstimo (ex.: Pur) ou o radical irregular de 부르다 (“chamar; cantar”) — confira o contexto.']
+        : []),
       'Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.',
     ],
   };

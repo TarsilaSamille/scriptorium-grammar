@@ -38,15 +38,15 @@
   ],
   "conjunction": [
     {
-      "caption": "Congiunzioni",
-      "head": ["Congiunzione", "Funzione"],
+      "caption": "Conjunções",
+      "head": ["Conjunção", "Função"],
       "rows": [
-        ["e, o, ma", "aggiunta, alternativa, opposizione"],
+        ["e, o, ma", "adição, alternativa, oposição"],
         ["perché, poiché, siccome", "causa"],
         ["quando, mentre, finché", "tempo"],
-        ["se, benché, sebbene", "condizione, concessione"],
-        ["affinché, perché", "scopo"],
-        ["quindi, allora, per cui", "conclusione"]
+        ["se, benché, sebbene", "condição, concessão"],
+        ["affinché, perché", "finalidade"],
+        ["quindi, allora, per cui", "conclusão"]
       ]
     }
   ],

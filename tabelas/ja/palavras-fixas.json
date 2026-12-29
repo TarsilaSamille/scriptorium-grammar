@@ -28,5 +28,12 @@
   "正い": { "lemma": "正しい", "kind": "adjective-i", "gloss": "certo; correto" },
   "良し": { "lemma": "良い", "kind": "adjective-i", "gloss": "bom" },
   "しかり": { "lemma": "しかり", "kind": "particle", "gloss": "sim; assim é" },
-  "おいて": { "lemma": "おいて", "kind": "particle", "gloss": "em; no (lugar, tempo ou assunto)" }
+  "おいて": { "lemma": "おいて", "kind": "particle", "gloss": "em; no (lugar, tempo ou assunto)" },
+  "しろ": { "lemma": "する", "kind": "verb-irregular", "gloss": "faz! (imperativo)" },
+  "こうして": { "lemma": "こうして", "kind": "adverb", "gloss": "assim; deste modo" },
+  "良く": { "lemma": "良い", "kind": "adjective-i", "gloss": "bem; de forma correta (forma adverbial de 良い)" },
+  "良くない": { "lemma": "良い", "kind": "adjective-i", "gloss": "não é bom; não é correto (negativo de 良い)" },
+  "見": { "lemma": "見る", "kind": "verb-ichidan", "gloss": "ver (forma de ligação 連用形)" },
+  "食べたら": { "lemma": "食べる", "kind": "verb-ichidan", "gloss": "se/quando comer (condicional -たら)" },
+  "書け": { "lemma": "書く", "kind": "verb-godan", "gloss": "escreve! (imperativo)" }
 }

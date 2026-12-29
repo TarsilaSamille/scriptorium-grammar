@@ -100,7 +100,12 @@
         ["の", "no", "liga duas palavras: \"de\", no lugar do genitivo", "母の — da mãe"],
         ["も", "mo", "também; troca o は de tópico", "私も — eu também"],
         ["や", "ya", "lista elementos: \"e\" entre eles", "本や紙 — livros e papéis"],
-        ["から", "kara", "origem, ponto de partida; com まで, \"de … até\"", "東京から — de Tóquio; 9時から — das nove"],
+        [
+          "から",
+          "kara",
+          "origem, ponto de partida (com まで, \"de … até\"); causa: \"porque\"",
+          "東京から — de Tóquio; 9時から — das nove; 雨だから — porque chove"
+        ],
         ["まで", "made", "fim de um intervalo; com から, \"de … até\"", "5時まで — até as cinco"],
         ["か", "ka", "partícula interrogativa, colada no fim da frase", "誰ですか — quem é?"],
         ["ね", "ne", "confirmação: \"né?\", \"não é?\"", "そうですね — é, não é?"],

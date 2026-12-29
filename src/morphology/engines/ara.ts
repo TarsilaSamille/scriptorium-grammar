@@ -19,6 +19,7 @@ import PARTICLES_JSON from '../../../tabelas/ar/particulas.json';
 import PROCLITICS_JSON from '../../../tabelas/ar/procliticos.json';
 import MASDAR_I_JSON from '../../../tabelas/ar/masdar-forma-1.json';
 import AR_PREP_SUFIXO_JSON from '../../../tabelas/ar/preposicoes-com-sufixo.json';
+import AR_GLOSAS_JSON from '../../../tabelas/ar/glosas.json';
 import { detectProperNoun } from '../properNouns';
 import { directSurfaceLemmas } from '../fullIndex';
 import { table, properNounTable, NOTE_PROPER, type MorphTable } from '../morph-common';
@@ -1709,13 +1710,23 @@ export function analyzeArabicWord(
     // prefixo ficava como radical (*يغف) e o motor conjugava *يَغَفَ.
     const imp = new RegExp(`^([يتنأ])\u064E${L}\u0652${L}([\u064E\u064F\u0650])([\u0621-\u0647\u0648\u064A])\u064F?$`, 'u').exec(v);
     // أَفْعَلَ (forma IV, passado) e أَوْفَى não são imperfeito: com أَ exige
-    // ِ/ُ na 2ª radical, e a 3ª não pode ser ى/ا.
-    if (imp && imp[1] === 'أ' && imp[4] === '\u064E') imp.length = 0;
+    // ِ/ُ na 2ª radical, OU damma final (أَعْلَمُ = 1sg pres., ≠ أَعْلَمَ IV passado).
+    if (imp && imp[1] === 'أ' && imp[4] === '\u064E' && !v.endsWith('\u064F')) imp.length = 0;
     if (imp && imp.length && (!opts?.posHint || opts.posHint === 'verb')) {
       const raiz = `${imp[2]}${imp[3]}${imp[5]}`;
       const base = analyzeArabicWord(raiz, { posHint: 'verb', verbete: true });
       if (base && /verb/.test(base.kind)) {
         return { ...base, notes: [`Imperfeito (المضارع): ${word} = prefixo ${imp[1]}ـ + raiz ${raiz.split('').join('-')}.`, ...(base.notes ?? [])] };
+      }
+    }
+    // ERR-722 / ERR-646: passado (الماضي) vocalizado com sufixo pessoal (-ْتَ/-ْتُ/-ْتِ/-ُوا)
+    const perf = new RegExp(`^${L}\u064E${L}[\u064E\u064F\u0650]${L}(?:\u0652(ت[\u064E\u064F\u0650]|نَا|تُمْ|تُنَّ)|\u064Fوا)$`, 'u').exec(v);
+    if (perf && (!opts?.posHint || opts.posHint === 'verb')) {
+      const raiz = `${perf[1]}${perf[2]}${perf[3]}`;
+      const base = analyzeArabicWord(raiz, { posHint: 'verb', verbete: true });
+      if (base && /verb/.test(base.kind)) {
+        const suf = perf[4] ? `-${perf[4]}` : '-ُوا';
+        return { ...base, lemma: raiz, notes: [`Passado (الماضي): ${word} = raiz ${raiz.split('').join('-')} + sufixo ${suf}.`, ...(base.notes ?? [])] };
       }
     }
     // ERR-273: maṣdar da forma II تَفْعِيل (تَعْلِيم → raiz ع-ل-م): substantivo.
@@ -1740,15 +1751,19 @@ export function analyzeArabicWord(
           ]
         : undefined;
       const n = rows ? null : nounTables(word, bare);
+      const isAdjFail = Boolean(fail && (ADJECTIVE_LEX_JSON as string[]).includes(bare));
+      const gMap = AR_GLOSAS_JSON as Record<string, { pt?: string }>;
+      const glossPt = gMap[word]?.pt ?? gMap[bare]?.pt;
       return {
         lemma: word,
-        kind: 'noun',
+        kind: isAdjFail ? 'adjective' : 'noun',
         stem: word,
         root: raiz,
         tables: rows
           ? [table(`Substantivo — ${word}`, ['caso', 'forma'], rows, 'Masculino, abstrato: só singular na Bíblia (o reino, o poder).', SEC_NOUN)]
           : n!.tables,
         notes: [`${word}: ${molde}, raiz ${raiz.split('').join('-')}.`, ...(n?.notes ?? [])],
+        ...(glossPt ? { gloss: glossPt } : {}),
       };
     }
   }
@@ -2084,6 +2099,8 @@ export function analyzeArabicWord(
     }
     const n = nounTables(word, letters);
     const isAdj = hint === 'adjective';
+    const gMap = AR_GLOSAS_JSON as Record<string, { pt?: string }>;
+    const glossPt = gMap[word]?.pt ?? gMap[letters]?.pt;
     return {
       lemma: word,
       kind: isAdj ? 'adjective' : 'noun',
@@ -2095,6 +2112,7 @@ export function analyzeArabicWord(
       notes: isAdj
         ? ['Adjetivo: concorda em gênero/número; use a tabela nominal como referência.', ...n.notes]
         : n.notes,
+      ...(glossPt ? { gloss: glossPt } : {}),
     };
   }
   if (
@@ -2269,6 +2287,8 @@ export function analyzeArabicWord(
   // Particípio passivo Forma I (اسم مفعول — padrão مفعول, ex. مَكْتُوبٌ, مَعْلُومٌ, مَحْبُوبٌ)
   if (!hint && letters.length === 5 && letters[0] === 'م' && letters[3] === 'و') {
     const nt = nounTables(word, letters);
+    const gMap = AR_GLOSAS_JSON as Record<string, { pt?: string }>;
+    const glossPt = gMap[word]?.pt ?? gMap[letters]?.pt;
     return {
       lemma: word,
       kind: 'adjective',
@@ -2276,6 +2296,7 @@ export function analyzeArabicWord(
       root: `${letters[1]} ${letters[2]} ${letters[4]}`,
       tables: nt.tables,
       notes: [`Particípio passivo (اسم مفعول — padrão مَفْعُول) da raiz ${letters[1]}-${letters[2]}-${letters[4]}.`, ...nt.notes],
+      ...(glossPt ? { gloss: glossPt } : {}),
     };
   }
   const properAr = detectProperNoun(stripProclitics(letters)) ?? detectProperNoun(word);
@@ -2512,10 +2533,15 @@ export function analyzeArabicWord(
               const i = !v || v[1] === '\u064F' ? 'يَفْعُلُ' : v[1] === '\u0650' ? 'يَفْعِلُ' : 'يَفْعَلُ';
               return `Verbo I forma, raiz sã (${p} / ${i}).`;
             })(),
+            ...(rootKey === 'ملك'
+              ? ['Alternância nominal: com vogais مَلِك = substantivo “rei” (plural مُلُوك).']
+              : []),
           ],
     };
   }
   const n = nounTables(word, letters);
+  const gMap = AR_GLOSAS_JSON as Record<string, { pt?: string }>;
+  const glossPt = gMap[word]?.pt ?? gMap[letters]?.pt;
   return {
     lemma: word,
     kind: 'noun',
@@ -2523,6 +2549,7 @@ export function analyzeArabicWord(
     root: '—',
     tables: [...n.tables, ...pronounTables().slice(0, 0)],
     notes: n.notes,
+    ...(glossPt ? { gloss: glossPt } : {}),
   };
 }
 

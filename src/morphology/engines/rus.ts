@@ -814,9 +814,10 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
       notes: ['Substantivo comum — exceção nominal para evitar classificação verbal incorreta.', ...n.notes],
     };
   }
-  // ERR-537: preposicional singular neutro em -е → -о (Слове → слово).
+  // ERR-537/776: preposicional singular neutro em -е (Слове → слово) e gen. sg. / nom.-acus. pl. (Слова → слово).
   const RU_NEUTER_PREP_E: Record<string, string> = {
     слове: 'слово',
+    слова: 'слово',
     деле: 'дело',
     теле: 'тело',
     небе: 'небо',
@@ -826,13 +827,17 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
   if (hint !== 'verb' && RU_NEUTER_PREP_E[word]) {
     const lema = RU_NEUTER_PREP_E[word];
     const n = nounTables(lema);
+    const casoNote =
+      word === 'слова'
+        ? `${word} → ${lema} (genitivo singular ou nom./acus. plural, 2ª declinação neutra).`
+        : `${word} → ${lema} (preposicional singular, 2ª declinação neutra).`;
     return {
       lemma: lema,
       kind: 'noun',
       stem: lema.slice(0, -1),
       conj: '—',
       tables: n.tables,
-      notes: [`${word} → ${lema} (preposicional singular, 2ª declinação neutra).`, ...n.notes, `Gênero: ${n.gender}.`],
+      notes: [casoNote, ...n.notes, `Gênero: ${n.gender}.`],
     };
   }
   if (COMPOUND[word] && !temRaizRu(word)) {

@@ -17,6 +17,21 @@
         "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
         "rows": [["ativo", "ἔσομαι", "ἔσῃ", "ἔσται", "ἐσόμεθα", "ἔσεσθε", "ἔσονται"]]
       },
+      {
+        "caption": "Subjuntivo — presente",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "ὦ", "ᾖς", "ᾖ", "ὦμεν", "ἦτε", "ὦσι(ν)"]]
+      },
+      {
+        "caption": "Imperativo — presente",
+        "head": ["", "2ª sg", "3ª sg", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "ἴσθι", "ἔστω", "ἔστε", "ἔστων"]]
+      },
+      {
+        "caption": "Particípio — ser",
+        "head": ["tempo", "masc.", "fem.", "neutro"],
+        "rows": [["presente", "ὤν", "οὖσα", "ὄν"], ["futuro", "ἐσόμενος", "ἐσομένη", "ἐσόμενον"]]
+      },
       { "caption": "Infinitivos", "head": ["tempo", "forma"], "rows": [["presente", "εἶναι"], ["futuro", "ἔσεσθαι"]] }
     ],
     "notes": ["Verbo atemático: sem vogal temática; memorizar as formas."]

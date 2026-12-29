@@ -1,8 +1,18 @@
 {
-  "aller": { "imperfeito": { "allions": { "pt": "íamos", "en": "we were going" } } },
+  "aller": {
+    "imperfeito": { "allions": { "pt": "íamos", "en": "we were going" }, "alliez": { "pt": "íeis", "en": "you (pl.) were going" } },
+    "presente": { "alliez": { "pt": "vades; vão (subj.)", "en": "you (pl.) go (subj.)" } }
+  },
   "venir": {
     "imperfeito": { "veniez": { "pt": "vínheis; vinham", "en": "you (pl.) were coming" }, "venions": { "pt": "vínhamos", "en": "we were coming" } },
     "presente": { "viennent": { "pt": "vêm", "en": "they come" } }
   },
-  "meilleur": { "*": { "meilleures": { "pt": "melhores (f.)", "en": "better; best (f. pl.)" } } }
+  "meilleur": {
+    "*": {
+      "meilleur": { "pt": "melhor (m.)", "en": "better; best (m. sg.)" },
+      "meilleure": { "pt": "melhor (f.)", "en": "better; best (f. sg.)" },
+      "meilleurs": { "pt": "melhores (m.)", "en": "better; best (m. pl.)" },
+      "meilleures": { "pt": "melhores (f.)", "en": "better; best (f. pl.)" }
+    }
+  }
 }

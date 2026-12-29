@@ -59,7 +59,7 @@
   "سمع": { "pt": "ouvir", "en": "hear" },
   "كتب": { "pt": "escrever", "en": "write" },
   "فعل": { "pt": "fazer", "en": "do" },
-  "علم": { "pt": "saber", "en": "know" },
+  "علم": { "pt": "conhecimento; ciência; saber", "en": "knowledge; science; know" },
   "قدر": { "pt": "poder", "en": "can" },
   "أعطى": { "pt": "dar", "en": "give" },
   "كان": { "pt": "ser", "en": "be" },
@@ -150,5 +150,17 @@
   "أَمْلِكُ": { "pt": "eu reino", "en": "I reign; I possess" },
   "كبير": { "pt": "grande", "en": "great; big" },
   "مَلَكَ": { "pt": "reinar; possuir", "en": "to reign; to possess" },
-  "مُلُوك": { "pt": "reis", "en": "kings" }
+  "مُلُوك": { "pt": "reis", "en": "kings" },
+  "كَاتِب": { "pt": "escritor; escriba; o que escreve", "en": "writer; scribe" },
+  "كاتب": { "pt": "escritor; escriba; o que escreve", "en": "writer; scribe" },
+  "مَكْتُوب": { "pt": "escrito; carta", "en": "written; letter" },
+  "مكتوب": { "pt": "escrito; carta", "en": "written; letter" },
+  "عِلْم": { "pt": "conhecimento; ciência", "en": "knowledge; science" },
+  "صَالِح": { "pt": "justo; bom; virtuoso", "en": "righteous; good" },
+  "صالح": { "pt": "justo; bom; virtuoso", "en": "righteous; good" },
+  "عَلِمُوا": { "pt": "eles souberam", "en": "they knew" },
+  "أَعْلَمُ": { "pt": "eu sei", "en": "I know" },
+  "خَلَقْتَ": { "pt": "tu criaste", "en": "you (m.sg.) created" },
+  "خَلَقَ": { "pt": "criar; criou", "en": "create; created" },
+  "خلق": { "pt": "criar", "en": "create" }
 }

@@ -51,15 +51,15 @@
   ],
   "conjunction": [
     {
-      "caption": "Conjunctions",
-      "head": ["Conjonction", "Fonction"],
+      "caption": "Conjunções",
+      "head": ["Conjunção", "Função"],
       "rows": [
-        ["et, ou, mais", "addition, alternative, opposition"],
-        ["car, parce que, puisque", "cause"],
-        ["quand, lorsque, pendant que", "temps"],
-        ["si, bien que, quoique", "condition, concession"],
-        ["pour que, afin que", "but"],
-        ["donc, alors, par conséquent", "conséquence"]
+        ["et, ou, mais", "adição, alternativa, oposição"],
+        ["car, parce que, puisque", "causa"],
+        ["quand, lorsque, pendant que", "tempo"],
+        ["si, bien que, quoique", "condição, concessão"],
+        ["pour que, afin que", "finalidade"],
+        ["donc, alors, par conséquent", "consequência"]
       ]
     }
   ],

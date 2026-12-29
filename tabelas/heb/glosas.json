@@ -107,5 +107,12 @@
   "בָּנַי": { "pt": "meus filhos", "en": "my sons" },
   "וּבְנֵי": { "pt": "e os filhos de", "en": "and the sons of" },
   "לִבְנֵי": { "pt": "aos filhos de; para os filhos de", "en": "to the sons of" },
-  "מִבְּנֵי": { "pt": "dos filhos de", "en": "from the sons of" }
+  "מִבְּנֵי": { "pt": "dos filhos de", "en": "from the sons of" },
+  "דְּבָרֵנוּ": { "pt": "nossa palavra", "en": "our word" },
+  "דְּבָרֶיהָ": { "pt": "suas palavras", "en": "her words" },
+  "גְּדוֹלוֹת": { "pt": "grandes (fem. pl.)", "en": "great (f.pl.)" },
+  "מַלְכֵי": { "pt": "reis de", "en": "kings of" },
+  "מְלָכֵינוּ": { "pt": "nossos reis", "en": "our kings" },
+  "שִׁמְרוּ": { "pt": "guardai! (Qal imp. mpl)", "en": "keep! (Qal imp. m.pl.)" },
+  "שִׁמְּרוּ": { "pt": "guardaram (Pi'el qatal 3pl)", "en": "they kept (Pi'el qatal 3pl)" }
 }

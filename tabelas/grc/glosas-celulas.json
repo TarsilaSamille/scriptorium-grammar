@@ -15,13 +15,29 @@
     }
   },
   "ἀγαπάω": {
+    "presente": { "ἀγαπῶ": { "pt": "amo", "en": "I love (pres. ind. act 1sg)" } },
     "imperfeito": { "ἠγαπᾶτε": { "pt": "vós amáveis", "en": "you (pl.) were loving" } },
+    "futuro": { "ἀγαπήσω": { "pt": "amarei", "en": "I will love (fut. ind. act 1sg)" } },
     "perfeito": { "ἠγαπήκαμεν": { "pt": "amamos", "en": "we have loved" } },
     "imperativo": {
-      "ἀγαπῶ": { "pt": "ama tu (médio/passivo)", "en": "love! (imp. pres. mid-pass 2sg)" },
+      "ἀγαπῶ": { "pt": "sê amado / ama-te (médio/passivo)", "en": "be loved! (imp. pres. mid-pass 2sg)" },
       "ἀγαπῶντων": { "pt": "amem eles", "en": "let them love (imp. pres. act 3pl)" }
     },
-    "subjuntivo": { "ἀγαπήσω": { "pt": "que eu ame", "en": "that I may love (subj. aor 1sg)" } }
+    "subjuntivo": {
+      "ἀγαπῶ": { "pt": "que eu ame", "en": "that I may love (subj. pres. act 1sg)" },
+      "ἀγαπήσω": { "pt": "que eu ame", "en": "that I may love (subj. aor 1sg)" }
+    }
   },
+  "λύω": {
+    "presente": { "λύετε": { "pt": "soltais", "en": "you (pl.) loosen (pres. ind. act 2pl)" } },
+    "futuro": { "λύσω": { "pt": "soltarei", "en": "I will loosen (fut. ind. act 1sg)" } },
+    "subjuntivo": { "λύσω": { "pt": "que eu solte", "en": "that I may loosen (subj. aor 1sg)" } },
+    "imperativo": {
+      "λύετε": { "pt": "soltai", "en": "loosen! (imp. pres. act 2pl)" },
+      "λυόντων": { "pt": "soltem eles", "en": "let them loosen (imp. pres. act 3pl)" }
+    },
+    "particípio": { "λυόντων": { "pt": "dos que soltam", "en": "of those loosening (part. pres. act gen. pl.)" } }
+  },
+  "εἰμί": { "futuro": { "ἐσόμεθα": { "pt": "seremos; estaremos", "en": "we will be (fut. ind. 1pl)" } } },
   "αὐτός": { "*": { "αὐτή": { "pt": "ela; esta", "en": "she; this (fem.)" } } }
 }

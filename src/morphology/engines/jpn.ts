@@ -112,12 +112,16 @@ const A2O: Record<string, string> = {
 };
 
 /** Formas além das básicas: ligação, imperativo, condicional, passivo, causativo… */
-function outrasFormas(display: string, linhas: Array<[string, string]>): MorphTable {
+function outrasFormas(
+  display: string,
+  linhas: Array<[string, string]>,
+  note = 'O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).',
+): MorphTable {
   return table(
     `Outras formas — ${display}`,
     ['categoria', 'forma'],
     linhas,
-    'O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).',
+    note,
     SEC_VERB,
   );
 }
@@ -164,7 +168,9 @@ function godanTables(display: string, stem: string, last: string): MorphTable[] 
       rows,
       isAru
         ? 'ある usa あります no polido e あり得る (ありうる／ありえる) para expressar possibilidade; a forma mecânica *あれる não é o uso normal.'
-        : 'Passado/te seguem o 音便 da fileira (く→いた, う・つ・る→った, ぬ・ぶ・む→んだ, す→した, ぐ→いだ).',
+        : isIku
+          ? 'Exceção de 音便: 行く → いった／いって (e não *いいた／*いいて). Regra geral: く→いた, う・つ・る→った, ぬ・ぶ・む→んだ, す→した, ぐ→いだ.'
+          : 'Passado/te seguem o 音便 da fileira (く→いた, う・つ・る→った, ぬ・ぶ・む→んだ, す→した, ぐ→いだ).',
       SEC_VERB,
     ),
     outrasFormas(display, [
@@ -246,7 +252,7 @@ function ichidanTables(display: string, stem: string): MorphTable[] {
       ['passivo', `${stem}られる`],
       ['causativo', `${stem}させる`],
       ['desiderativo', `${stem}たい`],
-    ]),
+    ], 'O passivo e o causativo conjugam-se como verbos ichidan (-られる, -させる → -られた, -させた).'),
   ];
 }
 
@@ -280,8 +286,8 @@ const suruOutras = (display: string): MorphTable => {
       ['condicional -たら', `${p}したら`, r('shitara'), gs((x) => `quando/se ${x}`)],
       // ERR-248 (reteste 24/12): 創造された (Gn 1) é passivo/honorífico
       // passado; a linha faltava e a forma do texto ficava sem destaque.
-      ['passivo / honorífico (-される)', `${p}される`, r('sareru'), gs((x) => `ser ${x} / honorífico`)],
-      ['passivo / honorífico passado (-された)', `${p}された`, r('sareta'), gs((x) => `foi ${x} / honorífico (passado)`)],
+      ['passivo / honorífico (-される)', `${p}される`, r('sareru'), gs((x) => `ser ${({ amar: 'amado', criar: 'criado', fazer: 'feito' } as Record<string, string>)[x] ?? x} / honorífico`)],
+      ['passivo / honorífico passado (-された)', `${p}された`, r('sareta'), gs((x) => `foi ${({ amar: 'amado', criar: 'criado', fazer: 'feito' } as Record<string, string>)[x] ?? x} / honorífico (passado)`)],
       ['causativo', `${p}させる`, r('saseru'), gs((x) => `fazer ${x}`)],
       ['desiderativo', `${p}したい`, r('shitai'), gs((x) => `querer ${x}`)],
     ],
@@ -495,10 +501,15 @@ export function analyzeJapaneseWord(input: string, opts?: { posHint?: string | n
   const JA_PUNCTUAL: Record<string, { lemma: string; kind: JapaneseKind; gloss?: string }> = semProto(JA_PUNCTUAL_JSON) as unknown as Record<string, { lemma: string; kind: JapaneseKind; gloss?: string }>;
   const punt = JA_PUNCTUAL[word];
   if (punt) {
-    // Forma de verbo: a tabela útil é a do verbo inteiro, não a linha forma → lema.
+    // Forma de verbo ou adjetivo-i: a tabela útil é a do lema inteiro, não a linha forma → lema.
     if (punt.kind.startsWith('verb-') && punt.lemma !== word) {
       const base = analyzeJapaneseWord(punt.lemma, { posHint: 'verb' });
       if (base?.kind.startsWith('verb-'))
+        return { ...base, notes: [`“${word}” é forma flexionada de ${punt.lemma}.`, ...base.notes], gloss: punt.gloss };
+    }
+    if (punt.kind === 'adjective-i' && punt.lemma !== word) {
+      const base = analyzeJapaneseWord(punt.lemma, { posHint: 'adjective' });
+      if (base?.kind === 'adjective-i')
         return { ...base, notes: [`“${word}” é forma flexionada de ${punt.lemma}.`, ...base.notes], gloss: punt.gloss };
     }
     return {
@@ -583,9 +594,9 @@ export function analyzeJapaneseWord(input: string, opts?: { posHint?: string | n
       return { lemma: word, kind: 'adjective-na', tables: naAdjTables(naStem, word), notes: [], ...(gloss ? { gloss } : {}) };
     }
   }
-  // ERR-544: adjetivos-na conhecidos (静か, 静かな, 静かだ...) mesmo sem posHint.
+  // ERR-544: adjetivos-na conhecidos (静か, 静かな, 静かだ, 静かに...) mesmo sem posHint.
   if (hint !== 'verb' && hint !== 'noun') {
-    const naCand = word.replace(/[なだ]$/, '');
+    const naCand = word.replace(/[なだに]$/, '');
     if (NA_ADJ[naCand]) {
       const gloss = NA_ADJ[naCand][1];
       return {

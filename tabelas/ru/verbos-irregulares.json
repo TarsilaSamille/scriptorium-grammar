@@ -1,12 +1,15 @@
 {
   "быть": {
     "label": "ser, estar, existir",
-    "pres": ["—", "—", "есть", "—", "—", "суть"],
+    "pres": ["есмь", "—", "есть", "—", "—", "суть"],
     "fut": ["буду", "будешь", "будет", "будем", "будете", "будут"],
     "past": ["был", "была", "было", "были", "были", "были"],
     "imperative": ["будь", "будьте"],
     "inf": "быть",
-    "notes": ["Presente quase não se usa (frase nominal: он дома). Futuro sintético: буду, будешь, будет, будем, будете, будут."]
+    "notes": [
+      "Presente quase não se usa (frase nominal: он дома); 1ª sg. arcaica/bíblica: есмь. Futuro sintético: буду, будешь, будет, будем, будете, будут.",
+      "Homonímia: «есть» (é/há/existe) também é o verbo homônimo «comer» (я ем, ты ешь, он ест)."
+    ]
   },
   "начать": {
     "label": "começar, principiar (perfectivo)",

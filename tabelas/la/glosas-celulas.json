@@ -38,6 +38,19 @@
       "loquimur": { "pt": "falamos", "en": "we speak" },
       "loquimini": { "pt": "falais", "en": "you (pl.) speak" },
       "loquuntur": { "pt": "falam", "en": "they speak" }
+    },
+    "Futuro": {
+      "loquar": { "pt": "falarei", "en": "I will speak" },
+      "loqueris": { "pt": "falarás", "en": "you will speak" },
+      "loquetur": { "pt": "falará", "en": "he/she will speak" },
+      "loquemur": { "pt": "falaremos", "en": "we will speak" },
+      "loquemini": { "pt": "falareis", "en": "you (pl.) will speak" },
+      "loquentur": { "pt": "falarão", "en": "they will speak" }
+    },
+    "Imperativo": {
+      "loquere": { "pt": "fala", "en": "speak (sg.)" },
+      "loquimini": { "pt": "falai", "en": "speak (pl.)" },
+      "loquere / loquimini": { "pt": "fala / falai", "en": "speak (sg. / pl.)" }
     }
   },
   "loquor": {
@@ -48,6 +61,19 @@
       "loquimur": { "pt": "falamos", "en": "we speak" },
       "loquimini": { "pt": "falais", "en": "you (pl.) speak" },
       "loquuntur": { "pt": "falam", "en": "they speak" }
+    },
+    "Futuro": {
+      "loquar": { "pt": "falarei", "en": "I will speak" },
+      "loqueris": { "pt": "falarás", "en": "you will speak" },
+      "loquetur": { "pt": "falará", "en": "he/she will speak" },
+      "loquemur": { "pt": "falaremos", "en": "we will speak" },
+      "loquemini": { "pt": "falareis", "en": "you (pl.) will speak" },
+      "loquentur": { "pt": "falarão", "en": "they will speak" }
+    },
+    "Imperativo": {
+      "loquere": { "pt": "fala", "en": "speak (sg.)" },
+      "loquimini": { "pt": "falai", "en": "speak (pl.)" },
+      "loquere / loquimini": { "pt": "fala / falai", "en": "speak (sg. / pl.)" }
     }
   },
   "gratia": {

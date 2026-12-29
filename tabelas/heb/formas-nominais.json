@@ -18,5 +18,9 @@
   "אֱלֹהֶיהָ": ["אֱלֹהִים", "sufixo 3ª fs (“o Deus dela”)"],
   "אֱלֹהֵינוּ": ["אֱלֹהִים", "sufixo 1ª pl (“nosso Deus”)"],
   "אֱלֹהֵיכֶם": ["אֱלֹהִים", "sufixo 2ª mpl (“vosso Deus”)"],
-  "אֱלֹהֵיהֶם": ["אֱלֹהִים", "sufixo 3ª mpl (“o Deus deles”)"]
+  "אֱלֹהֵיהֶם": ["אֱלֹהִים", "sufixo 3ª mpl (“o Deus deles”)"],
+  "דְּבָרֵנוּ": ["דָּבָר", "sufixo 1ª pl -ֵנוּ (“nossa palavra”)"],
+  "דְּבָרֶיהָ": ["דָּבָר", "plural + sufixo 3ª fs -ֶיהָ (“suas palavras / as palavras dela”)"],
+  "מַלְכֵי": ["מֶלֶךְ", "construto plural (“reis de”)"],
+  "מְלָכֵינוּ": ["מֶלֶךְ", "plural + sufixo 1ª pl -ֵינוּ (“nossos reis”)"]
 }

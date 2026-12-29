@@ -497,7 +497,7 @@ export function analyzeFrenchWord(input: string, posHint?: string | null): Frenc
       tables: [
         table(
           `Contração — ${word}`,
-          ['forma', 'decomposição'],
+          ['forma', 'nota'],
           [[word, parts]],
           'Contração de preposição com artigo definido.',
           'Preposição',
@@ -597,7 +597,12 @@ export function analyzeFrenchWord(input: string, posHint?: string | null): Frenc
       if (lemma === word) continue;
       const base = analyzeFrenchWord(lemma);
       if (hasForm(base)) {
-        return { ...base!, notes: [`Forma flexionada de ${lemma}.`, ...base!.notes] };
+        const extraNotes =
+          word === 'alliez' && lemma === 'aller'
+            ? ['Nota: não confundir com o homógrafo «allier» (unir, aliar), verbo regular distinto de «aller» (ir).']
+            : [];
+        const gloss = word === 'alliez' && lemma === 'aller' ? 'íeis; vão (subj. de aller)' : base!.gloss;
+        return { ...base!, gloss, notes: [`Forma flexionada de ${lemma}.`, ...extraNotes, ...base!.notes] };
       }
     }
     const stem = word.slice(0, -3);
@@ -717,6 +722,7 @@ export function analyzeFrenchWord(input: string, posHint?: string | null): Frenc
           section: SEC_ADJ,
         }),
       ],
+      gloss: lemma === 'meilleur' ? 'melhor' : undefined,
       notes: entry.nota ? [entry.nota] : [`Adjetivo irregular — ${lemma}.`],
     };
   }
@@ -766,7 +772,7 @@ const isFrVerb = (k: string) => k === 'verb' || k === 'verb-irregular';
 
 export function frenchLemmaOfForm(form: string): string[] {
   const surfaces = decliticizeFr(form);
-  return lemmaOfForm(frenchIdx(), analyzeFrenchWord, isFrVerb, surfaces, (s) => {
+  return [...new Set(lemmaOfForm(frenchIdx(), analyzeFrenchWord, isFrVerb, surfaces, (s) => {
     // Infinitivos irregulares conhecidos (être, faire, dire...) nunca viram *êtrer.
     if (FULL[s] || STEM[s] || COMPOUND[s]) return [];
     // donne → donner (imperativo sem o -r final). Sem pronomes no restore:
@@ -777,7 +783,7 @@ export function frenchLemmaOfForm(form: string): string[] {
     if (s.endsWith('es')) return [`${s}r`, `${s.slice(0, -2)}er`];
     if (s.endsWith('e')) return [`${s}r`, `${s.slice(0, -1)}er`];
     return [`${s}r`];
-  });
+  }))];
 }
 
 // Verbos com auxiliar être no passé composé (DR MRS VANDERTRAMP + reflexivos,

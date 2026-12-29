@@ -372,13 +372,14 @@ const DE_WEAK_MASC = new Set<string>(DE_WEAK_MASC_JSON);
 // ERR-131/GRAM-76: plural (ou dativo plural) → singular do lema.
 const DE_SG_OF_PL: Record<string, string> = semProto(DE_SG_OF_PL_JSON) as unknown as Record<string, string>;
 
-function nounTables(word: string): {
+function nounTables(rawWord: string): {
   tables: MorphTable[];
   notes: string[];
   gender: string;
   plural: string;
 } {
-  const low = word.toLowerCase();
+  const low = rawWord.toLowerCase();
+  const word = rawWord ? rawWord.charAt(0).toUpperCase() + rawWord.slice(1) : rawWord;
   // Heurística de gênero + plural
   let gender = 'der (masc.)';
   if (/heit$|keit$|schaft$|ung$|tät$|ion$|ie$|ik$|e$|in$/.test(low)) gender = 'die (fem.)';
@@ -507,6 +508,10 @@ function nounTables(word: string): {
     datSg = word;
     accSg = word;
   }
+  const isDoubleWordPlural = low === 'wort';
+  const datPlCell = isDoubleWordPlural
+    ? 'den Worten / Wörtern'
+    : `den ${plural}${/[ns]$/.test(plural) ? '' : 'n'}`;
   return {
     gender,
     plural,
@@ -517,20 +522,25 @@ function nounTables(word: string): {
         [
           ['nominativo', `${art[0]} ${word}`, `die ${plural}`],
           ['genitivo', `${art[1]} ${genSg}`, `der ${plural}`],
-          ['dativo', `${art[2]} ${datSg}`, `den ${plural}${/[ns]$/.test(plural) ? '' : 'n'}`],
+          ['dativo', `${art[2]} ${datSg}`, datPlCell],
           ['acusativo', `${art[3]} ${accSg}`, `die ${plural}`],
         ],
         low === 'herz'
           ? 'Neutro irregular: gen. des Herzens, dat. dem Herzen, ac. das Herz.'
-          : gender.startsWith('der')
-            ? 'Masculinos fracos (Herr, Mensch, Name) fazem acus./gen./dat. sg. em -(e)n.'
-            : gender.startsWith('die')
-              ? 'Feminino: o singular não muda de forma nos quatro casos.'
-              : 'Neutro: genitivo singular em -(e)s; acusativo igual ao nominativo.',
+          : isDoubleWordPlural
+            ? 'Duplo plural: die Worte (palavras conectadas em discurso/mensagem) e die Wörter (palavras isoladas/vocábulos). Dat. pl.: den Worten / den Wörtern.'
+            : gender.startsWith('der')
+              ? 'Masculinos fracos (Herr, Mensch, Name) fazem acus./gen./dat. sg. em -(e)n.'
+              : gender.startsWith('die')
+                ? 'Feminino: o singular não muda de forma nos quatro casos.'
+                : 'Neutro: genitivo singular em -(e)s; acusativo igual ao nominativo.',
         'Substantivo',
       ),
     ],
     notes: [
+      ...(isDoubleWordPlural
+        ? ['Duplo plural de das Wort: Worte (palavras em discurso/frase) e Wörter (palavras isoladas/vocábulos).']
+        : []),
       `Gênero inferido: ${gender}. Plural inferido: ${plural} — confira no dicionário da aba Leitura.`,
     ],
   };
@@ -854,6 +864,29 @@ export function analyzeGermanWord(
       notes: ['Pronome demonstrativo de identidade — declinação própria.'],
     };
   }
+  // ERR-635: tempo composto de sein (bin gewesen, bist gewesen, ist gewesen...)
+  const perfSein = lemma.match(/^(?:bin|bist|ist|sind|seid|war|warst|waren|wart)\s+gewesen$/);
+  if (perfSein) {
+    const main = analyzeGermanWord('sein', opts);
+    return {
+      ...main,
+      notes: [`Perfekt / Plusquamperfekt de sein: ${clean} → sein.`, ...main.notes],
+    };
+  }
+  // ERR-635: plural/genitivo nominal conhecido (Göttern → Gott) antes de adjetivo/verbo.
+  if (!opts?.posHint && /^[A-ZÄÖÜ]/.test(clean) && DE_SG_OF_PL[lemma]) {
+    const sg = DE_SG_OF_PL[lemma];
+    const { tables, notes } = nounTables(sg);
+    return {
+      lemma: sg.charAt(0).toUpperCase() + sg.slice(1),
+      kind: 'noun',
+      stem: sg.charAt(0).toUpperCase() + sg.slice(1),
+      prefix: '',
+      tables,
+      notes: [`“${clean}” é forma flexionada/plural de ${sg}.`, ...notes],
+      gloss: DE_GLOSS[sg.toLowerCase()],
+    };
+  }
   // ERR-743: futuro composto "werde können" → analisa o verbo principal ("können")
   const futModal = lemma.match(/^(?:werde|wirst|wird|werden|werdet)\s+(.+)$/);
   if (futModal && (MODALS[futModal[1]] || IRREGULARS[futModal[1]])) {
@@ -952,7 +985,8 @@ export function analyzeGermanWord(
     (DE_GLOSS[lemma] !== undefined && !base.endsWith('en') && !base.endsWith('n'))
   ) {
     const sgLemma = DE_SG_OF_PL[clean.toLowerCase()];
-    const w = sgLemma ?? clean;
+    const rawW = sgLemma ?? clean;
+    const w = rawW.charAt(0).toUpperCase() + rawW.slice(1);
     const { tables, notes } = nounTables(w);
     const all = tables;
     return {
@@ -1109,11 +1143,12 @@ export const germanLemmaIndex = germanIdx;
 export function germanLemmaOfForm(form: string): string[] {
   const low = form.toLowerCase();
   if (DE_SURFACE_LEMMA[low]) return [DE_SURFACE_LEMMA[low]];
+  if (DE_SG_OF_PL[low]) return [DE_SG_OF_PL[low]];
   const surfaces = [low];
   if (low.endsWith('et') && low.length >= 5) {
     surfaces.push(`${low.slice(0, -2)}t`);
   }
-  return lemmaOfForm(germanIdx(), analyzeGermanWord, isDeVerb, surfaces);
+  return [...new Set(lemmaOfForm(germanIdx(), analyzeGermanWord, isDeVerb, surfaces))];
 }
 
 /** Tabelas de nome e adjetivo para a palavra que o dicionário diz não ser verbo (ganz, dritte). */

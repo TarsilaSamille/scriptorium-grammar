@@ -6,8 +6,7 @@
       "молитесь": { "pt": "orais; orai" },
       "любим": { "pt": "amamos" },
       "любите": { "pt": "amais; amai", "en": "you love; love!" },
-      "сказав": { "pt": "tendo dito" },
-      "возлюбите": { "pt": "amareis; amai" }
+      "сказав": { "pt": "tendo dito" }
     }
   },
   "святой": {
@@ -19,8 +18,18 @@
     }
   },
   "любить": { "*": { "любите": { "pt": "amais; amai", "en": "you love; love!" } } },
+  "возлюбить": {
+    "Presente (= futuro)": { "возлюбите": { "pt": "amareis", "en": "you (pl.) will love" } },
+    "Imperativo · infinitivo": { "возлюбите": { "pt": "amai", "en": "love! (pl.)" }, "возлюби / возлюбите": { "pt": "ama; amai", "en": "love! (sg./pl.)" } }
+  },
+  "молиться": {
+    "Presente": { "молитесь": { "pt": "orais", "en": "you (pl.) pray" } },
+    "Imperativo · infinitivo": { "молись / молитесь": { "pt": "ora; orai", "en": "pray! (sg./pl.)" }, "молитесь": { "pt": "orai", "en": "pray! (pl.)" } }
+  },
   "быть": {
     "*": {
+      "есмь": { "pt": "sou; estou (arcaico)", "en": "I am (archaic)" },
+      "есть": { "pt": "é; há; existe (≠ есть 'comer')", "en": "is; there is (≠ есть 'to eat')" },
       "суть": { "pt": "são; existem", "en": "are; exist" },
       "будешь": { "pt": "serás; estarás", "en": "you will be" },
       "будете": { "pt": "sereis; estareis", "en": "you (pl.) will be" }
