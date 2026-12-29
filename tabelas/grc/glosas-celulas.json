@@ -39,5 +39,25 @@
     "particípio": { "λυόντων": { "pt": "dos que soltam", "en": "of those loosening (part. pres. act gen. pl.)" } }
   },
   "εἰμί": { "futuro": { "ἐσόμεθα": { "pt": "seremos; estaremos", "en": "we will be (fut. ind. 1pl)" } } },
-  "αὐτός": { "*": { "αὐτή": { "pt": "ela; esta", "en": "she; this (fem.)" } } }
+  "αὐτός": { "*": { "αὐτή": { "pt": "ela; esta", "en": "she; this (fem.)" } } },
+  "*": {
+    "*": {
+      "γινόμενος": { "pt": "tornando-se; acontecendo" },
+      "πληρούμενος": { "pt": "sendo cumprido; sendo cheio" },
+      "πληρώσας": { "pt": "tendo cumprido; tendo enchido" },
+      "πληρωθείς": { "pt": "tendo sido cumprido; cheio" },
+      "πληρωθέντων": { "pt": "dos que foram cumpridos (part.); cumpram-se (imp.)" },
+      "πληροῦσθε": { "pt": "enchei-vos (imp.); sois cheios (ind.)" },
+      "σώσω": { "pt": "salvarei (fut. ind.); salve (subj. aor.)" },
+      "σῶσαι": { "pt": "salvar (inf. aor.); salva-te (imp. médio)" },
+      "χάριν": { "pt": "graça; favor; por causa de" },
+      "χάριτος": { "pt": "da graça; do favor" }
+    }
+  },
+  "σῴζω": {
+    "Futuro do indicativo": { "σώσω": { "pt": "salvarei" } },
+    "Subjuntivo — aoristo (sem aumento)": { "σώσω": { "pt": "salve" } },
+    "Particípios e infinitivos (temas principais)": { "σῶσαι": { "pt": "salvar (inf. aor.)" } },
+    "Imperativo": { "σῶσαι": { "pt": "salva-te (imp. médio)" } }
+  }
 }

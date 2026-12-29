@@ -1,0 +1,9 @@
+{
+  "allions": { "lemma": "aller", "kind": "verb-irregular", "gloss": "íamos; vamos (subj.)" },
+  "venions": { "lemma": "venir", "kind": "verb-irregular", "gloss": "vínhamos; venhamos (subj.)" },
+  "viennent": { "lemma": "venir", "kind": "verb-irregular", "gloss": "vêm; venham (subj.)" },
+  "prends": { "lemma": "prendre", "kind": "verb-irregular", "gloss": "tomo; tomas; toma!" },
+  "sache": { "lemma": "savoir", "kind": "verb-irregular", "gloss": "saiba" },
+  "connus": { "lemma": "connaître", "kind": "verb-irregular", "gloss": "conheci; conheceste; conhecidos" },
+  "car": { "kind": "conjunction", "gloss": "pois; porque" }
+}

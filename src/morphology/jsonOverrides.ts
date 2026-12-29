@@ -33,13 +33,61 @@ import NOTAS_pt from '../../tabelas/pt/notas-homografos.json';
 import NOTAS_ru from '../../tabelas/ru/notas-homografos.json';
 import NOTAS_zh from '../../tabelas/zh/notas-homografos.json';
 
+import OVERRIDES_ar from '../../tabelas/ar/overrides-analise.json';
+import OVERRIDES_de from '../../tabelas/de/overrides-analise.json';
+import OVERRIDES_en from '../../tabelas/en/overrides-analise.json';
+import OVERRIDES_es from '../../tabelas/es/overrides-analise.json';
+import OVERRIDES_fr from '../../tabelas/fr/overrides-analise.json';
+import OVERRIDES_grc from '../../tabelas/grc/overrides-analise.json';
+import OVERRIDES_heb from '../../tabelas/heb/overrides-analise.json';
+import OVERRIDES_id from '../../tabelas/id/overrides-analise.json';
+import OVERRIDES_it from '../../tabelas/it/overrides-analise.json';
+import OVERRIDES_ja from '../../tabelas/ja/overrides-analise.json';
+import OVERRIDES_ko from '../../tabelas/ko/overrides-analise.json';
+import OVERRIDES_la from '../../tabelas/la/overrides-analise.json';
+import OVERRIDES_pt from '../../tabelas/pt/overrides-analise.json';
+import OVERRIDES_ru from '../../tabelas/ru/overrides-analise.json';
+import OVERRIDES_zh from '../../tabelas/zh/overrides-analise.json';
+
+import SUBS_ar from '../../tabelas/ar/substituicoes-paradigma.json';
+import SUBS_de from '../../tabelas/de/substituicoes-paradigma.json';
+import SUBS_en from '../../tabelas/en/substituicoes-paradigma.json';
+import SUBS_es from '../../tabelas/es/substituicoes-paradigma.json';
+import SUBS_fr from '../../tabelas/fr/substituicoes-paradigma.json';
+import SUBS_grc from '../../tabelas/grc/substituicoes-paradigma.json';
+import SUBS_heb from '../../tabelas/heb/substituicoes-paradigma.json';
+import SUBS_id from '../../tabelas/id/substituicoes-paradigma.json';
+import SUBS_it from '../../tabelas/it/substituicoes-paradigma.json';
+import SUBS_ja from '../../tabelas/ja/substituicoes-paradigma.json';
+import SUBS_ko from '../../tabelas/ko/substituicoes-paradigma.json';
+import SUBS_la from '../../tabelas/la/substituicoes-paradigma.json';
+import SUBS_pt from '../../tabelas/pt/substituicoes-paradigma.json';
+import SUBS_ru from '../../tabelas/ru/substituicoes-paradigma.json';
+import SUBS_zh from '../../tabelas/zh/substituicoes-paradigma.json';
+
 import { isSafeKey, nullProtoObject } from './semProto';
+import type { NormAnalysis } from './analysis';
 
 export interface AliasLema {
   lema: string;
   pos?: string;
   nota?: string;
 }
+
+export interface AnaliseOverride {
+  lemma?: string;
+  kind?: string;
+  kindId?: string;
+  kindLabel?: string;
+  gloss?: string | null;
+  extra?: string;
+  notes?: string[];
+  notesAdd?: string[];
+  tableCaption?: string;
+  wikiUrl?: string;
+}
+
+export type SubstituicoesParadigma = Record<string, string>;
 
 const normalizeKey = (word: string): string =>
   word.trim().normalize('NFC').replace(/[\u2018\u2019\u02BC]/g, "'");
@@ -111,6 +159,44 @@ export const NOTAS_HOMOGRAFOS: Record<string, Record<string, string[]>> = buildS
 });
 const NOTAS_HOMOGRAFOS_LOWER = buildLowerIndex(NOTAS_HOMOGRAFOS);
 
+export const OVERRIDES_ANALISE: Record<string, Record<string, AnaliseOverride>> = buildSafeMap({
+  ar: OVERRIDES_ar as Record<string, AnaliseOverride>,
+  de: OVERRIDES_de as Record<string, AnaliseOverride>,
+  en: OVERRIDES_en as Record<string, AnaliseOverride>,
+  es: OVERRIDES_es as Record<string, AnaliseOverride>,
+  fr: OVERRIDES_fr as Record<string, AnaliseOverride>,
+  grc: OVERRIDES_grc as Record<string, AnaliseOverride>,
+  heb: OVERRIDES_heb as Record<string, AnaliseOverride>,
+  id: OVERRIDES_id as Record<string, AnaliseOverride>,
+  it: OVERRIDES_it as Record<string, AnaliseOverride>,
+  ja: OVERRIDES_ja as Record<string, AnaliseOverride>,
+  ko: OVERRIDES_ko as Record<string, AnaliseOverride>,
+  la: OVERRIDES_la as Record<string, AnaliseOverride>,
+  pt: OVERRIDES_pt as Record<string, AnaliseOverride>,
+  ru: OVERRIDES_ru as Record<string, AnaliseOverride>,
+  zh: OVERRIDES_zh as Record<string, AnaliseOverride>,
+});
+const OVERRIDES_ANALISE_LOWER = buildLowerIndex(OVERRIDES_ANALISE);
+
+export const SUBSTITUICOES_PARADIGMA: Record<string, Record<string, SubstituicoesParadigma>> = buildSafeMap({
+  ar: SUBS_ar as Record<string, SubstituicoesParadigma>,
+  de: SUBS_de as Record<string, SubstituicoesParadigma>,
+  en: SUBS_en as Record<string, SubstituicoesParadigma>,
+  es: SUBS_es as Record<string, SubstituicoesParadigma>,
+  fr: SUBS_fr as Record<string, SubstituicoesParadigma>,
+  grc: SUBS_grc as Record<string, SubstituicoesParadigma>,
+  heb: SUBS_heb as Record<string, SubstituicoesParadigma>,
+  id: SUBS_id as Record<string, SubstituicoesParadigma>,
+  it: SUBS_it as Record<string, SubstituicoesParadigma>,
+  ja: SUBS_ja as Record<string, SubstituicoesParadigma>,
+  ko: SUBS_ko as Record<string, SubstituicoesParadigma>,
+  la: SUBS_la as Record<string, SubstituicoesParadigma>,
+  pt: SUBS_pt as Record<string, SubstituicoesParadigma>,
+  ru: SUBS_ru as Record<string, SubstituicoesParadigma>,
+  zh: SUBS_zh as Record<string, SubstituicoesParadigma>,
+});
+const SUBSTITUICOES_PARADIGMA_LOWER = buildLowerIndex(SUBSTITUICOES_PARADIGMA);
+
 /** Busca alias de lema por chave exata em NFC ou fallback em minúsculas. */
 export function lookupLemmaAlias(lang: string, word: string | null | undefined): AliasLema | undefined {
   if (!word) return undefined;
@@ -123,6 +209,88 @@ export function lookupLemmaAlias(lang: string, word: string | null | undefined):
   const lowerTable = ALIASES_LEMA_LOWER[lang];
   if (lowerTable && isSafeKey(lower) && lower in lowerTable) return lowerTable[lower];
   return undefined;
+}
+
+/** Busca override declarativo de análise por forma exata em NFC ou fallback em minúsculas. */
+export function lookupAnaliseOverride(lang: string, word: string | null | undefined): AnaliseOverride | undefined {
+  if (!word) return undefined;
+  const table = OVERRIDES_ANALISE[lang];
+  if (!table) return undefined;
+  const key = normalizeKey(word);
+  if (!key) return undefined;
+  if (isSafeKey(key) && key in table) return table[key];
+  const lower = key.toLowerCase();
+  const lowerTable = OVERRIDES_ANALISE_LOWER[lang];
+  if (lowerTable && isSafeKey(lower) && lower in lowerTable) return lowerTable[lower];
+  return undefined;
+}
+
+/** Busca substituições exatas de célula para um lema (NFC ou minúsculas). */
+export function lookupSubstituicoesParadigma(
+  lang: string,
+  lemma: string | null | undefined,
+): SubstituicoesParadigma | undefined {
+  if (!lemma) return undefined;
+  const table = SUBSTITUICOES_PARADIGMA[lang];
+  if (!table) return undefined;
+  const key = normalizeKey(lemma);
+  if (!key) return undefined;
+  if (isSafeKey(key) && key in table) return table[key];
+  const lower = key.toLowerCase();
+  const lowerTable = SUBSTITUICOES_PARADIGMA_LOWER[lang];
+  if (lowerTable && isSafeKey(lower) && lower in lowerTable) return lowerTable[lower];
+  return undefined;
+}
+
+/** Aplica substituições exatas de texto de célula em todas as tabelas de uma análise. */
+export function applyParadigmSubstitutions(
+  lang: string,
+  res: NormAnalysis,
+  ...candidates: Array<string | null | undefined>
+): NormAnalysis {
+  const merged = nullProtoObject<Record<string, string>>();
+  let hasAny = false;
+  for (const cand of candidates) {
+    const subs = lookupSubstituicoesParadigma(lang, cand);
+    if (!subs) continue;
+    for (const [match, replacement] of Object.entries(subs)) {
+      if (isSafeKey(match) && !(match in merged)) {
+        merged[match] = replacement;
+        hasAny = true;
+      }
+    }
+  }
+  if (!hasAny || !res.tables.length) return res;
+  let changed = false;
+  const tables = res.tables.map((tbl) => {
+    let tblChanged = false;
+    const rows = tbl.rows.map((row) => {
+      let rowChanged = false;
+      const nextRow = row.map((cell) => {
+        const trimmed = cell.trim();
+        if (isSafeKey(cell) && cell in merged) {
+          rowChanged = true;
+          return merged[cell];
+        }
+        if (trimmed && isSafeKey(trimmed) && trimmed in merged) {
+          rowChanged = true;
+          return merged[trimmed];
+        }
+        return cell;
+      });
+      if (rowChanged) {
+        tblChanged = true;
+        return nextRow;
+      }
+      return row;
+    });
+    if (tblChanged) {
+      changed = true;
+      return { ...tbl, rows };
+    }
+    return tbl;
+  });
+  return changed ? { ...res, tables } : res;
 }
 
 /** Busca notas de desambiguação de homógrafos para uma ou mais chaves, sem duplicar. */

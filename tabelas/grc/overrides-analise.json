@@ -1,0 +1,6 @@
+{
+  "λέγω": { "kindId": "verb-irregular", "kindLabel": "Verbo supletivo (irregular)" },
+  "εἶπον": { "lemma": "λέγω", "kindId": "verb-irregular", "kindLabel": "Verbo supletivo (irregular)" },
+  "εἶπεν": { "lemma": "λέγω", "kindId": "verb-irregular", "kindLabel": "Verbo supletivo (irregular)" },
+  "εἶπε(ν)": { "lemma": "λέγω", "kindId": "verb-irregular", "kindLabel": "Verbo supletivo (irregular)" }
+}

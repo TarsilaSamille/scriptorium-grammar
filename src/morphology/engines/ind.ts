@@ -127,17 +127,18 @@ function verbTables(root: string): MorphTable[] {
   const A = menForm(R);
   const P = penForm(R);
   const endsI = R.endsWith('i');
+  const isPerStem = R.startsWith('per');
   const rawRows: Array<{ afixos: string[]; row: string[] }> = [
-    { afixos: ['meN-'], row: ['ativa', A] },
-    { afixos: ['meN-', '-kan'], row: ['ativa + -kan', `${A}kan`] },
-    ...(endsI ? [] : [{ afixos: ['meN-', '-i'], row: ['ativa + -i', `${A}i`] }]),
+    ...(isPerStem ? [] : [{ afixos: ['meN-'], row: ['ativa', A] }]),
+    ...(isPerStem ? [] : [{ afixos: ['meN-', '-kan'], row: ['ativa + -kan', `${A}kan`] }]),
+    ...(endsI || isPerStem ? [] : [{ afixos: ['meN-', '-i'], row: ['ativa + -i', `${A}i`] }]),
     { afixos: ['di-'], row: ['passiva', `di${R}`] },
     { afixos: ['di-', '-kan'], row: ['passiva + -kan', `di${R}kan`] },
     ...(endsI ? [] : [{ afixos: ['di-', '-i'], row: ['passiva + -i', `di${R}i`] }]),
     { afixos: ['ter-'], row: ['estativa / acidental (ter-)', `ter${R}`] },
-    ...(berForm(R) ? [{ afixos: ['ber-'], row: ['intransitiva (ber-)', berForm(R)!] }] : []),
-    { afixos: ['per-'], row: ['forma com per-', `per${R}`] },
-    { afixos: ['memper-', 'per-'], row: ['causativa (memper-)', `memper${R}`] },
+    ...(!isPerStem && berForm(R) ? [{ afixos: ['ber-'], row: ['intransitiva (ber-)', berForm(R)!] }] : []),
+    ...(isPerStem ? [] : [{ afixos: ['per-'], row: ['forma com per-', `per${R}`] }]),
+    ...(isPerStem ? [] : [{ afixos: ['memper-', 'per-'], row: ['causativa (memper-)', `memper${R}`] }]),
     { afixos: ['-lah'], row: ['imperativo', `${R}lah`] },
     { afixos: ['ku-'], row: ['proclítico ku- (eu)', `ku${R}`] },
     { afixos: ['kau-'], row: ['proclítico kau- (tu)', `kau${R}`] },
@@ -150,9 +151,9 @@ function verbTables(root: string): MorphTable[] {
           { afixos: ['ku-', '-i'], row: ['ku- + -i (eu)', `ku${R}i`] },
           { afixos: ['kau-', '-i'], row: ['kau- + -i (tu)', `kau${R}i`] },
         ]),
-    { afixos: ['peN-'], row: ['nominalização (peN-)', P] },
-    { afixos: ['peN-', '-an'], row: ['nominalização + -an', `${P}an`] },
-    { afixos: ['ke-...-an'], row: ['abstrato (ke-…-an)', `ke${R}an`] },
+    ...(isPerStem ? [] : [{ afixos: ['peN-'], row: ['nominalização (peN-)', P] }]),
+    ...(isPerStem ? [] : [{ afixos: ['peN-', '-an'], row: ['nominalização + -an', `${P}an`] }]),
+    ...(isPerStem ? [] : [{ afixos: ['ke-...-an'], row: ['abstrato (ke-…-an)', `ke${R}an`] }]),
   ];
   const rows: string[][] = rawRows
     .filter(({ afixos, row }) => !afixos.some((a) => afixoBloqueadoId(R, a)) && !afixoBloqueadoId(R, row[1]))
@@ -458,7 +459,9 @@ function describeAffixes(affixes: string[], possessive: boolean): string {
     }
     if (a.endsWith('-') && !a.includes('(')) {
       const p = a.slice(0, -1);
-      if (p.startsWith('me')) parts.push(`prefixo ${p}- (voz ativa)`);
+      if (p === 'memper') parts.push('prefixo memper- (voz ativa causativa)');
+      else if (p.startsWith('me')) parts.push(`prefixo ${p}- (voz ativa)`);
+      else if (p === 'diper') parts.push('prefixo diper- (voz passiva causativa)');
       else if (p === 'di') parts.push('prefixo di- (voz passiva)');
       else if (p.startsWith('ter')) parts.push(`prefixo ${p}- (estativa/acidental)`);
       else if (p.startsWith('ber') || p === 'bel' || p === 'be')

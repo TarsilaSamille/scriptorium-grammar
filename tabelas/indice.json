@@ -534,6 +534,35 @@
       }
     }
   },
+  "ar/overrides-analise": {
+    "descricao": "Forma de entrada -> overrides declarativos de análise (lemma, kind, kindId, kindLabel, gloss, extra, notes, notesAdd, tableCaption, wikiUrl)",
+    "origem": "jsonOverrides.ts:OVERRIDES_ANALISE",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kind?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": {
+            "alternativas": [
+              "texto",
+              "nulo"
+            ]
+          },
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "notesAdd?": {
+            "lista": "texto"
+          },
+          "tableCaption?": "texto",
+          "wikiUrl?": "texto"
+        }
+      }
+    }
+  },
   "ar/palavras-fixas": {
     "descricao": "Palavras com análise escrita à mão (lema, classe, glosa)",
     "origem": "engines/ara.ts:AR_BILITERAL",
@@ -637,6 +666,15 @@
     "origem": "dictCandidates.ts:AR_NOMINAL_FA3IL",
     "tipo": {
       "conjunto": "texto"
+    }
+  },
+  "ar/substituicoes-paradigma": {
+    "descricao": "Lema -> mapa de substituições exatas de texto de célula nas tabelas",
+    "origem": "jsonOverrides.ts:SUBSTITUICOES_PARADIGMA",
+    "tipo": {
+      "mapa": {
+        "mapa": "texto"
+      }
     }
   },
   "ar/verbos-concavos-ya": {
@@ -1262,6 +1300,35 @@
       }
     }
   },
+  "de/overrides-analise": {
+    "descricao": "Forma de entrada -> overrides declarativos de análise (lemma, kind, kindId, kindLabel, gloss, extra, notes, notesAdd, tableCaption, wikiUrl)",
+    "origem": "jsonOverrides.ts:OVERRIDES_ANALISE",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kind?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": {
+            "alternativas": [
+              "texto",
+              "nulo"
+            ]
+          },
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "notesAdd?": {
+            "lista": "texto"
+          },
+          "tableCaption?": "texto",
+          "wikiUrl?": "texto"
+        }
+      }
+    }
+  },
   "de/plurais": {
     "descricao": "Plural -> singular",
     "origem": "engines/deu.ts:DE_SG_OF_PL",
@@ -1343,6 +1410,15 @@
     "origem": "engines/deu.ts:DE_NOUN_ISCH",
     "tipo": {
       "conjunto": "texto"
+    }
+  },
+  "de/substituicoes-paradigma": {
+    "descricao": "Lema -> mapa de substituições exatas de texto de célula nas tabelas",
+    "origem": "jsonOverrides.ts:SUBSTITUICOES_PARADIGMA",
+    "tipo": {
+      "mapa": {
+        "mapa": "texto"
+      }
     }
   },
   "de/verbos-com-prefixo": {
@@ -2046,6 +2122,35 @@
       }
     }
   },
+  "en/overrides-analise": {
+    "descricao": "Forma de entrada -> overrides declarativos de análise (lemma, kind, kindId, kindLabel, gloss, extra, notes, notesAdd, tableCaption, wikiUrl)",
+    "origem": "jsonOverrides.ts:OVERRIDES_ANALISE",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kind?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": {
+            "alternativas": [
+              "texto",
+              "nulo"
+            ]
+          },
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "notesAdd?": {
+            "lista": "texto"
+          },
+          "tableCaption?": "texto",
+          "wikiUrl?": "texto"
+        }
+      }
+    }
+  },
   "en/palavras-fixas": {
     "descricao": "Palavras com análise escrita à mão (classe, plural, glosa)",
     "origem": "engines/eng.ts:EN_CORE_EXTRA",
@@ -2212,6 +2317,15 @@
     "origem": "engines/eng.ts:LEXICALIZED_ING_NOUNS",
     "tipo": {
       "conjunto": "texto"
+    }
+  },
+  "en/substituicoes-paradigma": {
+    "descricao": "Lema -> mapa de substituições exatas de texto de célula nas tabelas",
+    "origem": "jsonOverrides.ts:SUBSTITUICOES_PARADIGMA",
+    "tipo": {
+      "mapa": {
+        "mapa": "texto"
+      }
     }
   },
   "en/verbos": {
@@ -2790,6 +2904,35 @@
       }
     }
   },
+  "es/overrides-analise": {
+    "descricao": "Forma de entrada -> overrides declarativos de análise (lemma, kind, kindId, kindLabel, gloss, extra, notes, notesAdd, tableCaption, wikiUrl)",
+    "origem": "jsonOverrides.ts:OVERRIDES_ANALISE",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kind?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": {
+            "alternativas": [
+              "texto",
+              "nulo"
+            ]
+          },
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "notesAdd?": {
+            "lista": "texto"
+          },
+          "tableCaption?": "texto",
+          "wikiUrl?": "texto"
+        }
+      }
+    }
+  },
   "es/participios-irregulares": {
     "descricao": "Infinitivo -> particípio irregular",
     "origem": "engines/spa.ts:PART_IRREG",
@@ -2890,6 +3033,15 @@
     "origem": "engines/spa.ts:FIXED_NOUNS",
     "tipo": {
       "conjunto": "texto"
+    }
+  },
+  "es/substituicoes-paradigma": {
+    "descricao": "Lema -> mapa de substituições exatas de texto de célula nas tabelas",
+    "origem": "jsonOverrides.ts:SUBSTITUICOES_PARADIGMA",
+    "tipo": {
+      "mapa": {
+        "mapa": "texto"
+      }
     }
   },
   "es/verbos-alternancia": {
@@ -3537,6 +3689,35 @@
       }
     }
   },
+  "fr/overrides-analise": {
+    "descricao": "Forma de entrada -> overrides declarativos de análise (lemma, kind, kindId, kindLabel, gloss, extra, notes, notesAdd, tableCaption, wikiUrl)",
+    "origem": "jsonOverrides.ts:OVERRIDES_ANALISE",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kind?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": {
+            "alternativas": [
+              "texto",
+              "nulo"
+            ]
+          },
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "notesAdd?": {
+            "lista": "texto"
+          },
+          "tableCaption?": "texto",
+          "wikiUrl?": "texto"
+        }
+      }
+    }
+  },
   "fr/palavras-fixas": {
     "descricao": "Palavras com análise escrita à mão (lema, classe, glosa)",
     "origem": "engines/fra.ts:FR_PUNCTUAL",
@@ -3610,6 +3791,15 @@
     "origem": "engines/fra.ts:FR_NOMINAL_EXCEPTIONS",
     "tipo": {
       "conjunto": "texto"
+    }
+  },
+  "fr/substituicoes-paradigma": {
+    "descricao": "Lema -> mapa de substituições exatas de texto de célula nas tabelas",
+    "origem": "jsonOverrides.ts:SUBSTITUICOES_PARADIGMA",
+    "tipo": {
+      "mapa": {
+        "mapa": "texto"
+      }
     }
   },
   "fr/verbos-com-etre": {
@@ -4270,6 +4460,35 @@
       }
     }
   },
+  "grc/overrides-analise": {
+    "descricao": "Forma de entrada -> overrides declarativos de análise (lemma, kind, kindId, kindLabel, gloss, extra, notes, notesAdd, tableCaption, wikiUrl)",
+    "origem": "jsonOverrides.ts:OVERRIDES_ANALISE",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kind?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": {
+            "alternativas": [
+              "texto",
+              "nulo"
+            ]
+          },
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "notesAdd?": {
+            "lista": "texto"
+          },
+          "tableCaption?": "texto",
+          "wikiUrl?": "texto"
+        }
+      }
+    }
+  },
   "grc/palavras-fixas": {
     "descricao": "Palavras com análise escrita à mão (lema, classe, glosa)",
     "origem": "engines/grc.ts:GRC_PUNCTUAL",
@@ -4410,6 +4629,15 @@
         "verb-regular": "texto",
         "verb-contract": "texto",
         "verb-deponent": "texto"
+      }
+    }
+  },
+  "grc/substituicoes-paradigma": {
+    "descricao": "Lema -> mapa de substituições exatas de texto de célula nas tabelas",
+    "origem": "jsonOverrides.ts:SUBSTITUICOES_PARADIGMA",
+    "tipo": {
+      "mapa": {
+        "mapa": "texto"
       }
     }
   },
@@ -5209,6 +5437,35 @@
       }
     }
   },
+  "heb/overrides-analise": {
+    "descricao": "Forma de entrada -> overrides declarativos de análise (lemma, kind, kindId, kindLabel, gloss, extra, notes, notesAdd, tableCaption, wikiUrl)",
+    "origem": "jsonOverrides.ts:OVERRIDES_ANALISE",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kind?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": {
+            "alternativas": [
+              "texto",
+              "nulo"
+            ]
+          },
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "notesAdd?": {
+            "lista": "texto"
+          },
+          "tableCaption?": "texto",
+          "wikiUrl?": "texto"
+        }
+      }
+    }
+  },
   "heb/palavras-fixas": {
     "descricao": "Palavras com análise escrita à mão (lema, classe, glosa, raiz)",
     "origem": "engines/heb.ts:HEB_PUNCTUAL",
@@ -5366,6 +5623,15 @@
           "root?": "texto",
           "rootGloss?": "texto"
         }
+      }
+    }
+  },
+  "heb/substituicoes-paradigma": {
+    "descricao": "Lema -> mapa de substituições exatas de texto de célula nas tabelas",
+    "origem": "jsonOverrides.ts:SUBSTITUICOES_PARADIGMA",
+    "tipo": {
+      "mapa": {
+        "mapa": "texto"
       }
     }
   },
@@ -5998,6 +6264,35 @@
       }
     }
   },
+  "id/overrides-analise": {
+    "descricao": "Forma de entrada -> overrides declarativos de análise (lemma, kind, kindId, kindLabel, gloss, extra, notes, notesAdd, tableCaption, wikiUrl)",
+    "origem": "jsonOverrides.ts:OVERRIDES_ANALISE",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kind?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": {
+            "alternativas": [
+              "texto",
+              "nulo"
+            ]
+          },
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "notesAdd?": {
+            "lista": "texto"
+          },
+          "tableCaption?": "texto",
+          "wikiUrl?": "texto"
+        }
+      }
+    }
+  },
   "id/palavras-fixas": {
     "descricao": "Palavras com análise escrita à mão (lema, classe, glosa)",
     "origem": "engines/ind.ts:ID_PUNCTUAL",
@@ -6109,6 +6404,15 @@
         "unknown": "texto",
         "conjunction": "texto",
         "base": "texto"
+      }
+    }
+  },
+  "id/substituicoes-paradigma": {
+    "descricao": "Lema -> mapa de substituições exatas de texto de célula nas tabelas",
+    "origem": "jsonOverrides.ts:SUBSTITUICOES_PARADIGMA",
+    "tipo": {
+      "mapa": {
+        "mapa": "texto"
       }
     }
   },
@@ -6623,6 +6927,35 @@
       }
     }
   },
+  "it/overrides-analise": {
+    "descricao": "Forma de entrada -> overrides declarativos de análise (lemma, kind, kindId, kindLabel, gloss, extra, notes, notesAdd, tableCaption, wikiUrl)",
+    "origem": "jsonOverrides.ts:OVERRIDES_ANALISE",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kind?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": {
+            "alternativas": [
+              "texto",
+              "nulo"
+            ]
+          },
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "notesAdd?": {
+            "lista": "texto"
+          },
+          "tableCaption?": "texto",
+          "wikiUrl?": "texto"
+        }
+      }
+    }
+  },
   "it/palavras-fixas": {
     "descricao": "Palavras com análise escrita à mão (lema, classe, glosa)",
     "origem": "engines/ita.ts:IT_PUNCTUAL",
@@ -6712,6 +7045,15 @@
     "origem": "engines/ita.ts:FIXED_NOUNS",
     "tipo": {
       "conjunto": "texto"
+    }
+  },
+  "it/substituicoes-paradigma": {
+    "descricao": "Lema -> mapa de substituições exatas de texto de célula nas tabelas",
+    "origem": "jsonOverrides.ts:SUBSTITUICOES_PARADIGMA",
+    "tipo": {
+      "mapa": {
+        "mapa": "texto"
+      }
     }
   },
   "it/verbos-irregulares": {
@@ -7348,6 +7690,35 @@
       }
     }
   },
+  "ja/overrides-analise": {
+    "descricao": "Forma de entrada -> overrides declarativos de análise (lemma, kind, kindId, kindLabel, gloss, extra, notes, notesAdd, tableCaption, wikiUrl)",
+    "origem": "jsonOverrides.ts:OVERRIDES_ANALISE",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kind?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": {
+            "alternativas": [
+              "texto",
+              "nulo"
+            ]
+          },
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "notesAdd?": {
+            "lista": "texto"
+          },
+          "tableCaption?": "texto",
+          "wikiUrl?": "texto"
+        }
+      }
+    }
+  },
   "ja/palavras-extra": {
     "descricao": "Palavras e auxiliares com nota própria",
     "origem": "engines/jpn.ts:JP_EXTRA_LEX",
@@ -7440,6 +7811,15 @@
         "adjective-i": "texto",
         "adjective-na": "texto",
         "copula": "texto"
+      }
+    }
+  },
+  "ja/substituicoes-paradigma": {
+    "descricao": "Lema -> mapa de substituições exatas de texto de célula nas tabelas",
+    "origem": "jsonOverrides.ts:SUBSTITUICOES_PARADIGMA",
+    "tipo": {
+      "mapa": {
+        "mapa": "texto"
       }
     }
   },
@@ -8135,6 +8515,35 @@
       }
     }
   },
+  "ko/overrides-analise": {
+    "descricao": "Forma de entrada -> overrides declarativos de análise (lemma, kind, kindId, kindLabel, gloss, extra, notes, notesAdd, tableCaption, wikiUrl)",
+    "origem": "jsonOverrides.ts:OVERRIDES_ANALISE",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kind?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": {
+            "alternativas": [
+              "texto",
+              "nulo"
+            ]
+          },
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "notesAdd?": {
+            "lista": "texto"
+          },
+          "tableCaption?": "texto",
+          "wikiUrl?": "texto"
+        }
+      }
+    }
+  },
   "ko/palavras-fixas": {
     "descricao": "Palavras com análise escrita à mão (lema, classe, glosa, papel)",
     "origem": "engines/kor.ts:KO_PUNCTUAL",
@@ -8201,6 +8610,15 @@
         "proper": "texto",
         "unknown": "texto",
         "word": "texto"
+      }
+    }
+  },
+  "ko/substituicoes-paradigma": {
+    "descricao": "Lema -> mapa de substituições exatas de texto de célula nas tabelas",
+    "origem": "jsonOverrides.ts:SUBSTITUICOES_PARADIGMA",
+    "tipo": {
+      "mapa": {
+        "mapa": "texto"
       }
     }
   },
@@ -8786,6 +9204,35 @@
       }
     }
   },
+  "la/overrides-analise": {
+    "descricao": "Forma de entrada -> overrides declarativos de análise (lemma, kind, kindId, kindLabel, gloss, extra, notes, notesAdd, tableCaption, wikiUrl)",
+    "origem": "jsonOverrides.ts:OVERRIDES_ANALISE",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kind?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": {
+            "alternativas": [
+              "texto",
+              "nulo"
+            ]
+          },
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "notesAdd?": {
+            "lista": "texto"
+          },
+          "tableCaption?": "texto",
+          "wikiUrl?": "texto"
+        }
+      }
+    }
+  },
   "la/palavras-fixas": {
     "descricao": "Palavras com análise escrita à mão (lema, classe, glosa)",
     "origem": "engines/lat.ts:LA_PUNCTUAL",
@@ -8892,6 +9339,15 @@
     "origem": "engines/lat.ts:LA_PURE_US_NOUNS",
     "tipo": {
       "conjunto": "texto"
+    }
+  },
+  "la/substituicoes-paradigma": {
+    "descricao": "Lema -> mapa de substituições exatas de texto de célula nas tabelas",
+    "origem": "jsonOverrides.ts:SUBSTITUICOES_PARADIGMA",
+    "tipo": {
+      "mapa": {
+        "mapa": "texto"
+      }
     }
   },
   "la/temas-em-i": {
@@ -9585,6 +10041,35 @@
       }
     }
   },
+  "pt/overrides-analise": {
+    "descricao": "Forma de entrada -> overrides declarativos de análise (lemma, kind, kindId, kindLabel, gloss, extra, notes, notesAdd, tableCaption, wikiUrl)",
+    "origem": "jsonOverrides.ts:OVERRIDES_ANALISE",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kind?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": {
+            "alternativas": [
+              "texto",
+              "nulo"
+            ]
+          },
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "notesAdd?": {
+            "lista": "texto"
+          },
+          "tableCaption?": "texto",
+          "wikiUrl?": "texto"
+        }
+      }
+    }
+  },
   "pt/palavras-fixas": {
     "descricao": "Palavras com análise escrita à mão (lema, classe, glosa)",
     "origem": "engines/por.ts:PT_PUNCTUAL",
@@ -9672,6 +10157,15 @@
     "origem": "engines/por.ts:PT_PL_TANTUM",
     "tipo": {
       "conjunto": "texto"
+    }
+  },
+  "pt/substituicoes-paradigma": {
+    "descricao": "Lema -> mapa de substituições exatas de texto de célula nas tabelas",
+    "origem": "jsonOverrides.ts:SUBSTITUICOES_PARADIGMA",
+    "tipo": {
+      "mapa": {
+        "mapa": "texto"
+      }
     }
   },
   "pt/verbos-alternancia": {
@@ -10317,6 +10811,35 @@
       }
     }
   },
+  "ru/overrides-analise": {
+    "descricao": "Forma de entrada -> overrides declarativos de análise (lemma, kind, kindId, kindLabel, gloss, extra, notes, notesAdd, tableCaption, wikiUrl)",
+    "origem": "jsonOverrides.ts:OVERRIDES_ANALISE",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kind?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": {
+            "alternativas": [
+              "texto",
+              "nulo"
+            ]
+          },
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "notesAdd?": {
+            "lista": "texto"
+          },
+          "tableCaption?": "texto",
+          "wikiUrl?": "texto"
+        }
+      }
+    }
+  },
   "ru/pares-aspecto": {
     "descricao": "Imperfectivo -> perfectivo",
     "origem": "engines/rus.ts:ASPECT_PAIRS",
@@ -10400,6 +10923,15 @@
             "lista": "texto"
           }
         }
+      }
+    }
+  },
+  "ru/substituicoes-paradigma": {
+    "descricao": "Lema -> mapa de substituições exatas de texto de célula nas tabelas",
+    "origem": "jsonOverrides.ts:SUBSTITUICOES_PARADIGMA",
+    "tipo": {
+      "mapa": {
+        "mapa": "texto"
       }
     }
   },
@@ -10977,6 +11509,35 @@
       }
     }
   },
+  "zh/overrides-analise": {
+    "descricao": "Forma de entrada -> overrides declarativos de análise (lemma, kind, kindId, kindLabel, gloss, extra, notes, notesAdd, tableCaption, wikiUrl)",
+    "origem": "jsonOverrides.ts:OVERRIDES_ANALISE",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kind?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": {
+            "alternativas": [
+              "texto",
+              "nulo"
+            ]
+          },
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "notesAdd?": {
+            "lista": "texto"
+          },
+          "tableCaption?": "texto",
+          "wikiUrl?": "texto"
+        }
+      }
+    }
+  },
   "zh/regencia": {
     "descricao": "Verbo ou preposição -> regência",
     "origem": "government.ts:RAW_GOVERNMENT",
@@ -10998,6 +11559,15 @@
         "proper": "texto",
         "unknown": "texto",
         "word": "texto"
+      }
+    }
+  },
+  "zh/substituicoes-paradigma": {
+    "descricao": "Lema -> mapa de substituições exatas de texto de célula nas tabelas",
+    "origem": "jsonOverrides.ts:SUBSTITUICOES_PARADIGMA",
+    "tipo": {
+      "mapa": {
+        "mapa": "texto"
       }
     }
   },

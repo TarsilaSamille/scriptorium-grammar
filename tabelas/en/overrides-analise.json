@@ -1,0 +1,9 @@
+{
+  "the best": { "lemma": "good", "kind": "adjective", "gloss": "o melhor" },
+  "going to": {
+    "lemma": "go",
+    "kind": "verb-irregular",
+    "gloss": "indo; prestes a (futuro próximo)",
+    "notes": ["Locução verbal be going to + infinitivo: expressa futuro próximo ou intenção."]
+  }
+}

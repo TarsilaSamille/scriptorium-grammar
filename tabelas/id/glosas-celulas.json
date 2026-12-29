@@ -4,7 +4,12 @@
       "kita": { "pt": "nós (incl.)" },
       "kasih": { "pt": "amar; amor" },
       "ampun": { "pt": "perdoar; perdão; misericórdia" },
-      "doa": { "pt": "oração" }
+      "doa": { "pt": "oração" },
+      "janji": { "pt": "promessa; prometer" },
+      "janji-janji": { "pt": "promessas" },
+      "janjiku": { "pt": "minha promessa" },
+      "janjimu": { "pt": "tua promessa" },
+      "janjinya": { "pt": "sua promessa; a promessa dele/dela" }
     }
   }
 }

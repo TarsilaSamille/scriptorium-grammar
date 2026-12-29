@@ -1,0 +1,9 @@
+{
+  "hecha": { "lemma": "hacer", "kind": "verb-irregular", "gloss": "feita", "notesAdd": ["Particípio feminino de hacer (não substantivo)."] },
+  "hechos": {
+    "lemma": "hacer",
+    "kind": "verb-irregular",
+    "gloss": "feitos; fatos",
+    "notesAdd": ["Particípio plural de hacer; também usado como substantivo (\"fatos/atos\")."]
+  }
+}

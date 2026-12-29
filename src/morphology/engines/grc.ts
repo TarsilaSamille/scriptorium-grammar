@@ -1400,9 +1400,11 @@ function nounTablesBase(
     const s = lemma.slice(0, -2);
     const sBare = withoutAccent(s);
     if (isIotaStem) {
+      const artSg = ['ἡ ', 'τῆς ', 'τῇ ', 'τὴν ', ''];
+      const artPl = ['αἱ ', 'τῶν ', 'ταῖς ', 'τὰς ', ''];
       return {
         stem: `${sBare}ε`,
-        notes: ['Feminino da 3ª declinação em -ις (gen. -εως, tipo πόλις / πίστις).'],
+        notes: ['Feminino da 3ª declinação em -ις (gen. -εως, tipo πόλις / πίστις; artigo: ἡ / αἱ).'],
         tables: [
           nc(
             [
@@ -1411,14 +1413,14 @@ function nounTablesBase(
               recessive(`${sBare}ει`),
               `${s}ιν`,
               `${s}ι`,
-            ],
+            ].map((f, i) => `${artSg[i]}${f}`),
             [
               recessive(`${sBare}εις`),
               recessive(`${sBare}εον`).replace(/ον$/, 'ων'),
               `${recessive(`${sBare}εσι`)}(ν)`,
               recessive(`${sBare}εις`),
               recessive(`${sBare}εις`),
-            ],
+            ].map((f, i) => `${artPl[i]}${f}`),
           ),
         ],
       };
@@ -1578,6 +1580,9 @@ export function analyzeGreekWord(
   // a palavra leva agudo, então o lema não pode herdar o grave.
   if (rawLemma && /\u0300/.test(rawLemma.normalize('NFD'))) {
     rawLemma = rawLemma.normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC');
+  }
+  if (rawLemma && /\(ν\)$/.test(rawLemma.trim())) {
+    rawLemma = rawLemma.trim().replace(/\(ν\)$/, 'ν');
   }
   const _gBare = (rawLemma || '').trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   if (GRC_EXTRA_LEX[_gBare]) {

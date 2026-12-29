@@ -14,6 +14,12 @@ import { closedClassOf } from './closedClassDetect';
 import { closedTables } from './classTables';
 import { classLabel } from './wordClasses';
 import type { WordClassId } from './wordClasses';
+import {
+  appendUniqueNotes,
+  applyParadigmSubstitutions,
+  lookupAnaliseOverride,
+  lookupHomographNotes,
+} from './jsonOverrides';
 
 export type LangTab =
   | 'grc'
@@ -314,6 +320,77 @@ export function wrapWithLruCache(adapter: MorphAdapter, lang?: LangTab, maxEntri
               ],
             };
           }
+        }
+      }
+      if (lang) {
+        const ovr = lookupAnaliseOverride(lang, lemma);
+        if (ovr) {
+          const targetLemma = ovr.lemma ?? res?.lemma ?? lemma;
+          const targetKind = ovr.kindId ?? ovr.kind;
+          if (
+            ovr.lemma &&
+            ovr.lemma !== lemma &&
+            (!res || res.lemma !== ovr.lemma || (targetKind && res.kindId !== targetKind))
+          ) {
+            const base = adapter.analyze(ovr.lemma, stemOrOpts);
+            if (base && base.tables.length > 0 && base.kindId !== 'unknown') {
+              res = base;
+            }
+          }
+          const nextKind = targetKind ?? res?.kindId ?? 'unknown';
+          const nextClass = kindToClass(nextKind);
+          const nextLabel =
+            ovr.kindLabel ??
+            (targetKind && targetKind !== res?.kindId
+              ? targetKind === 'verb-irregular'
+                ? 'Verbo irregular'
+                : nextClass
+                  ? classLabel(nextClass, 'pt')
+                  : res?.kindLabel ?? '—'
+              : res?.kindLabel ?? (nextClass ? classLabel(nextClass, 'pt') : '—'));
+          const baseNotes = ovr.notes !== undefined ? [...ovr.notes] : [...(res?.notes ?? [])];
+          const nextNotes = ovr.notesAdd?.length ? appendUniqueNotes(baseNotes, ovr.notesAdd) : baseNotes;
+          let nextTables = res?.tables ?? [];
+          if (ovr.tableCaption && nextTables.length > 0) {
+            nextTables = nextTables.map((t, i) => (i === 0 ? { ...t, caption: ovr.tableCaption! } : t));
+          }
+          res = norm(
+            targetLemma,
+            nextKind,
+            nextLabel,
+            nextTables,
+            nextNotes,
+            ovr.extra !== undefined ? ovr.extra : (res?.extra ?? ''),
+            ovr.wikiUrl ?? res?.wikiUrl ?? `https://en.wiktionary.org/wiki/${encodeURIComponent(targetLemma)}`,
+            {
+              gloss: ovr.gloss !== undefined ? ovr.gloss : (res?.gloss ?? null),
+              action: res?.action ?? null,
+            },
+          );
+          if (res.tables.length === 0) {
+            const closedKind =
+              res.kindId === 'article' ||
+              res.kindId === 'determiner' ||
+              res.kindId === 'pronoun' ||
+              res.kindId === 'preposition' ||
+              res.kindId === 'conjunction' ||
+              res.kindId === 'numeral' ||
+              res.kindId === 'particle'
+                ? res.kindId
+                : null;
+            if (closedKind) {
+              const ct = closedTables(lang, closedKind);
+              if (ct.length) res = { ...res, tables: ct };
+            }
+          }
+        }
+        if (res) {
+          const homNotes = lookupHomographNotes(lang, lemma, res.lemma);
+          if (homNotes.length) {
+            const merged = appendUniqueNotes(res.notes, homNotes);
+            if (merged !== res.notes) res = { ...res, notes: merged };
+          }
+          res = applyParadigmSubstitutions(lang, res, res.lemma, lemma);
         }
       }
       lru.set(key, res);

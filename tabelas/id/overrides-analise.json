@@ -1,0 +1,20 @@
+{
+  "lebih selamat": {
+    "lemma": "selamat",
+    "kind": "adjective",
+    "gloss": "mais salvo; mais seguro",
+    "notes": ["Grau comparativo analítico (lebih + adjetivo). Não reutilizar a contagem do grau positivo."]
+  },
+  "paling selamat": {
+    "lemma": "selamat",
+    "kind": "adjective",
+    "gloss": "o mais salvo; o mais seguro",
+    "notes": ["Grau superlativo analítico (paling + adjetivo). Não reutilizar a contagem do grau positivo."]
+  },
+  "penyelamat": {
+    "extra": "derivação: peN- (s→ny) + selamat",
+    "notesAdd": ["Substantivo derivado de selamat pelo prefixo nominal peN- (assimilação s → ny)."]
+  },
+  "pengampunan": { "extra": "derivação: peN- + ampun + -an", "notesAdd": ["Substantivo derivado de ampun pelo circunfixo nominal peN-…-an."] },
+  "perjanjian": { "extra": "derivação: per- + janji + -an", "notesAdd": ["Substantivo derivado de janji pelo circunfixo nominal per-…-an."] }
+}
