@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { loadMorphSync } from './adaptersSync';
+import { buildLemmaOptions } from './morphologyLookup';
 import { trCaption, trText } from './table-i18n';
 
 /** Formas conferidas em gramáticas, uma a uma. [língua, lema, classe, devem sair, não podem sair] */
@@ -93,5 +94,13 @@ describe('legendas e rótulos em inglês, espanhol e indonésio', () => {
     expect(trText('3ª ms (dele)', 'en')).toBe('3rd ms (his)');
     expect(trText('de', 'es')).toBe('de');
     expect(trText('et, ou, mais', 'id')).toBe('et, ou, mais');
+  });
+});
+
+describe('busca digitada', () => {
+  it('formas de μέγας e πολύς levam ao adjetivo, não a um substantivo inventado', () => {
+    const { analyze } = loadMorphSync('grc')!;
+    for (const [forma, lema] of [['μέγας', 'μέγας'], ['μεγάλου', 'μέγας'], ['μεγάλη', 'μέγας'], ['πολλοὶ', 'πολύς']])
+      expect(buildLemmaOptions(analyze as never, 'grc', forma).map((o) => o.lemma)).toEqual([lema]);
   });
 });
