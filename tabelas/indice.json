@@ -775,6 +775,20 @@
       }
     }
   },
+  "comum/notas": {
+    "descricao": "Notas mais comuns das tabelas: português -> [inglês, espanhol, indonésio]",
+    "origem": "termosI18n.ts:NOTAS",
+    "tipo": {
+      "mapa": "livre"
+    }
+  },
+  "comum/termos": {
+    "descricao": "Glossário dos termos gramaticais: português -> [inglês, espanhol, indonésio]",
+    "origem": "termosI18n.ts:TERMOS",
+    "tipo": {
+      "mapa": "livre"
+    }
+  },
   "comum/traducao-en": {
     "descricao": "Texto de tabela em português -> inglês",
     "origem": "table-i18n.ts:EXACT",

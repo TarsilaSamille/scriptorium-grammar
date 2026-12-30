@@ -1114,7 +1114,7 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
         stem: word,
         conj: '—',
         tables: [...extraAdjTables, ...adjectiveTables(adjM[1] + normEnd)],
-        notes: [...extraAdjNotes, 'Adjetivo longo (declinável); curto é predicativo (нов, Нова).'],
+        notes: [...extraAdjNotes, 'Adjetivo longo (declinável); curto é predicativo (нов, нова).'],
       };
     }
     // RU-SYS-07: com posHint='noun', não sequestrar substantivos como verbos pelo
