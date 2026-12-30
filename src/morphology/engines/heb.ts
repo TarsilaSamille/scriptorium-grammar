@@ -1666,7 +1666,8 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
   }
   // ERR-329: aramaico no estado enfático (מַלְכָּא “o rei”): o -ָא final é o
   // artigo posposto, não o aleph de uma raiz (não existe ל-כ-א).
-  if (/[\u05D0-\u05EA](?:\u05BC?\u05B8|\u05B8\u05BC)\u05D0$/.test(sinPontos)) {
+  // Com sin (אֶשָּׂא “levantarei”, de נשא) não é o aramaico אֶשָּׁא “o fogo”.
+  if (/[\u05D0-\u05EA](?:\u05BC?\u05B8|\u05B8\u05BC)\u05D0$/.test(sinPontos) && !/\u05C2/.test(pointedIn)) {
     const cons = consonants(sinPontos.replace(/(?:\u05BC?\u05B8|\u05B8\u05BC)\u05D0$/, ''));
     const conhecido = analyzeHebrewNoun(cons);
     if (cons.length >= 2 && conhecido?.entry) {

@@ -48,9 +48,9 @@ function trTextExato(s: string, lang: string): string {
   if (lang === 'es') {
     if (s.startsWith('Gênero: ')) {
       const rest = s.slice('Gênero: '.length).replace(/\.$/, '');
-      return `Género: ${ES_EXACT[rest] ?? rest}.`;
+      return `Género: ${ES_EXACT[rest] ?? traduzTermos(rest, 'es', true) ?? rest}.`;
     }
-    const flexM = s.match(/^Forma flexionada de (.+)\.$/);
+    const flexM = s.match(/^Forma flexionada de ([^()]+)\.$/);
     if (flexM) return `Forma flexionada de ${flexM[1]}.`;
     return ES_EXACT[s] ?? s;
   }
@@ -58,9 +58,9 @@ function trTextExato(s: string, lang: string): string {
   if (lang !== 'en') return s;
   if (s.startsWith('Gênero: ')) {
     const rest = s.slice('Gênero: '.length).replace(/\.$/, '');
-    return `Gender: ${EXACT[rest] ?? rest}.`;
+    return `Gender: ${EXACT[rest] ?? traduzTermos(rest, 'en', true) ?? rest}.`;
   }
-  const flexM = s.match(/^Forma flexionada de (.+)\.$/);
+  const flexM = s.match(/^Forma flexionada de ([^()]+)\.$/);
   if (flexM) return `Inflected form of ${flexM[1]}.`;
   return EXACT[s] ?? s;
 }

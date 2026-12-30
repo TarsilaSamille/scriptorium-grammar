@@ -543,7 +543,7 @@ function regularVerbTables(
     t.rows = t.rows.map((r) => (/σαν/.test(r[4] ?? '') ? r : [...r.slice(0, 4), `${r[2]}σαν / ${r[4]}`]));
   }
   const notes = dental
-    ? [...raw.notes, `Tema em ${stemB.slice(-1)}: a consoante final se assimila antes de σ, κ, μ, τ e θ (${stopCls === 'velar' ? 'κ + σ = ξ' : stopCls === 'labial' ? 'π + σ = ψ' : 'ζ cai antes de σ'}); a 3ª pl. do perfeito médio é perifrástica: ${ptc} εἰσί(ν).`]
+    ? [...raw.notes, `Tema em ${stemB.slice(-1)}: a consoante final se assimila antes de σ, κ, μ, τ e θ (${stopCls === 'velar' ? `${stemB.slice(-1)} + σ = ξ` : stopCls === 'labial' ? `${stemB.slice(-1)} + σ = ψ` : `${stemB.slice(-1)} cai antes de σ`}); a 3ª pl. do perfeito médio é perifrástica: ${ptc} εἰσί(ν).`]
     : raw.notes;
   return { tables: deponent && !raw.porTemas ? soVozMedia(tables, lemma) : tables, notes };
 }
@@ -610,7 +610,9 @@ function regularVerbTablesRaw(
       ]),
     );
     notes.push(
-      `Verbo contrato em -${cv}ω: presente, imperfeito, subjuntivo e optativo contraem; futuro/aoristo/perfeito usam o tema alongado ${sig}-.`,
+      /(?:δοκέω|ὁράω|καλέω|αἱρέω|ὠθέω)$/.test(lemma) && !/προσδοκ/.test(lemma)
+        ? `Verbo contrato em -${cv}ω: presente, imperfeito, subjuntivo e optativo contraem; o futuro, o aoristo e o perfeito são irregulares.`
+        : `Verbo contrato em -${cv}ω: presente, imperfeito, subjuntivo e optativo contraem; futuro/aoristo/perfeito usam o tema alongado ${sig}-.`,
     );
     // Subjuntivo + optativo contratos
     tables.push(
@@ -2078,6 +2080,12 @@ function analyzeGreekWordImpl(
         .slice(0, -1);
       const last = bareS.slice(-1);
       rec = `${bareS.slice(0, -1)}${ACC[last] ?? last}ω`;
+    }
+    // κρινεῖ, μενεῖ, ἀποκτενεῖ: futuro contrato de verbo em líquida, não presente de *κρινέω.
+    const liquida: Record<string, string> = { κρινέω: 'κρίνω', κατακρινέω: 'κατακρίνω', ἀποκτενέω: 'ἀποκτείνω', μενέω: 'μένω', ἀποστελέω: 'ἀποστέλλω', βαλέω: 'βάλλω', ἐρέω: 'λέγω' };
+    if (liquida[rec]) {
+      const v = analyzeGreekWordImpl(liquida[rec], stemOverride, opts, false);
+      if (v?.tables.length) return { ...v, notes: [`Forma verbal flexionada de ${liquida[rec]}.`, ...v.notes] };
     }
     const base = stripOmega(rec);
     const cv = detectContract(rec);

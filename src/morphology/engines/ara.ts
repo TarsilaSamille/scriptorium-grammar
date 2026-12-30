@@ -953,7 +953,7 @@ function nounTables(display: string, letters: string, adjetivo = false): { table
     'Casos (إعراب) marcam-se pela vogal final: ḍamma (u) = nominativo, fatha (a) = acusativo, kasra (i) = genitivo.',
     ...(letters === 'كلم'
       ? [
-          'Translit. com vogais curtas: kalimatun (nom.) / kalimatam (ac.) / kalimatin (gen.); dual kalimatāni; pl. kalimātun.',
+          'Translit. com vogais curtas: kalimatun (nom.) / kalimatan (ac.) / kalimatin (gen.); dual kalimatāni; pl. kalimātun.',
         ]
       : []),
     ...(sing ? [`Plural quebrado de ${sing} — pesquise o singular para o paradigma cheio.`] : []),
@@ -1457,7 +1457,7 @@ function isDhahabInflectedSurface(word: string): boolean {
 
 /** Palavras frequentes cuja letra inicial ف/ب/و/ل (ou ال) pertence à raiz. */
 const AR_RADICAL_INICIAL =
-  /^(?:فعل|فتح|فهم.|فرح|فقد|فكر|وجد|وجه|وضع|وقف|وقع|وقت|وصل|وصي|وعد|ولد|ورث|وثق|بارك|بار[ةّ]?$|بارين|بيت|بحر|بعث|بلغ|بشر|بنت|لبس|لمس|لعن|لحم|لسان|الي(?:ه|ها|هم|هما|هن|ك|كم|نا)$)/;
+  /^(?:فعل|فتح|فهم.|فرح|فقد|فكر|وجد|وجود|وجه|لاوي|فراش|بنان|وضع|وقف|وقع|وقت|وصل|وصي|وعد|ولد|ورث|وثق|بارك|بار[ةّ]?$|بارين|بيت|بحر|بعث|بلغ|بشر|بنت|لبس|لمس|لعن|لحم|لسان|الي(?:ه|ها|هم|هما|هن|ك|كم|نا)$)/;
 
 function analiseDerivada(
   lemma: string,
@@ -1736,6 +1736,22 @@ export function analyzeArabicWord(
       notes: ['Nome próprio (Deus em árabe).'],
       gloss: 'Deus',
     };
+  }
+  // Pronome e advérbio que o molde lia como verbo (أَنْتُمُ) ou substantivo (هناك).
+  {
+    const nua = word.replace(DIACR, '').replace(/[\u0640]/g, '');
+    if (/^(أنتم|أنتن|هناك|هنالك)$/.test(nua)) {
+      const pronome = nua.startsWith('أ');
+      return {
+        lemma: word,
+        kind: pronome ? 'pronoun' : 'adverb',
+        stem: word,
+        root: '—',
+        tables: pronome ? pronounTables() : [table('Advérbio', ['forma', 'função'], [[word, 'lugar: ali, lá']])],
+        notes: [pronome ? 'Pronome pessoal (2ª pessoa do plural).' : 'Advérbio de lugar: invariável.'],
+        gloss: pronome ? 'vós; vocês' : 'ali; lá',
+      };
+    }
   }
   // Reteste QA 24/12 (22h) — moldes vocalizados que o motor errava:
   {
@@ -2285,7 +2301,7 @@ export function analyzeArabicWord(
             ['dual', 'يَدَانِ / يَدَيْنِ', 'yadāni / yadayni'],
             ['plural quebrado', 'أَيْدٍ / أَيَادٍ', 'aydin / ayādin'],
           ],
-          'Substantivo feminino biliteral (raiz ي-د-ي).',
+          'Substantivo feminino com só duas letras na forma base (raiz ي-د-ي).',
           'Substantivo',
         ),
       ],

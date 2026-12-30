@@ -68,5 +68,9 @@
   "בֵּרֵךְ": { "lemma": "בֵּרַךְ", "kind": "verb", "gloss": "abençoou (Pi'el de ברך)", "root": "ברך" },
   "וַיְבָרֶךְ": { "lemma": "בֵּרַךְ", "kind": "verb", "gloss": "e abençoou (וַ + Pi'el de ברך)", "root": "ברך" },
   "לְ": { "lemma": "לְ", "kind": "preposition", "gloss": "para; a", "root": "" },
-  "בְּ": { "lemma": "בְּ", "kind": "preposition", "gloss": "em; com", "root": "" }
+  "בְּ": { "lemma": "בְּ", "kind": "preposition", "gloss": "em; com", "root": "" },
+  "שְׁנֵי": { "lemma": "שְׁנַיִם", "kind": "noun", "gloss": "dois de (construto de שְׁנַיִם)", "root": "" },
+  "מַלְכוּת": { "lemma": "מַלְכוּת", "kind": "noun", "gloss": "reino; reinado", "root": "מלכ" },
+  "אֶשָּׂא": { "lemma": "נָשָׂא", "kind": "verb", "gloss": "levantarei; levarei (yiqtol 1ª sg. de נשא)", "root": "נשא" },
+  "מלכות": { "lemma": "מַלְכוּת", "kind": "noun", "gloss": "reino; reinado", "root": "מלכ" }
 }

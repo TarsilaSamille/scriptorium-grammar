@@ -543,7 +543,7 @@ function analyzeSpanishWordImpl(
   if (INVARIANT_DEMONSTRATIVES.has(word)) {
     return invariantResult({
       word,
-      note: 'Pronome/adjetivo demonstrativo (invariável no gênero/número exceto concordância).',
+      note: 'Pronome/adjetivo demonstrativo: concorda em gênero e número com o substantivo.',
       conj: '—',
     });
   }
@@ -650,7 +650,7 @@ function analyzeSpanishWordImpl(
       // Demonstrativos: dar etiqueta específica
       const demonstratives = ['este', 'esta', 'estos', 'estas', 'ese', 'esa', 'esos', 'esas', 'aquel', 'aquella', 'aquellos', 'aquellas'];
       const note = demonstratives.includes(word)
-        ? 'Pronome/adjetivo demonstrativo (invariável no gênero/número exceto concordância).'
+        ? 'Pronome/adjetivo demonstrativo: concorda em gênero e número com o substantivo.'
         : word === 'verbo'
         ? 'Verbo (Logos) / "palavra" em Jo 1:1 — classe de palavras.'
         : 'Palavra invariável (artigo, pronome, advérbio, preposição ou conjunção).';
@@ -766,7 +766,9 @@ function analyzeSpanishWordImpl(
     const decliticized = decliticizeEs(word);
     const encM = word.match(/^(.+?)(se|les|le|lo|la|los|las|me|te|nos|os)$/i);
     const encBase = encM ? encM[1].normalize('NFD').replace(/[\u0300-\u036f]/g, '') : '';
-    const encNote = encM && encM[1].length >= 4 && decliticized.length > 1
+    // vestidos, sentados (particípio) e vayamos, aparte, mediante não têm pronome colado.
+    const semEnclitico = /[ai]dos$|[aeiáéí]mos$|^(aparte|mediante|delante|durante|adelante)$/i.test(word);
+    const encNote = encM && !semEnclitico && encM[1].length >= 4 && decliticized.length > 1
       ? `Enclítico: ${word} = ${encBase} + -${encM[2]}.`
       : null;
     for (const d of decliticized) {

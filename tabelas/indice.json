@@ -782,6 +782,13 @@
       "mapa": "livre"
     }
   },
+  "comum/notas-modelos": {
+    "descricao": "Frases das notas de gramática com lacunas {1}, {2}: português -> [inglês, espanhol, indonésio] (tradução e revisão por IA)",
+    "origem": "termosI18n.ts:MODELOS",
+    "tipo": {
+      "mapa": "livre"
+    }
+  },
   "comum/termos": {
     "descricao": "Glossário dos termos gramaticais: português -> [inglês, espanhol, indonésio]",
     "origem": "termosI18n.ts:TERMOS",

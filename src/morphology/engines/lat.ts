@@ -51,6 +51,8 @@ import { irregularLa, tabelasCompletasLa } from './latCompleto';
 import { wiktionaryUrl } from '../wiktionaryUrl';
 export type { MorphTable } from '../morph-common';
 
+const NOTA_VIS = '3ª declinação irregular (singular vim, vi; plural vires, virium): força, poder (também 2ª sg. de volo “queres”).';
+
 export type LatinKind =
   | 'verb-1'
   | 'verb-2'
@@ -524,7 +526,7 @@ function deponentTables(display: string, conj: ConjDep): MorphTable[] {
       ['pessoa', 'forma'],
       P.map((p, i) => [p, pres[i]]),
       // ERR-280 (reteste 24/12): a nota citava conor em todo depoente.
-      `Forma passiva, tradução ativa: ${pres[0]} = “eu ${DEP_GLOSS_1SG[display] ?? 'faço (sentido ativo)'}”.`,
+      DEP_GLOSS_1SG[display] ? `Forma passiva, tradução ativa: ${pres[0]} = “eu ${DEP_GLOSS_1SG[display]}”.` : 'Forma passiva, tradução ativa.',
       'Depoente',
     ),
     table(
@@ -673,7 +675,7 @@ function nominalComClasse(raw: string, posHint: string): LatinAnalysis | null {
     kind: 'noun',
     stem: t.tema,
     tables: tabelasDaTerceira(low, t),
-    notes: [LA_3RD_DECL[plano] ? `3ª declinação (tema ${t.tema}-): ${LA_3RD_DECL[plano].gloss}.` : `3ª declinação: ${low}, ${t.tema}is.`],
+    notes: [plano === 'vis' ? NOTA_VIS : LA_3RD_DECL[plano] ? `3ª declinação (tema ${t.tema}-): ${LA_3RD_DECL[plano].gloss}.` : `3ª declinação: ${low}, ${t.tema}is.`],
     gloss: LA_GLOSS[plano] ?? LA_3RD_DECL[plano]?.gloss,
   };
 }
@@ -1219,7 +1221,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
             'Pronome',
           ),
         ],
-        notes: [`“${raw.trim()}” é forma de quis, quid.`],
+        notes: [_laLow === 'quicumque' ? 'quicumque = qui + -cumque: relativo indefinido; só a primeira parte se declina (cuiuscumque, cuicumque).' : `“${raw.trim()}” é forma de quis, quid.`],
         gloss: punt.gloss,
       };
     }
@@ -1498,7 +1500,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
       kind: 'noun',
       stem: t.tema,
       tables: tabelasDaTerceira(_laLow, t),
-      notes: [`3ª declinação (tema ${t.tema}-): ${info.gloss}.`],
+      notes: [_laLow === 'vis' ? NOTA_VIS : `3ª declinação (tema ${t.tema}-): ${info.gloss}.`],
     };
   }
   // Ligaduras tipográficas da Vulgata: pascuæ = pascuae.
@@ -1512,7 +1514,7 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
   if (!low) return { lemma: '', kind: 'unknown', stem: '', tables: [], notes: [] };
 
   // Enclítica -que: o lema é a palavra anterior, não "dixitque".
-  if (low.length > 4 && low.endsWith('que') && !/^(quisque|quidque|utrumque|quandoque|utique|denique|itaque|undique|quoque|neque|atque|absque|usque|namque|plerumque|ubique|uterque)$/.test(low)) {
+  if (low.length > 4 && low.endsWith('que') && !/^(quisque|quidque|utrumque|quandoque|utique|hucusque|quousque|quoadusque|adhucusque|qu[a-z]*cumque|ubicumque|undecumque|denique|itaque|undique|quoque|neque|atque|absque|usque|namque|plerumque|ubique|uterque)$/.test(low)) {
     const base = low.slice(0, -3);
     const got = analyzeLatinWord(base, genOverride);
     if (got && got.tables.length && got.kind !== 'unknown') {
