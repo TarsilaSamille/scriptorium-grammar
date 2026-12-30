@@ -513,6 +513,13 @@
       "mapa": "texto"
     }
   },
+  "ar/cinco-nomes": {
+    "descricao": "Os cinco nomes que declinam por vogal longa: letras -> [lema, tema do dual, tema com complemento, sentido]",
+    "origem": "engines/ara.ts:CINCO_NOMES",
+    "tipo": {
+      "mapa": "livre"
+    }
+  },
   "ar/nomes-com-plural": {
     "descricao": "Gênero e plural próprio de nomes frequentes",
     "origem": "engines/ara.ts:NOMES_COM_PLURAL",
@@ -6069,6 +6076,13 @@
       "conjunto": "texto"
     }
   },
+  "heb/verbos-atestados": {
+    "descricao": "Binyanim que ocorrem na Bíblia Hebraica por raiz e as formas atestadas que diferem do modelo regular (morfologia: Open Scriptures Hebrew Bible, CC BY 4.0)",
+    "origem": "engines/hebAtestados.ts:ATESTADOS",
+    "tipo": {
+      "mapa": "livre"
+    }
+  },
   "heb/verbos-pe-waw": {
     "descricao": "Paradigmas pe-waw",
     "origem": "engines/heb.ts:PE_WAW",
@@ -7517,6 +7531,15 @@
     "origem": "engines/ita.ts:IT_SG_OF_PL",
     "tipo": {
       "mapa": "texto"
+    }
+  },
+  "it/flexao-nominal": {
+    "descricao": "Classes do plural italiano que a escrita não mostra: -co/-go em -ci/-gi, -io tônico, masculinos e comuns em -a, -cia/-gia tônicos, -ie",
+    "origem": "engines/flexaoItaliana.ts:FLEXAO",
+    "tipo": {
+      "mapa": {
+        "lista": "texto"
+      }
     }
   },
   "it/plurais-irregulares": {

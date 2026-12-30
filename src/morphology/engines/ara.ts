@@ -6,6 +6,7 @@
 // Fonte ao vivo: Wiktionary (sem chave).
 import { semProto } from '../semProto';
 import DERIVED_GLOSS_JSON from '../../../tabelas/ar/glosas-derivados.json';
+import CINCO_NOMES_JSON from '../../../tabelas/ar/cinco-nomes.json';
 import NOMES_COM_PLURAL_JSON from '../../../tabelas/ar/nomes-com-plural.json';
 import AR_BILITERAL_JSON from '../../../tabelas/ar/palavras-fixas.json';
 import AR_ADVERB_JSON from '../../../tabelas/ar/adverbios.json';
@@ -814,6 +815,16 @@ function verbTablesMudaaf(display: string, r1: string, r2: string): MorphTable[]
 }
 
 
+/**
+ * Plural são (-ون) só para gente e adjetivos: nisba em -ي (يَهُودِيّ), particípios
+ * com م (مُؤْمِن) e profissões فَعَّال. Nos outros nomes o plural é quebrado, e *جبلون não existe.
+ */
+function aceitaPluralSao(display: string, base: string): boolean {
+  if (/ي$/.test(base) && base.length > 3) return true;
+  if (/^مُ/.test(display) || /^.َ.(?:َّ|َّ)ا.$/.test(display)) return true;
+  return false;
+}
+
 const NOMES_COM_PLURAL: Record<string, [string, string]> = semProto(NOMES_COM_PLURAL_JSON) as unknown as Record<string, [string, string]>;
 
 /**
@@ -838,7 +849,19 @@ function singularVocalizado(display: string, base: string): string {
   return /[َُِْ]/.test(semCaso) ? semCaso : base;
 }
 
-function nounTables(display: string, letters: string): { tables: MorphTable[]; notes: string[] } {
+const CINCO_NOMES: Record<string, [string, string, string, string]> = semProto(CINCO_NOMES_JSON) as unknown as Record<string, [string, string, string, string]>;
+
+/** أنبياء → نبي: o lema do dicionário às vezes já é o plural. */
+const SINGULAR_DO_PLURAL = new Map(
+  Object.entries(NOMES_COM_PLURAL).flatMap(([sg, [, pl]]) =>
+    pl
+      .split(' / ')
+      .map((p) => [p.replace(/[\u064B-\u0652\u0670]/g, ''), sg] as const)
+      .filter(([p]) => p.length > 2),
+  ),
+);
+
+function nounTables(display: string, letters: string, adjetivo = false): { tables: MorphTable[]; notes: string[] } {
   // ERR-76: o tanwin alif (ـًا) é uma só marca de caso — remover só o
   // fathatan deixava um alif órfão e gerava dual *نهاراان / *نهاراين.
   const raw = display.replace(/ًا/g, '').replace(/[ً-ٰٟ]/g, '').trim();
@@ -848,9 +871,10 @@ function nounTables(display: string, letters: string): { tables: MorphTable[]; n
   const dual = (s: string) => [`${s}ان`, `${s}ين`];
   const sing = BROKEN_SINGULAR[letters];
   // أرض, نفس, نار: femininos sem ة e com plural próprio (*أرضون não existe).
-  const real = NOMES_COM_PLURAL[base];
+  const doPlural = NOMES_COM_PLURAL[base] ? undefined : SINGULAR_DO_PLURAL.get(base);
+  const real = NOMES_COM_PLURAL[doPlural ?? base];
   const rows: string[][] = real
-    ? [[real[0] === 'f' ? 'feminino' : 'masculino', singularVocalizado(display, base), dualVocalizado(display, base), real[1]]]
+    ? [[real[0] === 'f' ? 'feminino' : 'masculino', ...(doPlural ? [doPlural, `${doPlural}ان / ${doPlural}ين`] : [singularVocalizado(display, base), dualVocalizado(display, base)]), real[1]]]
     : endsTaMarbuta
     ? (() => {
         if (base === 'كلمة' || letters === 'كلم') {
@@ -865,6 +889,8 @@ function nounTables(display: string, letters: string): { tables: MorphTable[]; n
         const stem = base.slice(0, -1);
         return [['feminino', base, `${stem}تان / ${stem}تين`, `${stem}ات`]];
       })()
+    : !adjetivo && !aceitaPluralSao(display, base)
+    ? [['—', singularVocalizado(display, base), dualVocalizado(display, base), '—']]
     : [
         // As alternativas nom./obl. viram linhas distintas: o QA confirmou
         // que agrupá-las numa só célula impedia a contagem e o destaque
@@ -898,7 +924,9 @@ function nounTables(display: string, letters: string): { tables: MorphTable[]; n
       rows,
       real
         ? `Palavra ${real[0] === 'f' ? 'feminina' : 'masculina'}; o plural é próprio dela: ${real[1]}.`
-        : `Palavra ${isFem ? 'feminina (provável)' : 'masculina (provável)'} pelo final. Dual sempre -ان/-ين; plural são masculino -ون/-ين, feminino -ات.`,
+        : rows[0][0] === '—'
+          ? 'O plural deste nome não está na nossa lista. A maioria dos nomes como este tem plural quebrado (veja os padrões abaixo): confira no dicionário.'
+          : `Palavra ${isFem ? 'feminina (provável)' : 'masculina (provável)'} pelo final. Dual sempre -ان/-ين; plural são masculino -ون/-ين, feminino -ات.`,
       SEC_NOUN,
     ),
     ...(letters === 'سلام' || letters === 'سلم'
@@ -908,7 +936,8 @@ function nounTables(display: string, letters: string): { tables: MorphTable[]; n
             'Plurais quebrados (padrões) — جَمْع التَّكْسِير',
             ['padrão', 'exemplo', 'singular'],
             [
-              ['فُعَلاء', 'أَنْبِيَاء (profetas)', 'نَبِيّ'],
+              ['أَفْعِلَاء', 'أَنْبِيَاء (profetas)', 'نَبِيّ'],
+              ['فُعَلَاء', 'رُؤَسَاء (chefes)', 'رَئِيس'],
               ['فُعُل', 'كُتُب (livros) · رُسُل (mensageiros)', 'كِتَاب · رَسُول'],
               ['أَفْعَال', 'أَبْوَاب (portas)', 'بَاب'],
               ['فُعُول', 'مُلُوك (reis)', 'مَلِك'],
@@ -1520,7 +1549,7 @@ function fa3ilAdjective(word: string, letters: string, lexOnly: boolean): Arabic
     return null;
   const isAdj = FA3IL_ADJ_LEX.has(letters);
   if (lexOnly && !isAdj) return null;
-  const n = nounTables(word, letters);
+  const n = nounTables(word, letters, isAdj);
   const derivedRoot = `${letters[0]}${letters[1]}${letters[3]}`;
   if (!isAdj) {
     // سَبِيل, طَرِيق, حَدِيد: mesmo molde, mas substantivo.
@@ -2083,7 +2112,41 @@ export function analyzeArabicWord(
       };
     }
   }
-  if ((hint === 'noun' || hint === 'adjective') && Array.from(letters).length >= 3) {
+  // أَب, أَخ, حَم: os "cinco nomes" levam o caso numa vogal longa quando
+  // têm complemento (أَبُو, أَبَا, أَبِي).
+  const curto = word.replace(/[\u064B-\u0652\u0670]/g, '');
+  const cinco = CINCO_NOMES[curto];
+  if (cinco && (!hint || hint === 'noun')) {
+    const [lema, dual, tema, glosa] = cinco;
+    return {
+      lemma: lema,
+      root: '—',
+      stem: curto,
+      kind: 'noun',
+      gloss: glosa,
+      tables: [
+        table(
+          `Substantivo — ${lema} (cinco nomes, الأسماء الخمسة)`,
+          ['caso', 'sozinho', 'com complemento'],
+          [
+            ['nominativo', `${lema}ٌ`, `${tema}ُو`],
+            ['acusativo', `${lema}ًا`, `${tema}َا`],
+            ['genitivo', `${lema}ٍ`, `${tema}ِي`],
+          ],
+          'Com complemento ou sufixo o caso aparece numa vogal longa: أَبُو دَاوُدَ, أَبَاهُ, أَبِيهِ. Com “meu” não varia: أَبِي.',
+          SEC_NOUN,
+        ),
+        ...nounTables(lema, curto).tables.map((t, i) =>
+          i ? t : { ...t, rows: t.rows.map((r) => [r[0], r[1], `${dual}َانِ / ${dual}َيْنِ`, r[3]]) },
+        ),
+      ],
+      notes: [],
+    };
+  }
+  if (
+    ((hint === 'noun' || hint === 'adjective') && Array.from(letters).length >= 3) ||
+    (hint === 'noun' && letters !== 'يد' && NOMES_COM_PLURAL[letters])
+  ) {
     const fa = fa3ilAdjective(word, letters, hint === 'noun');
     if (fa) return fa;
     const bareFa3il = letters.replace(/ّ/g, '');
@@ -2091,7 +2154,7 @@ export function analyzeArabicWord(
     if (hint === 'noun' && NOMINAL_FA3IL_HINT.has(bareFa3il)) {
       const has1sgSuffix = /(?:يَّ|يّ|ي)$/u.test(word) && word !== bareFa3il;
       if (has1sgSuffix) {
-        const n = nounTables(bareFa3il, letters);
+        const n = nounTables(bareFa3il, letters, true);
         return {
           lemma: bareFa3il,
           kind: 'noun',
@@ -2106,7 +2169,7 @@ export function analyzeArabicWord(
         };
       }
     }
-    const n = nounTables(word, letters);
+    const n = nounTables(word, letters, hint === 'adjective');
     const isAdj = hint === 'adjective';
     const gMap = AR_GLOSAS_JSON as Record<string, { pt?: string }>;
     const glossPt = gMap[word]?.pt ?? gMap[letters]?.pt;
@@ -2295,7 +2358,7 @@ export function analyzeArabicWord(
   }
   // Particípio passivo Forma I (اسم مفعول — padrão مفعول, ex. مَكْتُوبٌ, مَعْلُومٌ, مَحْبُوبٌ)
   if (!hint && letters.length === 5 && letters[0] === 'م' && letters[3] === 'و') {
-    const nt = nounTables(word, letters);
+    const nt = nounTables(word, letters, true);
     const gMap = AR_GLOSAS_JSON as Record<string, { pt?: string }>;
     const glossPt = gMap[word]?.pt ?? gMap[letters]?.pt;
     return {
@@ -2456,7 +2519,7 @@ export function analyzeArabicWord(
   // verbal por terem 3 consoantes e nenhuma ة.
   const ADJECTIVE_LEX = new Set<string>(ADJECTIVE_LEX_JSON);
   if (ADJECTIVE_LEX.has(letters)) {
-    const n = nounTables(word, letters);
+    const n = nounTables(word, letters, true);
     return {
       lemma: word,
       kind: 'noun',

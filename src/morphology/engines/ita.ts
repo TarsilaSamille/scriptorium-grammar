@@ -15,6 +15,7 @@ import ITALIAN_KIND_LABEL_JSON from '../../../tabelas/it/rotulos.json';
 import ISC_VERBS_JSON from '../../../tabelas/it/verbos-isc.json';
 import FULL_JSON from '../../../tabelas/it/verbos-irregulares.json';
 import STEM_JSON from '../../../tabelas/it/verbos-radicais.json';
+import { generoEmA, pluralFemIt, pluralIt, pluralMascIt } from './flexaoItaliana';
 import IT_IRREG_PL_JSON from '../../../tabelas/it/plurais-irregulares.json';
 import IT_PLURALE_TANTUM_JSON from '../../../tabelas/it/so-plural.json';
 import IT_SG_OF_PL_JSON from '../../../tabelas/it/plurais.json';
@@ -319,16 +320,10 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[] } {
   if (FEM_NOUNS_E.has(low)) gender = 'feminino (provável)';
   if (/(o|ore|iere|ale|ore)$/.test(low)) gender = 'masculino (provável)';
   if (/(a|zione|sione|tà|tù|ice|ie)$/.test(low)) gender = 'feminino (provável)';
-  let plural = word + 'i';
-  if (IT_PLURALE_TANTUM.has(low)) plural = word;
-  else if (IT_IRREG_PL[low]) plural = IT_IRREG_PL[low];
-  else if (/[àèéìòù]$/.test(low) || /[^aeiou]$/.test(low)) plural = word;
-  else if (/(c|g)a$/.test(low)) plural = word.slice(0, -1) + 'he';
-  else if (low.endsWith('a')) plural = word.slice(0, -1) + 'e';
-  else if (low.endsWith('e')) plural = word.slice(0, -1) + 'i';
-  else if (/[^ì]io$/.test(low)) plural = word.slice(0, -1);
-  else if (/[^aeiou](c|g)o$/.test(low) || /^.{0,3}(c|g)o$/.test(low)) plural = word.slice(0, -1) + 'hi';
-  else if (low.endsWith('o')) plural = word.slice(0, -1) + 'i';
+  const gA = generoEmA(low);
+  if (gA === 'm') gender = 'masculino (em -a, plural em -i)';
+  if (gA === 'c') gender = 'comum de dois: plural masculino em -i, feminino em -e';
+  const plural = IT_PLURALE_TANTUM.has(low) ? word : (IT_IRREG_PL[low] ?? pluralIt(word));
   if (IT_PLURALE_TANTUM.has(low)) gender = 'feminino (plurale tantum)';
   if (IT_IRREG_PL[low] && /a$/.test(IT_IRREG_PL[low])) gender = 'masculino no singular, feminino no plural';
   if (low === 'mano') gender = 'feminino';
@@ -358,22 +353,10 @@ function adjectiveTables(word: string): MorphTable[] {
     ms = word;
     fs = word;
   }
-  const mpl = /[^ì]io$/i.test(ms)
-    ? ms.slice(0, -1)
-    : /([cg])o$/i.test(ms)
-      ? ms.slice(0, -1) + 'hi'
-      : ms.endsWith('o')
-        ? ms.slice(0, -1) + 'i'
-        : ms.endsWith('e')
-          ? ms.slice(0, -1) + 'i'
-          : ms + 'i';
-  const fpl = /([cg])a$/i.test(fs)
-    ? fs.slice(0, -1) + 'he'
-    : fs.endsWith('a')
-      ? fs.slice(0, -1) + 'e'
-      : fs.endsWith('e')
-        ? fs.slice(0, -1) + 'i'
-        : fs + 'i';
+  // egoista, idolatra: -a serve aos dois gêneros no singular (egoisti / egoiste).
+  if (generoEmA(low)) ms = fs = word;
+  const mpl = generoEmA(low) ? pluralMascIt(word) : pluralIt(ms);
+  const fpl = fs.endsWith('a') ? pluralFemIt(fs) : pluralIt(fs);
   return [
     adjectiveGenderTable({
       word,

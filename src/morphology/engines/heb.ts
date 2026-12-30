@@ -17,6 +17,7 @@ import HEB_SURFACE_TO_LEMMA_JSON from '../../../tabelas/heb/formas-nominais.json
 import HEB_SURFACE_CLITICS_JSON from '../../../tabelas/heb/formas-com-prefixo.json';
 import CORE_HEB_VERBS_JSON from '../../../tabelas/heb/verbos-basicos.json';
 import HEB_KIND_LABEL_JSON from '../../../tabelas/heb/rotulos.json';
+import { aplicaAtestadas } from './hebAtestados';
 import ROOT_GLOSS_JSON from '../../../tabelas/heb/raizes.json';
 import ARC_DEMONSTRATIVE_FORMS_JSON from '../../../tabelas/heb/aramaico-demonstrativos.json';
 import PREFIXES_JSON from '../../../tabelas/heb/prefixos.json';
@@ -197,8 +198,9 @@ export function extractRoot(input: string): string {
 export function isWeakRoot(r: string): string | null {
   if (r.length !== 3) return null;
   const [a, b, c] = Array.from(r);
-  if (b === 'ו' || b === 'י') return 'oca (ע״ו/ע״י)';
+  // ל״ה vem primeiro: em היה e חיה a letra do meio é consoante, não vogal.
   if (c === 'ה') return 'lamed-he (ל״ה)';
+  if (b === 'ו' || b === 'י') return 'oca (ע״ו/ע״י)';
   if (c === 'א') return 'lamed-aleph (ל״א)';
   if (a === 'נ' || a === 'י') return 'pe-nun/yod (פ״נ/פ״י)';
   if (a === b || b === c) return 'geminada (ע״ע)';
@@ -1021,6 +1023,19 @@ function verbSetExt(): Set<string> {
 
 /** Sufixos de substantivos irregulares, na ordem das linhas da tabela (1ª sg … 3ª fpl). */
 const SUFIXOS_IRREGULARES: Record<string, { sg: string[]; pl: string[] }> = {
+  // “Pai”, “irmão” e “boca” guardam o yod do construto antes do sufixo (אָבִי, אָחִיךָ, פִּיו).
+  [String('אָב').normalize('NFC')]: {
+    sg: ['אָבִי', 'אָבִיךָ', 'אָבִיךְ', 'אָבִיו', 'אָבִיהָ', 'אָבִינוּ', 'אֲבִיכֶם', 'אֲבִיכֶן', 'אֲבִיהֶם', 'אֲבִיהֶן'],
+    pl: [],
+  },
+  [String('אָח').normalize('NFC')]: {
+    sg: ['אָחִי', 'אָחִיךָ', 'אָחִיךְ', 'אָחִיו', 'אָחִיהָ', 'אָחִינוּ', 'אֲחִיכֶם', 'אֲחִיכֶן', 'אֲחִיהֶם', 'אֲחִיהֶן'],
+    pl: [],
+  },
+  [String('פֶּה').normalize('NFC')]: {
+    sg: ['פִּי', 'פִּיךָ', 'פִּיךְ', 'פִּיו', 'פִּיהָ', 'פִּינוּ', 'פִּיכֶם', 'פִּיכֶן', 'פִּיהֶם', 'פִּיהֶן'],
+    pl: [],
+  },
   [String('אִשָּׁה').normalize('NFC')]: {
     sg: ['אִשְׁתִּי', 'אִשְׁתְּךָ', 'אִשְׁתֵּךְ', 'אִשְׁתּוֹ', 'אִשְׁתָּהּ', 'אִשְׁתֵּנוּ', 'אִשְׁתְּכֶם', 'אִשְׁתְּכֶן', 'אִשְׁתָּם', 'אִשְׁתָּן'],
     pl: ['נָשַׁי', 'נָשֶׁיךָ', 'נָשַׁיִךְ', 'נָשָׁיו', 'נָשֶׁיהָ', 'נָשֵׁינוּ', 'נְשֵׁיכֶם', 'נְשֵׁיכֶן', 'נְשֵׁיהֶם', 'נְשֵׁיהֶן'],
@@ -1056,6 +1071,15 @@ function nounResult(eff: string, display?: string): HebrewAnalysis {
   // (אִשְׁתִּי “minha mulher”) e o plural, נָשׁ־/נְשֵׁי־ (נָשַׁי “minhas mulheres”).
   const irreg = SUFIXOS_IRREGULARES[lemaFinal.normalize('NFC')];
   if (irreg) {
+    if (!tabelas.some((t) => /^Sufixos pronominais — singular/.test(t.caption))) {
+      const PESSOAS = ['1ª sg (meu)', '2ª ms (teu)', '2ª fs (tua)', '3ª ms (dele)', '3ª fs (dela)', '1ª pl (nosso)', '2ª mpl (vosso)', '2ª fpl (vossa)', '3ª mpl (deles)', '3ª fpl (delas)'];
+      const onde = tabelas.findIndex((t) => /^Absoluto/.test(t.caption)) + 1;
+      tabelas = [
+        ...tabelas.slice(0, onde),
+        table('Sufixos pronominais — singular (“minha palavra”…)', ['pessoa', 'forma'], PESSOAS.map((p, i) => [p, irreg.sg[i]]), undefined, tabelas[onde - 1]?.section),
+        ...tabelas.slice(onde),
+      ];
+    }
     tabelas = tabelas.map((t) =>
       /^Sufixos pronominais — singular/.test(t.caption)
         ? { ...t, rows: t.rows.map((r, i) => (irreg.sg[i] ? [r[0], irreg.sg[i]] : r)) }
@@ -1511,6 +1535,11 @@ export function analyzeHebrewWord(raw: string): HebrewAnalysis {
  * (הָגָה, רָחַף terminam como femininos em ־ָה). Usado quando a busca já
  * escolheu a classe verbal pela forma do texto (יֶהְגֶּה, מְרַחֶפֶת).
  */
+export function isKnownHebrewVerbRoot(lemma: string): boolean {
+  const root = consonants(stripNiqqud(lemma));
+  return root.length === 3 && (VERB_SET.has(root) || verbSetExt().has(root));
+}
+
 export function analyzeHebrewVerbLemma(lemma: string): HebrewAnalysis | null {
   const root = consonants(stripNiqqud(lemma));
   if (root.length !== 3) return null;
@@ -1541,6 +1570,8 @@ function finishHebrewVerb(a: HebrewAnalysis): HebrewAnalysis {
       ? a.tables.map(halakPaal)
       : /^י/.test(rootCons)
         ? a.tables.map((t) => peYodTables(t, rootCons))
+        : rootCons === 'לקח'
+          ? a.tables.map((t) => (/Nif'al/.test(t.caption ?? '') ? t : peYodTables(t, rootCons)))
         : a.tables
     ).map((t) => ({
       ...t,
@@ -1560,7 +1591,10 @@ function finishHebrewVerb(a: HebrewAnalysis): HebrewAnalysis {
       }),
     })),
   };
-  return peGut ? { ...fixed, tables: fixed.tables.map((t) => peGutturalTables(t, rootCons)) } : fixed;
+  const regular = peGut ? fixed.tables.map((t) => peGutturalTables(t, rootCons)) : fixed.tables;
+  const raiz = rootCons.replace(/[כמנפצ]$/, (c) => MEDIAL_TO_FINAL[c]);
+  const { tables, nota } = aplicaAtestadas(regular, raiz, sinRoot);
+  return { ...fixed, tables, notes: nota ? [nota, ...fixed.notes] : fixed.notes };
 }
 
 let nounByVowCache: Map<string, string> | null = null;
@@ -2224,7 +2258,7 @@ function verbResult(
         ? `Raiz ${weak}: o aleph final é quiescente — בָּרָא / בָּרְאָה (não *בָּרָה). Confira o Wiktionary para as vogais completas.`
         : root[0] === 'נ' && /pe-nun/.test(weak)
           ? `Raiz pe-nun (פ״נ): o נ inicial se assimila à consoante seguinte, que ganha dagesh (הִגִּיד, יַגִּיד, não *הִנְגִּיד). Confira o Wiktionary para as vogais completas.`
-          : `Raiz ${weak}: as formas abaixo seguem o modelo REGULAR — confira o Wiktionary, porque essa classe altera vogais e consoantes.`,
+          : `Raiz ${weak}: as formas que ocorrem na Bíblia estão como no texto; as demais seguem o modelo regular, que essa classe às vezes altera. Confira o Wiktionary.`,
     );
   }
 

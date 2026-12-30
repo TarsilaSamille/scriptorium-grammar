@@ -472,7 +472,8 @@ export const ADAPTER_FACTORIES = {
     return {
       analyze: (lemma, stemOrOpts) => {
         const opts = toAnalyzeOpts(stemOrOpts);
-        let a = m.analyzeHebrewWord(lemma);
+        // פה sem vogais é “aqui” (פֹּה) ou “boca” (פֶּה): a classe pedida decide.
+        let a = m.analyzeHebrewWord(opts.posHint === 'noun' && lemma === 'פה' ? 'פֶּה' : lemma);
         // QA1219-A7: a classe escolhida na busca vale. O lema verbal pontuado
         // (הָגָה) parece substantivo em ־ָה; a forma do texto (יֶהְגֶּה) é o verbo. E o
         // lema nominal (חַטָּא) parece qal; a forma do texto (חַטָּאִים) é o nome.
@@ -481,7 +482,7 @@ export const ADAPTER_FACTORIES = {
           const sameLemma = s && String(s.kind).startsWith('verb') && m.stripNiqqud(s.lemma) === m.stripNiqqud(lemma);
           // Só com prova: a forma do texto é desse verbo, ou o dicionário
           // registra a raiz como verbo.
-          if (sameLemma) a = m.analyzeHebrewVerbLemma(lemma) ?? a;
+          if (sameLemma || m.isKnownHebrewVerbRoot(lemma)) a = m.analyzeHebrewVerbLemma(lemma) ?? a;
         } else if (
           a &&
           (opts.posHint === 'noun' || opts.posHint === 'adjective') &&
