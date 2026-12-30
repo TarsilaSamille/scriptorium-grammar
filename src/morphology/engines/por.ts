@@ -8,6 +8,7 @@
 // Fonte ao vivo: Wiktionary (sem chave).
 import { adjetivoPt, pluralPt } from './adjetivoRomanico';
 import { semProto } from '../semProto';
+import VERBOS_ER_IR_JSON from '../../../tabelas/pt/verbos-er-ir-regulares.json';
 import PT_PUNCTUAL_JSON from '../../../tabelas/pt/palavras-fixas.json';
 import PT_COMPOUND_JSON from '../../../tabelas/pt/verbos-compostos.json';
 import PT_PART_JSON from '../../../tabelas/pt/participios-irregulares.json';
@@ -918,7 +919,10 @@ export function decliticizePt(form: string): string[] {
   if (/eram$/.test(head) && head.length >= 6) out.push(`${head.slice(0, -4)}er`);
   if (/iram$/.test(head) && head.length >= 6) out.push(`${head.slice(0, -4)}ir`);
   if (/am$/.test(head) && head.length >= 4) out.push(`${head.slice(0, -2)}ar`);
-  if (/em$/.test(head) && head.length >= 4) out.push(`${head.slice(0, -2)}er`, `${head.slice(0, -2)}ir`);
+  if (/ou$/.test(head) && head.length >= 4) out.push(`${head.slice(0, -2)}ar`);
+  if (/[ei]u$/.test(head) && head.length >= 4) out.push(`${head.slice(0, -1)}r`);
+  if (/avam?$/.test(head)) out.push(head.replace(/avam?$/, 'ar'));
+  if (/em$/.test(head) && head.length >= 4) out.push(`${head.slice(0, -2)}er`, `${head.slice(0, -2)}ir`, `${head.slice(0, -2)}ar`);
   if (/ai$/.test(head) && head.length >= 4) out.push(`${head.slice(0, -2)}ar`);
   if (/ei$/.test(head) && head.length >= 4) out.push(`${head.slice(0, -2)}er`);
   if (/i$/.test(head) && !/[aeo]i$/.test(head) && head.length >= 3) out.push(`${head.slice(0, -1)}ir`);
@@ -984,12 +988,24 @@ export function portugueseLemmaOfForm(form: string): string[] {
 }
 
 /** Resolve forma com pronome (amá-lo = amar + o) ou null. */
+/** Verbos regulares comuns em -er/-ir: decidem vendem-se → vender (não *vendar). */
+const VERBOS_ER_IR = new Set<string>(VERBOS_ER_IR_JSON);
+let corpusCache: { de: unknown; set: Set<string> } | null = null;
+function verbosDoCorpus(): Set<string> {
+  const mapa = verbLemma('pt');
+  if (corpusCache?.de !== mapa || !corpusCache) corpusCache = { de: mapa, set: new Set(Object.values(mapa ?? {})) };
+  return corpusCache.set;
+}
+
 function analyzePtClitic(word: string): PortugueseAnalysis | null {
   const parts = word.split('-').filter(Boolean);
   const clitics = parts.slice(1).join('-');
   const isMeso =
     parts.length === 3 && PT_CLIT.has(parts[1]) && PT_MESO_END.has(parts[2]);
-  for (const lemma of portugueseLemmaOfForm(word)) {
+  // ajuntem-se: sem prova no dicionário, “ajunter” e “ajuntar” dariam a mesma forma; vale o verbo que existe.
+  const lemas = portugueseLemmaOfForm(word);
+  const existe = (l: string) => l in FULL || l in STEM || l in STEM_CHANGE || VERBOS_ER_IR.has(l) || verbosDoCorpus().has(l);
+  for (const lemma of [...lemas.filter(existe), ...lemas.filter((l) => !existe(l) && /ar$/.test(l)), ...lemas]) {
     const a = analyzePortugueseWord(lemma);
     if (a && (a.kind === 'verb' || a.kind === 'verb-irregular')) {
       const note = isMeso

@@ -11007,6 +11007,13 @@
       "mapa": "texto"
     }
   },
+  "pt/verbos-er-ir-regulares": {
+    "descricao": "Verbos regulares comuns em -er e -ir, para decidir formas como vendem-se",
+    "origem": "engines/por.ts:VERBOS_ER_IR",
+    "tipo": {
+      "lista": "texto"
+    }
+  },
   "pt/verbos-irregulares": {
     "descricao": "Paradigma completo de verbos irregulares",
     "origem": "engines/por.ts:FULL",

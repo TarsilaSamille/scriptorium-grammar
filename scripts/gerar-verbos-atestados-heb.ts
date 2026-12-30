@@ -117,8 +117,8 @@ for (const [r, bs] of [...binyanim].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
     if ((!fraca || fraca === 'guttural') && t.n < 2) continue;
     const atual = gerado && celula(gerado.tables, k);
     if (atual == null) continue;
-    // O modelo basta quando a forma dele também está no texto (אָהַב ao lado de אָהֵב).
-    if (atual.split(/\s*\/\s*/).some((x) => total.has(normalizaFormaHeb(x)))) continue;
+    // O modelo basta quando a forma dele também é corrente no texto (אָהַב ao lado de אָהֵב).
+    if (atual.split(/\s*\/\s*/).some((x) => (total.get(normalizaFormaHeb(x))?.n ?? 0) * 2 >= t.n)) continue;
     // הוֹדַע é variante de הוּדַע: fica a forma das gramáticas.
     if (k[0] === 'H' && total.has(normalizaFormaHeb(atual.replace(/^הוּ/, 'הוֹ')))) continue;
     f[k] = t.melhor;

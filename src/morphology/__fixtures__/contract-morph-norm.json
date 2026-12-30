@@ -245,7 +245,7 @@
         "expected": {
           "lemma": "πιστεύω",
           "kindLabel": "Verbo regular em -ω",
-          "tablesCount": 13,
+          "tablesCount": 21,
           "notesCount": 0,
           "extra": "tema: πιστεύ-"
         }
@@ -255,7 +255,7 @@
         "expected": {
           "lemma": "εἰμί",
           "kindLabel": "Verbo irregular / em -μι",
-          "tablesCount": 4,
+          "tablesCount": 9,
           "notesCount": 2,
           "extra": "tema: ἐσ-"
         }
@@ -318,7 +318,7 @@
           "lemma": "בָּרָא",
           "kindLabel": "Verbo · 7 binyanim",
           "tablesCount": 22,
-          "notesCount": 2,
+          "notesCount": 3,
           "extra": "raiz: ב-ר-א"
         },
         "mobileDiff": {
@@ -474,7 +474,7 @@
         "expected": {
           "lemma": "bonus",
           "kindLabel": "Substantivo (declinação)",
-          "tablesCount": 2,
+          "tablesCount": 5,
           "notesCount": 1,
           "extra": ""
         },
@@ -539,7 +539,7 @@
           "lemma": "ser",
           "kindLabel": "Verbo irregular",
           "tablesCount": 6,
-          "notesCount": 1,
+          "notesCount": 2,
           "extra": ""
         },
         "mobileDiff": {
@@ -803,7 +803,7 @@
         "input": "bom",
         "expected": {
           "lemma": "bom",
-          "kindLabel": "Substantivo",
+          "kindLabel": "Adjetivo",
           "tablesCount": 1,
           "notesCount": 1,
           "extra": ""
@@ -869,7 +869,7 @@
           "lemma": "быть",
           "kindLabel": "Verbo irregular",
           "tablesCount": 3,
-          "notesCount": 1,
+          "notesCount": 3,
           "extra": ""
         },
         "mobileDiff": {
@@ -964,10 +964,10 @@
       {
         "input": "كبير",
         "expected": {
-          "lemma": "كبير",
+          "lemma": "كَبِير",
           "kindLabel": "Adjetivo",
           "tablesCount": 2,
-          "notesCount": 2,
+          "notesCount": 3,
           "extra": "raiz: كبر"
         },
         "mobileDiff": {
@@ -1211,7 +1211,7 @@
         "expected": {
           "lemma": "하나님",
           "kindLabel": "Nome próprio",
-          "tablesCount": 1,
+          "tablesCount": 2,
           "notesCount": 1,
           "extra": ""
         }
@@ -1230,8 +1230,8 @@
         "input": "하다",
         "expected": {
           "lemma": "하다",
-          "kindLabel": "Palavra (por bloco)",
-          "tablesCount": 1,
+          "kindLabel": "Verbo (raiz + desinência)",
+          "tablesCount": 2,
           "notesCount": 2,
           "extra": ""
         }

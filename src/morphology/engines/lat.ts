@@ -8,7 +8,7 @@
 import { semProto } from '../semProto';
 import LA_PUNCTUAL_JSON from '../../../tabelas/la/palavras-fixas.json';
 import SURFACE_VERB_JSON from '../../../tabelas/la/formas-verbais.json';
-import { adjetivoEspecial, chaveLa, grausRegulares, nominativoDaObliqua, temaEmEr, temGenitivoConhecido, terceira } from './latNome';
+import { adjetivoEspecial, chaveLa, grausRegulares, nominativoDaObliqua, nominativoDaSegunda, temaEmEr, temGenitivoConhecido, terceira } from './latNome';
 import ADJ_IS_JSON from '../../../tabelas/la/adjetivos-em-is.json';
 import FINITE_JSON from '../../../tabelas/la/formas-finitas.json';
 import LA_1SG_JSON from '../../../tabelas/la/verbos-primeira-pessoa.json';
@@ -658,9 +658,9 @@ function nominalComClasse(raw: string, posHint: string): LatinAnalysis | null {
   if (posHint !== 'noun' || Object.hasOwn(LA_4TH_DECL, plano) || LA_QUINTA.has(plano) || LA_PL_TANTUM_1.has(plano)) return null;
   const conhecido = temGenitivoConhecido(low);
   if (!conhecido) {
-    const nom = nominativoDaObliqua(low) ?? LA_3RD_FORM_OF()[plano];
+    const nom = nominativoDaObliqua(low) ?? nominativoDaSegunda(plano, ehSegundaConhecida) ?? LA_3RD_FORM_OF()[plano];
     if (nom && nom !== low) {
-      const base = nominalComClasse(nom, 'noun');
+      const base = nominalComClasse(nom, 'noun') ?? analyzeLatinWord(nom, undefined, 'noun');
       if (base) return { ...base, notes: [`Forma flexionada de ${nom}.`, ...base.notes] };
     }
     // Forma em -tate, -ionem etc. não é nominativo: segue para as regras gerais.
@@ -1097,12 +1097,22 @@ const LA_VULG_INVARIANT: Record<string, { kind: LatinKind; gloss: string }> = se
 
 const LA_PURE_US_NOUNS = new Set<string>(LA_PURE_US_NOUNS_JSON);
 
+const ehSegundaConhecida = (w: string) => Boolean(LA_GLOSS[w]) || LA_PURE_US_NOUNS_JSON.includes(w);
+
 export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: string): LatinAnalysis {
   // ERR-428: mácron e breve (terrā, bonā) não mudam a palavra: tira na entrada.
   raw = (raw || '').normalize('NFD').replace(/[\u0304\u0306]/g, '').normalize('NFC');
   if (!genOverride && (posHint === 'noun' || posHint === 'adjective')) {
     const n = nominalComClasse(raw, posHint);
     if (n) return n;
+  }
+  // populo, regno: dativo/ablativo da 2ª, não substantivo novo em -o.
+  if (!genOverride && posHint !== 'verb') {
+    const nom = nominativoDaSegunda(chaveLa(raw), ehSegundaConhecida);
+    if (nom) {
+      const base = analyzeLatinWord(nom, undefined, 'noun');
+      if (base.tables.length) return { ...base, notes: [`Forma flexionada de ${nom}.`, ...base.notes] };
+    }
   }
   const _laLow = (raw || '').trim().replace(/Æ/g, 'Ae').replace(/Œ/g, 'Oe').replace(/æ/g, 'ae').replace(/œ/g, 'oe').toLowerCase();
 

@@ -55,3 +55,8 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 ## adjetivos
 
 - `גדל`: 'גָּדוֹל' era reconhecido como ADJETIVO mas exibia 'Forma flexionada sem lematização automática' sem paradigma m.sg/f.sg/m.pl/f.pl.
+
+## verbos-atestados
+
+- Gerada por `scripts/gerar-verbos-atestados-heb.ts`. O texto é o Códice de Leningrado (WLC, domínio público) e a análise morfológica é do Open Scriptures Hebrew Bible, licença CC BY 4.0 (https://hb.openscriptures.org). A licença pede que o crédito apareça: não remover esta nota.
+- `b`: binyanim que ocorrem (q Pa'al, N Nif'al, p Pi'el, P Pu'al, h Hif'il, H Huf'al, t Hitpa'el). `f`: só as células em que o texto difere do modelo regular.

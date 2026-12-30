@@ -70,7 +70,6 @@ function trCaptionTail(tail: string): string {
   return tail
     .replace(/\(tema /g, '(stem ')
     .replace(/ — raiz /g, ' — root ')
-    .replace(/ — presente$/, ' — present')
     .replace(/ — declinação completa$/, ' — full declension')
     .replace(/\(([123])ª declinação( · (masc\.|fem\.|neutro))?\)$/, (_m, n: string, _g, g?: string) =>
       `(${n === '1' ? '1st' : n === '2' ? '2nd' : '3rd'} declension${g ? ` · ${g === 'neutro' ? 'neut.' : g}` : ''})`)
@@ -98,7 +97,7 @@ export function trCaption(cap: string, lang: string): string {
   const nova = pronta && pronta !== cabeca && !/^(Imperativo|Verbo) /.test(pronta) && !FRAG_PARCIAL.test(pronta) ? cab : (traduzTermos(cabeca, lang, false) ?? cab);
   // A primeira parte depois do travessão costuma ser o lema: só as seguintes traduzem.
   const inicial = nova.charAt(0).toUpperCase() + nova.slice(1);
-  return [/^[A-ZÀ-Ý\d]/.test(cabeca) ? inicial : nova, ...cauda.map((c, i) => (i === 0 && resto.length > 0 && !/^(fraca|forte|mista|singular|plural|o passado)\b/.test(c) ? c.replace(/\([^()]+\)| · .+$/g, (p) => traduzTermos(p, lang, false) ?? p) : (traduzTermos(c, lang, false) ?? c)))].join(' — ');
+  return [/^[A-ZÀ-Ý\d]/.test(cabeca) ? inicial : nova, ...cauda.map((c, i) => (i === 0 && resto.length > 0 && !/^(Subjuntivo|Optativo)$/.test(cabeca) && !/^(fraca|forte|mista|singular|plural|o passado)\b/.test(c) ? c.replace(/\([^()]+\)| · .+$/g, (p) => traduzTermos(p, lang, false) ?? p) : (traduzTermos(c, lang, false) ?? c)))].join(' — ');
 }
 
 function trCaptionExato(cap: string, lang: string): string {

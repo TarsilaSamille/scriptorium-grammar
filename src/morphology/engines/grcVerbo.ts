@@ -88,7 +88,8 @@ function junta(prevs: number[], forma: string): string {
       else if (ini === 'λ') p = p.slice(0, -1) + 'λ';
       else if (c === 'συν' && /[σζ]/.test(ini)) p = ini === 'σ' && /^στ|^σχ|^σπ|^σκ/.test(nu(out)) ? 'συ' : p.slice(0, -1) + (ini === 'σ' ? 'σ' : '');
     }
-    out = p + semEspirito(out);
+    // ῥ dobra depois de vogal: διά + ῥήγνυμι → διαρρήγνυμι.
+    out = p + (ini === 'ρ' && /[αεηιοωυ]$/.test(nu(p)) ? 'ρ' : '') + semEspirito(out);
   }
   return nfc(out);
 }
@@ -110,7 +111,7 @@ function separa(lemma: string, prof = 0): { prevs: number[]; raiz: string } | nu
     if (i === 11) for (const x of ['συμ', 'συγ', 'συλ', 'συσ', 'συ']) formas.add(x);
     for (const f of [...formas].sort((x, y) => y.length - x.length)) {
       if (!b.startsWith(f) || b.length - f.length < 3) continue;
-      const resto = separa(b.slice(f.length), prof + 1);
+      const resto = separa(b.slice(f.length).replace(/^ρρ/, 'ρ'), prof + 1);
       if (!resto) continue;
       const prevs = [i, ...resto.prevs];
       // Confere a montagem inteira, senão ἐν+έχω engoliria palavras parecidas.
@@ -262,6 +263,8 @@ export function declinaParticipio(rotulo: string, nom: string, R: Recessivo): Mo
     // α longo no neutro tônico: στάν, mas λῦσαν.
     const neu = oxitono ? nfc(`${s}άν`) : R(`${s}αν`, Math.max(0, nVogais(s) - 1));
     rows = terceira(`${s}αντ`, `${s}ασι`, `${s}ασα`, neu);
+    // στάς: α longo antes de σ (στᾶσα, στᾶσι).
+    if (oxitono) rows = rows.map((r) => r.map((x) => nfc(x).replace(/ά(σα|σαν|σαι|σι\(ν\))$/, 'ᾶ$1')));
   } else if (/εις$/.test(b)) {
     const s = b.slice(0, -3);
     rows = terceira(`${s}εντ`, `${s}εισι`, `${s}εισα`, nfc(`${s}έν`));
@@ -270,7 +273,8 @@ export function declinaParticipio(rotulo: string, nom: string, R: Recessivo): Mo
     rows = terceira(`${s}οντ`, `${s}ουσι`, `${s}ουσα`, nfc(`${s}όν`));
   } else if (/υς$/.test(b)) {
     const s = b.slice(0, -2);
-    rows = terceira(`${s}υντ`, `${s}υσι`, `${s}υσα`, nfc(`${s}ύν`));
+    // δεικνύς: υ longo antes de σ, com circunflexo quando a final é breve (δεικνῦσα, δεικνῦσι).
+    rows = terceira(`${s}υντ`, `${s}υσι`, `${s}υσα`, nfc(`${s}ύν`)).map((r) => r.map((x) => nfc(x).replace(/ύ(σα|σαν|σαι|σι\(ν\))$/, 'ῦ$1')));
   } else if (/ως$/.test(b)) {
     const s = b.slice(0, -2);
     if (/ἑστ$|εστ$/.test(s)) {
@@ -390,7 +394,7 @@ export function verboEmMi(lemma: string, R: Recessivo): VerboPorTemas | null {
     const j = junta(prevs, f);
     return nVogais(f) === 1 ? R(j, nVogais(j) - 2) : R(j, Math.max(0, nVogais(j) - nVogais(f) - 1));
   };
-  const fin = (f: string) => (prevs.length && nVogais(f) <= 2 && !/[\u0342]/.test(nfd(f)) ? comNu(f, (x) => R(junta(prevs, x))) : J(f));
+  const fin = (f: string) => (prevs.length && nVogais(f) <= 2 && !/νυς$/.test(nu(f).replace(/σ$/, 'ς')) && !/[\u0342]/.test(nfd(f)) ? comNu(f, (x) => R(junta(prevs, x))) : J(f));
   const g = v.glosa ? ` — ${lemma}` : '';
   const T: MorphTable[] = [];
   const duas = (a?: string[], b?: string[], f: (x: string) => string = J) => [

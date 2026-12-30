@@ -14,7 +14,7 @@ const opts = (lang: string, w: string) => {
 describe('reteste QA 24/12 (22h)', () => {
   it('ERR-265: Pi\'el sem dagesh em gutural/ר e destaque no Pi\'el', () => {
     expect(cells(an('heb', 'רָחַף'))).toContain('מְרַחֶפֶת');
-    expect(cells(an('heb', 'בָּרַךְ'))).toEqual(expect.arrayContaining(['בֵּרֵךְ', 'מְבָרֵךְ', 'וַיְבָרֶךְ']));
+    expect(cells(an('heb', 'בָּרַךְ'))).toEqual(expect.arrayContaining(['בֵּרַךְ', 'מְבָרֵךְ', 'וַיְבָרֶךְ']));
     expect(opts('heb', 'וַיְבָרֶךְ')[0].form).toBe('וַיְבָרֶךְ');
   });
   it('ERR-265: תּוֹרָה com sufixos vocalizados e לָהֶם como preposição', () => {

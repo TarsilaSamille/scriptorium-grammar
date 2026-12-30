@@ -32,7 +32,9 @@ function genitivoRegular(k: string): string | null {
   if (/tas$/.test(k)) return troca(3, 'tatis');
   if (/tudo$/.test(k)) return troca(1, 'inis');
   if (/[aiu]go$/.test(k)) return troca(1, 'inis');
-  if (/(io|ro|to|co|no|mo|lo|po|bo|do|eo)$/.test(k)) return `${k}nis`;
+  if (/do$/.test(k) && k.length > 5) return troca(1, 'inis');
+  // Outros em -o só pela tabela: populo, auro e vero são formas da 2ª declinação.
+  if (/io$/.test(k)) return `${k}nis`;
   if (/men$/.test(k)) return troca(2, 'inis');
   if (/(or)$/.test(k)) return `${k}is`;
   if (/(ns)$/.test(k)) return troca(1, 'tis');
@@ -79,6 +81,12 @@ export function nominativoDaObliqua(forma: string): string | undefined {
     obliquas = idx;
   }
   return obliquas[chaveLa(forma)];
+}
+
+/** populo → populus, regno → regnum: dativo/ablativo da 2ª, quando `conhece` o nominativo. */
+export function nominativoDaSegunda(k: string, conhece: (w: string) => boolean): string | undefined {
+  if (!/[^i]o$/.test(k) || GEN[k]) return undefined;
+  return [`${k.slice(0, -1)}us`, `${k.slice(0, -1)}um`].find(conhece);
 }
 
 export function terceira(lema: string): Terceira | null {
