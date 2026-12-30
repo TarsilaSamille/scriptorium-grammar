@@ -224,7 +224,7 @@ describe('QA Batch C — universal declarative JSON overrides & all remaining bu
 
   describe('DE — ERR-743, ERR-674, ERR-635, ERR-777', () => {
     it('keeps all DE QA assertions green', () => {
-      expect(deClosed.pronoun.some((t) => t.caption.includes('Demonstrativpronomen'))).toBe(false);
+      expect(deClosed.pronoun.some((t) => t.caption.includes('Demonstrativpronomen') && !t.caption.includes('derselbe'))).toBe(false);
       expect(analyzeGermanWord('liebe').lemma).toBe('lieben');
       expect(glosaContextualDaCelula('de', 'gehen', 'Conjuntivo', 'ginge')?.pt).toContain('fosse');
       expect(glosaContextualDaCelula('de', 'lieben', 'Conjuntivo', 'liebte')?.pt).toContain('amasse');

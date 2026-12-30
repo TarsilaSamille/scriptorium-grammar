@@ -8,5 +8,14 @@
   "kasih": { "bloquear": ["per-", "memper-", "ke-...-an"] },
   "berkat": { "bloquear": ["ber-", "per-", "memper-", "ke-...-an"] },
   "cipta": { "bloquear": ["per-", "memper-", "-i", "ke-...-an"] },
-  "bukan": { "bloquear": ["-an"] }
+  "bukan": { "bloquear": ["-an"] },
+  "tahu": {
+    "incluir": ["mengetahui", "diketahui", "ketahui", "ketahuan", "pengetahuan", "memberitahukan", "diberitahukan"],
+    "bloquear": ["menahu", "menahukan", "menahui", "ditahu"]
+  },
+  "ajar": { "incluir": ["belajar", "mempelajari", "dipelajari", "pelajaran"] },
+  "kaji": { "incluir": ["mengkaji", "pengkajian"], "bloquear": ["-kan", "ber-", "per-", "memper-", "ter-", "ke-...-an"] },
+  "percaya": { "incluir": ["mempercayai", "mempercayakan", "kepercayaan"] },
+  "punya": { "incluir": ["mempunyai"] },
+  "pergi": { "incluir": ["bepergian", "kepergian"] }
 }

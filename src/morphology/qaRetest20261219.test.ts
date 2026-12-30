@@ -22,9 +22,10 @@ describe('reteste QA 19/12/2026 — grego', () => {
   it('ERR-140: ἔρχομαι (depoente) sem imperativo/infinitivo/particípio ativos', () => {
     const imp = table('grc', 'ἔρχομαι', 'Imperativo');
     // ERR-651: o aoristo ἦλθον é ativo (ἐλθέ, ἐλθέτω…); o presente segue só m/p.
-    expect(imp?.rows.map((r) => r[0])).toEqual(['pres. m/p', 'aor. ativo']);
-    const part = table('grc', 'ἔρχομαι', 'Particípios e infinitivos');
-    expect(part?.rows[0]).toEqual(['presente', 'ἔρχεσθαι', 'ἐρχόμενος']);
+    expect(imp?.rows.map((r) => r[0])).toEqual(['pres. m/p', 'aor. ativo', 'aor. ativo (1º)']);
+    // O presente é só médio; infinitivo e particípio ativos existem apenas no aoristo e no perfeito.
+    expect(table('grc', 'ἔρχομαι', 'Infinitivos')?.rows[0].slice(0, 3)).toEqual(['presente', '—', 'ἔρχεσθαι']);
+    expect(table('grc', 'ἔρχομαι', 'Particípios')?.rows[0].slice(0, 3)).toEqual(['presente', '—', 'ἐρχόμενος']);
   });
   it('perfeito com acento recessivo (ἐληλύθαμεν, εἰρήκαμεν, πεποιήκαμεν)', () => {
     expect(table('grc', 'ἔρχομαι', 'Perfeito')?.rows[0][4]).toBe('ἐληλύθαμεν');

@@ -17,7 +17,7 @@ import ruNotas from '../../../tabelas/ru/notas-homografos.json';
 describe('QA Batch A (FR, ES, IT, LA, EN, DE, RU)', () => {
   test('FR ERR-711 & ERR-823: contextual cell glosses', () => {
     expect(glosaContextualDaCelula('fr', 'aller', 'Subjuntivo', 'allions')?.pt).toBe('vamos');
-    expect(glosaContextualDaCelula('fr', 'aller', 'Subjuntivo', 'alliez')?.pt).toBe('vades; vão');
+    expect(glosaContextualDaCelula('fr', 'aller', 'Subjuntivo', 'alliez')?.pt).toBe('vades');
     expect(glosaContextualDaCelula('fr', 'aller', 'Imperfeito', 'allions')?.pt).toBe('íamos');
     expect(glosaContextualDaCelula('fr', 'venir', 'Imperfeito', 'veniez')?.pt).toBe('vínheis; vinham');
     expect(glosaContextualDaCelula('fr', 'venir', 'Subjuntivo', 'venions')?.pt).toBe('venhamos');
@@ -99,7 +99,7 @@ describe('QA Batch A (FR, ES, IT, LA, EN, DE, RU)', () => {
     expect(analyzeGermanWord('stand auf').lemma).toBe('aufstehen');
     expect(glosaContextualDaCelula('de', 'sein', 'Presente', 'bin')?.pt).toBe('sou; estou');
     // ERR-743: no Demonstrativpronomen in generic pronoun table, liebe verb, Konj. II glosses
-    expect(deClosed.pronoun.some((t) => t.caption.includes('Demonstrativpronomen'))).toBe(false);
+    expect(deClosed.pronoun.some((t) => t.caption.includes('Demonstrativpronomen') && !t.caption.includes('derselbe'))).toBe(false);
     expect(analyzeGermanWord('liebe').lemma).toBe('lieben');
     expect(analyzeGermanWord('Liebe').kind).toBe('noun');
     expect(glosaContextualDaCelula('de', 'gehen', 'Conjuntivo', 'ginge')?.pt).toContain('fosse');

@@ -99,7 +99,7 @@ describe('temas em velar e labial', () => {
     expect(cells('διώκω')).toEqual(expect.arrayContaining(['διώξω', 'ἐδίωξα', 'ἐδιώχθην', 'δεδίωγμαι', 'δεδιῶχθαι', 'δεδιωγμένος']));
   });
   it('γράφω/πέμπω: ἔγραψα, γεγραμμένος, ἔπεμψα, πεπεμμένος', () => {
-    expect(cells('γράφω')).toEqual(expect.arrayContaining(['γράψω', 'ἔγραψα', 'ἐγράφθην', 'γεγραμμένος']));
+    expect(cells('γράφω')).toEqual(expect.arrayContaining(['γράψω', 'ἔγραψα', 'ἐγράφην', 'γεγραμμένος']));
     expect(cells('πέμπω')).toEqual(expect.arrayContaining(['ἔπεμψα', 'πεπεμμένος']));
     expect(cells('πέμπω').some((c) => c.includes('μμμ'))).toBe(false);
   });

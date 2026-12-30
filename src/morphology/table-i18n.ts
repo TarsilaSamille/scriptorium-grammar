@@ -7,11 +7,14 @@ import FRAG_JSON from '../../tabelas/comum/traducao-en-trechos.json';
 import ES_EXACT_JSON from '../../tabelas/comum/traducao-es.json';
 import PT_EXACT_JSON from '../../tabelas/comum/traducao-pt.json';
 import { semProto } from './semProto';
+import { temGlossario, traduzNota, traduzTermos } from './termosI18n';
 const EXACT: Record<string, string> = semProto(EXACT_JSON as unknown as Record<string, string>);
 
 // caption heads (antes do " — lema"), longest-first aplicado em runtime
 const FRAG: Record<string, string> = semProto(FRAG_JSON as unknown as Record<string, string>);
 
+/** Trecho traduzido só pela metade (“Imperfect do indicativo”). */
+const FRAG_PARCIAL = /\b(do|da|de|dos|e|em|com|ou|indicativo|particípio|formas|ativo|passivo|médio|presente|futuro|perfeito|aoristo|comparativo|superlativo)\b/;
 const FRAG_KEYS = Object.keys(FRAG).sort((a, b) => b.length - a.length);
 
 /** Traduz texto estrutural exato (seção, head, rótulo, kind, nota integral). */
@@ -32,6 +35,15 @@ function trCaptionTailEs(tail: string): string {
 }
 
 export function trText(s: string, lang: string): string {
+  const exato = trTextExato(s, lang);
+  if (exato !== s || !s || !temGlossario(lang)) return exato;
+  const nota = traduzNota(s, lang);
+  if (nota) return nota;
+  if (s.length > 60) return s;
+  return traduzTermos(s, lang, true) ?? s;
+}
+
+function trTextExato(s: string, lang: string): string {
   if (!s) return s;
   if (lang === 'es') {
     if (s.startsWith('Gênero: ')) {
@@ -58,7 +70,6 @@ function trCaptionTail(tail: string): string {
   return tail
     .replace(/\(tema /g, '(stem ')
     .replace(/ — raiz /g, ' — root ')
-    .replace(/ — presente$/, ' — present')
     .replace(/ — declinação completa$/, ' — full declension')
     .replace(/\(([123])ª declinação( · (masc\.|fem\.|neutro))?\)$/, (_m, n: string, _g, g?: string) =>
       `(${n === '1' ? '1st' : n === '2' ? '2nd' : '3rd'} declension${g ? ` · ${g === 'neutro' ? 'neut.' : g}` : ''})`)
@@ -77,6 +88,19 @@ function trCaptionTail(tail: string): string {
 }
 
 export function trCaption(cap: string, lang: string): string {
+  if (!cap || !temGlossario(lang)) return trCaptionExato(cap, lang);
+  // A frase própria vence; o que ela deixou em português passa pelo glossário.
+  const [cabeca, ...resto] = cap.split(' — ');
+  const inteira = trCaptionExato(cap, lang);
+  const pronta = lang !== 'id' && trCaptionExato(cabeca, lang);
+  const [cab, ...cauda] = (inteira === cap ? cap : inteira).split(' — ');
+  const nova = pronta && pronta !== cabeca && !/^(Imperativo|Verbo) /.test(pronta) && !FRAG_PARCIAL.test(pronta) ? cab : (traduzTermos(cabeca, lang, false) ?? cab);
+  // A primeira parte depois do travessão costuma ser o lema: só as seguintes traduzem.
+  const inicial = nova.charAt(0).toUpperCase() + nova.slice(1);
+  return [/^[A-ZÀ-Ý\d]/.test(cabeca) ? inicial : nova, ...cauda.map((c, i) => (i === 0 && resto.length > 0 && !/^(Subjuntivo|Optativo)$/.test(cabeca) && !/^(fraca|forte|mista|singular|plural|o passado)\b/.test(c) ? c.replace(/\([^()]+\)| · .+$/g, (p) => traduzTermos(p, lang, false) ?? p) : (traduzTermos(c, lang, false) ?? c)))].join(' — ');
+}
+
+function trCaptionExato(cap: string, lang: string): string {
   if (!cap) return cap;
   if (lang === 'es') {
     const sep = cap.indexOf(' — ');
@@ -108,6 +132,7 @@ export function trCaption(cap: string, lang: string): string {
 export function trExtra(extra: string, lang: string): string {
   if (!extra) return extra;
   if (lang === 'es') return extra.replace(/^raiz: /, 'raíz: ');
+  if (lang === 'id') return extra.replace(/^tema: /, 'pokok kata: ').replace(/^raiz: /, 'akar: ');
   if (lang !== 'en') return extra;
   return extra.replace(/^tema: /, 'stem: ').replace(/^raiz: /, 'root: ');
 }

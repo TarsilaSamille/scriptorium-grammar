@@ -1,7 +1,7 @@
 {
   "aller": {
     "imperfeito": { "allions": { "pt": "íamos", "en": "we were going" }, "alliez": { "pt": "íeis", "en": "you (pl.) were going" } },
-    "subjuntivo": { "allions": { "pt": "vamos", "en": "we go (subj.)" }, "alliez": { "pt": "vades; vão", "en": "you (pl.) go (subj.)" } }
+    "subjuntivo": { "allions": { "pt": "vamos", "en": "we go (subj.)" }, "alliez": { "pt": "vades", "en": "you (pl.) go (subj.)" } }
   },
   "venir": {
     "imperfeito": { "veniez": { "pt": "vínheis; vinham", "en": "you (pl.) were coming" }, "venions": { "pt": "vínhamos", "en": "we were coming" } },

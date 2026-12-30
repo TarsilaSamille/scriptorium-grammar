@@ -67,6 +67,7 @@ describe('grc: substantivos abrem na palavra certa, com a declinação completa'
     it(`${forma} → ${lema}`, async () => {
       const a = (await loadMorph('grc')).analyze(forma, { posHint: 'noun', surface: forma }, 'pt');
       expect(a?.lemma).toBe(lema);
-      expect(a?.tables.flatMap((t) => t.rows.flat())).toContain(celula);
+      // a célula traz o artigo junto ("ταῖς ἀρχαῖς"): confere palavra a palavra
+      expect(a?.tables.flatMap((t) => t.rows.flat().join(' ').split(' '))).toContain(celula);
     });
 });

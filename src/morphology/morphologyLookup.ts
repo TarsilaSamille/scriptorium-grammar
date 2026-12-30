@@ -2,6 +2,7 @@
 // Regras: trava de nome próprio primeiro (1 opção, sem reverso); senão
 // direta + reversos verificados, com lema reverso (≠ digitado) na frente.
 
+import { adjetivoIrregular } from './engines/grcAdjetivo';
 import HOMOGRAPHS_JSON_en from '../../tabelas/en/homografos.json';
 import HOMOGRAPHS_JSON_es from '../../tabelas/es/homografos.json';
 import HOMOGRAPHS_JSON_pt from '../../tabelas/pt/homografos.json';
@@ -236,6 +237,17 @@ function arVocalizedNounFirst(analyze: AnalyzeFn, q: string, opts: ReverseOption
   return [head, ...opts.filter((o) => o.lemma.normalize('NFC') !== a!.lemma.normalize('NFC') && !/^Verbo/.test(o.kindLabel))];
 }
 
+/** μεγάλου, πολλοῖς: formas de adjetivo irregular que o reverso nominal leria como *μέγος. */
+function grcAdjetivoIrregular(q: string): ReverseOption | null {
+  const nfc = q.normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
+  for (const lemma of ['μέγας', 'πολύς']) {
+    const celulas = adjetivoIrregular(lemma, (x) => x)?.tables[0]?.rows.flatMap((r) => r.slice(1)) ?? [];
+    const form = celulas.flatMap((c) => c.split(' / ')).find((c) => c.replace('(ν)', '') === nfc || c.replace('(ν)', 'ν') === nfc);
+    if (form) return { lemma, kindLabel: 'Adjetivo', form, wordClass: 'adjective' };
+  }
+  return null;
+}
+
 export function buildLemmaOptions(
   analyze: AnalyzeFn,
   lang: string,
@@ -244,6 +256,8 @@ export function buildLemmaOptions(
   /** Classe conhecida da forma digitada (ex.: verbete NOUN do dicionário). */
   posHint?: WordClassId | null,
 ): ReverseOption[] {
+  const irregular = lang === 'grc' ? grcAdjetivoIrregular(q0.trim()) : null;
+  if (irregular) return [irregular];
   const opts1 = buildLemmaOptionsInner(analyze, lang, q0, extraLemmas, posHint);
   const opts0 =
     lang === 'la' ? latinEncliticForm(analyze, q0.trim(), opts1)

@@ -479,7 +479,16 @@ function beTables(): MorphTable[] {
   ];
 }
 
-function verbTables(
+/** lie “deitar” (lay, lain) e lie “mentir” (lied, lied) são dois verbos. */
+function verbTables(display: string, base: string, past: string, part: string, irreg: boolean): MorphTable[] {
+  if (base !== 'lie') return verbTablesDe(display, base, past, part, irreg);
+  return [
+    ...verbTablesDe('lie (deitar-se, jazer)', 'lie', 'lay', 'lain', true),
+    ...verbTablesDe('lie (mentir)', 'lie', 'lied', 'lied', false).slice(0, 1),
+  ];
+}
+
+function verbTablesDe(
   display: string,
   base: string,
   past: string,

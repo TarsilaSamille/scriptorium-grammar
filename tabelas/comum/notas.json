@@ -1,0 +1,555 @@
+{
+  "Gênero: masculino / feminino (ver dicionário).": [
+    "Gender: masculine / feminine (see dictionary).",
+    "Género: masculino / femenino (ver diccionario).",
+    "Gender: maskulin / feminin (lihat kamus)."
+  ],
+  "O construto liga duas palavras (דְּבַר־יְהוָה “a palavra do SENHOR”); o artigo some no construto e reaparece no 2º termo.": [
+    "The construct links two words (דְּבַר־יְהוָה “the word of the LORD”); the article drops from the construct and reappears on the 2nd term.",
+    "El constructo une dos palabras (דְּבַר־יְהוָה “la palabra del SEÑOR”); el artículo desaparece en el constructo y reaparece en el 2.º término.",
+    "Bentuk konstruk menghubungkan dua kata (דְּבַר־יְהוָה “firman TUHAN”); artikel hilang pada konstruk dan muncul pada kata ke-2."
+  ],
+  "Plural: -o→-i (libro→libri), -a→-e (casa→case), -e→-i (cane→cani).": [
+    "Plural: -o→-i (libro→libri), -a→-e (casa→case), -e→-i (cane→cani).",
+    "Plural: -o→-i (libro→libri), -a→-e (casa→case), -e→-i (cane→cani).",
+    "Jamak: -o→-i (libro→libri), -a→-e (casa→case), -e→-i (cane→cani)."
+  ],
+  "Gênero: masculino (provável).": ["Gender: masculine (probable).", "Género: masculino (probable).", "Gender: maskulin (kemungkinan)."],
+  "Plural: +s; -eau→-eaux, -al→-aux (journal→journaux); -s/-x/-z invariáveis.": [
+    "Plural: +s; -eau→-eaux, -al→-aux (journal→journaux); -s/-x/-z do not change.",
+    "Plural: +s; -eau→-eaux, -al→-aux (journal→journaux); -s/-x/-z invariables.",
+    "Jamak: +s; -eau→-eaux, -al→-aux (journal→journaux); -s/-x/-z tetap."
+  ],
+  "Verbo regular.": ["Regular verb.", "Verbo regular.", "Verba teratur."],
+  "Fora do léxico: classe e formas INFERIDAS pela regra — confira no dicionário da aba Leitura.": [
+    "Not in the lexicon: class and forms INFERRED by rule. Check the dictionary in the Reading tab.",
+    "Fuera del léxico: clase y formas INFERIDAS por la regla. Compruébalo en el diccionario de la pestaña Lectura.",
+    "Tidak ada dalam leksikon: kelas dan bentuk DISIMPULKAN dari kaidah. Periksa kamus di tab Bacaan."
+  ],
+  "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.": [
+    "Korean does not inflect nouns: case goes in particles attached to the word.",
+    "El coreano no declina: el caso va en partículas pegadas a la palabra.",
+    "Bahasa Korea tidak berinfleksi: kasus ditandai partikel yang melekat pada kata."
+  ],
+  "Toque num bloco para ver o dicionário (definição por forma).": [
+    "Tap a block to see the dictionary (definition by form).",
+    "Toca un bloque para ver el diccionario (definición por forma).",
+    "Ketuk sebuah blok untuk melihat kamus (definisi per bentuk)."
+  ],
+  "Substantivo (geralmente kango): sem flexão — gênero/número/caso não existem; use o dicionário para o sentido.": [
+    "Noun (usually kango): no inflection. Gender, number and case do not exist; use the dictionary for the meaning.",
+    "Sustantivo (generalmente kango): sin flexión. No hay género, número ni caso; usa el diccionario para el sentido.",
+    "Nomina (biasanya kango): tanpa infleksi. Tidak ada gender, jumlah, atau kasus; gunakan kamus untuk maknanya."
+  ],
+  "Substantivo invariável em japonês.": ["Nouns do not change form in Japanese.", "Sustantivo invariable en japonés.", "Nomina tidak berubah bentuk dalam bahasa Jepang."],
+  "Chinês não flexiona: tempo/aspecto vão em partículas (了, 過, 在) e o sentido, nos caracteres.": [
+    "Chinese does not inflect: tense and aspect go in particles (了, 過, 在) and the meaning in the characters.",
+    "El chino no flexiona: tiempo y aspecto van en partículas (了, 過, 在) y el sentido, en los caracteres.",
+    "Bahasa Tionghoa tidak berinfleksi: kala dan aspek ditandai partikel (了, 過, 在), makna ada pada aksaranya."
+  ],
+  "Toque num caractere para ver o dicionário (definição por forma).": [
+    "Tap a character to see the dictionary (definition by form).",
+    "Toca un carácter para ver el diccionario (definición por forma).",
+    "Ketuk sebuah aksara untuk melihat kamus (definisi per bentuk)."
+  ],
+  "Plural: -s; -m→-ns, -al→-ais, -el→-éis, -il→-is (tônico) ou -eis (átono), -r/-z→-es; -ão→-ões, em alguns -ãos ou -ães.": [
+    "Plural: -s; -m→-ns, -al→-ais, -el→-éis, -il→-is (stressed) or -eis (unstressed), -r/-z→-es; -ão→-ões, in some words -ãos or -ães.",
+    "Plural: -s; -m→-ns, -al→-ais, -el→-éis, -il→-is (tónico) o -eis (átono), -r/-z→-es; -ão→-ões, en algunos -ãos o -ães.",
+    "Jamak: -s; -m→-ns, -al→-ais, -el→-éis, -il→-is (bertekanan) atau -eis (tak bertekanan), -r/-z→-es; -ão→-ões, pada beberapa kata -ãos atau -ães."
+  ],
+  "Voz passiva: sem imperativo nem infinitivo próprios.": [
+    "Passive voice: no imperative or infinitive of its own.",
+    "Voz pasiva: sin imperativo ni infinitivo propios.",
+    "Diatesis pasif: tidak punya imperatif atau infinitif sendiri."
+  ],
+  "Grau: più/meno + adjetivo; superlativo il più…; migliore (melhor), peggiore (pior).": [
+    "Degree: più/meno + adjective; superlative il più…; migliore (better), peggiore (worse).",
+    "Grado: più/meno + adjetivo; superlativo il più…; migliore (mejor), peggiore (peor).",
+    "Tingkat: più/meno + adjektiva; superlatif il più…; migliore (lebih baik), peggiore (lebih buruk)."
+  ],
+  "Plural regular: -s após vogal átona, -es após consoante (árbol→árboles), -z→-ces (luz→luces).": [
+    "Regular plural: -s after an unstressed vowel, -es after a consonant (árbol→árboles), -z→-ces (luz→luces).",
+    "Plural regular: -s tras vocal átona, -es tras consonante (árbol→árboles), -z→-ces (luz→luces).",
+    "Jamak teratur: -s setelah vokal tak bertekanan, -es setelah konsonan (árbol→árboles), -z→-ces (luz→luces)."
+  ],
+  "Ex.: אַרְצִי “minha terra”, דְּבָרְךָ “tua palavra”, תּוֹרָתוֹ “a lei dele”.": [
+    "E.g.: אַרְצִי “my land”, דְּבָרְךָ “your word”, תּוֹרָתוֹ “his law”.",
+    "Ej.: אַרְצִי “mi tierra”, דְּבָרְךָ “tu palabra”, תּוֹרָתוֹ “su ley”.",
+    "Mis.: אַרְצִי “tanahku”, דְּבָרְךָ “firman-Mu”, תּוֹרָתוֹ “hukumnya”."
+  ],
+  "Gênero: feminino (provável).": ["Gender: feminine (probable).", "Género: femenino (probable).", "Gender: feminin (kemungkinan)."],
+  "Grau: más/menos + adjetivo; superlativo el/la más…; -ísimo (buenísimo).": [
+    "Degree: más/menos + adjective; superlative el/la más…; -ísimo (buenísimo).",
+    "Grado: más/menos + adjetivo; superlativo el/la más…; -ísimo (buenísimo).",
+    "Tingkat: más/menos + adjektiva; superlatif el/la más…; -ísimo (buenísimo)."
+  ],
+  "Casos (إعراب) marcam-se pela vogal final: ḍamma (u) = nominativo, fatha (a) = acusativo, kasra (i) = genitivo.": [
+    "Cases (إعراب) are marked by the final vowel: ḍamma (u) = nominative, fatha (a) = accusative, kasra (i) = genitive.",
+    "Los casos (إعراب) se marcan con la vocal final: ḍamma (u) = nominativo, fatha (a) = acusativo, kasra (i) = genitivo.",
+    "Kasus (إعراب) ditandai vokal akhir: ḍamma (u) = nominatif, fatha (a) = akusatif, kasra (i) = genitif."
+  ],
+  "O plural quebrado muda o esqueleto (não é sufixo): decore o par singular↔plural. Abaixo, os frequentes bíblicos.": [
+    "The broken plural changes the skeleton of the word (it is not a suffix): learn singular and plural as a pair. Below, the common biblical ones.",
+    "El plural fracto cambia el esqueleto (no es un sufijo): memoriza el par singular↔plural. Abajo, los frecuentes en la Biblia.",
+    "Jamak tak beraturan mengubah kerangka kata (bukan sufiks): hafalkan pasangan tunggal↔jamak. Di bawah ini yang sering muncul dalam Alkitab."
+  ],
+  "Adjetivo: concorda em gênero e número.": ["Adjective: agrees in gender and number.", "Adjetivo: concuerda en género y número.", "Adjektiva: bersesuaian dalam gender dan jumlah."],
+  "Partícula invariável — classe identificada pelo verbete.": [
+    "Invariable particle: class identified by the dictionary entry.",
+    "Partícula invariable: clase identificada por la entrada del diccionario.",
+    "Partikel tak berubah: kelas dikenali dari entri kamus."
+  ],
+  "Grau: mais/menos + adjetivo; superlativo o/a mais…; melhor, pior, maior, menor.": [
+    "Degree: mais/menos + adjective; superlative o/a mais…; melhor (better), pior (worse), maior (bigger), menor (smaller).",
+    "Grado: mais/menos + adjetivo; superlativo o/a mais…; melhor (mejor), pior (peor), maior (mayor), menor (menor).",
+    "Tingkat: mais/menos + adjektiva; superlatif o/a mais…; melhor (lebih baik), pior (lebih buruk), maior (lebih besar), menor (lebih kecil)."
+  ],
+  "Futuro I = werden + infinitivo; futuro II = werden + particípio II + sein/haben.": [
+    "Future I = werden + infinitive; future II = werden + participle II + sein/haben.",
+    "Futuro I = werden + infinitivo; futuro II = werden + participio II + sein/haben.",
+    "Futurum I = werden + infinitif; futurum II = werden + partisip II + sein/haben."
+  ],
+  "Konjunktiv I (discurso indireto) deriva do presente; II (irreal, “se…”) deriva do pretérito com umlaut nos fortes (käme, gäbe).": [
+    "Konjunktiv I (reported speech) comes from the present; II (unreal, “if…”) comes from the preterite, with umlaut in strong verbs (käme, gäbe).",
+    "Konjunktiv I (discurso indirecto) deriva del presente; II (irreal, “si…”) deriva del pretérito, con umlaut en los fuertes (käme, gäbe).",
+    "Konjunktiv I (kalimat tak langsung) berasal dari kala kini; II (tak nyata, “jika…”) berasal dari preteritum, dengan umlaut pada verba kuat (käme, gäbe)."
+  ],
+  "Grau: plus/moins + adjetivo; superlativo le/la/les plus…; meilleur (melhor), pire (pior).": [
+    "Degree: plus/moins + adjective; superlative le/la/les plus…; meilleur (better), pire (worse).",
+    "Grado: plus/moins + adjetivo; superlativo le/la/les plus…; meilleur (mejor), pire (peor).",
+    "Tingkat: plus/moins + adjektiva; superlatif le/la/les plus…; meilleur (lebih baik), pire (lebih buruk)."
+  ],
+  "Forma pode ser substantivo ou adjetivo.": ["This form can be a noun or an adjective.", "La forma puede ser sustantivo o adjetivo.", "Bentuk ini bisa berupa nomina atau adjektiva."],
+  "Advérbio: não muda de forma.": ["Adverb: it does not change form.", "Adverbio: no cambia de forma.", "Adverbia: bentuknya tidak berubah."],
+  "Nome próprio bíblico: mostra no máximo o significado.": [
+    "Biblical proper noun: only the meaning is shown.",
+    "Nombre propio bíblico: solo se muestra el significado.",
+    "Nama diri dalam Alkitab: hanya artinya yang ditampilkan."
+  ],
+  "Perfeito = haben + particípio II; mais-que-perfeito = hatte + particípio II.": [
+    "Perfect = haben + participle II; pluperfect = hatte + participle II.",
+    "Perfecto = haben + participio II; pluscuamperfecto = hatte + participio II.",
+    "Perfek = haben + partisip II; pluskuamperfek = hatte + partisip II."
+  ],
+  "Forma pode ser adjetivo ou substantivo.": ["This form can be an adjective or a noun.", "La forma puede ser adjetivo o sustantivo.", "Bentuk ini bisa berupa adjektiva atau nomina."],
+  "2ª declinação masculina: consoante (стол, закон).": [
+    "2nd declension masculine: consonant (стол, закон).",
+    "2.ª declinación masculina: consonante (стол, закон).",
+    "Deklinasi ke-2 maskulin: konsonan (стол, закон)."
+  ],
+  "2ª/3ª fpl clássica em נָה; no hebraico moderno usa-se וּ.": [
+    "Classical 2nd/3rd fpl in נָה; modern Hebrew uses וּ.",
+    "2.ª/3.ª fpl clásica en נָה; el hebreo moderno usa וּ.",
+    "Bentuk klasik ke-2/ke-3 fj berakhir נָה; bahasa Ibrani modern memakai וּ."
+  ],
+  "Wayyiqtol conta a história (“e foi, e disse, e fez”). O reverso (wəqatal = וְ + passado: וְכָתַבְתָּ “e escreverás”) projeta o futuro. Raízes fracas encurtam a forma (ל״ה perde o ה: וַיַּרְא ← ראה).": [
+    "Wayyiqtol tells the story (“and he went, and said, and did”). The reverse (wəqatal = וְ + past: וְכָתַבְתָּ “and you will write”) points to the future. Weak roots shorten the form (ל״ה loses the ה: וַיַּרְא ← ראה).",
+    "Wayyiqtol cuenta la historia (“y fue, y dijo, e hizo”). El inverso (wəqatal = וְ + pasado: וְכָתַבְתָּ “y escribirás”) proyecta el futuro. Las raíces débiles acortan la forma (ל״ה pierde la ה: וַיַּרְא ← ראה).",
+    "Wayyiqtol menuturkan kisah (“lalu ia pergi, berkata, berbuat”). Kebalikannya (wəqatal = וְ + lampau: וְכָתַבְתָּ “dan engkau akan menulis”) menunjuk ke masa depan. Akar lemah memendekkan bentuk (ל״ה kehilangan ה: וַיַּרְא ← ראה)."
+  ],
+  "Masculinos fracos (Herr, Mensch, Name) fazem acus./gen./dat. sg. em -(e)n.": [
+    "Weak masculines (Herr, Mensch, Name) take -(e)n in the acc./gen./dat. sg.",
+    "Los masculinos débiles (Herr, Mensch, Name) hacen el ac./gen./dat. sg. en -(e)n.",
+    "Maskulin lemah (Herr, Mensch, Name) berakhiran -(e)n pada ak./gen./dat. tgl."
+  ],
+  "Acusativo = nominativo (inanimado); com ser animado, = genitivo.": [
+    "Accusative = nominative (inanimate); with animate beings, = genitive.",
+    "Acusativo = nominativo (inanimado); con seres animados, = genitivo.",
+    "Akusatif = nominatif (tak bernyawa); untuk makhluk bernyawa, = genitif."
+  ],
+  "Nome próprio: sem plural nem conjugação.": ["Proper noun: no plural and no conjugation.", "Nombre propio: sin plural ni conjugación.", "Nama diri: tanpa jamak dan tanpa konjugasi."],
+  "Palavra invariável — classe identificada pelo verbete: adverb.": [
+    "Invariable word: class identified by the dictionary entry: adverb.",
+    "Palabra invariable: clase identificada por la entrada: adverbio.",
+    "Kata tak berubah: kelas dikenali dari entri: adverbia."
+  ],
+  "Não classificado: tente a forma de dicionário (verbo em -う/-る, adjetivo em -い).": [
+    "Not classified: try the dictionary form (verb in -う/-る, adjective in -い).",
+    "Sin clasificar: prueba la forma de diccionario (verbo en -う/-る, adjetivo en -い).",
+    "Belum diklasifikasi: coba bentuk kamus (verba berakhiran -う/-る, adjektiva berakhiran -い)."
+  ],
+  "Classe não identificada. Tente o infinitivo (-are/-ere/-ire) ou o nominativo do substantivo.": [
+    "Class not identified. Try the infinitive (-are/-ere/-ire) or the nominative of the noun.",
+    "Clase no identificada. Prueba el infinitivo (-are/-ere/-ire) o el nominativo del sustantivo.",
+    "Kelas tidak dikenali. Coba infinitif (-are/-ere/-ire) atau nominatif nominanya."
+  ],
+  "Só as formas que aparecem na Bíblia em indonésio. meN- = voz ativa; di- = passiva; ter- = estado resultante (tertulis “está escrito”) ou ação acidental; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.": [
+    "Only the forms that appear in the Indonesian Bible. meN- = active voice; di- = passive; ter- = resulting state (tertulis “it is written”) or accidental action; ber- = state/intransitive action; -kan/-i = transitivisers; -lah = imperative/emphasis.",
+    "Solo las formas que aparecen en la Biblia en indonesio. meN- = voz activa; di- = pasiva; ter- = estado resultante (tertulis “está escrito”) o acción accidental; ber- = estado/acción intransitiva; -kan/-i = transitivizadores; -lah = imperativo/énfasis.",
+    "Hanya bentuk yang muncul dalam Alkitab bahasa Indonesia. meN- = aktif; di- = pasif; ter- = keadaan hasil (tertulis) atau tindakan tak sengaja; ber- = keadaan/tindakan intransitif; -kan/-i = pentransitif; -lah = perintah/penekanan."
+  ],
+  "Advérbio: modifica verbo, adjetivo ou outro advérbio. Não flexiona.": [
+    "Adverb: modifies a verb, an adjective or another adverb. It does not inflect.",
+    "Adverbio: modifica un verbo, un adjetivo u otro adverbio. No flexiona.",
+    "Adverbia: menerangkan verba, adjektiva, atau adverbia lain. Tidak berinfleksi."
+  ],
+  "Cada bloco é uma sílaba (consoante inicial + vogal + consoante final opcional).": [
+    "Each block is one syllable (initial consonant + vowel + optional final consonant).",
+    "Cada bloque es una sílaba (consonante inicial + vocal + consonante final opcional).",
+    "Setiap blok adalah satu suku kata (konsonan awal + vokal + konsonan akhir opsional)."
+  ],
+  "Adjetivo: a terminação depende do artigo (fraca/mista/forte abaixo).": [
+    "Adjective: the ending depends on the article (weak/mixed/strong below).",
+    "Adjetivo: la terminación depende del artículo (débil/mixta/fuerte abajo).",
+    "Adjektiva: akhiran bergantung pada artikel (lemah/campuran/kuat di bawah)."
+  ],
+  "Acusativo masc. e plural: igual ao nominativo (inanimado) ou ao genitivo (animado). Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.": [
+    "Masculine accusative and plural: same as the nominative (inanimate) or the genitive (animate). Hard (-ый) × soft (-ий, after a sibilant). Comparative: -ее (новее); superlative самый + adjective.",
+    "Acusativo masc. y plural: igual al nominativo (inanimado) o al genitivo (animado). Duro (-ый) × blando (-ий, tras sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.",
+    "Akusatif mask. dan jamak: sama dengan nominatif (tak bernyawa) atau genitif (bernyawa). Keras (-ый) × lunak (-ий, setelah sibilan). Komparatif: -ее (новее); superlatif самый + adjektiva."
+  ],
+  "Chinês não tem flexão — a gramática aqui é leitura (pinyin) + significado.": [
+    "Chinese has no inflection: the grammar here is reading (pinyin) + meaning.",
+    "El chino no tiene flexión: aquí la gramática es lectura (pinyin) + significado.",
+    "Bahasa Tionghoa tidak berinfleksi: tata bahasa di sini adalah bacaan (pinyin) + arti."
+  ],
+  "Nome próprio transliterado: sem gênero, número ou caso.": [
+    "Transliterated proper noun: no gender, number or case.",
+    "Nombre propio transliterado: sin género, número ni caso.",
+    "Nama diri transliterasi: tanpa gender, jumlah, atau kasus."
+  ],
+  "Nominativo primeiro; depois os outros casos do singular e do plural.": [
+    "Nominative first; then the other cases of the singular and the plural.",
+    "Primero el nominativo; después los otros casos del singular y del plural.",
+    "Nominatif lebih dulu; lalu kasus lain dari tunggal dan jamak."
+  ],
+  "Passé composto com avoir (j’ai parlé); com être só na passiva e nos reflexivos (ils se sont aimés).": [
+    "Passé composé with avoir (j’ai parlé); with être only in the passive and in reflexives (ils se sont aimés).",
+    "Passé composé con avoir (j’ai parlé); con être solo en la pasiva y en los reflexivos (ils se sont aimés).",
+    "Passé composé dengan avoir (j’ai parlé); dengan être hanya pada pasif dan refleksif (ils se sont aimés)."
+  ],
+  "Comparação com lebih (mais) / paling (o mais); ter- = o mais (superlativo preso).": [
+    "Comparison with lebih (more) / paling (most); ter- = the most (attached superlative).",
+    "Comparación con lebih (más) / paling (el más); ter- = el más (superlativo unido).",
+    "Perbandingan dengan lebih / paling; ter- = paling (superlatif terikat)."
+  ],
+  "Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural por reduplicação nem possessivos.": [
+    "Kata sifat (root adjective): compared with lebih/paling; no reduplicated plural and no possessives.",
+    "Kata sifat (adjetivo raíz): comparación con lebih/paling, sin plural por reduplicación ni posesivos.",
+    "Kata sifat: dibandingkan dengan lebih/paling, tanpa jamak reduplikasi dan tanpa posesif."
+  ],
+  "Plural: +s; -s/-x/-ch/-sh + -es; consoante+y → -ies; f→-ves (knife→knives).": [
+    "Plural: +s; -s/-x/-ch/-sh + -es; consonant+y → -ies; f→-ves (knife→knives).",
+    "Plural: +s; -s/-x/-ch/-sh + -es; consonante+y → -ies; f→-ves (knife→knives).",
+    "Jamak: +s; -s/-x/-ch/-sh + -es; konsonan+y → -ies; f→-ves (knife→knives)."
+  ],
+  "Perfeitos com ter/haver + particípio.": ["Perfect tenses with ter/haver + participle.", "Perfectos con ter/haver + participio.", "Kala perfek dengan ter/haver + partisip."],
+  "Adjetivo de três terminações: masculino -us, feminino -a, neutro -um.": [
+    "Three-ending adjective: masculine -us, feminine -a, neuter -um.",
+    "Adjetivo de tres terminaciones: masculino -us, femenino -a, neutro -um.",
+    "Adjektiva tiga akhiran: maskulin -us, feminin -a, netral -um."
+  ],
+  "Adjetivo longo (declinável); curto é predicativo (нов, нова).": [
+    "Long adjective (declined); the short form is predicative (нов, нова).",
+    "Adjetivo largo (declinable); el corto es predicativo (нов, нова).",
+    "Adjektiva panjang (dideklinasikan); bentuk pendek bersifat predikatif (нов, нова)."
+  ],
+  "Adjetivo: admite grau comparativo e superlativo.": [
+    "Adjective: it has comparative and superlative degrees.",
+    "Adjetivo: admite grado comparativo y superlativo.",
+    "Adjektiva: memiliki tingkat komparatif dan superlatif."
+  ],
+  "Monossílabos e dissílabos curtos: -er/-est; polissílabos: more/most.": [
+    "One syllable and short two-syllable words: -er/-est; longer words: more/most.",
+    "Monosílabos y bisílabos cortos: -er/-est; polisílabos: more/most.",
+    "Satu suku kata dan dua suku kata pendek: -er/-est; lebih panjang: more/most."
+  ],
+  "Sufixos após o tema فَعَلَ: -تُ، -تَ، -تِ، ـَ، -َتْ، -نَا، -تُمْ، -تُنَّ، -وا، -نَ.": [
+    "Suffixes after the stem فَعَلَ: -تُ، -تَ، -تِ، ـَ، -َتْ، -نَا، -تُمْ، -تُنَّ، -وا، -نَ.",
+    "Sufijos tras el tema فَعَلَ: -تُ، -تَ، -تِ، ـَ، -َتْ، -نَا، -تُمْ، -تُنَّ، -وا، -نَ.",
+    "Sufiks setelah pokok فَعَلَ: -تُ، -تَ، -تِ، ـَ، -َتْ، -نَا، -تُمْ، -تُنَّ، -وا، -نَ."
+  ],
+  "Era chamado, será chamado, que seja chamado…": [
+    "I was called, I will be called, that I may be called…",
+    "Era llamado, será llamado, que sea llamado…",
+    "Dahulu dipanggil, akan dipanggil, supaya dipanggil…"
+  ],
+  "Ação duradoura no passado (“-ava”).": [
+    "Continuing action in the past (“was …-ing”).",
+    "Acción durativa en el pasado (“-aba”).",
+    "Tindakan berlangsung pada masa lampau (“sedang/biasa …”)."
+  ],
+  "“Tinha amado” e “terei amado”.": ["“I had loved” and “I will have loved”.", "“Había amado” y “habré amado”.", "“Telah mencintai (sebelumnya)” dan “akan telah mencintai”."],
+  "Desejo, finalidade, dúvida (“que eu ame”). 1ª troca a→e; demais trocam e/i→a.": [
+    "Wish, purpose, doubt (“that I may love”). The 1st conjugation changes a→e; the others change e/i→a.",
+    "Deseo, finalidad, duda (“que yo ame”). La 1.ª cambia a→e; las demás cambian e/i→a.",
+    "Keinginan, tujuan, keraguan (“supaya aku mencintai”). Konjugasi ke-1 mengubah a→e; yang lain e/i→a."
+  ],
+  "Infinitivo + desinência (“se eu amasse”: amarem…).": [
+    "Infinitive + ending (“if I loved”: amarem…).",
+    "Infinitivo + desinencia (“si yo amara”: amarem…).",
+    "Infinitif + akhiran (“seandainya aku mencintai”: amarem…)."
+  ],
+  "Gerúndio (amandi, amando…) e supino (amatum “para amar”, amatu “de amar”) seguem o tema do particípio.": [
+    "The gerund (amandi, amando…) and the supine (amatum “in order to love”, amatu “to love”) follow the participle stem.",
+    "El gerundio (amandi, amando…) y el supino (amatum “para amar”, amatu “de amar”) siguen el tema del participio.",
+    "Gerundium (amandi, amando…) dan supinum (amatum “untuk mencintai”, amatu “dicintai”) mengikuti pokok partisip."
+  ],
+  "O passivo e o causativo conjugam-se como verbos ichidan (-れる, -せる → -れた, -せた).": [
+    "The passive and the causative conjugate like ichidan verbs (-れる, -せる → -れた, -せた).",
+    "El pasivo y el causativo se conjugan como verbos ichidan (-れる, -せる → -れた, -せた).",
+    "Pasif dan kausatif dikonjugasikan seperti verba ichidan (-れる, -せる → -れた, -せた)."
+  ],
+  "Adjetivo-i flexiona como verbo (美しい→美しかった). Adjetivo-na usa な + だ (静かな).": [
+    "An i-adjective inflects like a verb (美しい→美しかった). A na-adjective takes な + だ (静かな).",
+    "El adjetivo -i flexiona como verbo (美しい→美しかった). El adjetivo -na usa な + だ (静かな).",
+    "Adjektiva-i berinfleksi seperti verba (美しい→美しかった). Adjektiva-na memakai な + だ (静かな)."
+  ],
+  "Classe não identificada automaticamente. Confira o lema no dicionário da aba Leitura.": [
+    "Class not identified automatically. Check the lemma in the dictionary of the Reading tab.",
+    "Clase no identificada automáticamente. Consulta el lema en el diccionario de la pestaña Lectura.",
+    "Kelas tidak dikenali secara otomatis. Periksa lemanya di kamus pada tab Bacaan."
+  ],
+  "Adjetivo: concorda em gênero/número; use a tabela nominal como referência.": [
+    "Adjective: agrees in gender/number; use the noun table as a reference.",
+    "Adjetivo: concuerda en género/número; usa la tabla nominal como referencia.",
+    "Adjektiva: bersesuaian dalam gender/jumlah; gunakan tabel nomina sebagai acuan."
+  ],
+  "Passado/te seguem o 音便 da fileira (く→いた, う・つ・る→った, ぬ・ぶ・む→んだ, す→した, ぐ→いだ).": [
+    "The past and te-form follow the 音便 of each row (く→いた, う・つ・る→った, ぬ・ぶ・む→んだ, す→した, ぐ→いだ).",
+    "El pasado y la forma -te siguen el 音便 de la fila (く→いた, う・つ・る→った, ぬ・ぶ・む→んだ, す→した, ぐ→いだ).",
+    "Bentuk lampau dan te mengikuti 音便 tiap baris (く→いた, う・つ・る→った, ぬ・ぶ・む→んだ, す→した, ぐ→いだ)."
+  ],
+  "Perfeitos com avoir/être + particípio.": ["Perfect tenses with avoir/être + participle.", "Perfectos con avoir/être + participio.", "Kala perfek dengan avoir/être + partisip."],
+  "Prefixos أ/ت/ي/ن + tema يَفْعُلُ; 2ª fsg e plurais masculinos levam -نَ (نون الرفع).": [
+    "Prefixes أ/ت/ي/ن + stem يَفْعُلُ; 2nd fsg and masculine plurals take -نَ (نون الرفع).",
+    "Prefijos أ/ت/ي/ن + tema يَفْعُلُ; 2.ª fsg y plurales masculinos llevan -نَ (نون الرفع).",
+    "Awalan أ/ت/ي/ن + pokok يَفْعُلُ; ke-2 ft dan jamak maskulin memakai -نَ (نون الرفع)."
+  ],
+  "Nome próprio: sem plural nem comparação.": [
+    "Proper noun: no plural and no comparison.",
+    "Nombre propio: sin plural ni comparación.",
+    "Nama diri: tanpa jamak dan tanpa perbandingan."
+  ],
+  "O verbo coreano conjuga colando a desinência na raiz.": [
+    "Korean verbs conjugate by attaching the ending to the root.",
+    "El verbo coreano se conjuga pegando la desinencia a la raíz.",
+    "Verba Korea dikonjugasikan dengan menempelkan akhiran pada akar."
+  ],
+  "Palavra invariável (advérbio, artigo, pronome, preposição ou conjunção).": [
+    "Invariable word (adverb, article, pronoun, preposition or conjunction).",
+    "Palabra invariable (adverbio, artículo, pronombre, preposición o conjunción).",
+    "Kata tak berubah (adverbia, artikel, pronomina, preposisi, atau konjungsi)."
+  ],
+  "Neutros em -о/-е (слово, поле).": ["Neuters in -о/-е (слово, поле).", "Neutros en -о/-е (слово, поле).", "Netral berakhiran -о/-е (слово, поле)."],
+  "Verbo I forma, raiz sã (فَعَلَ / يَفْعُلُ).": [
+    "Form I verb, sound root (فَعَلَ / يَفْعُلُ).",
+    "Verbo forma I, raíz sana (فَعَلَ / يَفْعُلُ).",
+    "Verba bentuk I, akar sehat (فَعَلَ / يَفْعُلُ)."
+  ],
+  "Advérbio em -mente (invariável).": ["Adverb in -mente (invariable).", "Adverbio en -mente (invariable).", "Adverbia berakhiran -mente (tak berubah)."],
+  "-ku/-mu/-nya = meu/teu/seu (enclíticos).": [
+    "-ku/-mu/-nya = my/your/his, her (enclitics).",
+    "-ku/-mu/-nya = mi/tu/su (enclíticos).",
+    "-ku/-mu/-nya = milikku/milikmu/miliknya (enklitik)."
+  ],
+  "Plural por reduplicação plena (buku-buku = livros).": [
+    "Plural by full reduplication (buku-buku = books).",
+    "Plural por reduplicación plena (buku-buku = libros).",
+    "Jamak dengan reduplikasi penuh (buku-buku)."
+  ],
+  "Raiz (kata dasar): os afixos abaixo são derivacionais (formam palavras novas), não flexão obrigatória.": [
+    "Root (kata dasar): the affixes below are derivational (they form new words), not obligatory inflection.",
+    "Raíz (kata dasar): los afijos de abajo son derivativos (forman palabras nuevas), no flexión obligatoria.",
+    "Kata dasar: afiks di bawah bersifat derivasional (membentuk kata baru), bukan infleksi wajib."
+  ],
+  "O plural deste nome não está na nossa lista. A maioria dos nomes como este tem plural quebrado (veja os padrões abaixo): confira no dicionário.": [
+    "The plural of this noun is not in our list. Most nouns like this have a broken plural (see the patterns below): check a dictionary.",
+    "El plural de este nombre no está en nuestra lista. La mayoría de los nombres como este tienen plural fracto (ver los patrones abajo): consulta un diccionario.",
+    "Bentuk jamak nomina ini tidak ada dalam daftar kami. Sebagian besar nomina seperti ini berjamak tak beraturan (lihat pola di bawah): periksa kamus."
+  ],
+  "Palavra masculina (provável) pelo final. Dual sempre -ان/-ين; plural são masculino -ون/-ين, feminino -ات.": [
+    "Masculine word (probable) by its ending. Dual always -ان/-ين; sound plural masculine -ون/-ين, feminine -ات.",
+    "Palabra masculina (probable) por el final. Dual siempre -ان/-ين; plural sano masculino -ون/-ين, femenino -ات.",
+    "Kata maskulin (kemungkinan) dari akhirannya. Dual selalu -ان/-ين; jamak beraturan maskulin -ون/-ين, feminin -ات."
+  ],
+  "Substantivo (kata benda): plural por reduplicação e possessivos -ku/-mu/-nya.": [
+    "Noun (kata benda): plural by reduplication and possessives -ku/-mu/-nya.",
+    "Sustantivo (kata benda): plural por reduplicación y posesivos -ku/-mu/-nya.",
+    "Kata benda: jamak dengan reduplikasi dan posesif -ku/-mu/-nya."
+  ],
+  "Verbo regular (-ed, -ing).": ["Regular verb (-ed, -ing).", "Verbo regular (-ed, -ing).", "Verba teratur (-ed, -ing)."],
+  "Adjetivo de 2ª/1ª declinação (modelo 2-1-2).": [
+    "2nd/1st declension adjective (2-1-2 pattern).",
+    "Adjetivo de 2.ª/1.ª declinación (modelo 2-1-2).",
+    "Adjektiva deklinasi ke-2/ke-1 (pola 2-1-2)."
+  ],
+  "Raiz verbal (kata dasar): meN- (ativa), di- (passiva), ber-/ter- e -kan/-i derivam as formas abaixo.": [
+    "Verbal root (kata dasar): meN- (active), di- (passive), ber-/ter- and -kan/-i derive the forms below.",
+    "Raíz verbal (kata dasar): meN- (activa), di- (pasiva), ber-/ter- y -kan/-i derivan las formas de abajo.",
+    "Akar verba (kata dasar): meN- (aktif), di- (pasif), ber-/ter- dan -kan/-i menurunkan bentuk di bawah."
+  ],
+  "Perfeitos com avere/essere + particípio.": [
+    "Perfect tenses with avere/essere + participle.",
+    "Perfectos con avere/essere + participio.",
+    "Kala perfek dengan avere/essere + partisip."
+  ],
+  "Verbo regular (forma base).": ["Regular verb (base form).", "Verbo regular (forma base).", "Verba teratur (bentuk dasar)."],
+  "Forma pode ser substantivo ou adjetivo — ambas as leituras acima.": [
+    "This form can be a noun or an adjective: both readings are above.",
+    "La forma puede ser sustantivo o adjetivo: ambas lecturas arriba.",
+    "Bentuk ini bisa berupa nomina atau adjektiva: kedua bacaan ada di atas."
+  ],
+  "Adjetivo de 1ª e 2ª declinação (bonus, -a, -um).": [
+    "1st and 2nd declension adjective (bonus, -a, -um).",
+    "Adjetivo de 1.ª y 2.ª declinación (bonus, -a, -um).",
+    "Adjektiva deklinasi ke-1 dan ke-2 (bonus, -a, -um)."
+  ],
+  "Femininos em -α pura após ρ/ε/ι (ex.: ἅγιος → ἁγία). Comparativo em -τερος, superlativo em -τατος.": [
+    "Feminines in pure -α after ρ/ε/ι (e.g. ἅγιος → ἁγία). Comparative in -τερος, superlative in -τατος.",
+    "Femeninos en -α pura tras ρ/ε/ι (ej.: ἅγιος → ἁγία). Comparativo en -τερος, superlativo en -τατος.",
+    "Feminin berakhiran -α murni setelah ρ/ε/ι (mis.: ἅγιος → ἁγία). Komparatif -τερος, superlatif -τατος."
+  ],
+  "Passiva perfeita = particípio + esse (“foi amado”).": [
+    "Perfect passive = participle + esse (“was loved”).",
+    "Pasiva perfecta = participio + esse (“fue amado”).",
+    "Pasif perfek = partisip + esse (“telah dicintai”)."
+  ],
+  "3ª declinação: o nominativo não revela o tema. Informe o tema (gen. sg. sem -ος) no campo Tema para gerar as formas exatas.": [
+    "3rd declension: the nominative does not reveal the stem. Enter the stem (gen. sg. without -ος) in the Stem field to get the exact forms.",
+    "3.ª declinación: el nominativo no revela el tema. Escribe el tema (gen. sg. sin -ος) en el campo Tema para generar las formas exactas.",
+    "Deklinasi ke-3: nominatif tidak menunjukkan pokok kata. Isi pokok kata (gen. tgl. tanpa -ος) di kolom Tema untuk mendapatkan bentuk yang tepat."
+  ],
+  "1ª declinação: femininos em -а/-я (книга, земля).": [
+    "1st declension: feminines in -а/-я (книга, земля).",
+    "1.ª declinación: femeninos en -а/-я (книга, земля).",
+    "Deklinasi ke-1: feminin berakhiran -а/-я (книга, земля)."
+  ],
+  "Acusativo sg. em -у/-ю; no plural = nominativo (inanimado) ou genitivo (animado). Instrumental arcaico -ою/-ею (водою).": [
+    "Accusative sg. in -у/-ю; in the plural = nominative (inanimate) or genitive (animate). Archaic instrumental -ою/-ею (водою).",
+    "Acusativo sg. en -у/-ю; en plural = nominativo (inanimado) o genitivo (animado). Instrumental arcaico -ою/-ею (водою).",
+    "Akusatif tgl. -у/-ю; pada jamak = nominatif (tak bernyawa) atau genitif (bernyawa). Instrumental arkais -ою/-ею (водою)."
+  ],
+  "Ex.: דְּבָרַי “minhas palavras”, בָּנָיו “os filhos dele”.": [
+    "E.g.: דְּבָרַי “my words”, בָּנָיו “his sons”.",
+    "Ej.: דְּבָרַי “mis palabras”, בָּנָיו “sus hijos”.",
+    "Mis.: דְּבָרַי “kata-kataku”, בָּנָיו “anak-anaknya”."
+  ],
+  "Neutro da 3ª declinação: nominativo curto, genitivo em -τος.": [
+    "3rd declension neuter: short nominative, genitive in -τος.",
+    "Neutro de la 3.ª declinación: nominativo corto, genitivo en -τος.",
+    "Netral deklinasi ke-3: nominatif pendek, genitif -τος."
+  ],
+  "Verbo irregular de tema alternante.": ["Irregular verb with alternating stem.", "Verbo irregular de tema alternante.", "Verba tak beraturan dengan pokok berganti."],
+  "Mais-que-perfeito médio-passivo recebe aumento antes do tema reduplicado.": [
+    "The middle-passive pluperfect takes the augment before the reduplicated stem.",
+    "El pluscuamperfecto medio-pasivo recibe aumento antes del tema reduplicado.",
+    "Pluskuamperfek medial-pasif mendapat augmen sebelum pokok reduplikasi."
+  ],
+  "Palavra invariável (artigo, pronome, advérbio, preposição ou conjunção).": [
+    "Invariable word (article, pronoun, adverb, preposition or conjunction).",
+    "Palabra invariable (artículo, pronombre, adverbio, preposición o conjunción).",
+    "Kata tak berubah (artikel, pronomina, adverbia, preposisi, atau konjungsi)."
+  ],
+  "Imperfectivo: presente + futuro composto (буду читать) + passado.": [
+    "Imperfective: present + compound future (буду читать) + past.",
+    "Imperfectivo: presente + futuro compuesto (буду читать) + pasado.",
+    "Imperfektif: kala kini + kala depan majemuk (буду читать) + kala lampau."
+  ],
+  "Feminino da 1ª declinação (puro após ρ/ε/ι; senão pode seguir -η no sg.).": [
+    "1st declension feminine (pure after ρ/ε/ι; otherwise it may take -η in the sg.).",
+    "Femenino de la 1.ª declinación (puro tras ρ/ε/ι; si no, puede llevar -η en sg.).",
+    "Feminin deklinasi ke-1 (murni setelah ρ/ε/ι; selain itu bisa -η pada tunggal)."
+  ],
+  "Raiz guttural: as formas que ocorrem na Bíblia estão como no texto; as demais seguem o modelo regular, que essa classe às vezes altera. Confira o Wiktionary.": [
+    "Guttural root: forms that occur in the Bible are as in the text; the others follow the regular model, which this class sometimes changes. Check Wiktionary.",
+    "Raíz gutural: las formas que aparecen en la Biblia están como en el texto; las demás siguen el modelo regular, que esta clase a veces altera. Consulta el Wikcionario.",
+    "Akar guttural: bentuk yang muncul dalam Alkitab sama seperti di teks; yang lain mengikuti pola teratur, yang kadang diubah kelas ini. Periksa Wiktionary."
+  ],
+  "Com prefixo perfectivo: só passado + futuro (presente morfológico = futuro: я прочитаю). Sem presente.": [
+    "With a perfective prefix: only past + future (morphological present = future: я прочитаю). No present.",
+    "Con prefijo perfectivo: solo pasado + futuro (presente morfológico = futuro: я прочитаю). Sin presente.",
+    "Dengan awalan perfektif: hanya lampau + kala depan (bentuk kini = kala depan: я прочитаю). Tanpa kala kini."
+  ],
+  "Advérbio invariável: não se conjuga.": ["Invariable adverb: it does not conjugate.", "Adverbio invariable: no se conjuga.", "Adverbia tak berubah: tidak dikonjugasikan."],
+  "Raiz fraca/geminada: formas reais alternam (قال/يقول، مدّ/يمدّ) — acima o esquema são.": [
+    "Weak/geminate root: the real forms alternate (قال/يقول، مدّ/يمدّ); above is the sound pattern.",
+    "Raíz débil/geminada: las formas reales alternan (قال/يقول، مدّ/يمدّ); arriba, el esquema sano.",
+    "Akar lemah/geminat: bentuk nyatanya berganti-ganti (قال/يقول، مدّ/يمدّ); di atas adalah pola sehat."
+  ],
+  "Neutro: genitivo singular em -(e)s; acusativo igual ao nominativo.": [
+    "Neuter: genitive singular in -(e)s; accusative same as the nominative.",
+    "Neutro: genitivo singular en -(e)s; acusativo igual al nominativo.",
+    "Netral: genitif tunggal -(e)s; akusatif sama dengan nominatif."
+  ],
+  "Futuro em -bo (amabo). 3ª/4ª usam -am/-es (regam, audiam).": [
+    "Future in -bo (amabo). The 3rd/4th use -am/-es (regam, audiam).",
+    "Futuro en -bo (amabo). La 3.ª/4.ª usan -am/-es (regam, audiam).",
+    "Kala depan -bo (amabo). Konjugasi ke-3/ke-4 memakai -am/-es (regam, audiam)."
+  ],
+  "Verbo irregular (passado/particípio próprios).": [
+    "Irregular verb (its own past and participle).",
+    "Verbo irregular (pasado/participio propios).",
+    "Verba tak beraturan (punya bentuk lampau/partisip sendiri)."
+  ],
+  "Ichidan: tira o る e cola a terminação (食べる→食べた/食べない).": [
+    "Ichidan: drop る and add the ending (食べる→食べた/食べない).",
+    "Ichidan: quita る y añade la terminación (食べる→食べた/食べない).",
+    "Ichidan: buang る lalu tambahkan akhiran (食べる→食べた/食べない)."
+  ],
+  "O passivo e o causativo conjugam-se como verbos ichidan (-られる, -させる → -られた, -させた).": [
+    "The passive and the causative conjugate like ichidan verbs (-られる, -させる → -られた, -させた).",
+    "El pasivo y el causativo se conjugan como verbos ichidan (-られる, -させる → -られた, -させた).",
+    "Pasif dan kausatif dikonjugasikan seperti verba ichidan (-られる, -させる → -られた, -させた)."
+  ],
+  "Perfeitos com avere/essere + particípio (ho creduto, è venuto).": [
+    "Perfect tenses with avere/essere + participle (ho creduto, è venuto).",
+    "Perfectos con avere/essere + participio (ho creduto, è venuto).",
+    "Kala perfek dengan avere/essere + partisip (ho creduto, è venuto)."
+  ],
+  "Sufixos indicam posse/objeto (كِتَابِي meu livro).": [
+    "Suffixes show possession/object (كِتَابِي my book).",
+    "Los sufijos indican posesión/objeto (كِتَابِي mi libro).",
+    "Sufiks menunjukkan kepemilikan/objek (كِتَابِي bukuku)."
+  ],
+  "Formas previstas pela regra: esta raiz não aparece com afixo na Bíblia em indonésio. meN- = voz ativa; di- = passiva; ter- = estado resultante (tertulis “está escrito”) ou ação acidental; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.": [
+    "Forms predicted by the rule: this root does not appear with an affix in the Indonesian Bible. meN- = active voice; di- = passive; ter- = resulting state (tertulis “it is written”) or accidental action; ber- = state/intransitive action; -kan/-i = transitivisers; -lah = imperative/emphasis.",
+    "Formas previstas por la regla: esta raíz no aparece con afijo en la Biblia en indonesio. meN- = voz activa; di- = pasiva; ter- = estado resultante (tertulis “está escrito”) o acción accidental; ber- = estado/acción intransitiva; -kan/-i = transitivizadores; -lah = imperativo/énfasis.",
+    "Bentuk menurut kaidah: akar ini tidak muncul dengan afiks dalam Alkitab bahasa Indonesia. meN- = aktif; di- = pasif; ter- = keadaan hasil (tertulis) atau tindakan tak sengaja; ber- = keadaan/tindakan intransitif; -kan/-i = pentransitif; -lah = perintah/penekanan."
+  ],
+  "Feminino em -α pura após ε/ι/ρ. Comparativo em -τερος, superlativo em -τατος.": [
+    "Feminine in pure -α after ε/ι/ρ. Comparative in -τερος, superlative in -τατος.",
+    "Femenino en -α pura tras ε/ι/ρ. Comparativo en -τερος, superlativo en -τατος.",
+    "Feminin -α murni setelah ε/ι/ρ. Komparatif -τερος, superlatif -τατος."
+  ],
+  "No NT o aumento costuma faltar (πεπιστεύκεισαν, ἐληλύθει).": [
+    "In the NT the augment is often missing (πεπιστεύκεισαν, ἐληλύθει).",
+    "En el NT el aumento suele faltar (πεπιστεύκεισαν, ἐληλύθει).",
+    "Dalam PB augmen sering tidak ada (πεπιστεύκεισαν, ἐληλύθει)."
+  ],
+  "Forma curta: só predicativa (Блаженны нищие = bem-aventurados os pobres).": [
+    "Short form: predicative only (Блаженны нищие = blessed are the poor).",
+    "Forma corta: solo predicativa (Блаженны нищие = bienaventurados los pobres).",
+    "Bentuk pendek: hanya predikatif (Блаженны нищие = berbahagialah orang miskin)."
+  ],
+  "Passado concorda em gênero/número, não em pessoa.": [
+    "The past agrees in gender/number, not in person.",
+    "El pasado concuerda en género/número, no en persona.",
+    "Kala lampau bersesuaian dalam gender/jumlah, bukan persona."
+  ],
+  "Palavra de classe fechada (veja a tabela da classe).": [
+    "Closed-class word (see the table of its class).",
+    "Palabra de clase cerrada (ver la tabla de la clase).",
+    "Kata kelas tertutup (lihat tabel kelasnya)."
+  ],
+  "Comparativo: declina pela 3ª declinação, com genitivo plural em -um.": [
+    "Comparative: declines in the 3rd declension, with genitive plural in -um.",
+    "Comparativo: se declina por la 3.ª declinación, con genitivo plural en -um.",
+    "Komparatif: mengikuti deklinasi ke-3, dengan genitif jamak -um."
+  ],
+  "Raiz irregular: antes de desinência que começa por vogal, a última consoante muda ou cai (veja a conjugação).": [
+    "Irregular root: before an ending that starts with a vowel, the last consonant changes or drops (see the conjugation).",
+    "Raíz irregular: ante desinencia que empieza por vocal, la última consonante cambia o cae (ver la conjugación).",
+    "Akar tak beraturan: di depan akhiran yang berawal vokal, konsonan terakhir berubah atau hilang (lihat konjugasi)."
+  ],
+  "Terminação -us pode ser substantivo (dominus) ou adjetivo (bonus) — acima, as duas leituras.": [
+    "The ending -us can be a noun (dominus) or an adjective (bonus): both readings are above.",
+    "La terminación -us puede ser sustantivo (dominus) o adjetivo (bonus): arriba, las dos lecturas.",
+    "Akhiran -us bisa berupa nomina (dominus) atau adjektiva (bonus): kedua bacaan ada di atas."
+  ],
+  "Superlativo: declina como bonus, -a, -um.": [
+    "Superlative: declines like bonus, -a, -um.",
+    "Superlativo: se declina como bonus, -a, -um.",
+    "Superlatif: dideklinasikan seperti bonus, -a, -um."
+  ]
+}

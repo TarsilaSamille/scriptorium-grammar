@@ -6,7 +6,9 @@
 // dizer, poder...). Substantivo: gênero + plural. Adjetivo: flexão + grau.
 // Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
+import { adjetivoPt, pluralPt } from './adjetivoRomanico';
 import { semProto } from '../semProto';
+import VERBOS_ER_IR_JSON from '../../../tabelas/pt/verbos-er-ir-regulares.json';
 import PT_PUNCTUAL_JSON from '../../../tabelas/pt/palavras-fixas.json';
 import PT_COMPOUND_JSON from '../../../tabelas/pt/verbos-compostos.json';
 import PT_PART_JSON from '../../../tabelas/pt/participios-irregulares.json';
@@ -500,15 +502,7 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[] } {
   let plural = word + 's';
   const irregPl = reversePtNounPl(low);
   if (irregPl) plural = irregPl;
-  else if (/[aeiou]s$/.test(low)) plural = word;
-  // -ção/-são já são sufixos de formação de substantivo: o plural é só -ões
-  // (condenação → condenações, visão → visões), não a tríplice opção de -ão.
-  else if (/(ção|são)$/.test(low)) plural = `${word.slice(0, -2)}ões`;
-  else if (low.endsWith('ão'))
-    plural = `${word.slice(0, -2)}ãos/${word.slice(0, -2)}ães/${word.slice(0, -2)}ões`;
-  else if (low.endsWith('m')) plural = word.slice(0, -1) + 'ns';
-  else if (low.endsWith('l')) plural = word.slice(0, -1) + 'is';
-  else if (/r$|z$/.test(low)) plural = word + 'es';
+  else plural = pluralPt(low) === low ? word : word.slice(0, 1) + pluralPt(low).slice(1);
   return {
     tables: [
       nounNumberTable({
@@ -518,14 +512,12 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[] } {
         section: SEC_NOUN,
       }),
     ],
-    notes: ['Plural: -s; -m→-ns, -l→-is, -r/-z→-es; -ão→-ãos/-ães/-ões.'],
+    notes: ['Plural: -s; -m→-ns, -al→-ais, -el→-éis, -il→-is (tônico) ou -eis (átono), -r/-z→-es; -ão→-ões, em alguns -ãos ou -ães.'],
   };
 }
 
 function adjectiveTables(word: string): MorphTable[] {
   const low = word.toLowerCase();
-  let masc = word,
-    fem = word;
   const ADJ_IRREG: Record<string, [string, string, string]> = {
     bom: ['boa', 'bons', 'boas'],
     mau: ['má', 'maus', 'más'],
@@ -540,19 +532,7 @@ function adjectiveTables(word: string): MorphTable[] {
       }),
     ];
   }
-  if (low.endsWith('o')) fem = word.slice(0, -1) + 'a';
-  else if (low.endsWith('ês') || low.endsWith('or') || low.endsWith('u') || low.endsWith('ão'))
-    fem = word + 'a';
-  const mpl = masc.endsWith('o')
-    ? masc.slice(0, -1) + 'os'
-    : masc.endsWith('l')
-      ? masc.slice(0, -1) + 'is'
-      : masc + 's';
-  const fpl = fem.endsWith('a')
-    ? fem.slice(0, -1) + 'as'
-    : fem.endsWith('l')
-      ? fem.slice(0, -1) + 'is'
-      : fem + 's';
+  const { masc, fem, mpl, fpl } = adjetivoPt(low);
   return [
     adjectiveGenderTable({
       word,
@@ -652,6 +632,9 @@ export function analyzePortugueseWord(
   const PT_PUNCTUAL: Record<string, { lemma: string; kind: PortugueseKind; gloss?: string }> = semProto(PT_PUNCTUAL_JSON) as unknown as Record<string, { lemma: string; kind: PortugueseKind; gloss?: string }>;
   const punt = PT_PUNCTUAL[word];
   if (punt) {
+    const base = punt.lemma !== word && !PT_PUNCTUAL[punt.lemma] ? analyzePortugueseWord(punt.lemma, opts) : null;
+    if (base?.tables.length) return { ...base, kind: punt.kind, gloss: punt.gloss ?? base.gloss, notes: [`Forma flexionada de ${punt.lemma}.`, ...base.notes] };
+    if (punt.kind === 'noun') return { lemma: punt.lemma, kind: 'noun', stem: punt.lemma, ...nounTables(punt.lemma), gloss: punt.gloss, conj: '—' };
     return {
       lemma: punt.lemma,
       kind: punt.kind,
@@ -861,6 +844,8 @@ export function analyzePortugueseWord(
     };
   }
   if (
+    // “o mal”, “o bem” como nome têm plural (males, bens).
+    !(opts?.posHint === 'noun' && /^(mal|bem|sim|não)$/.test(word)) &&
     /^(o|a|os|as|um|uma|uns|umas|eu|tu|ele|ela|eles|elas|nós|vós|me|te|se|lhe|lhes|nos|vos|este|esta|estes|estas|esse|essa|esses|essas|aquele|aquela|aqueles|aquelas|meu|teu|seu|nosso|vosso|quem|muito|mais|menos|bem|mal|sim|não|também|e|ou|mas|porque|se|que|de|em|com|por|para|sem|sobre|sob|entre|até|desde|contra|perante|após|pelo|pela|pelos|pelas|mim|comigo|ti|contigo|conosco|convosco|consigo|sempre|nunca|agora|hoje|ontem|aqui|ali|onde|quando|como)$/.test(
       word,
     )
@@ -934,7 +919,10 @@ export function decliticizePt(form: string): string[] {
   if (/eram$/.test(head) && head.length >= 6) out.push(`${head.slice(0, -4)}er`);
   if (/iram$/.test(head) && head.length >= 6) out.push(`${head.slice(0, -4)}ir`);
   if (/am$/.test(head) && head.length >= 4) out.push(`${head.slice(0, -2)}ar`);
-  if (/em$/.test(head) && head.length >= 4) out.push(`${head.slice(0, -2)}er`, `${head.slice(0, -2)}ir`);
+  if (/ou$/.test(head) && head.length >= 4) out.push(`${head.slice(0, -2)}ar`);
+  if (/[ei]u$/.test(head) && head.length >= 4) out.push(`${head.slice(0, -1)}r`);
+  if (/avam?$/.test(head)) out.push(head.replace(/avam?$/, 'ar'));
+  if (/em$/.test(head) && head.length >= 4) out.push(`${head.slice(0, -2)}er`, `${head.slice(0, -2)}ir`, `${head.slice(0, -2)}ar`);
   if (/ai$/.test(head) && head.length >= 4) out.push(`${head.slice(0, -2)}ar`);
   if (/ei$/.test(head) && head.length >= 4) out.push(`${head.slice(0, -2)}er`);
   if (/i$/.test(head) && !/[aeo]i$/.test(head) && head.length >= 3) out.push(`${head.slice(0, -1)}ir`);
@@ -1000,12 +988,24 @@ export function portugueseLemmaOfForm(form: string): string[] {
 }
 
 /** Resolve forma com pronome (amá-lo = amar + o) ou null. */
+/** Verbos regulares comuns em -er/-ir: decidem vendem-se → vender (não *vendar). */
+const VERBOS_ER_IR = new Set<string>(VERBOS_ER_IR_JSON);
+let corpusCache: { de: unknown; set: Set<string> } | null = null;
+function verbosDoCorpus(): Set<string> {
+  const mapa = verbLemma('pt');
+  if (corpusCache?.de !== mapa || !corpusCache) corpusCache = { de: mapa, set: new Set(Object.values(mapa ?? {})) };
+  return corpusCache.set;
+}
+
 function analyzePtClitic(word: string): PortugueseAnalysis | null {
   const parts = word.split('-').filter(Boolean);
   const clitics = parts.slice(1).join('-');
   const isMeso =
     parts.length === 3 && PT_CLIT.has(parts[1]) && PT_MESO_END.has(parts[2]);
-  for (const lemma of portugueseLemmaOfForm(word)) {
+  // ajuntem-se: sem prova no dicionário, “ajunter” e “ajuntar” dariam a mesma forma; vale o verbo que existe.
+  const lemas = portugueseLemmaOfForm(word);
+  const existe = (l: string) => l in FULL || l in STEM || l in STEM_CHANGE || VERBOS_ER_IR.has(l) || verbosDoCorpus().has(l);
+  for (const lemma of [...lemas.filter(existe), ...lemas.filter((l) => !existe(l) && /ar$/.test(l)), ...lemas]) {
     const a = analyzePortugueseWord(lemma);
     if (a && (a.kind === 'verb' || a.kind === 'verb-irregular')) {
       const note = isMeso

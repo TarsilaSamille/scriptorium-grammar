@@ -1,7 +1,14 @@
 {
-  "d": ["듣", "걷", "깨닫", "싣", "긷", "일컫"],
+  "d": ["걷", "긷", "깨닫", "듣", "묻", "붇", "싣", "일컫"],
   "s": ["짓", "낫", "붓", "잇", "긋", "젓"],
-  "reu": ["부르", "모르", "흐르", "오르", "기르", "고르", "다르", "이르"],
-  "bRegularAdj": ["좁"],
-  "bIrregVerb": ["돕", "눕", "줍"]
+  "bRegularAdj": ["좁", "굽", "수줍"],
+  "bIrregVerb": ["돕", "눕", "줍", "굽", "깁"],
+  "reuRegular": ["따르", "치르", "들르", "우러르", "다다르", "잇따르", "뒤따르", "붙따르", "본따르"],
+  "reuReo": ["푸르", "누르"],
+  "homografos": {
+    "묻": { "irregular": "perguntar", "outro": "enterrar; sujar" },
+    "이르": { "irregular": "dizer", "outro": "chegar, alcançar" },
+    "굽": { "irregular": "assar", "outro": "curvar-se" },
+    "걷": { "irregular": "andar", "outro": "recolher, erguer" }
+  }
 }

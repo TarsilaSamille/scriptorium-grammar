@@ -3,6 +3,8 @@
 // Fonte de referência/enriquecimento ao vivo: Wiktionary (sem chave).
 // Roadmap: heb/ (7 binyanim) e de/ seguem a mesma interface MorphTable[].
 
+import { adjetivoIrregular } from './grcAdjetivo';
+import { compostoDeEimi, participiosDeclinados, temaVerbal, verboEmMi, verboPorTemas } from './grcVerbo';
 import { semProto } from '../semProto';
 import GRC_INDECL_PROPER_JSON from '../../../tabelas/grc/nomes-indeclinaveis-grafia.json';
 import GRC_3RD_IRREG_JSON from '../../../tabelas/grc/terceira-declinacao-irregular.json';
@@ -28,6 +30,7 @@ import { closedClassOf } from '../closedClassDetect';
 import { lazyLemmaIndex, lemmaOfForm } from '../fullIndex';
 import {
   augmentWithPreverb,
+  splitGreekPreverb,
   buildPrincipalPartTables,
   GRC_PRINCIPAL_PARTS,
   reduplicateWithPreverb,
@@ -104,6 +107,18 @@ function lengthenedInitial(stem: string): string {
   const s = splitInitial(stem);
   if (!s) return stem;
   const low = s.base.toLowerCase();
+  // Ditongos: οι → ῳ (ᾠκοδόμησα), αι → ῃ (ᾔτησα); ευ e ει ficam como estão no NT (εὐλόγησεν).
+  const dit = /^([ιυ])(?!\u0308)([\u0300-\u036f]*)/.exec(s.rest);
+  if (dit && !/[\u0313\u0314]/.test(s.marks)) {
+    const esp = breathingOf(dit[2]);
+    const resto = s.rest.slice(dit[0].length);
+    const maius = s.base !== low;
+    const v = (x: string) => (maius ? x.toUpperCase() : x);
+    if (dit[1] === 'ι' && (low === 'ο' || low === 'α')) return (v(low === 'ο' ? 'ω' : 'η') + esp + '\u0345' + resto).normalize('NFC');
+    // εὐ- + vogal aumenta depois do εὐ: εὐηγγέλισα.
+    if (low === 'ε' && dit[1] === 'υ' && /^α/.test(resto)) return `${s.base}${dit[0]}η${resto.slice(1)}`.normalize('NFC');
+    if (low === 'ε' || low === 'ο') return stem;
+  }
   const long = LENGTHEN[low] ?? low;
   const upper = s.base !== low;
   const nb = (upper ? long.toUpperCase() : long) + breathingOf(s.marks);
@@ -113,13 +128,18 @@ function lengthenedInitial(stem: string): string {
 /** Aumento: ἐ- antes de consoante; alongamento antes de vogal (ἀκούω → ἤκουον). */
 export function augment(stem: string): string {
   if (splitInitial(stem)) return lengthenedInitial(stem);
+  if (/^ῥ/.test(stem)) return 'ἐρρ' + stem.slice(1); // ῥύομαι → ἐρρύσατο
   return 'ἐ' + stem;
 }
 
 /** Reduplicação do perfeito: consoante + ε; vogal inicial alonga (Smyth 443). */
 function reduplicate(stem: string): string {
   if (splitInitial(stem)) return lengthenedInitial(stem);
-  const c = stem[0] ?? '';
+  if (/^ῥ/.test(stem)) return 'ἐρρ' + stem.slice(1);
+  // Dois sons iniciais (σταυρόω, ζητέω, ξηραίνω): só ἐ-; aspirada perde a aspiração (πεφίληκα).
+  const ini = withoutAccent(stem).normalize('NFD');
+  if (/^([ζξψ]|σ[^αεηιοωυ]|γν)/.test(ini)) return 'ἐ' + stem;
+  const c = ({ φ: 'π', θ: 'τ', χ: 'κ' } as Record<string, string>)[stem[0]] ?? stem[0] ?? '';
   return c + 'ε' + stem;
 }
 
@@ -224,6 +244,8 @@ function isLongPenultNucleus(syl: string[]): boolean {
  */
 export function recessive(word: string, minSyl = 0): string {
   const nfd = word.normalize('NFD').replace(ACCENTS, '');
+  // O espírito do ῥ inicial não é vogal nem consoante da sílaba: sai e volta.
+  if (/^ρ\u0314/.test(nfd)) return `ῥ${recessive(nfd.slice(2), minSyl).slice(0)}`.replace(/^ῥρ/, 'ῥ').normalize('NFC');
   const syls = splitSyllables(nfd);
   if (!syls.length) return word;
   const uLong = ultimaLong(syls[syls.length - 1]);
@@ -355,6 +377,8 @@ function sigmaticStem(plain: string, cv: Contract): string {
   // O tema puro já veio sem a vogal? Não: plain = stem sem -ω (ex.: ἀγαπά).
   // Troca a vogal final: α→η, ε→η, ο→ω.
   const map: Record<string, string> = { α: 'η', ά: 'ή', ε: 'η', έ: 'ή', ο: 'ω', ό: 'ώ' };
+  // Depois de ε, ι, ρ o α fica longo em vez de virar η: κοπιάσω, ἰάσομαι, ἐάσω (χράομαι é exceção).
+  if (/[άα]/.test(last) && /[ειρ]$/.test(plain.slice(0, -1).normalize('NFD').replace(/[\u0300-\u036f]/g, '')) && !/χρ[άα]$/.test(plain)) return plain;
   if (map[last]) return plain.slice(0, -1) + map[last];
   return plain;
 }
@@ -368,14 +392,14 @@ const IRREGULARS: Record<string, { label: string; tables: MorphTable[]; notes: s
  * onde a forma é montada por concatenação e herda o agudo do tema.
  * `longUI`: ι/υ do tema são longos (λύω → λῦσαι; o perfeito λελύσθαι é breve).
  */
-function penultCirc(form: string, longUI = false): string {
+function penultCirc(form: string, longUI = false, longA = false): string {
   const nfd = form.normalize('NFD');
   const m = nfd.match(/([αεηιοωυ])([\u0313\u0314\u0308]?)\u0301(σαι|[σχφ]θαι|σον)$/);
   if (!m || m.index === undefined) return form;
   const v = m[1];
   const prev = nfd[m.index - 1] ?? '';
   const diph = (v === 'ι' || v === 'υ') && /[αεοη]/.test(prev);
-  const long = v === 'η' || v === 'ω' || diph || (longUI && (v === 'ι' || v === 'υ') && !/[αεοη]/.test(prev));
+  const long = v === 'η' || v === 'ω' || (longA && v === 'α') || diph || (longUI && (v === 'ι' || v === 'υ') && !/[αεοη]/.test(prev));
   if (!long) return form;
   const at = m.index + m[1].length + m[2].length;
   return (nfd.slice(0, at) + '\u0342' + nfd.slice(at + 1)).normalize('NFC');
@@ -432,14 +456,51 @@ function stopSandhi(form: string, cls: StopClass): string {
   return f.normalize('NFC');
 }
 
+// Raiz de uma sílaba só contrai antes de ε (πλέω, δέομαι): não entra na regra.
+const MONOSSILABO_RE = /^[^αεηιοωυ]*[αεο]$/;
+
+/** Verbo depoente não tem formas ativas: tira as linhas e colunas da voz ativa. */
+function soVozMedia(tables: MorphTable[], lemma: string): MorphTable[] {
+  return tables.map((t) => {
+    const cap = (t.caption ?? '').replace(/\([^)]*contrato em[^)]*\)/, `(${lemma} — contrato depoente)`);
+    if (/^(Infinitivos|Particípios)/.test(cap)) return { ...t, caption: cap, rows: t.rows.map((r) => [r[0], '—', ...r.slice(2)]) };
+    return { ...t, caption: cap, rows: t.rows.filter((r) => /médio|passivo|m\/p/.test(r[0])) };
+  });
+}
+
+/** ζάω contrai em η, não em α: ζῇς, ζῇ, ζῆν. */
+function verboZao(lemma: string): GreekAnalysis {
+  const pre = lemma.slice(0, -3);
+  const { tables, notes } = regularVerbTables(lemma, `${pre}ζά`, 'α', false);
+  const eta = (c: string) => c.replace(/ζᾷ/g, 'ζῇ').replace(/ζᾶ/g, 'ζῆ').replace(/ζά(?=τω|σθω)/g, 'ζή').replace(/ζα$/, 'ζη');
+  const tv = tables
+    .filter((t) => !/^(Perfeito|Mais-que)/.test(t.caption))
+    .map((t) => {
+      const rows = t.rows.filter((r) => !/médio-passivo|m\/p|passivo/.test(r[0])).map((r) => [r[0], ...r.slice(1).map(eta)]);
+      if (t.caption.startsWith('Imperativo')) rows[0] = ['pres. ativo', pre ? 'ἀνάζηθι' : 'ζῆθι / ζῆ', `${pre}ζήτω`, `${pre}ζῆτε`, `${pre}ζήτωσαν`];
+      if (t.caption.startsWith('Infinitivos')) rows[0] = ['presente', `${pre}ζῆν`, '—', '—'];
+      if (t.caption.startsWith('Particípios')) rows[0] = [rows[0][0], rows[0][1], '—', '—'];
+      if (t.caption.startsWith('Imperfeito')) rows[0] = ['ativo', ...(pre ? ['ἀνέζων', 'ἀνέζης', 'ἀνέζη', 'ἀνεζῶμεν', 'ἀνεζῆτε', 'ἀνέζων'] : ['ἔζων', 'ἔζης', 'ἔζη', 'ἐζῶμεν', 'ἐζῆτε', 'ἔζων'])];
+      return { ...t, rows };
+    });
+  return { lemma, kind: 'verb-contract', stem: `${pre}ζα-/${pre}ζη`, tables: [...tv, ...participiosDeclinados(lemma, tv, recessive)], notes: ['ζάω contrai em η onde os outros verbos em -άω contraem em α: ζῇς, ζῇ, ζῆν.', ...notes] };
+}
+
 function regularVerbTables(
   lemma: string,
   stem: string,
   cv: Contract,
   deponent: boolean,
 ): { tables: MorphTable[]; notes: string[] } {
-  const raw = regularVerbTablesRaw(lemma, stem, cv, deponent);
-  const stemB = withoutAccent(stem);
+  // Depoente contrato (φοβέομαι → φοβοῦμαι): conjuga como o contrato e fica só com a voz média.
+  const contratoDep = !cv && deponent && !MONOSSILABO_RE.test(stem.normalize('NFD').replace(/[\u0300-\u036f]/g, '')) ? detectContract(`${stem}ω`) : null;
+  if (contratoDep) {
+    const { tables, notes } = regularVerbTables(`${stem}ω`, stem, contratoDep, false);
+    return { tables: soVozMedia(tables, lemma), notes: ['Depoente: forma média ou passiva, sentido ativo.', ...notes] };
+  }
+  const tema = cv ? stem : temaVerbal(stem);
+  const raw = regularVerbTablesRaw(lemma, stem, cv, deponent, tema);
+  const stemB = withoutAccent(tema);
   const stopCls: StopClass | null = cv
     ? null
     : /[ζδθ]$/.test(stemB)
@@ -451,7 +512,7 @@ function regularVerbTables(
           : null;
   const dental = stopCls !== null;
   const longUI = !cv && /[^αεοη][υι]$/.test(stemB);
-  const red = reduplicateWithPreverb(sigmaticStem(stem, cv), reduplicate);
+  const red = reduplicateWithPreverb(sigmaticStem(tema, cv), reduplicate);
   const ptc = stopCls ? stopSandhi(`${withoutAccent(red)}μένοι`, stopCls) : `${withoutAccent(red)}μένοι`;
   const fix = (cell: string, caption: string, rowLabel: string, col: number): string => {
     let out = cell;
@@ -463,9 +524,9 @@ function regularVerbTables(
     const isInf = /^Infinitivos/.test(caption);
     const isImp = /^Imperativo/.test(caption);
     if ((isInf && rowLabel === 'aoristo' && col === 1) || (isImp && /^aor\. (ativo|médio)$/.test(rowLabel) && col === 1)) {
-      out = penultCirc(out, longUI);
+      out = penultCirc(out, longUI, cv === 'α');
     } else if (isInf && rowLabel === 'perfeito' && col >= 2) {
-      out = penultCirc(out, false);
+      out = penultCirc(out, false, cv === 'α');
     }
     if (/(?:^|[\u0370-\u03ff])σῴζω$/.test(lemma)) {
       out = out.replace(/(?<!σε)σῴσθ/g, 'σώθ').replace(/(?<!σε)σῳσθ/g, 'σωθ');
@@ -476,10 +537,15 @@ function regularVerbTables(
     ...t,
     rows: t.rows.map((r) => r.map((c, i) => (i === 0 ? c : fix(c, t.caption ?? '', r[0], i)))),
   }));
+  for (const t of tables) {
+    if (!t.caption?.startsWith('Imperativo')) continue;
+    // No NT e na LXX a 3ª pl. do imperativo é -τωσαν/-σθωσαν (3ª sg. + -σαν); -ντων/-σθων é a forma ática.
+    t.rows = t.rows.map((r) => (/σαν/.test(r[4] ?? '') ? r : [...r.slice(0, 4), `${r[2]}σαν / ${r[4]}`]));
+  }
   const notes = dental
     ? [...raw.notes, `Tema em ${stemB.slice(-1)}: a consoante final se assimila antes de σ, κ, μ, τ e θ (${stopCls === 'velar' ? 'κ + σ = ξ' : stopCls === 'labial' ? 'π + σ = ψ' : 'ζ cai antes de σ'}); a 3ª pl. do perfeito médio é perifrástica: ${ptc} εἰσί(ν).`]
     : raw.notes;
-  return { tables, notes };
+  return { tables: deponent && !raw.porTemas ? soVozMedia(tables, lemma) : tables, notes };
 }
 
 function regularVerbTablesRaw(
@@ -487,15 +553,22 @@ function regularVerbTablesRaw(
   stem: string,
   cv: Contract,
   deponent: boolean,
-): { tables: MorphTable[]; notes: string[] } {
+  tema: string = stem,
+): { tables: MorphTable[]; notes: string[]; porTemas?: boolean } {
   const tables: MorphTable[] = [];
   const notes: string[] = [];
-  const sig = sigmaticStem(stem, cv); // tema p/ futuro/aoristo/perfeito
+  const sig = sigmaticStem(tema, cv); // tema p/ futuro/aoristo/perfeito
   // γίνομαι é supletivo no futuro: γενήσομαι, não *γίνσομαι.
   const futStem = lemma === 'γίνομαι' ? 'γενή' : sig;
   const aug = augmentWithPreverb(sig, augment, recessive);
-  const augPlain = cv ? augmentWithPreverb(stem, augment, recessive) : '';
+  const augPlain = augmentWithPreverb(stem, augment, recessive);
   const red = reduplicateWithPreverb(sig, reduplicate);
+  // Composto: o acento do pretérito não passa do aumento (ὑπῆρχον, não *ὕπηρχον).
+  const divisao = splitGreekPreverb(stem);
+  const mPrev = divisao ? (withoutAccent(divisao.beforeAugment).normalize('NFD').match(/αι|ει|οι|ου|[αεηιοωυ]/g) ?? []).length : 0;
+  // Mais-que-perfeito: só o tema que ganhou consoante + ε leva aumento (ἐπεφιλήκειν, mas ᾐτήκειν).
+  const raizRed = divisao ? red.slice(divisao.preverb.length) : red;
+  const augRed = splitInitial(raizRed) ? withoutAccent(red) : augmentWithPreverb(withoutAccent(red), augment, recessive);
   const stemBare = withoutAccent(stem);
   const sigBare = withoutAccent(sig);
   const futBare = withoutAccent(futStem);
@@ -523,7 +596,13 @@ function regularVerbTablesRaw(
     const IMPF_ACT_PREACCENTED = new Set([3, 4]); // -ῶμεν, -ᾶτε
     const IMPF_MP_PREACCENTED = new Set([0, 1, 2, 3, 4, 5]); // -ώμην, -ῶ, -ᾶτο, -ώμεθα, -ᾶσθε, -ῶντο
     const auImpf = (forms: string[], preaccented: Set<number>) =>
-      forms.map((f, i) => (preaccented.has(i) ? withoutAccent(A) + f : R(A + f, 1)));
+      forms.map((f, i) => {
+        if (preaccented.has(i)) return withoutAccent(A) + f;
+        // -α e -ας vêm de contração e são longos: ἠγάπα, ἠγάπας.
+        const longa = /^ας?$/.test(f);
+        const x = R(A + (longa ? f.replace('α', 'ω') : f), mPrev);
+        return longa ? x.replace(/ω(ς?)$/, 'α$1') : x;
+      });
     tables.push(
       table('Imperfeito do indicativo (com aumento)', [
         ['ativo', ...auImpf(ct.impfIndAct, IMPF_ACT_PREACCENTED)],
@@ -573,21 +652,21 @@ function regularVerbTablesRaw(
       table('Imperfeito do indicativo (com aumento)', [
         [
           'ativo',
-          R(`${aug}ον`),
-          R(`${aug}ες`),
-          R(`${aug}ε(ν)`),
-          R(`${aug}ομεν`),
-          R(`${aug}ετε`),
-          R(`${aug}ον`),
+          R(`${augPlain}ον`, mPrev),
+          R(`${augPlain}ες`, mPrev),
+          R(`${augPlain}ε(ν)`, mPrev),
+          R(`${augPlain}ομεν`, mPrev),
+          R(`${augPlain}ετε`, mPrev),
+          R(`${augPlain}ον`, mPrev),
         ],
         [
           'médio-passivo',
-          R(`${aug}όμην`),
-          R(`${aug}ου`),
-          R(`${aug}ετο`),
-          R(`${aug}όμεθα`),
-          R(`${aug}εσθε`),
-          R(`${aug}οντο`),
+          R(`${augPlain}όμην`, mPrev),
+          R(`${augPlain}ου`, mPrev),
+          R(`${augPlain}ετο`, mPrev),
+          R(`${augPlain}όμεθα`, mPrev),
+          R(`${augPlain}εσθε`, mPrev),
+          R(`${augPlain}οντο`, mPrev),
         ],
       ]),
     );
@@ -653,12 +732,12 @@ function regularVerbTablesRaw(
       table('Imperfeito do indicativo (depoente)', [
         [
           'médio-passivo',
-          R(`${aug}όμην`),
-          R(`${aug}ου`),
-          R(`${aug}ετο`),
-          R(`${aug}όμεθα`),
-          R(`${aug}εσθε`),
-          R(`${aug}οντο`),
+          R(`${augPlain}όμην`, mPrev),
+          R(`${augPlain}ου`, mPrev),
+          R(`${augPlain}ετο`, mPrev),
+          R(`${augPlain}όμεθα`, mPrev),
+          R(`${augPlain}εσθε`, mPrev),
+          R(`${augPlain}οντο`, mPrev),
         ],
       ]),
     );
@@ -731,50 +810,50 @@ function regularVerbTablesRaw(
         ? [
             [
               'médio',
-              R(`${aug}σάμην`),
-              R(`${aug}σω`),
-              R(`${aug}σατο`),
-              R(`${aug}σάμεθα`),
-              R(`${aug}σασθε`),
-              R(`${aug}σαντο`),
+              R(`${aug}σάμην`, mPrev),
+              R(`${aug}σω`, mPrev),
+              R(`${aug}σατο`, mPrev),
+              R(`${aug}σάμεθα`, mPrev),
+              R(`${aug}σασθε`, mPrev),
+              R(`${aug}σαντο`, mPrev),
             ],
             [
               'passivo',
-              R(`${aug}θην`),
-              R(`${aug}θης`),
-              R(`${aug}θη`),
-              R(`${aug}θημεν`),
-              R(`${aug}θητε`),
-              R(`${aug}θησαν`),
+              R(`${aug}θην`, mPrev),
+              R(`${aug}θης`, mPrev),
+              R(`${aug}θη`, mPrev),
+              R(`${aug}θημεν`, mPrev),
+              R(`${aug}θητε`, mPrev),
+              R(`${aug}θησαν`, mPrev),
             ],
           ]
         : [
             [
               'ativo',
-              R(`${aug}σα`),
-              R(`${aug}σας`),
-              R(`${aug}σε(ν)`),
-              R(`${aug}σαμεν`),
-              R(`${aug}σατε`),
-              R(`${aug}σαν`),
+              R(`${aug}σα`, mPrev),
+              R(`${aug}σας`, mPrev),
+              R(`${aug}σε(ν)`, mPrev),
+              R(`${aug}σαμεν`, mPrev),
+              R(`${aug}σατε`, mPrev),
+              R(`${aug}σαν`, mPrev),
             ],
             [
               'médio',
-              R(`${aug}σάμην`),
-              R(`${aug}σω`),
-              R(`${aug}σατο`),
-              R(`${aug}σάμεθα`),
-              R(`${aug}σασθε`),
-              R(`${aug}σαντο`),
+              R(`${aug}σάμην`, mPrev),
+              R(`${aug}σω`, mPrev),
+              R(`${aug}σατο`, mPrev),
+              R(`${aug}σάμεθα`, mPrev),
+              R(`${aug}σασθε`, mPrev),
+              R(`${aug}σαντο`, mPrev),
             ],
             [
               'passivo',
-              R(`${aug}θην`),
-              R(`${aug}θης`),
-              R(`${aug}θη`),
-              R(`${aug}θημεν`),
-              R(`${aug}θητε`),
-              R(`${aug}θησαν`),
+              R(`${aug}θην`, mPrev),
+              R(`${aug}θης`, mPrev),
+              R(`${aug}θη`, mPrev),
+              R(`${aug}θημεν`, mPrev),
+              R(`${aug}θητε`, mPrev),
+              R(`${aug}θησαν`, mPrev),
             ],
           ],
     ),
@@ -898,32 +977,32 @@ function regularVerbTablesRaw(
         ? [
             [
               'médio-passivo',
-              R(`${red}μαι`),
-              R(`${red}σαι`),
-              R(`${red}ται`),
-              R(`${red}μεθα`),
-              R(`${red}σθε`),
-              R(`${red}νται`),
+              R(`${red}μαι`, mPrev),
+              R(`${red}σαι`, mPrev),
+              R(`${red}ται`, mPrev),
+              R(`${red}μεθα`, mPrev),
+              R(`${red}σθε`, mPrev),
+              R(`${red}νται`, mPrev),
             ],
           ]
         : [
             [
               'ativo',
-              R(`${red}κα`),
-              R(`${red}κας`),
-              `${R(`${red}κε`)}(ν)`,
-              R(`${red}καμεν`),
-              R(`${red}κατε`),
-              `${R(`${red}κασι`)}(ν)`,
+              R(`${red}κα`, mPrev),
+              R(`${red}κας`, mPrev),
+              `${R(`${red}κε`, mPrev)}(ν)`,
+              R(`${red}καμεν`, mPrev),
+              R(`${red}κατε`, mPrev),
+              `${R(`${red}κασι`, mPrev)}(ν)`,
             ],
             [
               'médio-passivo',
-              R(`${red}μαι`),
-              R(`${red}σαι`),
-              R(`${red}ται`),
-              R(`${red}μεθα`),
-              R(`${red}σθε`),
-              R(`${red}νται`),
+              R(`${red}μαι`, mPrev),
+              R(`${red}σαι`, mPrev),
+              R(`${red}ται`, mPrev),
+              R(`${red}μεθα`, mPrev),
+              R(`${red}σθε`, mPrev),
+              R(`${red}νται`, mPrev),
             ],
           ],
     ),
@@ -935,32 +1014,32 @@ function regularVerbTablesRaw(
         ? [
             [
               'médio-passivo',
-              R(`${augmentWithPreverb(red, augment, recessive)}μην`),
-              R(`${augmentWithPreverb(red, augment, recessive)}σο`),
-              R(`${augmentWithPreverb(red, augment, recessive)}το`),
-              R(`${augmentWithPreverb(red, augment, recessive)}μεθα`),
-              R(`${augmentWithPreverb(red, augment, recessive)}σθε`),
-              R(`${augmentWithPreverb(red, augment, recessive)}ντο`),
+              R(`${augRed}μην`, mPrev),
+              R(`${augRed}σο`, mPrev),
+              R(`${augRed}το`, mPrev),
+              R(`${augRed}μεθα`, mPrev),
+              R(`${augRed}σθε`, mPrev),
+              R(`${augRed}ντο`, mPrev),
             ],
           ]
         : [
             [
               'ativo',
-              R(`${augment(red)}κη`),
-              R(`${augment(red)}κης`),
-              R(`${augment(red)}κει(ν)`),
-              R(`${augment(red)}κεμεν`),
-              R(`${augment(red)}κετε`),
-              R(`${augment(red)}κεσαν`),
+              R(`${augRed}κειν`, mPrev),
+              R(`${augRed}κεις`, mPrev),
+              R(`${augRed}κει`, mPrev),
+              R(`${augRed}κειμεν`, mPrev),
+              R(`${augRed}κειτε`, mPrev),
+              R(`${augRed}κεισαν`, mPrev),
             ],
             [
               'médio-passivo',
-              R(`${augmentWithPreverb(red, augment, recessive)}μην`),
-              R(`${augmentWithPreverb(red, augment, recessive)}σο`),
-              R(`${augmentWithPreverb(red, augment, recessive)}το`),
-              R(`${augmentWithPreverb(red, augment, recessive)}μεθα`),
-              R(`${augmentWithPreverb(red, augment, recessive)}σθε`),
-              R(`${augmentWithPreverb(red, augment, recessive)}ντο`),
+              R(`${augRed}μην`, mPrev),
+              R(`${augRed}σο`, mPrev),
+              R(`${augRed}το`, mPrev),
+              R(`${augRed}μεθα`, mPrev),
+              R(`${augRed}σθε`, mPrev),
+              R(`${augRed}ντο`, mPrev),
             ],
           ],
       'Mais-que-perfeito médio-passivo recebe aumento antes do tema reduplicado.',
@@ -1044,6 +1123,8 @@ function regularVerbTablesRaw(
       note: 'Femininos em -ουσα/-σα/-κυῖα; neutros em -ον/-σαν/-κός. Declinação segue o modelo 3-1-3.',
     });
   }
+  const porTemas = verboPorTemas(lemma, tables, recessive, (t) => augmentWithPreverb(t, augment, recessive));
+  if (porTemas) return { tables: porTemas.tables, notes: [...porTemas.notes, ...notes], porTemas: true };
   const pp = resolvePrincipalParts(lemma);
   if (pp) {
     return buildPrincipalPartTables(lemma, tables, pp.spec, pp.split, recessive);
@@ -1789,6 +1870,40 @@ function analyzeGreekWordImpl(
     };
   }
 
+  // Só com a classe do verbete: μέγας, πολύς, ἀληθής, βαθύς, μείζων e os ordinais são adjetivos.
+  // μέγας e πολύς não se confundem com outra palavra: valem também sem a classe (busca digitada).
+  if (posHint === 'adjective' || /^(μέγας|πολύς)$/.test(lemma.normalize('NFC'))) {
+    const adj = adjetivoIrregular(lemma, recessive);
+    if (adj) return { lemma, kind: 'adjective', ...adj };
+    if (/(^(πρῶτος|δεύτερος|τρίτος|τέταρτος|πέμπτος|ἕκτος|ἕβδομος|ὄγδοος|ἔνατος|δέκατος)|δέκατος|στός)$/.test(lemma.normalize('NFC'))) {
+      const { tables: at, stem } = adjectiveTables(lemma);
+      return { lemma, kind: 'adjective', stem, tables: at, notes: ['Numeral ordinal: declina como adjetivo.'] };
+    }
+  }
+  // ὀστέον contrai: ὀστοῦν no singular, mas o texto usa as duas formas.
+  if (/^(ὀστέον|ὀστοῦν)$/.test(lemma.normalize('NFC'))) {
+    return {
+      lemma,
+      kind: 'noun',
+      stem: 'ὀστε',
+      tables: [
+        {
+          caption: 'Declinação — ὀστέον / ὀστοῦν (2ª declinação · neutro contrato)',
+          section: 'Substantivo',
+          wordClass: 'noun',
+          head: ['', 'singular', 'plural'],
+          rows: [
+            ['nominativo', 'ὀστέον / ὀστοῦν', 'ὀστέα / ὀστᾶ'],
+            ['genitivo', 'ὀστέου / ὀστοῦ', 'ὀστέων / ὀστῶν'],
+            ['dativo', 'ὀστέῳ / ὀστῷ', 'ὀστέοις / ὀστοῖς'],
+            ['acusativo', 'ὀστέον / ὀστοῦν', 'ὀστέα / ὀστᾶ'],
+          ],
+        },
+      ],
+      notes: ['Contrato: -έον → -οῦν, -έα → -ᾶ.'],
+    };
+  }
+
   // Palavras de classe fechada (artigos, pronomes, preposições, conjunções,
   // partículas, numerais): não devem ser declinadas como substantivos comuns.
   const bareGrc = lemma
@@ -1975,6 +2090,20 @@ function analyzeGreekWordImpl(
       notes: [`${lemma} é forma de 3ª sg no texto; paradigma do lema ${rec}.`, ...notes],
     };
   }
+  if (/^(ζάω|ἀναζάω|συζάω)$/.test(lemma.normalize('NFC'))) return verboZao(lemma.normalize('NFC'));
+  // Verbos em -μι e compostos (ἀφίημι, ἀνίστημι) vêm da tabela de temas.
+  const mi = verboEmMi(lemma, recessive);
+  if (mi) {
+    return {
+      lemma,
+      kind: 'verb-irregular',
+      stem: lemma.replace(/(μι|μαι)$/, ''),
+      tables: [...mi.tables, ...participiosDeclinados(lemma, mi.tables, recessive)],
+      notes: mi.notes,
+    };
+  }
+  const deEimi = compostoDeEimi(lemma, IRREGULARS['εἰμί'].tables, recessive);
+  if (deEimi) return { lemma, kind: 'verb-irregular', stem: 'ἐσ', tables: deEimi, notes: ['Composto de εἰμί: conjuga como εἰμί, com o preverbo na frente.'] };
   if (IRREGULARS[lemma]) {
     const irr = IRREGULARS[lemma];
     return {
@@ -1982,7 +2111,7 @@ function analyzeGreekWordImpl(
       kind: 'verb-irregular',
       // ERR-373: o tema dos verbos em -μι alterna (δο-/δω-), não é o lema inteiro.
       stem: ({ εἰμί: 'ἐσ', δίδωμι: 'δο-/δω', τίθημι: 'θε-/θη', ἵστημι: 'στα-/στη', ἵημι: 'ἑ-/ἡ', δείκνυμι: 'δεικ', ἀπόλλυμι: 'ὀλ', φημί: 'φα-/φη', εἶμι: 'ἰ-/εἰ', οἶδα: 'εἰδ-/οἰδ' } as Record<string, string>)[lemma] ?? lemma,
-      tables: irr.tables,
+      tables: lemma === 'οἶδα' ? [...irr.tables, ...participiosDeclinados(lemma, irr.tables, recessive)] : irr.tables,
       notes: [...irr.notes, `Significado base: ${irr.label}.`],
     };
   }
@@ -2001,7 +2130,8 @@ function analyzeGreekWordImpl(
       };
     }
     const cv = detectContract(lemma);
-    const { tables, notes } = regularVerbTables(lemma, base, cv, deponent);
+    const { tables: tv, notes } = regularVerbTables(lemma, base, cv, deponent);
+    const tables = [...tv, ...participiosDeclinados(lemma, tv, recessive)];
     return {
       lemma,
       kind: cv ? 'verb-contract' : deponent ? 'verb-deponent' : 'verb-regular',

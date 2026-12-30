@@ -513,6 +513,13 @@
       "mapa": "texto"
     }
   },
+  "ar/cinco-nomes": {
+    "descricao": "Os cinco nomes que declinam por vogal longa: letras -> [lema, tema do dual, tema com complemento, sentido]",
+    "origem": "engines/ara.ts:CINCO_NOMES",
+    "tipo": {
+      "mapa": "livre"
+    }
+  },
   "ar/nomes-com-plural": {
     "descricao": "Gênero e plural próprio de nomes frequentes",
     "origem": "engines/ara.ts:NOMES_COM_PLURAL",
@@ -766,6 +773,20 @@
           "texto"
         ]
       }
+    }
+  },
+  "comum/notas": {
+    "descricao": "Notas mais comuns das tabelas: português -> [inglês, espanhol, indonésio]",
+    "origem": "termosI18n.ts:NOTAS",
+    "tipo": {
+      "mapa": "livre"
+    }
+  },
+  "comum/termos": {
+    "descricao": "Glossário dos termos gramaticais: português -> [inglês, espanhol, indonésio]",
+    "origem": "termosI18n.ts:TERMOS",
+    "tipo": {
+      "mapa": "livre"
     }
   },
   "comum/traducao-en": {
@@ -6069,6 +6090,13 @@
       "conjunto": "texto"
     }
   },
+  "heb/verbos-atestados": {
+    "descricao": "Binyanim que ocorrem na Bíblia Hebraica por raiz e as formas atestadas que diferem do modelo regular (morfologia: Open Scriptures Hebrew Bible, CC BY 4.0)",
+    "origem": "engines/hebAtestados.ts:ATESTADOS",
+    "tipo": {
+      "mapa": "livre"
+    }
+  },
   "heb/verbos-pe-waw": {
     "descricao": "Paradigmas pe-waw",
     "origem": "engines/heb.ts:PE_WAW",
@@ -7517,6 +7545,15 @@
     "origem": "engines/ita.ts:IT_SG_OF_PL",
     "tipo": {
       "mapa": "texto"
+    }
+  },
+  "it/flexao-nominal": {
+    "descricao": "Classes do plural italiano que a escrita não mostra: -co/-go em -ci/-gi, -io tônico, masculinos e comuns em -a, -cia/-gia tônicos, -ie",
+    "origem": "engines/flexaoItaliana.ts:FLEXAO",
+    "tipo": {
+      "mapa": {
+        "lista": "texto"
+      }
     }
   },
   "it/plurais-irregulares": {
@@ -9053,19 +9090,30 @@
     "tipo": {
       "campos": {
         "d": {
-          "conjunto": "texto"
+          "lista": "texto"
         },
         "s": {
-          "conjunto": "texto"
-        },
-        "reu": {
-          "conjunto": "texto"
+          "lista": "texto"
         },
         "bRegularAdj": {
-          "conjunto": "texto"
+          "lista": "texto"
         },
         "bIrregVerb": {
-          "conjunto": "texto"
+          "lista": "texto"
+        },
+        "reuRegular": {
+          "lista": "texto"
+        },
+        "reuReo": {
+          "lista": "texto"
+        },
+        "homografos": {
+          "mapa": {
+            "campos": {
+              "irregular": "texto",
+              "outro": "texto"
+            }
+          }
         }
       }
     }
@@ -10959,6 +11007,13 @@
       "mapa": "texto"
     }
   },
+  "pt/verbos-er-ir-regulares": {
+    "descricao": "Verbos regulares comuns em -er e -ir, para decidir formas como vendem-se",
+    "origem": "engines/por.ts:VERBOS_ER_IR",
+    "tipo": {
+      "lista": "texto"
+    }
+  },
   "pt/verbos-irregulares": {
     "descricao": "Paradigma completo de verbos irregulares",
     "origem": "engines/por.ts:FULL",
@@ -11036,7 +11091,14 @@
     "descricao": "Adjetivos com forma curta",
     "origem": "engines/rus.ts:RU_SHORT_ADJ",
     "tipo": {
-      "conjunto": "texto"
+      "campos": {
+        "lista": {
+          "conjunto": "texto"
+        },
+        "masculinos": {
+          "mapa": "texto"
+        }
+      }
     }
   },
   "ru/aliases-lema": {
@@ -11566,7 +11628,25 @@
     "descricao": "Substantivos em -ь que são masculinos (путь, день); os demais em -сть/-ть/-чь são femininos",
     "origem": "engines/rus.ts:RU_MASC_MOLE",
     "tipo": {
-      "conjunto": "texto"
+      "campos": {
+        "lista": {
+          "conjunto": "texto"
+        },
+        "temas": {
+          "mapa": "texto"
+        },
+        "instrumentalTonico": {
+          "conjunto": "texto"
+        },
+        "animados": {
+          "conjunto": "texto"
+        },
+        "plurais": {
+          "mapa": {
+            "lista": "texto"
+          }
+        }
+      }
     }
   },
   "ru/notas-homografos": {
@@ -12461,6 +12541,192 @@
     "origem": "../utils/diacriticPolicy.ts:ZH_TRAD_TO_SIMP",
     "tipo": {
       "mapa": "texto"
+    }
+  },
+  "de/substantivos": {
+    "descricao": "Gênero (artigo) e plural dos substantivos; — quando só se usa no singular",
+    "origem": "engines/deu.ts:DE_NOUNS",
+    "tipo": {
+      "mapa": {
+        "tupla": [
+          "texto",
+          "texto"
+        ]
+      }
+    }
+  },
+  "de/substantivos-adjetivais": {
+    "descricao": "Adjetivos usados como substantivo (der Weise, das Gute)",
+    "origem": "engines/deu.ts:DE_NOUN_ADJ",
+    "tipo": {
+      "campos": {
+        "masculinosOuFemininos": {
+          "conjunto": "texto"
+        },
+        "neutros": {
+          "conjunto": "texto"
+        }
+      }
+    }
+  },
+  "la/genitivos-terceira": {
+    "descricao": "3ª declinação e adjetivos: genitivo, gênero neutro, tema em -i, -er que cai e adjetivos com graus",
+    "origem": "engines/latNome.ts:GEN",
+    "tipo": {
+      "campos": {
+        "genitivos": {
+          "mapa": "texto"
+        },
+        "neutros": {
+          "conjunto": "texto"
+        },
+        "temaEmI": {
+          "conjunto": "texto"
+        },
+        "semTemaEmI": {
+          "conjunto": "texto"
+        },
+        "adjetivos": {
+          "mapa": "texto"
+        },
+        "adjetivosConsonantais": {
+          "conjunto": "texto"
+        },
+        "adjetivosEmEr": {
+          "mapa": "texto"
+        },
+        "erQueCai": {
+          "conjunto": "texto"
+        },
+        "comGraus": {
+          "conjunto": "texto"
+        }
+      }
+    }
+  },
+  "grc/verbos-temas": {
+    "descricao": "Partes principais: futuro, aoristo e tema sem aumento, perfeito, aoristo passivo e tema",
+    "origem": "engines/grcVerbo.ts:TEMAS",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "impf?": "texto",
+          "fut?": "texto",
+          "aor?": "texto",
+          "aorTema?": "texto",
+          "perf?": "texto",
+          "perfMp?": "texto",
+          "aorPass?": "texto",
+          "passTema?": "texto"
+        }
+      }
+    }
+  },
+  "grc/verbos-em-mi": {
+    "descricao": "Verbos em -μι e atemáticos: formas dos temas do presente e do aoristo",
+    "origem": "engines/grcVerbo.ts:EM_MI",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "glosa?": "texto",
+          "presInd?": {
+            "lista": "texto"
+          },
+          "presMp?": {
+            "lista": "texto"
+          },
+          "impf?": {
+            "lista": "texto"
+          },
+          "impfMp?": {
+            "lista": "texto"
+          },
+          "presSubj?": {
+            "lista": "texto"
+          },
+          "presImp?": {
+            "lista": "texto"
+          },
+          "presInf?": {
+            "lista": "texto"
+          },
+          "presPart?": {
+            "lista": "texto"
+          },
+          "fut?": "texto",
+          "aorAct?": {
+            "lista": "texto"
+          },
+          "aorMed?": {
+            "lista": "texto"
+          },
+          "aorSubj?": {
+            "lista": "texto"
+          },
+          "aorImp?": {
+            "lista": "texto"
+          },
+          "aorInf?": {
+            "lista": "texto"
+          },
+          "aorPart?": {
+            "lista": "texto"
+          },
+          "perf?": "texto",
+          "perfMp?": "texto",
+          "aorPass?": "texto",
+          "passTema?": "texto",
+          "aor1?": "texto",
+          "aor1Tema?": "texto",
+          "perfPart?": {
+            "lista": "texto"
+          },
+          "perfInf?": {
+            "lista": "texto"
+          },
+          "nota?": "texto",
+          "perfMpForms?": {
+            "lista": "texto"
+          },
+          "futMed?": "texto",
+          "aorMedTema?": "texto",
+          "presImpMp?": {
+            "lista": "texto"
+          },
+          "presSubjMp?": {
+            "lista": "texto"
+          }
+        }
+      }
+    }
+  },
+  "grc/adjetivos-irregulares": {
+    "descricao": "Adjetivos gregos irregulares e contratos (μέγας, πολύς, χρυσοῦς)",
+    "origem": "engines/grcAdjetivo.ts:IRREGULARES",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "glosa": "texto",
+          "fem": "texto",
+          "neu": "texto",
+          "rows": {
+            "lista": {
+              "lista": "texto"
+            }
+          },
+          "comp?": "texto",
+          "sup?": "texto"
+        }
+      }
+    }
+  },
+  "id/afixos-atestados": {
+    "descricao": "Formas com afixo que aparecem na Bíblia indonésia, por raiz (gerado por scripts/gerar-afixos-atestados-id.ts)",
+    "origem": "engines/ind.ts:ATESTADOS",
+    "tipo": {
+      "mapa": {
+        "lista": "texto"
+      }
     }
   }
 }

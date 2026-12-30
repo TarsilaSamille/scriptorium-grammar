@@ -5,6 +5,7 @@
 // tener, hacer, decir...). Substantivo: gênero + plural. Adjetivo: grau.
 // Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
+import { adjetivoEs, pluralEs } from './adjetivoRomanico';
 import { semProto } from '../semProto';
 import ES_PRIMEIRA_PESSOA_GO_JSON from '../../../tabelas/es/primeira-pessoa-go.json';
 import INVARIANT_DEMONSTRATIVES_JSON from '../../../tabelas/es/demonstrativos.json';
@@ -413,7 +414,7 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gend
     if (/(a|ad|ud|umbre|ie|sis|itis|triz|esa|isa|ina)$/.test(low)) gender = 'feminino (provável)';
     if (low.endsWith('ista')) gender = 'comum de dois gêneros';
   }
-  let plural = word + 's';
+  let plural = word === low ? pluralEs(low) : word.slice(0, 1) + pluralEs(low).slice(1);
   if (!esNounPlReverse) {
     esNounPlReverse = new Map();
     for (const k of Object.keys(ES_NOUN_PL)) {
@@ -423,13 +424,6 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gend
   }
   const irregPl = esNounPlReverse.get(low);
   if (irregPl) plural = irregPl;
-  else if (/[aeiouáéíóú]s$/.test(low)) plural = word;
-  else if (/[áéíóú][ns]$/.test(low)) {
-    const deacc: Record<string, string> = { á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u' };
-    plural = `${word.slice(0, -2)}${deacc[word.slice(-2, -1).toLowerCase()] ?? word.slice(-2, -1)}${word.slice(-1)}es`;
-  }
-  else if (/[z]$/.test(low)) plural = word.slice(0, -1) + 'ces';
-  else if (/[^aeiouáéíóú]$/.test(low)) plural = word + 'es';
   return {
     tables: [
       nounNumberTable({
@@ -461,29 +455,7 @@ function adjectiveTables(word: string): MorphTable[] {
       }),
     ];
   }
-  let masc = word,
-    fem = word,
-    mpl = word,
-    fpl = word;
-  if (low.endsWith('o')) {
-    fem = word.slice(0, -1) + 'a';
-    mpl = word.slice(0, -1) + 'os';
-    fpl = word.slice(0, -1) + 'as';
-  } else if (low.endsWith('a')) {
-    masc = word.slice(0, -1) + 'o';
-    mpl = masc + 's';
-    fpl = word + 's';
-  } else if (
-    (low.endsWith('or') || low.endsWith('és') || low.endsWith('ín') || low.endsWith('ón')) &&
-    !/(ción|sión|xón)$/.test(low)
-  ) {
-    fem = word + 'a';
-    mpl = word + 'es';
-    fpl = fem + 's';
-  } else {
-    mpl = word + 's';
-    fpl = word + 's';
-  }
+  const { masc, fem, mpl, fpl } = adjetivoEs(low);
   return [
     adjectiveGenderTable({
       word,
@@ -491,7 +463,7 @@ function adjectiveTables(word: string): MorphTable[] {
       fem,
       mpl,
       fpl,
-      note: 'Grau: más/menos + adjetivo; superlativo el/la más…; -ísimo (buenísimo).',
+      note: `Grau: más/menos + adjetivo; superlativo el/la más…; -ísimo (buenísimo).${/ \/ /.test(masc) ? ' A forma curta vem antes do nome (gran señor, buen hombre).' : ''}`,
       section: SEC_ADJ,
     }),
   ];

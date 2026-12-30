@@ -8,6 +8,7 @@
 import { semProto } from '../semProto';
 import LA_PUNCTUAL_JSON from '../../../tabelas/la/palavras-fixas.json';
 import SURFACE_VERB_JSON from '../../../tabelas/la/formas-verbais.json';
+import { adjetivoEspecial, chaveLa, grausRegulares, nominativoDaObliqua, nominativoDaSegunda, temaEmEr, temGenitivoConhecido, terceira } from './latNome';
 import ADJ_IS_JSON from '../../../tabelas/la/adjetivos-em-is.json';
 import FINITE_JSON from '../../../tabelas/la/formas-finitas.json';
 import LA_1SG_JSON from '../../../tabelas/la/verbos-primeira-pessoa.json';
@@ -559,6 +560,124 @@ const LA_I_STEM = new Set<string>(LA_I_STEM_JSON);
 const LA_4TH_DECL = semProto(LA_4TH_DECL_JSON) as unknown as Record<string, { fem?: boolean; ubus?: boolean }>;
 const LA_PL_TANTUM_1 = new Set<string>(LA_PL_TANTUM_1_JSON);
 
+/** Declinação da 3ª a partir do tema conhecido, com os irregulares vis, bos, nemo e vas. */
+function tabelasDaTerceira(word: string, t: NonNullable<ReturnType<typeof terceira>>): MorphTable[] {
+  const CASOS = ['nominativo', 'genitivo', 'dativo', 'acusativo', 'ablativo', 'vocativo'];
+  const s = t.tema;
+  const low = chaveLa(word);
+  const mk = (cap: string, sg: string[], pl: string[], note: string): MorphTable =>
+    table(cap, ['caso', 'singular', 'plural'], CASOS.map((c, i) => [c, sg[i], pl[i]]), note, SEC_NOUN);
+  const cap = `3ª declinação — ${word} (tema ${s}-)`;
+  if (low === 'vis')
+    return [mk(`3ª declinação — ${word} (irregular)`, [word, '—', '—', 'vim', 'vi', word], ['vires', 'virium', 'viribus', 'vires', 'viribus', 'vires'], 'No singular só tem vis, vim e vi (força, violência); o plural vires, virium (forças) usa outro tema.')];
+  if (low === 'bos')
+    return [mk(`3ª declinação — ${word} (tema bov-)`, [word, 'bovis', 'bovi', 'bovem', 'bove', word], ['boves', 'boum', 'bobus / bubus', 'boves', 'bobus / bubus', 'boves'], 'Irregular no plural: boum e bobus.')];
+  if (low === 'nemo')
+    return [table(`Pronome indefinido — ${word}`, ['caso', 'singular'], [['nominativo', word], ['genitivo', 'neminis / nullius'], ['dativo', 'nemini'], ['acusativo', 'neminem'], ['ablativo', 'nemine / nullo']], 'Nemo (ne + homo) = ninguém. Só singular; genitivo e ablativo costumam vir de nullus.', SEC_NOUN)];
+  if (low === 'vas')
+    return [mk(cap, [word, 'vasis', 'vasi', word, 'vase', word], ['vasa', 'vasorum', 'vasis', 'vasa', 'vasis', 'vasa'], 'Neutro: singular da 3ª declinação, plural da 2ª (vasa, vasorum).')];
+  const gpl = `${s}${t.temaI ? 'ium' : 'um'}`;
+  if (t.neutro) {
+    const emI = t.temaI && /(e|al|ar)$/.test(low);
+    const a = `${s}${emI ? 'ia' : 'a'}`;
+    // Neutros gregos em -ma: dativo e ablativo plural também em -is (diadematis).
+    const dat = /mat$/.test(chaveLa(s)) ? `${s}ibus / ${s}is` : `${s}ibus`;
+    const princ = mk(cap, [word, `${s}is`, `${s}i`, word, `${s}${emI ? 'i' : 'e'}`, word], [a, gpl, dat, a, dat, a], emI ? 'Neutro com tema em -i: ablativo em -i, plural em -ia, genitivo plural em -ium.' : 'Neutro: nominativo, acusativo e vocativo iguais; plural em -a.');
+    if (low !== 'os') return [princ];
+    return [
+      { ...princ, caption: '3ª declinação — os, oris (boca, rosto)', rows: princ.rows.map((r) => (r[0] === 'genitivo' ? [r[0], r[1], '—'] : r)) },
+      mk('3ª declinação — os, ossis (osso)', ['os', 'ossis', 'ossi', 'os', 'osse', 'os'], ['ossa', 'ossium', 'ossibus', 'ossa', 'ossibus', 'ossa'], 'Outra palavra com o mesmo nominativo: os, ossis = osso.'),
+    ];
+  }
+  const im = /^(turris|sitis|tussis|securis|febris|puppis|basis|tigris|genesis|haeresis|thesis|crisis|poesis)$/.test(low);
+  return [
+    mk(
+      cap,
+      [word, `${s}is`, `${s}i`, im ? `${s}im / ${s}em` : `${s}em`, im || low === 'ignis' || low === 'civis' || low === 'navis' ? `${s}e / ${s}i` : `${s}e`, word],
+      [`${s}es`, gpl, `${s}ibus`, `${s}es`, `${s}ibus`, `${s}es`],
+      `Genitivo ${s}is${t.temaI ? '; genitivo plural em -ium (tema em -i)' : ''}.`,
+    ),
+  ];
+}
+
+/** Comparativo em -ior: declina pela 3ª, sem tema em -i (fortiorem, fortiora, fortiorum). */
+function comparativoTable(comp: string, neutro?: string): MorphTable {
+  const n = neutro ?? `${comp.slice(0, -2)}us`;
+  return table(
+    `Comparativo — ${comp}, ${n}`,
+    ['caso', 'm./f. sg', 'neutro sg', 'm./f. pl', 'neutro pl'],
+    [
+      ['nominativo', comp, n, `${comp}es`, `${comp}a`],
+      ['genitivo', `${comp}is`, `${comp}is`, `${comp}um`, `${comp}um`],
+      ['dativo', `${comp}i`, `${comp}i`, `${comp}ibus`, `${comp}ibus`],
+      ['acusativo', `${comp}em`, n, `${comp}es`, `${comp}a`],
+      ['ablativo', `${comp}e / ${comp}i`, `${comp}e / ${comp}i`, `${comp}ibus`, `${comp}ibus`],
+    ],
+    'Comparativo: declina pela 3ª declinação, com genitivo plural em -um.',
+    SEC_ADJ,
+  );
+}
+
+function superlativoTable(sup: string): MorphTable {
+  const s = sup.slice(0, -2);
+  return table(
+    `Superlativo — ${sup}, -a, -um`,
+    ['caso', 'masc sg', 'fem sg', 'neutro sg', 'masc pl', 'fem pl', 'neutro pl'],
+    [
+      ['nominativo', `${s}us`, `${s}a`, `${s}um`, `${s}i`, `${s}ae`, `${s}a`],
+      ['genitivo', `${s}i`, `${s}ae`, `${s}i`, `${s}orum`, `${s}arum`, `${s}orum`],
+      ['dativo', `${s}o`, `${s}ae`, `${s}o`, `${s}is`, `${s}is`, `${s}is`],
+      ['acusativo', `${s}um`, `${s}am`, `${s}um`, `${s}os`, `${s}as`, `${s}a`],
+      ['ablativo', `${s}o`, `${s}ā`, `${s}o`, `${s}is`, `${s}is`, `${s}is`],
+    ],
+    'Superlativo: declina como bonus, -a, -um.',
+    SEC_ADJ,
+  );
+}
+
+/** Nome ou adjetivo cuja classe já veio do texto: usa os fatos da tabela, sem passar pelas heurísticas. */
+function nominalComClasse(raw: string, posHint: string): LatinAnalysis | null {
+  const w = raw.trim();
+  const low = w.toLowerCase();
+  const plano = low.replace(/æ/g, 'ae').replace(/œ/g, 'oe');
+  if (!/^[\p{L}]+$/u.test(w) || detectProperNoun(low)) return null;
+  if (posHint === 'adjective') {
+    const comparativo = /[^s]ior$/.test(plano) && !LA_GRAU_PARA_POSITIVO[plano.replace(/j/g, 'i')];
+    const esp = adjetivoEspecial(low);
+    const emIs = /is$/.test(plano) && ((ADJ_IS_JSON as string[]).includes(plano) || /(?:al|ar|il|el|ns|str)is$/.test(plano));
+    if (!comparativo && !esp && !emIs) return null;
+    return {
+      lemma: low,
+      kind: 'adjective',
+      stem: esp?.tema ?? low.slice(0, -2),
+      tables: comparativo ? [comparativoTable(low)] : adjectiveTables(low),
+      notes: [comparativo ? 'Comparativo usado como adjetivo (prior, posterior, superior).' : esp ? '' : 'Adjetivo de 2ª classe (fortis, -e): um tema para os três gêneros.'].filter(Boolean),
+      gloss: LA_GLOSS[plano],
+    };
+  }
+  if (posHint !== 'noun' || Object.hasOwn(LA_4TH_DECL, plano) || LA_QUINTA.has(plano) || LA_PL_TANTUM_1.has(plano)) return null;
+  const conhecido = temGenitivoConhecido(low);
+  if (!conhecido) {
+    const nom = nominativoDaObliqua(low) ?? nominativoDaSegunda(plano, ehSegundaConhecida) ?? LA_3RD_FORM_OF()[plano];
+    if (nom && nom !== low) {
+      const base = nominalComClasse(nom, 'noun') ?? analyzeLatinWord(nom, undefined, 'noun');
+      if (base) return { ...base, notes: [`Forma flexionada de ${nom}.`, ...base.notes] };
+    }
+    // Forma em -tate, -ionem etc. não é nominativo: segue para as regras gerais.
+    if (/(tis|nis|ris|cis|dis|gis)$/.test(plano) && !/^(?:[a-z]{2,4}|vestis|testis|hostis|postis|pestis|funis|finis|penis|crinis|amnis|ignis|omnis|auris|naris|turris|fascis|piscis|unguis|anguis|messis)$/.test(plano)) return null;
+  }
+  const t = terceira(low);
+  if (!t) return null;
+  return {
+    lemma: low,
+    kind: 'noun',
+    stem: t.tema,
+    tables: tabelasDaTerceira(low, t),
+    notes: [LA_3RD_DECL[plano] ? `3ª declinação (tema ${t.tema}-): ${LA_3RD_DECL[plano].gloss}.` : `3ª declinação: ${low}, ${t.tema}is.`],
+    gloss: LA_GLOSS[plano] ?? LA_3RD_DECL[plano]?.gloss,
+  };
+}
+
 function nounDeclension(
   word: string,
   genOverride?: string,
@@ -586,6 +705,18 @@ function nounDeclension(
           'Plurale tantum: só existe no plural (tenebrae, tenebrarum = as trevas).',
         ),
       ],
+      notes: [],
+    };
+  }
+  const quartaOuQuinta = Object.hasOwn(LA_4TH_DECL, low) || LA_QUINTA.has(low);
+  const t3 = !genOverride && !quartaOuQuinta ? terceira(word) : null;
+  if (t3) return { label: `3ª decl. (${t3.neutro ? 'n.' : 'm./f.'})`, notes: [], tables: tabelasDaTerceira(word, t3) };
+  // Caelum é neutro no singular e masculino no plural (caeli, caelorum).
+  if (/^c(?:ae|æ|oe|œ)lum$/.test(low)) {
+    const s = word.slice(0, -2);
+    return {
+      label: '2ª decl. (n., plural m.)',
+      tables: [nc('2ª declinação · neutro, plural masculino', [word, `${s}i`, `${s}o`, word, `${s}o`, word], [`${s}i`, `${s}orum`, `${s}is`, `${s}os`, `${s}is`, `${s}i`], 'Neutro no singular (caelum) e masculino no plural (caeli, caelorum, caelos).')],
       notes: [],
     };
   }
@@ -695,28 +826,15 @@ function nounDeclension(
     };
   }
   if (/(er|ir)$/.test(low) && !gen) {
+    const s = temaEmEr(word);
     return {
       label: '2ª decl. (m.)',
       tables: [
         nc(
-          '2ª declinação · -er (puer/agro)',
-          [
-            word,
-            `${word}i`.replace(/(er|ir)i$/, '$1i'),
-            `${word}o`.replace(/(er|ir)o$/, '$1o'),
-            `${word}m`.replace(/(er|ir)m$/, '$1m'),
-            `${word}o`.replace(/(er|ir)o$/, '$1o'),
-            word,
-          ],
-          [
-            `${word}i`.replace(/(er|ir)i$/, '$1i'),
-            `${word}orum`.replace(/(er|ir)orum$/, '$1orum'),
-            `${word}is`.replace(/(er|ir)is$/, '$1is'),
-            `${word}os`.replace(/(er|ir)os$/, '$1os'),
-            `${word}is`.replace(/(er|ir)is$/, '$1is'),
-            `${word}i`.replace(/(er|ir)i$/, '$1i'),
-          ],
-          'Ager perde o -e- (agri, agro); puer mantém (pueri). Informe o genitivo para a forma exata.',
+          `2ª declinação · -er (tema ${s}-)`,
+          [word, `${s}i`, `${s}o`, `${s}um`, `${s}o`, word],
+          [`${s}i`, `${s}orum`, `${s}is`, `${s}os`, `${s}is`, `${s}i`],
+          s === word ? 'O -e- fica em todos os casos (puer, pueri).' : `O -e- do nominativo cai nos outros casos: ${word}, ${s}i.`,
         ),
       ],
       notes: [],
@@ -867,6 +985,65 @@ function grausIrregularesTable(pos: string): MorphTable | null {
 
 function adjectiveTables(word: string): MorphTable[] {
   const low = word.toLowerCase();
+  const esp = adjetivoEspecial(word);
+  const irreg = LA_GRAUS_TABELA[low];
+  const g = grausRegulares(word, esp?.tema ?? word.slice(0, -2));
+  // Comparativo e superlativo declinados: são formas que o texto usa (fortiorem, maximis).
+  const graus = irreg
+    ? [...(low === 'multus' ? [] : [comparativoTable(irreg[0], irreg[1])]), superlativoTable(irreg[2])]
+    : g
+      ? [comparativoTable(g.comp), superlativoTable(g.sup)]
+      : [];
+  return [...(esp ? tabelaEspecial(word, esp) : adjetivoBase(word)), ...graus];
+}
+
+/** Adjetivos em -er (miser, pulcher, acer) e de uma terminação (felix, vetus). */
+function tabelaEspecial(word: string, a: NonNullable<ReturnType<typeof adjetivoEspecial>>): MorphTable[] {
+  const s = a.tema;
+  if (a.tipo === 'er12')
+    return [
+      table(
+        `Adjetivo 1ª classe — ${word}, ${s}a, ${s}um`,
+        ['caso', 'masc sg', 'fem sg', 'neutro sg', 'masc pl', 'fem pl', 'neutro pl'],
+        [
+          ['nominativo', word, `${s}a`, `${s}um`, `${s}i`, `${s}ae`, `${s}a`],
+          ['genitivo', `${s}i`, `${s}ae`, `${s}i`, `${s}orum`, `${s}arum`, `${s}orum`],
+          ['dativo', `${s}o`, `${s}ae`, `${s}o`, `${s}is`, `${s}is`, `${s}is`],
+          ['acusativo', `${s}um`, `${s}am`, `${s}um`, `${s}os`, `${s}as`, `${s}a`],
+          ['ablativo', `${s}o`, `${s}ā`, `${s}o`, `${s}is`, `${s}is`, `${s}is`],
+          ['vocativo', word, `${s}a`, `${s}um`, `${s}i`, `${s}ae`, `${s}a`],
+        ],
+        s === word ? 'O -e- fica em todas as formas (miser, misera).' : `O -e- só aparece no nominativo masculino: ${word}, ${s}a.`,
+        SEC_ADJ,
+      ),
+    ];
+  const tres = a.tipo === 'er3';
+  const cons = a.tipo === 'uma' && a.consonantal;
+  return [
+    table(
+      tres ? `Adjetivo 2ª classe — ${word}, ${s}is, ${s}e` : `Adjetivo 2ª classe — ${word}, gen. ${s}is`,
+      tres ? ['caso', 'masc sg', 'fem sg', 'neutro sg', 'm./f. pl', 'neutro pl'] : ['caso', 'm./f. sg', 'neutro sg', 'm./f. pl', 'neutro pl'],
+      (
+        [
+          ['nominativo', word, `${s}is`, tres ? `${s}e` : word, `${s}es`, `${s}${cons ? 'a' : 'ia'}`],
+          ['genitivo', `${s}is`, `${s}is`, `${s}is`, `${s}${cons ? 'um' : 'ium'}`, `${s}${cons ? 'um' : 'ium'}`],
+          ['dativo', `${s}i`, `${s}i`, `${s}i`, `${s}ibus`, `${s}ibus`],
+          ['acusativo', `${s}em`, `${s}em`, tres ? `${s}e` : word, `${s}es`, `${s}${cons ? 'a' : 'ia'}`],
+          ['ablativo', cons ? `${s}e` : `${s}i${tres ? '' : ` / ${s}e`}`, cons ? `${s}e` : `${s}i`, cons ? `${s}e` : `${s}i${tres ? '' : ` / ${s}e`}`, `${s}ibus`, `${s}ibus`],
+        ] as string[][]
+      ).map((row) => (tres ? row : row.filter((_, i) => i !== 2))),
+      tres
+        ? `Três terminações no nominativo: masculino ${word}, feminino ${s}is, neutro ${s}e.`
+        : cons
+          ? `Uma terminação para os três gêneros; tema em consoante (gen. pl. ${s}um).`
+          : 'Uma terminação no nominativo para os três gêneros.',
+      SEC_ADJ,
+    ),
+  ];
+}
+
+function adjetivoBase(word: string): MorphTable[] {
+  const low = word.toLowerCase();
   if (low.endsWith('us')) {
     const s = word.slice(0, -2);
     const graus = grausIrregularesTable(low);
@@ -884,8 +1061,7 @@ function adjectiveTables(word: string): MorphTable[] {
           // ERR-429: o vocativo masc. sg. de -us é -e (bone).
           ['vocativo', `${s}e`, `${s}a`, `${s}um`, `${s}i`, `${s}ae`, `${s}a`],
         ],
-        LA_GRAUS_IRREGULARES[low] ??
-          `Comparativo em -ior (${s}ior); superlativo em -issimus (${s}issimus).`,
+        LA_GRAUS_IRREGULARES[low] ?? 'Adjetivo de três terminações: masculino -us, feminino -a, neutro -um.',
         SEC_ADJ,
       ),
     ];
@@ -903,7 +1079,7 @@ function adjectiveTables(word: string): MorphTable[] {
         ['acusativo', `${t}em`, `${t}e`, `${t}es`, `${t}ia`],
         ['ablativo', `${t}i`, `${t}i`, `${t}ibus`, `${t}ibus`],
       ],
-      'Uma terminação (prudens, -ntis) e comparativos seguem este modelo.',
+      'Masculino e feminino iguais; neutro em -e. Ablativo em -i.',
       SEC_ADJ,
     ),
   ];
@@ -921,9 +1097,23 @@ const LA_VULG_INVARIANT: Record<string, { kind: LatinKind; gloss: string }> = se
 
 const LA_PURE_US_NOUNS = new Set<string>(LA_PURE_US_NOUNS_JSON);
 
+const ehSegundaConhecida = (w: string) => Boolean(LA_GLOSS[w]) || LA_PURE_US_NOUNS_JSON.includes(w);
+
 export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: string): LatinAnalysis {
   // ERR-428: mácron e breve (terrā, bonā) não mudam a palavra: tira na entrada.
   raw = (raw || '').normalize('NFD').replace(/[\u0304\u0306]/g, '').normalize('NFC');
+  if (!genOverride && (posHint === 'noun' || posHint === 'adjective')) {
+    const n = nominalComClasse(raw, posHint);
+    if (n) return n;
+  }
+  // populo, regno: dativo/ablativo da 2ª, não substantivo novo em -o.
+  if (!genOverride && posHint !== 'verb') {
+    const nom = nominativoDaSegunda(chaveLa(raw), ehSegundaConhecida);
+    if (nom) {
+      const base = analyzeLatinWord(nom, undefined, 'noun');
+      if (base.tables.length) return { ...base, notes: [`Forma flexionada de ${nom}.`, ...base.notes] };
+    }
+  }
   const _laLow = (raw || '').trim().replace(/Æ/g, 'Ae').replace(/Œ/g, 'Oe').replace(/æ/g, 'ae').replace(/œ/g, 'oe').toLowerCase();
 
   // LA-SYS-01/02/03/05/07/08 — casos pontuais de regressão (auditoria de gramática).
@@ -1299,41 +1489,16 @@ export function analyzeLatinWord(raw: string, genOverride?: string, posHint?: st
       notes: ['Verbo irregular: fero, ferre, tuli, latum (“levar, trazer, suportar”).'],
     };
   }
+  if (!genOverride && _laLow === 'nemo') return nominalComClasse('nemo', 'noun')!;
   if (!genOverride && LA_3RD_DECL[_laLow]) {
     const info = LA_3RD_DECL[_laLow];
-    const s = info.stem;
-    const gpl = LA_I_STEM.has(_laLow) ? `${s}ium` : `${s}um`;
-    const rows = info.neuter
-      ? [
-          ['nominativo', _laLow, `${s}a`],
-          ['genitivo', `${s}is`, gpl],
-          ['dativo', `${s}i`, `${s}ibus`],
-          ['acusativo', _laLow, `${s}a`],
-          ['ablativo', `${s}e`, `${s}ibus`],
-          ['vocativo', _laLow, `${s}a`],
-        ]
-      : [
-          ['nominativo', _laLow, `${s}es`],
-          ['genitivo', `${s}is`, gpl],
-          ['dativo', `${s}i`, `${s}ibus`],
-          ['acusativo', `${s}em`, `${s}es`],
-          ['ablativo', `${s}e`, `${s}ibus`],
-          ['vocativo', _laLow, `${s}es`],
-        ];
+    const t = terceira(_laLow) ?? { tema: info.stem, neutro: !!info.neuter, temaI: LA_I_STEM.has(_laLow) };
     return {
       lemma: _laLow,
       kind: 'noun',
-      stem: s,
-      tables: [
-        table(
-          `3ª declinação — ${_laLow} (tema ${s}-)`,
-          ['caso', 'singular', 'plural'],
-          rows,
-          `Substantivo da 3ª declinação (${info.neuter ? 'neutro' : /(tas|tudo|tio|sio|xio)$/.test(_laLow) ? 'fem.' : 'masc./fem.'}): genitivo ${s}is.`,
-          SEC_NOUN,
-        ),
-      ],
-      notes: [`3ª declinação (tema ${s}-): ${info.gloss}.`],
+      stem: t.tema,
+      tables: tabelasDaTerceira(_laLow, t),
+      notes: [`3ª declinação (tema ${t.tema}-): ${info.gloss}.`],
     };
   }
   // Ligaduras tipográficas da Vulgata: pascuæ = pascuae.

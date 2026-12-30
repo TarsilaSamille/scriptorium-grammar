@@ -5,6 +5,7 @@
 // dire, pouvoir...). Substantivo: gênero + plural. Adjetivo: flexão + grau.
 // Mesma interface MorphTable[] dos demais motores.
 // Fonte ao vivo: Wiktionary (sem chave).
+import { adjetivoFr } from './adjetivoRomanico';
 import { semProto } from '../semProto';
 import FR_PUNCTUAL_JSON from '../../../tabelas/fr/palavras-fixas.json';
 import FR_CONTRACTIONS_JSON from '../../../tabelas/fr/contracoes.json';
@@ -354,27 +355,7 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[] } {
 
 function adjectiveTables(word: string): MorphTable[] {
   const low = word.toLowerCase();
-  let masc = word,
-    fem = word;
-  if (low.endsWith('e')) {
-    masc = word;
-    fem = word;
-  } else if (low.endsWith('er')) {
-    fem = word.slice(0, -2) + 'ère';
-  } else if (low.endsWith('teur')) {
-    fem = word.slice(0, -4) + 'trice';
-  } else if (low.endsWith('x')) {
-    fem = word.slice(0, -1) + 'se';
-  } else if (low.endsWith('f')) {
-    fem = word.slice(0, -1) + 've';
-  } else if (low.endsWith('el') || low.endsWith('eil')) {
-    fem = word + 'le';
-  } else {
-    fem = word + 'e';
-  }
-  // ERR-137: -s/-x são invariáveis no masculino plural (heureux, gris).
-  const mpl = /[sx]$/.test(masc.toLowerCase()) ? masc : /al$/.test(masc.toLowerCase()) ? masc.slice(0, -2) + 'aux' : masc + 's',
-    fpl = fem + 's';
+  const { masc, fem, mpl, fpl } = adjetivoFr(low);
   return [
     adjectiveGenderTable({
       word,
@@ -510,6 +491,12 @@ export function analyzeFrenchWord(input: string, posHint?: string | null): Frenc
   }
   const punt = FR_PUNCTUAL[word];
   if (punt) {
+    // O verbete fixa o lema e a classe; o paradigma sai do motor, não de uma linha "forma → lema".
+    const base = punt.lemma !== word && !FR_PUNCTUAL[punt.lemma] ? analyzeFrenchWord(punt.lemma, posHint) : null;
+    if (base?.tables.length) return { ...base, kind: punt.kind, gloss: punt.gloss ?? base.gloss, notes: [`Forma flexionada de ${punt.lemma}.`, ...base.notes] };
+    if (punt.kind === 'adjective' && /^premi|^derni/.test(punt.lemma)) {
+      return { lemma: punt.lemma, kind: 'adjective', stem: punt.lemma, tables: adjectiveTables(punt.lemma), notes: [], gloss: punt.gloss, conj: '—' };
+    }
     return {
       lemma: punt.lemma,
       kind: punt.kind,
@@ -601,7 +588,7 @@ export function analyzeFrenchWord(input: string, posHint?: string | null): Frenc
           word === 'alliez' && lemma === 'aller'
             ? ['Nota: não confundir com o homógrafo «allier» (unir, aliar), verbo regular distinto de «aller» (ir).']
             : [];
-        const gloss = word === 'alliez' && lemma === 'aller' ? 'íeis; vão (subj. de aller)' : base!.gloss;
+        const gloss = word === 'alliez' && lemma === 'aller' ? 'íeis; vades (subj. de aller)' : base!.gloss;
         return { ...base!, gloss, notes: [`Forma flexionada de ${lemma}.`, ...extraNotes, ...base!.notes] };
       }
     }

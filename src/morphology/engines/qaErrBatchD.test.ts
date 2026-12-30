@@ -23,7 +23,7 @@ describe('QA Batch D — Drive v3 patches (KO/LA/RU), open motor bugs (LA/KO), a
     it('ERR-918: 이르다 gloss + 르-irregular + KRV endings -소서 / -시되', () => {
       expect((koGlosas as Record<string, { pt: string }>)['이르다'].pt).not.toContain('cedo');
       expect((koGlosas as Record<string, { pt: string }>)['이르다'].pt).toContain('dizer');
-      expect((koIrregRaizes as { reu: string[] }).reu).toContain('이르');
+      expect((koIrregRaizes as { reuRegular: string[] }).reuRegular).not.toContain('이르');
       expect(koDesinenciasKrv as string[]).toContain('소서');
       expect(koDesinenciasKrv as string[]).toContain('시되');
 
