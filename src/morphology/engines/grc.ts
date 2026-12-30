@@ -467,6 +467,9 @@ function regularVerbTables(
     } else if (isInf && rowLabel === 'perfeito' && col >= 2) {
       out = penultCirc(out, false);
     }
+    if (/(?:^|[\u0370-\u03ff])σῴζω$/.test(lemma)) {
+      out = out.replace(/(?<!σε)σῴσθ/g, 'σώθ').replace(/(?<!σε)σῳσθ/g, 'σωθ');
+    }
     return out;
   };
   const tables = raw.tables.map((t) => ({

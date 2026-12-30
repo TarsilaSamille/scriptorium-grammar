@@ -5,5 +5,8 @@
     "kind": "verb-irregular",
     "gloss": "feitos; fatos",
     "notesAdd": ["Particípio plural de hacer; também usado como substantivo (\"fatos/atos\")."]
-  }
+  },
+  "mejor": { "lemma": "bueno", "kind": "adjective", "kindId": "adjective", "gloss": "melhor" },
+  "dicha": { "lemma": "decir", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "dita" },
+  "venida": { "lemma": "venir", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "vinda" }
 }

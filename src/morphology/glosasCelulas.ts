@@ -44,6 +44,11 @@ function lookupInMap(mapa: Record<string, GlosaCelula> | undefined, f: string, c
   if (!mapa) return null;
   if (col && mapa[`${f}|${col}`]) return mapa[`${f}|${col}`];
   if (mapa[f]) return mapa[f];
+  if (f.includes('ё')) {
+    const fNoYo = f.replace(/ё/g, 'е');
+    if (col && mapa[`${fNoYo}|${col}`]) return mapa[`${fNoYo}|${col}`];
+    if (mapa[fNoYo]) return mapa[fNoYo];
+  }
   return null;
 }
 

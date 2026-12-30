@@ -1175,7 +1175,13 @@ const germanIdx = lazyLemmaIndex(
 export const germanLemmaIndex = germanIdx;
 
 export function germanLemmaOfForm(form: string): string[] {
-  const low = form.toLowerCase();
+  const trimmed = form.trim();
+  const low = trimmed.toLowerCase();
+  if (/^[A-ZÄÖÜ]/.test(trimmed)) {
+    if (DE_SG_OF_PL[low]) return [DE_SG_OF_PL[low]];
+    if (DE_SURFACE_LEMMA[low] && /^[A-ZÄÖÜ]/.test(DE_SURFACE_LEMMA[low])) return [DE_SURFACE_LEMMA[low]];
+    return [];
+  }
   if (DE_SURFACE_LEMMA[low]) return [DE_SURFACE_LEMMA[low]];
   if (DE_SG_OF_PL[low]) return [DE_SG_OF_PL[low]];
   const surfaces = [low];

@@ -922,6 +922,20 @@ export function analyzeEnglishWord(input: string, opts?: MorphAnalyzeOptions): E
         gloss: phr,
       };
     }
+    if (word === 'going to') {
+      const [past, part] = IRREG.go;
+      return {
+        lemma: 'go',
+        kind: 'verb-irregular',
+        stem: 'go',
+        conj: '—',
+        tables: verbTables('go', 'go', past, part, true),
+        notes: [
+          'Construção perifrástica de futuro imediato / intenção: be going to + infinitivo (do verbo irregular go).',
+        ],
+        gloss: 'ir (futuro próximo: be going to)',
+      };
+    }
     return null;
   }
   if (

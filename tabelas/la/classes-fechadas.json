@@ -87,6 +87,30 @@
         ["Interrogativo / indefinido (quem? alguém)", "quis", "qua", "quid"]
       ],
       "note": "O latim clássico não tinha artigo definido; o demonstrativo (ille, illa, illud) originou os artigos das línguas românicas."
+    },
+    {
+      "caption": "Declinação de is, ea, id (ele, ela, isso; este)",
+      "head": ["caso", "masc. sg.", "fem. sg.", "neutro sg.", "masc. pl.", "fem. pl.", "neutro pl."],
+      "rows": [
+        ["nom.", "is", "ea", "id", "ii (ei)", "eae", "ea"],
+        ["gen.", "eius", "eius", "eius", "eorum", "earum", "eorum"],
+        ["dat.", "ei", "ei", "ei", "iis (eis)", "iis (eis)", "iis (eis)"],
+        ["ac.", "eum", "eam", "id", "eos", "eas", "ea"],
+        ["abl.", "eo", "ea", "eo", "iis (eis)", "iis (eis)", "iis (eis)"]
+      ],
+      "note": "Pronome demonstrativo e pessoal de 3ª pessoa. Atenção: eo é também 1ª sg. do presente do verbo irregular eo, ire (“ir”)."
+    },
+    {
+      "caption": "Declinação de ille, illa, illud (aquele, aquela, aquilo)",
+      "head": ["caso", "masc. sg.", "fem. sg.", "neutro sg.", "masc. pl.", "fem. pl.", "neutro pl."],
+      "rows": [
+        ["nom.", "ille", "illa", "illud", "illi", "illae", "illa"],
+        ["gen.", "illius", "illius", "illius", "illorum", "illarum", "illorum"],
+        ["dat.", "illi", "illi", "illi", "illis", "illis", "illis"],
+        ["ac.", "illum", "illam", "illud", "illos", "illas", "illa"],
+        ["abl.", "illo", "illa", "illo", "illis", "illis", "illis"]
+      ],
+      "note": "O latim tardio usou ille, illa como artigo definido, dando origem a o/a, el/la, le/la, il/la."
     }
   ],
   "preposition": [

@@ -901,20 +901,24 @@ function nounTables(display: string, letters: string): { tables: MorphTable[]; n
         : `Palavra ${isFem ? 'feminina (provável)' : 'masculina (provável)'} pelo final. Dual sempre -ان/-ين; plural são masculino -ون/-ين, feminino -ات.`,
       SEC_NOUN,
     ),
-    table(
-      'Plurais quebrados (padrões) — جَمْع التَّكْسِير',
-      ['padrão', 'exemplo', 'singular'],
-      [
-        ['فُعَلاء', 'أَنْبِيَاء (profetas)', 'نَبِيّ'],
-        ['فُعُل', 'كُتُب (livros) · رُسُل (mensageiros)', 'كِتَاب · رَسُول'],
-        ['أَفْعَال', 'أَبْوَاب (portas)', 'بَاب'],
-        ['فُعُول', 'مُلُوك (reis)', 'مَلِك'],
-        ['مَفَاعِل', 'مَسَاجِد (mesquitas)', 'مَسْجِد'],
-        ['فِعْلَان', 'إِخْوَان (irmãos)', 'أَخ'],
-      ],
-      'O plural quebrado muda o esqueleto (não é sufixo): decore o par singular↔plural. Abaixo, os frequentes bíblicos.',
-      SEC_NOUN,
-    ),
+    ...(letters === 'سلام' || letters === 'سلم'
+      ? []
+      : [
+          table(
+            'Plurais quebrados (padrões) — جَمْع التَّكْسِير',
+            ['padrão', 'exemplo', 'singular'],
+            [
+              ['فُعَلاء', 'أَنْبِيَاء (profetas)', 'نَبِيّ'],
+              ['فُعُل', 'كُتُب (livros) · رُسُل (mensageiros)', 'كِتَاب · رَسُول'],
+              ['أَفْعَال', 'أَبْوَاب (portas)', 'بَاب'],
+              ['فُعُول', 'مُلُوك (reis)', 'مَلِك'],
+              ['مَفَاعِل', 'مَسَاجِد (mesquitas)', 'مَسْجِد'],
+              ['فِعْلَان', 'إِخْوَان (irmãos)', 'أَخ'],
+            ],
+            'O plural quebrado muda o esqueleto (não é sufixo): decore o par singular↔plural. Abaixo, os frequentes bíblicos.',
+            SEC_NOUN,
+          ),
+        ]),
   ];
   const notes = [
     'Casos (إعراب) marcam-se pela vogal final: ḍamma (u) = nominativo, fatha (a) = acusativo, kasra (i) = genitivo.',
@@ -2536,7 +2540,11 @@ export function analyzeArabicWord(
       root: rootStr,
       tables: verbTables(vocalizedLemma, r[0], r[1] || r[0], r[2] || r[1] || r[0], weak, wt),
       notes: weak
-        ? ['Raiz fraca/geminada: formas reais alternam (قال/يقول، مدّ/يمدّ) — acima o esquema são.']
+        ? [
+            wt === 'ajwaf'
+              ? 'Verbo oco (أجوف — raiz média و/ي): formas reais alternam (ex.: قَالَ / يَقُولُ، قُلْتُ) — acima o esquema vocalizado.'
+              : 'Raiz fraca/geminada: formas reais alternam (قال/يقول، مدّ/يمدّ) — acima o esquema são.',
+          ]
         : [
             (() => {
               const v = VOGAIS_FORMA_I[rootKey];

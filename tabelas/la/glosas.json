@@ -120,5 +120,6 @@
   "optimum": { "pt": "ótimo; o melhor", "en": "best; optimal" },
   "maior": { "pt": "maior", "en": "greater; larger" },
   "maius": { "pt": "maior", "en": "greater; larger" },
-  "major": { "pt": "maior", "en": "greater; larger" }
+  "major": { "pt": "maior", "en": "greater; larger" },
+  "malus": { "pt": "mau; ruim; mal; malvado", "en": "bad; evil" }
 }

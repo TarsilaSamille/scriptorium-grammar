@@ -5,5 +5,22 @@
   "prends": { "lemma": "prendre", "kind": "verb-irregular", "gloss": "tomo; tomas; toma!" },
   "sache": { "lemma": "savoir", "kind": "verb-irregular", "gloss": "saiba" },
   "connus": { "lemma": "connaître", "kind": "verb-irregular", "gloss": "conheci; conheceste; conhecidos" },
-  "car": { "kind": "conjunction", "gloss": "pois; porque" }
+  "car": { "kind": "conjunction", "gloss": "pois; porque" },
+  "su": { "lemma": "savoir", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "sabido; soube" },
+  "saurions": { "lemma": "savoir", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "saberíamos" },
+  "durent": { "lemma": "devoir", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "deveram" },
+  "devions": { "lemma": "devoir", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "devíamos; devamos (subj.)" },
+  "deviez": { "lemma": "devoir", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "devíeis; devais (subj.)" },
+  "doivent": { "lemma": "devoir", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "devem; devam (subj.)" },
+  "dois": { "lemma": "devoir", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "devo; deves" },
+  "pris": { "lemma": "prendre", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "tomei; tomaste; tomado" },
+  "prenions": { "lemma": "prendre", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "tomávamos; tomemos (subj.)" },
+  "preniez": { "lemma": "prendre", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "tomáveis; tomeis (subj.)" },
+  "prennent": { "lemma": "prendre", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "tomam; tomem (subj.)" },
+  "connais": { "lemma": "connaître", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "conheço; conheces" },
+  "connaissions": { "lemma": "connaître", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "conhecíamos; conheçamos (subj.)" },
+  "connaissiez": { "lemma": "connaître", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "conhecíeis; conheçais (subj.)" },
+  "connaissent": { "lemma": "connaître", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "conhecem; conheçam (subj.)" },
+  "alliez": { "lemma": "aller", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "íeis; vades (subj.)" },
+  "veniez": { "lemma": "venir", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "vínheis; venhais (subj.)" }
 }

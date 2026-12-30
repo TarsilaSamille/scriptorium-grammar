@@ -101,5 +101,13 @@
       "major": { "pt": "maior", "en": "greater; larger" }
     }
   },
-  "ego": { "*": { "mei": { "pt": "de mim", "en": "of me" } } }
+  "ego": { "*": { "mei": { "pt": "de mim", "en": "of me" } } },
+  "malus": {
+    "*": {
+      "peior": { "pt": "pior", "en": "worse (m./f.)" },
+      "peius": { "pt": "pior", "en": "worse (n.)" },
+      "pessima": { "pt": "péssima; muito má", "en": "worst (f.)" },
+      "pessimum": { "pt": "péssimo; muito mau", "en": "worst (n.)" }
+    }
+  }
 }

@@ -171,6 +171,19 @@ export function irregularCoreano(
       };
     }
   }
+  const KO_IRREG_H = new Set(['그렇', '이렇', '저렇', '어떻', '노랗', '빨갛', '파랗', '하얗', '까맣']);
+  if (adjetivo && coda === 27 && KO_IRREG_H.has(raiz)) {
+    const ini = Math.floor(code / 588);
+    const ae = String.fromCharCode(44032 + ini * 588 + 1 * 28);
+    const aet = String.fromCharCode(44032 + ini * 588 + 1 * 28 + 20);
+    const pre = raiz.slice(0, -1);
+    return {
+      polido: `${pre}${ae}`,
+      passado: `${pre}${aet}`,
+      nominal: `${semCoda}ㅁ`.replace(/러ㅁ$/, '럼').replace(/떠ㅁ$/, '떰'),
+      temaHon: semCoda,
+    };
+  }
   return null;
 }
 
@@ -273,14 +286,17 @@ function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
           : vowel === 0 || vowel === 4
             ? `${appendFinalSsieut(vowel)}다`
             : `${raiz}${brightVowel ? '았다' : '었다'}`;
-  // Tema terminado em vogal leva só ㅁ (보 → 봄, 가 → 감); com 받침, -음 (먹음).
+  // Tema terminado em vogal leva só ㅁ (보 → 봄, 가 → 감); em ㄹ, -ㅁ funde em ㄻ (알 → 앎, 살 → 삶); com outro 받침, -음 (먹음).
   const lastCode = raiz.charCodeAt(raiz.length - 1) - 0xac00;
   const openSyl = lastCode >= 0 && lastCode <= 11171 && lastCode % 28 === 0;
+  const isRieul = lastCode >= 0 && lastCode <= 11171 && lastCode % 28 === 8;
   const nominal = h
     ? `${base}함`
     : openSyl
       ? `${raiz.slice(0, -1)}${String.fromCharCode(0xac00 + lastCode + 16)}`
-      : `${raiz}음`;
+      : isRieul
+        ? `${raiz.slice(0, -1)}${String.fromCharCode(0xac00 + lastCode + 2)}`
+        : `${raiz}음`;
   // ERR-284 (reteste 25/12): honorífico -시- (주시다, 주셨으니, 크신), comum
   // na Bíblia coreana (KRV) quando o sujeito é Deus.
   const temaHon = h
@@ -345,8 +361,12 @@ function conjugacaoCoreana(raiz: string, adjetivo: boolean): MorphTable {
           ? `Raiz irregular em ㅂ (ㅂ→우/오): antes de vogal, o ㅂ muda para 우 (ou 오 em 돕다/곱다): ${raiz}다 → ${irr.polido}요, ${irr.passado}다; antes de consoante fica igual (${raiz}고, ${raiz}지).`
           : raiz.endsWith('르')
             ? `Raiz irregular em 르 (르→ㄹㄹ): antes de -아/-어, o ㅡ cai e um ㄹ se dobra na sílaba anterior (${raiz}다 → ${irr.polido}요, ${irr.passado}다); antes de consoante fica igual (${raiz}고, ${raiz}지).`
-            : `Raiz irregular: antes de vogal, ${raiz} vira ${irr.temaHon.replace(/[으우]$/, '') || irr.temaHon} (${irr.polido}요, ${irr.passado}다); antes de consoante fica igual (${raiz}고, ${raiz}지).`
-        : (raiz.charCodeAt(raiz.length - 1) - 0xac00) % 28 === 0 && Math.floor((raiz.charCodeAt(raiz.length - 1) - 0xac00) / 28) % 21 === 18
+            : (Array.from(raiz).at(-1)!.charCodeAt(0) - 44032) % 28 === 27
+              ? `Adjetivo irregular em ㅎ: o ㅎ cai antes de -(으)ㄴ e -아/-어 funde-se em -애/-에 (${raiz}다 → ${irr.polido}요, ${irr.passado}다, ${atributivoAdjetivo(raiz, temaHonFinal)}).`
+              : `Raiz irregular: antes de vogal, ${raiz} vira ${irr.temaHon.replace(/[으우]$/, '') || irr.temaHon} (${irr.polido}요, ${irr.passado}다); antes de consoante fica igual (${raiz}고, ${raiz}지).`
+        : isRieul
+          ? `Raiz terminada em ㄹ: o ㄹ cai antes de ㄴ/ㅂ/ㅅ (ex.: ${atributivoVerbo(raiz)}, ${formal}, ${temaHonFinal}시다) e funde com -ㅁ na nominalização (${nominalFinal}).`
+          : (raiz.charCodeAt(raiz.length - 1) - 0xac00) % 28 === 0 && Math.floor((raiz.charCodeAt(raiz.length - 1) - 0xac00) / 28) % 21 === 18
           ? `Irregular em ㅡ: antes de -아/-어, o ㅡ da raiz cai (${raiz}다 → ${polido}, ${passadoFinal}); antes de consoante fica igual (${raiz}고, ${raiz}지).`
           : (raiz.charCodeAt(raiz.length - 1) - 0xac00) % 28 === 0
           ? `Quando a raiz termina em vogal, essa vogal se funde com a da desinência (${raiz} + 아요/어요 vira uma sílaba só no polido e no passado); antes de consoante, fica igual (${raiz}고, ${raiz}지).`
@@ -1090,15 +1110,15 @@ export function tabelaParticulasCoreanas(nome: string): MorphTable {
   const b = temBatchim(nome);
   const ro = b && !batchimRieul(nome) ? '으로' : '로';
   const rows: string[][] = [
-    ['sujeito', nome + (b ? '이' : '가'), 'quem faz (이/가)'],
-    ['tópico', nome + (b ? '은' : '는'), 'quanto a… (은/는)'],
-    ['objeto', nome + (b ? '을' : '를'), 'o que recebe a ação (을/를)'],
-    ['posse', `${nome}의`, 'de… (의)'],
-    ['lugar / alvo', `${nome}에`, 'em, a (에)'],
-    ['pessoa alvo', `${nome}에게`, 'para alguém (에게)'],
-    ['meio', nome + ro, 'por meio de (으로/로)'],
-    ['companhia', nome + (b ? '과' : '와'), 'e, com (와/과)'],
-    ['também', `${nome}도`, 'também (도)'],
+    ['sujeito', nome + (b ? '이' : '가'), 'quem faz'],
+    ['tópico', nome + (b ? '은' : '는'), 'quanto a…'],
+    ['objeto', nome + (b ? '을' : '를'), 'o que recebe a ação'],
+    ['posse', `${nome}의`, 'de…'],
+    ['lugar / alvo', `${nome}에`, 'em, a'],
+    ['pessoa alvo', `${nome}에게`, 'para alguém'],
+    ['meio', nome + ro, 'por meio de'],
+    ['companhia', nome + (b ? '과' : '와'), 'e, com'],
+    ['também', `${nome}도`, 'também'],
   ];
   return table(
     `Partículas — ${nome}`,

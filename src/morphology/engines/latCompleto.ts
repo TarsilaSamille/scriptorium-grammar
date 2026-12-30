@@ -19,7 +19,9 @@ export interface VerboLatino {
   part?: string;
   depoente?: boolean;
   /** Infectum próprio de irregular (ferre, ire, velle…), já com o prefixo. */
-  proprio?: Partial<Record<'presente' | 'imperfeito' | 'futuro' | 'subj. presente' | 'subj. imperfeito', string[]>>;
+  proprio?: Partial<Record<'presente' | 'imperfeito' | 'futuro' | 'subj. presente' | 'subj. imperfeito' | 'imperativo', string[]>>;
+  /** Rótulo customizado para a tabela de infectum próprio (ex.: fieri semidepoente). */
+  captionProprio?: string;
   /** Tema do particípio presente e do gerúndio (vocant-/vocand-), quando foge à regra. */
   nt?: { ns: string; nt: string };
   semPassiva?: boolean;
@@ -76,7 +78,7 @@ export function tabelasCompletasLa(v: VerboLatino): MorphTable[] {
   const { display, conj, tema: t, perf } = v;
   const saida: MorphTable[] = [];
   const linhas = (o: Record<string, string[]>): string[][] => Object.entries(o).map(([k, f]) => [k, ...f]);
-  if (v.proprio) saida.push(table(`Infectum (ativo) — ${display}`, HEAD, linhas(v.proprio as Record<string, string[]>), undefined, SEC));
+  if (v.proprio) saida.push(table(v.captionProprio ?? `Infectum (ativo) — ${display}`, HEAD, linhas(v.proprio as Record<string, string[]>), undefined, SEC));
   if (!v.semPassiva)
     saida.push(
       table(
@@ -160,11 +162,38 @@ export function irregularLa(base: string, pre: string, preTul: string, preLat: s
         proprio: { imperfeito: sub(`${pre}${r}eba`), futuro: com(`${pre}${r}`, 'am es et emus etis ent'), 'subj. presente': com(`${pre}${e}i`, 'm s t mus tis nt'), 'subj. imperfeito': sub(display) },
       });
     }
-    case 'fieri':
-      return v({
-        nt: { ns: `${pre}fiens`, nt: `${pre}fient` }, part: `${pre}factus`,
-        proprio: { 'subj. presente': sub(`${pre}fia`), 'subj. imperfeito': sub(`${pre}fiere`) },
+    case 'fieri': {
+      const f = `${pre}factus`;
+      const fi = `${pre}facti`;
+      const inf = v({
+        nt: { ns: `${pre}fiens`, nt: `${pre}fient` }, part: f,
+        captionProprio: `Infectum e imperativo (semidepoente) — ${display}`,
+        proprio: {
+          presente: p('fio|fis|fit|fimus|fitis|fiunt'),
+          imperfeito: sub(`${pre}fieba`),
+          futuro: p('fiam|fies|fiet|fiemus|fietis|fient'),
+          'subj. presente': sub(`${pre}fia`),
+          'subj. imperfeito': sub(`${pre}fiere`),
+          imperativo: ['—', `${pre}fi`, '—', '—', `${pre}fite`, '—'],
+        },
       }).slice(0, 1);
+      inf.push(
+        table(
+          `Perfectum composto (semidepoente) — ${display}`,
+          HEAD,
+          [
+            ['perfeito', `${f} sum`, `${f} es`, `${f} est`, `${fi} sumus`, `${fi} estis`, `${fi} sunt`],
+            ['m-q-perfeito', `${f} eram`, `${f} eras`, `${f} erat`, `${fi} eramus`, `${fi} eratis`, `${fi} erant`],
+            ['futuro exato', `${f} ero`, `${f} eris`, `${f} erit`, `${fi} erimus`, `${fi} eritis`, `${fi} erunt`],
+            ['subj. perfeito', `${f} sim`, `${f} sis`, `${f} sit`, `${fi} simus`, `${fi} sitis`, `${fi} sint`],
+            ['subj. m-q-perf.', `${f} essem`, `${f} esses`, `${f} esset`, `${fi} essemus`, `${fi} essetis`, `${fi} essent`],
+          ],
+          'Semidepoente: infectum com forma ativa (fio, fis, fit) e perfectum composto (factus sum) com sentido de “tornar-se / ser feito”.',
+          SEC,
+        ),
+      );
+      return inf;
+    }
     case 'esse':
     case 'posse': {
       const pos = base === 'posse';

@@ -1,1 +1,8 @@
-{}
+{
+  "ginge": { "lemma": "gehen", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "iria; fosse (Konj. II)" },
+  "liebte": { "lemma": "lieben", "kind": "verb-weak", "kindId": "verb-weak", "gloss": "amava; amou" },
+  "bin": { "lemma": "sein", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "sou; estou" },
+  "bist": { "lemma": "sein", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "és; estás" },
+  "ist": { "lemma": "sein", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "é; está" },
+  "sind": { "lemma": "sein", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "somos; são; estamos; estão" }
+}

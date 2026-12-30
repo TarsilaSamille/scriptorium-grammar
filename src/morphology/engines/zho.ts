@@ -12,6 +12,7 @@ import CHINESE_KIND_LABEL_JSON from '../../../tabelas/zh/rotulos.json';
 import ZH_PROPER_JSON from '../../../tabelas/zh/nomes-proprios.json';
 import ZH_CLASSIFIERS_JSON from '../../../tabelas/zh/classificadores.json';
 import ZH_COMPOSTOS_JSON from '../../../tabelas/zh/compostos.json';
+import ZH_CLASSES_FECHADAS_JSON from '../../../tabelas/zh/classes-fechadas.json';
 import { pinyin } from 'pinyin-pro';
 const ZH_CLASSIFIERS = semProto(ZH_CLASSIFIERS_JSON);
 export const ZH_COMPOSTOS: ReadonlySet<string> = new Set<string>(ZH_COMPOSTOS_JSON as string[]);
@@ -154,11 +155,16 @@ export function analyzeChineseWord(
         ),
       ]
     : [];
+  const prepData = (ZH_CLASSES_FECHADAS_JSON as Record<string, Array<{ caption: string; head: string[]; rows: string[][]; note?: string }>>).preposition;
+  const prepTables =
+    resolvedWc === 'preposition' && Array.isArray(prepData)
+      ? prepData.map((t) => ({ ...table(t.caption, t.head, t.rows, t.note, 'Preposição'), wordClass: resolvedWc }))
+      : [];
   return {
     lemma: word,
     kind: clf ? 'classifier' : 'word',
     ...(resolvedWc ? { wordClass: resolvedWc } : {}),
-    tables: [...clfTables, resolvedWc ? { ...charTable, wordClass: resolvedWc } : charTable],
+    tables: [...clfTables, ...prepTables, resolvedWc ? { ...charTable, wordClass: resolvedWc } : charTable],
     gloss: ZH_GLoss[word],
     notes: [
       `Leitura: ${ZH_READING[word] ?? han.map(reading).join(' ')}.`,

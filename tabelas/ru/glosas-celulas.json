@@ -24,7 +24,11 @@
   },
   "молиться": {
     "Presente": { "молитесь": { "pt": "orais", "en": "you (pl.) pray" } },
-    "Imperativo · infinitivo": { "молись / молитесь": { "pt": "ora; orai", "en": "pray! (sg./pl.)" }, "молитесь": { "pt": "orai", "en": "pray! (pl.)" } }
+    "Imperativo · infinitivo": {
+      "молись / молитесь": { "pt": "ora; orai", "en": "pray! (sg./pl.)" },
+      "молитесь": { "pt": "orai", "en": "pray! (pl.)" },
+      "молись": { "pt": "ora!", "en": "pray! (sg.)" }
+    }
   },
   "быть": {
     "*": {
@@ -40,6 +44,25 @@
       "добрыми": { "pt": "bons; com bons", "en": "good (instr. pl.)" },
       "добрая": { "pt": "boa", "en": "good (f.)" },
       "добром": { "pt": "no bom; em bom", "en": "in the good (prep.)" }
+    }
+  },
+  "мир": { "*": { "миры": { "pt": "mundos; pazes", "en": "worlds; peaces" } } },
+  "имя": { "*": { "имён": { "pt": "dos nomes", "en": "of the names" } } },
+  "идти": {
+    "*": {
+      "идёшь": { "pt": "vais; andas", "en": "you go" },
+      "идёт": { "pt": "vai; anda", "en": "he/she/it goes" },
+      "идём": { "pt": "vamos; andamos", "en": "we go" },
+      "идёте": { "pt": "ides; andais", "en": "you (pl.) go" },
+      "шёл": { "pt": "foi; andou; ia", "en": "went (m.)" },
+      "шла": { "pt": "foi; andou (fem.)", "en": "went (f.)" }
+    }
+  },
+  "человек": {
+    "*": {
+      "человек": { "pt": "homem; pessoa", "en": "man; person" },
+      "о человеке": { "pt": "acerca do homem; sobre a pessoa", "en": "about the man" },
+      "о людях": { "pt": "acerca dos homens; sobre as pessoas", "en": "about the people" }
     }
   }
 }

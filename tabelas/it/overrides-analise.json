@@ -4,5 +4,7 @@
     "kind": "verb-irregular",
     "gloss": "dissésseis; dissestes",
     "notesAdd": ["Congiuntivo imperfetto (2ª pl.) e passato remoto (2ª pl.) de dire."]
-  }
+  },
+  "possiamo": { "lemma": "potere", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "podemos; possamos (subj.)" },
+  "poteste": { "lemma": "potere", "kind": "verb-irregular", "kindId": "verb-irregular", "gloss": "pudestes; pudésseis (subj.)" }
 }
