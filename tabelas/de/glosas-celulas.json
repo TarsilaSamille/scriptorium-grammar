@@ -97,5 +97,9 @@
       "liebtet": { "pt": "amásseis; amaríeis", "en": "you (pl.) would love (subj. II)" }
     },
     "*": { "lieben": { "pt": "amar", "en": "to love" } }
+  },
+  "bleiben": {
+    "presente": { "bleibst": { "pt": "permaneces; ficas", "en": "you stay; you remain" } },
+    "*": { "geblieben": { "pt": "permanecido; ficado", "en": "stayed; remained" } }
   }
 }
