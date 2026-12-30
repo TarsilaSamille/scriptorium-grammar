@@ -19,6 +19,7 @@ import {
   applyParadigmSubstitutions,
   lookupAnaliseOverride,
   lookupHomographNotes,
+  lookupParadigmaCompleto,
 } from './jsonOverrides';
 
 export type LangTab =
@@ -383,6 +384,48 @@ export function wrapWithLruCache(adapter: MorphAdapter, lang?: LangTab, maxEntri
               if (ct.length) res = { ...res, tables: ct };
             }
           }
+        }
+        const fullPar = lookupParadigmaCompleto(lang, lemma, res?.lemma);
+        if (fullPar) {
+          const mode = fullPar.mode ?? 'replace';
+          const targetLemma = fullPar.lemma ?? res?.lemma ?? lemma;
+          const nextKind = fullPar.kindId ?? res?.kindId ?? 'unknown';
+          const nextClass = kindToClass(nextKind);
+          const nextLabel =
+            fullPar.kindLabel ??
+            (fullPar.kindId && fullPar.kindId !== res?.kindId
+              ? fullPar.kindId === 'verb-irregular'
+                ? 'Verbo irregular'
+                : nextClass
+                  ? classLabel(nextClass, 'pt')
+                  : res?.kindLabel ?? '—'
+              : res?.kindLabel ?? (nextClass ? classLabel(nextClass, 'pt') : '—'));
+          const existingTables = res?.tables ?? [];
+          const nextTables =
+            mode === 'prepend'
+              ? [...fullPar.tables, ...existingTables]
+              : mode === 'append'
+                ? [...existingTables, ...fullPar.tables]
+                : [...fullPar.tables];
+          const nextNotes =
+            fullPar.notes !== undefined
+              ? mode === 'replace'
+                ? [...fullPar.notes]
+                : appendUniqueNotes([...(res?.notes ?? [])], fullPar.notes)
+              : [...(res?.notes ?? [])];
+          res = norm(
+            targetLemma,
+            nextKind,
+            nextLabel,
+            nextTables,
+            nextNotes,
+            fullPar.extra !== undefined ? fullPar.extra : (res?.extra ?? ''),
+            fullPar.wikiUrl ?? res?.wikiUrl ?? `https://en.wiktionary.org/wiki/${encodeURIComponent(targetLemma)}`,
+            {
+              gloss: fullPar.gloss !== undefined ? fullPar.gloss : (res?.gloss ?? null),
+              action: res?.action ?? null,
+            },
+          );
         }
         if (res) {
           const homNotes = lookupHomographNotes(lang, lemma, res.lemma);

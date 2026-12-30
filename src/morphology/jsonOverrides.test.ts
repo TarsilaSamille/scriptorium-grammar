@@ -3,6 +3,8 @@ import {
   appendUniqueNotes,
   lookupHomographNotes,
   lookupLemmaAlias,
+  lookupParadigmaCompleto,
+  PARADIGMAS_COMPLETOS,
   prependUniqueNote,
 } from './jsonOverrides';
 import { ScriptoriumGrammar } from '../runtime/bundleEntry';
@@ -68,5 +70,15 @@ describe('jsonOverrides (aliases-lema + notas-homografos)', () => {
 
     const heb = resolve('heb', 'דבר');
     expect(heb.notes.some((n) => n.includes('דִּבֶּר'))).toBe(true);
+  });
+
+  it('expõe paradigmas-completos nos 15 idiomas e protege chaves inseguras', () => {
+    const langs = ['ar', 'de', 'en', 'es', 'fr', 'grc', 'heb', 'id', 'it', 'ja', 'ko', 'la', 'pt', 'ru', 'zh'];
+    for (const lang of langs) {
+      expect(PARADIGMAS_COMPLETOS[lang]).toBeDefined();
+    }
+    expect(lookupParadigmaCompleto('en', 'constructor')).toBeUndefined();
+    expect(lookupParadigmaCompleto('fr', '__proto__')).toBeUndefined();
+    expect(lookupParadigmaCompleto('heb', '')).toBeUndefined();
   });
 });

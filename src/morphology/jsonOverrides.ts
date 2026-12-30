@@ -65,8 +65,24 @@ import SUBS_pt from '../../tabelas/pt/substituicoes-paradigma.json';
 import SUBS_ru from '../../tabelas/ru/substituicoes-paradigma.json';
 import SUBS_zh from '../../tabelas/zh/substituicoes-paradigma.json';
 
+import PARADIGMAS_ar from '../../tabelas/ar/paradigmas-completos.json';
+import PARADIGMAS_de from '../../tabelas/de/paradigmas-completos.json';
+import PARADIGMAS_en from '../../tabelas/en/paradigmas-completos.json';
+import PARADIGMAS_es from '../../tabelas/es/paradigmas-completos.json';
+import PARADIGMAS_fr from '../../tabelas/fr/paradigmas-completos.json';
+import PARADIGMAS_grc from '../../tabelas/grc/paradigmas-completos.json';
+import PARADIGMAS_heb from '../../tabelas/heb/paradigmas-completos.json';
+import PARADIGMAS_id from '../../tabelas/id/paradigmas-completos.json';
+import PARADIGMAS_it from '../../tabelas/it/paradigmas-completos.json';
+import PARADIGMAS_ja from '../../tabelas/ja/paradigmas-completos.json';
+import PARADIGMAS_ko from '../../tabelas/ko/paradigmas-completos.json';
+import PARADIGMAS_la from '../../tabelas/la/paradigmas-completos.json';
+import PARADIGMAS_pt from '../../tabelas/pt/paradigmas-completos.json';
+import PARADIGMAS_ru from '../../tabelas/ru/paradigmas-completos.json';
+import PARADIGMAS_zh from '../../tabelas/zh/paradigmas-completos.json';
+
 import { isSafeKey, nullProtoObject } from './semProto';
-import type { NormAnalysis } from './analysis';
+import type { FlatTable, NormAnalysis } from './analysis';
 
 export interface AliasLema {
   lema: string;
@@ -88,6 +104,18 @@ export interface AnaliseOverride {
 }
 
 export type SubstituicoesParadigma = Record<string, string>;
+
+export interface ParadigmaCompleto {
+  lemma?: string;
+  kindId?: string;
+  kindLabel?: string;
+  gloss?: string | null;
+  extra?: string;
+  notes?: string[];
+  wikiUrl?: string;
+  mode?: 'replace' | 'prepend' | 'append';
+  tables: FlatTable[];
+}
 
 const normalizeKey = (word: string): string =>
   word.trim().normalize('NFC').replace(/[\u2018\u2019\u02BC]/g, "'");
@@ -197,6 +225,25 @@ export const SUBSTITUICOES_PARADIGMA: Record<string, Record<string, Substituicoe
 });
 const SUBSTITUICOES_PARADIGMA_LOWER = buildLowerIndex(SUBSTITUICOES_PARADIGMA);
 
+export const PARADIGMAS_COMPLETOS: Record<string, Record<string, ParadigmaCompleto>> = buildSafeMap({
+  ar: PARADIGMAS_ar as Record<string, ParadigmaCompleto>,
+  de: PARADIGMAS_de as Record<string, ParadigmaCompleto>,
+  en: PARADIGMAS_en as Record<string, ParadigmaCompleto>,
+  es: PARADIGMAS_es as Record<string, ParadigmaCompleto>,
+  fr: PARADIGMAS_fr as Record<string, ParadigmaCompleto>,
+  grc: PARADIGMAS_grc as Record<string, ParadigmaCompleto>,
+  heb: PARADIGMAS_heb as Record<string, ParadigmaCompleto>,
+  id: PARADIGMAS_id as Record<string, ParadigmaCompleto>,
+  it: PARADIGMAS_it as Record<string, ParadigmaCompleto>,
+  ja: PARADIGMAS_ja as Record<string, ParadigmaCompleto>,
+  ko: PARADIGMAS_ko as Record<string, ParadigmaCompleto>,
+  la: PARADIGMAS_la as Record<string, ParadigmaCompleto>,
+  pt: PARADIGMAS_pt as Record<string, ParadigmaCompleto>,
+  ru: PARADIGMAS_ru as Record<string, ParadigmaCompleto>,
+  zh: PARADIGMAS_zh as Record<string, ParadigmaCompleto>,
+});
+const PARADIGMAS_COMPLETOS_LOWER = buildLowerIndex(PARADIGMAS_COMPLETOS);
+
 /** Busca alias de lema por chave exata em NFC ou fallback em minúsculas. */
 export function lookupLemmaAlias(lang: string, word: string | null | undefined): AliasLema | undefined {
   if (!word) return undefined;
@@ -239,6 +286,25 @@ export function lookupSubstituicoesParadigma(
   const lower = key.toLowerCase();
   const lowerTable = SUBSTITUICOES_PARADIGMA_LOWER[lang];
   if (lowerTable && isSafeKey(lower) && lower in lowerTable) return lowerTable[lower];
+  return undefined;
+}
+
+/** Busca paradigma completo declarativo em JSON por forma/lema (NFC ou minúsculas). */
+export function lookupParadigmaCompleto(
+  lang: string,
+  ...candidates: Array<string | null | undefined>
+): ParadigmaCompleto | undefined {
+  const table = PARADIGMAS_COMPLETOS[lang];
+  if (!table) return undefined;
+  const lowerTable = PARADIGMAS_COMPLETOS_LOWER[lang];
+  for (const raw of candidates) {
+    if (!raw) continue;
+    const key = normalizeKey(raw);
+    if (!key) continue;
+    if (isSafeKey(key) && key in table) return table[key];
+    const lower = key.toLowerCase();
+    if (lowerTable && isSafeKey(lower) && lower in lowerTable) return lowerTable[lower];
+  }
   return undefined;
 }
 

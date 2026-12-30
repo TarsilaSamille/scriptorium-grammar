@@ -590,6 +590,65 @@
       }
     }
   },
+  "ar/paradigmas-completos": {
+    "descricao": "Paradigma completo declarativo em JSON (substitui, antepõe ou anexa tabelas inteiras para uma forma/lema sem editar o motor)",
+    "origem": "jsonOverrides.ts:PARADIGMAS_COMPLETOS",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": "texto",
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "wikiUrl?": "texto",
+          "mode?": {
+            "um": [
+              "replace",
+              "prepend",
+              "append"
+            ]
+          },
+          "tables": {
+            "lista": {
+              "campos": {
+                "caption": "texto",
+                "head": {
+                  "lista": "texto"
+                },
+                "rows": {
+                  "lista": {
+                    "lista": "texto"
+                  }
+                },
+                "note?": "texto",
+                "section?": "texto",
+                "wordClass?": {
+                  "um": [
+                    "verb",
+                    "noun",
+                    "adjective",
+                    "adverb",
+                    "pronoun",
+                    "preposition",
+                    "particle",
+                    "proper",
+                    "numeral",
+                    "conjunction",
+                    "article",
+                    "determiner"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
   "ar/particulas": {
     "descricao": "Partículas e palavras invariáveis",
     "origem": "engines/ara.ts:PARTICLES",
@@ -1325,6 +1384,65 @@
           },
           "tableCaption?": "texto",
           "wikiUrl?": "texto"
+        }
+      }
+    }
+  },
+  "de/paradigmas-completos": {
+    "descricao": "Paradigma completo declarativo em JSON (substitui, antepõe ou anexa tabelas inteiras para uma forma/lema sem editar o motor)",
+    "origem": "jsonOverrides.ts:PARADIGMAS_COMPLETOS",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": "texto",
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "wikiUrl?": "texto",
+          "mode?": {
+            "um": [
+              "replace",
+              "prepend",
+              "append"
+            ]
+          },
+          "tables": {
+            "lista": {
+              "campos": {
+                "caption": "texto",
+                "head": {
+                  "lista": "texto"
+                },
+                "rows": {
+                  "lista": {
+                    "lista": "texto"
+                  }
+                },
+                "note?": "texto",
+                "section?": "texto",
+                "wordClass?": {
+                  "um": [
+                    "verb",
+                    "noun",
+                    "adjective",
+                    "adverb",
+                    "pronoun",
+                    "preposition",
+                    "particle",
+                    "proper",
+                    "numeral",
+                    "conjunction",
+                    "article",
+                    "determiner"
+                  ]
+                }
+              }
+            }
+          }
         }
       }
     }
@@ -2178,6 +2296,65 @@
       }
     }
   },
+  "en/paradigmas-completos": {
+    "descricao": "Paradigma completo declarativo em JSON (substitui, antepõe ou anexa tabelas inteiras para uma forma/lema sem editar o motor)",
+    "origem": "jsonOverrides.ts:PARADIGMAS_COMPLETOS",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": "texto",
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "wikiUrl?": "texto",
+          "mode?": {
+            "um": [
+              "replace",
+              "prepend",
+              "append"
+            ]
+          },
+          "tables": {
+            "lista": {
+              "campos": {
+                "caption": "texto",
+                "head": {
+                  "lista": "texto"
+                },
+                "rows": {
+                  "lista": {
+                    "lista": "texto"
+                  }
+                },
+                "note?": "texto",
+                "section?": "texto",
+                "wordClass?": {
+                  "um": [
+                    "verb",
+                    "noun",
+                    "adjective",
+                    "adverb",
+                    "pronoun",
+                    "preposition",
+                    "particle",
+                    "proper",
+                    "numeral",
+                    "conjunction",
+                    "article",
+                    "determiner"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
   "en/passado-arcaico": {
     "descricao": "Formas verbais que a KJV usa ao lado das de hoje (speak: spake; help: holpen)",
     "origem": "engines/eng.ts:ARCAICO",
@@ -2929,6 +3106,65 @@
           },
           "tableCaption?": "texto",
           "wikiUrl?": "texto"
+        }
+      }
+    }
+  },
+  "es/paradigmas-completos": {
+    "descricao": "Paradigma completo declarativo em JSON (substitui, antepõe ou anexa tabelas inteiras para uma forma/lema sem editar o motor)",
+    "origem": "jsonOverrides.ts:PARADIGMAS_COMPLETOS",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": "texto",
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "wikiUrl?": "texto",
+          "mode?": {
+            "um": [
+              "replace",
+              "prepend",
+              "append"
+            ]
+          },
+          "tables": {
+            "lista": {
+              "campos": {
+                "caption": "texto",
+                "head": {
+                  "lista": "texto"
+                },
+                "rows": {
+                  "lista": {
+                    "lista": "texto"
+                  }
+                },
+                "note?": "texto",
+                "section?": "texto",
+                "wordClass?": {
+                  "um": [
+                    "verb",
+                    "noun",
+                    "adjective",
+                    "adverb",
+                    "pronoun",
+                    "preposition",
+                    "particle",
+                    "proper",
+                    "numeral",
+                    "conjunction",
+                    "article",
+                    "determiner"
+                  ]
+                }
+              }
+            }
+          }
         }
       }
     }
@@ -3743,6 +3979,65 @@
       }
     }
   },
+  "fr/paradigmas-completos": {
+    "descricao": "Paradigma completo declarativo em JSON (substitui, antepõe ou anexa tabelas inteiras para uma forma/lema sem editar o motor)",
+    "origem": "jsonOverrides.ts:PARADIGMAS_COMPLETOS",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": "texto",
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "wikiUrl?": "texto",
+          "mode?": {
+            "um": [
+              "replace",
+              "prepend",
+              "append"
+            ]
+          },
+          "tables": {
+            "lista": {
+              "campos": {
+                "caption": "texto",
+                "head": {
+                  "lista": "texto"
+                },
+                "rows": {
+                  "lista": {
+                    "lista": "texto"
+                  }
+                },
+                "note?": "texto",
+                "section?": "texto",
+                "wordClass?": {
+                  "um": [
+                    "verb",
+                    "noun",
+                    "adjective",
+                    "adverb",
+                    "pronoun",
+                    "preposition",
+                    "particle",
+                    "proper",
+                    "numeral",
+                    "conjunction",
+                    "article",
+                    "determiner"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
   "fr/plurais": {
     "descricao": "Plural irregular -> singular",
     "origem": "engines/fra.ts:FR_PL_IRREG",
@@ -4514,6 +4809,65 @@
             ]
           },
           "gloss": "texto"
+        }
+      }
+    }
+  },
+  "grc/paradigmas-completos": {
+    "descricao": "Paradigma completo declarativo em JSON (substitui, antepõe ou anexa tabelas inteiras para uma forma/lema sem editar o motor)",
+    "origem": "jsonOverrides.ts:PARADIGMAS_COMPLETOS",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": "texto",
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "wikiUrl?": "texto",
+          "mode?": {
+            "um": [
+              "replace",
+              "prepend",
+              "append"
+            ]
+          },
+          "tables": {
+            "lista": {
+              "campos": {
+                "caption": "texto",
+                "head": {
+                  "lista": "texto"
+                },
+                "rows": {
+                  "lista": {
+                    "lista": "texto"
+                  }
+                },
+                "note?": "texto",
+                "section?": "texto",
+                "wordClass?": {
+                  "um": [
+                    "verb",
+                    "noun",
+                    "adjective",
+                    "adverb",
+                    "pronoun",
+                    "preposition",
+                    "particle",
+                    "proper",
+                    "numeral",
+                    "conjunction",
+                    "article",
+                    "determiner"
+                  ]
+                }
+              }
+            }
+          }
         }
       }
     }
@@ -5493,6 +5847,65 @@
       }
     }
   },
+  "heb/paradigmas-completos": {
+    "descricao": "Paradigma completo declarativo em JSON (substitui, antepõe ou anexa tabelas inteiras para uma forma/lema sem editar o motor)",
+    "origem": "jsonOverrides.ts:PARADIGMAS_COMPLETOS",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": "texto",
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "wikiUrl?": "texto",
+          "mode?": {
+            "um": [
+              "replace",
+              "prepend",
+              "append"
+            ]
+          },
+          "tables": {
+            "lista": {
+              "campos": {
+                "caption": "texto",
+                "head": {
+                  "lista": "texto"
+                },
+                "rows": {
+                  "lista": {
+                    "lista": "texto"
+                  }
+                },
+                "note?": "texto",
+                "section?": "texto",
+                "wordClass?": {
+                  "um": [
+                    "verb",
+                    "noun",
+                    "adjective",
+                    "adverb",
+                    "pronoun",
+                    "preposition",
+                    "particle",
+                    "proper",
+                    "numeral",
+                    "conjunction",
+                    "article",
+                    "determiner"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
   "heb/particulas": {
     "descricao": "Partícula -> explicação",
     "origem": "engines/heb-noun.ts:PARTICLES",
@@ -6327,6 +6740,65 @@
       "conjunto": "texto"
     }
   },
+  "id/paradigmas-completos": {
+    "descricao": "Paradigma completo declarativo em JSON (substitui, antepõe ou anexa tabelas inteiras para uma forma/lema sem editar o motor)",
+    "origem": "jsonOverrides.ts:PARADIGMAS_COMPLETOS",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": "texto",
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "wikiUrl?": "texto",
+          "mode?": {
+            "um": [
+              "replace",
+              "prepend",
+              "append"
+            ]
+          },
+          "tables": {
+            "lista": {
+              "campos": {
+                "caption": "texto",
+                "head": {
+                  "lista": "texto"
+                },
+                "rows": {
+                  "lista": {
+                    "lista": "texto"
+                  }
+                },
+                "note?": "texto",
+                "section?": "texto",
+                "wordClass?": {
+                  "um": [
+                    "verb",
+                    "noun",
+                    "adjective",
+                    "adverb",
+                    "pronoun",
+                    "preposition",
+                    "particle",
+                    "proper",
+                    "numeral",
+                    "conjunction",
+                    "article",
+                    "determiner"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
   "id/prefixos": {
     "descricao": "Prefixos",
     "origem": "engines/ind.tables.ts:PREFIXES",
@@ -6977,6 +7449,65 @@
             ]
           },
           "gloss": "texto"
+        }
+      }
+    }
+  },
+  "it/paradigmas-completos": {
+    "descricao": "Paradigma completo declarativo em JSON (substitui, antepõe ou anexa tabelas inteiras para uma forma/lema sem editar o motor)",
+    "origem": "jsonOverrides.ts:PARADIGMAS_COMPLETOS",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": "texto",
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "wikiUrl?": "texto",
+          "mode?": {
+            "um": [
+              "replace",
+              "prepend",
+              "append"
+            ]
+          },
+          "tables": {
+            "lista": {
+              "campos": {
+                "caption": "texto",
+                "head": {
+                  "lista": "texto"
+                },
+                "rows": {
+                  "lista": {
+                    "lista": "texto"
+                  }
+                },
+                "note?": "texto",
+                "section?": "texto",
+                "wordClass?": {
+                  "um": [
+                    "verb",
+                    "noun",
+                    "adjective",
+                    "adverb",
+                    "pronoun",
+                    "preposition",
+                    "particle",
+                    "proper",
+                    "numeral",
+                    "conjunction",
+                    "article",
+                    "determiner"
+                  ]
+                }
+              }
+            }
+          }
         }
       }
     }
@@ -7770,6 +8301,65 @@
             ]
           },
           "gloss": "texto"
+        }
+      }
+    }
+  },
+  "ja/paradigmas-completos": {
+    "descricao": "Paradigma completo declarativo em JSON (substitui, antepõe ou anexa tabelas inteiras para uma forma/lema sem editar o motor)",
+    "origem": "jsonOverrides.ts:PARADIGMAS_COMPLETOS",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": "texto",
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "wikiUrl?": "texto",
+          "mode?": {
+            "um": [
+              "replace",
+              "prepend",
+              "append"
+            ]
+          },
+          "tables": {
+            "lista": {
+              "campos": {
+                "caption": "texto",
+                "head": {
+                  "lista": "texto"
+                },
+                "rows": {
+                  "lista": {
+                    "lista": "texto"
+                  }
+                },
+                "note?": "texto",
+                "section?": "texto",
+                "wordClass?": {
+                  "um": [
+                    "verb",
+                    "noun",
+                    "adjective",
+                    "adverb",
+                    "pronoun",
+                    "preposition",
+                    "particle",
+                    "proper",
+                    "numeral",
+                    "conjunction",
+                    "article",
+                    "determiner"
+                  ]
+                }
+              }
+            }
+          }
         }
       }
     }
@@ -8577,6 +9167,65 @@
       "conjunto": "texto"
     }
   },
+  "ko/paradigmas-completos": {
+    "descricao": "Paradigma completo declarativo em JSON (substitui, antepõe ou anexa tabelas inteiras para uma forma/lema sem editar o motor)",
+    "origem": "jsonOverrides.ts:PARADIGMAS_COMPLETOS",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": "texto",
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "wikiUrl?": "texto",
+          "mode?": {
+            "um": [
+              "replace",
+              "prepend",
+              "append"
+            ]
+          },
+          "tables": {
+            "lista": {
+              "campos": {
+                "caption": "texto",
+                "head": {
+                  "lista": "texto"
+                },
+                "rows": {
+                  "lista": {
+                    "lista": "texto"
+                  }
+                },
+                "note?": "texto",
+                "section?": "texto",
+                "wordClass?": {
+                  "um": [
+                    "verb",
+                    "noun",
+                    "adjective",
+                    "adverb",
+                    "pronoun",
+                    "preposition",
+                    "particle",
+                    "proper",
+                    "numeral",
+                    "conjunction",
+                    "article",
+                    "determiner"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
   "ko/particulas": {
     "descricao": "Partícula -> papel",
     "origem": "engines/kor.ts:PARTICULAS",
@@ -9261,6 +9910,65 @@
             ]
           },
           "gloss": "texto"
+        }
+      }
+    }
+  },
+  "la/paradigmas-completos": {
+    "descricao": "Paradigma completo declarativo em JSON (substitui, antepõe ou anexa tabelas inteiras para uma forma/lema sem editar o motor)",
+    "origem": "jsonOverrides.ts:PARADIGMAS_COMPLETOS",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": "texto",
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "wikiUrl?": "texto",
+          "mode?": {
+            "um": [
+              "replace",
+              "prepend",
+              "append"
+            ]
+          },
+          "tables": {
+            "lista": {
+              "campos": {
+                "caption": "texto",
+                "head": {
+                  "lista": "texto"
+                },
+                "rows": {
+                  "lista": {
+                    "lista": "texto"
+                  }
+                },
+                "note?": "texto",
+                "section?": "texto",
+                "wordClass?": {
+                  "um": [
+                    "verb",
+                    "noun",
+                    "adjective",
+                    "adverb",
+                    "pronoun",
+                    "preposition",
+                    "particle",
+                    "proper",
+                    "numeral",
+                    "conjunction",
+                    "article",
+                    "determiner"
+                  ]
+                }
+              }
+            }
+          }
         }
       }
     }
@@ -10095,6 +10803,65 @@
       }
     }
   },
+  "pt/paradigmas-completos": {
+    "descricao": "Paradigma completo declarativo em JSON (substitui, antepõe ou anexa tabelas inteiras para uma forma/lema sem editar o motor)",
+    "origem": "jsonOverrides.ts:PARADIGMAS_COMPLETOS",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": "texto",
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "wikiUrl?": "texto",
+          "mode?": {
+            "um": [
+              "replace",
+              "prepend",
+              "append"
+            ]
+          },
+          "tables": {
+            "lista": {
+              "campos": {
+                "caption": "texto",
+                "head": {
+                  "lista": "texto"
+                },
+                "rows": {
+                  "lista": {
+                    "lista": "texto"
+                  }
+                },
+                "note?": "texto",
+                "section?": "texto",
+                "wordClass?": {
+                  "um": [
+                    "verb",
+                    "noun",
+                    "adjective",
+                    "adverb",
+                    "pronoun",
+                    "preposition",
+                    "particle",
+                    "proper",
+                    "numeral",
+                    "conjunction",
+                    "article",
+                    "determiner"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
   "pt/participios-duplos": {
     "descricao": "Infinitivo -> particípio irregular",
     "origem": "engines/por.ts:PART2",
@@ -10840,6 +11607,65 @@
       }
     }
   },
+  "ru/paradigmas-completos": {
+    "descricao": "Paradigma completo declarativo em JSON (substitui, antepõe ou anexa tabelas inteiras para uma forma/lema sem editar o motor)",
+    "origem": "jsonOverrides.ts:PARADIGMAS_COMPLETOS",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": "texto",
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "wikiUrl?": "texto",
+          "mode?": {
+            "um": [
+              "replace",
+              "prepend",
+              "append"
+            ]
+          },
+          "tables": {
+            "lista": {
+              "campos": {
+                "caption": "texto",
+                "head": {
+                  "lista": "texto"
+                },
+                "rows": {
+                  "lista": {
+                    "lista": "texto"
+                  }
+                },
+                "note?": "texto",
+                "section?": "texto",
+                "wordClass?": {
+                  "um": [
+                    "verb",
+                    "noun",
+                    "adjective",
+                    "adverb",
+                    "pronoun",
+                    "preposition",
+                    "particle",
+                    "proper",
+                    "numeral",
+                    "conjunction",
+                    "article",
+                    "determiner"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
   "ru/pares-aspecto": {
     "descricao": "Imperfectivo -> perfectivo",
     "origem": "engines/rus.ts:ASPECT_PAIRS",
@@ -11534,6 +12360,65 @@
           },
           "tableCaption?": "texto",
           "wikiUrl?": "texto"
+        }
+      }
+    }
+  },
+  "zh/paradigmas-completos": {
+    "descricao": "Paradigma completo declarativo em JSON (substitui, antepõe ou anexa tabelas inteiras para uma forma/lema sem editar o motor)",
+    "origem": "jsonOverrides.ts:PARADIGMAS_COMPLETOS",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "lemma?": "texto",
+          "kindId?": "texto",
+          "kindLabel?": "texto",
+          "gloss?": "texto",
+          "extra?": "texto",
+          "notes?": {
+            "lista": "texto"
+          },
+          "wikiUrl?": "texto",
+          "mode?": {
+            "um": [
+              "replace",
+              "prepend",
+              "append"
+            ]
+          },
+          "tables": {
+            "lista": {
+              "campos": {
+                "caption": "texto",
+                "head": {
+                  "lista": "texto"
+                },
+                "rows": {
+                  "lista": {
+                    "lista": "texto"
+                  }
+                },
+                "note?": "texto",
+                "section?": "texto",
+                "wordClass?": {
+                  "um": [
+                    "verb",
+                    "noun",
+                    "adjective",
+                    "adverb",
+                    "pronoun",
+                    "preposition",
+                    "particle",
+                    "proper",
+                    "numeral",
+                    "conjunction",
+                    "article",
+                    "determiner"
+                  ]
+                }
+              }
+            }
+          }
         }
       }
     }
