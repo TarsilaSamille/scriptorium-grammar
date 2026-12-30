@@ -22,6 +22,8 @@ const FATOS: Fato[] = [
   ['grc', 'δείκνυμι', 'verb', ['δεικνύασι(ν)', 'ἔδειξα', 'δεικνῦσα']],
   ['grc', 'διαρρήγνυμι', 'verb', ['διέρρηξα', 'διαρρήγνυς']],
   ['grc', 'ἔρχομαι', 'verb', ['ἦλθον', 'ἐλεύσομαι', 'ἐλήλυθα']],
+  // Digitados na busca, chegam com a classe errada ou sem classe.
+  ['grc', 'μέγας', 'noun', ['μέγας', 'μεγάλου', 'μεγάλη'], ['μέγου']],
   // Latim
   ['la', 'fero', 'verb', ['tuli', 'fert', 'ferre']],
   ['la', 'domus', 'noun', ['domum', 'domos', 'domibus']],

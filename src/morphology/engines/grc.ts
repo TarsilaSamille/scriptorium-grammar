@@ -1871,7 +1871,8 @@ function analyzeGreekWordImpl(
   }
 
   // Só com a classe do verbete: μέγας, πολύς, ἀληθής, βαθύς, μείζων e os ordinais são adjetivos.
-  if (posHint === 'adjective') {
+  // μέγας e πολύς não se confundem com outra palavra: valem também sem a classe (busca digitada).
+  if (posHint === 'adjective' || /^(μέγας|πολύς)$/.test(lemma.normalize('NFC'))) {
     const adj = adjetivoIrregular(lemma, recessive);
     if (adj) return { lemma, kind: 'adjective', ...adj };
     if (/(^(πρῶτος|δεύτερος|τρίτος|τέταρτος|πέμπτος|ἕκτος|ἕβδομος|ὄγδοος|ἔνατος|δέκατος)|δέκατος|στός)$/.test(lemma.normalize('NFC'))) {
