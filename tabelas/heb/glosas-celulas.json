@@ -1,23 +1,114 @@
 {
-  "שמע": { "imperativo": { "שִׁמְעִי": { "pt": "ouve (f.)", "en": "hear (f.sg.)" } } },
+  "שמע": {
+    "imperativo": {
+      "שִׁמְעִי": {
+        "pt": "ouve (f.)",
+        "en": "hear (f.sg.)"
+      }
+    }
+  },
   "*": {
     "*": {
-      "הִמְלִיךְ": { "pt": "fez reinar; coroou" },
-      "וַיַּמְלֵךְ": { "pt": "e fez reinar" },
-      "וַיַּמְלִיכוּ": { "pt": "e fizeram reinar" },
-      "נִשְׁמַר": { "pt": "guardou-se; foi guardado" },
-      "תִּשָּׁמֵר": { "pt": "te guardarás; serás guardado" },
-      "אֱלֹהַי": { "pt": "meu Deus" },
-      "אֱלֹהֶיהָ": { "pt": "seu Deus (dela)" },
-      "אֱלֹהֵיהֶם": { "pt": "seu Deus (deles)" },
-      "אֱלֹהֵיהֶן": { "pt": "seu Deus (delas)" },
-      "דְּבָרֵנוּ": { "pt": "nossa palavra", "en": "our word" },
-      "דְּבָרֶיהָ": { "pt": "suas palavras (dela)", "en": "her words" },
-      "גְּדוֹלוֹת": { "pt": "grandes (fem. pl.)", "en": "great (f.pl.)" },
-      "מַלְכֵי": { "pt": "reis de", "en": "kings of" },
-      "מְלָכֵינוּ": { "pt": "nossos reis", "en": "our kings" },
-      "שִׁמְרוּ": { "pt": "guardai! (Qal imp. mpl)", "en": "keep! (Qal imp. m.pl.)" },
-      "שִׁמְּרוּ": { "pt": "guardaram (Pi'el qatal 3pl)", "en": "they kept (Pi'el qatal 3pl)" }
+      "הִמְלִיךְ": {
+        "pt": "fez reinar; coroou"
+      },
+      "וַיַּמְלֵךְ": {
+        "pt": "e fez reinar"
+      },
+      "וַיַּמְלִיכוּ": {
+        "pt": "e fizeram reinar"
+      },
+      "נִשְׁמַר": {
+        "pt": "guardou-se; foi guardado"
+      },
+      "תִּשָּׁמֵר": {
+        "pt": "te guardarás; serás guardado"
+      },
+      "אֱלֹהַי": {
+        "pt": "meu Deus"
+      },
+      "אֱלֹהֶיהָ": {
+        "pt": "seu Deus (dela)"
+      },
+      "אֱלֹהֵיהֶם": {
+        "pt": "seu Deus (deles)"
+      },
+      "אֱלֹהֵיהֶן": {
+        "pt": "seu Deus (delas)"
+      },
+      "דְּבָרֵנוּ": {
+        "pt": "nossa palavra",
+        "en": "our word"
+      },
+      "דְּבָרֶיהָ": {
+        "pt": "suas palavras (dela)",
+        "en": "her words"
+      },
+      "גְּדוֹלוֹת": {
+        "pt": "grandes (fem. pl.)",
+        "en": "great (f.pl.)"
+      },
+      "מַלְכֵי": {
+        "pt": "reis de",
+        "en": "kings of"
+      },
+      "מְלָכֵינוּ": {
+        "pt": "nossos reis",
+        "en": "our kings"
+      },
+      "שִׁמְרוּ": {
+        "pt": "guardai! (Qal imp. mpl)",
+        "en": "keep! (Qal imp. m.pl.)"
+      },
+      "שִׁמְּרוּ": {
+        "pt": "guardaram (Pi'el qatal 3pl)",
+        "en": "they kept (Pi'el qatal 3pl)"
+      },
+      "כִּתְּבוּ": {
+        "pt": "escreveram"
+      },
+      "כּוֹתֵב": {
+        "pt": "escrevendo; escriba"
+      },
+      "כּוֹתֶבֶת": {
+        "pt": "escrevendo (fem.)"
+      },
+      "כּוֹתְבִים": {
+        "pt": "escrevendo; escribas"
+      },
+      "כּוֹתְבוֹת": {
+        "pt": "escrevendo (fem. pl.)"
+      },
+      "בָּנַיִךְ": {
+        "pt": "teus filhos (fem.)"
+      },
+      "בָּנֵינוּ": {
+        "pt": "nossos filhos"
+      },
+      "בְּנֵיכֶן": {
+        "pt": "vossos filhos (fem.)"
+      },
+      "בְּנֵיהֶם": {
+        "pt": "seus filhos (deles)"
+      },
+      "בְּנֵיהֶן": {
+        "pt": "seus filhos (delas)"
+      },
+      "שַׁבְתָּ": {
+        "pt": "voltaste; retornaste"
+      },
+      "לָשׁוּב": {
+        "pt": "voltar; retornar"
+      },
+      "וַיִּרְאוּ": {
+        "pt": "e viram"
+      },
+      "עָרַי": {
+        "pt": "minhas cidades"
+      },
+      "עָרֶיךָ": {
+        "pt": "tuas cidades"
+      }
     }
   }
 }

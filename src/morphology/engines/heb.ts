@@ -9,6 +9,7 @@
 // Mesma interface MorphTable[] do módulo grego (grc.ts).
 
 import { semProto } from '../semProto';
+import { classeDoHomografo } from '../homografos';
 import HEB_PUNCTUAL_JSON from '../../../tabelas/heb/palavras-fixas.json';
 import NOUN_LEXICON_FOR_VOW from '../../../tabelas/heb/substantivos.json';
 import PREP_SUFFIX_JSON from '../../../tabelas/heb/preposicoes-sufixos.json';
@@ -613,6 +614,32 @@ const WAYY_IRREGULAR: Record<string, string[]> = semProto(WAYY_IRREGULAR_JSON) a
 function wayyiqtolRow(b: string, r3: R3): string[] {
   const key = r3.join('').replace(/ך/g, 'כ').replace(/כ$/, 'ך');
   if (b === 'paal' && WAYY_IRREGULAR[key]) return WAYY_IRREGULAR[key];
+  // Raízes ocas (ע״ו / ע״י, ex. שׁוּב, קוּם, שִׂים): wayyiqtol Pa’al (וַיָּשָׁב / וַיָּשֶׂם) e Hif’il (וַיָּשֶׁב).
+  const [a, c2, c3] = r3;
+  if ((c2 === 'ו' || c2 === 'י') && c3 !== 'ה') {
+    if (b === 'paal') {
+      const shortV = c2 === 'י' ? 'ֶ' : 'ָ';
+      const longV = c2 === 'י' ? 'ִי' : 'וּ';
+      return [
+        `וַיָּ${a}${shortV}${c3}`,
+        `וַתָּ${a}${shortV}${c3}`,
+        `וַתָּ${a}${longV}${c3}ִי`,
+        `וָאָ${a}${longV}${c3}`,
+        `וַיָּ${a}${longV}${c3}וּ`,
+        `וַנָּ${a}${shortV}${c3}`,
+      ];
+    }
+    if (b === 'hifil') {
+      return [
+        `וַיָּ${a}ֶ${c3}`,
+        `וַתָּ${a}ֶ${c3}`,
+        `וַתָּ${a}ִי${c3}ִי`,
+        `וָאָ${a}ֵ${c3}`,
+        `וַיָּ${a}ִי${c3}וּ`,
+        `וַנָּ${a}ֶ${c3}`,
+      ];
+    }
+  }
   const full = futStem(b, r3);
   const st = b === 'hitpael' ? full.slice(2) : full; // hitpael: o prefixo traz o próprio ת
   const [y, t, , n1] = WAYY_PREFIX[b];
@@ -819,6 +846,15 @@ function imperatives(b: string, [a, c2, c3]: R3): string[][] {
 function infinitives(b: string, [a, c2, c3]: R3): [string, string] {
   const lg = isLamedGuttural(c3);
   const lh = isLamedHe(c3);
+  if ((c2 === 'ו' || c2 === 'י') && c3 !== 'ה') {
+    if (b === 'paal') {
+      const v = c2 === 'י' ? 'ִי' : 'וּ';
+      return [`לָ${a}${v}${c3}`, `${a}וֹ${c3}`];
+    }
+    if (b === 'hifil') {
+      return [`לְהָ${a}ִי${c3}`, `הָ${a}ֵ${c3}`];
+    }
+  }
   if (lh) {
     // לִהְיוֹת, לַעֲשׂוֹת, לְגַלּוֹת, לְהַגְלוֹת, לְהִגָּלוֹת (construto em -וֹת).
     const cons: Record<string, [string, string]> = {
@@ -864,21 +900,37 @@ function infinitives(b: string, [a, c2, c3]: R3): [string, string] {
 function participles(b: string, [a, c2, c3]: R3): string[][] {
   const qalMark = qalDagesh(a);
   const nifalMark = nifalDagesh(c2);
-  if (c3 === 'ה' && b === 'paal') {
-    return [
-      [
-        `${a}${qalMark}וֹ${c2}ֶה`,
-        `${a}${qalMark}וֹ${c2}ָה`,
-        `${a}${qalMark}וֹ${c2}ִים`,
-        `${a}${qalMark}וֹ${c2}וֹת`,
-      ],
-      [
-        `${a}ָ${qalMark}${c2}וּי`,
-        `${a}ְ${qalMark}${c2}וּיָה`,
-        `${a}ְ${qalMark}${c2}וּיִים`,
-        `${a}ְ${qalMark}${c2}וּיוֹת`,
-      ],
-    ];
+  if (c3 === 'ה') {
+    const dg = 'אהחער'.includes(c2) ? '' : '\u05BC';
+    switch (b) {
+      case 'paal':
+        return [
+          [
+            `${a}${qalMark}וֹ${c2}ֶה`,
+            `${a}${qalMark}וֹ${c2}ָה`,
+            `${a}${qalMark}וֹ${c2}ִים`,
+            `${a}${qalMark}וֹ${c2}וֹת`,
+          ],
+          [
+            `${a}ָ${qalMark}${c2}וּי`,
+            `${a}ְ${qalMark}${c2}וּיָה`,
+            `${a}ְ${qalMark}${c2}וּיִים`,
+            `${a}ְ${qalMark}${c2}וּיוֹת`,
+          ],
+        ];
+      case 'nifal':
+        return [[`נִ${a}ְ${c2}ֶה`, `נִ${a}ְ${c2}ָה`, `נִ${a}ְ${c2}ִים`, `נִ${a}ְ${c2}וֹת`]];
+      case 'piel':
+        return [[`מְ${a}ַ${c2}${dg}ֶה`, `מְ${a}ַ${c2}${dg}ָה`, `מְ${a}ַ${c2}${dg}ִים`, `מְ${a}ַ${c2}${dg}וֹת`]];
+      case 'pual':
+        return [[`מְ${a}ֻ${c2}${dg}ֶה`, `מְ${a}ֻ${c2}${dg}ָה`, `מְ${a}ֻ${c2}${dg}ִים`, `מְ${a}ֻ${c2}${dg}וֹת`]];
+      case 'hifil':
+        return [[`מַ${a}ְ${c2}ֶה`, `מַ${a}ְ${c2}ָה`, `מַ${a}ְ${c2}ִים`, `מַ${a}ְ${c2}וֹת`]];
+      case 'hufal':
+        return [[`מָ${a}ְ${c2}ֶה`, `מָ${a}ְ${c2}ָה`, `מָ${a}ְ${c2}ִים`, `מָ${a}ְ${c2}וֹת`]];
+      default:
+        return [[`מִתְ${a}ַ${c2}${dg}ֶה`, `מִתְ${a}ַ${c2}${dg}ָה`, `מִתְ${a}ַ${c2}${dg}ִים`, `מִתְ${a}ַ${c2}${dg}וֹת`]];
+    }
   }
   if ((c2 === 'ו' || c2 === 'י') && c3 !== 'ה' && b === 'paal') {
     return [
@@ -1406,7 +1458,19 @@ function fixHifilForm(form: string, binyan: 'hifil' | 'hufal', peYod: boolean, w
   }
   if (peYod) {
     const v = binyan === 'hifil' ? '\u05D5\u05B9' : '\u05D5\u05BC';
+    // Ao substituir הִידְ / הָידְ por הוֹד / הוּד, a sílaba abre e o dagesh lene
+    // em C2 (בגדכפת) não cabe mais (הוֹדִיעַ / הוּדַע, nunca הוֹדִּיעַ / הוּדַּע).
+    f = f.replace(
+      /([הימתאנ])([\u05B4\u05B7\u05B8])(\u05BC?)[\u05D9\u05D4]\u05B0([\u05D0-\u05EA])([\u05B0-\u05BB]?)\u05BC/g,
+      `$1$3${v}$4$5`,
+    );
     f = f.replace(/([הימתאנ])([\u05B4\u05B7\u05B8])(\u05BC?)[\u05D9\u05D4]\u05B0/, (_m, p, _vv, dg) => `${p}${dg}${v}`);
+    // Remove também dagesh lene que tenha ficado após וֹ/וּ (ex. מוֹדִּיע → מוֹדִיע, הוּדַּע → הוּדַע).
+    f = f.replace(/(\u05D5[\u05B9\u05BC])([\u05D0-\u05EA])([\u05B0-\u05BB]?)\u05BC/g, '$1$2$3');
+  }
+  // Pataḥ furtivo em ע/ח final após vogal alta/longa (הוֹדִיעַ, לְהוֹדִיעַ, מוֹדִיעַ, וַיּוֹדֵעַ).
+  if (binyan === 'hifil' && !lamedHe) {
+    f = f.replace(/(\u05B4\u05D9|\u05B5)([עח])$/, '$1$2\u05B7');
   }
   return f.normalize('NFC');
 }
@@ -1931,13 +1995,15 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
     ['ו', '3ª ms (“dele”)'],
     ['ה', '3ª fs (“dela”)'],
   ];
-  for (const [suf, label] of nomSufs) {
-    if (bare.endsWith(suf) && bare.length >= suf.length + 3) {
-      const stem = bare.slice(0, -suf.length);
-      if (lookupNoun(stem) && !CORE_HEB_VERBS_JSON.includes(bare)) {
-        const a = nounResult(stem, input);
-        a.notes.unshift(`“${input}” = ${stem} + sufixo pronominal ${label}.`);
-        return withChain(a);
+  if (!lookupNoun(bare)) {
+    for (const [suf, label] of nomSufs) {
+      if (bare.endsWith(suf) && bare.length >= suf.length + 3) {
+        const stem = bare.slice(0, -suf.length);
+        if (lookupNoun(stem) && !CORE_HEB_VERBS_JSON.includes(bare)) {
+          const a = nounResult(stem, input);
+          a.notes.unshift(`“${input}” = ${stem} + sufixo pronominal ${label}.`);
+          return withChain(a);
+        }
       }
     }
   }
@@ -2019,6 +2085,21 @@ function analyzeHebrewWordImpl(raw: string): HebrewAnalysis {
   const comFinal = (x: string) => x.replace(/[כמנפצ]$/, (c) => ({ כ: 'ך', מ: 'ם', נ: 'ן', פ: 'ף', צ: 'ץ' })[c] ?? c);
   const temRaiz = (x: string) => VERB_SET.has(x) || VERB_SET.has(comFinal(x));
   const verbRootHit = temRaiz(bare) || temRaiz(bare.slice(-3)) || temRaiz(bare.slice(0, 3));
+  // ERR-931: homógrafos apontados (ex. זָכַר verbo Qal “lembrar” vs. זָכָר substantivo “macho”).
+  const homographClass = classeDoHomografo('heb', pointedIn);
+  if (homographClass === 'verb') {
+    const rootH = extractRoot(effInput);
+    const resH = withChain(verbResult(input, rootH));
+    if (pointedIn.normalize('NFC') === 'זָכַר') {
+      resH.notes.unshift(
+        '“זָכַר” (com pataḥ na 2ª sílaba) é o verbo Qal “lembrar” — não confundir com o substantivo זָכָר (“macho”, com qamats) nem זֵכֶר (“memorial”).',
+      );
+    }
+    return resH;
+  }
+  if (homographClass === 'noun' && lookupNoun(bare)) {
+    return withChain(nounWithDual(input, effInput, bare));
+  }
   // Raízes verbais bíblicas nucleares (הלך, נתן, בוא) não devem ser sequestradas por substantivo homógrafo raro.
   const CORE_HEB_VERBS = new Set<string>(CORE_HEB_VERBS_JSON);
   if (lookupNoun(bare) && !verbal && !CORE_HEB_VERBS.has(bare)) return withChain(nounWithDual(input, effInput, bare));

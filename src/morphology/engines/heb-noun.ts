@@ -228,6 +228,8 @@ export function guessClass(
     if (entry.g === 'm' && cons.endsWith('ה') && cons.length >= 3)
       return { cls: 'other', inferred: false };
     if (cons.endsWith('ה') && cons.length > 2) return { cls: 'fem-ah', inferred: false };
+    if (entry.g === 'm' && cons.endsWith('ת') && cons.length > 2)
+      return { cls: 'other', inferred: false };
     if (cons.endsWith('ת') && cons.length > 2) {
       const isIt = /\u05B4\u05D9\u05EA$/.test(entry.v.normalize('NFD').replace(/[\u0591-\u05AF\u05BD\u05C1\u05C2]/g, ''));
       return { cls: isIt ? 'fem-it' : 'fem-et', inferred: false };
@@ -510,6 +512,10 @@ export function analyzeHebrewNoun(rawInput: string): NounAnalysis | null {
     const fixed = entry.csg.normalize('NFC').replace(/[ךםןףץ]([\u0591-\u05C7]*)$/, (m, marks) => medial(m[0]) + marks.replace(/\u05B0/g, ''));
     sA = fixed;
     sB = `${fixed}ְ`;
+  } else if (cls === 'other' && entry?.g === 'm' && cons.endsWith('ת') && entry.csg) {
+    // ERR-931: בַּיִת → construto בֵּית, sufixos sobre ele (בֵּיתִי, בֵּיתְךָ, בֵּיתוֹ).
+    sA = entry.csg;
+    sB = `${entry.csg}ְ`;
   } else if (entry?.g === 'm' && cons.endsWith('ה') && cons.length >= 3) {
     // Lamed-he masculino (רֹעֶה): tema = base sem a vogal final + ה.
     const stem = baseVow.replace(/ֶה$/, '');
@@ -521,7 +527,19 @@ export function analyzeHebrewNoun(rawInput: string): NounAnalysis | null {
   const semFurtivo = (x: string) => x.normalize('NFC').replace(/([חעה]\u05BC?)\u05B7$/, '$1');
   sA = sA && semFurtivo(sA);
   sB = sB && sB.normalize('NFC').replace(/([חעה]\u05BC?)\u05B7(\u05B0)$/, '$1$2');
-  if (sA) {
+  const IRREG_SG_SUFFIXES: Record<string, string[]> = {
+    בנ: ['בְּנִי', 'בִּנְךָ', 'בְּנֵךְ', 'בְּנוֹ', 'בְּנָהּ', 'בְּנֵנוּ', 'בִּנְכֶם', 'בִּנְכֶן', 'בְּנָם', 'בְּנָן'],
+  };
+  const irregSg = IRREG_SG_SUFFIXES[cons];
+  if (irregSg) {
+    tables.push({
+      caption: 'Sufixos pronominais — singular (“meu filho”, “teu filho”…) ',
+      head: ['pessoa', 'forma'],
+      rows: SUF_PERSONS.map((p, i) => [p, irregSg[i]]),
+      note: 'Ex.: בְּנִי “meu filho”, בִּנְךָ “teu filho”, בְּנוֹ “o filho dele”.',
+      section: sec,
+    });
+  } else if (sA) {
     tables.push({
       caption: 'Sufixos pronominais — singular (“minha terra”, “tua palavra”…) ',
       head: ['pessoa', 'forma'],
@@ -554,9 +572,12 @@ export function analyzeHebrewNoun(rawInput: string): NounAnalysis | null {
           // ERR-134: o plural masculino já termina em -ִים; somar -ַי ao tema
           // consonantal "בני" duplicava o yod (בניַי). Tema leve = plural
           // absoluto sem -ִים (בָּנַי); tema pesado = construto sem -ֵי (בְּנֵיכֶם).
-          const light = /\u05B4?ים$/.test(entry.pl)
-            ? entry.pl.replace(/\u05B4?ים$/, '')
-            : plStem.replace(/י$/, '');
+          const plNfd = entry.pl.normalize('NFD');
+          const light = /\u05B4\u05BC?ים$/.test(plNfd)
+            ? plNfd.replace(/\u05B4(\u05BC?)ים$/, '$1').normalize('NFC')
+            : /\u05B4?ים$/.test(entry.pl)
+              ? entry.pl.replace(/\u05B4?ים$/, '')
+              : plStem.replace(/י$/, '');
           const heavy = entry.cpl && /\u05B5י$/.test(entry.cpl)
             ? entry.cpl.replace(/\u05B5י$/, '')
             : light;
@@ -571,7 +592,7 @@ export function analyzeHebrewNoun(rawInput: string): NounAnalysis | null {
             `${heavy}ֵיכֶן`,
             `${heavy}ֵיהֶם`,
             `${heavy}ֵיהֶן`,
-          ];
+          ].map((x) => x.normalize('NFC'));
         })();
     tables.push({
       caption: 'Sufixos pronominais — plural (“minhas palavras”…) ',
