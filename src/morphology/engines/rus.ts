@@ -23,7 +23,13 @@ import RU_IRREG_NOUNS_JSON from '../../../tabelas/ru/substantivos-irregulares.js
 import RU_MASC_JSON from '../../../tabelas/ru/substantivos-masculinos.json';
 import RU_SHORT_ADJ_JSON from '../../../tabelas/ru/adjetivos-forma-curta.json';
 import RU_MASC_MOLE_JSON from '../../../tabelas/ru/masculinos-em-mole.json';
-const RU_MASC_MOLE = new Set<string>(RU_MASC_MOLE_JSON as string[]);
+const RU_MASC_MOLE = new Set<string>(RU_MASC_MOLE_JSON.lista);
+const RU_MOLE_TEMAS: Record<string, string> = semProto(RU_MASC_MOLE_JSON.temas) as unknown as Record<string, string>;
+const RU_MOLE_PLURAIS: Record<string, string[]> = semProto(RU_MASC_MOLE_JSON.plurais) as unknown as Record<string, string[]>;
+const RU_MOLE_TONICO = new Set<string>(RU_MASC_MOLE_JSON.instrumentalTonico);
+const RU_MOLE_ANIMADO = new Set<string>(RU_MASC_MOLE_JSON.animados);
+/** Em -ь, são masculinos os da lista e os agentes em -тель (учитель, житель). */
+const ehMascMole = (low: string): boolean => low.endsWith('ь') && (RU_MASC_MOLE.has(low) || /[аеиы]тель$/.test(low) && low !== 'обитель' && low !== 'добродетель');
 import { verbLemma } from '../verbLemmas';
 import { detectProperNoun } from '../properNouns';
 import { lazyLemmaIndex, lemmaOfForm } from '../fullIndex';
@@ -71,9 +77,10 @@ export const RUSSIAN_KIND_LABEL: Record<RussianKind, string> = semProto(RUSSIAN_
 
 const CASES = ['nominativo', 'genitivo', 'dativo', 'acusativo', 'instrumental', 'preposicional'];
 
-// Regra ortográfica: depois de г/к/х, ж/ч/ш/щ, ц → -и (não -ы); -я/-ю→-а/-у.
+// Regra ortográfica: depois de г/к/х, ж/ч/ш/щ → -и (não -ы). Depois de ц a
+// terminação nominal é sempre -ы (отцы, овцы, птицы).
 function yi(stem: string): string {
-  return /[гкхжчшщц]$/.test(stem) ? 'и' : 'ы';
+  return /[гкхжчшщ]$/.test(stem) ? 'и' : 'ы';
 }
 
 interface FullIrreg {
@@ -295,6 +302,74 @@ const RU_FEM_ANIMADOS = new Set([
   'судья', 'слуга', 'старейшина', 'юноша', 'мужчина', 'пророк', 'левит',
 ]);
 
+/** Femininos com terminação tônica: instrumental душой, овцой, землёй. */
+const RU_FEM_TONICOS = new Set(['душа', 'овца', 'свеча', 'межа', 'лапша', 'парча', 'саранча', 'каланча', 'земля', 'судья', 'семья', 'змея', 'скамья', 'свинья', 'статья', 'заря', 'броня', 'стезя', 'ноздря', 'клешня', 'родня', 'простыня', 'полынья', 'ладья', 'западня', 'тля', 'швея', 'колея', 'чешуя', 'струя']);
+
+/** Genitivo plural em -Ø dos femininos, com a vogal móvel quando o tema termina em consoante + к. */
+function femGenPl(st: string, hard: boolean): string {
+  if (hard) {
+    const k = /^(.*)([бвгдзлмнпрстфжчшщйь])к$/.exec(st);
+    if (!k) return st;
+    if (/[йь]/.test(k[2])) return `${k[1]}ек`;
+    return `${k[1]}${k[2]}${/[жчшщ]/.test(k[2]) ? 'е' : 'о'}к`;
+  }
+  if (st.endsWith('и')) return `${st.slice(0, -1)}ий`; // Мария → Марий, молния → молний
+  if (st.endsWith('ь')) return `${st.slice(0, -1)}ий`; // гостья → гостий, пророчья
+  if (/[аеоуэыюя]$/.test(st)) return `${st}й`; // змея → змей, шея → шей
+  return `${st}ь`;
+}
+
+/** Substantivos masculinos em -й: иудей → иудея, край → края, ручей → ручья. */
+const RU_J_MOVEL = new Set(['ручей', 'муравей', 'воробей', 'соловей', 'улей', 'репей']);
+function mascJotTable(word: string): MorphTable {
+  const low = word.toLowerCase();
+  const st = RU_J_MOVEL.has(low) ? `${word.slice(0, -2)}ь` : word.slice(0, -1);
+  const animado = RU_ANIMADOS.has(low) || (/(?:ей|ий)$/.test(low) && !/^(ручей|улей|репей|елей|трофей|музей|жребий|алюминий|критерий)$/.test(low)) || low === 'змей';
+  const e = low === 'ручей' || low === 'муравей' || low === 'воробей' || low === 'соловей' || low === 'репей' ? 'ё' : 'е';
+  const nomPl = `${st}и`;
+  const genPl = `${st}${e}в`;
+  const pl = RU_PLURAIS[low] ?? [nomPl, genPl, `${st}ям`, animado ? genPl : nomPl, `${st}ями`, `${st}ях`];
+  return table(
+    `Substantivo masc. — ${word}`,
+    ['caso', 'singular', 'plural'],
+    [
+      [CASES[0], word, pl[0]],
+      [CASES[1], `${st}я`, pl[1]],
+      [CASES[2], `${st}ю`, pl[2]],
+      [CASES[3], animado ? `${st}я` : word, pl[3]],
+      [CASES[4], `${st}${e}м`, pl[4]],
+      [CASES[5], `${st}${low.endsWith('ий') ? 'и' : 'е'}`, pl[5]],
+    ],
+    animado ? 'Substantivo animado: o acusativo é igual ao genitivo.' : 'Inanimado: o acusativo é igual ao nominativo.',
+    SEC_NOUN,
+  );
+}
+
+/** Masculinos em -ь: день → дня, царь → царя, учитель → учителя. */
+function mascMoleTable(word: string): MorphTable {
+  const low = word.toLowerCase();
+  const tema = RU_MOLE_TEMAS[low];
+  const st = tema ? word[0] + tema.slice(1) : word.slice(0, -1);
+  const animado = RU_MOLE_ANIMADO.has(low) || low.endsWith('тель');
+  const nomPl = `${st}и`;
+  const genPl = `${st}ей`;
+  const pl = RU_MOLE_PLURAIS[low] ?? RU_PLURAIS[low] ?? [nomPl, genPl, `${st}ям`, animado ? genPl : nomPl, `${st}ями`, `${st}ях`];
+  return table(
+    `Substantivo masc. em -ь — ${word}`,
+    ['caso', 'singular', 'plural'],
+    [
+      [CASES[0], word, pl[0]],
+      [CASES[1], `${st}я`, pl[1]],
+      [CASES[2], `${st}ю`, pl[2]],
+      [CASES[3], animado ? `${st}я` : word, pl[3]],
+      [CASES[4], `${st}${RU_MOLE_TONICO.has(low) ? 'ём' : 'ем'}`, pl[4]],
+      [CASES[5], `${st}е`, pl[5]],
+    ],
+    `${animado ? 'Substantivo animado: o acusativo é igual ao genitivo.' : 'Inanimado: o acusativo é igual ao nominativo.'}${tema && tema !== low.slice(0, -1) ? ' A vogal do nominativo cai nos outros casos.' : ''}`,
+    SEC_NOUN,
+  );
+}
+
 function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gender: string } {
   const low = word.toLowerCase();
   const tables: MorphTable[] = [];
@@ -308,7 +383,12 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gend
     // ERR-121/GRAM-76: acusativo sg. -у/-ю (тьму, землю); tema mole -ям/-ями/-ях;
     // gen. pl. com vogal móvel nos casos conhecidos (земель).
     const RU_GEN_PL: Record<string, string> = semProto(RU_GEN_PL_JSON) as unknown as Record<string, string>;
-    const genPl = RU_GEN_PL[low] ?? (low.endsWith('ия') ? `${st.slice(0, -1)}ий` : hard ? st : `${st}ь`);
+    const genPl = RU_GEN_PL[low] ?? femGenPl(st, hard);
+    // Tema em sibilante ou ц com terminação átona: пищей, птицей (mas душой, овцой).
+    const instr = hard && !(/[жчшщц]$/.test(st) && !RU_FEM_TONICOS.has(low)) ? 'о' : 'е';
+    // Tônico e mole: землёй, судьёй, семьёй.
+    const instrMole = !hard && RU_FEM_TONICOS.has(low) ? 'ё' : 'е';
+    const vInstr = hard ? instr : instrMole;
     tables.push(
       table(
         `Substantivo fem. -а/-я — ${word}`,
@@ -316,11 +396,11 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gend
         [
           [CASES[0], word, pl(st)],
           [CASES[1], st + (hard ? yi(st) : 'и'), genPl],
-          [CASES[2], st + 'е', st + (hard ? 'ам' : 'ям')],
+          [CASES[2], st + (low.endsWith('ия') ? 'и' : 'е'), st + (hard ? 'ам' : 'ям')],
           // ERR-667: no plural, acusativo = nominativo (inanimado: земли) ou
           // genitivo (animado: жён, рабынь); só os animados levam as duas.
           [CASES[3], st + (hard ? 'у' : 'ю'), RU_FEM_ANIMADOS.has(low) || RU_ANIMADOS.has(low) ? genPl : pl(st)],
-          [CASES[4], `${st}${hard ? 'ой' : 'ей'} / ${st}${hard ? 'ою' : 'ею'}`, st + (hard ? 'ами' : 'ями')],
+          [CASES[4], `${st}${vInstr}й / ${st}${vInstr}ю`, st + (hard ? 'ами' : 'ями')],
           [CASES[5], st + (low.endsWith('ия') ? 'и' : 'е'), st + (hard ? 'ах' : 'ях')],
         ],
         'Acusativo sg. em -у/-ю; no plural = nominativo (inanimado) ou genitivo (animado). Instrumental arcaico -ою/-ею (водою).',
@@ -349,6 +429,28 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gend
       ),
     );
     notes.push('Neutros em -ие (искушение, слово Божие).');
+  } else if (/ь[её]$/.test(low)) {
+    gender = 'neutro, 2ª declinação';
+    const st = word.slice(0, -1);
+    const e = low.endsWith('ё') ? 'ё' : 'е';
+    const genPl = low === 'копьё' || low === 'копье' ? 'копий' : low === 'ружьё' || low === 'ружье' ? 'ружей' : low === 'платье' ? 'платьев' : `${st.slice(0, -1)}ий`;
+    tables.push(
+      table(
+        `Substantivo neutro — ${word}`,
+        ['caso', 'singular', 'plural'],
+        [
+          [CASES[0], word, st + 'я'],
+          [CASES[1], st + 'я', genPl],
+          [CASES[2], st + 'ю', st + 'ям'],
+          [CASES[3], word, st + 'я'],
+          [CASES[4], `${st}${e}м`, st + 'ями'],
+          [CASES[5], st + 'е', st + 'ях'],
+        ],
+        undefined,
+        SEC_NOUN,
+      ),
+    );
+    notes.push('Neutros em -ье/-ьё (копьё, жильё).');
   } else if (/[оёе]$/.test(low)) {
     gender = 'neutro, 2ª declinação';
     const st = word.slice(0, -1);
@@ -373,7 +475,11 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gend
       ),
     );
     notes.push('Neutros em -о/-е (слово, поле).');
-  } else if (/(?:сть|ть|дь|чь|шь|жь|щь)$/.test(low) && !RU_MASC_MOLE.has(low)) {
+  } else if (ehMascMole(low)) {
+    gender = 'masculino, 2ª declinação';
+    tables.push(mascMoleTable(word));
+    notes.push('2ª declinação masculina em -ь (день, царь, учитель).');
+  } else if (low.endsWith('ь')) {
     // ERR-537: -сть/-ть/-чь/-шь são femininos (благодать, радость, ночь):
     // tabela com singular e plural, em vez das colunas “masc. / fem.”.
     gender = 'feminino, 3ª declinação';
@@ -395,36 +501,22 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gend
         SEC_NOUN,
       ),
     );
-  } else if (low.endsWith('ь')) {
-    gender = 'masc./fem. em -ь (ver dicionário)';
-    const st = word.slice(0, -1);
-    tables.push(
-      table(
-        `Substantivo em -ь — ${word}`,
-        ['caso', 'masc. (день)', 'fem. (ночь)'],
-        [
-          [CASES[0], word, word],
-          [CASES[1], st + 'я', st + 'и'],
-          [CASES[2], st + 'ю', st + 'и'],
-          [CASES[3], word, word],
-          [CASES[4], st + 'ем', st + 'ью'],
-          [CASES[5], st + 'е', st + 'и'],
-        ],
-        'Masc. segue день; fem. segue ночь.',
-        SEC_NOUN,
-      ),
-    );
-    notes.push('-ь pode ser masculino (день) ou feminino (ночь) — ver dicionário.');
+  } else if (low.endsWith('й')) {
+    gender = 'masculino, 2ª declinação';
+    tables.push(mascJotTable(word));
+    notes.push('2ª declinação masculina em -й (край, иудей).');
   } else {
     gender = 'masculino, 2ª declinação';
     const st = RU_TEMAS[low] ?? word;
-    const animado = RU_ANIMADOS.has(low) || low === 'друг';
-    const conhecido = animado || Object.hasOwn(RU_TEMAS, low) || Object.hasOwn(RU_PLURAIS, low);
+    const animado = RU_ANIMADOS.has(low) || low === 'друг' || /[ая]нин$/.test(low);
+    const conhecido = animado || /[ая]нин$/.test(low) || Object.hasOwn(RU_TEMAS, low) || Object.hasOwn(RU_PLURAIS, low);
     // Após ц o plural é -ы (отцы); genitivo plural -ей após sibilante (мужей).
-    const nomPl = st + (/ц$/.test(st) ? 'ы' : yi(st));
+    const nomPl = st + yi(st);
     const atono = /[цжчшщ]$/.test(st) && !RU_TONICOS.has(low);
     const genPl = st + (/[жчшщ]$/.test(st) ? 'ей' : atono ? 'ев' : 'ов');
-    const pl = RU_PLURAIS[low] ?? [nomPl, genPl, `${st}ам`, animado ? genPl : nomPl, `${st}ами`, `${st}ах`];
+    // Povos e habitantes em -анин/-янин: египтянин → египтяне, египтян.
+    const povo = /[ая]нин$/.test(low) ? st.slice(0, -2) : '';
+    const pl = RU_PLURAIS[low] ?? (povo ? [`${povo}е`, povo, `${povo}ам`, povo, `${povo}ами`, `${povo}ах`] : undefined) ?? [nomPl, genPl, `${st}ам`, animado ? genPl : nomPl, `${st}ами`, `${st}ах`];
     // ERR-420: sem rótulos colados na forma (quebravam busca e glosa); a nota explica.
     const acSg = animado ? `${st}а` : word;
     tables.push(
@@ -453,8 +545,81 @@ function nounTables(word: string): { tables: MorphTable[]; notes: string[]; gend
 /** Adjetivos com -ой tônico no masculino (não viram -ый). */
 const RU_ADJ_OI = new Set(['святой', 'другой', 'золотой', 'молодой', 'живой', 'большой', 'дорогой', 'простой', 'слепой', 'немой', 'глухой', 'нагой', 'сухой', 'чужой', 'родной', 'злой', 'седой', 'худой', 'крутой', 'густой', 'пустой', 'святой', 'земной', 'иной', 'второй', 'мирской', 'людской', 'морской', 'мужской', 'лесной', 'полевой', 'дневной', 'ночной', 'боевой', 'роковой', 'голубой', 'прямой', 'тупой', 'косой', 'хромой']);
 
+/** Adjetivos possessivos com -ь- móvel (божий → божья, божьего) e третий. */
+const RU_ADJ_POSS = new Set(['божий', 'третий', 'вражий', 'человечий', 'волчий', 'лисий', 'птичий', 'овечий', 'козий', 'медвежий', 'верблюжий', 'коровий', 'рыбий', 'помещичий', 'пастуший', 'отрочий', 'вдовий', 'ястребий', 'вороний']);
+
+function possessivoRu(word: string): MorphTable[] | null {
+  const low = word.toLowerCase();
+  const head = ['caso', 'masc.', 'fem.', 'neutro', 'plural'];
+  const cap = `Adjetivo — ${word}`;
+  if (RU_ADJ_POSS.has(low)) {
+    const s = word.slice(0, -2);
+    const j = `${s}ь`;
+    // Божий tem, na Bíblia Sinodal, as formas eslavas em -и- (Божия, Божию, Божиим).
+    const sl = (end: string) => (low === 'божий' ? ` / ${s}и${end}` : '');
+    return [
+      table(
+        cap,
+        head,
+        [
+          [CASES[0], word, `${j}я${sl('я')}`, `${j}е${sl('е')}`, `${j}и${sl('и')}`],
+          [CASES[1], `${j}его${sl('его')}${low === 'божий' ? ` / ${s}ия` : ''}`, `${j}ей${sl('ей')}`, `${j}его${sl('его')}${low === 'божий' ? ` / ${s}ия` : ''}`, `${j}их${sl('их')}`],
+          [CASES[2], `${j}ему${sl('ему')}${low === 'божий' ? ` / ${s}ию` : ''}`, `${j}ей${sl('ей')}`, `${j}ему${sl('ему')}${low === 'божий' ? ` / ${s}ию` : ''}`, `${j}им${sl('им')}`],
+          [CASES[3], `${word} / ${j}его`, `${j}ю${sl('ю')}`, `${j}е${sl('е')}`, `${j}и / ${j}их${sl('и')}`],
+          [CASES[4], `${j}им${sl('им')}`, `${j}ей${sl('ей')}${low === 'божий' ? ` / ${s}иею` : ''}`, `${j}им${sl('им')}`, `${j}ими${sl('ими')}`],
+          [CASES[5], `${j}ем${sl('ем')}`, `${j}ей${sl('ей')}`, `${j}ем${sl('ем')}`, `${j}их${sl('их')}`],
+        ],
+        low === 'божий'
+          ? 'Adjetivo possessivo: fora do nominativo masculino entra -ь- (Божья, Божьего). As segundas formas (Божия, Божию) são eslavas e dominam na Bíblia Sinodal.'
+          : 'Fora do nominativo masculino entra -ь-: третья, третьего; não segue o modelo de синий.',
+        SEC_ADJ,
+      ),
+    ];
+  }
+  if (low === 'господень') {
+    const s = word.slice(0, -3) + 'н';
+    return [
+      table(
+        cap,
+        head,
+        [
+          [CASES[0], word, `${s}я`, `${s}е`, `${s}и`],
+          [CASES[1], `${s}я / ${s}его`, `${s}ей`, `${s}я / ${s}его`, `${s}их`],
+          [CASES[2], `${s}ю / ${s}ему`, `${s}ей`, `${s}ю / ${s}ему`, `${s}им`],
+          [CASES[3], `${word} / ${s}я / ${s}его`, `${s}ю`, `${s}е`, `${s}и / ${s}их`],
+          [CASES[4], `${s}им`, `${s}ей / ${s}ею`, `${s}им`, `${s}ими`],
+          [CASES[5], `${s}ем`, `${s}ей`, `${s}ем`, `${s}их`],
+        ],
+        'Adjetivo possessivo de Господь: a vogal -е- cai fora do nominativo masculino (Господня, Господне).',
+        SEC_ADJ,
+      ),
+    ];
+  }
+  if (/(?:ов|ев|ёв|ин|ын)$/.test(low)) {
+    return [
+      table(
+        cap,
+        head,
+        [
+          [CASES[0], word, `${word}а`, `${word}о`, `${word}ы`],
+          [CASES[1], `${word}а / ${word}ого`, `${word}ой`, `${word}а / ${word}ого`, `${word}ых`],
+          [CASES[2], `${word}у / ${word}ому`, `${word}ой`, `${word}у / ${word}ому`, `${word}ым`],
+          [CASES[3], `${word} / ${word}а / ${word}ого`, `${word}у`, `${word}о`, `${word}ы / ${word}ых`],
+          [CASES[4], `${word}ым`, `${word}ой / ${word}ою`, `${word}ым`, `${word}ыми`],
+          [CASES[5], `${word}ом`, `${word}ой`, `${word}ом`, `${word}ых`],
+        ],
+        'Adjetivo possessivo de pessoa (-ов, -ев, -ин): nominativo e acusativo com terminações curtas (Христова, Христову), os outros casos como adjetivo longo.',
+        SEC_ADJ,
+      ),
+    ];
+  }
+  return null;
+}
+
 function adjectiveTables(word: string): MorphTable[] {
   const low = word.toLowerCase();
+  const poss = possessivoRu(word);
+  if (poss) return poss;
   const m = low.match(/^(.*?)(ый|ой|ий)$/);
   const st = m ? word.slice(0, -2) : word;
   // ой após г/к/х/ж/ш/ч/щ forma o plural em -ие (другие, большие).
@@ -483,7 +648,7 @@ function adjectiveTables(word: string): MorphTable[] {
         [CASES[1], end('ого', 'его'), end('ой', 'ей'), end('ого', 'его'), end('ых', 'их')],
         [CASES[2], end('ому', 'ему'), end('ой', 'ей'), end('ому', 'ему'), end('ым', 'им')],
         [CASES[3], `${word} / ${end('ого', 'его')}`, end('ую', 'юю'), end('ое', 'ее'), `${end('ые', 'ие')} / ${end('ых', 'их')}`],
-        [CASES[4], end('ым', 'им'), end('ой', 'ей'), end('ым', 'им'), end('ыми', 'ими')],
+        [CASES[4], end('ым', 'им'), `${end('ой', 'ей')} / ${end('ою', 'ею')}`, end('ым', 'им'), end('ыми', 'ими')],
         [CASES[5], end('ом', 'ем'), end('ой', 'ей'), end('ом', 'ем'), end('ых', 'их')],
       ],
       'Acusativo masc. e plural: igual ao nominativo (inanimado) ou ao genitivo (animado). Duro (-ый) × mole (-ий, após sibilante). Comparativo: -ее (новее); superlativo самый + adjetivo.',
@@ -501,7 +666,7 @@ function shortAdjectiveTable(word: string): MorphTable[] {
   if (!/(ый|ий|ой)$/.test(low)) return [];
   if (!RU_SHORT_ADJ_LIST.has(low) && !/нный$/.test(low)) return [];
   const st = word.slice(0, -2);
-  const masc = /нн$/.test(st) ? st.slice(0, -1) : /[бвгдзклмпрстфхцчшщ]н$/.test(st) ? `${st.slice(0, -1)}ен` : st;
+  const masc = RU_SHORT_MASC[low] ?? (/нн$/.test(st) ? st.slice(0, -1) : /[бвгдзклмпрстфхцчшщ]н$/.test(st) ? `${st.slice(0, -1)}ен` : st);
   return [
     table(
       `Adjetivo (forma curta) — ${word}`,
@@ -512,12 +677,14 @@ function shortAdjectiveTable(word: string): MorphTable[] {
     ),
   ];
 }
-const RU_SHORT_ADJ_LIST = new Set<string>(RU_SHORT_ADJ_JSON);
+const RU_SHORT_MASC: Record<string, string> = semProto(RU_SHORT_ADJ_JSON.masculinos) as unknown as Record<string, string>;
+const RU_SHORT_ADJ_LIST = new Set<string>(RU_SHORT_ADJ_JSON.lista);
 
 // ERR-121/131/139: substantivos de declinação irregular.
 const RU_IRREG_NOUNS: Record<string, { sg: string[]; pl: string[]; note: string; gloss?: string }> = semProto(RU_IRREG_NOUNS_JSON) as unknown as Record<string, { sg: string[]; pl: string[]; note: string; gloss?: string }>;
+// Forma repetida em duas palavras (дети: ребёнок e дитя) fica com a primeira.
 const RU_IRREG_NOUN_OF: Record<string, string> = Object.fromEntries(
-  Object.entries(RU_IRREG_NOUNS).flatMap(([lemma, s]) =>
+  Object.entries(RU_IRREG_NOUNS).reverse().flatMap(([lemma, s]) =>
     [...s.sg, ...s.pl].flatMap((f) => f.split(/\s*\(|\)/)[0].trim()).filter(Boolean).map((f) => [f, lemma]),
   ),
 );
@@ -533,7 +700,7 @@ function ruFullFormIndex(): Record<string, string> {
   ruFullIdx = idx;
   return idx;
 }
-const RU_SHORT_ADJ = new Set<string>(RU_SHORT_ADJ_JSON);
+const RU_SHORT_ADJ = new Set<string>(RU_SHORT_ADJ_JSON.lista);
 
 export function analyzeRussianWord(input: string, opts?: { posHint?: string | null }): RussianAnalysis | null {
   const word = input.trim().toLowerCase();
@@ -657,7 +824,7 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
   // Formas flexionadas que caíam no fallback de substantivo (светит → *светит
   // com plural inventado): o lema é o infinitivo, não a superfície.
   const RU_SURFACE: Record<string, string> = semProto(RU_SURFACE_JSON) as unknown as Record<string, string>;
-  const irrN = RU_IRREG_NOUN_OF[word];
+  const irrN = Object.hasOwn(RU_IRREG_NOUNS, word) ? word : RU_IRREG_NOUN_OF[word];
   if (irrN && hint !== 'verb') {
     const spec = RU_IRREG_NOUNS[irrN];
     return {
@@ -919,7 +1086,11 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
       notes: [`${word} → ${lema} (adjetivo com -ой tônico).`],
     };
   }
-  const adjM = word.match(/^(.*?)(ый|ой|ий|ая|яя|ое|ее|ые|ие|ую)$/);
+  if (hint === 'adjective' && possessivoRu(word)) {
+    const L = /^(божий|третий|господень)$/.test(word) ? word : word[0].toUpperCase() + word.slice(1);
+    return { lemma: L, kind: 'adjective', stem: word, conj: '—', tables: adjectiveTables(L), notes: ['Adjetivo possessivo.'] };
+  }
+  const adjM = hint === 'noun' && /[ие]й$/.test(word) ? null : word.match(/^(.*?)(ый|ой|ий|ая|яя|ое|ее|ые|ие|ую)$/);
     if (adjM && word.length > 4) {
       const end = adjM[2];
       // ERR-370/439: adjetivo tônico em -ой (святой, другой) fica -ой no lema.

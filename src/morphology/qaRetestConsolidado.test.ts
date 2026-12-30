@@ -42,7 +42,8 @@ describe('QA Consolidado 2026-12-04 — correções no motor scriptorium-grammar
       const a = grc.analyze(lemma, undefined, 'pt')!;
       for (const t of a.tables) {
         for (const row of t.rows) {
-          for (const cell of row.slice(1)) {
+          // A célula pode trazer variantes ("ἐλθέτωσαν / ἐλθόντων"): cada forma tem um acento.
+          for (const cell of row.slice(1).flatMap((c) => c.split(' / '))) {
             const accents = (cell.normalize('NFD').match(ACCENT_RE) ?? []).length;
             expect(accents).toBeLessThanOrEqual(1);
           }
@@ -137,7 +138,8 @@ describe('QA Consolidado 2026-12-04 — correções no motor scriptorium-grammar
       const a = grc.analyze(lemma, undefined, 'pt')!;
       for (const t of a.tables) {
         for (const row of t.rows) {
-          for (const cell of row.slice(1)) {
+          // A célula pode trazer variantes ("ἐλθέτωσαν / ἐλθόντων"): cada forma tem um acento.
+          for (const cell of row.slice(1).flatMap((c) => c.split(' / '))) {
             const accents = (cell.normalize('NFD').match(ACCENT_RE) ?? []).length;
             expect(accents).toBeLessThanOrEqual(1);
           }

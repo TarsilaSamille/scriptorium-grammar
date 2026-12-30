@@ -10,7 +10,7 @@
       {
         "caption": "Imperfeito — ser",
         "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
-        "rows": [["ativo", "ἤμην", "ἦς", "ἦν", "ἦμεν", "ἦτε", "ἦσαν"]]
+        "rows": [["ativo", "ἤμην", "ἦς / ἦσθα", "ἦν", "ἦμεν / ἤμεθα", "ἦτε", "ἦσαν"]]
       },
       {
         "caption": "Futuro — ser",
@@ -23,16 +23,31 @@
         "rows": [["ativo", "ὦ", "ᾖς", "ᾖ", "ὦμεν", "ἦτε", "ὦσι(ν)"]]
       },
       {
+        "caption": "Optativo — presente",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "εἴην", "εἴης", "εἴη", "εἶμεν", "εἶτε", "εἶεν"]]
+      },
+      {
         "caption": "Imperativo — presente",
         "head": ["", "2ª sg", "3ª sg", "2ª pl", "3ª pl"],
-        "rows": [["ativo", "ἴσθι", "ἔστω", "ἔστε", "ἔστων"]]
+        "rows": [["ativo", "ἴσθι", "ἔστω / ἤτω", "ἔστε", "ἔστωσαν / ἔστων"]]
       },
       {
         "caption": "Particípio — ser",
         "head": ["tempo", "masc.", "fem.", "neutro"],
         "rows": [["presente", "ὤν", "οὖσα", "ὄν"], ["futuro", "ἐσόμενος", "ἐσομένη", "ἐσόμενον"]]
       },
-      { "caption": "Infinitivos", "head": ["tempo", "forma"], "rows": [["presente", "εἶναι"], ["futuro", "ἔσεσθαι"]] }
+      { "caption": "Infinitivos", "head": ["tempo", "forma"], "rows": [["presente", "εἶναι"], ["futuro", "ἔσεσθαι"]] },
+      {
+        "caption": "Particípio presente ativo — ὤν",
+        "head": ["", "masc sg", "fem sg", "neutro sg", "masc pl", "fem pl", "neutro pl"],
+        "rows": [
+          ["nominativo", "ὤν", "οὖσα", "ὄν", "ὄντες", "οὖσαι", "ὄντα"],
+          ["genitivo", "ὄντος", "οὔσης", "ὄντος", "ὄντων", "οὐσῶν", "ὄντων"],
+          ["dativo", "ὄντι", "οὔσῃ", "ὄντι", "οὖσι(ν)", "οὔσαις", "οὖσι(ν)"],
+          ["acusativo", "ὄντα", "οὖσαν", "ὄν", "ὄντας", "οὔσας", "ὄντα"]
+        ]
+      }
     ],
     "notes": ["Verbo atemático: sem vogal temática; memorizar as formas."]
   },
@@ -47,13 +62,25 @@
       {
         "caption": "Mais-que-perfeito — saber",
         "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
-        "rows": [["ativo", "ᾔδη", "ᾔδης", "ᾔδει", "ᾔδεμεν", "ᾔδετε", "ᾔδεσαν"]]
+        "rows": [["ativo", "ᾔδειν", "ᾔδεις", "ᾔδει", "ᾔδειμεν", "ᾔδειτε", "ᾔδεισαν"]]
+      },
+      {
+        "caption": "Subjuntivo — perfeito — saber",
+        "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
+        "rows": [["ativo", "εἰδῶ", "εἰδῇς", "εἰδῇ", "εἰδῶμεν", "εἰδῆτε", "εἰδῶσι(ν)"]]
       },
       {
         "caption": "Futuro — saber",
         "head": ["", "1ª sg", "2ª sg", "3ª sg", "1ª pl", "2ª pl", "3ª pl"],
         "rows": [["ativo", "εἰδήσω", "εἰδήσεις", "εἰδήσει", "εἰδήσομεν", "εἰδήσετε", "εἰδήσουσι(ν)"]]
-      }
+      },
+      {
+        "caption": "Imperativo (2ª/3ª sg · 2ª/3ª pl)",
+        "head": ["", "2ª sg", "3ª sg", "2ª pl", "3ª pl"],
+        "rows": [["perf. ativo", "ἴσθι", "ἴστω", "ἴστε", "ἴστωσαν"]]
+      },
+      { "caption": "Infinitivos", "head": ["tempo", "ativo"], "rows": [["perfeito", "εἰδέναι"]] },
+      { "caption": "Particípios (nom. sg. masc.)", "head": ["tempo", "ativo (m)"], "rows": [["perfeito", "εἰδώς"]] }
     ],
     "notes": ["Forma de perfeito, tradução no presente: «sei»."]
   },

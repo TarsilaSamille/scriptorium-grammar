@@ -28,7 +28,7 @@ function search(lang: string, q: string) {
   const corr = correctedPos(tab, q);
   const hint = klass ?? (corr ? tagToClass(tab, corr, q) : null);
   const a = analyzeWithProperGate(ad, lemma, { posHint: (hint as never) ?? undefined, surface: q }, 'pt');
-  const cells = new Set((a?.tables ?? []).flatMap((t) => t.rows.flatMap((r) => r.slice(1))));
+  const cells = new Set((a?.tables ?? []).flatMap((t) => t.rows.flatMap((r) => r.slice(1).flatMap((c) => [c, ...c.split(/[\s/]+/)]))));
   return { opts, a, cells };
 }
 
@@ -92,9 +92,9 @@ const CASES: [string, string, string, string[]][] = [
   ['heb', 'שְׁמוֹ', 'שֵׁם', []],
   ['heb', 'וַיַּעַשׂ', 'עָשָׂה', []],
   // ERR-118 / ERR-129 / ERR-135
-  ['ar', 'كَانَتِ', 'كان', []],
-  ['ar', 'يَكُونُ', 'كان', []],
-  ['ar', 'جَاءَ', 'جاء', ['جِئْتُ', 'يَجِيءُ']],
+  ['ar', 'كَانَتِ', 'كَانَ', []],
+  ['ar', 'يَكُونُ', 'كَانَ', []],
+  ['ar', 'جَاءَ', 'جَاءَ', ['جِئْتُ', 'يَجِيءُ']],
   ['ar', 'يُؤْمِنُ', 'آمن', []],
   ['ar', 'أَعْطَاهُمْ', 'أعطى', []],
   ['ar', 'قُلُوبِ', 'قلب', []],

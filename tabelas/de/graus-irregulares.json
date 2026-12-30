@@ -19,5 +19,11 @@
   "scharf": { "comp": "schärfer", "sup": "schärfst" },
   "stolz": { "comp": "stolzer", "sup": "stolzest" },
   "klein": { "comp": "kleiner", "sup": "kleinst" },
-  "weise": { "comp": "weiser", "sup": "weisest" }
+  "weise": { "comp": "weiser", "sup": "weisest" },
+  "krank": { "comp": "kränker", "sup": "kränkst" },
+  "schwarz": { "comp": "schwärzer", "sup": "schwärzest" },
+  "nahe": { "comp": "näher", "sup": "nächst" },
+  "grob": { "comp": "gröber", "sup": "gröbst" },
+  "fromm": { "comp": "frömmer", "sup": "frömmst" },
+  "rot": { "comp": "röter", "sup": "rötest" }
 }

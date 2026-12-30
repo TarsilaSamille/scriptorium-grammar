@@ -25,6 +25,8 @@ import SEPARABLE_JSON from '../../../tabelas/de/prefixos-separaveis.json';
 import IRREGULARS_JSON from '../../../tabelas/de/verbos-irregulares.json';
 import MODALS_JSON from '../../../tabelas/de/verbos-modais.json';
 import DE_NIS_FEM_JSON from '../../../tabelas/de/femininos-nis.json';
+import DE_NOUNS_JSON from '../../../tabelas/de/substantivos.json';
+import DE_NOUN_ADJ_JSON from '../../../tabelas/de/substantivos-adjetivais.json';
 import DE_WEAK_MASC_JSON from '../../../tabelas/de/masculinos-fracos.json';
 import DE_SG_OF_PL_JSON from '../../../tabelas/de/plurais.json';
 import DE_ADJ_COMMON_JSON from '../../../tabelas/de/adjetivos.json';
@@ -372,18 +374,87 @@ const DE_WEAK_MASC = new Set<string>(DE_WEAK_MASC_JSON);
 // ERR-131/GRAM-76: plural (ou dativo plural) → singular do lema.
 const DE_SG_OF_PL: Record<string, string> = semProto(DE_SG_OF_PL_JSON) as unknown as Record<string, string>;
 
+// Gênero e plural conferidos (Lutherbibel 1912): vencem qualquer heurística.
+const DE_NOUNS: Record<string, [string, string]> = semProto({});
+for (const [w, d] of Object.entries(DE_NOUNS_JSON as unknown as Record<string, [string, string]>)) DE_NOUNS[w.toLowerCase()] = d;
+const DE_NOUN_KEYS = Object.keys(DE_NOUNS).filter((k) => k.length >= 4).sort((a, b) => b.length - a.length);
+const DE_ART_LABEL: Record<string, string> = { der: 'der (masc.)', die: 'die (fem.)', das: 'das (neutro)' };
+
+/** Gênero e plural do dicionário; o composto herda da última parte (Feigenbaum → Baum). */
+function dadosDoNome(word: string): [string, string] | null {
+  const low = word.toLowerCase();
+  if (DE_NOUNS[low]) return DE_NOUNS[low];
+  const fim = DE_NOUN_KEYS.find((k) => low.length >= k.length + 3 && low.endsWith(k));
+  if (!fim) return null;
+  const [art, pl] = DE_NOUNS[fim];
+  return [art, pl === '—' ? pl : word.slice(0, -fim.length) + pl.toLowerCase()];
+}
+
+const DE_NOUN_ADJ = new Set<string>(DE_NOUN_ADJ_JSON.masculinosOuFemininos);
+const DE_NOUN_ADJ_N = new Set<string>(DE_NOUN_ADJ_JSON.neutros);
+
+/** Adjetivo usado como substantivo: der Weise / ein Weiser, das Gute. */
+function substantivoAdjetival(rawWord: string): ReturnType<typeof nounTables> | null {
+  const low = rawWord.toLowerCase();
+  const hohe = /^hohe[rn]?priester$/.test(low);
+  const base = low.replace(/[rns]$/, '');
+  const neutro = DE_NOUN_ADJ_N.has(low) || DE_NOUN_ADJ_N.has(base);
+  if (!hohe && !neutro && !DE_NOUN_ADJ.has(low) && !(DE_NOUN_ADJ.has(base) && !DE_NOUNS[low])) return null;
+  const b0 = hohe ? 'Hohe' : (neutro ? (DE_NOUN_ADJ_N.has(low) ? low : base) : DE_NOUN_ADJ.has(low) ? low : base);
+  const W = b0.charAt(0).toUpperCase() + b0.slice(1);
+  const f = (end: string) => (hohe ? `${W}${end}priester` : `${W}${end}`);
+  const gs = hohe ? 's' : '';
+  const dp = hohe ? 'n' : '';
+  const rows = neutro
+    ? [
+        ['nominativo', `das ${f('')}`, `${f('s')}`, `die ${f('n')}`],
+        ['genitivo', `des ${f('n')}`, `${f('n')}`, `der ${f('n')}`],
+        ['dativo', `dem ${f('n')}`, `${f('m')}`, `den ${f('n')}`],
+        ['acusativo', `das ${f('')}`, `${f('s')}`, `die ${f('n')}`],
+      ]
+    : [
+        ['nominativo', `der ${f('')}`, `ein ${f('r')}`, `die ${f('n')} / ${f('')}`],
+        ['genitivo', `des ${f('n')}${gs}`, `eines ${f('n')}${gs}`, `der ${f('n')} / ${f('r')}`],
+        ['dativo', `dem ${f('n')}`, `einem ${f('n')}`, `den ${f('n')}${dp}`],
+        ['acusativo', `den ${f('n')}`, `einen ${f('n')}`, `die ${f('n')} / ${f('')}`],
+      ];
+  const gender = neutro ? 'das (neutro)' : 'der (masc.)';
+  return {
+    gender,
+    plural: f('n'),
+    tables: [
+      table(
+        `Declinação — ${f('')} (${neutro ? 'das' : hohe ? 'der' : 'der / die'}) · adjetivo substantivado`,
+        ['caso', neutro ? 'com das' : 'com der', neutro ? 'sem artigo' : 'com ein', 'plural'],
+        rows,
+        hohe
+          ? 'O adjetivo hoher também se declina dentro da palavra: der Hohepriester, des Hohenpriesters, ein Hoherpriester.'
+          : neutro
+            ? 'Adjetivo usado como substantivo: declina como adjetivo (das Gute, etwas Gutes).'
+            : `Adjetivo usado como substantivo: declina como adjetivo. Para mulher: die ${f('')}, der ${f('n')}.`,
+        'Substantivo',
+      ),
+    ],
+    notes: [`Declina como adjetivo: depois de der usa-se ${f('')}; depois de ein, ${f(neutro ? 's' : 'r')}.`],
+  };
+}
+
 function nounTables(rawWord: string): {
   tables: MorphTable[];
   notes: string[];
   gender: string;
   plural: string;
 } {
+  const adjetival = substantivoAdjetival(rawWord);
+  if (adjetival) return adjetival;
   const low = rawWord.toLowerCase();
+  const dado = dadosDoNome(rawWord ? rawWord.charAt(0).toUpperCase() + rawWord.slice(1) : rawWord);
   const word = rawWord ? rawWord.charAt(0).toUpperCase() + rawWord.slice(1) : rawWord;
   // Heurística de gênero + plural
   let gender = 'der (masc.)';
   if (/heit$|keit$|schaft$|ung$|tät$|ion$|ie$|ik$|e$|in$/.test(low)) gender = 'die (fem.)';
   if (/chen$|lein$|ment$|um$|tum$|o$|ma$/.test(low)) gender = 'das (neutro)';
+  if (/ling$/.test(low)) gender = 'der (masc.)';
   if (
     [
       'gnade',
@@ -437,7 +508,9 @@ function nounTables(rawWord: string): {
   // -nis: neutro por padrão (Geheimnis), feminino nos abstratos listados.
   if (low.endsWith('nis')) gender = DE_NIS_FEM.has(low) ? 'die (fem.)' : 'das (neutro)';
   const MIXED_MASC = new Set(['name', 'glaube', 'friede', 'wille', 'gedanke']);
-  if (DE_WEAK_MASC.has(low) || MIXED_MASC.has(low)) gender = 'der (masc.)';
+  if (low === 'erbe') gender = 'das (neutro)';
+  else if (DE_WEAK_MASC.has(low) || MIXED_MASC.has(low)) gender = 'der (masc.)';
+  if (dado) gender = DE_ART_LABEL[dado[0]];
   const umlautLast = (w: string): string =>
     w.replace(/(au|Au|[aouAOU])([^aouäöüAOUÄÖÜ]*)$/, (_, v: string, tail: string) => {
       const map: Record<string, string> = {
@@ -455,11 +528,16 @@ function nounTables(rawWord: string): {
   // Plurais irregulares lexicais: a regra mecânica *Anfange não existe.
   const PLURAL_IRREG: Record<string, string> = semProto(PLURAL_IRREG_JSON) as unknown as Record<string, string>;
   let plural = PLURAL_IRREG[low] ?? `${word}e`;
-  const weakMasc = DE_WEAK_MASC.has(low) || MIXED_MASC.has(low);
+  const weakMasc = (DE_WEAK_MASC.has(low) || MIXED_MASC.has(low)) && !(dado && dado[0] !== 'der');
   const mixedMasc = MIXED_MASC.has(low);
   if (low.endsWith('nis')) plural = `${word}se`;
   else if (PLURAL_IRREG[low]) plural = PLURAL_IRREG[low];
+  else if (dado) plural = dado[1];
   else if (weakMasc) plural = low.endsWith('e') ? `${word}n` : `${word}en`;
+  else if (/^ge.*e$/.test(low) || /(?:chen|lein)$/.test(low)) plural = word;
+  else if (/tum$/.test(low)) plural = `${word.slice(0, -2)}ümer`;
+  else if (/um$/.test(low) && low.length > 5) plural = `${word.slice(0, -2)}en`;
+  else if (gender.startsWith('die') && /in$/.test(low)) plural = `${word}nen`;
   else if (low.endsWith('e')) plural = `${word}n`;
   else if (/vater$|mutter$|bruder$/.test(low)) plural = umlautLast(word);
   else if (/el$|er$|en$/.test(low)) plural = word;
@@ -491,25 +569,36 @@ function nounTables(rawWord: string): {
     datSg = `${word}n`;
     accSg = `${word}n`;
   } else if (weakMasc) {
-    genSg = plural;
-    datSg = plural;
-    accSg = plural;
-  } else if (/[sßxz]$/.test(low)) {
-    genSg = `${word}es`;
+    const obl = low.endsWith('e') || low === 'bauer' || low === 'nachbar' ? `${word}n` : `${word}en`;
+    genSg = obl;
+    datSg = obl;
+    accSg = obl;
+  } else if (/[^aeiou]nis$/.test(low)) {
+    genSg = `${word}ses`;
     datSg = word;
     accSg = word;
-  } else if (/(er|el|en)$/.test(low)) {
+  } else if (/[sßxz]$/.test(low)) {
+    datSg = /[sz]$/.test(low) ? `${word} / ${word}e` : word;
+    genSg = /[rl]oß$/.test(low) && low !== 'schoß' ? `${word.slice(0, -1)}sses` : `${word}es`;
+    datSg = word;
+    accSg = word;
+  } else if (/(?<![ei])e[rln]$/.test(low)) {
+    // Final átono (Engel, Feuer); Meer, Heer e Tier são tônicos e fazem -(e)s.
     genSg = `${word}s`;
     datSg = word;
     accSg = word;
   } else {
     // ERR-383: duas formas separadas, para a busca contar Sohns e Sohnes.
     genSg = `${word}s / ${word}es`;
-    datSg = word;
+    // Dativo em -e (dem Hause, im Lande), comum na Lutherbibel.
+    datSg = /[aeiouäöüyh]$/.test(low) && !/(?:ch|sch|th|eh|uh|oh)$/.test(low) ? word : `${word} / ${word}e`;
     accSg = word;
   }
   const isDoubleWordPlural = low === 'wort';
-  const datPlCell = isDoubleWordPlural
+  const semPl = plural === '—';
+  const datPlCell = semPl
+    ? '—'
+    : isDoubleWordPlural
     ? 'den Worten / Wörtern'
     : `den ${plural}${/[ns]$/.test(plural) ? '' : 'n'}`;
   return {
@@ -520,10 +609,10 @@ function nounTables(rawWord: string): {
         `Declinação — ${word} (${gender}) · plural ${plural}`,
         ['caso', 'singular', 'plural'],
         [
-          ['nominativo', `${art[0]} ${word}`, `die ${plural}`],
-          ['genitivo', `${art[1]} ${genSg}`, `der ${plural}`],
+          ['nominativo', `${art[0]} ${word}`, semPl ? '—' : `die ${plural}`],
+          ['genitivo', `${art[1]} ${genSg}`, semPl ? '—' : `der ${plural}`],
           ['dativo', `${art[2]} ${datSg}`, datPlCell],
-          ['acusativo', `${art[3]} ${accSg}`, `die ${plural}`],
+          ['acusativo', `${art[3]} ${accSg}`, semPl ? '—' : `die ${plural}`],
         ],
         low === 'herz'
           ? 'Neutro irregular: gen. des Herzens, dat. dem Herzen, ac. das Herz.'
@@ -541,7 +630,9 @@ function nounTables(rawWord: string): {
       ...(isDoubleWordPlural
         ? ['Duplo plural de das Wort: Worte (palavras em discurso/frase) e Wörter (palavras isoladas/vocábulos).']
         : []),
-      `Gênero inferido: ${gender}. Plural inferido: ${plural} — confira no dicionário da aba Leitura.`,
+      ...(dado || weakMasc || PLURAL_IRREG[low]
+        ? [`Gênero: ${gender}.${semPl ? ' Usado quase só no singular.' : ` Plural: ${plural}.`}`]
+        : [`Gênero inferido: ${gender}. Plural inferido: ${plural} — confira no dicionário da aba Leitura.`]),
     ],
   };
 }
@@ -564,9 +655,15 @@ const DE_GRAU_OF: Record<string, string> = (() => {
 })();
 
 function adjectiveTables(lemma: string): MorphTable[] {
-  const s = lemma.endsWith('e') ? lemma.slice(0, -1) : lemma;
+  // hoch perde o c (hohe); dunkel, edel e teuer perdem o -e- do tema (dunkle, edle, teure).
+  const s =
+    lemma === 'hoch' ? 'hoh'
+    : /(?:el|auer|euer)$/.test(lemma) ? `${lemma.slice(0, -2)}${lemma.slice(-1)}`
+    : lemma.endsWith('e') ? lemma.slice(0, -1)
+    : lemma;
+  const semE = /(?:el|auer|euer)$/.test(lemma);
   const grau = DE_GRAUS[lemma.toLowerCase()];
-  const sup = grau ? `${grau.sup}en` : `${s}${/[dtzsßx]$/.test(s) ? 'e' : ''}sten`;
+  const sup = grau ? `${grau.sup}en` : `${semE ? lemma : s}${/[dtzsßx]$/.test(s) ? 'e' : ''}sten`;
   const mk = (caption: string, m: string[], f: string[], n: string[], p: string[]): MorphTable =>
     table(
       caption,
@@ -615,13 +712,15 @@ function adjectiveTables(lemma: string): MorphTable[] {
               ['superlativo atributivo', `der ${grau.sup}e`],
             ]
           : [
-              ['comparativo', `${s}er (stärker)`],
-              ['superlativo', `am ${sup} (am stärksten)`],
+              ['comparativo', `${s}er`],
+              ['superlativo', `am ${sup}`],
             ]),
       ],
       grau
         ? `Graus irregulares: ${lemma} → ${grau.comp} → am ${sup}.`
-        : 'Umlaut em monossílabos (groß → größer, stark → stärker).',
+        : semE
+          ? `O -e- do tema cai antes da terminação: ${lemma} → ${s}e.`
+          : undefined,
       'Adjetivo',
     ),
   ];
@@ -732,7 +831,34 @@ function separar(tables: MorphTable[], prefix: string, base: string, part2: stri
   tables.push(tabelaSubordinada(inf, subordinada));
 }
 
-export function analyzeGermanWord(
+/** Lassen, wissen, essen: a Lutherbibel escreve ß no fim da sílaba (läßt, wußte, ißt). */
+function comGrafiaAntiga(a: GermanAnalysis): GermanAnalysis {
+  if (!a.kind.startsWith('verb') || !/ss/.test(a.lemma) || a.tables.some((t) => t.caption.startsWith('Grafia antiga'))) return a;
+  const formas = new Set<string>();
+  for (const t of a.tables)
+    for (const row of t.rows)
+      for (const w of row.slice(1).join(' ').split(/[^\p{L}]+/u)) if (/ss(?![aeiouäöü])/.test(w)) formas.add(w);
+  if (!formas.size) return a;
+  return {
+    ...a,
+    tables: [
+      ...a.tables,
+      table(
+        `Grafia antiga — ${a.lemma}`,
+        ['hoje', 'Lutherbibel'],
+        [...formas].map((f) => [f, f.replace(/ss(?![aeiouäöü])/g, 'ß')]),
+        'Antes da reforma de 1996, ss virava ß no fim da sílaba. O texto bíblico daqui usa essa grafia.',
+        'Grafia antiga',
+      ),
+    ],
+  };
+}
+
+export function analyzeGermanWord(raw: string, opts?: { posHint?: string | null }): GermanAnalysis {
+  return comGrafiaAntiga(analyzeGermanWordBase(raw, opts));
+}
+
+function analyzeGermanWordBase(
   raw: string,
   opts?: { posHint?: string | null },
 ): GermanAnalysis {

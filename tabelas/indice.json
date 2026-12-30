@@ -11036,7 +11036,14 @@
     "descricao": "Adjetivos com forma curta",
     "origem": "engines/rus.ts:RU_SHORT_ADJ",
     "tipo": {
-      "conjunto": "texto"
+      "campos": {
+        "lista": {
+          "conjunto": "texto"
+        },
+        "masculinos": {
+          "mapa": "texto"
+        }
+      }
     }
   },
   "ru/aliases-lema": {
@@ -11566,7 +11573,25 @@
     "descricao": "Substantivos em -ь que são masculinos (путь, день); os demais em -сть/-ть/-чь são femininos",
     "origem": "engines/rus.ts:RU_MASC_MOLE",
     "tipo": {
-      "conjunto": "texto"
+      "campos": {
+        "lista": {
+          "conjunto": "texto"
+        },
+        "temas": {
+          "mapa": "texto"
+        },
+        "instrumentalTonico": {
+          "conjunto": "texto"
+        },
+        "animados": {
+          "conjunto": "texto"
+        },
+        "plurais": {
+          "mapa": {
+            "lista": "texto"
+          }
+        }
+      }
     }
   },
   "ru/notas-homografos": {
@@ -12461,6 +12486,183 @@
     "origem": "../utils/diacriticPolicy.ts:ZH_TRAD_TO_SIMP",
     "tipo": {
       "mapa": "texto"
+    }
+  },
+  "de/substantivos": {
+    "descricao": "Gênero (artigo) e plural dos substantivos; — quando só se usa no singular",
+    "origem": "engines/deu.ts:DE_NOUNS",
+    "tipo": {
+      "mapa": {
+        "tupla": [
+          "texto",
+          "texto"
+        ]
+      }
+    }
+  },
+  "de/substantivos-adjetivais": {
+    "descricao": "Adjetivos usados como substantivo (der Weise, das Gute)",
+    "origem": "engines/deu.ts:DE_NOUN_ADJ",
+    "tipo": {
+      "campos": {
+        "masculinosOuFemininos": {
+          "conjunto": "texto"
+        },
+        "neutros": {
+          "conjunto": "texto"
+        }
+      }
+    }
+  },
+  "la/genitivos-terceira": {
+    "descricao": "3ª declinação e adjetivos: genitivo, gênero neutro, tema em -i, -er que cai e adjetivos com graus",
+    "origem": "engines/latNome.ts:GEN",
+    "tipo": {
+      "campos": {
+        "genitivos": {
+          "mapa": "texto"
+        },
+        "neutros": {
+          "conjunto": "texto"
+        },
+        "temaEmI": {
+          "conjunto": "texto"
+        },
+        "semTemaEmI": {
+          "conjunto": "texto"
+        },
+        "adjetivos": {
+          "mapa": "texto"
+        },
+        "adjetivosConsonantais": {
+          "conjunto": "texto"
+        },
+        "adjetivosEmEr": {
+          "mapa": "texto"
+        },
+        "erQueCai": {
+          "conjunto": "texto"
+        },
+        "comGraus": {
+          "conjunto": "texto"
+        }
+      }
+    }
+  },
+  "grc/verbos-temas": {
+    "descricao": "Partes principais: futuro, aoristo e tema sem aumento, perfeito, aoristo passivo e tema",
+    "origem": "engines/grcVerbo.ts:TEMAS",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "impf?": "texto",
+          "fut?": "texto",
+          "aor?": "texto",
+          "aorTema?": "texto",
+          "perf?": "texto",
+          "perfMp?": "texto",
+          "aorPass?": "texto",
+          "passTema?": "texto"
+        }
+      }
+    }
+  },
+  "grc/verbos-em-mi": {
+    "descricao": "Verbos em -μι e atemáticos: formas dos temas do presente e do aoristo",
+    "origem": "engines/grcVerbo.ts:EM_MI",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "glosa?": "texto",
+          "presInd?": {
+            "lista": "texto"
+          },
+          "presMp?": {
+            "lista": "texto"
+          },
+          "impf?": {
+            "lista": "texto"
+          },
+          "impfMp?": {
+            "lista": "texto"
+          },
+          "presSubj?": {
+            "lista": "texto"
+          },
+          "presImp?": {
+            "lista": "texto"
+          },
+          "presInf?": {
+            "lista": "texto"
+          },
+          "presPart?": {
+            "lista": "texto"
+          },
+          "fut?": "texto",
+          "aorAct?": {
+            "lista": "texto"
+          },
+          "aorMed?": {
+            "lista": "texto"
+          },
+          "aorSubj?": {
+            "lista": "texto"
+          },
+          "aorImp?": {
+            "lista": "texto"
+          },
+          "aorInf?": {
+            "lista": "texto"
+          },
+          "aorPart?": {
+            "lista": "texto"
+          },
+          "perf?": "texto",
+          "perfMp?": "texto",
+          "aorPass?": "texto",
+          "passTema?": "texto",
+          "aor1?": "texto",
+          "aor1Tema?": "texto",
+          "perfPart?": {
+            "lista": "texto"
+          },
+          "perfInf?": {
+            "lista": "texto"
+          },
+          "nota?": "texto",
+          "perfMpForms?": {
+            "lista": "texto"
+          },
+          "futMed?": "texto",
+          "aorMedTema?": "texto",
+          "presImpMp?": {
+            "lista": "texto"
+          },
+          "presSubjMp?": {
+            "lista": "texto"
+          }
+        }
+      }
+    }
+  },
+  "grc/adjetivos-irregulares": {
+    "descricao": "Adjetivos gregos irregulares e contratos (μέγας, πολύς, χρυσοῦς)",
+    "origem": "engines/grcAdjetivo.ts:IRREGULARES",
+    "tipo": {
+      "mapa": {
+        "campos": {
+          "glosa": "texto",
+          "fem": "texto",
+          "neu": "texto",
+          "rows": {
+            "lista": {
+              "lista": "texto"
+            }
+          },
+          "comp?": "texto",
+          "sup?": "texto"
+        }
+      }
     }
   }
 }

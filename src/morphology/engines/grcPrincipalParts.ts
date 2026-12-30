@@ -83,7 +83,8 @@ export function splitGreekPreverb(stemOrLemma: string): GreekPreverbSplit | null
     for (const form of rule.forms) {
       if (!bareJoined.startsWith(form)) continue;
       const rootLen = bareJoined.length - form.length;
-      if (rootLen < 3) continue;
+      // ἀπο-λύ-ω: a raiz pode ter só duas letras quando o preverbo está inteiro.
+      if (rootLen < (rule.elidesFinalVowel && form === stripGrcMarks(rule.canonical) ? 2 : 3)) continue;
       // Verifica se há coerência fonotática na fronteira:
       // forma curta sem vogal final (exceto ἐκ/ἐν/εἰσ/προσ/συν/ὑπερ/προ/περι)
       // só vale antes de vogal ou líquido/consoante assimilada.

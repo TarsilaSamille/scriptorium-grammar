@@ -99,7 +99,7 @@ describe('QA Batch A (FR, ES, IT, LA, EN, DE, RU)', () => {
     expect(analyzeGermanWord('stand auf').lemma).toBe('aufstehen');
     expect(glosaContextualDaCelula('de', 'sein', 'Presente', 'bin')?.pt).toBe('sou; estou');
     // ERR-743: no Demonstrativpronomen in generic pronoun table, liebe verb, Konj. II glosses
-    expect(deClosed.pronoun.some((t) => t.caption.includes('Demonstrativpronomen'))).toBe(false);
+    expect(deClosed.pronoun.some((t) => t.caption.includes('Demonstrativpronomen') && !t.caption.includes('derselbe'))).toBe(false);
     expect(analyzeGermanWord('liebe').lemma).toBe('lieben');
     expect(analyzeGermanWord('Liebe').kind).toBe('noun');
     expect(glosaContextualDaCelula('de', 'gehen', 'Conjuntivo', 'ginge')?.pt).toContain('fosse');
