@@ -14,7 +14,7 @@ const EXACT: Record<string, string> = semProto(EXACT_JSON as unknown as Record<s
 const FRAG: Record<string, string> = semProto(FRAG_JSON as unknown as Record<string, string>);
 
 /** Trecho traduzido só pela metade (“Imperfect do indicativo”). */
-const FRAG_PARCIAL = /\b(do|da|de|dos|e|em|com|ou|indicativo|particípio|formas|ativo|passivo|médio|presente|futuro|perfeito|aoristo|comparativo|superlativo)\b/;
+const FRAG_PARCIAL = /\b(do|da|de|dos|e|em|com|ou|indicativo|particípio|formas|ativo|passivo|médio|presente|futuro|perfeito|aoristo|comparativo|superlativo|passado)\b/;
 const FRAG_KEYS = Object.keys(FRAG).sort((a, b) => b.length - a.length);
 
 /** Traduz texto estrutural exato (seção, head, rótulo, kind, nota integral). */
@@ -97,7 +97,7 @@ export function trCaption(cap: string, lang: string): string {
   const nova = pronta && pronta !== cabeca && !/^(Imperativo|Verbo) /.test(pronta) && !FRAG_PARCIAL.test(pronta) ? cab : (traduzTermos(cabeca, lang, false) ?? cab);
   // A primeira parte depois do travessão costuma ser o lema: só as seguintes traduzem.
   const inicial = nova.charAt(0).toUpperCase() + nova.slice(1);
-  return [/^[A-ZÀ-Ý\d]/.test(cabeca) ? inicial : nova, ...cauda.map((c, i) => (i === 0 && resto.length > 0 && !/^(Subjuntivo|Optativo)$/.test(cabeca) && !/^(fraca|forte|mista|singular|plural|o passado)\b/.test(c) ? c.replace(/\([^()]+\)| · .+$/g, (p) => traduzTermos(p, lang, false) ?? p) : (traduzTermos(c, lang, false) ?? c)))].join(' — ');
+  return [/^[A-ZÀ-Ý\d]/.test(cabeca) ? inicial : nova, ...cauda.map((c, i) => (i === 0 && resto.length > 0 && !/^(Subjuntivo|Optativo|Imperativo)$/.test(cabeca) && !/^(fraca|forte|mista|singular|plural|o passado|raiz|contrato|predicativo e|declinação completa|definição por|inglês moderno|a mesma função|a peça central|nenhum, nada)(?![a-zà-ÿ])/.test(c) ? c.replace(/ \(.+$| · .+$/, (p) => traduzTermos(p, lang, false) ?? p) : (traduzTermos(c, lang, false) ?? c)))].join(' — ');
 }
 
 function trCaptionExato(cap: string, lang: string): string {
@@ -128,11 +128,18 @@ function trCaptionExato(cap: string, lang: string): string {
   return cap;
 }
 
-/** Traduz prefixos do campo extra ("tema: X", "raiz: X"). */
+/**
+ * Traduz o campo extra ("tema: X", "raiz: X", "X · substantivo masculino ·
+ * “luz”"). O sentido entre aspas só existe em português: nos outros idiomas ele
+ * sai, porque a tela já mostra a tradução da palavra ao lado do lema.
+ */
 export function trExtra(extra: string, lang: string): string {
-  if (!extra) return extra;
-  if (lang === 'es') return extra.replace(/^raiz: /, 'raíz: ');
-  if (lang === 'id') return extra.replace(/^tema: /, 'pokok kata: ').replace(/^raiz: /, 'akar: ');
-  if (lang !== 'en') return extra;
-  return extra.replace(/^tema: /, 'stem: ').replace(/^raiz: /, 'root: ');
+  if (!extra || !temGlossario(lang)) return extra;
+  const [tema, raiz, deriv] = { en: ['stem', 'root', 'derivation'], es: ['tema', 'raíz', 'derivación'], id: ['pokok kata', 'akar', 'derivasi'] }[lang];
+  const comPrefixo = extra.replace(/^tema: /, `${tema}: `).replace(/^raiz: /, `${raiz}: `).replace(/^derivação: /, `${deriv}: `);
+  return comPrefixo
+    .split(' · ')
+    .filter((p, i) => i === 0 || !/^“.*”$/.test(p.trim()))
+    .map((p, i) => (i === 0 ? p : (traduzTermos(p, lang, true) ?? p)))
+    .join(' · ');
 }

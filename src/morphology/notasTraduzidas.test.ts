@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import MODELOS from '../../tabelas/comum/notas-modelos.json';
 import { loadMorphSync } from './adaptersSync';
-import { trText } from './table-i18n';
+import { trCaption, trExtra, trText } from './table-i18n';
 
 const lacunas = (s: string) => (s.match(/\{\d+\}/g) ?? []).sort().join();
 const nota = (lang: string, w: string, opts?: object) => loadMorphSync(lang as never).analyze(w, opts)?.notes?.join(' ') ?? '';
@@ -51,6 +51,23 @@ describe('análises que a revisão das notas achou erradas', () => {
       for (const r of rotulos) if (r !== '—' && trText(r, 'id') === r) semTraducao.push(`${p}: ${r}`);
     }
     expect(semTraducao).toEqual([]);
+  });
+
+  it.each([
+    ['Presente do indicativo (ἀγαπάω — contrato em -αω)', 'es', 'Presente de indicativo (ἀγαπάω — contracto en -αω)'],
+    ['Declinação — ager (2ª declinação · -er (tema agr-))', 'es', 'Declinación — ager (2.ª declinación · -er (raíz agr-))'],
+    ['Adjetivo — predicativo e graus — groß', 'es', 'Adjetivo — predicativo y grados — groß'],
+    ['Imperativo — presente', 'en', 'Imperative — present'],
+    ['Contração — del', 'id', 'Kontraksi — del'],
+    // O lema nunca é traduzido, mesmo quando parece palavra portuguesa.
+    ['Adjetivo — presente', 'en', 'Adjective — presente'],
+  ])('título: %s em %s', (pt, lang, esperado) => {
+    expect(trCaption(pt, lang)).toBe(esperado);
+  });
+
+  it('campo extra: traduz a classe e tira o sentido que só existe em português', () => {
+    expect(trExtra('אוֹר · substantivo masculino · “luz”', 'es')).toBe('אוֹר · sustantivo masculino');
+    expect(trExtra('אוֹר · substantivo masculino · “luz”', 'pt')).toBe('אוֹר · substantivo masculino · “luz”');
   });
 
   it('particípio espanhol não é imperativo com pronome', () => {
