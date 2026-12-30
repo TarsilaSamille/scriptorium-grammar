@@ -1862,7 +1862,7 @@ function analyzeGreekWordImpl(
       stem: punt.lemma,
       tables: [
         {
-          caption: `${punt.kind} — ${lemma}`,
+          caption: `${GREEK_KIND_LABEL[punt.kind]} — ${lemma}`,
           head: ['forma', 'lema'],
           rows: [[lemma, punt.lemma]],
           note: '',
