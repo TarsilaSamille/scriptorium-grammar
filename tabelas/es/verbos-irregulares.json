@@ -119,5 +119,37 @@
     "ger": "friendo",
     "part": "frito",
     "notes": ["Alternância e>i, como reír; particípio irregular frito (também freído)."]
+  },
+  "erguir": {
+    "label": "erguir (levantar, erigir)",
+    "pres": ["yergo / irgo", "yergues / irgues", "yergue / irgue", "erguimos", "erguís", "yerguen / irguen"],
+    "pret": ["erguí", "erguiste", "irguió", "erguimos", "erguisteis", "irguieron"],
+    "imp": ["erguía", "erguías", "erguía", "erguíamos", "erguíais", "erguían"],
+    "fut": ["erguiré", "erguirás", "erguirá", "erguiremos", "erguiréis", "erguirán"],
+    "cond": ["erguiría", "erguirías", "erguiría", "erguiríamos", "erguiríais", "erguirían"],
+    "subj": ["yerga / irga", "yergas / irgas", "yerga / irga", "irgamos", "irgáis", "yergan / irgan"],
+    "impSubj": ["irguiera", "irguieras", "irguiera", "irguiéramos", "irguierais", "irguieran"],
+    "impSubjSe": ["irguiese", "irguieses", "irguiese", "irguiésemos", "irguieseis", "irguiesen"],
+    "impTu": "yergue / irgue",
+    "impVos": "erguid",
+    "ger": "irguiendo",
+    "part": "erguido",
+    "notes": ["Dois presentes corretos: yergo (o mais usado) e irgo."]
+  },
+  "errar": {
+    "label": "errar (vagar; equivocar-se)",
+    "pres": ["yerro", "yerras", "yerra", "erramos", "erráis", "yerran"],
+    "pret": ["erré", "erraste", "erró", "erramos", "errasteis", "erraron"],
+    "imp": ["erraba", "errabas", "erraba", "errábamos", "errabais", "erraban"],
+    "fut": ["erraré", "errarás", "errará", "erraremos", "erraréis", "errarán"],
+    "cond": ["erraría", "errarías", "erraría", "erraríamos", "erraríais", "errarían"],
+    "subj": ["yerre", "yerres", "yerre", "erremos", "erréis", "yerren"],
+    "impSubj": ["errara", "erraras", "errara", "erráramos", "errarais", "erraran"],
+    "impSubjSe": ["errase", "errases", "errase", "errásemos", "erraseis", "errasen"],
+    "impTu": "yerra",
+    "impVos": "errad",
+    "ger": "errando",
+    "part": "errado",
+    "notes": ["O ditongo inicial ie- se escreve ye-: yerro."]
   }
 }

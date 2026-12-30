@@ -17,7 +17,7 @@ import ruNotas from '../../../tabelas/ru/notas-homografos.json';
 describe('QA Batch A (FR, ES, IT, LA, EN, DE, RU)', () => {
   test('FR ERR-711 & ERR-823: contextual cell glosses', () => {
     expect(glosaContextualDaCelula('fr', 'aller', 'Subjuntivo', 'allions')?.pt).toBe('vamos');
-    expect(glosaContextualDaCelula('fr', 'aller', 'Subjuntivo', 'alliez')?.pt).toBe('vades; vão');
+    expect(glosaContextualDaCelula('fr', 'aller', 'Subjuntivo', 'alliez')?.pt).toBe('vades');
     expect(glosaContextualDaCelula('fr', 'aller', 'Imperfeito', 'allions')?.pt).toBe('íamos');
     expect(glosaContextualDaCelula('fr', 'venir', 'Imperfeito', 'veniez')?.pt).toBe('vínheis; vinham');
     expect(glosaContextualDaCelula('fr', 'venir', 'Subjuntivo', 'venions')?.pt).toBe('venhamos');

@@ -328,5 +328,50 @@
     "ger": "predizendo",
     "part": "predito",
     "notes": []
+  },
+  "reaver": {
+    "label": "reaver (recuperar)",
+    "pres": ["—", "—", "—", "reavemos", "reaveis", "—"],
+    "pret": ["reouve", "reouveste", "reouve", "reouvemos", "reouvestes", "reouveram"],
+    "imp": ["reavia", "reavias", "reavia", "reavíamos", "reavíeis", "reaviam"],
+    "fut": ["reaverei", "reaverás", "reaverá", "reaveremos", "reavereis", "reaverão"],
+    "cond": ["reaveria", "reaverias", "reaveria", "reaveríamos", "reaveríeis", "reaveriam"],
+    "subj": ["—", "—", "—", "—", "—", "—"],
+    "impSubj": ["reouvesse", "reouvesses", "reouvesse", "reouvéssemos", "reouvésseis", "reouvessem"],
+    "futSubj": ["reouver", "reouveres", "reouver", "reouvermos", "reouverdes", "reouverem"],
+    "imperative": ["—", "—", "—", "reavei", "—"],
+    "ger": "reavendo",
+    "part": "reavido",
+    "notes": ["Verbo defectivo: no presente só existem as formas em que haver mantém o v (reavemos, reaveis); não há presente do subjuntivo."]
+  },
+  "falir": {
+    "label": "falir (quebrar financeiramente)",
+    "pres": ["—", "—", "—", "falimos", "falis", "—"],
+    "pret": ["fali", "faliste", "faliu", "falimos", "falistes", "faliram"],
+    "imp": ["falia", "falias", "falia", "falíamos", "falíeis", "faliam"],
+    "fut": ["falirei", "falirás", "falirá", "faliremos", "falireis", "falirão"],
+    "cond": ["faliria", "falirias", "faliria", "faliríamos", "faliríeis", "faliriam"],
+    "subj": ["—", "—", "—", "—", "—", "—"],
+    "impSubj": ["falisse", "falisses", "falisse", "falíssemos", "falísseis", "falissem"],
+    "futSubj": ["falir", "falires", "falir", "falirmos", "falirdes", "falirem"],
+    "imperative": ["—", "—", "—", "fali", "—"],
+    "ger": "falindo",
+    "part": "falido",
+    "notes": ["Verbo defectivo: no presente só se usam as formas com i depois do radical (falimos, falis)."]
+  },
+  "remir": {
+    "label": "remir (resgatar)",
+    "pres": ["—", "—", "—", "remimos", "remis", "—"],
+    "pret": ["remi", "remiste", "remiu", "remimos", "remistes", "remiram"],
+    "imp": ["remia", "remias", "remia", "remíamos", "remíeis", "remiam"],
+    "fut": ["remirei", "remirás", "remirá", "remiremos", "remireis", "remirão"],
+    "cond": ["remiria", "remirias", "remiria", "remiríamos", "remiríeis", "remiriam"],
+    "subj": ["—", "—", "—", "—", "—", "—"],
+    "impSubj": ["remisse", "remisses", "remisse", "remíssemos", "remísseis", "remissem"],
+    "futSubj": ["remir", "remires", "remir", "remirmos", "remirdes", "remirem"],
+    "imperative": ["—", "—", "—", "remi", "—"],
+    "ger": "remindo",
+    "part": "remido",
+    "notes": ["Verbo defectivo: no presente só se usam as formas com i depois do radical (remimos, remis)."]
   }
 }

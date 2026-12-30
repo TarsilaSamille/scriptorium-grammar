@@ -18,6 +18,7 @@ import NOUN_ROOTS_JSON from '../../../tabelas/id/raizes-nominais.json';
 import KE_AN_REGRAS_JSON from '../../../tabelas/id/ke-an-regras.json';
 import NEGACOES_JSON from '../../../tabelas/id/negacoes.json';
 import { afixoBloqueadoId, derivacoesIncluidasId } from '../afixosId';
+import AFIXOS_ATESTADOS_JSON from '../../../tabelas/id/afixos-atestados.json';
 import {
   table,
   nounNumberTable,
@@ -105,30 +106,17 @@ function berForm(root: string): string | null {
   return `ber${root}`;
 }
 
-function verbTables(root: string): MorphTable[] {
-  const R = root.toLowerCase();
-  // berfirman, berdosa: a raiz só vira verbo com ber-; *memfirman não existe.
-  if (SO_BER.has(R)) {
-    return [
-      table(
-        `Vozes e afixos — ber${R}`,
-        ['voz', 'forma'],
-        [
-          ['intransitiva (ber-)', `ber${R}`],
-          ['com ênfase (-lah)', `ber${R}lah`],
-          ['raiz (substantivo)', R],
-          ['posse (-nya)', `${R}nya`],
-        ],
-        'Verbo formado só com ber-: não tem voz ativa meN- nem passiva di-. -lah dá ênfase ou marca o imperativo.',
-        SEC_VERB,
-      ),
-    ];
-  }
+interface LinhaAfixo {
+  afixos: string[];
+  row: string[];
+}
+/** As formas que os afixos produziriam pela regra, existam ou não na língua. */
+function linhasPrevistas(R: string): LinhaAfixo[] {
   const A = menForm(R);
   const P = penForm(R);
   const endsI = R.endsWith('i');
   const isPerStem = R.startsWith('per');
-  const rawRows: Array<{ afixos: string[]; row: string[] }> = [
+  return [
     ...(isPerStem ? [] : [{ afixos: ['meN-'], row: ['ativa', A] }]),
     ...(isPerStem ? [] : [{ afixos: ['meN-', '-kan'], row: ['ativa + -kan', `${A}kan`] }]),
     ...(endsI || isPerStem ? [] : [{ afixos: ['meN-', '-i'], row: ['ativa + -i', `${A}i`] }]),
@@ -155,7 +143,40 @@ function verbTables(root: string): MorphTable[] {
     ...(isPerStem ? [] : [{ afixos: ['peN-', '-an'], row: ['nominalização + -an', `${P}an`] }]),
     ...(isPerStem ? [] : [{ afixos: ['ke-...-an'], row: ['abstrato (ke-…-an)', `ke${R}an`] }]),
   ];
-  const rows: string[][] = rawRows
+}
+
+/** Usado por scripts/gerar-afixos-atestados-id.ts. */
+export function formasPrevistasId(root: string): string[] {
+  const R = root.toLowerCase();
+  return [...new Set(linhasPrevistas(R).filter(({ afixos, row }) => !afixos.some((a) => afixoBloqueadoId(R, a)) && !afixoBloqueadoId(R, row[1])).map(({ row }) => row[1]))];
+}
+
+/** Raiz → formas com afixo que aparecem na Bíblia indonésia. */
+const ATESTADOS = semProto(AFIXOS_ATESTADOS_JSON) as unknown as Record<string, string[]>;
+
+function verbTables(root: string): MorphTable[] {
+  const R = root.toLowerCase();
+  // berfirman, berdosa: a raiz só vira verbo com ber-; *memfirman não existe.
+  if (SO_BER.has(R)) {
+    return [
+      table(
+        `Vozes e afixos — ber${R}`,
+        ['voz', 'forma'],
+        [
+          ['intransitiva (ber-)', `ber${R}`],
+          ['com ênfase (-lah)', `ber${R}lah`],
+          ['raiz (substantivo)', R],
+          ['posse (-nya)', `${R}nya`],
+        ],
+        'Verbo formado só com ber-: não tem voz ativa meN- nem passiva di-. -lah dá ênfase ou marca o imperativo.',
+        SEC_VERB,
+      ),
+    ];
+  }
+  // Os afixos são lexicais: a regra sozinha inventa palavras (*berajar, *dipergi).
+  const atestadas = ATESTADOS[R] ? new Set(ATESTADOS[R]) : null;
+  const rows: string[][] = linhasPrevistas(R)
+    .filter(({ afixos, row }) => !atestadas || afixos[0] === '-lah' || atestadas.has(row[1]))
     .filter(({ afixos, row }) => !afixos.some((a) => afixoBloqueadoId(R, a)) && !afixoBloqueadoId(R, row[1]))
     .map(({ row }) => row);
   const existingForms = new Set(rows.map((r) => r[1]));
@@ -173,7 +194,7 @@ function verbTables(root: string): MorphTable[] {
       `Vozes e afixos — ${R}`,
       ['voz', 'forma'],
       rows,
-      'meN- = voz ativa; di- = passiva; ter- = estado resultante (tertulis “está escrito”) ou ação acidental; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.',
+      (atestadas ? 'Só as formas que aparecem na Bíblia em indonésio. ' : 'Formas previstas pela regra: esta raiz não aparece com afixo na Bíblia em indonésio. ') + 'meN- = voz ativa; di- = passiva; ter- = estado resultante (tertulis “está escrito”) ou ação acidental; ber- = estado/ação intransitiva; -kan/-i = transitivizadores; -lah = imperativo/ênfase.',
       SEC_VERB,
     ),
   ];
@@ -848,7 +869,7 @@ function analisarPalavra(
   // Forma verbal buscada (berfirman, mengasihi, berdoa): a Gramática abre o
   // lema com a classe Verbo, então mostra as vozes e afixos, não a tabela de
   // substantivo da raiz (ERR-117/141).
-  if (opts?.posHint === 'verb' && (NOUN_ROOTS.has(w) || ID_VERB_ROOTS.has(w))) {
+  if (opts?.posHint === 'verb' && (NOUN_ROOTS.has(w) || ID_VERB_ROOTS.has(w) || COMMON_ROOTS.has(w))) {
     return {
       lemma: w,
       kind: 'verb',

@@ -9053,19 +9053,30 @@
     "tipo": {
       "campos": {
         "d": {
-          "conjunto": "texto"
+          "lista": "texto"
         },
         "s": {
-          "conjunto": "texto"
-        },
-        "reu": {
-          "conjunto": "texto"
+          "lista": "texto"
         },
         "bRegularAdj": {
-          "conjunto": "texto"
+          "lista": "texto"
         },
         "bIrregVerb": {
-          "conjunto": "texto"
+          "lista": "texto"
+        },
+        "reuRegular": {
+          "lista": "texto"
+        },
+        "reuReo": {
+          "lista": "texto"
+        },
+        "homografos": {
+          "mapa": {
+            "campos": {
+              "irregular": "texto",
+              "outro": "texto"
+            }
+          }
         }
       }
     }
@@ -12662,6 +12673,15 @@
           "comp?": "texto",
           "sup?": "texto"
         }
+      }
+    }
+  },
+  "id/afixos-atestados": {
+    "descricao": "Formas com afixo que aparecem na Bíblia indonésia, por raiz (gerado por scripts/gerar-afixos-atestados-id.ts)",
+    "origem": "engines/ind.ts:ATESTADOS",
+    "tipo": {
+      "mapa": {
+        "lista": "texto"
       }
     }
   }

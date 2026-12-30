@@ -134,9 +134,14 @@ const GODAN_ER_IR =
 const RU_AMBIG = new Set<string>(RU_AMBIG_JSON);
 
 function godanTables(display: string, stem: string, last: string): MorphTable[] {
-  const isIku = display === '行く' || display === 'いく';
-  const [ta, te] = isIku ? ['った', 'って'] : onbinTail(last);
-  const i = A2I[last] ?? 'き',
+  // Vale também para os compostos: 出て行く → 出て行った.
+  const isIku = /(行く|往く|^いく|ていく)$/.test(display);
+  // 問う, 請う, 乞う guardam o う: 問うた, 問うて (não *問った).
+  const isUta = /[問請乞]う$/.test(display);
+  // Honoríficos em -aru: 連用形 em い (くださいます) e imperativo igual a ela (ください).
+  const isHonor = /(くださる|下さる|なさる|いらっしゃる|おっしゃる|ござる)$/.test(display);
+  const [ta, te] = isIku ? ['った', 'って'] : isUta ? ['うた', 'うて'] : onbinTail(last);
+  const i = isHonor ? 'い' : A2I[last] ?? 'き',
     e = A2E[last] ?? 'け',
     a = A2A[last] ?? 'か';
   const isAru = display === 'ある';
@@ -168,6 +173,10 @@ function godanTables(display: string, stem: string, last: string): MorphTable[] 
       rows,
       isAru
         ? 'ある usa あります no polido e あり得る (ありうる／ありえる) para expressar possibilidade; a forma mecânica *あれる não é o uso normal.'
+        : isUta
+          ? 'Exceção de 音便: 問う, 請う e 乞う mantêm o う: 問うた／問うて (e não *問った).'
+          : isHonor
+          ? 'Verbo honorífico: a forma de ligação é em い, não り (くださいます, ください).'
         : isIku
           ? 'Exceção de 音便: 行く → いった／いって (e não *いいた／*いいて). Regra geral: く→いた, う・つ・る→った, ぬ・ぶ・む→んだ, す→した, ぐ→いだ.'
           : 'Passado/te seguem o 音便 da fileira (く→いた, う・つ・る→った, ぬ・ぶ・む→んだ, す→した, ぐ→いだ).',
@@ -179,7 +188,7 @@ function godanTables(display: string, stem: string, last: string): MorphTable[] 
       ['negativo polido', `${stem}${i}ません`],
       ['passado negativo', isAru ? 'なかった' : `${stem}${a}なかった`],
       ['negativo literário', isAru ? 'あらず' : `${stem}${a}ず`],
-      ['imperativo', `${stem}${e}`],
+      ['imperativo', isHonor ? `${stem}い` : `${stem}${e}`],
       ['volitivo', `${stem}${A2O[last] ?? 'こ'}う`],
       ['condicional -ば', `${stem}${e}ば`],
       ['condicional -たら', `${stem}${ta}ら`],
