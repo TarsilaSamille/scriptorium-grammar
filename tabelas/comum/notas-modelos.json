@@ -5581,5 +5581,10 @@
     "Stem {1}; {2} is the dictionary ending.",
     "Raíz {1}; {2} es la desinencia de diccionario.",
     "Pokok kata {1}; {2} adalah akhiran bentuk kamus."
-  ]
+  ],
+  "Verbo derivado (II–X)": ["Derived verb (II–X)", "Verbo derivado (II–X)", "Verba turunan (II–X)"],
+  "Palavra (por caractere)": ["Word (by character)", "Palabra (por carácter)", "Kata (per karakter)"],
+  "Preposição (contração)": ["Preposition (contraction)", "Preposición (contracción)", "Preposisi (kontraksi)"],
+  "Verbo · 3ª conjugação em -io (capio)": ["3rd-conjugation verb in -io (capio)", "Verbo · 3.ª conjugación en -io (capio)", "Verba · konjugasi ke-3 berakhiran -io (capio)"],
+  "Cópula (だ・です)": ["Copula (だ・です)", "Cópula (だ・です)", "Kopula (だ・です)"]
 }

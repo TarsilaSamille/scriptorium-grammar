@@ -43,6 +43,16 @@ describe('análises que a revisão das notas achou erradas', () => {
     expect(loadMorphSync(lang as never).analyze(forma)?.lemma).toBe(lema);
   });
 
+  it('todo rótulo de classe de palavra tem tradução', async () => {
+    const semTraducao: string[] = [];
+    for (const p of new Bun.Glob('tabelas/*/rotulos.json').scanSync('.')) {
+      const rotulos = Object.values((await Bun.file(p).json()) as Record<string, string>);
+      // Em indonésio nenhum rótulo em português fica igual, fora o "—" e o "Kata dasar".
+      for (const r of rotulos) if (r !== '—' && trText(r, 'id') === r) semTraducao.push(`${p}: ${r}`);
+    }
+    expect(semTraducao).toEqual([]);
+  });
+
   it('particípio espanhol não é imperativo com pronome', () => {
     expect(nota('es', 'vestidos')).not.toContain('Enclítico');
     expect(nota('es', 'matarlo')).toContain('matar + -lo');
