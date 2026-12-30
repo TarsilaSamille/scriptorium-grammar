@@ -409,22 +409,22 @@ export function wrapWithLruCache(adapter: MorphAdapter, lang?: LangTab, maxEntri
                 : [...fullPar.tables];
           const nextNotes =
             fullPar.notes !== undefined
-              ? mode === 'replace'
-                ? [...fullPar.notes]
-                : appendUniqueNotes([...(res?.notes ?? [])], fullPar.notes)
+              ? appendUniqueNotes([...(res?.notes ?? [])], fullPar.notes)
               : [...(res?.notes ?? [])];
-          res = norm(
-            targetLemma,
-            nextKind,
-            nextLabel,
-            nextTables,
-            nextNotes,
-            fullPar.extra !== undefined ? fullPar.extra : (res?.extra ?? ''),
-            fullPar.wikiUrl ?? res?.wikiUrl ?? `https://en.wiktionary.org/wiki/${encodeURIComponent(targetLemma)}`,
-            {
-              gloss: fullPar.gloss !== undefined ? fullPar.gloss : (res?.gloss ?? null),
-              action: res?.action ?? null,
-            },
+          res = stampTableWordClasses(
+            norm(
+              targetLemma,
+              nextKind,
+              nextLabel,
+              nextTables,
+              nextNotes,
+              fullPar.extra !== undefined ? fullPar.extra : (res?.extra ?? ''),
+              fullPar.wikiUrl ?? res?.wikiUrl ?? `https://en.wiktionary.org/wiki/${encodeURIComponent(targetLemma)}`,
+              {
+                gloss: fullPar.gloss !== undefined ? fullPar.gloss : (res?.gloss ?? null),
+                action: res?.action ?? null,
+              },
+            ),
           );
         }
         if (res) {

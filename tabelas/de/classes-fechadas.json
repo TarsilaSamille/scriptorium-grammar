@@ -36,6 +36,17 @@
         ["2ª pl.", "ihr", "euch", "euch", "euer"],
         ["3ª pl.", "sie", "sie", "ihnen", "ihrer"]
       ]
+    },
+    {
+      "caption": "Demonstrativpronomen — derselbe/dieselbe/dasselbe",
+      "head": ["Caso", "Masculino", "Feminino", "Neutro", "Plural"],
+      "rows": [
+        ["Nominativ", "derselbe", "dieselbe", "dasselbe", "dieselben"],
+        ["Akkusativ", "denselben", "dieselbe", "dasselbe", "dieselben"],
+        ["Dativ", "demselben", "derselben", "demselben", "denselben"],
+        ["Genitiv", "desselben", "derselben", "desselben", "derselben"]
+      ],
+      "note": "Pronome demonstrativo de identidade: derselbe, dieselbe, dasselbe (“o mesmo”). Não é verbo fraco."
     }
   ],
   "preposition": [

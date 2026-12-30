@@ -109,7 +109,7 @@ export interface ParadigmaCompleto {
   lemma?: string;
   kindId?: string;
   kindLabel?: string;
-  gloss?: string | null;
+  gloss?: string;
   extra?: string;
   notes?: string[];
   wikiUrl?: string;

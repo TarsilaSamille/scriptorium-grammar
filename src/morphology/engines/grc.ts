@@ -1269,8 +1269,8 @@ function nounTablesBase(
     // formas "peladas" fazia o leitor destacar nominativo e dativo ao mesmo
     // tempo (ἀρχη = ἀρχῇ após remoção de diacríticos).
     const acuteFinal = /ή$/.test(lemma);
-    const artSg = ['ἡ ', 'τῆς ', 'τῇ ', 'τήν ', ''];
-    const artPl = ['αἱ ', 'τῶν ', 'ταῖς ', 'τάς ', ''];
+    const artSg = ['ἡ ', 'τῆς ', 'τῇ ', 'τὴν ', ''];
+    const artPl = ['αἱ ', 'τῶν ', 'ταῖς ', 'τὰς ', ''];
     const sg = (acuteFinal
       ? [`${s}ή`, `${s}ῆς`, `${s}ῇ`, `${s}ήν`, `${s}ή`]
       : [`${s}η`, `${s}ης`, `${s}ῃ`, `${s}ην`, `${s}η`]).map((f, i) => `${artSg[i]}${f}`);

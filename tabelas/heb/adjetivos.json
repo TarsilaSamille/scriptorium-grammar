@@ -1,89 +1,36 @@
 {
   "טוב": {
     "gloss": "bom; bondade",
-    "forms": [
-      [
-        "masculino singular",
-        "טוֹב"
-      ],
-      [
-        "feminino singular",
-        "טוֹבָה"
-      ],
-      [
-        "masculino plural",
-        "טוֹבִים"
-      ],
-      [
-        "feminino plural",
-        "טוֹבוֹת"
-      ]
-    ]
+    "forms": [["masculino singular", "טוֹב"], ["feminino singular", "טוֹבָה"], ["masculino plural", "טוֹבִים"], ["feminino plural", "טוֹבוֹת"]]
   },
   "קדוש": {
     "gloss": "santo; sagrado",
     "root": "קדש",
     "forms": [
-      [
-        "masculino singular",
-        "קָדוֹשׁ"
-      ],
-      [
-        "feminino singular",
-        "קְדוֹשָׁה"
-      ],
-      [
-        "masculino plural",
-        "קְדוֹשִׁים"
-      ],
-      [
-        "feminino plural",
-        "קְדוֹשׁוֹת"
-      ]
+      ["masculino singular", "קָדוֹשׁ"],
+      ["feminino singular", "קְדוֹשָׁה"],
+      ["masculino plural", "קְדוֹשִׁים"],
+      ["feminino plural", "קְדוֹשׁוֹת"]
     ]
   },
   "גדל": {
     "gloss": "grande",
     "root": "גדל",
     "forms": [
-      [
-        "masculino singular",
-        "גָּדוֹל"
-      ],
-      [
-        "feminino singular",
-        "גְּדוֹלָה"
-      ],
-      [
-        "masculino plural",
-        "גְּדוֹלִים"
-      ],
-      [
-        "feminino plural",
-        "גְּדוֹלוֹת"
-      ]
+      ["masculino singular", "גָּדוֹל"],
+      ["feminino singular", "גְּדוֹלָה"],
+      ["masculino plural", "גְּדוֹלִים"],
+      ["feminino plural", "גְּדוֹלוֹת"]
     ]
   },
   "צדיק": {
     "gloss": "justo; reto",
     "root": "צדק",
     "forms": [
-      [
-        "masculino singular",
-        "צַדִּיק"
-      ],
-      [
-        "feminino singular",
-        "צַדִּיקָה"
-      ],
-      [
-        "masculino plural",
-        "צַדִּיקִים"
-      ],
-      [
-        "feminino plural",
-        "צַדִּיקוֹת"
-      ]
+      ["masculino singular", "צַדִּיק"],
+      ["feminino singular", "צַדִּיקָה"],
+      ["masculino plural", "צַדִּיקִים"],
+      ["feminino plural", "צַדִּיקוֹת"]
     ]
   }
 }

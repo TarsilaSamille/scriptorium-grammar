@@ -93,6 +93,7 @@ export function trCaption(cap: string, lang: string): string {
     return cap;
   }
   if (lang !== 'en') return cap;
+  if (EXACT[cap]) return EXACT[cap];
   const sep = cap.indexOf(' — ');
   const head = sep === -1 ? cap : cap.slice(0, sep);
   const tail = sep === -1 ? '' : trCaptionTail(cap.slice(sep));
