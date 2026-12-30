@@ -36,5 +36,16 @@
   "berbahagialah": { "lemma": "bahagia", "kind": "adjective", "gloss": "bem-aventurado; feliz" },
   "bumi": { "lemma": "bumi", "kind": "noun", "gloss": "terra" },
   "ne": { "lemma": "ne", "kind": "adverb", "gloss": "não" },
-  "laki-laki": { "lemma": "laki-laki", "kind": "noun", "gloss": "homem; macho" }
+  "laki-laki": { "lemma": "laki-laki", "kind": "noun", "gloss": "homem; macho" },
+  "beritahu": { "lemma": "beri tahu", "kind": "verb", "gloss": "avisar; informar" },
+  "beri tahu": { "lemma": "beri tahu", "kind": "verb", "gloss": "avisar; informar" },
+  "jumlah": { "lemma": "jumlah", "kind": "noun", "gloss": "quantidade; número; total" },
+  "pangku": { "lemma": "pangku", "kind": "verb", "gloss": "pôr no colo" },
+  "mengasuh": { "lemma": "asuh", "kind": "verb", "gloss": "criar; cuidar de (criança)" },
+  "pengertian": { "lemma": "erti", "kind": "noun", "gloss": "entendimento; compreensão" },
+  "pengantin": { "lemma": "pengantin", "kind": "noun", "gloss": "noivo; noiva" },
+  "penjuru": { "lemma": "penjuru", "kind": "noun", "gloss": "canto; direção" },
+  "persepuluhan": { "lemma": "sepuluh", "kind": "noun", "gloss": "dízimo" },
+  "sia-sia": { "lemma": "sia-sia", "kind": "adjective", "gloss": "vão; inútil" },
+  "baik-baik": { "lemma": "baik-baik", "kind": "adverb", "gloss": "bem; com cuidado" }
 }

@@ -184,7 +184,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "αἱρέω",
     "notes": [
       "Forma flexionada de αἱρέω.",
-      "Verbo contrato em -εω: presente, imperfeito, subjuntivo e optativo contraem; futuro/aoristo/perfeito usam o tema alongado αἱρή-.",
+      "Verbo contrato em -εω: presente, imperfeito, subjuntivo e optativo contraem; o futuro, o aoristo e o perfeito são irregulares.",
     ],
     "tables": [
       {
@@ -20906,7 +20906,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo regular em -ω",
     "lemma": "ἀλείφω",
     "notes": [
-      "Tema em φ: a consoante final se assimila antes de σ, κ, μ, τ e θ (π + σ = ψ); a 3ª pl. do perfeito médio é perifrástica: ἠλειμμένοι εἰσί(ν).",
+      "Tema em φ: a consoante final se assimila antes de σ, κ, μ, τ e θ (φ + σ = ψ); a 3ª pl. do perfeito médio é perifrástica: ἠλειμμένοι εἰσί(ν).",
     ],
     "tables": [
       {
@@ -23018,7 +23018,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo regular em -ω",
     "lemma": "ἀλλάσσω",
     "notes": [
-      "Tema em γ: a consoante final se assimila antes de σ, κ, μ, τ e θ (κ + σ = ξ); a 3ª pl. do perfeito médio é perifrástica: ἠλλαγμένοι εἰσί(ν).",
+      "Tema em γ: a consoante final se assimila antes de σ, κ, μ, τ e θ (γ + σ = ξ); a 3ª pl. do perfeito médio é perifrástica: ἠλλαγμένοι εἰσί(ν).",
     ],
     "tables": [
       {
@@ -29011,7 +29011,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo regular em -ω",
     "lemma": "ἄγω",
     "notes": [
-      "Tema em γ: a consoante final se assimila antes de σ, κ, μ, τ e θ (κ + σ = ξ); a 3ª pl. do perfeito médio é perifrástica: ἠγμένοι εἰσί(ν).",
+      "Tema em γ: a consoante final se assimila antes de σ, κ, μ, τ e θ (γ + σ = ξ); a 3ª pl. do perfeito médio é perifrástica: ἠγμένοι εἰσί(ν).",
     ],
     "tables": [
       {
@@ -31241,7 +31241,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "Fem.",
           "Neutro",
         ],
-        "note": "O grego dispensa o artigo indefinido numa frase comum; τις é o pronome interrogativo e οὐδείς, a negação.",
+        "note": "O grego não tem artigo indefinido; τις (sem acento) é “algum, um certo”, τίς (com acento) é o interrogativo “quem?” e οὐδείς é “ninguém”.",
         "rows": [
           [
             "Definido",
@@ -31274,7 +31274,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Verbo regular em -ω",
     "lemma": "ᾄδω",
     "notes": [
-      "Tema em δ: a consoante final se assimila antes de σ, κ, μ, τ e θ (ζ cai antes de σ); a 3ª pl. do perfeito médio é perifrástica: ἠσμένοι εἰσί(ν).",
+      "Tema em δ: a consoante final se assimila antes de σ, κ, μ, τ e θ (δ cai antes de σ); a 3ª pl. do perfeito médio é perifrástica: ἠσμένοι εἰσί(ν).",
     ],
     "tables": [
       {
@@ -40444,7 +40444,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "הַמָּ֑יִם",
     "notes": [
       "“הַמָּ֑יִם” = ה + מָּ֑יִם (palavra base).",
-      "Dual na origem (“as duas águas”); construto מֵי.",
+      "Só existe no plural (a terminação parece dual); construto מֵי.",
     ],
     "tables": [
       {
@@ -40567,7 +40567,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "הַמָּֽיִם",
     "notes": [
       "“הַמָּֽיִם” = ה + מָּֽיִם (palavra base).",
-      "Dual na origem (“as duas águas”); construto מֵי.",
+      "Só existe no plural (a terminação parece dual); construto מֵי.",
     ],
     "tables": [
       {
@@ -44922,7 +44922,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "המימ",
     "notes": [
       "“המימ” = ה + מימ (palavra base).",
-      "Dual na origem (“as duas águas”); construto מֵי.",
+      "Só existe no plural (a terminação parece dual); construto מֵי.",
     ],
     "tables": [
       {
@@ -58295,7 +58295,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "Conjunção",
           "Função",
         ],
-        "note": "Em prosa, a conjunção copulativa vira apenas a letra waw (ו), que é uma conjunção.",
+        "note": "A conjunção “e” é só a letra waw (ו), colada à palavra seguinte.",
         "rows": [
           [
             "וְ (waw)",
@@ -58343,7 +58343,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "Conjunção",
           "Função",
         ],
-        "note": "Em prosa, a conjunção copulativa vira apenas a letra waw (ו), que é uma conjunção.",
+        "note": "A conjunção “e” é só a letra waw (ו), colada à palavra seguinte.",
         "rows": [
           [
             "וְ (waw)",
@@ -59277,7 +59277,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Substantivo (declinação)",
     "lemma": "מַיִם",
     "notes": [
-      "Dual na origem (“as duas águas”); construto מֵי.",
+      "Só existe no plural (a terminação parece dual); construto מֵי.",
     ],
     "tables": [
       {
@@ -60498,7 +60498,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Substantivo (declinação)",
     "lemma": "מַיִם",
     "notes": [
-      "Dual na origem (“as duas águas”); construto מֵי.",
+      "Só existe no plural (a terminação parece dual); construto מֵי.",
     ],
     "tables": [
       {
@@ -60620,7 +60620,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Substantivo (declinação)",
     "lemma": "מַיִם",
     "notes": [
-      "Dual na origem (“as duas águas”); construto מֵי.",
+      "Só existe no plural (a terminação parece dual); construto מֵי.",
     ],
     "tables": [
       {
@@ -67455,7 +67455,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "Morgen",
     "notes": [
       "Gênero inferido: der (masc.). Plural inferido: Morgen — confira no dicionário da aba Leitura.",
-      "Substantivo (classe fechada): Morgen",
     ],
     "tables": [
       {
@@ -75850,7 +75849,6 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "morgen",
     "notes": [
       "Gênero inferido: der (masc.). Plural inferido: Morgen — confira no dicionário da aba Leitura.",
-      "Substantivo (classe fechada): morgen",
     ],
     "tables": [
       {
@@ -88789,7 +88787,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "Neutro sg.",
           "Plural (M/F/N)",
         ],
-        "note": "Pronome enfático/demonstrativo: ipso é ablativo (e às vezes dativo) de ipse.",
+        "note": "Pronome enfático/demonstrativo: ipso é o ablativo singular de ipse; o dativo é ipsi.",
         "rows": [
           [
             "Nominativo",
@@ -89451,7 +89449,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "Neutro sg.",
           "Plural (M/F/N)",
         ],
-        "note": "Pronome enfático/demonstrativo: ipso é ablativo (e às vezes dativo) de ipse.",
+        "note": "Pronome enfático/demonstrativo: ipso é o ablativo singular de ipse; o dativo é ipsi.",
         "rows": [
           [
             "Nominativo",
@@ -90633,7 +90631,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "Neutro sg.",
           "Plural (M/F/N)",
         ],
-        "note": "Pronome enfático/demonstrativo: ipso é ablativo (e às vezes dativo) de ipse.",
+        "note": "Pronome enfático/demonstrativo: ipso é o ablativo singular de ipse; o dativo é ipsi.",
         "rows": [
           [
             "Nominativo",
@@ -91904,7 +91902,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "Neutro sg.",
           "Plural (M/F/N)",
         ],
-        "note": "Pronome enfático/demonstrativo: ipso é ablativo (e às vezes dativo) de ipse.",
+        "note": "Pronome enfático/demonstrativo: ipso é o ablativo singular de ipse; o dativo é ipsi.",
         "rows": [
           [
             "Nominativo",
@@ -92608,7 +92606,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "Neutro sg.",
           "Plural (M/F/N)",
         ],
-        "note": "Pronome enfático/demonstrativo: ipso é ablativo (e às vezes dativo) de ipse.",
+        "note": "Pronome enfático/demonstrativo: ipso é o ablativo singular de ipse; o dativo é ipsi.",
         "rows": [
           [
             "Nominativo",
@@ -95113,7 +95111,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "Neutro sg.",
           "Plural (M/F/N)",
         ],
-        "note": "Pronome enfático/demonstrativo: ipso é ablativo (e às vezes dativo) de ipse.",
+        "note": "Pronome enfático/demonstrativo: ipso é o ablativo singular de ipse; o dativo é ipsi.",
         "rows": [
           [
             "Nominativo",
@@ -100002,7 +100000,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "Definido",
           "Indefinido",
         ],
-        "note": "El español tiene 8 formas, igual que el portugués: la diferencia está en el timbre, no en la estructura (más el artículo neutro lo).",
+        "note": "O espanhol tem 8 formas, como o português, e mais o artigo neutro lo.",
         "rows": [
           [
             "Masculino singular",
@@ -100083,7 +100081,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "notes": [
       "Forma flexionada de ser.",
       "Pretérito e subjuntivo -ra de ser e ir são idênticos (fui, fuera) — só o contexto distingue.",
-      "Também é substantivo masculino invariável («el ser», pl. «los seres»): ex. «ser viviente» = ser vivente.",
+      "Também é substantivo masculino («el ser», pl. «los seres»): ex. «ser viviente» = ser vivente.",
     ],
     "tables": [
       {
@@ -100303,7 +100301,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Pronome",
     "lemma": "ese",
     "notes": [
-      "Pronome/adjetivo demonstrativo (invariável no gênero/número exceto concordância).",
+      "Pronome/adjetivo demonstrativo: concorda em gênero e número com o substantivo.",
     ],
     "tables": [
       {
@@ -100434,7 +100432,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Pronome",
     "lemma": "esta",
     "notes": [
-      "Pronome/adjetivo demonstrativo (invariável no gênero/número exceto concordância).",
+      "Pronome/adjetivo demonstrativo: concorda em gênero e número com o substantivo.",
     ],
     "tables": [
       {
@@ -101689,7 +101687,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "notes": [
       "Forma flexionada de ser.",
       "Pretérito e subjuntivo -ra de ser e ir são idênticos (fui, fuera) — só o contexto distingue.",
-      "Também é substantivo masculino invariável («el ser», pl. «los seres»): ex. «ser viviente» = ser vivente.",
+      "Também é substantivo masculino («el ser», pl. «los seres»): ex. «ser viviente» = ser vivente.",
     ],
     "tables": [
       {
@@ -103383,7 +103381,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "Definido",
           "Indefinido",
         ],
-        "note": "El español tiene 8 formas, igual que el portugués: la diferencia está en el timbre, no en la estructura (más el artículo neutro lo).",
+        "note": "O espanhol tem 8 formas, como o português, e mais o artigo neutro lo.",
         "rows": [
           [
             "Masculino singular",
@@ -103433,7 +103431,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "Definido",
           "Indefinido",
         ],
-        "note": "El español tiene 8 formas, igual que el portugués: la diferencia está en el timbre, no en la estructura (más el artículo neutro lo).",
+        "note": "O espanhol tem 8 formas, como o português, e mais o artigo neutro lo.",
         "rows": [
           [
             "Masculino singular",
@@ -104153,7 +104151,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "Definido",
           "Indefinido",
         ],
-        "note": "El español tiene 8 formas, igual que el portugués: la diferencia está en el timbre, no en la estructura (más el artículo neutro lo).",
+        "note": "O espanhol tem 8 formas, como o português, e mais o artigo neutro lo.",
         "rows": [
           [
             "Masculino singular",
@@ -104203,7 +104201,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "Definido",
           "Indefinido",
         ],
-        "note": "El español tiene 8 formas, igual que el portugués: la diferencia está en el timbre, no en la estructura (más el artículo neutro lo).",
+        "note": "O espanhol tem 8 formas, como o português, e mais o artigo neutro lo.",
         "rows": [
           [
             "Masculino singular",
@@ -105953,7 +105951,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "notes": [
       "Forma flexionada de ser.",
       "Pretérito e subjuntivo -ra de ser e ir são idênticos (fui, fuera) — só o contexto distingue.",
-      "Também é substantivo masculino invariável («el ser», pl. «los seres»): ex. «ser viviente» = ser vivente.",
+      "Também é substantivo masculino («el ser», pl. «los seres»): ex. «ser viviente» = ser vivente.",
     ],
     "tables": [
       {
@@ -106641,7 +106639,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "ser",
     "notes": [
       "Pretérito e subjuntivo -ra de ser e ir são idênticos (fui, fuera) — só o contexto distingue.",
-      "Também é substantivo masculino invariável («el ser», pl. «los seres»): ex. «ser viviente» = ser vivente.",
+      "Também é substantivo masculino («el ser», pl. «los seres»): ex. «ser viviente» = ser vivente.",
     ],
     "tables": [
       {
@@ -108003,7 +108001,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "Definido",
           "Indefinido",
         ],
-        "note": "El español tiene 8 formas, igual que el portugués: la diferencia está en el timbre, no en la estructura (más el artículo neutro lo).",
+        "note": "O espanhol tem 8 formas, como o português, e mais o artigo neutro lo.",
         "rows": [
           [
             "Masculino singular",
@@ -142804,8 +142802,8 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "начать",
     "notes": [
       "Forma flexionada de начать.",
-      "Perfectivo: só passado + futuro sintético (начну, начнёшь…). Imperfeito correspondente: начинать.",
-      "O particípio/passado "начало" (começo) é homógrafo do verbo — aqui é a forma verbal "começou".",
+      "Perfectivo: só passado + futuro sintético (начну, начнёшь…). Imperfectivo correspondente: начинать.",
+      "O substantivo "начало" (começo) é igual ao passado neutro do verbo — aqui é a forma verbal "começou".",
     ],
     "tables": [
       {
@@ -158694,83 +158692,30 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
   },
   "هناك": {
     "action": null,
-    "extra": "raiz: هنك",
-    "gloss": null,
-    "kindId": "noun",
-    "kindLabel": "Substantivo",
+    "extra": "",
+    "gloss": "ali; lá",
+    "kindId": "adverb",
+    "kindLabel": "Advérbio",
     "lemma": "هناك",
     "notes": [
-      "Substantivo no padrão nominal (raiz هنك).",
-      "Casos (إعراب) marcam-se pela vogal final: ḍamma (u) = nominativo, fatha (a) = acusativo, kasra (i) = genitivo.",
+      "Advérbio de lugar: invariável.",
     ],
     "tables": [
       {
-        "caption": "Substantivo — هناك",
+        "caption": "Advérbio",
         "head": [
-          "gênero",
-          "singular",
-          "dual (nom./obl.)",
-          "plural",
+          "forma",
+          "função",
         ],
-        "note": "O plural deste nome não está na nossa lista. A maioria dos nomes como este tem plural quebrado (veja os padrões abaixo): confira no dicionário.",
+        "note": undefined,
         "rows": [
           [
-            "—",
             "هناك",
-            "هناكان / هناكين",
-            "—",
+            "lugar: ali, lá",
           ],
         ],
-        "section": "Substantivo (الأسماء)",
-        "wordClass": "noun",
-      },
-      {
-        "caption": "Plurais quebrados (padrões) — جَمْع التَّكْسِير",
-        "head": [
-          "padrão",
-          "exemplo",
-          "singular",
-        ],
-        "note": "O plural quebrado muda o esqueleto (não é sufixo): decore o par singular↔plural. Abaixo, os frequentes bíblicos.",
-        "rows": [
-          [
-            "أَفْعِلَاء",
-            "أَنْبِيَاء (profetas)",
-            "نَبِيّ",
-          ],
-          [
-            "فُعَلَاء",
-            "رُؤَسَاء (chefes)",
-            "رَئِيس",
-          ],
-          [
-            "فُعُل",
-            "كُتُب (livros) · رُسُل (mensageiros)",
-            "كِتَاب · رَسُول",
-          ],
-          [
-            "أَفْعَال",
-            "أَبْوَاب (portas)",
-            "بَاب",
-          ],
-          [
-            "فُعُول",
-            "مُلُوك (reis)",
-            "مَلِك",
-          ],
-          [
-            "مَفَاعِل",
-            "مَسَاجِد (mesquitas)",
-            "مَسْجِد",
-          ],
-          [
-            "فِعْلَان",
-            "إِخْوَان (irmãos)",
-            "أَخ",
-          ],
-        ],
-        "section": "Substantivo (الأسماء)",
-        "wordClass": "noun",
+        "section": undefined,
+        "wordClass": "adverb",
       },
     ],
     "wikiUrl": "https://en.wiktionary.org/wiki/%D9%87%D9%86%D8%A7%D9%83#Arabic",
@@ -160053,7 +159998,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "forma",
           "transliteração",
         ],
-        "note": "Substantivo feminino biliteral (raiz ي-د-ي).",
+        "note": "Substantivo feminino com só duas letras na forma base (raiz ي-د-ي).",
         "rows": [
           [
             "singular",
@@ -172097,7 +172042,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Adjetivo",
     "lemma": "besar",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural por reduplicação nem possessivos.",
+      "Kata sifat (adjetivo-raiz): comparação com lebih/paling.",
     ],
     "tables": [
       {
@@ -173354,7 +173299,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Adjetivo",
     "lemma": "gelap",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural *gelap-gelap nem possessivos — o substantivo é kegelapan.",
+      "Kata sifat (adjetivo-raiz): comparação com lebih/paling; o substantivo é kegelapan.",
     ],
     "tables": [
       {
@@ -174179,7 +174124,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Substantivo",
     "lemma": "kegelapan",
     "notes": [
-      "Substantivo derivado de gelap por ke-…-an; não usar *gelap-gelap.",
+      "Substantivo derivado de gelap por ke-…-an.",
     ],
     "tables": [
       {
@@ -174217,7 +174162,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "lihat",
     "notes": [
       "kelihatan → lema lihat (verb); aparecer; ser visto; visível",
-      "Decomposição: ke- (ordinal/estado) + lihat + -an (nominal).",
+      "Decomposição: ke-…-an (forma substantivo) + lihat.",
     ],
     "tables": [
       {
@@ -174246,7 +174191,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Adjetivo",
     "lemma": "kering",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural por reduplicação nem possessivos.",
+      "Kata sifat (adjetivo-raiz): comparação com lebih/paling.",
     ],
     "tables": [
       {
@@ -174434,7 +174379,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Adjetivo",
     "lemma": "kosong",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural por reduplicação nem possessivos.",
+      "Kata sifat (adjetivo-raiz): comparação com lebih/paling.",
     ],
     "tables": [
       {
@@ -176765,7 +176710,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Adjetivo",
     "lemma": "muda",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural por reduplicação nem possessivos.",
+      "Kata sifat (adjetivo-raiz): comparação com lebih/paling.",
     ],
     "tables": [
       {
@@ -177339,7 +177284,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "muka",
     "notes": [
       "permukaan → lema muka (noun); superfície; face",
-      "Decomposição: per- (causativa) + muka + -an (nominal).",
+      "Decomposição: per-…-an (forma substantivo) + muka.",
     ],
     "tables": [
       {
@@ -177946,7 +177891,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Adjetivo",
     "lemma": "raya",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural por reduplicação nem possessivos.",
+      "Kata sifat (adjetivo-raiz): comparação com lebih/paling.",
     ],
     "tables": [
       {
@@ -178976,7 +178921,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Adjetivo",
     "lemma": "terang",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural por reduplicação nem possessivos.",
+      "Kata sifat (adjetivo-raiz): comparação com lebih/paling.",
     ],
     "tables": [
       {
@@ -179017,7 +178962,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Adjetivo",
     "lemma": "tetap",
     "notes": [
-      "Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural por reduplicação nem possessivos.",
+      "Kata sifat (adjetivo-raiz): comparação com lebih/paling.",
     ],
     "tables": [
       {
@@ -186243,7 +186188,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "Diferença",
           "Teste",
         ],
-        "note": "O par que mais aparece na Bíblia é に / で, e o erro sai sempre no mesmo lugar: 家に 住んでいます (mora em casa) contra 家で 働いています (trabalha em casa). Ver lições 3, 9 e 17.",
+        "note": "O par que mais aparece na Bíblia é に / で, e o erro sai sempre no mesmo lugar: 家に 住んでいます (mora em casa) contra 家で 働いています (trabalha em casa).",
         "rows": [
           [
             "に (ni) / で (de)",
@@ -188278,7 +188223,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "Diferença",
           "Teste",
         ],
-        "note": "O par que mais aparece na Bíblia é に / で, e o erro sai sempre no mesmo lugar: 家に 住んでいます (mora em casa) contra 家で 働いています (trabalha em casa). Ver lições 3, 9 e 17.",
+        "note": "O par que mais aparece na Bíblia é に / で, e o erro sai sempre no mesmo lugar: 家に 住んでいます (mora em casa) contra 家で 働いています (trabalha em casa).",
         "rows": [
           [
             "に (ni) / で (de)",
@@ -192318,7 +192263,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "가라사대",
     "notes": [
       "가라사대 → lema 가라사대 (Verbo); dizendo; disse",
-      "Coreano não flexiona: caso e papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: caso e papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -192350,7 +192295,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "가운데",
     "notes": [
       "Leitura: gaunde.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -192389,7 +192334,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "notes": [
       "가지 → lema 가지 (Substantivo); ramo; galho",
       "Homônimo verbal: 가지 também pode ser 가다 (“ir”) + -지 (conector negativo/enfático).",
-      "Coreano não flexiona: caso e papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: caso e papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -192421,7 +192366,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "가진",
     "notes": [
       "Leitura: gajin.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -192455,7 +192400,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "각기",
     "notes": [
       "Leitura: gakgi.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -192489,7 +192434,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "공허",
     "notes": [
       "Leitura: gongheo.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -192523,7 +192468,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "공허하며",
     "notes": [
       "Leitura: gongheohamyeo.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -192565,7 +192510,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "과목",
     "notes": [
       "Leitura: gwamok.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -192599,7 +192544,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "궁창",
     "notes": [
       "Leitura: gungchang.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -192633,7 +192578,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "궁창",
     "notes": [
       "궁창 (gungchang) + 을: objeto.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -192698,7 +192643,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "궁창",
     "notes": [
       "궁창 (gungchang) + 이: sujeito após consoante.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -192763,7 +192708,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "그",
     "notes": [
       "Leitura: geu.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -192793,7 +192738,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "그대로",
     "notes": [
       "그대로 → lema 그대로 (Advérbio); assim mesmo; conforme; tal qual",
-      "Coreano não flexiona: caso e papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: caso e papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -192825,7 +192770,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "깊",
     "notes": [
       "Leitura: gip.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -192855,7 +192800,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "깊음",
     "notes": [
       "Leitura: gipeum.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -192889,7 +192834,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "나누",
     "notes": [
       "Leitura: nanu.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -192923,7 +192868,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "나누사",
     "notes": [
       "Leitura: nanusa.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -192961,7 +192906,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "나뉘",
     "notes": [
       "Leitura: nanwi.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -192995,7 +192940,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "나뉘게",
     "notes": [
       "Leitura: nanwige.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -193033,7 +192978,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "날",
     "notes": [
       "Leitura: nal.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -193127,7 +193072,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "낮",
     "notes": [
       "Leitura: nat.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -193157,7 +193102,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "낮이라",
     "notes": [
       "Leitura: najira.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -193195,7 +193140,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "되",
     "notes": [
       "Leitura: doe.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -193225,7 +193170,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "되니",
     "notes": [
       "Leitura: doeni.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -193381,7 +193326,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "되며",
     "notes": [
       "Leitura: doemyeo.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -193415,7 +193360,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "둘째",
     "notes": [
       "Leitura: duljjae.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -193449,7 +193394,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "드러나",
     "notes": [
       "Leitura: deureona.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -193487,7 +193432,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "드러나라",
     "notes": [
       "Leitura: deureonara.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -193529,7 +193474,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "땅",
     "notes": [
       "Leitura: ttang.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -193616,7 +193561,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "땅",
     "notes": [
       "땅 (ttang) + 은: tópico após consoante.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -193677,7 +193622,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "땅",
     "notes": [
       "땅 (ttang) + 이: sujeito após consoante.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -193738,7 +193683,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "땅이라",
     "notes": [
       "Leitura: ttangira.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -193776,7 +193721,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "만드사",
     "notes": [
       "Leitura: mandeusa.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -193814,7 +193759,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "만들",
     "notes": [
       "Leitura: mandeul.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -193848,7 +193793,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "맺",
     "notes": [
       "Leitura: maet.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -193878,7 +193823,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "맺다",
     "notes": [
       "맺는 → lema 맺다 (Verbo); dar (fruto); atar",
-      "Coreano não flexiona: caso e papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: caso e papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -193910,7 +193855,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "모이다",
     "notes": [
       "모이 → lema 모이다 (Verbo); reunir-se; juntar-se",
-      "Coreano não flexiona: caso e papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: caso e papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -194002,7 +193947,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "모인",
     "notes": [
       "Leitura: moin.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -194036,7 +193981,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "물",
     "notes": [
       "Leitura: mul.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -194066,7 +194011,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "물",
     "notes": [
       "물 (mul) + 과: com (consoante).",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -194127,7 +194072,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "물",
     "notes": [
       "물 (mul) + 로: meio/direção.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -194188,7 +194133,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "물",
     "notes": [
       "물 (mul) + 을: objeto.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -194249,7 +194194,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "물",
     "notes": [
       "물 (mul) + 이: sujeito após consoante.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -194310,7 +194255,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "뭍",
     "notes": [
       "Leitura: mut.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -194340,7 +194285,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "뭍",
     "notes": [
       "뭍 (mut) + 을: objeto.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -194401,7 +194346,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "뭍",
     "notes": [
       "뭍 (mut) + 이: sujeito após consoante.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -194462,7 +194407,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "바다",
     "notes": [
       "바다 → lema 바다 (Substantivo); mar",
-      "Coreano não flexiona: caso e papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: caso e papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -194494,7 +194439,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "바다라",
     "notes": [
       "Leitura: badara.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -194532,7 +194477,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "밤",
     "notes": [
       "Leitura: bam.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -194562,7 +194507,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "밤이라",
     "notes": [
       "Leitura: bamira.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -194600,7 +194545,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "보",
     "notes": [
       "Leitura: bo.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -194774,7 +194719,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "빛",
     "notes": [
       "Leitura: bit.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -194861,7 +194806,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "빛",
     "notes": [
       "빛 (bit) + 과: com (consoante).",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -194922,7 +194867,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "빛",
     "notes": [
       "빛 (bit) + 을: objeto.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -194983,7 +194928,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "빛",
     "notes": [
       "빛 (bit) + 이: sujeito após consoante.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -195044,7 +194989,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "수면",
     "notes": [
       "Leitura: sumyeon.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -195078,7 +195023,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "수면",
     "notes": [
       "수면 (sumyeon) + 에: lugar/direção.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -195143,7 +195088,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "신",
     "notes": [
       "Leitura: sin.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -195173,7 +195118,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "신",
     "notes": [
       "신 (sin) + 은: tópico após consoante.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -195234,7 +195179,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "씨",
     "notes": [
       "Leitura: ssi.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -195264,7 +195209,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "아래",
     "notes": [
       "아래 → lema 아래 (Substantivo); embaixo; abaixo",
-      "Coreano não flexiona: caso e papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: caso e papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -195296,7 +195241,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "아래",
     "notes": [
       "아래 (arae) + 의: genitivo / posse.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -195361,7 +195306,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "아침",
     "notes": [
       "Leitura: achim.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -195395,7 +195340,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "아침",
     "notes": [
       "아침 (achim) + 이: sujeito após consoante.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -195460,7 +195405,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "어두움",
     "notes": [
       "Leitura: eoduum.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -195498,7 +195443,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "어두움",
     "notes": [
       "어두움 (eoduum) + 을: objeto.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -195567,7 +195512,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "열매",
     "notes": [
       "Leitura: yeolmae.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -195601,7 +195546,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "운행",
     "notes": [
       "Leitura: unhaeng.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -195794,7 +195739,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "위",
     "notes": [
       "Leitura: wi.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -195824,7 +195769,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "위",
     "notes": [
       "위 (wi) + 에: lugar/direção.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -195885,7 +195830,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "위",
     "notes": [
       "위 (wi) + 의: genitivo / posse.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -195946,7 +195891,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "이",
     "notes": [
       "이 → lema 이 (Substantivo); este; esta; este aqui",
-      "Coreano não flexiona: caso e papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: caso e papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -195978,7 +195923,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "이",
     "notes": [
       "이 (i) (sujeito após consoante) + 는: tópico após vogal.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -196039,7 +195984,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "있",
     "notes": [
       "Leitura: it.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -196161,7 +196106,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "있어",
     "notes": [
       "Leitura: isseo.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -196379,7 +196324,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "저녁",
     "notes": [
       "Leitura: jeonyeok.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -196413,7 +196358,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "저녁",
     "notes": [
       "저녁 (jeonyeok) + 이: sujeito após consoante.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -196478,7 +196423,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "종류",
     "notes": [
       "Leitura: jongryu.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -196512,7 +196457,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "종류",
     "notes": [
       "종류대로 → lema 종류 (Substantivo); espécie; tipo",
-      "Coreano não flexiona: caso e papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: caso e papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -196544,7 +196489,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "좋",
     "notes": [
       "Leitura: jot.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -196722,7 +196667,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "창조",
     "notes": [
       "Leitura: changjo.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -197038,7 +196983,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "채소",
     "notes": [
       "Leitura: chaeso.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -197072,7 +197017,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "채소",
     "notes": [
       "채소 (chaeso) + 와: com (vogal).",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -197137,7 +197082,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "천지",
     "notes": [
       "Leitura: cheonji.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -197171,7 +197116,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "천지",
     "notes": [
       "천지를 → lema 천지 (Substantivo); céus e terra",
-      "Coreano não flexiona: caso e papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: caso e papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -197203,7 +197148,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "천하",
     "notes": [
       "Leitura: cheonha.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -197237,7 +197182,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "천하",
     "notes": [
       "천하 (cheonha) + 의: genitivo / posse.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -197302,7 +197247,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "첫째",
     "notes": [
       "Leitura: cheotjjae.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -197336,7 +197281,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "칭하",
     "notes": [
       "Leitura: chingha.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -197676,7 +197621,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "태초",
     "notes": [
       "Leitura: taecho.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -197710,7 +197655,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "태초",
     "notes": [
       "태초에 → lema 태초 (Substantivo); no princípio",
-      "Coreano não flexiona: caso e papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: caso e papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -197742,7 +197687,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "풀",
     "notes": [
       "Leitura: pul.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -197772,7 +197717,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "풀",
     "notes": [
       "풀 (pul) + 과: com (consoante).",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -197833,7 +197778,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "하",
     "notes": [
       "Leitura: ha.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -197931,7 +197876,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "하나님",
     "notes": [
       "하나님 (hananim) + 의: genitivo / posse.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -198000,7 +197945,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "하나님",
     "notes": [
       "하나님 (hananim) + 이: sujeito após consoante.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -198069,7 +198014,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "하늘",
     "notes": [
       "Leitura: haneul.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -198103,7 +198048,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "하늘이라",
     "notes": [
       "Leitura: haneurira.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -198145,7 +198090,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "하리라",
     "notes": [
       "Leitura: harira.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -198305,7 +198250,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "하시다",
     "notes": [
       "하시매 → lema 하시다 (Verbo); fazendo ele; dizendo ele",
-      "Coreano não flexiona: caso e papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: caso e papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -198337,7 +198282,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "한",
     "notes": [
       "Leitura: han.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -198367,7 +198312,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "한곳",
     "notes": [
       "한곳 (hangot) + 으로: meio / direção (após consoante).",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -198436,7 +198381,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "혼돈",
     "notes": [
       "Leitura: hondon.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -198470,7 +198415,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "혼돈하다",
     "notes": [
       "혼돈하고 → lema 혼돈하다 (Adjetivo); caótico; confuso",
-      "Coreano não flexiona: caso e papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: caso e papel vêm de partículas coladas.",
     ],
     "tables": [
       {
@@ -198502,7 +198447,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "흑암",
     "notes": [
       "Leitura: heugam.",
-      "Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.",
+      "O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.",
     ],
     "tables": [
       {
@@ -198536,7 +198481,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "lemma": "흑암",
     "notes": [
       "흑암 (heugam) + 이: sujeito após consoante.",
-      "Coreano não flexiona: o caso e o papel vêm de partículas coladas.",
+      "O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.",
     ],
     "tables": [
       {

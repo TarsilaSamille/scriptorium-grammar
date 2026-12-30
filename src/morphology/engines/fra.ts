@@ -742,7 +742,7 @@ export function analyzeFrenchWord(input: string, posHint?: string | null): Frenc
   if (plLemma && plLemma !== word) {
     const base = analyzeFrenchWord(plLemma);
     if (base && base.kind === 'noun') {
-      return { ...base, notes: [`Plural de ${plLemma}.`, ...base.notes] };
+      return { ...base, notes: /[ +]/.test(plLemma) ? base.notes : [`Plural de ${plLemma}.`, ...base.notes] };
     }
   }
   const n = nounTables(word);

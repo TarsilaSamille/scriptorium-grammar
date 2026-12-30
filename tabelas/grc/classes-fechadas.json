@@ -19,7 +19,7 @@
       "caption": "Artigo indefinido (ou indefinido substantivo)",
       "head": ["Padrão", "Masc.", "Fem.", "Neutro"],
       "rows": [["Definido", "ὁ", "ἡ", "τό"], ["Indefinido", "τις", "τις", "τι"], ["Negativo (nenhum)", "οὐδείς", "οὐδεμία", "οὐδέν"]],
-      "note": "O grego dispensa o artigo indefinido numa frase comum; τις é o pronome interrogativo e οὐδείς, a negação."
+      "note": "O grego não tem artigo indefinido; τις (sem acento) é “algum, um certo”, τίς (com acento) é o interrogativo “quem?” e οὐδείς é “ninguém”."
     }
   ],
   "pronoun": [

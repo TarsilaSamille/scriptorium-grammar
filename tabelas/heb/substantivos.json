@@ -17,7 +17,7 @@
     "pluraliaTantum": true,
     "note": "Só existe no plural (plural de extensão); o construto é שְׁמֵי."
   },
-  "מים": { "v": "מַיִם", "g": "m", "gloss": "água", "cpl": "מֵי", "note": "Dual na origem (“as duas águas”); construto מֵי." },
+  "מים": { "v": "מַיִם", "g": "m", "gloss": "água", "cpl": "מֵי", "note": "Só existe no plural (a terminação parece dual); construto מֵי." },
   "אור": { "v": "אוֹר", "g": "m", "gloss": "luz", "pl": "אוֹרִים", "csg": "אוֹר" },
   "מכאוב": { "v": "מַכְאוֹב", "g": "m", "gloss": "dor, sofrimento, aflição", "pl": "מַכְאֹבוֹת", "csg": "מַכְאוֹב" },
   "רעה": {
@@ -58,7 +58,12 @@
     "note": "Também raiz verbal (דִּבֶּר “falar”, pi‘el): pesquise a forma verbal (ex. יְדַבֵּר) para conjugar."
   },
   "ראשית": { "v": "רֵאשִׁית", "g": "f", "gloss": "começo, primícias", "note": "בְּרֵאשִׁית (Gn 1:1) = בְּ + רֵאשִׁית, construto: “no começo de…”." },
-  "אדם": { "v": "אָדָם", "g": "m", "gloss": "ser humano; Adão", "note": "הָאָדָם com artigo = “o homem”; sem artigo em Gn 1 = nome próprio." },
+  "אדם": {
+    "v": "אָדָם",
+    "g": "m",
+    "gloss": "ser humano; Adão",
+    "note": "הָאָדָם com artigo = “o homem”; sem artigo pode ser “humanidade” (Gn 1:26) ou o nome Adão (Gn 5:1)."
+  },
   "איש": { "v": "אִישׁ", "g": "m", "gloss": "homem", "pl": "אֲנָשִׁים", "csg": "אִישׁ", "cpl": "אַנְשֵׁי" },
   "אשה": { "v": "אִשָּׁה", "g": "f", "gloss": "mulher", "pl": "נָשִׁים", "csg": "אֵשֶׁת", "cpl": "נְשֵׁי" },
   "בן": { "v": "בֵּן", "g": "m", "gloss": "filho", "pl": "בָּנִים", "csg": "בֶּן", "cpl": "בְּנֵי" },

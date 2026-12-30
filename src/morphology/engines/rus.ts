@@ -1127,14 +1127,14 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
         stem: word,
         conj: '—',
         tables: n.tables,
-        notes: [...n.notes, `Substantivo (posHint=noun): ${word}`],
+        notes: n.notes,
       };
     }
     // ERR-121/139: forma de um verbo de tema alternante (пошёл → пойти,
     // скажу → сказать) ou do mapa do corpus vence a regra mecânica do -л.
     const fullOf = ruFullFormIndex()[word];
     const corpusInf = verbLemma('ru')?.[word];
-    const naoVerbo = (!!hint && hint !== 'verb') || (!hint && /^(мою|моем|сей|сею|реки|рой)$/.test(word));
+    const naoVerbo = (!!hint && hint !== 'verb') || (!hint && /^(мою|моем|сей|сею|реки|рой|нежели)$/.test(word));
     const viaLemma = naoVerbo ? undefined : fullOf ?? (corpusInf && corpusInf !== word ? corpusInf : undefined);
     if (viaLemma) {
       const base = analyzeRussianWord(viaLemma);
@@ -1145,7 +1145,7 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
     // Formas do passado de verbos regulares (ex.: начало → начать, читал → читать)
     // Passado: stem + л/ла/ло/ли; stem = infinitivo sem -ть
     const pastVerbMatch = word.match(/^(.*?)(л|ла|ло|ли)$/);
-    if (pastVerbMatch && pastVerbMatch[1].length >= 2) {
+    if (pastVerbMatch && pastVerbMatch[1].length >= 2 && word !== 'нежели') {
       const stem = pastVerbMatch[1];
       // Tentar infinitivos em -ать, -ить, -еть, -уть, -оть, -ыть, -ять, -ти, -чь, -сти
       // Evitar duplicação de vogal temática (ex.: нача + ать → *начаать)

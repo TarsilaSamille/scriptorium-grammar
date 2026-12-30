@@ -34,7 +34,7 @@
         ["2ª pessoa — tu, você", "あなた anata", "君 kimi", "おれ ore (homem para homem)"],
         ["3ª pessoa — ele, ela", "彼 kare (ele), 彼女 kanojo (ela)", "あのかた anokata", "あいつ aitsu"]
       ],
-      "note": "A escolha entre as colunas é registro, não estilo: 私 é o neutro que qualquer um usa, 僕 é o registro educado, 俺 é o falado entre homens. Em Marcos 14:70 o grupo ainda diz 皆 (minna, \"todos\") em vez de 私たち — ver lições 6 e 14."
+      "note": "A escolha entre as colunas é de registro: 私 é o neutro que qualquer um usa, 僕 é masculino e mais suave, 俺 é masculino e informal."
     },
     {
       "caption": "集合代名詞 (pronomes coletivos: o \"plural\" do japonês)",
@@ -48,7 +48,7 @@
         ["彼ら", "karera", "彼 — \"aqueles\"; a forma de texto é tão comum quanto a falada"],
         ["彼女たち", "kanojotachi", "彼女"]
       ],
-      "note": "O japonês não flexiona o substantivo em número: quem faz o plural é um sufixo colado ao pronome — たち para o grupo que inclui quem fala, ら para o grupo de fora. Ver lições 5 e 6."
+      "note": "O japonês não flexiona o substantivo em número: quem faz o plural é um sufixo colado ao pronome — たち é o neutro (私たち “nós”, あなたたち “vocês”) e ら é mais informal (彼ら “eles”)."
     },
     {
       "caption": "指示代名詞 (demonstrativos e interrogativos)",
@@ -60,7 +60,7 @@
         ["Lugares", "ここ koko, そこ soko, あそこ asoko", "—", "どこ doko"],
         ["Escolha entre os três", "どれ dore, どの dono (atributivo)", "誰 dare", "どちら dochira (qual dos dois)"]
       ],
-      "note": "Demonstrativo não é pronome pessoal: não tem pessoa nem número, tem distância em relação a quem fala e a quem ouve. Para perguntar um deles basta a partícula か no fim — 誰ですか (quem é?). Ver lição 6."
+      "note": "Demonstrativo não é pronome pessoal: não tem pessoa nem número, tem distância em relação a quem fala e a quem ouve. Para perguntar um deles basta a partícula か no fim — 誰ですか (quem é?)."
     },
     {
       "caption": "不定代名詞 (pronomes indeterminados)",
@@ -123,7 +123,7 @@
         ["は (wa) / が (ga)", "は: tópico; が: sujeito gramatical / foco novo", "私は学生 (tópico) vs. 私が驚く (sujeito)"],
         ["も (mo) / や (ya)", "も: também (troca は); や: lista aberta (e)", "私も学生 (também) vs. 本や紙 (e)"]
       ],
-      "note": "O par que mais aparece na Bíblia é に / で, e o erro sai sempre no mesmo lugar: 家に 住んでいます (mora em casa) contra 家で 働いています (trabalha em casa). Ver lições 3, 9 e 17."
+      "note": "O par que mais aparece na Bíblia é に / で, e o erro sai sempre no mesmo lugar: 家に 住んでいます (mora em casa) contra 家で 働いています (trabalha em casa)."
     }
   ],
   "conjunction": [
@@ -145,7 +145,7 @@
         ["とき", "toki", "quando (substantivo + verbo na forma base)", "着いたとき食べる — quando chego, como"],
         ["から", "kara", "porque, como partícula conjuntiva: a mesma forma que marca origem", "雨だから出ない — porque está chovendo, não saio"]
       ],
-      "note": "O japonês liga as orações com partículas, não com preposição nem com verbo: o que liga é と (e), から (porque) ou ので. Nas traduções da Bíblia a densidade desses conectivos é alta, e é por isso que o texto japonês parece truncado — a conjunção vem no fim da oração anterior, não no começo da seguinte."
+      "note": "O japonês liga as orações com a forma -て do verbo ou com partículas no fim da oração: から e ので (porque), が (mas), と (quando, se). Nas traduções da Bíblia a densidade desses conectivos é alta, e é por isso que o texto japonês parece truncado — a conjunção vem no fim da oração anterior, não no começo da seguinte."
     },
     {
       "caption": "仮定 (os três \"se\", lado a lado)",
@@ -157,7 +157,7 @@
         ["と (to)", "depois de um verbo na forma base", "é hipótese indireta: \"se eu for…\""],
         ["なければ (nakereba)", "negação do verbo + ば", "a negação é que flexiona"]
       ],
-      "note": "O erro clássico é flexionar o verbo que vem antes do \"se\". Em japonês ele fica na forma base ou na forma que só acrescenta る, う ou む: 雨が降るなら行きます, nunca 雨が降りますなら. Ver lições 8 e 20."
+      "note": "O erro clássico é flexionar o verbo que vem antes do \"se\". Em japonês ele fica na forma simples, a do dicionário: 雨が降るなら行きます, não 雨が降りますなら."
     }
   ],
   "numeral": [
@@ -178,7 +178,7 @@
         ["100", "百 hyaku", "— (o nativo não passa de 9)", "第一百 dai-hyaku"],
         ["1000", "千 sen", "— (o nativo não passa de 9)", "第一千 dai-sen"]
       ],
-      "note": "O numeral se escreve em kanji, e é o contador que revela a leitura: o mesmo 三 vale san com contador (三本, três livros) e mitsu sem contador (三つ, três coisas). O 一 é a exceção — não entra em quase nenhum contador: ninguém diz 一本人; as pessoas se contam com hito e futari. Ver lições 2 e 5."
+      "note": "O numeral se escreve em kanji, e é o contador que revela a leitura: o mesmo 三 vale san com contador (三本, três livros) e mitsu sem contador (三つ, três coisas). O 一 é a exceção — não entra em quase nenhum contador: ninguém diz 一本人; as pessoas se contam com hito e futari."
     },
     {
       "caption": "万進法 (a escala a partir de dez)",
@@ -191,7 +191,7 @@
         ["億", "oku", "100.000.000", "一億 — 100.000.000"],
         ["兆", "chō", "10¹²", "一兆 — um trilhão"]
       ],
-      "note": "De dez para cima não há um nome por algarismo: há multiplicação. 二千三百 (2.300) é dois mil e trezentos, escrito somando os valores — não existe \"e\" nem palavra para \"cem\". Ver lições 2 e 17."
+      "note": "De dez para cima não há um nome por algarismo: há multiplicação. 二千三百 (2.300) é dois mil e trezentos, escrito somando os valores — não existe \"e\" nem palavra para \"cem\"."
     }
   ]
 }

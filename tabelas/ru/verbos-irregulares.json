@@ -18,8 +18,8 @@
     "imperative": ["начни", "начните"],
     "inf": "начать",
     "notes": [
-      "Perfectivo: só passado + futuro sintético (начну, начнёшь…). Imperfeito correspondente: начинать.",
-      "O particípio/passado \"начало\" (começo) é homógrafo do verbo — aqui é a forma verbal \"começou\"."
+      "Perfectivo: só passado + futuro sintético (начну, начнёшь…). Imperfectivo correspondente: начинать.",
+      "O substantivo \"начало\" (começo) é igual ao passado neutro do verbo — aqui é a forma verbal \"começou\"."
     ]
   },
   "мочь": {
@@ -52,7 +52,7 @@
     "past": ["дал", "дала", "дало", "дали", "дали", "дали"],
     "imperative": ["дай", "дайте"],
     "inf": "дать",
-    "notes": ["Perfectivo; imperfeito correspondente: давать."]
+    "notes": ["Perfectivo; imperfectivo correspondente: давать."]
   },
   "хотеть": {
     "label": "querer (conjugação mista)",
@@ -68,7 +68,7 @@
     "past": ["взял", "взяла", "взяло", "взяли", "взяли", "взяли"],
     "imperative": ["возьми", "возьмите"],
     "inf": "взять",
-    "notes": ["Perfectivo; imperfeito: брать."]
+    "notes": ["Perfectivo; imperfectivo: брать."]
   },
   "ходить": {
     "label": "andar (multidirecional)",

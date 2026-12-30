@@ -218,6 +218,8 @@ export function lemaIrregularCoreano(word: string): string | null {
     idx.sort((a, b) => b[0].length - a[0].length);
     IRR_INDEX = idx;
   }
+  // 나아가다 e 나아오다 são verbos próprios (avançar, aproximar-se), não formas de 낫다.
+  if (/^나아[가오와왔갔]/.test(word)) return null;
   for (const [tema, lema] of IRR_INDEX) if (word.startsWith(tema)) return lema;
   return null;
 }
@@ -632,7 +634,7 @@ function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }
       notes: [
         `${word} → lema ${exc.lemma} (${labelPt}); ${exc.gloss ?? ''}`,
         ...extraNotes,
-        'Coreano não flexiona: caso e papel vêm de partículas coladas.',
+        'O substantivo coreano não se flexiona: caso e papel vêm de partículas coladas.',
       ],
     };
   }
@@ -773,7 +775,7 @@ function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }
     const base = honBase;
     const analise = analyzeKoreanWord(base, { posHint: new Set<string>(KO_ADJ_JSON).has(base) ? 'adjective' : 'verb' });
     if (analise && analise.kind !== 'particle' && analise.kind !== 'proper') {
-      const papel = hon[2] === '신' ? 'honorífico -시- + adnominal -ㄴ (“que é/que …”)' : 'honorífico -시- + passado -었- + conectivo';
+      const papel = hon[2] === '신' ? 'honorífico -시- + adnominal -ㄴ (“que é/que …”)' : 'honorífico -시- + passado -었-';
       return {
         ...analise,
         lemma: base,
@@ -917,6 +919,13 @@ function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }
     };
   }
   // X되다 é o verbo passivo de X하다 (기록되다 “ser escrito”), não nome + partícula.
+  // 받되, 있으되, 이르시되: -(으)되 é terminação conectiva (“mas; embora”), não passivo.
+  const antesDeDoe = word.slice(0, -2);
+  const doeConectivo = word.endsWith('되다') && /^(받|찾|가|짓|지키|여짜오)$|으$|(?:^|[^게제중무표암])시$/.test(antesDeDoe) && antesDeDoe !== '';
+  if (doeConectivo && opts?.posHint === 'verb') {
+    const base = analyzeKoreanWord(`${antesDeDoe.replace(/(?:았|었|였|왔)?으$/, (m) => m.slice(0, -1))}다`, { posHint: 'verb' });
+    if (base?.tables.length) return { ...base, notes: [`${antesDeDoe}되 = ${antesDeDoe} + -되: terminação conectiva (“mas; embora”).`, ...base.notes] };
+  }
   const ehPassivo = opts?.posHint === 'verb' && word.endsWith('되다');
   if ((word.endsWith('하다') && word.length >= 3) || ehPassivo) {
     const raiz = word.slice(0, -1);
@@ -989,7 +998,7 @@ function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }
       ],
       notes: [
         `${base} (${transliterateKorean(base)})${baseGloss} + ${particulaFinal}: ${PARTICULAS[particulaFinal]}.`,
-        'Coreano não flexiona: o caso e o papel vêm de partículas coladas.',
+        'O substantivo coreano não se flexiona: o caso e o papel vêm de partículas coladas.',
       ],
     };
   }
@@ -1011,7 +1020,7 @@ function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }
       ],
       notes: [
         `${word} vem de ${irregular} (${transliterateKorean(irregular)}).`,
-        'Irregularidade aqui é da forma, não da raiz: a raiz continua igual.',
+        'A irregularidade aparece só em algumas formas; a forma de dicionário não muda.',
       ],
     };
   }
@@ -1111,7 +1120,7 @@ function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }
       ...(word === '부르'
         ? ['Nota: “부르” pode ser um nome próprio/empréstimo (ex.: Pur) ou o radical irregular de 부르다 (“chamar; cantar”) — confira o contexto.']
         : []),
-      'Coreano não flexiona: tempo e caso vão em partículas coladas na palavra.',
+      'O substantivo coreano não se flexiona: o caso vai em partículas coladas na palavra.',
     ],
   };
 }

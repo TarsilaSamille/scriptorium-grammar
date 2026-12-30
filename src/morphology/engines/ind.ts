@@ -529,6 +529,7 @@ function decomposicaoPontual(forma: string, lema: string): string[] {
   };
   if (pre && !PRE[pre]) return [];
   if (suf && !SUF[suf]) return [];
+  if (suf === 'an' && /^(ke|pe|pem|pen|peng|per)$/.test(pre)) return [`Decomposição: ${pre}-…-an (forma substantivo) + ${l}.`];
   const partes = [
     ...(pre ? [`${pre}- (${PRE[pre]})`] : []),
     l,
@@ -776,7 +777,7 @@ function analisarPalavra(
           'Substantivo',
         ),
       ],
-      notes: [`Substantivo derivado de ${keAn[1]} por ke-…-an; não usar *${keAn[1]}-${keAn[1]}.`],
+      notes: [`Substantivo derivado de ${keAn[1]} por ke-…-an.`],
     };
   }
   // O POS do verbete é dado lexical: quando ele diz "pronome" ou classe
@@ -910,8 +911,8 @@ function analisarPalavra(
       // ERR-153: a nota citava gelap/kegelapan em todo adjetivo (37 casos).
       notes: [
         w === 'gelap'
-          ? 'Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural *gelap-gelap nem possessivos — o substantivo é kegelapan.'
-          : `Kata sifat (adjetivo-raiz): comparação com lebih/paling, sem plural por reduplicação nem possessivos.`,
+          ? 'Kata sifat (adjetivo-raiz): comparação com lebih/paling; o substantivo é kegelapan.'
+          : `Kata sifat (adjetivo-raiz): comparação com lebih/paling.`,
       ],
     };
   }

@@ -20,5 +20,11 @@
   "quis": { "lemma": "quis", "kind": "pronoun", "gloss": "quem? qual?" },
   "vere": { "lemma": "vere", "kind": "adverb", "gloss": "verdadeiramente" },
   "mecum": { "lemma": "ego", "kind": "pronoun", "gloss": "eu" },
-  "reges": { "lemma": "rex", "kind": "noun", "gloss": "reis" }
+  "reges": { "lemma": "rex", "kind": "noun", "gloss": "reis" },
+  "hucusque": { "lemma": "hucusque", "kind": "adverb", "gloss": "até aqui; até agora" },
+  "quousque": { "lemma": "quousque", "kind": "adverb", "gloss": "até quando; até onde" },
+  "quoadusque": { "lemma": "quoadusque", "kind": "conjunction", "gloss": "até que" },
+  "ubicumque": { "lemma": "ubicumque", "kind": "adverb", "gloss": "onde quer que" },
+  "quocumque": { "lemma": "quocumque", "kind": "adverb", "gloss": "para onde quer que" },
+  "quicumque": { "lemma": "quicumque", "kind": "pronoun", "gloss": "quem quer que; todo aquele que" }
 }

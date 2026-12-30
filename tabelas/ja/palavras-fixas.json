@@ -35,5 +35,6 @@
   "良くない": { "lemma": "良い", "kind": "adjective-i", "gloss": "não é bom; não é correto (negativo de 良い)" },
   "見": { "lemma": "見る", "kind": "verb-ichidan", "gloss": "ver (forma de ligação 連用形)" },
   "食べたら": { "lemma": "食べる", "kind": "verb-ichidan", "gloss": "se/quando comer (condicional -たら)" },
-  "書け": { "lemma": "書く", "kind": "verb-godan", "gloss": "escreve! (imperativo)" }
+  "書け": { "lemma": "書く", "kind": "verb-godan", "gloss": "escreve! (imperativo)" },
+  "必ず": { "lemma": "必ず", "kind": "adverb", "gloss": "certamente; sem falta" }
 }

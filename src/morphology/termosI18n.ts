@@ -4,6 +4,7 @@
  * tradução. Só o texto estrutural passa por aqui; as formas nunca.
  */
 import NOTAS_JSON from '../../tabelas/comum/notas.json';
+import MODELOS_JSON from '../../tabelas/comum/notas-modelos.json';
 import TERMOS_JSON from '../../tabelas/comum/termos.json';
 
 const IDIOMAS = { en: 0, es: 1, id: 2 } as const;
@@ -13,7 +14,7 @@ export const temGlossario = (lang: string): lang is Idioma => lang in IDIOMAS;
 const TERMOS = new Map(Object.entries(TERMOS_JSON as unknown as Record<string, string[]>));
 const NOTAS = new Map(Object.entries(NOTAS_JSON as unknown as Record<string, string[]>));
 /** Nota comum já traduzida, pela frase inteira. */
-export const traduzNota = (s: string, lang: Idioma): string | undefined => NOTAS.get(s)?.[IDIOMAS[lang]] ?? notaComVariavel(s, lang);
+export const traduzNota = (s: string, lang: Idioma): string | undefined => NOTAS.get(s)?.[IDIOMAS[lang]] ?? notaComVariavel(s, lang) ?? notaPorFrases(s, lang);
 
 const LETRA = 'A-Za-zÀ-ÿªº';
 const escapa = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -60,7 +61,7 @@ export function traduzTermos(s: string, lang: Idioma, estrito: boolean): string 
   }
   partes.push(solto(s.slice(pos)));
   if (!achou) return null;
-  if (estrito && new RegExp(`[a-zà-ÿ]{2,}`, 'i').test(resto.replace(/-[^\s)]+|[^\s(]+-/g, ''))) return null;
+  if (estrito && new RegExp(`[a-zà-ÿ]{2,}|(?<![${LETRA}-])[éoaà](?![${LETRA}-])`, 'i').test(resto.replace(/-[^\s)]+|[^\s(]+-/g, ''))) return null;
   return partes.join('');
 }
 
@@ -95,4 +96,64 @@ const COM_VARIAVEL: { re: RegExp; em: Record<Idioma, string> }[] = [
 function notaComVariavel(s: string, lang: Idioma): string | undefined {
   const caso = COM_VARIAVEL.find((c) => c.re.test(s));
   return caso && s.replace(caso.re, caso.em[lang].replace('$1', (caso.re.exec(s)?.[1] ?? '').replace(/^oca\b/, { en: 'hollow', es: 'hueca', id: 'berongga' }[lang])));
+}
+
+/**
+ * Frases com lacunas (“Contração: {1} = {2} + {3}.”). As lacunas são sempre
+ * formas da língua estudada e passam sem mudança.
+ */
+type Modelo = { re: RegExp; lacunas: string[]; literal: number; em: string[] };
+let modelos: { exatos: Map<string, string[]>; porInicio: Map<string, Modelo[]> } | null = null;
+const inicioDe = (s: string) => /^[^\s{]+(?=\s)/.exec(s)?.[0] ?? '';
+
+function indiceDeModelos() {
+  if (modelos) return modelos;
+  const exatos = new Map<string, string[]>();
+  const porInicio = new Map<string, Modelo[]>();
+  for (const [pt, em] of Object.entries(MODELOS_JSON as unknown as Record<string, string[]>)) {
+    const lacunas = pt.match(/\{\d+\}/g);
+    if (!lacunas) {
+      exatos.set(pt, em);
+      continue;
+    }
+    const partes = pt.split(/\{\d+\}/);
+    const modelo = { re: new RegExp(`^${partes.map(escapa).join('(.+?)')}$`), lacunas, literal: partes.join('').length, em };
+    const inicio = inicioDe(pt);
+    porInicio.set(inicio, [...(porInicio.get(inicio) ?? []), modelo]);
+  }
+  // O modelo com mais texto próprio é o mais específico.
+  for (const lista of porInicio.values()) lista.sort((a, b) => b.literal - a.literal);
+  modelos = { exatos, porInicio };
+  return modelos;
+}
+
+/** Lacuna com explicação em português dentro: o modelo não serve para esta frase. */
+const PORTUGUES = new RegExp(
+  `(?<![${LETRA}-])(?:não|são|é|com|sem|uma?|dos?|das?|pel[oa]s?|também|antes|depois|verbo|palavra|substantivo|adjetivo|pronome|preposição|artigo|plural|tema|raiz|forma|desinência)(?![${LETRA}-])`,
+  'i',
+);
+
+function traduzFrase(frase: string, lang: Idioma): string | undefined {
+  const { exatos, porInicio } = indiceDeModelos();
+  const pronta = (NOTAS.get(frase) ?? exatos.get(frase))?.[IDIOMAS[lang]] ?? notaComVariavel(frase, lang);
+  if (pronta) return pronta;
+  const inicio = inicioDe(frase);
+  for (const m of [...(porInicio.get(inicio) ?? []), ...(inicio ? (porInicio.get('') ?? []) : [])]) {
+    const achado = m.re.exec(frase);
+    if (!achado) continue;
+    const valores = achado.slice(1);
+    if (valores.some((v) => /[.!?]\s+\S/.test(v) || (/\s/.test(v.trim()) && PORTUGUES.test(v)))) continue;
+    return m.em[IDIOMAS[lang]].replace(/\{(\d+)\}/g, (tudo) => valores[m.lacunas.indexOf(tudo)] ?? tudo);
+  }
+  return undefined;
+}
+
+/** Traduz a nota frase por frase; se faltar uma, a nota inteira fica em português. */
+function notaPorFrases(s: string, lang: Idioma): string | undefined {
+  const inteira = traduzFrase(s, lang);
+  if (inteira) return inteira;
+  const frases = s.split(/(?<=[.!?)])\s+(?=[A-ZÀ-Ý“(])/);
+  if (frases.length < 2) return undefined;
+  const prontas = frases.map((f) => traduzFrase(f, lang));
+  return prontas.every((f) => f !== undefined) ? prontas.join(' ') : undefined;
 }

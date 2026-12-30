@@ -1002,6 +1002,8 @@ function analyzePtClitic(word: string): PortugueseAnalysis | null {
   const clitics = parts.slice(1).join('-');
   const isMeso =
     parts.length === 3 && PT_CLIT.has(parts[1]) && PT_MESO_END.has(parts[2]);
+  // bene-hadade e quiriate-arba são nomes compostos, não verbo + pronome.
+  if (!isMeso && !parts.slice(1).every((p) => PT_CLIT.has(p))) return null;
   // ajuntem-se: sem prova no dicionário, “ajunter” e “ajuntar” dariam a mesma forma; vale o verbo que existe.
   const lemas = portugueseLemmaOfForm(word);
   const existe = (l: string) => l in FULL || l in STEM || l in STEM_CHANGE || VERBOS_ER_IR.has(l) || verbosDoCorpus().has(l);

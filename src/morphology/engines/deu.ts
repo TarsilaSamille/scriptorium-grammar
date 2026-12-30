@@ -877,7 +877,7 @@ function analyzeGermanWordBase(
         stem: clean,
         prefix: '',
         tables: n.tables,
-        notes: [...n.notes, `Substantivo (classe fechada): ${clean}`],
+        notes: n.notes,
         gloss: DE_GLOSS[clean],
       };
     }
@@ -1223,7 +1223,8 @@ function analyzeGermanWordBase(
     };
   }
   // ERR-122: verbo misto (nennen → nannte → genannt), sem *nannen/*nennte.
-  const mixed = MIXED[base] ?? inseparableMixed(base);
+  // entwenden (furtar) é fraco: entwendete, entwendet.
+  const mixed = base === 'entwenden' ? undefined : MIXED[base] ?? inseparableMixed(base);
   if (mixed) {
     const [pret3, part2m, k2base] = mixed;
     const pst = pret3.slice(0, -1);

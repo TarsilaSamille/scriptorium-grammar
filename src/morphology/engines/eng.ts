@@ -1094,7 +1094,7 @@ const LEXICALIZED_ING_NOUNS = new Set<string>(LEXICALIZED_ING_NOUNS_JSON);
       stem: enNominal,
       conj: '—',
       tables: n.tables,
-      notes: ['Common noun — nominal exception to avoid incorrect verb classification.', ...n.notes],
+      notes: n.notes,
     };
   }
   // forma flexionada regular (-ed/-ing/-es/-s) → verbo base (autoverificado:
