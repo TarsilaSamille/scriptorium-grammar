@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { glosaContextualDaCelula } from '../glosasCelulas';
+import { lookupParadigmaCompleto } from '../jsonOverrides';
+import { ScriptoriumGrammar } from '../../runtime/bundleEntry';
 import { analyzeHebrewWord } from './heb';
 
 describe('QA Batch E — HEB ERR-930, ERR-931, ERR-932, ERR-933', () => {
@@ -162,6 +164,92 @@ describe('QA Batch E — HEB ERR-930, ERR-931, ERR-932, ERR-933', () => {
       const r = analyzeHebrewWord('עִיר');
       const plRow = r.tables[1].rows.find((row) => row[0] === 'plural')!;
       expect(plRow[2]).toBe('עָרֵי');
+    });
+  });
+
+  describe('ERR-935 — HEB plural suffixes preserve shin/sin dots and dagesh without double niqqud', () => {
+    it('אִישׁ: gera todos os 10 sufixos do plural sem duplo niqqud', () => {
+      const r = analyzeHebrewWord('אִישׁ');
+      const plSuf = r.tables.find((t) => t.caption.includes('plural'))!;
+      expect(plSuf).toBeDefined();
+      const forms = plSuf.rows.map((row) => row[1]);
+      expect(forms).toEqual([
+        'אֲנָשַׁי',
+        'אֲנָשֶׁיךָ',
+        'אֲנָשַׁיִךְ',
+        'אֲנָשָׁיו',
+        'אֲנָשֶׁיהָ',
+        'אֲנָשֵׁינוּ',
+        'אֲנָשֵׁיכֶם',
+        'אֲנָשֵׁיכֶן',
+        'אֲנָשֵׁיהֶם',
+        'אֲנָשֵׁיהֶן',
+      ]);
+      for (const f of forms) {
+        expect(f.normalize('NFD')).not.toMatch(/\u05B4[\u05BC\u05C1\u05C2]*[\u05B0-\u05BB\u05C7]/);
+      }
+    });
+
+    it('רֹאשׁ: gera todos os 10 sufixos do plural sem duplo niqqud', () => {
+      const r = analyzeHebrewWord('רֹאשׁ');
+      const plSuf = r.tables.find((t) => t.caption.includes('plural'))!;
+      expect(plSuf).toBeDefined();
+      const forms = plSuf.rows.map((row) => row[1]);
+      expect(forms).toEqual([
+        'רָאשַׁי',
+        'רָאשֶׁיךָ',
+        'רָאשַׁיִךְ',
+        'רָאשָׁיו',
+        'רָאשֶׁיהָ',
+        'רָאשֵׁינוּ',
+        'רָאשֵׁיכֶם',
+        'רָאשֵׁיכֶן',
+        'רָאשֵׁיהֶם',
+        'רָאשֵׁיהֶן',
+      ]);
+      for (const f of forms) {
+        expect(f.normalize('NFD')).not.toMatch(/\u05B4[\u05BC\u05C1\u05C2]*[\u05B0-\u05BB\u05C7]/);
+      }
+    });
+  });
+
+  describe('ERR-936 — KO paradigmas-completos para 하다 e 되다', () => {
+    it.each([
+      ['하다', 'Verbo — 하다', 'Conjugação — 하다', '해요'],
+      ['되다', 'Verbo — 되다', 'Conjugação — 되다', '돼요'],
+    ])('%s retorna paradigma completo de verbo', (word, cap1, cap2, polite) => {
+      const ov = lookupParadigmaCompleto('ko', word);
+      expect(ov).toBeDefined();
+      expect(ov?.kindId).toBe('verb');
+      expect(ov?.tables.map((t) => t.caption)).toEqual([cap1, cap2]);
+
+      const res = JSON.parse(
+        ScriptoriumGrammar.resolveGrammar(JSON.stringify({ query: word, lang: 'ko', appLanguage: 'pt' })),
+      ) as { paradigm: { kindId?: string; tables: { caption: string; rows: string[][] }[] } | null };
+      expect(res.paradigm).not.toBeNull();
+      expect(res.paradigm?.tables[1]?.rows.find((r) => r[0] === 'presente polido')?.[1]).toBe(polite);
+    });
+  });
+
+  describe('ERR-937 — LA paradigmas-completos para omnis, brevis, gravis, similis', () => {
+    it.each([
+      ['omnis', 'omne', 'omnia'],
+      ['brevis', 'breve', 'brevia'],
+      ['gravis', 'grave', 'gravia'],
+      ['similis', 'simile', 'similia'],
+    ])('%s retorna declinação completa de adjetivo de 2ª classe', (word, nSg, nPl) => {
+      const ov = lookupParadigmaCompleto('la', word);
+      expect(ov).toBeDefined();
+      expect(ov?.kindId).toBe('adjective');
+      expect(ov?.tables.length).toBe(1);
+
+      const res = JSON.parse(
+        ScriptoriumGrammar.resolveGrammar(JSON.stringify({ query: word, lang: 'la', appLanguage: 'pt' })),
+      ) as { paradigm: { tables: { caption: string; rows: string[][] }[] } | null };
+      expect(res.paradigm).not.toBeNull();
+      const nomRow = res.paradigm?.tables[0]?.rows.find((r) => r[0] === 'nominativo');
+      expect(nomRow?.[2]).toBe(nSg);
+      expect(nomRow?.[4]).toBe(nPl);
     });
   });
 });

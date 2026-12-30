@@ -573,8 +573,8 @@ export function analyzeHebrewNoun(rawInput: string): NounAnalysis | null {
           // consonantal "בני" duplicava o yod (בניַי). Tema leve = plural
           // absoluto sem -ִים (בָּנַי); tema pesado = construto sem -ֵי (בְּנֵיכֶם).
           const plNfd = entry.pl.normalize('NFD');
-          const light = /\u05B4\u05BC?ים$/.test(plNfd)
-            ? plNfd.replace(/\u05B4(\u05BC?)ים$/, '$1').normalize('NFC')
+          const light = /\u05B4[\u05BC\u05C1\u05C2]*ים$/.test(plNfd)
+            ? plNfd.replace(/\u05B4([\u05BC\u05C1\u05C2]*)ים$/, '$1').normalize('NFC')
             : /\u05B4?ים$/.test(entry.pl)
               ? entry.pl.replace(/\u05B4?ים$/, '')
               : plStem.replace(/י$/, '');

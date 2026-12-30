@@ -1,1 +1,76 @@
-{}
+{
+  "하다": {
+    "mode": "replace",
+    "kindId": "verb",
+    "kindLabel": "Verbo (raiz + desinência)",
+    "tables": [
+      {
+        "caption": "Verbo — 하다",
+        "head": ["parte", "forma", "papel"],
+        "rows": [["forma completa", "하다", "ocorrência no texto"], ["raiz", "하", "tema verbal"]]
+      },
+      {
+        "caption": "Conjugação — 하다",
+        "head": ["tempo / modo", "forma"],
+        "rows": [
+          ["presente (dicionário)", "하다"],
+          ["presente polido", "해요"],
+          ["conectivo (-아/-어)", "해"],
+          ["formal (합쇼체)", "합니다"],
+          ["passado formal", "했습니다"],
+          ["honorífico formal", "하십니다"],
+          ["passado", "했다"],
+          ["futuro", "하겠다"],
+          ["negativo", "하지 않다"],
+          ["gerúndio", "하고"],
+          ["nominalização", "함"],
+          ["atributivo presente (-는: “que …”)", "하는"],
+          ["imperativo bíblico (-라/-으라)", "하라"],
+          ["honorífico (presente)", "하시다"],
+          ["honorífico (passado)", "하셨다"],
+          ["honorífico conectivo (“pois…”)", "하시니"],
+          ["honorífico conectivo bíblico (-시사)", "하시사"],
+          ["honorífico passado conectivo", "하셨으니"],
+          ["honorífico atributivo (“que…”)", "하신"]
+        ]
+      }
+    ]
+  },
+  "되다": {
+    "mode": "replace",
+    "kindId": "verb",
+    "kindLabel": "Verbo (raiz + desinência)",
+    "tables": [
+      {
+        "caption": "Verbo — 되다",
+        "head": ["parte", "forma", "papel"],
+        "rows": [["forma completa", "되다", "ocorrência no texto"], ["raiz", "되", "tema verbal"]]
+      },
+      {
+        "caption": "Conjugação — 되다",
+        "head": ["tempo / modo", "forma"],
+        "rows": [
+          ["presente (dicionário)", "되다"],
+          ["presente polido", "돼요"],
+          ["conectivo (-아/-어)", "돼"],
+          ["formal (합쇼체)", "됩니다"],
+          ["passado formal", "되었습니다"],
+          ["honorífico formal", "되십니다"],
+          ["passado", "되었다"],
+          ["futuro", "되겠다"],
+          ["negativo", "되지 않다"],
+          ["gerúndio", "되고"],
+          ["nominalização", "됨"],
+          ["atributivo presente (-는: “que …”)", "되는"],
+          ["imperativo bíblico (-라/-으라)", "되라"],
+          ["honorífico (presente)", "되시다"],
+          ["honorífico (passado)", "되셨다"],
+          ["honorífico conectivo (“pois…”)", "되시니"],
+          ["honorífico conectivo bíblico (-시사)", "되시사"],
+          ["honorífico passado conectivo", "되셨으니"],
+          ["honorífico atributivo (“que…”)", "되신"]
+        ]
+      }
+    ]
+  }
+}

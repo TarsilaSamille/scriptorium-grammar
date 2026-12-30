@@ -1,1 +1,74 @@
-{}
+{
+  "omnis": {
+    "mode": "replace",
+    "kindId": "adjective",
+    "kindLabel": "Adjetivo",
+    "tables": [
+      {
+        "caption": "Adjetivo 2ª classe — omnis (omnis, -e)",
+        "head": ["caso", "m./f. sg", "neutro sg", "m./f. pl", "neutro pl"],
+        "rows": [
+          ["nominativo", "omnis", "omne", "omnes", "omnia"],
+          ["genitivo", "omnis", "omnis", "omnium", "omnium"],
+          ["dativo", "omni", "omni", "omnibus", "omnibus"],
+          ["acusativo", "omnem", "omne", "omnes", "omnia"],
+          ["ablativo", "omni", "omni", "omnibus", "omnibus"]
+        ]
+      }
+    ]
+  },
+  "brevis": {
+    "mode": "replace",
+    "kindId": "adjective",
+    "kindLabel": "Adjetivo",
+    "tables": [
+      {
+        "caption": "Adjetivo 2ª classe — brevis (brevis, -e)",
+        "head": ["caso", "m./f. sg", "neutro sg", "m./f. pl", "neutro pl"],
+        "rows": [
+          ["nominativo", "brevis", "breve", "breves", "brevia"],
+          ["genitivo", "brevis", "brevis", "brevium", "brevium"],
+          ["dativo", "brevi", "brevi", "brevibus", "brevibus"],
+          ["acusativo", "brevem", "breve", "breves", "brevia"],
+          ["ablativo", "brevi", "brevi", "brevibus", "brevibus"]
+        ]
+      }
+    ]
+  },
+  "gravis": {
+    "mode": "replace",
+    "kindId": "adjective",
+    "kindLabel": "Adjetivo",
+    "tables": [
+      {
+        "caption": "Adjetivo 2ª classe — gravis (gravis, -e)",
+        "head": ["caso", "m./f. sg", "neutro sg", "m./f. pl", "neutro pl"],
+        "rows": [
+          ["nominativo", "gravis", "grave", "graves", "gravia"],
+          ["genitivo", "gravis", "gravis", "gravium", "gravium"],
+          ["dativo", "gravi", "gravi", "gravibus", "gravibus"],
+          ["acusativo", "gravem", "grave", "graves", "gravia"],
+          ["ablativo", "gravi", "gravi", "gravibus", "gravibus"]
+        ]
+      }
+    ]
+  },
+  "similis": {
+    "mode": "replace",
+    "kindId": "adjective",
+    "kindLabel": "Adjetivo",
+    "tables": [
+      {
+        "caption": "Adjetivo 2ª classe — similis (similis, -e)",
+        "head": ["caso", "m./f. sg", "neutro sg", "m./f. pl", "neutro pl"],
+        "rows": [
+          ["nominativo", "similis", "simile", "similes", "similia"],
+          ["genitivo", "similis", "similis", "similium", "similium"],
+          ["dativo", "simili", "simili", "similibus", "similibus"],
+          ["acusativo", "similem", "simile", "similes", "similia"],
+          ["ablativo", "simili", "simili", "similibus", "similibus"]
+        ]
+      }
+    ]
+  }
+}
