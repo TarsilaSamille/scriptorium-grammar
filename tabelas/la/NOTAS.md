@@ -40,3 +40,7 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 ## graus-irregulares
 
 - `melior`: ERR-589: vincular forma comparativa melior aos graus irregulares de bonus
+
+## paradigmas-completos
+
+- `civis`: Substantivo de 3ª declinação tema em -i (civis, civis, gen. pl. civium) caía no stub sem tabela.

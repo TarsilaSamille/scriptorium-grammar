@@ -46,5 +46,7 @@
   "alliez": { "pt": "íeis; vades (subj. de aller)", "en": "you (pl.) were going; go (subj.)" },
   "aux": { "pt": "aos; às", "en": "to the (pl.)" },
   "celui": { "pt": "aquele; este; o que", "en": "that one; the one" },
-  "car": { "pt": "pois; porque", "en": "for; because" }
+  "car": { "pt": "pois; porque", "en": "for; because" },
+  "du": { "pt": "do; de + o", "en": "of the; from the (m. sg.)" },
+  "finir": { "pt": "terminar; acabar; concluir", "en": "to finish; to end" }
 }

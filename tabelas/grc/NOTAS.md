@@ -29,3 +29,8 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 - Substantivos oblíquos (genitivo/dativo/plural).
 - Classes fechadas.
 - Advérbios.
+
+## glosas-celulas
+
+- `εἰμί`: Auditoria 30/12: remover interjeição 'ó; oh' em ὦ (subj.), nota metalinguística em ἦν, desambiguar ἦτε e preencher ἐσόμενος (1×)
+- `ἀγαπάω`: Auditoria 30/12: remover mistura imperativo/particípio em ἀγαπᾶτε e ἀγαπῶσι(ν) no presente indicativo e preencher ἠγαπηκώς (1×)

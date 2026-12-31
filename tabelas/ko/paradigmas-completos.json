@@ -72,5 +72,34 @@
         ]
       }
     ]
+  },
+  "계시다": {
+    "mode": "replace",
+    "kindId": "verb",
+    "kindLabel": "Verbo (raiz + desinência)",
+    "tables": [
+      {
+        "caption": "Verbo honorífico — 계시다",
+        "head": ["parte", "forma", "papel"],
+        "rows": [["forma completa", "계시다", "ocorrência no texto"], ["raiz", "계시", "tema verbal honorífico (de 있다)"]]
+      },
+      {
+        "caption": "Conjugação — 계시다",
+        "head": ["tempo / modo", "forma"],
+        "rows": [
+          ["presente (dicionário)", "계시다"],
+          ["presente polido", "계세요"],
+          ["formal (합쇼체)", "계십니다"],
+          ["passado", "계셨다"],
+          ["passado formal", "계셨습니다"],
+          ["futuro", "계시겠다"],
+          ["gerúndio", "계시고"],
+          ["conectivo bíblico (-니라)", "계시니라"],
+          ["conectivo (“pois…”)", "계시니"],
+          ["atributivo presente (“que está”)", "계신"],
+          ["negativo", "계시지 않다"]
+        ]
+      }
+    ]
   }
 }

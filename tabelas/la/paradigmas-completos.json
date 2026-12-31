@@ -70,5 +70,24 @@
         ]
       }
     ]
+  },
+  "civis": {
+    "mode": "replace",
+    "kindId": "noun",
+    "kindLabel": "Substantivo",
+    "tables": [
+      {
+        "caption": "3ª declinação (tema em -i) — civis (cidadão)",
+        "head": ["caso", "singular", "plural"],
+        "rows": [
+          ["nominativo", "civis", "cives"],
+          ["genitivo", "civis", "civium"],
+          ["dativo", "civi", "civibus"],
+          ["acusativo", "civem", "cives"],
+          ["ablativo", "cive", "civibus"],
+          ["vocativo", "civis", "cives"]
+        ]
+      }
+    ]
   }
 }

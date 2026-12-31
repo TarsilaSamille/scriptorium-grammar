@@ -34,5 +34,15 @@
       "עָרַי": { "pt": "minhas cidades" },
       "עָרֶיךָ": { "pt": "tuas cidades" }
     }
-  }
+  },
+  "בָּרָא": {
+    "qal_future": { "יִבְרָא": { "pt": "ele criará", "en": "he will create" } },
+    "qal_imperative": { "בְּרָא": { "pt": "cria!", "en": "create!" } }
+  },
+  "שָׁמַר": {
+    "qal_imperative": { "שִׁמְרוּ": { "pt": "guardai!", "en": "keep! (m.pl.)" } },
+    "qal_future": { "תִּשְׁמֹר": { "pt": "guardarás; ela guardará", "en": "you will keep; she will keep" } },
+    "nifal_participle": { "נִשְׁמָר": { "pt": "guardado; que se guarda", "en": "kept; guarded" } }
+  },
+  "מֶלֶךְ": { "*": { "הַמְּלָכִים": { "pt": "os reis", "en": "the kings" } } }
 }
