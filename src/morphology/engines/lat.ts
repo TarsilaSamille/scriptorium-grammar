@@ -260,13 +260,19 @@ function infectumTables(display: string, conj: Conj, stem: string): MorphTable[]
     const pre = display.slice(0, -6);
     presP = ['fio', 'fis', 'fit', 'fimus', 'fitis', 'fiunt'].map((f) => pre + f);
   }
+  // Semidepoentes: infectum só tem voz ativa; não existe *gaudeor/*audeor/*soleor.
+  const SEMI_DEPONENTS = new Set(['gaudere', 'audere', 'solere', 'fidere', 'confidere', 'diffidere']);
+  const isSemiDep = SEMI_DEPONENTS.has(display);
+  if (isSemiDep) {
+    presP = ['—', '—', '—', '—', '—', '—'];
+  }
   const P = ['eu', 'tu', 'ele', 'nós', 'vós', 'eles'];
   return [
     table(
       `Presente — ${display}`,
       ['pessoa', 'ativo', 'passivo'],
       P.map((p, i) => [p, presA[i], presP[i]]),
-      undefined,
+      isSemiDep ? 'Semidepoente: infectum com forma ativa e perfectum composto (ex.: gavisus sum), sem passivo.' : undefined,
       SEC_INF,
     ),
     table(

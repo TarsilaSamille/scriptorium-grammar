@@ -991,6 +991,60 @@ function analyzeGermanWordBase(
       notes: ['Pronome demonstrativo de identidade — declinação própria.'],
     };
   }
+  const DIESER_FORMS = new Set(['dieser', 'diese', 'dieses', 'diesen', 'diesem']);
+  if (DIESER_FORMS.has(lemma)) {
+    return {
+      lemma: 'dieser',
+      kind: 'pronoun',
+      stem: '',
+      prefix: '',
+      tables: [
+        {
+          ...table(
+            'Demonstrativpronomen — dieser/diese/dieses',
+            ['Caso', 'Masculino', 'Feminino', 'Neutro', 'Plural'],
+            [
+              ['Nominativ', 'dieser', 'diese', 'dieses', 'diese'],
+              ['Akkusativ', 'diesen', 'diese', 'dieses', 'diese'],
+              ['Dativ', 'diesem', 'dieser', 'diesem', 'diesen'],
+              ['Genitiv', 'dieses', 'dieser', 'dieses', 'dieser'],
+            ],
+            'Pronome demonstrativo próximo: dieser, diese, dieses (“este, esta, isto”).',
+            'Pronome',
+          ),
+          wordClass: 'pronoun',
+        },
+      ],
+      notes: ['Pronome demonstrativo — declinação própria (4 casos).'],
+    };
+  }
+  const JENER_FORMS = new Set(['jener', 'jene', 'jenes', 'jenen', 'jenem']);
+  if (JENER_FORMS.has(lemma)) {
+    return {
+      lemma: 'jener',
+      kind: 'pronoun',
+      stem: '',
+      prefix: '',
+      tables: [
+        {
+          ...table(
+            'Demonstrativpronomen — jener/jene/jenes',
+            ['Caso', 'Masculino', 'Feminino', 'Neutro', 'Plural'],
+            [
+              ['Nominativ', 'jener', 'jene', 'jenes', 'jene'],
+              ['Akkusativ', 'jenen', 'jene', 'jenes', 'jene'],
+              ['Dativ', 'jenem', 'jener', 'jenem', 'jenen'],
+              ['Genitiv', 'jenes', 'jener', 'jenes', 'jener'],
+            ],
+            'Pronome demonstrativo distante: jener, jene, jenes (“aquele, aquela, aquilo”).',
+            'Pronome',
+          ),
+          wordClass: 'pronoun',
+        },
+      ],
+      notes: ['Pronome demonstrativo — declinação própria (4 casos).'],
+    };
+  }
   // ERR-635: tempo composto de sein (bin gewesen, bist gewesen, ist gewesen...)
   const perfSein = lemma.match(/^(?:bin|bist|ist|sind|seid|war|warst|waren|wart)\s+gewesen$/);
   if (perfSein) {
