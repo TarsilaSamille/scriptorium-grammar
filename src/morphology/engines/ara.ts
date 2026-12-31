@@ -577,7 +577,12 @@ function verbTablesAjwaf(display: string, r1: string, r2: string, r3: string): M
     `ي${F}${r1}${P}${L}${r3}${D}ون${F}`,
     `ي${F}${r1}${P}${r3}${S}ن${F}`,
   ];
-  const imperative = [`${r1}${P}${r3}${S}`, `${r1}${P}${L}${r3}${I}ي`, `${r1}${P}${L}${r3}${D}وا`];
+  const imperative = [
+    `${r1}${P}${r3}${S}`,
+    `${r1}${P}${L}${r3}${I}ي`,
+    `${r1}${P}${L}${r3}${D}وا`,
+    r3 === 'ن' ? `${r1}${P}نّ${F}` : `${r1}${P}${r3}${S}ن${F}`,
+  ];
   const masdar = tipoA ? tipoA[0] : isYa && r3 === 'ء' ? `م${F}${r1}${I}ي${r3}` : `${r1}${F}${L}${S}${r3}`;
   return [
     table(
@@ -601,6 +606,7 @@ function verbTablesAjwaf(display: string, r1: string, r2: string, r3: string): M
         ['imperativo 2ª m', imperative[0]],
         ['imperativo 2ª f', imperative[1]],
         ['imperativo 2ª pl m', imperative[2]],
+        ['imperativo 2ª pl f', imperative[3]],
         ['masdar (nome verbal)', masdar],
         ['particípio ativo', `${r1}${F}ائ${I}${r3}`],
         ['particípio passivo', tipoA ? tipoA[1] : `م${F}${r1}${V}${L}${r3}`],
@@ -2022,12 +2028,12 @@ export function analyzeArabicWord(
   // Conjunção por causa do clítico وَ. A tabela completa está em classTables/ar.
   if (letters === 'في') {
     return {
-      lemma: word,
+      lemma: 'فِي',
       kind: 'preposition',
       stem: word,
       root: '—',
       tables: AR_CLOSED.preposition ?? [],
-      notes: ['Preposição في (“em, dentro de”); وَفِي = “e em”.'],
+      notes: ['Preposição فِي (“em, dentro de”); وَفِي = “e em”.'],
       gloss: 'em; dentro de',
     };
   }
@@ -2557,10 +2563,16 @@ export function analyzeArabicWord(
     letters[2] === 'ا' &&
     !/[ويىة]$/.test(letters)
   ) {
+    const COMMON_FI3AL_LEMMAS: Record<string, string> = {
+      كتاب: 'كِتَاب',
+      سلام: 'سَلَام',
+      كلام: 'كَلَام',
+    };
     const n = nounTables(word, letters);
     const derivedRoot = `${letters[0]}${letters[1]}${letters[3]}`;
+    const lemma = word !== letters ? word : (COMMON_FI3AL_LEMMAS[letters] ?? word);
     return {
-      lemma: word.replace(DIACR, ''),
+      lemma,
       kind: 'noun',
       stem: word,
       root: derivedRoot,
