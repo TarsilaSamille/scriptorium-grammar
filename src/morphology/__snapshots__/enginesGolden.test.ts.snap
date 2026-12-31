@@ -33973,7 +33973,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "gloss": "dizer",
     "kindId": "verb",
     "kindLabel": "Verbo · 7 binyanim",
-    "lemma": "אמר",
+    "lemma": "אָמַר",
     "notes": [
       "Na Bíblia este verbo aparece em: Pa'al, Nif'al, Hif'il, Hitpa'el. Os demais binyanim abaixo só mostram o modelo e não ocorrem no texto.",
       "Raiz guttural: as formas que ocorrem na Bíblia estão como no texto; as demais seguem o modelo regular, que essa classe às vezes altera. Confira o Wiktionary.",
@@ -36670,7 +36670,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "gloss": "criar",
     "kindId": "verb",
     "kindLabel": "Verbo · 7 binyanim",
-    "lemma": "בָּרָ֣א",
+    "lemma": "בָּרָא",
     "notes": [
       "Na Bíblia este verbo aparece em: Pa'al, Nif'al, Pi'el, Hif'il. Os demais binyanim abaixo só mostram o modelo e não ocorrem no texto.",
       "Raiz lamed-aleph (ל״א): o aleph final é quiescente — בָּרָא / בָּרְאָה (não *בָּרָה). Confira o Wiktionary para as vogais completas.",
@@ -39096,7 +39096,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "gloss": "criar",
     "kindId": "verb",
     "kindLabel": "Verbo · 7 binyanim",
-    "lemma": "ברא",
+    "lemma": "בָּרָא",
     "notes": [
       "Na Bíblia este verbo aparece em: Pa'al, Nif'al, Pi'el, Hif'il. Os demais binyanim abaixo só mostram o modelo e não ocorrem no texto.",
       "Raiz lamed-aleph (ל״א): o aleph final é quiescente — בָּרָא / בָּרְאָה (não *בָּרָה). Confira o Wiktionary para as vogais completas.",
@@ -58314,7 +58314,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "mas, porém (עִם־ im é preposição: “com”)",
           ],
           [
-            "לְמָעַן, כְּדֵי",
+            "לְמַעַן, כְּדֵי",
             "para que",
           ],
           [
@@ -58362,7 +58362,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "mas, porém (עִם־ im é preposição: “com”)",
           ],
           [
-            "לְמָעַן, כְּדֵי",
+            "לְמַעַן, כְּדֵי",
             "para que",
           ],
           [
@@ -153833,6 +153833,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "جِيئُوا",
           ],
           [
+            "imperativo 2ª pl f",
+            "جِئْنَ",
+          ],
+          [
             "masdar (nome verbal)",
             "مَجِيء",
           ],
@@ -154157,6 +154161,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "زُوجُوا",
           ],
           [
+            "imperativo 2ª pl f",
+            "زُجْنَ",
+          ],
+          [
             "masdar (nome verbal)",
             "زَوْج",
           ],
@@ -154309,6 +154317,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "سُودُوا",
           ],
           [
+            "imperativo 2ª pl f",
+            "سُدْنَ",
+          ],
+          [
             "masdar (nome verbal)",
             "سَوْد",
           ],
@@ -154427,6 +154439,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "سِيدُوا",
           ],
           [
+            "imperativo 2ª pl f",
+            "سِدْنَ",
+          ],
+          [
             "masdar (nome verbal)",
             "سَيْد",
           ],
@@ -154543,6 +154559,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "imperativo 2ª pl m",
             "شُورُوا",
+          ],
+          [
+            "imperativo 2ª pl f",
+            "شُرْنَ",
           ],
           [
             "masdar (nome verbal)",
@@ -155325,6 +155345,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "جِيئُوا",
           ],
           [
+            "imperativo 2ª pl f",
+            "جِئْنَ",
+          ],
+          [
             "masdar (nome verbal)",
             "مَجِيء",
           ],
@@ -155688,6 +155712,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "قُولُوا",
           ],
           [
+            "imperativo 2ª pl f",
+            "قُلْنَ",
+          ],
+          [
             "masdar (nome verbal)",
             "قَوْل",
           ],
@@ -155712,9 +155740,9 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "gloss": "em; dentro de",
     "kindId": "preposition",
     "kindLabel": "Preposição",
-    "lemma": "في",
+    "lemma": "فِي",
     "notes": [
-      "Preposição في (“em, dentro de”); وَفِي = “e em”.",
+      "Preposição فِي (“em, dentro de”); وَفِي = “e em”.",
     ],
     "tables": [
       {
@@ -155886,7 +155914,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "preposition",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%D9%81%D9%8A#Arabic",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%D9%81%D9%90%D9%8A#Arabic",
   },
   "فِي": {
     "action": null,
@@ -155896,7 +155924,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "kindLabel": "Preposição",
     "lemma": "فِي",
     "notes": [
-      "Preposição في (“em, dentro de”); وَفِي = “e em”.",
+      "Preposição فِي (“em, dentro de”); وَفِي = “e em”.",
     ],
     "tables": [
       {
@@ -156170,6 +156198,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "قُولُوا",
           ],
           [
+            "imperativo 2ª pl f",
+            "قُلْنَ",
+          ],
+          [
             "masdar (nome verbal)",
             "قَوْل",
           ],
@@ -156334,6 +156366,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "imperativo 2ª pl m",
             "قُولُوا",
+          ],
+          [
+            "imperativo 2ª pl f",
+            "قُلْنَ",
           ],
           [
             "masdar (nome verbal)",
@@ -157086,6 +157122,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "قُولُوا",
           ],
           [
+            "imperativo 2ª pl f",
+            "قُلْنَ",
+          ],
+          [
             "masdar (nome verbal)",
             "قَوْل",
           ],
@@ -157284,6 +157324,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "imperativo 2ª pl m",
             "كُونُوا",
+          ],
+          [
+            "imperativo 2ª pl f",
+            "كُنَّ",
           ],
           [
             "masdar (nome verbal)",
@@ -158039,6 +158083,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "مُوتُوا",
           ],
           [
+            "imperativo 2ª pl f",
+            "مُتْنَ",
+          ],
+          [
             "masdar (nome verbal)",
             "مَوْت",
           ],
@@ -158155,6 +158203,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "imperativo 2ª pl m",
             "مِيتُوا",
+          ],
+          [
+            "imperativo 2ª pl f",
+            "مِتْنَ",
           ],
           [
             "masdar (nome verbal)",
@@ -159585,6 +159637,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
             "شُورُوا",
           ],
           [
+            "imperativo 2ª pl f",
+            "شُرْنَ",
+          ],
+          [
             "masdar (nome verbal)",
             "شَوْر",
           ],
@@ -159702,6 +159758,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "imperativo 2ª pl m",
             "قُولُوا",
+          ],
+          [
+            "imperativo 2ª pl f",
+            "قُلْنَ",
           ],
           [
             "masdar (nome verbal)",
@@ -160357,6 +160417,10 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           [
             "imperativo 2ª pl m",
             "كُونُوا",
+          ],
+          [
+            "imperativo 2ª pl f",
+            "كُنَّ",
           ],
           [
             "masdar (nome verbal)",
