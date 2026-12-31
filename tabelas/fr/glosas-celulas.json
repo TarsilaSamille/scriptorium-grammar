@@ -159,5 +159,39 @@
       "aimiez": { "pt": "ameis; amem", "en": "you love (subj.)" },
       "aiment": { "pt": "amem", "en": "they love (subj.)" }
     }
+  },
+  "*": {
+    "*": {
+      "aurai": { "pt": "terei; haverei" },
+      "aurons": { "pt": "teremos; haveremos" },
+      "aurions": { "pt": "teríamos; haveríamos" },
+      "auriez": { "pt": "teríeis; haveríeis" },
+      "aie": { "pt": "tenha; tenha!; haja" },
+      "ayons": { "pt": "tenhamos; hajamos" },
+      "eusse": { "pt": "tivesse; houvesse" },
+      "eusses": { "pt": "tivesses; houvesses" },
+      "eussions": { "pt": "tivéssemos; houvéssemos" },
+      "eussent": { "pt": "tivessem; houvessem" },
+      "en ayant": { "pt": "tendo; havendo" },
+      "allais": { "pt": "ia; ias" },
+      "allai": { "pt": "fui" },
+      "allons": { "pt": "vamos" },
+      "irais": { "pt": "iria; irias" },
+      "irait": { "pt": "iria" },
+      "irions": { "pt": "iríamos" },
+      "iraient": { "pt": "iriam" },
+      "allassent": { "pt": "fossem" },
+      "en allant": { "pt": "indo" },
+      "faisions": { "pt": "fazíamos" },
+      "faites": { "pt": "fazeis; fazei; feitas" },
+      "ferais": { "pt": "faria; farias" },
+      "ferions": { "pt": "faríamos" },
+      "feraient": { "pt": "fariam" },
+      "en faisant": { "pt": "fazendo" },
+      "sus": { "pt": "soube; soubeste" },
+      "sauriez": { "pt": "saberíeis" },
+      "en sachant": { "pt": "sabendo" },
+      "aux": { "pt": "aos; às" }
+    }
   }
 }

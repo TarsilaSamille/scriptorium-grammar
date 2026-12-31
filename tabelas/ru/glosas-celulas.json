@@ -6,7 +6,19 @@
       "молитесь": { "pt": "ora; orai", "en": "pray! (sg./pl.)" },
       "любим": { "pt": "amamos" },
       "любите": { "pt": "amais; amai", "en": "you love; love!" },
-      "сказав": { "pt": "tendo dito" }
+      "сказав": { "pt": "tendo dito" },
+      "духам": { "pt": "aos espíritos" },
+      "духами": { "pt": "pelos espíritos; com espíritos" },
+      "слову": { "pt": "à palavra; segundo a palavra" },
+      "говори / говорите": { "pt": "fala; falai" },
+      "скажи / скажите": { "pt": "dize; dizei" },
+      "его (него)": { "pt": "dele; o" },
+      "её (неё)": { "pt": "dela; a" },
+      "их (них)": { "pt": "deles; delas; os" },
+      "ему (нему)": { "pt": "a ele; lhe" },
+      "ей (ней)": { "pt": "a ela; lhe; por ela" },
+      "им (ним)": { "pt": "a eles; por ele; lhes" },
+      "ими (ними)": { "pt": "por eles; com eles" }
     }
   },
   "святой": {

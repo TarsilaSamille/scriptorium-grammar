@@ -1,1 +1,35 @@
-{}
+{
+  "*": {
+    "*": {
+      "行く": { "pt": "ir; andar" },
+      "行った": { "pt": "foi; foi-se" },
+      "行って": { "pt": "indo; vai e" },
+      "行かない": { "pt": "não vai; não ir" },
+      "行きます": { "pt": "vai; ir (polido)" },
+      "行ける": { "pt": "pode ir; poder ir" },
+      "行き": { "pt": "ir; indo (ligação)" },
+      "行きました": { "pt": "foi (polido)" },
+      "行きません": { "pt": "não vai (polido)" },
+      "行かなかった": { "pt": "não foi" },
+      "行かず": { "pt": "sem ir" },
+      "行け": { "pt": "vai!; vá!" },
+      "行こう": { "pt": "vamos ir; irei" },
+      "行けば": { "pt": "se for" },
+      "行ったら": { "pt": "se/quando for" },
+      "行かれる": { "pt": "ser ido; ir (honorífico)" },
+      "行かれた": { "pt": "foi (honorífico)" },
+      "行かせる": { "pt": "fazer ir; enviar" },
+      "行きたい": { "pt": "querer ir" },
+      "見たい": { "pt": "querer ver" },
+      "見させる": { "pt": "fazer ver" },
+      "見れば": { "pt": "se vir" },
+      "見たら": { "pt": "se/quando vir" },
+      "来ません": { "pt": "não vir (polido)" },
+      "きません": { "pt": "não vir (polido)" },
+      "来ず": { "pt": "sem vir (literário)" },
+      "こず": { "pt": "sem vir (literário)" },
+      "来させる": { "pt": "fazer vir" },
+      "こさせる": { "pt": "fazer vir" }
+    }
+  }
+}

@@ -1,1 +1,18 @@
-{}
+{
+  "*": {
+    "*": {
+      "사랑하라": { "pt": "ama!; amai!" },
+      "들어": { "pt": "ouve; ouvindo" },
+      "들으셨으니": { "pt": "porque ouviu (hon.)" },
+      "듣겠다": { "pt": "ouvirei; ouvirá" },
+      "들으시사": { "pt": "tendo ouvido (hon.)" },
+      "들으신": { "pt": "que ouviu (hon.)" },
+      "도와": { "pt": "ajuda; ajudando" },
+      "도왔다": { "pt": "ajudou" },
+      "도우셨다": { "pt": "ajudou (hon.)" },
+      "도우신": { "pt": "que ajudou (hon.)" },
+      "돕고": { "pt": "ajudando e" },
+      "도우라": { "pt": "ajuda!; socorre!" }
+    }
+  }
+}

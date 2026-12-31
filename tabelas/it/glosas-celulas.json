@@ -23,7 +23,22 @@
       "dicevano": { "pt": "diziam" },
       "diceste": { "pt": "dissestes" },
       "di'": { "pt": "diz!; dize!", "en": "say! (imp.)" },
-      "venissi": { "pt": "viesse; viesses" }
+      "venissi": { "pt": "viesse; viesses" },
+      "posso": { "pt": "posso" },
+      "possa": { "pt": "possa; possas" },
+      "poteste": { "pt": "pudestes; pudésseis" },
+      "abbiamo": { "pt": "temos; havemos; tenhamos" },
+      "andaste": { "pt": "fostes; fôsseis" },
+      "dicevamo": { "pt": "dizíamos" },
+      "siamo": { "pt": "somos; estamos; sejamos" },
+      "finissimo": { "pt": "terminássemos; acabássemos (ou adj. finíssimo)" },
+      "devo": { "pt": "devo" },
+      "deve": { "pt": "deve" },
+      "dobbiamo": { "pt": "devemos; devamos" },
+      "doveste": { "pt": "devestes; devêsseis" },
+      "vogliamo": { "pt": "queremos; queiramos" },
+      "voleste": { "pt": "quisestes; quisésseis" },
+      "veniste": { "pt": "viestes; viésseis" }
     }
   }
 }

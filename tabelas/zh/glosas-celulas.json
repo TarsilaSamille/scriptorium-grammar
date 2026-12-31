@@ -1,1 +1,23 @@
-{}
+{
+  "*": {
+    "*": {
+      "我": { "pt": "eu; me; meu" },
+      "我們": { "pt": "nós; nos; nosso" },
+      "你": { "pt": "tu; você; te" },
+      "你們": { "pt": "vós; vocês" },
+      "他": { "pt": "ele; o; lhe" },
+      "她": { "pt": "ela; a; lhe" },
+      "它": { "pt": "ele; ela; isso" },
+      "他們": { "pt": "eles; os; lhes" },
+      "她們": { "pt": "elas; as; lhes" },
+      "自己": { "pt": "si mesmo; próprio" },
+      "別人": { "pt": "outros; outrem" },
+      "大家": { "pt": "todos; todo mundo" },
+      "這": { "pt": "este; esta; isto" },
+      "那": { "pt": "aquele; aquela; aquilo" },
+      "誰": { "pt": "quem" },
+      "幾": { "pt": "quantos; alguns" },
+      "多少": { "pt": "quanto; quantos" }
+    }
+  }
+}

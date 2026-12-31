@@ -101,5 +101,32 @@
   "bleiben": {
     "presente": { "bleibst": { "pt": "permaneces; ficas", "en": "you stay; you remain" } },
     "*": { "geblieben": { "pt": "permanecido; ficado", "en": "stayed; remained" } }
+  },
+  "*": {
+    "*": {
+      "muss": { "pt": "deve; tem de; devo" },
+      "musst": { "pt": "deves; tens de" },
+      "müsst": { "pt": "deveis; tendes de" },
+      "musste": { "pt": "teve de; precisava; devia" },
+      "musstest": { "pt": "tiveste de; precisavas" },
+      "mussten": { "pt": "tiveram de; precisavam" },
+      "musstet": { "pt": "tivestes de; precisastes" },
+      "müsste": { "pt": "devesse; teria de" },
+      "müsstest": { "pt": "terias de; deverias" },
+      "müssten": { "pt": "teriam de; deveriam" },
+      "müsstet": { "pt": "teríeis de; deveríeis" },
+      "sprächest": { "pt": "falasses; falarias" },
+      "sprächen": { "pt": "falassem; falariam" },
+      "sprächet": { "pt": "falásseis; falaríeis" },
+      "am besten": { "pt": "o melhor; melhor de todos" },
+      "der beste": { "pt": "o melhor" },
+      "der bessere / ein besserer": { "pt": "o melhor / um melhor" },
+      "gaben": { "pt": "demos; deram; dávamos; davam" },
+      "beste": { "pt": "o melhor; a melhor; ótimo" },
+      "besten": { "pt": "o melhor; os melhores; ótimos" },
+      "sprecht": { "pt": "falais; falai" },
+      "gebet": { "pt": "deis; dai" },
+      "könnet": { "pt": "possais; podeis" }
+    }
   }
 }

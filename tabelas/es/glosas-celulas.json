@@ -45,5 +45,35 @@
     }
   },
   "oír": { "*": { "oiga": { "pt": "ouça", "en": "may hear" }, "oímos": { "pt": "ouvimos", "en": "we hear" } } },
-  "mejor": { "*": { "mejor": { "pt": "melhor", "en": "better" }, "mejores": { "pt": "melhores", "en": "better (pl.)" } } }
+  "mejor": { "*": { "mejor": { "pt": "melhor", "en": "better" }, "mejores": { "pt": "melhores", "en": "better (pl.)" } } },
+  "*": {
+    "*": {
+      "eras": { "pt": "eras" },
+      "somos": { "pt": "somos" },
+      "sois": { "pt": "sois" },
+      "fui": { "pt": "fui" },
+      "éramos": { "pt": "éramos" },
+      "serás": { "pt": "serás" },
+      "será": { "pt": "será" },
+      "seremos": { "pt": "seremos" },
+      "sé": { "pt": "sê!" },
+      "ser": { "pt": "ser" },
+      "sido": { "pt": "sido" },
+      "tengo": { "pt": "tenho" },
+      "tienes": { "pt": "tens" },
+      "tenemos": { "pt": "temos" },
+      "tuviste": { "pt": "tiveste" },
+      "tuvimos": { "pt": "tivemos" },
+      "tuvisteis": { "pt": "tivestes" },
+      "tuvieron": { "pt": "tiveram" },
+      "teníamos": { "pt": "tínhamos" },
+      "tendrá": { "pt": "terá" },
+      "tendremos": { "pt": "teremos" },
+      "tendréis": { "pt": "tereis" },
+      "tendrán": { "pt": "terão" },
+      "tenga": { "pt": "tenha" },
+      "tengan": { "pt": "tenham" },
+      "tened": { "pt": "tende!" }
+    }
+  }
 }
