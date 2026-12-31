@@ -1,4 +1,4 @@
 {
-  "הושיע": "ישע",
-  "הוֹשִׁיעַ": "ישע"
+  "הושיע": { "lema": "ישע", "pos": "VERB", "nota": "Hifil qatal 3ms de ישע (salvar); forma sem niqqud." },
+  "הוֹשִׁיעַ": { "lema": "ישע", "pos": "VERB", "nota": "Hifil qatal 3ms de ישע (salvar)." }
 }
