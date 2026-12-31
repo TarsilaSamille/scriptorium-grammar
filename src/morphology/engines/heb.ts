@@ -1594,7 +1594,19 @@ function finishHebrewVerb(a: HebrewAnalysis): HebrewAnalysis {
   const regular = peGut ? fixed.tables.map((t) => peGutturalTables(t, rootCons)) : fixed.tables;
   const raiz = rootCons.replace(/[כמנפצ]$/, (c) => MEDIAL_TO_FINAL[c]);
   const { tables, nota } = aplicaAtestadas(regular, raiz, sinRoot);
-  return { ...fixed, tables, notes: nota ? [nota, ...fixed.notes] : fixed.notes };
+  const QATAL_3MS_CITATION = new Set(['שמר', 'אמר', 'ברא']);
+  const qatalTable =
+    tables.find((t) => /^Passado \(qatal\) — Pa'al/.test(t.caption)) ??
+    tables.find((t) => /^Passado \(qatal\)/.test(t.caption));
+  const qatal3ms = qatalTable?.rows.find((r) => /^3ª ms/.test(r[0]))?.[1];
+  const lemma =
+    QATAL_3MS_CITATION.has(raiz) &&
+    qatal3ms &&
+    qatal3ms !== '—' &&
+    stripNiqqud(a.lemma) === stripNiqqud(qatal3ms)
+      ? qatal3ms
+      : fixed.lemma;
+  return { ...fixed, lemma, tables, notes: nota ? [nota, ...fixed.notes] : fixed.notes };
 }
 
 let nounByVowCache: Map<string, string> | null = null;
