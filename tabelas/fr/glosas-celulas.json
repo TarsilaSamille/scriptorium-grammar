@@ -1,12 +1,15 @@
 {
   "aller": {
     "imperfeito": { "allions": { "pt": "íamos", "en": "we were going" }, "alliez": { "pt": "íeis", "en": "you (pl.) were going" } },
-    "subjuntivo": { "allions": { "pt": "vamos", "en": "we go (subj.)" }, "alliez": { "pt": "vades", "en": "you (pl.) go (subj.)" } }
+    "subjuntivo": { "allions": { "pt": "vamos", "en": "we go (subj.)" }, "alliez": { "pt": "vades", "en": "you (pl.) go (subj.)" } },
+    "subjonctif_present": { "allions": { "pt": "vamos", "en": "we go (subj.)" } }
   },
   "venir": {
     "imperfeito": { "veniez": { "pt": "vínheis; vinham", "en": "you (pl.) were coming" }, "venions": { "pt": "vínhamos", "en": "we were coming" } },
     "presente": { "viennent": { "pt": "vêm", "en": "they come" } },
-    "subjuntivo": { "venions": { "pt": "venhamos", "en": "we come (subj.)" }, "viennent": { "pt": "venham", "en": "they come (subj.)" } }
+    "subjuntivo": { "venions": { "pt": "venhamos", "en": "we come (subj.)" }, "viennent": { "pt": "venham", "en": "they come (subj.)" } },
+    "imparfait": { "veniez": { "pt": "vínheis; vinham", "en": "you came (impf.)" } },
+    "subjonctif_present": { "venions": { "pt": "venhamos", "en": "we come (subj.)" }, "viennent": { "pt": "venham", "en": "they come (subj.)" } }
   },
   "meilleur": {
     "*": {
@@ -20,7 +23,12 @@
     "subjuntivo": { "sache": { "pt": "saiba", "en": "know (subj.)" } },
     "imperativo": { "sache": { "pt": "sabe; saiba", "en": "know!" } },
     "condicional": { "saurions": { "pt": "saberíamos", "en": "we would know" } },
-    "*": { "su": { "pt": "sabido", "en": "known" } }
+    "*": { "su": { "pt": "sabido", "en": "known" } },
+    "subjonctif_present": { "sache": { "pt": "saiba", "en": "know (subj.)" } },
+    "imperatif": { "sache": { "pt": "sabe; saiba", "en": "know!" } },
+    "passe_simple": { "sus": { "pt": "soube; soubeste", "en": "I/you knew" } },
+    "participe_passe": { "su": { "pt": "sabido", "en": "known" } },
+    "conditionnel": { "saurions": { "pt": "saberíamos", "en": "we would know" }, "sauriez": { "pt": "saberíeis; saberiam", "en": "you would know" } }
   },
   "devoir": {
     "passado simples": { "durent": { "pt": "deveram", "en": "they owed; they had to" } },
@@ -29,7 +37,14 @@
       "deviez": { "pt": "devais; devam", "en": "you owe (subj.)" },
       "doivent": { "pt": "devam", "en": "they owe (subj.)" }
     },
-    "imperativo": { "dois": { "pt": "deve", "en": "owe!" } }
+    "imperativo": { "dois": { "pt": "deve", "en": "owe!" } },
+    "passe_simple": { "durent": { "pt": "deveram", "en": "they owed; they had to" } },
+    "subjonctif_present": {
+      "devions": { "pt": "devamos", "en": "we owe (subj.)" },
+      "deviez": { "pt": "devais; devam", "en": "you owe (subj.)" },
+      "doivent": { "pt": "devam", "en": "they owe (subj.)" }
+    },
+    "imperatif": { "dois": { "pt": "deve", "en": "owe!" } }
   },
   "prendre": {
     "presente": { "prends": { "pt": "tomo; tomas", "en": "I/you take" } },
@@ -37,6 +52,24 @@
     "passado simples": { "pris": { "pt": "tomei; tomaste", "en": "I/you took" } },
     "imperfeito": { "prenions": { "pt": "tomávamos", "en": "we were taking" }, "preniez": { "pt": "tomáveis", "en": "you were taking" } },
     "subjuntivo": {
+      "prenions": { "pt": "tomemos", "en": "we take (subj.)" },
+      "preniez": { "pt": "tomeis; tomem", "en": "you take (subj.)" },
+      "prennent": { "pt": "tomem", "en": "they take (subj.)" }
+    },
+    "present": {
+      "prends": { "pt": "tomo; tomas", "en": "I/you take" },
+      "prenez": { "pt": "tomais; tomam", "en": "you take" },
+      "prennent": { "pt": "tomam", "en": "they take" }
+    },
+    "imperatif": { "prends": { "pt": "toma", "en": "take!" } },
+    "passe_simple": { "pris": { "pt": "tomei; tomaste", "en": "I/you took" } },
+    "participe_passe": { "pris": { "pt": "tomado; preso", "en": "taken" } },
+    "imparfait": {
+      "prenais": { "pt": "tomava; tomavas", "en": "I/you were taking" },
+      "prenions": { "pt": "tomávamos", "en": "we were taking" },
+      "preniez": { "pt": "tomáveis", "en": "you were taking" }
+    },
+    "subjonctif_present": {
       "prenions": { "pt": "tomemos", "en": "we take (subj.)" },
       "preniez": { "pt": "tomeis; tomem", "en": "you take (subj.)" },
       "prennent": { "pt": "tomem", "en": "they take (subj.)" }
@@ -51,6 +84,80 @@
       "connaissions": { "pt": "conheçamos", "en": "we know (subj.)" },
       "connaissiez": { "pt": "conheçais; conheçam", "en": "you know (subj.)" },
       "connaissent": { "pt": "conheçam", "en": "they know (subj.)" }
+    },
+    "present": { "connais": { "pt": "conheço; conheces", "en": "I/you know" } },
+    "imperatif": { "connais": { "pt": "conhece", "en": "know!" } },
+    "passe_simple": { "connus": { "pt": "conheci; conheceste", "en": "I/you knew" } },
+    "imparfait": { "connaissions": { "pt": "conhecíamos", "en": "we knew" }, "connaissiez": { "pt": "conhecíeis", "en": "you knew" } },
+    "subjonctif_present": {
+      "connaissions": { "pt": "conheçamos", "en": "we know (subj.)" },
+      "connaissiez": { "pt": "conheçais; conheçam", "en": "you know (subj.)" },
+      "connaissent": { "pt": "conheçam", "en": "they know (subj.)" }
+    }
+  },
+  "voir": {
+    "imparfait": { "voyions": { "pt": "víamos", "en": "we saw; we were seeing" }, "voyiez": { "pt": "víeis; viam", "en": "you saw; you were seeing" } },
+    "passe_simple": { "vis": { "pt": "vi; viste", "en": "I/you saw" }, "vit": { "pt": "viu", "en": "he/she saw" } },
+    "conditionnel": { "verrait": { "pt": "veria", "en": "he/she would see" } },
+    "subjonctif_present": {
+      "voie": { "pt": "veja", "en": "I/he/she see (subj.)" },
+      "voies": { "pt": "vejas", "en": "you see (subj.)" },
+      "voyiez": { "pt": "vejais; vejam", "en": "you see (subj.)" },
+      "voient": { "pt": "vejam", "en": "they see (subj.)" }
+    },
+    "subjonctif_imparfait": { "visse": { "pt": "visse", "en": "I saw (impf. subj.)" } }
+  },
+  "faire": {
+    "imparfait": { "faisions": { "pt": "fazíamos", "en": "we did; we were making" } },
+    "conditionnel": {
+      "ferais": { "pt": "faria; farias", "en": "I/you would do" },
+      "ferions": { "pt": "faríamos", "en": "we would do" },
+      "feraient": { "pt": "fariam", "en": "they would do" }
+    }
+  },
+  "finir": {
+    "present": {
+      "finis": { "pt": "termino; terminas", "en": "I/you finish" },
+      "finit": { "pt": "termina; acaba", "en": "he/she finishes" },
+      "finissent": { "pt": "terminam; acabam", "en": "they finish" }
+    },
+    "passe_simple": { "finis": { "pt": "terminei; terminaste", "en": "I/you finished" } },
+    "futur": { "finiras": { "pt": "terminarás", "en": "you will finish" }, "finira": { "pt": "terminará; acabará", "en": "he/she will finish" } },
+    "subjonctif_present": {
+      "finisse": { "pt": "termine; acabe", "en": "I/he/she finish (subj.)" },
+      "finissent": { "pt": "terminem; acabem", "en": "they finish (subj.)" }
+    },
+    "subjonctif_imparfait": { "finisse": { "pt": "terminasse; acabasse", "en": "I finished (impf. subj.)" } },
+    "infinitif": { "finir": { "pt": "terminar; acabar; concluir", "en": "to finish; to end" } }
+  },
+  "vouloir": {
+    "futur": { "voudra": { "pt": "quererá", "en": "he/she will want" } },
+    "conditionnel": { "voudrait": { "pt": "quereria; gostaria", "en": "he/she would want" } },
+    "subjonctif_present": { "voulions": { "pt": "queiramos", "en": "we want (subj.)" }, "vouliez": { "pt": "queirais; queiram", "en": "you want (subj.)" } }
+  },
+  "dire": {
+    "imparfait": {
+      "disions": { "pt": "dizíamos", "en": "we said; we were saying" },
+      "disiez": { "pt": "dizíeis; diziam", "en": "you said; you were saying" }
+    },
+    "passe_simple": { "dis": { "pt": "disse; disseste", "en": "I/you said" } },
+    "conditionnel": { "diraient": { "pt": "diriam", "en": "they would say" } },
+    "subjonctif_present": { "disent": { "pt": "digam", "en": "they say (subj.)" } }
+  },
+  "aimer": {
+    "present": { "aiment": { "pt": "amam", "en": "they love" } },
+    "imparfait": { "aimais": { "pt": "amava; amavas", "en": "I/you loved" }, "aimions": { "pt": "amávamos", "en": "we loved" } },
+    "futur": {
+      "aimera": { "pt": "amará", "en": "he/she will love" },
+      "aimerez": { "pt": "amareis; amarão", "en": "you will love" },
+      "aimeront": { "pt": "amarão", "en": "they will love" }
+    },
+    "conditionnel": { "aimerais": { "pt": "amaria; amarias", "en": "I/you would love" }, "aimeriez": { "pt": "amaríeis; amariam", "en": "you would love" } },
+    "subjonctif_present": {
+      "aime": { "pt": "ame", "en": "I/he/she love (subj.)" },
+      "aimes": { "pt": "ames", "en": "you love (subj.)" },
+      "aimiez": { "pt": "ameis; amem", "en": "you love (subj.)" },
+      "aiment": { "pt": "amem", "en": "they love (subj.)" }
     }
   }
 }
