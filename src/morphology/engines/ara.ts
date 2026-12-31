@@ -2161,7 +2161,8 @@ export function analyzeArabicWord(
   }
   if (
     ((hint === 'noun' || hint === 'adjective') && Array.from(letters).length >= 3) ||
-    (hint === 'noun' && letters !== 'يد' && NOMES_COM_PLURAL[letters])
+    (hint === 'noun' && letters !== 'يد' && NOMES_COM_PLURAL[letters]) ||
+    letters === 'منزل'
   ) {
     const fa = fa3ilAdjective(word, letters, hint === 'noun');
     if (fa) return fa;
