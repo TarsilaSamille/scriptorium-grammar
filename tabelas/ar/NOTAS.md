@@ -31,3 +31,4 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 - `V:كلم`: Tabela Forma V (تَكَلَّمَ — raiz كلم) não exibia glosas PT nas 5 linhas.
 - `VIII:جمع`: Tabela Forma VIII (اِجْتَمَعَ — raiz جمع) não exibia glosas PT nas 5 linhas.
 - `X:غفر`: Tabela Forma X (اِسْتَغْفَرَ — raiz غفر) não exibia glosas PT nas 5 linhas.
+- `عَلَّمَ`: Auditoria Gramática AR 31/12 (v1.4.340 build 3e8ca50265bb): corrigir glosa de cabeçalho da Forma II عَلَّمَ (exibia 'conhecimento; ciência; saber' de عِلْم/عَلِمَ)
