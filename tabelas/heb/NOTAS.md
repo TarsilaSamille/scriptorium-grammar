@@ -51,6 +51,9 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 ## glosas-celulas
 
 - `*`: הִמְלִיךְ: Hif'il 3ª ms de מלך (3× no corpus) estava sem glosa PT.; וַיַּמְלֵךְ: Vav-consecutivo Hif'il de מלך (5× no corpus) estava sem glosa PT.; וַיַּמְלִיכוּ: Vav-consecutivo Hif'il 3ª pl de מלך (11× no corpus) estava sem glosa PT.; נִשְׁמַר: Nif'al qatal 3ª ms de שמר (1× no corpus) estava sem glosa PT.; תִּשָּׁמֵר: Nif'al yiqtol 2ª ms de שמר exibia glosa ativa 'guardarás' em vez de reflexiva/passiva.; אֱלֹהַי: Sufixo 1ª sg de אֱלֹהִים (53× no corpus) estava sem glosa PT.; אֱלֹהֶיהָ: Sufixo 3ª fs de אֱלֹהִים (5× no corpus) estava sem glosa PT.; אֱלֹהֵיהֶם: Sufixo 3ª mpl de אֱלֹהִים (63× no corpus) estava sem glosa PT.; אֱלֹהֵיהֶן: Sufixo 3ª fpl de אֱלֹהִים (2× no corpus) estava sem glosa PT.
+- `בָּרָא`: Auditoria 30/12: corrigir tempo de יִבְרָא ('ele cria' -> 'ele criará') e imperativo בְּרָא ('criou; criar' -> 'cria!')
+- `שָׁמַר`: Auditoria 30/12: remover tag técnica inglesa '(Qal imp. mpl)' em שִׁמְרוּ, completar תִּשְׁמֹר e desambiguar particípio Nifal נִשְׁמָר
+- `מֶלֶךְ`: Auditoria 30/12: incluir artigo definido na glosa de הַמְּלָכִים ('reis' -> 'os reis')
 
 ## adjetivos
 

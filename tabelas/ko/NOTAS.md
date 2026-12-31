@@ -53,3 +53,7 @@ Por que certas entradas são como são. JSON não aceita comentário, então ele
 ## lemas-dicionario
 
 - `사랑하`: ERR-602: mapear raiz 사랑하 para forma de citação 사랑하다 (adverbios, irregulares-raizes/reu e desinencias-krv já presentes em main)
+
+## paradigmas-completos
+
+- `계시다`: Verbo existencial honorífico 계시다 ('estar / permanecer', honorífico de 있다) não exibia tabela de conjugação.
