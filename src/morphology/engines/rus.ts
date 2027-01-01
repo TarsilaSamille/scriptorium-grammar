@@ -750,12 +750,26 @@ export function analyzeRussianWord(input: string, opts?: { posHint?: string | nu
 
   // ERR-175: genitivo/acusativo animado "бога" nunca deve cair na declinação
   // feminina em -а/-я (бога/боги/боге). Resolve direto para "бог".
-  if (word === 'бога' && hint !== 'verb') {
+  // ERR-1247: vocativo bíblico eslavônico "боже" nunca deve cair na declinação
+  // neutra em -о/-е (божа/бож/божу). Resolve direto para "бог" com nota e linha de vocativo.
+  if ((word === 'бога' || word === 'боже') && hint !== 'verb') {
     const base = analyzeRussianWord('бог', { posHint: 'noun' });
     if (base) {
+      const tables =
+        word === 'боже'
+          ? base.tables.map((t, i) =>
+              i === 0 ? { ...t, rows: [...t.rows, ['vocativo', 'Боже', '—']] } : t,
+            )
+          : base.tables;
       return {
         ...base,
-        notes: ['Forma flexionada (genitivo/acusativo singular) de бог.', ...(base.notes ?? [])],
+        tables,
+        notes: [
+          word === 'боже'
+            ? 'Боже é o vocativo bíblico (eslavonismo) de Бог («ó Deus»): masculino, 2ª declinação.'
+            : 'Forma flexionada (genitivo/acusativo singular) de бог.',
+          ...(base.notes ?? []),
+        ],
       };
     }
   }

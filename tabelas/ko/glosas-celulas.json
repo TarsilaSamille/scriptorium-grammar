@@ -18,5 +18,12 @@
       "이르렀다": { "pt": "chegou; atingiu", "en": "reached; arrived" },
       "이르겠다": { "pt": "direi; chegarei", "en": "will tell; will reach" }
     }
+  },
+  "짓다": {
+    "*": {
+      "지어": { "pt": "construindo; constrói; fazendo", "en": "building; making" },
+      "지으라": { "pt": "constrói!; construí!; faze!", "en": "build!; make!" },
+      "지으셨으니": { "pt": "porque construiu / fez (hon.)", "en": "because (he) built / made (hon.)" }
+    }
   }
 }

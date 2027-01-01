@@ -139645,28 +139645,68 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "rows": [
           [
-            "и, а, но, или",
-            "adição, contraste, escolha",
+            "и",
+            "adição (e)",
           ],
           [
-            "потому что, так как",
-            "causa",
+            "а",
+            "contraste / oposição (mas, e)",
           ],
           [
-            "когда, пока, после того как",
-            "tempo",
+            "но",
+            "adversativa (mas, porém)",
           ],
           [
-            "если, хотя, если бы",
-            "condição, concessão",
+            "или",
+            "escolha (ou)",
+          ],
+          [
+            "ибо",
+            "causa (bíblica/elevada: pois, porque)",
+          ],
+          [
+            "потому что",
+            "causa (porque)",
+          ],
+          [
+            "так как",
+            "causa (visto que, já que)",
+          ],
+          [
+            "когда",
+            "tempo (quando)",
+          ],
+          [
+            "пока",
+            "tempo (enquanto)",
+          ],
+          [
+            "после того как",
+            "tempo (depois que)",
+          ],
+          [
+            "если",
+            "condição (se)",
+          ],
+          [
+            "хотя",
+            "concessão (embora)",
+          ],
+          [
+            "если бы",
+            "condição irreal (se… fosse)",
           ],
           [
             "чтобы",
-            "finalidade",
+            "finalidade (para que)",
           ],
           [
-            "поэтому, следовательно",
-            "conclusão",
+            "поэтому",
+            "conclusão (portanto)",
+          ],
+          [
+            "следовательно",
+            "conclusão (por conseguinte)",
           ],
         ],
       },
@@ -139692,28 +139732,68 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "rows": [
           [
-            "и, а, но, или",
-            "adição, contraste, escolha",
+            "и",
+            "adição (e)",
           ],
           [
-            "потому что, так как",
-            "causa",
+            "а",
+            "contraste / oposição (mas, e)",
           ],
           [
-            "когда, пока, после того как",
-            "tempo",
+            "но",
+            "adversativa (mas, porém)",
           ],
           [
-            "если, хотя, если бы",
-            "condição, concessão",
+            "или",
+            "escolha (ou)",
+          ],
+          [
+            "ибо",
+            "causa (bíblica/elevada: pois, porque)",
+          ],
+          [
+            "потому что",
+            "causa (porque)",
+          ],
+          [
+            "так как",
+            "causa (visto que, já que)",
+          ],
+          [
+            "когда",
+            "tempo (quando)",
+          ],
+          [
+            "пока",
+            "tempo (enquanto)",
+          ],
+          [
+            "после того как",
+            "tempo (depois que)",
+          ],
+          [
+            "если",
+            "condição (se)",
+          ],
+          [
+            "хотя",
+            "concessão (embora)",
+          ],
+          [
+            "если бы",
+            "condição irreal (se… fosse)",
           ],
           [
             "чтобы",
-            "finalidade",
+            "finalidade (para que)",
           ],
           [
-            "поэтому, следовательно",
-            "conclusão",
+            "поэтому",
+            "conclusão (portanto)",
+          ],
+          [
+            "следовательно",
+            "conclusão (por conseguinte)",
           ],
         ],
       },
@@ -141174,28 +141254,68 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "rows": [
           [
-            "и, а, но, или",
-            "adição, contraste, escolha",
+            "и",
+            "adição (e)",
           ],
           [
-            "потому что, так как",
-            "causa",
+            "а",
+            "contraste / oposição (mas, e)",
           ],
           [
-            "когда, пока, после того как",
-            "tempo",
+            "но",
+            "adversativa (mas, porém)",
           ],
           [
-            "если, хотя, если бы",
-            "condição, concessão",
+            "или",
+            "escolha (ou)",
+          ],
+          [
+            "ибо",
+            "causa (bíblica/elevada: pois, porque)",
+          ],
+          [
+            "потому что",
+            "causa (porque)",
+          ],
+          [
+            "так как",
+            "causa (visto que, já que)",
+          ],
+          [
+            "когда",
+            "tempo (quando)",
+          ],
+          [
+            "пока",
+            "tempo (enquanto)",
+          ],
+          [
+            "после того как",
+            "tempo (depois que)",
+          ],
+          [
+            "если",
+            "condição (se)",
+          ],
+          [
+            "хотя",
+            "concessão (embora)",
+          ],
+          [
+            "если бы",
+            "condição irreal (se… fosse)",
           ],
           [
             "чтобы",
-            "finalidade",
+            "finalidade (para que)",
           ],
           [
-            "поэтому, следовательно",
-            "conclusão",
+            "поэтому",
+            "conclusão (portanto)",
+          ],
+          [
+            "следовательно",
+            "conclusão (por conseguinte)",
           ],
         ],
       },
@@ -141714,28 +141834,68 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "rows": [
           [
-            "и, а, но, или",
-            "adição, contraste, escolha",
+            "и",
+            "adição (e)",
           ],
           [
-            "потому что, так как",
-            "causa",
+            "а",
+            "contraste / oposição (mas, e)",
           ],
           [
-            "когда, пока, после того как",
-            "tempo",
+            "но",
+            "adversativa (mas, porém)",
           ],
           [
-            "если, хотя, если бы",
-            "condição, concessão",
+            "или",
+            "escolha (ou)",
+          ],
+          [
+            "ибо",
+            "causa (bíblica/elevada: pois, porque)",
+          ],
+          [
+            "потому что",
+            "causa (porque)",
+          ],
+          [
+            "так как",
+            "causa (visto que, já que)",
+          ],
+          [
+            "когда",
+            "tempo (quando)",
+          ],
+          [
+            "пока",
+            "tempo (enquanto)",
+          ],
+          [
+            "после того как",
+            "tempo (depois que)",
+          ],
+          [
+            "если",
+            "condição (se)",
+          ],
+          [
+            "хотя",
+            "concessão (embora)",
+          ],
+          [
+            "если бы",
+            "condição irreal (se… fosse)",
           ],
           [
             "чтобы",
-            "finalidade",
+            "finalidade (para que)",
           ],
           [
-            "поэтому, следовательно",
-            "conclusão",
+            "поэтому",
+            "conclusão (portanto)",
+          ],
+          [
+            "следовательно",
+            "conclusão (por conseguinte)",
           ],
         ],
       },
@@ -142051,28 +142211,68 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         ],
         "rows": [
           [
-            "и, а, но, или",
-            "adição, contraste, escolha",
+            "и",
+            "adição (e)",
           ],
           [
-            "потому что, так как",
-            "causa",
+            "а",
+            "contraste / oposição (mas, e)",
           ],
           [
-            "когда, пока, после того как",
-            "tempo",
+            "но",
+            "adversativa (mas, porém)",
           ],
           [
-            "если, хотя, если бы",
-            "condição, concessão",
+            "или",
+            "escolha (ou)",
+          ],
+          [
+            "ибо",
+            "causa (bíblica/elevada: pois, porque)",
+          ],
+          [
+            "потому что",
+            "causa (porque)",
+          ],
+          [
+            "так как",
+            "causa (visto que, já que)",
+          ],
+          [
+            "когда",
+            "tempo (quando)",
+          ],
+          [
+            "пока",
+            "tempo (enquanto)",
+          ],
+          [
+            "после того как",
+            "tempo (depois que)",
+          ],
+          [
+            "если",
+            "condição (se)",
+          ],
+          [
+            "хотя",
+            "concessão (embora)",
+          ],
+          [
+            "если бы",
+            "condição irreal (se… fosse)",
           ],
           [
             "чтобы",
-            "finalidade",
+            "finalidade (para que)",
           ],
           [
-            "поэтому, следовательно",
-            "conclusão",
+            "поэтому",
+            "conclusão (portanto)",
+          ],
+          [
+            "следовательно",
+            "conclusão (por conseguinte)",
           ],
         ],
       },
@@ -197903,7 +198103,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
           "função",
           "forma",
         ],
-        "note": "Em coreano, nomes próprios não flexionam: as funções sintáticas vêm das partículas pospostas.",
+        "note": "Em coreano, nomes próprios não flexionam: as funções sintáticas vêm das partículas pospostas (이/은/을 após consoante final; 가/는/를 após vogal).",
         "rows": [
           [
             "sujeito (이/가)",

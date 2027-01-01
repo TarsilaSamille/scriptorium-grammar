@@ -3,7 +3,7 @@
     "*": {
       "молюсь": { "pt": "oro; suplico" },
       "молятся": { "pt": "oram; suplicam" },
-      "молитесь": { "pt": "ora; orai", "en": "pray! (sg./pl.)" },
+      "молитесь": { "pt": "orais; ora; orai", "en": "you (pl.) pray; pray! (sg./pl.)" },
       "любим": { "pt": "amamos" },
       "любите": { "pt": "amais; amai", "en": "you love; love!" },
       "сказав": { "pt": "tendo dito" },
@@ -29,6 +29,17 @@
       "святые": { "pt": "santos", "en": "holy (pl.)" }
     }
   },
+  "святый": {
+    "*": {
+      "святый": { "pt": "santo", "en": "holy (m. sg. nom., archaic)" },
+      "святого": { "pt": "do santo; ao santo", "en": "of/the holy (m./n. gen./acc.)" },
+      "святых": { "pt": "dos santos; nos santos", "en": "of/in the holy (pl. gen./acc./prep.)" },
+      "святому": { "pt": "ao santo", "en": "to the holy (m./n. dat.)" },
+      "святым": { "pt": "pelo santo; aos santos", "en": "by the holy (m./n. instr.); to the holy (pl. dat.)" },
+      "святыми": { "pt": "pelos santos; com os santos", "en": "by/with the holy (pl. instr.)" },
+      "святом": { "pt": "no santo; em santo", "en": "in the holy (m./n. prep.)" }
+    }
+  },
   "любить": { "*": { "любите": { "pt": "amais; amai", "en": "you love; love!" } } },
   "возлюбить": {
     "Presente (= futuro)": { "возлюбите": { "pt": "amareis", "en": "you (pl.) will love" } },
@@ -39,7 +50,8 @@
     "Imperativo · infinitivo": {
       "молись / молитесь": { "pt": "ora; orai", "en": "pray! (sg./pl.)" },
       "молитесь": { "pt": "orai", "en": "pray! (pl.)" },
-      "молись": { "pt": "ora!", "en": "pray! (sg.)" }
+      "молись": { "pt": "ora!", "en": "pray! (sg.)" },
+      "молящийся": { "pt": "que ora; orando; suplicante", "en": "praying; who prays" }
     }
   },
   "быть": {

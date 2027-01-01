@@ -30,6 +30,7 @@ import PE_ALEPH_QUIESCENT_JSON from '../../../tabelas/heb/verbos-pe-alef.json';
 import SIN_ROOTS_JSON from '../../../tabelas/heb/raizes-com-sin.json';
 import HEB_ADJ_JSON from '../../../tabelas/heb/adjetivos.json';
 import HEB_PRON_PESSOAIS_JSON from '../../../tabelas/heb/pronomes-pessoais.json';
+import HEB_ALIASES_JSON from '../../../tabelas/heb/aliases-lema.json';
 export type HebrewKind = 'verb' | 'noun' | 'adjective' | 'adverb' | 'pronoun' | 'preposition' | 'conjunction' | 'particle' | 'proper' | 'unknown';
 
 export interface HebrewAnalysis {
@@ -1526,6 +1527,19 @@ export function analyzeHebrewWord(raw: string): HebrewAnalysis {
       ...base,
       notes: [`“${nfc}” é 1ª pessoa do singular do vav-consecutivo (wayyiqtol) de הָיָה (“e eu fui / estive”).`, ...base.notes],
     };
+  }
+  // ERR-1209: aliases declarativos (ex.: הושיע/הוֹשִׁיעַ → ישע) também valem
+  // quando analyzeHebrewWord/lemmaOfForm são chamados diretamente.
+  const HEB_ALIASES = semProto(HEB_ALIASES_JSON) as unknown as Record<string, { lema: string; pos?: string; nota?: string }>;
+  const alias = HEB_ALIASES[nfc] ?? HEB_ALIASES[stripNiqqud(nfc)];
+  if (alias?.lema && alias.lema !== nfc && alias.pos === 'VERB') {
+    const base = finishHebrewVerb(analyzeHebrewWordImpl(alias.lema));
+    if (base.kind.startsWith('verb')) {
+      return {
+        ...base,
+        notes: alias.nota ? [`“${nfc}”: ${alias.nota}`, ...base.notes] : base.notes,
+      };
+    }
   }
   return finishHebrewVerb(analyzeHebrewWordImpl(raw));
 }

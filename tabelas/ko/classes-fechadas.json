@@ -43,9 +43,9 @@
         ],
         ["2ª", "너 neo — tu, entre iguais e mais jovens", "너희 neoheui — vocês"],
         ["3ª", "그 geu — ele, ela", "그들 geudeul — eles, elas"],
-        ["1ª, possessivo / sujeito", "내 nae", "contração de 나의 (meu, minha) ou forma de sujeito com 가: 내가 (eu)"],
-        ["1ª, humilde + tópico", "전 jeon — contração de 저는 (eu, com humildade + tópico)", "저는 jeoneun — não é pronome reflexivo"],
-        ["Recíproco", "서로 seoro — um ao outro", "서 seo é a raiz de 서다 (ficar de pé)"]
+        ["1ª, possessivo / sujeito", "내 nae — contração de 나의 (meu, minha) ou sujeito com 가: 내가 (eu)", "—"],
+        ["1ª, humilde + tópico", "전 jeon — contração de 저는 (eu, com humildade + tópico)", "—"],
+        ["Recíproco", "서로 seoro — um ao outro", "—"]
       ],
       "note": "O coreano não marca pessoa na terminação verbal: 가다 é o infinitivo “ir”, não “vou”. O sujeito costuma ser omitido e inferido pelo contexto ou por um pronome explícito."
     },
@@ -53,31 +53,31 @@
       "caption": "지시대명사·의문대명사 (demonstrativos, interrogativos, indefinidos)",
       "head": ["Tipo", "Forma", "Uso"],
       "rows": [
-        ["Demonstrativo, perto", "이 i, 이것 igeos, 이거 igeo", "este, isto: o que o falante considera perto ou sob controle"],
+        ["Demonstrativo, perto", "이 i, 이것 igeot, 이거 igeo", "este, isto: o que o falante considera perto ou sob controle"],
         [
           "Demonstrativo, neutro",
-          "그 geu, 그것 geugeos, 그거 geugeo",
+          "그 geu, 그것 geugeot, 그거 geugeo",
           "esse, isso: o que o ouvinte já sabe, ou o que nenhum dos dois tem à vista"
         ],
-        ["Demonstrativo, longe ou humilhado", "저 jeo, 저것 jeogeos, 저거 jeogeo", "aquele, aquilo: longe, ou o próprio falante em tom humilde"],
+        ["Demonstrativo, longe ou humilhado", "저 jeo, 저것 jeogeot, 저거 jeogeo", "aquele, aquilo: longe, ou o próprio falante em tom humilde"],
         ["Demonstrativo como pronome pessoal", "이/그/저", "quem faz o verbo: \"o que eu digo é que ele…\", \"é ele quem…\""],
         [
           "Demonstrativo de lugar",
-          "이쪽 ijjog, 그쪽 geujjog, 저쪽 jeojjog",
+          "이쪽 ijjok, 그쪽 geujjok, 저쪽 jeojjok",
           "para cá, para lá, para lá (longe): 이쪽 문을 여세요, \"abra a porta aqui\""
         ],
         ["Demonstrativo de tempo", "이때 ittae, 그때 geuttae, 저때 jeottae", "agora, então, naquela vez"],
         ["Interrogativo de pessoa", "누구 nugu", "quem"],
-        ["Interrogativo de coisa", "무엇 mueos, 무언 mueon", "o que (무언 é a forma de \"alguma coisa\", como em 아무것도)"],
+        ["Interrogativo de coisa", "무엇 mueot, 무언 mueon", "o que (무언 é a forma de \"alguma coisa\", como em 아무것도)"],
         ["Interrogativo de lugar", "어디 eodi", "onde"],
         ["Interrogativo de tempo", "언제 eonje", "quando"],
         ["Interrogativo de causa", "왜 wae", "por quê"],
-        ["Interrogativo de modo", "어떻게 eotteohge", "como"],
+        ["Interrogativo de modo", "어떻게 eotteoke", "como"],
         ["Interrogativo de quantidade", "얼마 eolma", "quanto"],
-        ["Interrogativo/contador de número", "몇 myeoch", "quantos: 몇 명, \"quantas pessoas\" — exige o contador como um numeral"],
+        ["Interrogativo/contador de número", "몇 myeot", "quantos: 몇 명, \"quantas pessoas\" — exige o contador como um numeral"],
         ["Interrogativo restritivo", "어떤 eotteon, 어느 eoneu", "qual (dentro de um conjunto)"],
         ["Indefinido", "아무 amu", "qualquer um — sozinho nunca significa \"todo mundo\""],
-        ["Indefinido distributivo", "각 gag", "cada um (de cada)"],
+        ["Indefinido distributivo", "각 gak", "cada um (de cada)"],
         [
           "Possessivo como atributo",
           "나의 naui, 너의 neoui, 그의 geuui, 우리의 uriui, 너희 neoheui, 제 je",
@@ -156,7 +156,7 @@
       "head": ["Conjunção", "Função"],
       "rows": [
         ["그리고 geurigo", "e, e então"],
-        ["그러나 geurona", "mas, porém"],
+        ["그러나 geureona", "mas, porém"],
         ["하지만 hajiman", "mas (a mesma ideia, com o tom mais coloquial)"],
         ["또한 ttohan", "além disso, e também"],
         ["그런데 geureonde", "mas, e no entanto — abre a ressalva em vez de fechá-la"],
@@ -170,7 +170,7 @@
         ["아서 aseo / 어서 eoseo", "três funções na mesma forma: \"e\" (sequência), \"porque\" e \"e por isso que\""],
         ["이라고 irago", "diz que (citação do que alguém afirma)"],
         ["이라서 iraseo", "porque, por conclusão"],
-        ["만약 manyag / 만일 manil", "se, caso"],
+        ["만약 manyak / 만일 manil", "se, caso"],
         ["또는 ttoneun / 혹은 hogeun", "ou (혹는 é mais formal)"],
         ["아니면 animyeon", "ou então, no caso contrário"],
         ["그럼 geureom", "então (coloquial)"]
@@ -182,9 +182,9 @@
       "head": ["Desinência", "Função"],
       "rows": [
         ["-(으)니까", "porque, com a causa explícita"],
-        ["-(으)므로", "porque (escrito; só com sujeito humano)"],
+        ["-(으)므로", "porque, visto que (registro escrito e formal)"],
         ["-아서/어서", "porque, e por isso que, e (a partícula que faz três trabalhos)"],
-        ["-기 때문에", "porque (com um substantivo à frente)"],
+        ["-기 때문에", "porque, por causa de (liga-se a tema verbal/adjetival; com substantivo usa-se 때문에)"],
         ["-(으)면", "se, quando (condicional)"],
         ["-(으)ㄹ 때", "quando (com o substantivo em -ㄹ)"],
         ["-는데 / -은데 / -ㄴ데", "revelação e contraste: \"o fato é que\", \"embora\", \"e então\""],
@@ -196,7 +196,7 @@
         ["-기 전에", "antes que"],
         ["-자", "vamos: 해 보자. Hoje é um conectivo fixo de texto escrito, não uma conjunção autônoma"]
       ],
-      "note": "-는데 é terminação de verbo (“mas; e então”), não palavra solta: por isso não aparece nesta lista."
+      "note": "-는데 é terminação verbal (“mas; e então”), por isso aparece nesta tabela de desinências de ligação e não na tabela de conjunções independentes acima."
     }
   ],
   "numeral": [

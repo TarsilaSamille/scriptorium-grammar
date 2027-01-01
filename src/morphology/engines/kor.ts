@@ -220,6 +220,8 @@ export function lemaIrregularCoreano(word: string): string | null {
   }
   // 나아가다 e 나아오다 são verbos próprios (avançar, aproximar-se), não formas de 낫다.
   if (/^나아[가오와왔갔]/.test(word)) return null;
+  // ERR-1235: conjunções lexicalizadas derivadas de 그렇다 não devem ser mapeadas ao verbo/adjetivo.
+  if (new Set(['그러므로', '그러니까', '그러나', '그런데', '그러면', '그러니', '그러기에', '그럼']).has(word)) return null;
   for (const [tema, lema] of IRR_INDEX) if (word.startsWith(tema)) return lema;
   return null;
 }
@@ -517,14 +519,17 @@ function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }
         table(
           `Partículas — ${word}`,
           ['função', 'forma'],
-          [
-            ['sujeito (이/가)', `${word}이`],
-            ['tópico (은/는)', `${word}은`],
-            ['objeto (을/를)', `${word}을`],
-            ['dativo honorífico (께)', `${word}께`],
-            ['posse (의)', `${word}의`],
-          ],
-          'Em coreano, nomes próprios não flexionam: as funções sintáticas vêm das partículas pospostas.',
+          (() => {
+            const b = temBatchim(word);
+            return [
+              ['sujeito (이/가)', `${word}${b ? '이' : '가'}`],
+              ['tópico (은/는)', `${word}${b ? '은' : '는'}`],
+              ['objeto (을/를)', `${word}${b ? '을' : '를'}`],
+              ['dativo honorífico (께)', `${word}께`],
+              ['posse (의)', `${word}의`],
+            ];
+          })(),
+          'Em coreano, nomes próprios não flexionam: as funções sintáticas vêm das partículas pospostas (이/은/을 após consoante final; 가/는/를 após vogal).',
           'Partículas',
         ),
       ],
@@ -1023,6 +1028,38 @@ function analyzeKoreanWordBase(input: string, opts?: { posHint?: string | null }
         'A irregularidade aparece só em algumas formas; a forma de dicionário não muda.',
       ],
     };
+  }
+
+  // ERR-1240: formas flexionadas em -아서/-어서 (살아서 → 살다) e -게 (하얗게 → 하얗다)
+  // quando o lema está cadastrado em adjetivos.json ou verbos-com-paradigma.json.
+  {
+    const KO_ADJ_SET = new Set<string>(KO_ADJ_JSON);
+    const KO_VERBS_SET = new Set<string>(KO_VERBS_WITH_PARADIGM_JSON);
+    const knownSuffixes: ReadonlyArray<[string, string]> = [
+      ['아서', 'conectivo sequencial/causal (-아서: “e; porque”)'],
+      ['어서', 'conectivo sequencial/causal (-어서: “e; porque”)'],
+      ['게', 'adverbializante (-게: “de modo…”)'],
+    ];
+    for (const [suf, papel] of knownSuffixes) {
+      if (word.endsWith(suf) && word.length > suf.length) {
+        const stem = word.slice(0, word.length - suf.length);
+        const lemmaCand = `${stem}다`;
+        if (KO_ADJ_SET.has(lemmaCand) || KO_VERBS_SET.has(lemmaCand)) {
+          const isAdj = KO_ADJ_SET.has(lemmaCand);
+          const base = analyzeKoreanWord(lemmaCand, { posHint: isAdj ? 'adjective' : 'verb' });
+          if (base && base.kind !== 'particle') {
+            return {
+              ...base,
+              lemma: lemmaCand,
+              notes: [
+                `${word} → ${lemmaCand}: raiz ${stem}- + -${suf} (${papel}).`,
+                ...base.notes,
+              ],
+            };
+          }
+        }
+      }
+    }
   }
 
   // Radical verbal: a desinência mais longa que fecha a palavra.

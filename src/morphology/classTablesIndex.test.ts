@@ -48,7 +48,7 @@ const ITENS: Record<string, Partial<Record<WordClassId, number>>> = {
   fr: { article: 6, pronoun: 7, preposition: 6, conjunction: 6, numeral: 10 },
   it: { article: 4, pronoun: 4, preposition: 4, conjunction: 6, numeral: 10 },
   de: { article: 4, pronoun: 16, preposition: 3, conjunction: 18, numeral: 10 },
-  ru: { article: 2, pronoun: 11, preposition: 6, conjunction: 6, numeral: 10 },
+  ru: { article: 2, pronoun: 11, preposition: 6, conjunction: 16, numeral: 10 },
   heb: { article: 2, pronoun: 10, preposition: 9, conjunction: 6, numeral: 7 },
   ar: { article: 2, pronoun: 15, preposition: 22, conjunction: 8, numeral: 10 },
   id: { article: 2, pronoun: 4, preposition: 10, conjunction: 6, numeral: 10 },

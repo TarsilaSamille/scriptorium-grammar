@@ -113,7 +113,7 @@ describe('QA Batch A (FR, ES, IT, LA, EN, DE, RU)', () => {
   });
 
   test('RU ERR-776 & ERR-738', () => {
-    expect(glosaContextualDaCelula('ru', '', '', 'молитесь')?.pt).toBe('ora; orai');
+    expect(glosaContextualDaCelula('ru', '', '', 'молитесь')?.pt).toBe('orais; ora; orai');
     expect(analyzeRussianWord('молитесь')?.lemma).toBe('молиться');
     expect((ruNotas as Record<string, string[]>).есть?.join(' ')).toContain('быть');
     expect((ruNotas as Record<string, string[]>).есть?.join(' ')).toContain('comer');
