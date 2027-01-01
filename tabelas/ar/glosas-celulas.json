@@ -62,7 +62,9 @@
       "عَنْهَا": { "pt": "dela; acerca dela" },
       "عَنَّا": { "pt": "de nós; acerca de nós" },
       "عَنْكُمْ": { "pt": "de vós; acerca de vós" },
-      "عَنْهُمْ": { "pt": "deles; acerca deles" }
+      "عَنْهُمْ": { "pt": "deles; acerca deles" },
+      "عَلَّمْتَ": { "pt": "ensinaste", "en": "you (m. sg.) taught" },
+      "رُحَمَاء": { "pt": "misericordiosos", "en": "merciful (pl.)" }
     }
   }
 }

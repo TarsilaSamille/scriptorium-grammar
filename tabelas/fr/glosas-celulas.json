@@ -191,7 +191,8 @@
       "sus": { "pt": "soube; soubeste" },
       "sauriez": { "pt": "saberíeis" },
       "en sachant": { "pt": "sabendo" },
-      "aux": { "pt": "aos; às" }
+      "aux": { "pt": "aos; às" },
+      "serais": { "pt": "seria; estaria", "en": "would be" }
     }
   }
 }

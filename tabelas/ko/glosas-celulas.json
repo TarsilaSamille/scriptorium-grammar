@@ -12,7 +12,11 @@
       "도우셨다": { "pt": "ajudou (hon.)" },
       "도우신": { "pt": "que ajudou (hon.)" },
       "돕고": { "pt": "ajudando e" },
-      "도우라": { "pt": "ajuda!; socorre!" }
+      "도우라": { "pt": "ajuda!; socorre!" },
+      "사랑함": { "pt": "amar; amor", "en": "loving; love" },
+      "이르시니": { "pt": "disse; dizendo", "en": "saying; spoke" },
+      "이르렀다": { "pt": "chegou; atingiu", "en": "reached; arrived" },
+      "이르겠다": { "pt": "direi; chegarei", "en": "will tell; will reach" }
     }
   }
 }

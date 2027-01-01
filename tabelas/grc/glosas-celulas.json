@@ -58,7 +58,9 @@
       "σώσω": { "pt": "salvarei (fut. ind.); salve (subj. aor.)" },
       "σῶσαι": { "pt": "salvar (inf. aor.); salva-te (imp. médio)" },
       "χάριν": { "pt": "graça; favor; por causa de" },
-      "χάριτος": { "pt": "da graça; do favor" }
+      "χάριτος": { "pt": "da graça; do favor" },
+      "ἐποιεῖτε": { "pt": "fazíeis", "en": "you (pl.) were doing" },
+      "διδόμενος": { "pt": "sendo dado; dado", "en": "being given" }
     }
   },
   "σῴζω": {
