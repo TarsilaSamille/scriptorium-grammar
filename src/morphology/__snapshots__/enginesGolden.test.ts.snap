@@ -153318,7 +153318,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "gloss": null,
     "kindId": "verb-derived",
     "kindLabel": "Verbo derivado (II–X)",
-    "lemma": "بار",
+    "lemma": "بَوَّرَ",
     "notes": [
       "Forma II: intensivo ou causativo da I (علَّم “ensinar” ← علم “saber”).",
       "Acima o esquema da forma; a I forma da raiz dá o sentido base.",
@@ -153357,7 +153357,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "verb",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%D8%A8%D8%A7%D8%B1#Arabic",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%D8%A8%D9%8E%D9%88%D9%91%D9%8E%D8%B1%D9%8E#Arabic",
   },
   "تقت": {
     "action": null,
@@ -153609,7 +153609,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
     "gloss": null,
     "kindId": "verb-derived",
     "kindLabel": "Verbo derivado (II–X)",
-    "lemma": "تغرب",
+    "lemma": "غَرَّبَ",
     "notes": [
       "Forma II: intensivo ou causativo da I (علَّم “ensinar” ← علم “saber”).",
       "Acima o esquema da forma; a I forma da raiz dá o sentido base.",
@@ -153648,7 +153648,7 @@ exports[`motores de morfologia — caracterização em massa (120 formas/idioma)
         "wordClass": "verb",
       },
     ],
-    "wikiUrl": "https://en.wiktionary.org/wiki/%D8%AA%D8%BA%D8%B1%D8%A8#Arabic",
+    "wikiUrl": "https://en.wiktionary.org/wiki/%D8%BA%D9%8E%D8%B1%D9%91%D9%8E%D8%A8%D9%8E#Arabic",
   },
   "جرار": {
     "action": null,

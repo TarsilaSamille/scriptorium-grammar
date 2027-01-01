@@ -2465,12 +2465,14 @@ export function analyzeArabicWord(
   // Ta marbuta (ة) é estritamente nominal/adjetival (ex.: قِصَّةٍ): nunca derivação verbal.
   const derived = word.includes('ة') ? null : detectDerived(letters, verbWord);
   if (derived) {
+    const derivedForms = derived.info.build(...derived.root);
+    const derivedLemma = derived.info.n === 'II' ? derivedForms[0] : word.replace(DIACR, '');
     return withObjNote(analiseDerivada(
-      word.replace(DIACR, ''),
+      derivedLemma,
       word,
       derived.info,
       derived.root,
-      derived.info.build(...derived.root),
+      derivedForms,
     ));
   }
   // Extrai raiz baseada no tipo (wt detectado com hamza preservada)
