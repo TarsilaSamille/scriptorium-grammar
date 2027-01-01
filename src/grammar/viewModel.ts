@@ -290,7 +290,12 @@ export function buildGrammarViewModel(input: GrammarViewModelInput): GrammarView
         ? analysis.tables.filter(
             (t) =>
               !/^Caracteres\b/.test(t.caption ?? '') &&
-              (t.wordClass === activeClass || (activeClass === 'determiner' && t.wordClass === 'pronoun')),
+              (t.wordClass === activeClass ||
+                (activeClass === 'determiner' && t.wordClass === 'pronoun') ||
+                (tab === 'ru' &&
+                  activeClass === 'pronoun' &&
+                  t.wordClass === 'adjective' &&
+                  /^Adjetivo\s*[—–-]\s*котор/i.test(t.caption ?? ''))),
           )
         : [];
     const charTables = (analysis?.tables ?? []).filter(
